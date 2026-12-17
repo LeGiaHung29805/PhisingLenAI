@@ -29,3 +29,7 @@ Ngày rà soát 16/12/2026. Số lượng do tác giả công bố, trước khi
 3. So sánh train gốc với train cân bằng 1:1 trên cùng các nhóm đánh giá. Chỉ lấy mẫu lại trong train. Dùng calibration để hiệu chuẩn, validation để chọn ngưỡng. Báo cáo Macro-F1, PR-AUC, recall tại ngân sách FPR và số cảnh báo sai trên 1.000 trang hợp lệ.
 4. Tạo tập hợp lệ khó gồm trang ngân hàng thật, hướng dẫn phòng tránh OTP, biểu mẫu dịch vụ và trang thanh toán hợp lệ có nguồn đã xác minh. Gắn locator và đoạn trích cho bằng chứng XAI.
 5. Theo [tài liệu 06](specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx), hai người gán độc lập 100 trang đầu cho T01–T07. Ghi YES, NO hoặc UNKNOWN ở từng nhãn, đo đồng thuận và Cohen’s kappa. Rà quy tắc khi đồng thuận dưới 85%. Loại UNKNOWN khỏi loss tương ứng. Nhãn nhị phân cân bằng vẫn cần kiểm riêng tỷ lệ từng thủ đoạn.
+
+## Schema PostgreSQL và dataset kiểm thử bàn giao
+
+[Bàn giao tập trung](specs/002-hax-postgresql-handover/HANDOVER.md) quy định app/research dataset, tiếp nhận nguồn và nhãn, split chống rò rỉ, cùng 6 snapshot tổng hợp/42 ô nhãn/26 kịch bản. [Schema và seed](specs/002-hax-postgresql-handover/database/001_schema.sql) dùng cho development; chưa có tập huấn luyện thực trong repository.

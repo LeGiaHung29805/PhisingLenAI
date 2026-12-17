@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="docs/specs/v4.1/README.md">Xem bản thử</a> ·
-  <a href="specs/001-phishing-assessment/spec.md">Yêu cầu sản phẩm</a> ·
+  <a href="docs/specs/001-phishing-assessment/spec.md">Yêu cầu sản phẩm</a> ·
   <a href="docs/DEVELOPMENT.md">Hướng dẫn phát triển</a> ·
   <a href="CONTRIBUTING.md">Đóng góp</a>
 </p>
@@ -30,8 +30,8 @@ Dự án kết hợp đánh giá tự động, bằng chứng từ bản sao tra
 | Bạn muốn làm gì? | Bắt đầu ở đâu? |
 |---|---|
 | Xem luồng người dùng và quản trị | [Workbench tương tác](docs/specs/v4.1/ENG02_Workbench_v4.1.html) · [Hướng dẫn chạy thử](docs/specs/v4.1/README.md) |
-| Hiểu mục tiêu và phạm vi sản phẩm | [Đặc tả chức năng](specs/001-phishing-assessment/spec.md) |
-| Tìm công việc cần triển khai | [Kế hoạch](specs/001-phishing-assessment/plan.md) · [Danh sách công việc](specs/001-phishing-assessment/tasks.md) |
+| Hiểu mục tiêu và phạm vi sản phẩm | [Đặc tả chức năng](docs/specs/001-phishing-assessment/spec.md) |
+| Tìm công việc cần triển khai | [Kế hoạch](docs/specs/001-phishing-assessment/plan.md) · [Danh sách công việc](docs/specs/001-phishing-assessment/tasks.md) |
 | Tìm nơi viết mã | [Bản đồ mã nguồn](docs/DEVELOPMENT.md) |
 | Tìm hiểu nguồn dữ liệu nghiên cứu | [Danh mục dữ liệu](docs/DATASETS.md) |
 | Xem cách các phần kết nối với nhau | [Khám phá kiến trúc](docs/specs/v4.1/ENG02_04_Architecture_Explorer_v4.1.html) · [Hợp đồng API](docs/specs/v4.1/ENG02_OpenAPI_v4.1.json) |
@@ -149,8 +149,12 @@ Quy trình tự động trong repository cũng chạy kiểm tra Python và buil
 
 ## Đóng góp và tiếp nối
 
-Bắt đầu với [CONTRIBUTING.md](CONTRIBUTING.md), chọn công việc trong [danh sách triển khai](specs/001-phishing-assessment/tasks.md), rồi đối chiếu [nguyên tắc dự án](.specify/memory/constitution.md).
+Bắt đầu với [CONTRIBUTING.md](CONTRIBUTING.md), chọn công việc trong [danh sách triển khai](docs/specs/001-phishing-assessment/tasks.md), rồi đối chiếu [nguyên tắc dự án](.specify/memory/constitution.md).
 
 Mỗi thay đổi nên nêu rõ hành vi được bổ sung hoặc sửa, tài liệu liên quan và cách kiểm tra. Với dữ liệu nghiên cứu, ghi nguồn, phiên bản và quyền sử dụng; với kết quả đánh giá, ghi đủ điều kiện để người khác chạy lại.
 
 Dự án có sẵn Spec Kit trong `.agents/skills/` và `.specify/` để tổ chức yêu cầu, thiết kế và công việc. Hướng dẫn sử dụng nằm trong [tài liệu đóng góp](CONTRIBUTING.md#dùng-spec-kit).
+
+## Đặc tả và bàn giao
+
+Toàn bộ đặc tả chính nằm trong [docs/specs](docs/specs/README.md), gồm bộ 001, bộ 002 và v4.1. Người tiếp nhận bắt đầu ở [bộ bàn giao](docs/BAN_GIAO_PHISINGLENAI_2026-12-17/00_DOC_DAU_TIEN.md) và [thứ tự P1/P2](docs/BAN_GIAO_PHISINGLENAI_2026-12-17/01_THU_TU_LAM_P1_P2.md).

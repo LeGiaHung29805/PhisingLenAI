@@ -1,0 +1,162 @@
+> Bản chụp trong bộ bàn giao. Đường dẫn mã nguồn và lệnh chạy dự án trong nội dung tính từ gốc repository. Xem file 00_DOC_DAU_TIEN.md ở đầu bộ bàn giao để bắt đầu.
+
+<h1 align="center">PhisingLenAI</h1>
+
+<p align="center">
+  Nhận diện website giả mạo · Giải thích căn cứ · Hướng dẫn kiểm tra an toàn
+</p>
+
+<p align="center">
+  <strong>Dự án nghiên cứu · Đặc tả v4.1 · Đang phát triển</strong>
+</p>
+
+<p align="center">
+  <a href="THIET_KE_GOC/v4.1/README.md">Xem bản thử</a> ·
+  <a href="THIET_KE_GOC/001-phishing-assessment/spec.md">Yêu cầu sản phẩm</a> ·
+  <a href="docs/DEVELOPMENT.md">Hướng dẫn phát triển</a> ·
+  <a href="CONTRIBUTING.md">Đóng góp</a>
+</p>
+
+---
+
+## Giới thiệu
+
+PhisingLenAI nghiên cứu cách phát hiện website giả mạo từ địa chỉ và nội dung trang, đồng thời giải thích những dấu hiệu dẫn đến cảnh báo. Mục tiêu là giúp người dùng hiểu **điều gì đáng chú ý, căn cứ nằm ở đâu và nên kiểm tra lại bằng cách nào**.
+
+Dự án kết hợp đánh giá tự động, bằng chứng từ bản sao trang và các câu hỏi ngắn về tình huống người dùng gặp phải. Phần quản trị được thiết kế để kiểm tra nguồn hướng dẫn, tiếp nhận phản hồi và theo dõi chất lượng hệ thống.
+
+> **Trạng thái hiện tại:** repository có tài liệu thiết kế, prototype tương tác và khung ứng dụng. Prototype sử dụng dữ liệu mô phỏng; chưa cung cấp kết luận an toàn cho website thật.
+
+## Khám phá dự án
+
+| Bạn muốn làm gì? | Bắt đầu ở đâu? |
+|---|---|
+| Xem luồng người dùng và quản trị | [Workbench tương tác](../01_PROTOTYPE/ENG02_Workbench_v4.1.html) · [Hướng dẫn chạy thử](THIET_KE_GOC/v4.1/README.md) |
+| Hiểu mục tiêu và phạm vi sản phẩm | [Đặc tả chức năng](THIET_KE_GOC/001-phishing-assessment/spec.md) |
+| Tìm công việc cần triển khai | [Kế hoạch](THIET_KE_GOC/001-phishing-assessment/plan.md) · [Danh sách công việc](THIET_KE_GOC/001-phishing-assessment/tasks.md) |
+| Tìm nơi viết mã | [Bản đồ mã nguồn](docs/DEVELOPMENT.md) |
+| Tìm hiểu nguồn dữ liệu nghiên cứu | [Danh mục dữ liệu](docs/DATASETS.md) |
+| Xem cách các phần kết nối với nhau | [Khám phá kiến trúc](THIET_KE_GOC/v4.1/ENG02_04_Architecture_Explorer_v4.1.html) · [Hợp đồng API](THIET_KE_GOC/v4.1/ENG02_OpenAPI_v4.1.json) |
+
+Các file HTML trong repository cần được mở bằng trình duyệt trên máy hoặc qua ứng dụng chạy cục bộ. Khi bấm link trên GitHub, bạn có thể chỉ thấy mã của file HTML.
+
+## Phạm vi và tiến độ
+
+| Thành phần | Hiện trạng |
+|---|---|
+| Bản thử Workbench | Có luồng nhập dữ liệu, cảnh báo, hỏi đáp, lời khuyên và quản trị bằng dữ liệu giả |
+| Tài liệu thiết kế v4.1 | Có yêu cầu sản phẩm, kiến trúc, quy trình xử lý và tiêu chí nghiệm thu |
+| Giao diện React | Có trang khởi động, kiểm tra kết nối và mở các tài liệu thiết kế |
+| Phần xử lý FastAPI | Có `GET /api/v1/phishing/health`; các chức năng nghiệp vụ cần triển khai |
+| Huấn luyện và đánh giá mô hình | Có cấu trúc thư mục và kế hoạch nghiên cứu; chưa có kết quả huấn luyện trong repository |
+| Lưu trữ, đăng nhập và kiểm tra quyền | Cần triển khai trước khi sử dụng với dữ liệu thật |
+
+Luồng sử dụng được thiết kế theo năm bước:
+
+**Nhập đường dẫn → Xem dấu hiệu → Chọn xác minh → Trả lời thêm → Nhận hướng dẫn.**
+
+Người dùng có thể bỏ qua phần hỏi đáp. Kết quả đánh giá ban đầu phải được giữ nguyên; thông tin bổ sung chỉ giúp chọn hướng dẫn phù hợp.
+
+## Bắt đầu sau khi clone
+
+### Xem nhanh prototype
+
+Mở file sau bằng trình duyệt:
+
+```text
+docs/specs/v4.1/ENG02_Workbench_v4.1.html
+```
+
+Chọn một tình huống mẫu để xem thử. Cách này không cần cài thư viện, chạy API hoặc cung cấp khóa dịch vụ. Chỉ dùng dữ liệu giả; tải lại trang sẽ đặt lại trạng thái bản thử.
+
+### Chạy khung ứng dụng
+
+**Cần có:** Python 3.12 hoặc 3.13, công cụ `uv`, Node.js từ 22.12 và npm.
+
+Từ thư mục gốc dự án, mở hai terminal.
+
+**Terminal 1 — phần xử lý**
+
+```powershell
+python scripts/setup_env.py
+uv sync --locked
+uv run --env-file .env uvicorn phisinglenai.api.main:app --reload
+```
+
+**Terminal 2 — giao diện**
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu hiển thị tình trạng kết nối và nút mở Workbench.
+
+Kiểm tra phần xử lý tại `http://127.0.0.1:8000/api/v1/phishing/health`. Kết quả mong đợi:
+
+```json
+{"status":"ok"}
+```
+
+Script chuẩn bị môi trường giữ nguyên các file cấu hình đã có. Xem [hướng dẫn cấu hình](docs/CONFIGURATION.md) khi cần đổi cổng hoặc địa chỉ kết nối. Không đưa mật khẩu hay khóa dịch vụ vào mã nguồn.
+
+## Cấu trúc repository
+
+```text
+PhisingLenAI/
+├── frontend/          # Giao diện React, TypeScript và Vite
+├── src/phisinglenai/  # API, xử lý trang, đánh giá, hỏi đáp và quản trị
+├── phisingml/         # Chuẩn bị dữ liệu, huấn luyện và thực nghiệm
+├── specs/             # Yêu cầu, thiết kế và công việc triển khai
+├── docs/              # Tài liệu sản phẩm, kiến trúc và prototype
+├── tests/             # Kiểm thử phần mềm
+├── eval/              # Đánh giá mô hình, căn cứ và phần hỏi đáp
+├── data/              # Dữ liệu nghiên cứu trên máy
+├── artifacts/         # Kết quả chạy và các gói mô hình trên máy
+└── scripts/           # Công cụ chuẩn bị môi trường và phát triển
+```
+
+Dữ liệu nghiên cứu và các gói mô hình được quản lý riêng, không mặc nhiên đi kèm repository. Tra [hướng dẫn phát triển](docs/DEVELOPMENT.md) để biết trách nhiệm của từng phần.
+
+## Tài liệu thiết kế
+
+| Nhóm | Tài liệu |
+|---|---|
+| Sản phẩm | [Yêu cầu sản phẩm](docs/prd/ENG02_01_PRD_v4.1.docx) · [Kế hoạch khởi tạo](docs/prd/ENG02_02_PID_v4.1.docx) |
+| Chức năng và kiến trúc | [Chức năng, quy tắc xử lý](THIET_KE_GOC/v4.1/ENG02_03_Core_Features_and_Protocol_v4.1.docx) · [Tổng quan kiến trúc](THIET_KE_GOC/v4.1/ENG02_04_Architecture_v4.1.html) · [Luồng giao diện](THIET_KE_GOC/v4.1/ENG02_05_UI_Workflow_v4.1.html) |
+| Dữ liệu và giải thích | [Dữ liệu, thực nghiệm](THIET_KE_GOC/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx) · [Giải thích và bằng chứng](THIET_KE_GOC/v4.1/ml/ENG02_07_XAI_and_Evidence_v4.1.docx) |
+| Hỏi đáp và điều phối | [Thiết kế điều phối](THIET_KE_GOC/v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx) |
+| Theo dõi và nghiệm thu | [Theo dõi mô hình](THIET_KE_GOC/v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx) · [Đánh giá phần hỏi đáp](THIET_KE_GOC/v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx) · [Kiểm thử và nghiệm thu](THIET_KE_GOC/v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx) |
+
+Các chỉ tiêu chất lượng và tốc độ trong bộ thiết kế là mục tiêu cần kiểm chứng, không phải số đo đã đạt.
+
+## Kiểm tra trước khi mở pull request
+
+Chạy từ thư mục gốc:
+
+```powershell
+uv run --locked pytest
+```
+
+Sau đó kiểm tra giao diện:
+
+```powershell
+cd frontend
+npm ci
+npm run build
+```
+
+Quy trình tự động trong repository cũng chạy kiểm tra Python và build giao diện khi có thay đổi được đẩy lên hoặc có pull request.
+
+## Đóng góp và tiếp nối
+
+Bắt đầu với [CONTRIBUTING.md](CONTRIBUTING.md), chọn công việc trong [danh sách triển khai](THIET_KE_GOC/001-phishing-assessment/tasks.md), rồi đối chiếu [nguyên tắc dự án](.specify/memory/constitution.md).
+
+Mỗi thay đổi nên nêu rõ hành vi được bổ sung hoặc sửa, tài liệu liên quan và cách kiểm tra. Với dữ liệu nghiên cứu, ghi nguồn, phiên bản và quyền sử dụng; với kết quả đánh giá, ghi đủ điều kiện để người khác chạy lại.
+
+Dự án có sẵn Spec Kit trong `.agents/skills/` và `.specify/` để tổ chức yêu cầu, thiết kế và công việc. Hướng dẫn sử dụng nằm trong [tài liệu đóng góp](CONTRIBUTING.md#dùng-spec-kit).
+
+## Đặc tả và bàn giao
+
+Toàn bộ đặc tả chính nằm trong [docs/specs](THIET_KE_GOC/README.md), gồm bộ 001, bộ 002 và v4.1. Người tiếp nhận bắt đầu ở [bộ bàn giao](../00_DOC_DAU_TIEN.md) và [thứ tự P1/P2](../01_THU_TU_LAM_P1_P2.md).

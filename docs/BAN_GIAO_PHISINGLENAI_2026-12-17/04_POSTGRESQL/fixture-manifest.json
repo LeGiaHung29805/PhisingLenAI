@@ -1,0 +1,13 @@
+{
+  "id": "eng02-synthetic-v1",
+  "synthetic": true,
+  "revision": "2026-12-17",
+  "fixture_payload_sha256": "05117c7e8a190f313001d7b9508f502d6330b4b2d5e72185bd49c24a70f65fa2",
+  "n_samples": 6,
+  "n_annotations": 42,
+  "n_scenarios": 26,
+  "seed_sql_sha256": "50cb165e42facc5b341562441d0a580c6d113f3f122bf6666b1dd1e3038e158d",
+  "use": "workflow acceptance only; no training or accuracy claims",
+  "fixture_source": "docs/specs/v4.1/ENG02_Workbench_v4.1.html#samples",
+  "sync_command": "node scripts/sync_workbench_dataset.cjs --write"
+}

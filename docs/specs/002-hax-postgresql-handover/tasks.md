@@ -1,0 +1,107 @@
+# Tasks: HAX, backend và PostgreSQL
+
+Input: [spec.md](spec.md), [plan.md](plan.md), [data-model.md](data-model.md), [contracts/api.md](contracts/api.md), [HANDOVER.md](HANDOVER.md).
+
+Phạm vi prototype đã thực hiện và còn thiếu: [prototype-audit.md](prototype-audit.md). Không coi menu đã tồn tại là nghiệp vụ backend đã xong.
+
+Mọi checkbox dưới đây là **công việc implementation còn lại**. Prototype/SQL/tài liệu đợt bàn giao đã làm không đồng nghĩa các task đã xong. [P] nghĩa có thể chia người ở file khác sau foundation, không phải ưu tiên P1. Kiểm thử cuối là yêu cầu nghiệm thu nêu rõ trong spec, không yêu cầu TDD cho thay đổi UI nhỏ.
+
+## Phase 1: Setup
+
+Chuẩn bị repository và hợp đồng trước khi thêm route.
+
+- [ ] T001 Khóa dependency SQLAlchemy/psycopg/Alembic theo plan trong `pyproject.toml`, `uv.lock`; thêm DATABASE_URL/OIDC/retention env vào `.env.example`.
+- [ ] T002 Cập nhật OpenAPI v4.1 trong `docs/specs/v4.1/ENG02_OpenAPI_v4.1.json` theo `contracts/api.md`: prefs/history/delete/target/admin; giữ Error.message_vi và p1.score.
+
+## Phase 2: Foundation
+
+Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
+
+- [ ] T003 Tạo engine/session và Alembic config tại `src/phisinglenai/persistence/session.py`, `migrations/env.py`; health/ready phân biệt DB và model.
+- [ ] T004 Chuyển baseline `database/001_schema.sql` thành `migrations/versions/0001_handover.py` và ORM tại `src/phisinglenai/persistence/models.py`; giữ đầy đủ PK/FK/check/index/trigger và JSON DTO.
+- [ ] T005 [P] Xác minh token/state/role/owner trong `src/phisinglenai/api/dependencies.py`; thêm principal CAS và role changes audit; không nhận owner từ body.
+- [ ] T006 [P] Viết error envelope, request cap/quota, redaction và trace allowlist trong `src/phisinglenai/api/middleware.py`, `src/phisinglenai/observability/service.py`.
+- [ ] T007 Claim/replay/lease/tombstone idempotency trong `src/phisinglenai/persistence/idempotency.py`; kiểm key/hash/principal trước replay.
+
+## Phase 3: US1 — Kiểm tra và hiểu cảnh báo (Ưu tiên P1)
+
+Độc lập: URL_ONLY/HTML/fallback/503/cùng khóa; có P1 và căn cứ trước hội thoại.
+
+- [ ] T008 [US1] Chuẩn hóa IDN/PSL và parse HTML không network trong `src/phisinglenai/snapshots/normalizer.py`, `src/phisinglenai/snapshots/parser.py`; hash/coverage/private object TTL.
+- [ ] T009 [P] [US1] Khóa từ điển 28/24/10 theo Explorer tại `src/phisinglenai/features/schema.py`, dùng extractor chung `src/phisinglenai/features/extractor.py` cho train/serve; missing có mask.
+- [ ] T010 [US1] Nạp bundle APPROVED/hash/schema/calibration tại `src/phisinglenai/inference/registry.py`; B3→B1 theo deadline; B0 không xác suất.
+- [ ] T011 [US1] Commit P1/versions/evidence/nhãn đúng một lần trong `src/phisinglenai/assessment/service.py`, `src/phisinglenai/orchestrator/service.py`; Gate2 từ điểm chưa làm tròn.
+- [ ] T012 [US1] Liên kết locator/E-ID/SHAP base/output/top5/remainder trong `src/phisinglenai/evidence/service.py`; ABSTAIN không fake score.
+- [ ] T013 [US1] Expose analyze/batch/get assessment trong `src/phisinglenai/api/routes/assessments.py` theo OpenAPI; từng lỗi/owner/idempotency đúng contract.
+- [ ] T014 [US1] Tạo input/result/evidence loading/empty/error/disabled UI trong `frontend/src/features/assessment/AssessmentPage.tsx`, client `frontend/src/services/assessment.ts`.
+
+## Phase 4: US2 — Xác minh và dữ liệu riêng (Ưu tiên P1)
+
+Độc lập từ assessment fixture: sửa/resume/skip/delete/global off không đổi P1, không gửi LLM trùng.
+
+- [ ] T015 [US2] Gate2, session CAS/lock/expiry/limits và append answer revisions trong `src/phisinglenai/verification/service.py`; map tự do chờ xác nhận, latest wins.
+- [ ] T016 [US2] Tính P2 unique-new-event từ P1 trong `src/phisinglenai/verification/policy.py`; NO/UNKNOWN/sự kiện lặp không cộng, sửa làm invalid advice.
+- [ ] T017 [US2] Template-first và LLM reservation/SENT CAS/no retry/timeout/null cost trong `src/phisinglenai/agents/advice.py`; validate mọi citation, fallback không gọi lại.
+- [ ] T018 [US2] Routes verify/start/answer/delete và preferences CAS trong `src/phisinglenai/api/routes/verification.py`, `src/phisinglenai/api/routes/preferences.py`; tắt explain kiểm ngay trước gửi; tách quyền remember presentation khỏi contribute context, lưu `app.preference.remember_presentation` theo [data-model.md](data-model.md).
+- [ ] T019 [US2] Lịch sử/cursor và deletion job cutoff/TTL/idempotency DELETED tại `src/phisinglenai/persistence/history.py`, `src/phisinglenai/verification/cleanup.py`; xóa private object, giữ budget.
+- [ ] T020 [P] [US2] Validate target/kind/owner và hàng chờ feedback tại `src/phisinglenai/feedback/service.py`, `src/phisinglenai/api/routes/feedback.py`; không tự train/publish.
+- [ ] T021 [US2] React câu hỏi/chips/free-text-confirm/edit/skip/final ở `frontend/src/features/verification/VerificationPage.tsx`; 409 reload revision, không hỏi lại câu đã biết.
+- [ ] T022 [P] [US2] React history/delete confirmation/settings/granular feedback tại `frontend/src/features/assessment/HistoryPage.tsx`, `frontend/src/features/assessment/Preferences.tsx`.
+
+## Phase 5: US3 — Quản trị an toàn (Ưu tiên P1)
+
+Độc lập: author khác reviewer; hash/publish CAS; revoke chặn cache và kết quả cũ.
+
+- [ ] T023 [US3] KB draft/review/publish/rollback transaction và item expiry/revocation tại `src/phisinglenai/knowledge/service.py`; deployment pin KB+Q nguyên tử.
+- [ ] T024 [US3] Validate source/role/state/feedback review/reason và promote model CAS trong `src/phisinglenai/api/routes/admin.py`; emit audit kể cả đọc trace riêng tư.
+- [ ] T025 [P] [US3] Dashboard aggregates/traces/errors-before-P1/reserved-vs-sent/null-cost/as_of tại `src/phisinglenai/observability/queries.py`.
+- [ ] T026 [US3] Admin overview/users/sources/KB/feedback/models/ops UI với quyền và confirmation có diff/reason tại `frontend/src/features/admin/AdminPage.tsx`; không sửa P1 từ dashboard.
+
+## Phase 6: US4 — Dữ liệu và ML (Ưu tiên P1)
+
+Độc lập: preflight chặn giao nhóm/hash, synthetic, post-P1; chưa cần chat để train.
+
+- [ ] T027 [US4] Importer streaming/quarantine/manifest/hash/license/label map và object path tại `phisingml/datasets/import_sources.py`; PhreshPhish label khác target.
+- [ ] T028 [US4] Connected component domain OR content cluster + exact hash, frozen split train/calibration/validation/test và AUTHOR_TEST tại `phisingml/datasets/split_groups.py`.
+- [ ] T029 [P] [US4] Annotation handbook/gán đôi 100 mẫu/disagreement/adjudication/UNKNOWN mask tại `phisingml/datasets/annotation.py`, `phisingml/datasets/annotation-handbook.md`.
+- [ ] T030 [US4] E01/E02/E03 + B2 ablation, train-only fit/calibration/validation threshold và manifest run tại `phisingml/training/train_baselines.py`, `phisingml/experiments/baselines.json`.
+- [ ] T031 [US4] Đánh giá group CI95/FPR/PR-AUC/ECE/Brier/slices/coverage/p95/XAI trên artifact thật tại `eval/ml/evaluate.py`, `eval/xai/validate_evidence.py`; không dùng fixture score.
+
+## Phase 7: US5 — Hoàn thiện (Ưu tiên P2)
+
+Độc lập trên nền P1: đủ ngưỡng/published mới retrieval; opt-out và revoked hiệu lực; báo HAX đúng bằng chứng.
+
+- [ ] T032 [US5] Tổng hợp opt-in card mã sorted unique/signature/support chống retry; review/hash/guide/expiry/publish/revoke tại `src/phisinglenai/knowledge/context_cards.py`.
+- [ ] T033 [P] [US5] Scheduler allowlist/source/job lease/dedupe/limited retry/stop/audit tại `src/phisinglenai/knowledge/collection.py`; bổ sung migration lịch sử job nếu cần.
+- [ ] T034 [US5] Preference concise qua UNCLEAR opt-in và version notice/revoked fallback trong `frontend/src/features/assessment/Preferences.tsx`, `frontend/src/features/verification/VerificationPage.tsx`.
+- [ ] T035 [US5] Replay V0–V3/Recall@5/forbidden-source/bias pairs và kế hoạch HAX user study tại `eval/agents/evaluate.py`, `reports/hax-study-protocol.md`; tách replay với người thật.
+- [ ] T036 [P] [US5] Delayed labels/model drift/CI95/report export có audit tại `src/phisinglenai/observability/reports.py`, `frontend/src/features/admin/Reports.tsx`.
+- [ ] T037 [US5] Chỉ sau gate ML, triển khai E04a/b/E05 shadow và XAI/paired eval tại `phisingml/training/train_shadow.py`, `phisingml/experiments/shadow.json`; không thay P1 online.
+
+## Phase 8: Polish & cross-cutting
+
+Kiểm các bất biến đã yêu cầu trong spec và ghi bằng chứng thật trước pilot.
+
+- [ ] T038 Triển khai acceptance API/auth/owner/2-worker/revision/idempotency/LLM/rollback/revoke/TTL theo spec tại `tests/integration/test_handover.py`; kiểm PostgreSQL nhiều connection, provider fake đếm sends.
+- [ ] T039 Giữ `scripts/sync_workbench_dataset.cjs` không drift với Workbench; thực thi 26 scenario, HAX keyboard/mobile/screen-reader và kiểm coverage toàn endpoint trong `tests/api/test_handover_contract.py`, `reports/handover-acceptance.md`; ghi thiếu bằng chứng người thật.
+- [ ] T040 Chạy hướng dẫn `docs/specs/002-hax-postgresql-handover/quickstart.md`, cập nhật `README.md`, `.env.example` và deployment/backup restore deletion ledger ở `docs/OPERATIONS.md`.
+
+## Dependencies & execution order
+
+Setup → Foundation → US1 + US4; US2 cần assessment từ US1 (có thể phát triển bằng fixture cùng contract); US3 bắt đầu service sau foundation nhưng nghiệm thu cần assessment/model/release; US5 sau US1–4/P1. Polish kiểm phần đã tích hợp. MVP chức năng là US1 + bundle B1 được phê duyệt, auth và trace; pilot P1 cần cả US2/US3/US4.
+
+## Parallel examples
+
+- US1: extractor và parser ở file riêng sau khóa schema; inference chạy sau có model artifact.
+- US2: feedback service và UI lịch sử có thể phân công riêng sau chốt DTO; không sửa chung VerificationPage cùng lúc.
+- US3: queries giám sát và KB service tách file, cùng contract.
+- US4: handbook annotation và importer có thể soạn riêng sau source registry; train đợi split/gán nhãn.
+- US5: collection scheduler và context-card service tách file; concise UI đợi feedback/preference.
+
+## Constraint traceability
+
+T004 phải ánh xạ mọi field/constraint DDL vào migration/DTO. Các field có ràng buộc bổ sung trong data-model.md được trích rõ dưới đây; đây cũng là yêu cầu triển khai cho T004, sau đó từng service ở phase tương ứng chịu trách nhiệm validation/giao dịch.
+
+T004 triển khai các ràng buộc canonical: `app.principal.subject` theo [data-model.md](data-model.md); `app.principal.state` theo [data-model.md](data-model.md); `app.role_grant.role` theo [data-model.md](data-model.md); `app.source.state` theo [data-model.md](data-model.md); `app.source.revision` theo [data-model.md](data-model.md); `app.collection_job.state` theo [data-model.md](data-model.md); `app.collection_job.revision` theo [data-model.md](data-model.md); `app.deletion_job.cutoff_at` theo [data-model.md](data-model.md); `app.deletion_job.state` theo [data-model.md](data-model.md); `app.preference.remember_presentation` theo [data-model.md](data-model.md); `app.preference.revision` theo [data-model.md](data-model.md); `app.snapshot.coverage` theo [data-model.md](data-model.md); `app.snapshot.input_hash` theo [data-model.md](data-model.md); `app.snapshot.owner_id` theo [data-model.md](data-model.md); `app.snapshot.object_uri` theo [data-model.md](data-model.md); `app.snapshot.expires_at` theo [data-model.md](data-model.md); `app.model_bundle.feature_schema` theo [data-model.md](data-model.md); `app.model_bundle.extractor` theo [data-model.md](data-model.md); `app.model_bundle.calibration` theo [data-model.md](data-model.md); `app.model_bundle.state` theo [data-model.md](data-model.md); `app.deployment.revision` theo [data-model.md](data-model.md); `app.assessment.p1` theo [data-model.md](data-model.md); `app.assessment.route` theo [data-model.md](data-model.md); `app.assessment.turn_limit` theo [data-model.md](data-model.md); `app.assessment.release_id` theo [data-model.md](data-model.md); `app.assessment.bundle_id` theo [data-model.md](data-model.md); `app.assessment.policy_version` theo [data-model.md](data-model.md); `app.evidence.snapshot_id` theo [data-model.md](data-model.md); `app.evidence.locator` theo [data-model.md](data-model.md); `app.evidence.source_hash` theo [data-model.md](data-model.md); `app.predicted_label.value` theo [data-model.md](data-model.md); `app.predicted_label.score` theo [data-model.md](data-model.md); `app.verification_session.revision` theo [data-model.md](data-model.md); `app.verification_session.state` theo [data-model.md](data-model.md); `app.verification_session.turn_count` theo [data-model.md](data-model.md); `app.answer_revision.answer` theo [data-model.md](data-model.md); `app.answer_revision.origin` theo [data-model.md](data-model.md); `app.answer_revision.is_new_event` theo [data-model.md](data-model.md); `app.verification_session.p2_shadow` theo [data-model.md](data-model.md); `app.llm_reservation.assessment_id` theo [data-model.md](data-model.md); `app.llm_reservation.sent_count` theo [data-model.md](data-model.md); `app.llm_reservation.status` theo [data-model.md](data-model.md); `app.advice.context_revision` theo [data-model.md](data-model.md); `app.advice.citations` theo [data-model.md](data-model.md); `app.knowledge_release.content_hash` theo [data-model.md](data-model.md); `app.knowledge_release.state` theo [data-model.md](data-model.md); `app.knowledge_release.author_id` theo [data-model.md](data-model.md); `app.knowledge_release.reviewer_id` theo [data-model.md](data-model.md); `app.knowledge_item.expires_at` theo [data-model.md](data-model.md); `app.knowledge_item.revoked_at` theo [data-model.md](data-model.md); `app.question.context_code` theo [data-model.md](data-model.md); `app.question.weight` theo [data-model.md](data-model.md); `app.feedback.target` theo [data-model.md](data-model.md); `app.feedback.kind` theo [data-model.md](data-model.md); `app.feedback.state` theo [data-model.md](data-model.md); `app.idempotency.payload_hash` theo [data-model.md](data-model.md); `app.idempotency.status` theo [data-model.md](data-model.md); `app.idempotency.key` theo [data-model.md](data-model.md); `app.context_card.positive_codes` theo [data-model.md](data-model.md); `app.context_card.signature` theo [data-model.md](data-model.md); `app.context_card.support_count` theo [data-model.md](data-model.md); `app.context_card.state` theo [data-model.md](data-model.md); `app.trace_event.data_redacted` theo [data-model.md](data-model.md); `app.audit_event.reason` theo [data-model.md](data-model.md); `research.dataset_source.license_status` theo [data-model.md](data-model.md); `research.dataset_source.checksum` theo [data-model.md](data-model.md); `research.sample.content_hash` theo [data-model.md](data-model.md); `research.sample.domain_group` theo [data-model.md](data-model.md); `research.sample.content_cluster` theo [data-model.md](data-model.md); `research.sample.synthetic` theo [data-model.md](data-model.md); `research.sample.binary_label` theo [data-model.md](data-model.md); `research.annotation.value` theo [data-model.md](data-model.md); `research.annotation.adjudicated` theo [data-model.md](data-model.md); `research.annotation.evidence` theo [data-model.md](data-model.md); `research.split_version.frozen` theo [data-model.md](data-model.md); `research.split_member.group_id` theo [data-model.md](data-model.md); `research.split_group.split` theo [data-model.md](data-model.md); `research.training_run.state` theo [data-model.md](data-model.md); `research.training_run.config` theo [data-model.md](data-model.md); `research.training_run.metrics` theo [data-model.md](data-model.md); `research.scenario.p1_fixture` theo [data-model.md](data-model.md); `research.scenario.expected` theo [data-model.md](data-model.md).
+
+Tổng cộng 40 task; phân bố shared: 10, US1: 7, US2: 8, US3: 4, US4: 5, US5: 6. Tất cả task có ID/checkbox/file đích; task story có nhãn US.

@@ -1,0 +1,37 @@
+> Bản chụp trong bộ bàn giao. Đường dẫn mã nguồn và lệnh chạy dự án trong nội dung tính từ gốc repository. Xem file 00_DOC_DAU_TIEN.md ở đầu bộ bàn giao để bắt đầu.
+
+# Nguồn dữ liệu PhisingLenAI
+
+Ngày rà soát 16/12/2026. Số lượng do tác giả công bố, trước khi loại trùng giữa các nguồn. Mỗi hàng ghi số mẫu theo thứ tự hợp lệ / phishing hoặc lớp dương do tác giả định nghĩa.
+
+## Ưu tiên Việt Nam
+
+| Nguồn | Hai lớp | Cách dùng và giới hạn |
+|---|---:|---|
+| [PhishVN v4](https://doi.org/10.17632/b97hxbxtpd.4) | 16.410 / 2.587 | Lõi 18.997 URL phục vụ đánh giá B1 tại Việt Nam. Có nhóm thời gian, kịch bản mạo danh và tầng tin cậy. 34.119 mẫu bronze thuộc phần mở rộng. Nhãn dương gồm cả lừa đảo khác. [Kiểm toán nhãn](https://github.com/vuthainguyen1602/phishvn/tree/dib-113195) |
+| [PhishVN content study](https://zenodo.org/records/23634300) | 1.712 / 207 | Chọn pages.csv.xz để xem chữ hiển thị tiếng Việt, 21 đặc trưng URL và 33 đặc trưng JavaScript. Phù hợp thử đóng góp của văn bản. Kiểm trùng theo capture và miền với PhishVN. |
+| [VNPhish](https://huggingface.co/datasets/wikiepeidia/vnphish-dataset) | 655 / 1.442 | Tin nhắn tổng hợp, ba nhóm lừa đảo và một nhóm lành. Tham khảo cách đánh dấu đoạn nghi vấn và lời giải thích tiếng Việt. Giữ riêng khỏi benchmark website. |
+
+## Bộ quốc tế
+
+| Nguồn | Hai lớp | Mục tiêu |
+|---|---:|---|
+| [PhreshPhish v1.0.1](https://huggingface.co/datasets/phreshphish/phreshphish) | Train 276.729 / 221.526. Test 91.260 / 76.800 | Nguồn chính theo tài liệu 06. URL, HTML, target, lang, lang_score và ngày. Dùng cùng snapshot cho B1/B2/B3 và đối chiếu văn bản B4. Khoảng 145 GB train và 48 GB test theo tác giả. Có thể xem bằng streaming. |
+| [PhiLegit-100K](https://data.mendeley.com/datasets/726pyz4j53/1) | 50.000 / 50.000 | Baseline URL cân bằng. Dùng URL và nhãn, loại source_dataset khỏi feature. Bộ này tổng hợp PhiUSIIL và LegitPhish nên hai nguồn gốc có thể trùng dữ liệu. |
+| [PhishDataset](https://github.com/ESDAUNG/PhishDataset) | 10.000 / 10.000 | Bản balanced cho thử nghiệm nhỏ. Nguồn hợp lệ dựa trên giả định của tác giả. |
+| [PhiUSIIL](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset) | 134.850 / 100.945 | Đối chiếu mô hình đặc trưng dạng bảng. Để kiểm B1, chỉ lấy URL và tự trích đặc trưng URL. |
+| [PhishBench External](https://data.mendeley.com/datasets/2ctjcnm9kn/1) | 500 / 500 | Kiểm tra bổ sung với 27 đặc trưng sau khi xác nhận schema tương thích và loại trùng. |
+| [Phishpedia](https://sites.google.com/view/phishpedia-site/home) | 30.649 / 29.496 | Ảnh trang, logo và đối chiếu thương hiệu với miền. Hỗ trợ nghiên cứu T02, OCR và giải thích trực quan. |
+| [Phishing and Legitimate Websites v2](https://zenodo.org/records/23477065) | 28.359 / 31.641 | 60.000 URL có đặc trưng, 21.311 ảnh chụp. Cần đếm lại hai lớp trên phần có ảnh trước khi thử mô hình đa phương thức. |
+
+## Thiết kế tập thực nghiệm
+
+1. Ghi revision, checksum, nguồn và quyền sử dụng vào manifest. Phân biệt website hướng đến người Việt với trang có văn bản tiếng Việt. Lọc lang rồi kiểm tay trên văn bản. Bộ lọc trực tuyến của PhreshPhish chỉ trả kết quả một phần khi rà soát.
+2. Khóa benchmark của tác giả. Trên phần phát triển, gộp miền đăng ký và cụm nội dung gần trùng, chia nhóm thành train, calibration, validation và test nội bộ. Kiểm giao nhóm và hash giữa các nguồn.
+3. So sánh train gốc với train cân bằng 1:1 trên cùng các nhóm đánh giá. Chỉ lấy mẫu lại trong train. Dùng calibration để hiệu chuẩn, validation để chọn ngưỡng. Báo cáo Macro-F1, PR-AUC, recall tại ngân sách FPR và số cảnh báo sai trên 1.000 trang hợp lệ.
+4. Tạo tập hợp lệ khó gồm trang ngân hàng thật, hướng dẫn phòng tránh OTP, biểu mẫu dịch vụ và trang thanh toán hợp lệ có nguồn đã xác minh. Gắn locator và đoạn trích cho bằng chứng XAI.
+5. Theo [tài liệu 06](../THIET_KE_GOC/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx), hai người gán độc lập 100 trang đầu cho T01–T07. Ghi YES, NO hoặc UNKNOWN ở từng nhãn, đo đồng thuận và Cohen’s kappa. Rà quy tắc khi đồng thuận dưới 85%. Loại UNKNOWN khỏi loss tương ứng. Nhãn nhị phân cân bằng vẫn cần kiểm riêng tỷ lệ từng thủ đoạn.
+
+## Schema PostgreSQL và dataset kiểm thử bàn giao
+
+[Bàn giao tập trung](../../03_BACKEND/HANDOVER.md) quy định app/research dataset, tiếp nhận nguồn và nhãn, split chống rò rỉ, cùng 6 snapshot tổng hợp/42 ô nhãn/26 kịch bản. [Schema và seed](../../04_POSTGRESQL/001_schema.sql) dùng cho development; chưa có tập huấn luyện thực trong repository.

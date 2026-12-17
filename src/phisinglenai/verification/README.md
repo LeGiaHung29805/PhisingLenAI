@@ -6,4 +6,4 @@
 
 **Việc đầu tiên.** Kiểm nhánh ngay tại các ngưỡng, sửa trước xác nhận, dừng sớm và đọc lại cùng assessment.
 
-[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../specs/001-phishing-assessment/tasks.md)
+[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../docs/specs/001-phishing-assessment/tasks.md)

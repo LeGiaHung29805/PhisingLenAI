@@ -24,7 +24,7 @@ export function App() {
         <p className="version">Đặc tả / v4.1</p>
         <h1>Phát hiện website phishing</h1>
         <p>Khám phá cách hệ thống đánh giá URL, đối chiếu nội dung trang và giải thích bằng chứng trong bản mô phỏng.</p>
-        <a className="primary" href="./ENG02_Workbench_v4.1.html">Mở Workbench <span aria-hidden="true">↗</span></a>
+        <a className="primary" href="./ENG02_Workbench_Demo_2026-12-17.html">Mở bản thử mới <span aria-hidden="true">↗</span></a>
       </section>
       <nav aria-label="Tài liệu thiết kế">
         <h2>Tài liệu thiết kế</h2>
