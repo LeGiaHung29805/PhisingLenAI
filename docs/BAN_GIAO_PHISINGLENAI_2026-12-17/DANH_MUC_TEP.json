@@ -1,31 +1,31 @@
 {
   "package": "BAN_GIAO_PHISINGLENAI_2026-12-17",
-  "created_at_utc": "2026-12-17T06:37:55.958156+00:00",
-  "source_commit": "84160c926d8756302264dda6205ae4c49abf5106",
+  "created_at_utc": "2026-12-17T07:00:06.635517+00:00",
+  "source_commit": "180ef6f46718e3a66a11a57b1e548a7d83e9c723",
   "includes_uncommitted_work": true,
   "scope": "Documentation, runnable offline prototypes, SQL and synthetic fixtures; no secrets or full application checkout",
-  "file_count": 74,
+  "file_count": 75,
   "files": [
     {
       "path": "00_DOC_DAU_TIEN.md",
-      "bytes": 4569,
-      "sha256": "065d9af04fc890ca959129cea6aefef556ef7324e79e8704e6d10f76bd23da84",
+      "bytes": 4880,
+      "sha256": "0bd6c52db0c6900dde76d389affcc9de4db827e171e54b50ec38c2347e133d90",
       "source": null,
       "note": "Guide authored for this package"
     },
     {
       "path": "01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html",
-      "bytes": 94036,
-      "sha256": "2cbf86da6e76ffa1a80da4f6e9ed85cd6ba7fb2ba6b0426b8feaee4eb8713484",
+      "bytes": 93649,
+      "sha256": "40178aa7e5f1c28e75ce8554a6b4ddcf0b2bfb7ea1ef93ab83c645b0db951274",
       "source": "docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html",
-      "source_sha256": "2cbf86da6e76ffa1a80da4f6e9ed85cd6ba7fb2ba6b0426b8feaee4eb8713484"
+      "source_sha256": "40178aa7e5f1c28e75ce8554a6b4ddcf0b2bfb7ea1ef93ab83c645b0db951274"
     },
     {
       "path": "01_PROTOTYPE/ENG02_Workbench_v4.1.html",
-      "bytes": 88877,
-      "sha256": "f27c41b9d6de1640a828256723fd64ff81db8473ce0508ff4043d04e0c5beef4",
+      "bytes": 88490,
+      "sha256": "2c1756cb25b21d97340d1a243cfb16296342ca6a2cc2a25363ad67171e778dbd",
       "source": "docs/specs/v4.1/ENG02_Workbench_v4.1.html",
-      "source_sha256": "f27c41b9d6de1640a828256723fd64ff81db8473ce0508ff4043d04e0c5beef4"
+      "source_sha256": "2c1756cb25b21d97340d1a243cfb16296342ca6a2cc2a25363ad67171e778dbd"
     },
     {
       "path": "01_THU_TU_LAM_P1_P2.md",
@@ -43,8 +43,8 @@
     },
     {
       "path": "02_CHUC_NANG/CHUC_NANG_QUAN_TRI.md",
-      "bytes": 4566,
-      "sha256": "69d6b647c4c3d4f0358bd447f0a3ba2ad3d0c5fee182799820573ecc9aaf3f91",
+      "bytes": 4531,
+      "sha256": "339ec3cfce3b0f436fd72a5dcf7df19a172f1e4ff7faab574fd3df63e068ddd8",
       "source": "docs/specs/v4.1/CHUC_NANG_QUAN_TRI.md",
       "source_sha256": "2c64ff92dc0cd35768140ced6f1028b392b228eb9e969b4ab1d3cede5a3d91fe"
     },
@@ -59,71 +59,71 @@
       "path": "03_BACKEND/checklists/requirements.md",
       "bytes": 2008,
       "sha256": "68461e8b5f35321c90d48a30d7841fb437a85e2aff583d5b2426e491c400b1bb",
-      "source": "specs/002-hax-postgresql-handover/checklists/requirements.md",
+      "source": "docs/specs/002-hax-postgresql-handover/checklists/requirements.md",
       "source_sha256": "4d3fe261f2676f1012b85b1878632044c6fa2cc1eeb6846d53c125c46964631d"
     },
     {
       "path": "03_BACKEND/contracts/api.md",
-      "bytes": 7275,
-      "sha256": "4ac950a4aedfbba3ec9414c44170149a9c74c8f7b1903225f49d6399db3b568e",
-      "source": "specs/002-hax-postgresql-handover/contracts/api.md",
-      "source_sha256": "8bd8991370b631c75b3db41e8fed80320b21768185f72df3985a5c7def81d1f5"
+      "bytes": 7219,
+      "sha256": "74b80e779d137011d209808211acf671b9bb50ce71cb840c88a88f3969fcad54",
+      "source": "docs/specs/002-hax-postgresql-handover/contracts/api.md",
+      "source_sha256": "39e23495f6a00478883e4bceb7b163f28fbc554bbf0eb979125566c7712b6c48"
     },
     {
       "path": "03_BACKEND/HANDOVER.md",
       "bytes": 69204,
       "sha256": "071c867f34d5ccdbfad279331040f225430c77972cda86fed6f86f5a6e1cd9d4",
-      "source": "specs/002-hax-postgresql-handover/HANDOVER.md",
+      "source": "docs/specs/002-hax-postgresql-handover/HANDOVER.md",
       "source_sha256": "f44dce8f72474379bbefa7533755cd06168d365cb913343c62d73de6114f7532"
     },
     {
       "path": "03_BACKEND/plan.md",
-      "bytes": 4802,
-      "sha256": "61c2b7d408d906d1a98ca14b98574265062a5ee8ad78c22c39d6721c09d7d4aa",
-      "source": "specs/002-hax-postgresql-handover/plan.md",
-      "source_sha256": "13187034c5054e6888d087836fbe5b9d54e2fa54b2fc13b95192eee4b0076f3e"
+      "bytes": 4807,
+      "sha256": "5b7cf2b2e71a713e6f054080747ac12a0d9df9a47eea79e9d7c5729a6be7a7ff",
+      "source": "docs/specs/002-hax-postgresql-handover/plan.md",
+      "source_sha256": "ae9ce2f0ce3288a79d2c6a329c643f346e49c0cc7da020c9148e65073a499d9f"
     },
     {
       "path": "03_BACKEND/research.md",
       "bytes": 3630,
       "sha256": "291a4c7703b67fc8ef33c8092c14ea7900728f8bd312288a3ea9b233f8f4687b",
-      "source": "specs/002-hax-postgresql-handover/research.md",
+      "source": "docs/specs/002-hax-postgresql-handover/research.md",
       "source_sha256": "e6e53c244364c6acfa45cd8fdf3c35de83f8739d5d35bb38cdbd9137b1e91557"
     },
     {
       "path": "03_BACKEND/spec.md",
       "bytes": 9245,
       "sha256": "4af3b8da6b76342528e14a5b77dbacec6bbfda14f28b43d8dd76bb0b19c34a61",
-      "source": "specs/002-hax-postgresql-handover/spec.md",
+      "source": "docs/specs/002-hax-postgresql-handover/spec.md",
       "source_sha256": "be9e473e5109e40160ca53f9fa711f4a19457091b328411977d6bb6780816684"
     },
     {
       "path": "03_BACKEND/tasks.md",
-      "bytes": 18261,
-      "sha256": "f0cf06c88e8ebeb37fae4c0c139553d4467ed91e3a52ca1802b0f9cc2c53d82d",
-      "source": "specs/002-hax-postgresql-handover/tasks.md",
-      "source_sha256": "2f2ce3f55803326fb4d358135d123a1bec366417daa97121af5ef427d89eca8f"
+      "bytes": 18159,
+      "sha256": "94254dddb3a3b55225f3d7030b38f2d630fbc553862ad611e5691fc54caf91f1",
+      "source": "docs/specs/002-hax-postgresql-handover/tasks.md",
+      "source_sha256": "fecdaefe755a7e414772921b10c409ebbf5dc81102db0c55bd3f1cb8ef4e6288"
     },
     {
       "path": "04_POSTGRESQL/001_schema.sql",
-      "bytes": 14925,
-      "sha256": "47c0fead87b143868825523c7f6f43bc2f70cc663374e4447e3447c7917cdad4",
-      "source": "specs/002-hax-postgresql-handover/database/001_schema.sql",
-      "source_sha256": "47c0fead87b143868825523c7f6f43bc2f70cc663374e4447e3447c7917cdad4"
+      "bytes": 14667,
+      "sha256": "5dd3e817d7fcd10a1a48ae8ee8bfb1a0e4b55157df383837ed4ec9f0825331ad",
+      "source": "docs/specs/002-hax-postgresql-handover/database/001_schema.sql",
+      "source_sha256": "5dd3e817d7fcd10a1a48ae8ee8bfb1a0e4b55157df383837ed4ec9f0825331ad"
     },
     {
       "path": "04_POSTGRESQL/002_seed.sql",
-      "bytes": 13596,
-      "sha256": "c1beb87272412e4e55e0ea8ec4e47070b4636c3963a5651a4b8a2278be35688a",
-      "source": "specs/002-hax-postgresql-handover/database/002_seed.sql",
-      "source_sha256": "c1beb87272412e4e55e0ea8ec4e47070b4636c3963a5651a4b8a2278be35688a"
+      "bytes": 13518,
+      "sha256": "50cb165e42facc5b341562441d0a580c6d113f3f122bf6666b1dd1e3038e158d",
+      "source": "docs/specs/002-hax-postgresql-handover/database/002_seed.sql",
+      "source_sha256": "50cb165e42facc5b341562441d0a580c6d113f3f122bf6666b1dd1e3038e158d"
     },
     {
       "path": "04_POSTGRESQL/003_assertions.sql",
-      "bytes": 4485,
-      "sha256": "d4962e6b191bbe5f5da6ea08a95166d9fdeba27c67b068dbd08e710a1a38a200",
-      "source": "specs/002-hax-postgresql-handover/database/003_assertions.sql",
-      "source_sha256": "d4962e6b191bbe5f5da6ea08a95166d9fdeba27c67b068dbd08e710a1a38a200"
+      "bytes": 4406,
+      "sha256": "3e27b8900508d9e9ca082ddb57f624773f63409894169d39fc32c0d520b232d1",
+      "source": "docs/specs/002-hax-postgresql-handover/database/003_assertions.sql",
+      "source_sha256": "3e27b8900508d9e9ca082ddb57f624773f63409894169d39fc32c0d520b232d1"
     },
     {
       "path": "04_POSTGRESQL/00_HUONG_DAN_POSTGRESQL.md",
@@ -134,17 +134,17 @@
     },
     {
       "path": "04_POSTGRESQL/data-model.md",
-      "bytes": 7416,
-      "sha256": "4b26189935ea22167552a8fd008d72b276c45d6e3e4bf1fe94a4ea9ded87c125",
-      "source": "specs/002-hax-postgresql-handover/data-model.md",
+      "bytes": 7377,
+      "sha256": "bfbd267f7606ac3fd5c679ff2c4c1afa30be121e5f676ff01bf61f013264568b",
+      "source": "docs/specs/002-hax-postgresql-handover/data-model.md",
       "source_sha256": "43ca6a68d4a795e4a433daf5c12909810f38bcda81284e4179626309e7f48678"
     },
     {
       "path": "04_POSTGRESQL/fixture-manifest.json",
       "bytes": 540,
-      "sha256": "2b449c64bb49264778a1be5c410421e844c24b0cc58edfebc9e59072a82b36bf",
-      "source": "specs/002-hax-postgresql-handover/database/fixture-manifest.json",
-      "source_sha256": "2b449c64bb49264778a1be5c410421e844c24b0cc58edfebc9e59072a82b36bf"
+      "sha256": "f86e2d3626a35811fd89d28e2e31004781c85e9863b0d1bb5ba7de1cfe9a14ad",
+      "source": "docs/specs/002-hax-postgresql-handover/database/fixture-manifest.json",
+      "source_sha256": "f86e2d3626a35811fd89d28e2e31004781c85e9863b0d1bb5ba7de1cfe9a14ad"
     },
     {
       "path": "05_CACH_CHAY/00_CHAY_TU_GOI.md",
@@ -155,15 +155,15 @@
     },
     {
       "path": "05_CACH_CHAY/quickstart.md",
-      "bytes": 3971,
-      "sha256": "3272e302867f08a4ad54ba71fdd95671b3d184bf0977ae4de50b235b6e6aee34",
-      "source": "specs/002-hax-postgresql-handover/quickstart.md",
-      "source_sha256": "c14006adc30e601edafcc2ea890f3d98ef6c5b1fae81a07a431b5b7c9be58e50"
+      "bytes": 3933,
+      "sha256": "2dbc44bf5bed0d84ba2072ea614ca62752e0367796958ecd979baa9ae774369c",
+      "source": "docs/specs/002-hax-postgresql-handover/quickstart.md",
+      "source_sha256": "835b1359913f238155266dd540a194c49573905682711592ccefd63e3c7fde47"
     },
     {
       "path": "06_KIEM_TRA/KET_QUA_KIEM_TRA_BAN_MOI.md",
-      "bytes": 5917,
-      "sha256": "07bf780b20ad1ffccc2cfd51cdcc8aa2edf370cfd52f18a7d3ca9ae1c7b52764",
+      "bytes": 5862,
+      "sha256": "3b42201ae8e2facc1372f9fb284cba446e6a78e0d4911e7ac38957d67e29d855",
       "source": "docs/specs/v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md",
       "source_sha256": "beefe3681508041f9481ef6b6b5ac63bfb1beb143f2a2e478107748d37f131da"
     },
@@ -176,71 +176,71 @@
     },
     {
       "path": "06_KIEM_TRA/prototype-audit.md",
-      "bytes": 10413,
-      "sha256": "2c39c12f8c41387a7f950374eb308fbb30abed324582c8b0930470c6aca5b8b1",
-      "source": "specs/002-hax-postgresql-handover/prototype-audit.md",
-      "source_sha256": "771c8ea5496633b7e11dc21054eb513ddd6898e7c721aeff7181d55c16f51e9b"
+      "bytes": 10320,
+      "sha256": "5bd3a7fca6c5626ef25dca019567c24b7835378ed1f80366f2de31a89be05a3d",
+      "source": "docs/specs/002-hax-postgresql-handover/prototype-audit.md",
+      "source_sha256": "fee676de4e0e60e7e95a068d2cf1b181828dbcaaa3be044c36f834c0177d325a"
     },
     {
       "path": "06_KIEM_TRA/review-inventory.md",
-      "bytes": 3966,
-      "sha256": "be904cf005fae5f32089c88e5f66ebf8cb65b78ec022d74145a6645b72565758",
-      "source": "specs/002-hax-postgresql-handover/review-inventory.md",
-      "source_sha256": "baa91c81dc3c04307b26b25313e7b6c2dd705e5a609e0aa3c2213cee35eac65f"
+      "bytes": 3936,
+      "sha256": "02e29508464dd13559f53fd480eefa86311963e2d2ec2078518066fac932863e",
+      "source": "docs/specs/002-hax-postgresql-handover/review-inventory.md",
+      "source_sha256": "7b764aa90155f9b758da10497302053cbcbf48b9b5123cda8193a93a096a3920"
     },
     {
       "path": "06_KIEM_TRA/scripts/check_workbench.cjs",
-      "bytes": 8305,
-      "sha256": "1d9eef07992384befeff62d3fac0c4e86bf9497997c7195c441fda41d51a00af",
+      "bytes": 8201,
+      "sha256": "67e02b279e8a486ace0a2d16d65d6d5b41e96f693c891d0bdb43506c5dc76d5a",
       "source": "scripts/check_workbench.cjs",
-      "source_sha256": "1d42142ab15cba8a5dba8ad319f72114878cfe51863a4d16e933417a09aac3cc"
+      "source_sha256": "b611382c4ed926c311eb9e942351df9a466cc681926bea6494e22095019ef227"
     },
     {
       "path": "06_KIEM_TRA/scripts/check_workbench_demo.cjs",
-      "bytes": 1771,
-      "sha256": "36bd887be63036c04dda1fe4879286aab1a9835cfd88d9f7855ee79262d01825",
+      "bytes": 1741,
+      "sha256": "df43e7191b3b4305e23fd1de494cf0de19d442901297f984d20e5d1cc024634d",
       "source": "scripts/check_workbench_demo.cjs",
-      "source_sha256": "3312808f34c0e9a7e9c829b8ba63e3a4b97f4475154860e9655ddcbdaf247236"
+      "source_sha256": "38c7252b6c00fd97b60c875d329089405dae0459cdcd73ceb3f1fdc72c5dff1c"
     },
     {
       "path": "06_KIEM_TRA/validation.md",
-      "bytes": 5711,
-      "sha256": "f81d4de5922128e013affd8346c4f262d01abe30457f711c9a27a197b73f9021",
-      "source": "specs/002-hax-postgresql-handover/validation.md",
-      "source_sha256": "71858202a14c0b225e8b13a05a7ffb948b5a385a728cd269d067f1bb61887b5f"
+      "bytes": 5673,
+      "sha256": "cf4c03f99d9c5964b6ac3f9afef565bb2f8525a262e21695392705d06bf1e1e0",
+      "source": "docs/specs/002-hax-postgresql-handover/validation.md",
+      "source_sha256": "97d8bb28766b63f454b51770d9f9be8c0f43d6fb3308b63696854ca2aafab532"
     },
     {
       "path": "07_TAI_LIEU_THAM_CHIEU/.specify/memory/constitution.md",
-      "bytes": 1250,
-      "sha256": "39344b43f08fe9e834200db8bded5a20eaa923b36c1e26caafd9619a5a1326df",
+      "bytes": 1240,
+      "sha256": "00acf13de5ad2a5f12e3265b8ea68d9a456971649961ee859d0dc32503e4b0d2",
       "source": ".specify/memory/constitution.md",
       "source_sha256": "312f7e4b8077fa8ce7bdd2aa60d2b5ac2c2698173b29c801ef531ab1b1e8d9a5"
     },
     {
       "path": "07_TAI_LIEU_THAM_CHIEU/CONTRIBUTING.md",
       "bytes": 1726,
-      "sha256": "d19ae5cc6db650ced14f0bd9e50d0a0049d9e58c01760c26dea8254a7e7f86ad",
+      "sha256": "1f17ec2f79782aecf1d09fc4f0455fc1b63043f7c8e10fa8b26671cd46597ac9",
       "source": "CONTRIBUTING.md",
-      "source_sha256": "398384accdf90f1618a8e0c9cdcb0546ef3ca757ed93346b1a2c484ee5686596"
+      "source_sha256": "823a95fedb2a5b5d9adfe51c6840b1004a7a3a1e8c81ed4c1794f1307dc2ded5"
     },
     {
       "path": "07_TAI_LIEU_THAM_CHIEU/docs/CONFIGURATION.md",
-      "bytes": 1511,
-      "sha256": "026e871bb21265bb37f70a9effdcade8203db718094251280262e2e96f900646",
+      "bytes": 1497,
+      "sha256": "fd78b870df32e7ed5eb6c3c7bc4cb9ceb21f7ca5760ef9cb115cf1fb1c3bd9c3",
       "source": "docs/CONFIGURATION.md",
       "source_sha256": "d07f487887898423f2d5cdb91d42ea36859dea436751980008c4d3292f63dc0f"
     },
     {
       "path": "07_TAI_LIEU_THAM_CHIEU/docs/DATASETS.md",
-      "bytes": 5331,
-      "sha256": "f5db01635cafa2a302b87b55fa6157919dc4c606d852bd2359d7f1600b262385",
+      "bytes": 5306,
+      "sha256": "09303dc784b02852f75a5f34cdd5b1175e11e95804e4b188ed5cf3a15410215e",
       "source": "docs/DATASETS.md",
-      "source_sha256": "38821869465e0b3544a982cadeb6e43f1fba5fcd1f0910caa11bf7ae2b8135d8"
+      "source_sha256": "4477c47e81e97cde0b0610be22e70fffc26e29064bb64df9f39873083ec0b49f"
     },
     {
       "path": "07_TAI_LIEU_THAM_CHIEU/docs/DEVELOPMENT.md",
-      "bytes": 4730,
-      "sha256": "154c693acfc29c0f564c02a546511252ed3337758f428ee6fc44d763df97b011",
+      "bytes": 4698,
+      "sha256": "b6b90275c017d084b5248bd8d71c3f49f4a3fb52b4affbaf59e629d3c73cdffa",
       "source": "docs/DEVELOPMENT.md",
       "source_sha256": "f72584e6abea1add432b18501db00985973c13b924ace6d643e800f5d2ea8a8c"
     },
@@ -259,261 +259,268 @@
       "source_sha256": "2fde5611a6e74ab6b92195a4d24793b1e30783edd18d21d5f927f2a806f5e746"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx",
+      "path": "07_TAI_LIEU_THAM_CHIEU/frontend/src/features/admin/README.md",
+      "bytes": 585,
+      "sha256": "3a61a524c3e1dade01a69df7ed297df173721fef4f23651215e8a111648b60fd",
+      "source": "frontend/src/features/admin/README.md",
+      "source_sha256": "3bb06440aeaf5efd42bf44a5e842083d6fcc21125d827eafcd518550c72977c8"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/frontend/src/features/assessment/README.md",
+      "bytes": 575,
+      "sha256": "43a231443337e57c6f22ccd3459e9006199feebac23af58d616589c5d657ca60",
+      "source": "frontend/src/features/assessment/README.md",
+      "source_sha256": "0bb48fd4adaff5f1a5967dea3a7909f51cd4f0e013a2d996ce2dff0f5643da5f"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/frontend/src/features/verification/README.md",
+      "bytes": 594,
+      "sha256": "979ad351127b132107b45f84cd683946d5d8b7f49685b9492c5f1091a62f85eb",
+      "source": "frontend/src/features/verification/README.md",
+      "source_sha256": "3a7187f54a754f89f2e1d5018a4e4e3f77f07a0575f29f57362bd7bfe5973bea"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/README.md",
+      "bytes": 9285,
+      "sha256": "61d7098f252f7b83a949ed6483ce64d732a577f4514927177ac93a90f6102201",
+      "source": "README.md",
+      "source_sha256": "e9859863e65e16eccadd30abae6a9eca0eec4de84ee15d3d8352ae18644713c3"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/agents/README.md",
+      "bytes": 708,
+      "sha256": "d85a8f584758681587bf668497abc6cbac4e94cefc39e569fa6aa240c40086d3",
+      "source": "src/phisinglenai/agents/README.md",
+      "source_sha256": "c793aea477fed1a171c96f01dbd4d32b22482f021b14b25f3dcaa6df9ca5229a"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/api/README.md",
+      "bytes": 672,
+      "sha256": "0f92ba5119037fff032d648c5825f025a15e848cf753a11c7de5a332818792b8",
+      "source": "src/phisinglenai/api/README.md",
+      "source_sha256": "bf9da65952d14852f02eb6e6ede615ca32a0816397563790d8220d91f95ff8e9"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/assessment/README.md",
+      "bytes": 666,
+      "sha256": "9b5e3d6805d30ed3809c6789d56e9748dde46af23370d2573d1d4d6b30f11c1f",
+      "source": "src/phisinglenai/assessment/README.md",
+      "source_sha256": "6c46d6438906aec55e2ce2ffb63a9a97dfaaea7452e426e2d99b5be405b993ca"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/evidence/README.md",
+      "bytes": 674,
+      "sha256": "131a9a3f5c04153f2df778a6cb4d18ec6a478d4ba40e523ea31dd749e2484ae7",
+      "source": "src/phisinglenai/evidence/README.md",
+      "source_sha256": "0d4d210626298744150095d9fb8b6bc6e8e06241d34ec402f996315271e835fd"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/features/README.md",
+      "bytes": 669,
+      "sha256": "c926bb2cefaeab39571a534c419fb1a6d80cfe2df2ed73c75fed7ccc8b9263d1",
+      "source": "src/phisinglenai/features/README.md",
+      "source_sha256": "61df87bfb534dcfbcd48beed19c3b0ed8c3dee5c52d446102e3be0a59ec87b62"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/feedback/README.md",
+      "bytes": 722,
+      "sha256": "9d7ff851fae6a03b96c31c6e4d971132c0daa52ec9a20df1416149058c6d65ed",
+      "source": "src/phisinglenai/feedback/README.md",
+      "source_sha256": "697f357138388b965c0e1c87b7cab338dfff9ce4c6315028c98b450c7b40354d"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/inference/README.md",
+      "bytes": 690,
+      "sha256": "2c098692ae3c160ba76bcb6ea28e32d448827e7d4ae8fde89fb85349251fb233",
+      "source": "src/phisinglenai/inference/README.md",
+      "source_sha256": "0bd6b7fe7b979c945c7c108279570ac59a5ab04fceac08ebdb0032e1897596da"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/knowledge/README.md",
+      "bytes": 694,
+      "sha256": "f7f67e0a28112e5d70963c85bb1c1dcfa429c8327d792882496d1f27188199af",
+      "source": "src/phisinglenai/knowledge/README.md",
+      "source_sha256": "f43e83d5c331f8c94a5bf14c6b283327da813d4f4cdd22200d8af43c8278fc63"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/observability/README.md",
+      "bytes": 695,
+      "sha256": "2cf1713d739d1a4c807843b3ead78f8e90e29aa3b6f7726319a0fd49d00d046d",
+      "source": "src/phisinglenai/observability/README.md",
+      "source_sha256": "34ccafb0651bb8bc1f0c92332d58d2ec4cbef39e37e5b31340223f98aead21ee"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/orchestrator/README.md",
+      "bytes": 683,
+      "sha256": "f6b56f784dbe86a825a45526cd141a1243f11ecf3b5bdedaf3d9681f3a9b06db",
+      "source": "src/phisinglenai/orchestrator/README.md",
+      "source_sha256": "4df133e539e647327e8d5904b9a79fb0419f548c2dab482e504034ebdf9d8b39"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/snapshots/README.md",
+      "bytes": 681,
+      "sha256": "8e67d1f6d9c1e0562ef8a334a82549d2dc04cd638d9c45698196b3947e6b4124",
+      "source": "src/phisinglenai/snapshots/README.md",
+      "source_sha256": "0183c5a5639b140d8e9b78ff77382928e32ccaeea25f111c1c5479211c23b917"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/verification/README.md",
+      "bytes": 703,
+      "sha256": "6e34fa3699754f4f8aa8d0967d3c5aaf4bfc5907a44184576833bb9d91e836be",
+      "source": "src/phisinglenai/verification/README.md",
+      "source_sha256": "2329510813580851a16868dc94d4196c814ac719391a4bb066b745e209858196"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/001-phishing-assessment/checklists/requirements.md",
+      "bytes": 732,
+      "sha256": "d73cfa3b368f403dea06594918fce42238d42d781d67c56fa6cb2a7520a3a6ba",
+      "source": "docs/specs/001-phishing-assessment/checklists/requirements.md",
+      "source_sha256": "306fda7d6a94adbc625cbb1f2b25a5043bd827c5b9c2177cf287944e3a2b341f"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/001-phishing-assessment/contracts/README.md",
+      "bytes": 1008,
+      "sha256": "c144e4f6be1789028a4db01f9fb74f5bb9cdf3cdf345b1d07d83ee7ab762c1f6",
+      "source": "docs/specs/001-phishing-assessment/contracts/README.md",
+      "source_sha256": "4b59e5b1e16d4bdb346b8e58fbac35f0089ccbac8857f43056af736ba22053ae"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/001-phishing-assessment/data-model.md",
+      "bytes": 1569,
+      "sha256": "257123d273d9365d7bb28e0d7f00eb3cd1866f18e15f7e4b3032df38f1ec56ab",
+      "source": "docs/specs/001-phishing-assessment/data-model.md",
+      "source_sha256": "afd38c97bbc31995d46e2000616ae7aaf44fdafefdfc753aaed994ce22caffc6"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/001-phishing-assessment/plan.md",
+      "bytes": 2052,
+      "sha256": "8dea922218af27bfb085c331b9fd06f1265fa6f2bde18a6d9e83ea893fbe6bee",
+      "source": "docs/specs/001-phishing-assessment/plan.md",
+      "source_sha256": "e7826a77e0cfec80617bd513609b80eafc0dc5dfa2ded34cd4d373beb0a0b8a0"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/001-phishing-assessment/quickstart.md",
+      "bytes": 1004,
+      "sha256": "1b5d1cf6838441b45eb8d887dfbbb9dd9f4844931f7b3713572688da933bb8a1",
+      "source": "docs/specs/001-phishing-assessment/quickstart.md",
+      "source_sha256": "b56db76271eec70525256de2113eb167d314ad026a792ced2c074c1eff4bd98d"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/001-phishing-assessment/research.md",
+      "bytes": 4970,
+      "sha256": "03b174d6fc70c37c6d069996c6e0fc7f2abae41f09650661559f360f3729faf8",
+      "source": "docs/specs/001-phishing-assessment/research.md",
+      "source_sha256": "f9573a56542828ee6bdb24f859c288e347a2a90760dd25109bcef09fbb981f1f"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/001-phishing-assessment/spec.md",
+      "bytes": 4613,
+      "sha256": "abed8cf9710b4572cf88c9bd362ec9a86477ade1157643e04b1065681299ebe4",
+      "source": "docs/specs/001-phishing-assessment/spec.md",
+      "source_sha256": "a06cda95f3cdee23ac33689cb52b0b100bb6a6de83da4bcba5133e0626c8c9bf"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/001-phishing-assessment/tasks.md",
+      "bytes": 4456,
+      "sha256": "a64e44e23ce894eacc9f31d865f32ca297c2ac5b3f06358cbfd049ef47480b4f",
+      "source": "docs/specs/001-phishing-assessment/tasks.md",
+      "source_sha256": "a49575192579dfdbe3e36abb63c6bf55c7fa93b41ff5ee3068b7ff190e9481bb"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/README.md",
+      "bytes": 2106,
+      "sha256": "39598645ea223fad57218d5f4610d5ff418178be74af510313eea0af36b196ea",
+      "source": "docs/specs/README.md",
+      "source_sha256": "b4ce33b90533cf1d45471ea6eb4fe59a316a77b69dbde094831865af8e05061a"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx",
       "bytes": 47786,
       "sha256": "99935fcee2f1b8cd4e12c42701b5c2e6535e8b0c46e858da7f444f5402a71702",
       "source": "docs/specs/v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx",
       "source_sha256": "99935fcee2f1b8cd4e12c42701b5c2e6535e8b0c46e858da7f444f5402a71702"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx",
       "bytes": 47335,
       "sha256": "8f1b4d1bea1016843c4678cf7cfcaf73ab37612899e03caad0a5d01fbf377c6e",
       "source": "docs/specs/v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx",
       "source_sha256": "8f1b4d1bea1016843c4678cf7cfcaf73ab37612899e03caad0a5d01fbf377c6e"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/ENG02_03_Core_Features_and_Protocol_v4.1.docx",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/ENG02_03_Core_Features_and_Protocol_v4.1.docx",
       "bytes": 50248,
       "sha256": "ab92c0a8947ed2682a40de34d09ec0f5b4866e2f494e79b6b34e399b92e2b62d",
       "source": "docs/specs/v4.1/ENG02_03_Core_Features_and_Protocol_v4.1.docx",
       "source_sha256": "ab92c0a8947ed2682a40de34d09ec0f5b4866e2f494e79b6b34e399b92e2b62d"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/ENG02_04_Architecture_Explorer_v4.1.html",
-      "bytes": 50535,
-      "sha256": "d4a4af46fc93eb4313178db1f08868b9f977a70a927472b6f4f69154b6ad9001",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/ENG02_04_Architecture_Explorer_v4.1.html",
+      "bytes": 50441,
+      "sha256": "edf7e1c06ab8dbbba6d815adc5e5079924c31de55b1ae97347d452025d0b0582",
       "source": "docs/specs/v4.1/ENG02_04_Architecture_Explorer_v4.1.html",
-      "source_sha256": "d4a4af46fc93eb4313178db1f08868b9f977a70a927472b6f4f69154b6ad9001"
+      "source_sha256": "edf7e1c06ab8dbbba6d815adc5e5079924c31de55b1ae97347d452025d0b0582"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/ENG02_04_Architecture_v4.1.html",
-      "bytes": 28171,
-      "sha256": "44c8985e7e73a9e477e176a9619baa859856eebd4654621b2b5e57110288c540",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/ENG02_04_Architecture_v4.1.html",
+      "bytes": 28163,
+      "sha256": "bb5d903508578034318ee06c4e152dda4eed7789c32959136240dcb9a944d839",
       "source": "docs/specs/v4.1/ENG02_04_Architecture_v4.1.html",
-      "source_sha256": "44c8985e7e73a9e477e176a9619baa859856eebd4654621b2b5e57110288c540"
+      "source_sha256": "bb5d903508578034318ee06c4e152dda4eed7789c32959136240dcb9a944d839"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/ENG02_05_UI_Workflow_v4.1.html",
-      "bytes": 28536,
-      "sha256": "49ab6c4db2d5c12cea265ea8c9a6488b571f749605045e92e6f86520d0be909a",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/ENG02_05_UI_Workflow_v4.1.html",
+      "bytes": 28496,
+      "sha256": "9de84b6e8f73dc2cdb343bffe12c008229259282901d4d869bbfd65d0c0c7e82",
       "source": "docs/specs/v4.1/ENG02_05_UI_Workflow_v4.1.html",
-      "source_sha256": "49ab6c4db2d5c12cea265ea8c9a6488b571f749605045e92e6f86520d0be909a"
+      "source_sha256": "9de84b6e8f73dc2cdb343bffe12c008229259282901d4d869bbfd65d0c0c7e82"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/ENG02_OpenAPI_v4.1.json",
-      "bytes": 36279,
-      "sha256": "aea661e66a9c3a024619fadfee8d0412ee811d2743d712f814c8f77bf6de00e8",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/ENG02_OpenAPI_v4.1.json",
+      "bytes": 34798,
+      "sha256": "724fd2b31b6b5f3e947588b42ade09dd4499fdbcd495ac4d4171992f4566ba4c",
       "source": "docs/specs/v4.1/ENG02_OpenAPI_v4.1.json",
       "source_sha256": "aea661e66a9c3a024619fadfee8d0412ee811d2743d712f814c8f77bf6de00e8"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx",
       "bytes": 49998,
       "sha256": "a89cde74f36a2a4fcbd1f4e1e12bcf0929247255762c10b2e94c630b8c2319da",
       "source": "docs/specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx",
       "source_sha256": "a89cde74f36a2a4fcbd1f4e1e12bcf0929247255762c10b2e94c630b8c2319da"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/ml/ENG02_07_XAI_and_Evidence_v4.1.docx",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/ml/ENG02_07_XAI_and_Evidence_v4.1.docx",
       "bytes": 47265,
       "sha256": "90a664de758bfc1e1653b8ba9ec09d930868400890437fb576ce371b450adc17",
       "source": "docs/specs/v4.1/ml/ENG02_07_XAI_and_Evidence_v4.1.docx",
       "source_sha256": "90a664de758bfc1e1653b8ba9ec09d930868400890437fb576ce371b450adc17"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx",
       "bytes": 47556,
       "sha256": "f273ab74cc3e263195455a02ac9e1f1cb6e464b46c62543a9000632703604baf",
       "source": "docs/specs/v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx",
       "source_sha256": "f273ab74cc3e263195455a02ac9e1f1cb6e464b46c62543a9000632703604baf"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx",
       "bytes": 47404,
       "sha256": "4c8c8ea793adc97664ba4b2cb95c0ac596aa0a75e1fc3c8f258274b73acdcaef",
       "source": "docs/specs/v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx",
       "source_sha256": "4c8c8ea793adc97664ba4b2cb95c0ac596aa0a75e1fc3c8f258274b73acdcaef"
     },
     {
-      "path": "07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/README.md",
-      "bytes": 5583,
-      "sha256": "0ab87079e275999c574a2bb498563174633ff68a0499877ec3f0339d03fa0eaf",
+      "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/README.md",
+      "bytes": 5526,
+      "sha256": "4bf2cc546773beaae74c5bdbe01af950e71b76d79ee7230d4005d253f35ae0a0",
       "source": "docs/specs/v4.1/README.md",
-      "source_sha256": "f30861df23efe63b1584791aa27c70e40f60358c7e3bb1c20fb80437c92772f8"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/frontend/src/features/admin/README.md",
-      "bytes": 583,
-      "sha256": "117b25d4e8899284fdf77b64f29e55a825d56989df89c68c7f14065928de40c6",
-      "source": "frontend/src/features/admin/README.md",
-      "source_sha256": "d76791d80bc89517973a9219bebeaab7ce966fc249d4ab8debe9439b0b66557a"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/frontend/src/features/assessment/README.md",
-      "bytes": 573,
-      "sha256": "4148abe5b5acec80a43e1a139fb31bb1cb478a2eddf55c6ea2f922e8db668bee",
-      "source": "frontend/src/features/assessment/README.md",
-      "source_sha256": "b787afbcf6a818037cc971b3d45af957e325c9e4bb170017603638c3d10202ab"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/frontend/src/features/verification/README.md",
-      "bytes": 592,
-      "sha256": "a15b74b1535172b4f3e0b463db26135d228444317310f793fd6f0a7b1baa8fd6",
-      "source": "frontend/src/features/verification/README.md",
-      "source_sha256": "1453f5e290e45a6273876db7cc5e0651fd3ee3adf6df172bbf6c9332f3aeed07"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/README.md",
-      "bytes": 4410,
-      "sha256": "64ea6157573a29807b10077b4fa665d382af0b681c4c8ac8c17936ecf76da811",
-      "source": "README.md",
-      "source_sha256": "810f516c42b879b2456758cbbe45fb4ec313b476a2f7ab7399b45fc8c3a99bb9"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/specs/001-phishing-assessment/checklists/requirements.md",
-      "bytes": 739,
-      "sha256": "70b126243773c6ea0f901e7c3135c8e387ea907b95b35bd6131798cf92845ac8",
-      "source": "specs/001-phishing-assessment/checklists/requirements.md",
-      "source_sha256": "306fda7d6a94adbc625cbb1f2b25a5043bd827c5b9c2177cf287944e3a2b341f"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/specs/001-phishing-assessment/contracts/README.md",
-      "bytes": 1027,
-      "sha256": "a7ef27841b6391f122e2f3663f18393a4894b72f98d6bf63867f35bc28d0e4b5",
-      "source": "specs/001-phishing-assessment/contracts/README.md",
-      "source_sha256": "6721fe4beac47605c077bfa59d359e06b0c697bac1c4f9ed00e18d8b73d0e5ab"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/specs/001-phishing-assessment/data-model.md",
-      "bytes": 1581,
-      "sha256": "80aa02b42cd853dba59a4be58af9737d37a24b86f0276ff96bd6d343b2932a46",
-      "source": "specs/001-phishing-assessment/data-model.md",
-      "source_sha256": "afd38c97bbc31995d46e2000616ae7aaf44fdafefdfc753aaed994ce22caffc6"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/specs/001-phishing-assessment/plan.md",
-      "bytes": 2070,
-      "sha256": "c1c7db257e87438d453c86681d4d6bb6845f2c0f55c3b75538ce232d2b3d5a01",
-      "source": "specs/001-phishing-assessment/plan.md",
-      "source_sha256": "c22a90e1278cb36c71f438072185424a58acd434804c37a636a0d75e98c025b8"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/specs/001-phishing-assessment/quickstart.md",
-      "bytes": 1024,
-      "sha256": "71953503aaac4d61b2f32889be5f91caaaec4e538718d829a26e72f8204b8486",
-      "source": "specs/001-phishing-assessment/quickstart.md",
-      "source_sha256": "1b97dab237c1c66fb89877a1ec9ec5313b996833149ea1a0eb4f1d6d60ef6679"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/specs/001-phishing-assessment/research.md",
-      "bytes": 5107,
-      "sha256": "85b83ff4895914e181d5bd005a88cd96cc81595f845a794a4ee2b7a72a78e0b5",
-      "source": "specs/001-phishing-assessment/research.md",
-      "source_sha256": "a3aebd68dc799dae476b945dda2156e40567dd9340bf7a05aead762b5aeee62e"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/specs/001-phishing-assessment/spec.md",
-      "bytes": 4646,
-      "sha256": "256248ca389063e000508bb84913374d884161a74073b8379578a6d3ceaf2b24",
-      "source": "specs/001-phishing-assessment/spec.md",
-      "source_sha256": "318b72a7048b25c8dcb1b65bdbd4a2463438be66e42b641563e2ed9f71b9902d"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/specs/001-phishing-assessment/tasks.md",
-      "bytes": 4498,
-      "sha256": "e0977cca0dee0bc07843ae706253c88d078364c359b0f4a70c0b9e3d52cd6ef6",
-      "source": "specs/001-phishing-assessment/tasks.md",
-      "source_sha256": "a49575192579dfdbe3e36abb63c6bf55c7fa93b41ff5ee3068b7ff190e9481bb"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/agents/README.md",
-      "bytes": 710,
-      "sha256": "9d641066084fb0909ae390aac39e16e69e237dbfecca96baca1a658518cb3113",
-      "source": "src/phisinglenai/agents/README.md",
-      "source_sha256": "20b6cbb78e0dae2d9949dcdffd69a8510a46083a74c4ffe816592ced61d147d6"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/api/README.md",
-      "bytes": 674,
-      "sha256": "8567737f43efa4f670bbf1629ad0ed9f8b51c3e5ec5643f28262f6db2c6c4956",
-      "source": "src/phisinglenai/api/README.md",
-      "source_sha256": "952dd150dba97a409a15fd7752370cd1e2c820dbaa72a8c8f42eec8bbaa3bd1f"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/assessment/README.md",
-      "bytes": 668,
-      "sha256": "a49d90a08b12fa072691dc55a9758653e302a7654c1314d51b0990c2ceb5acbd",
-      "source": "src/phisinglenai/assessment/README.md",
-      "source_sha256": "a6f1da947360bd63e1610e4afa2a354562d3c9139ed6924aef213af29f3d9fef"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/evidence/README.md",
-      "bytes": 676,
-      "sha256": "5dce0ece5995d330174abf0c28a12c9ccebb4c0392dd02617d392b1751e91f54",
-      "source": "src/phisinglenai/evidence/README.md",
-      "source_sha256": "876c62a6996217994c0265fc5f6e0acd0a416bb1c5a50b8963c9acabab8ba1c7"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/features/README.md",
-      "bytes": 671,
-      "sha256": "a51ee246d426765c6b3405d027212efa81011672af47880c5b16dfd63574e327",
-      "source": "src/phisinglenai/features/README.md",
-      "source_sha256": "77f271a8122e4c84333b03496bac12140cd5fa4e07090e8b355a3772bf7dbb14"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/feedback/README.md",
-      "bytes": 724,
-      "sha256": "a4446374d95b877f80d2d10e85eef1cd186d75b0004c2e67f768102007cab44e",
-      "source": "src/phisinglenai/feedback/README.md",
-      "source_sha256": "65af76c9961c5fe306903320405f53f7139f82d15ba42f0616c4426f77c4aef5"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/inference/README.md",
-      "bytes": 692,
-      "sha256": "5437a46e0f1cdf750d05618091193a24d560b534c989ae79b8ce0c5713313e37",
-      "source": "src/phisinglenai/inference/README.md",
-      "source_sha256": "34661fa271bbd5bb45ace141c1ff7f316e46d14be37836b03442b42374e7c2b0"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/knowledge/README.md",
-      "bytes": 696,
-      "sha256": "f49182dbd513bbdd9169791704da6444498e486e5998212518e237fce80fc476",
-      "source": "src/phisinglenai/knowledge/README.md",
-      "source_sha256": "f636d36f6f32f929573875021e981c035b7267897b863213dd7aa95bf17db6f6"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/observability/README.md",
-      "bytes": 697,
-      "sha256": "38ad2fb472389adef3eef6d93d52785487e5f6c969bbe56f17e7e44e6400b05e",
-      "source": "src/phisinglenai/observability/README.md",
-      "source_sha256": "61b46f26a0f66752fede8df7581cf744d2be26eb98e0dc4d30ecaca65f64fa98"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/orchestrator/README.md",
-      "bytes": 685,
-      "sha256": "8b1a334fefe506b77687569e534e8e951ec6615b710b0f5622331aa34157052e",
-      "source": "src/phisinglenai/orchestrator/README.md",
-      "source_sha256": "9cd81ab63254b490bb5d83b813293949f28ee795279f71265b1658fd4843eaed"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/snapshots/README.md",
-      "bytes": 683,
-      "sha256": "7983a88b0b0486880668ebe08e40bcce682bd3636183f387ba9b32b19c244825",
-      "source": "src/phisinglenai/snapshots/README.md",
-      "source_sha256": "ef850a0d36438c10ecedb09904f7825b38fb2d108ab022ac33b99637f8ff3637"
-    },
-    {
-      "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/verification/README.md",
-      "bytes": 705,
-      "sha256": "99b00242e24fd265258f1311f4bf49564b1c785e9b6cc7cce537e804df368294",
-      "source": "src/phisinglenai/verification/README.md",
-      "source_sha256": "f86b0e4c8b927b75aacbff23d3716af71c6a9e3740361ca3ec2dc25e70da0395"
+      "source_sha256": "66c822c8bd0597079a00f817b65bf0621b5f4b1b0b794a502fb14cef46ec87ac"
     },
     {
       "path": "KIEM_TRA_GOI_BAN_GIAO.py",
-      "bytes": 2542,
-      "sha256": "0eb55b5e471cf21cfd6f118d3a10b37662837c42f7778de1fa3dfd56aa3112aa",
+      "bytes": 2621,
+      "sha256": "555e168677ba323c6a9dd1f5b42c22299a5fab0582fa41f7cc34014efb4ed9cc",
       "source": null,
       "note": "Guide authored for this package"
     },

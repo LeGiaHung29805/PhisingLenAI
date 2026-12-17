@@ -53,7 +53,7 @@ Không có vi phạm nguyên tắc cần miễn trừ. PASS thiết kế không 
 ## Project Structure
 
 ```text
-specs/002-hax-postgresql-handover/
+docs/specs/002-hax-postgresql-handover/
   HANDOVER.md, spec.md, plan.md, research.md, data-model.md
   tasks.md, quickstart.md, validation.md, review-inventory.md
   contracts/api.md

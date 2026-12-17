@@ -31,7 +31,7 @@ Chi tiết mọi vấn đề, U01–U11/A01–A12 và đủ 18 HAX: [prototype-a
 
 ## Đợt mở trình duyệt — 17/12/2026
 
-Đã phục vụ bản demo mới qua Vite tại `http://127.0.0.1:5173/ENG02_Workbench_Demo_2026-12-17.html` và mở được trên trình duyệt trong ứng dụng. Hạn chế file:// của lần trước không còn là tình trạng kiểm tra hiện tại của bản chạy web. Đã bấm thử sáu luồng mẫu, sửa/xác nhận/feedback, resume, duyệt/publish/revoke/MATCH, các menu/submenu admin, bộ lọc, scheduler mô phỏng, KB publish/rollback và các gate mô hình; không ghi nhận console error. Xem [biên bản dễ đọc](../../docs/specs/v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md) để biết đúng bước đã thử và giới hạn. Chưa thực hiện đánh giá người dùng/accessibility đầy đủ, backend thật hoặc concurrent workers.
+Đã phục vụ bản demo mới qua Vite tại `http://127.0.0.1:5173/ENG02_Workbench_Demo_2026-12-17.html` và mở được trên trình duyệt trong ứng dụng. Hạn chế file:// của lần trước không còn là tình trạng kiểm tra hiện tại của bản chạy web. Đã bấm thử sáu luồng mẫu, sửa/xác nhận/feedback, resume, duyệt/publish/revoke/MATCH, các menu/submenu admin, bộ lọc, scheduler mô phỏng, KB publish/rollback và các gate mô hình; không ghi nhận console error. Xem [biên bản dễ đọc](../v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md) để biết đúng bước đã thử và giới hạn. Chưa thực hiện đánh giá người dùng/accessibility đầy đủ, backend thật hoặc concurrent workers.
 
 Bản demo giữ nguyên hành vi gốc, chỉ thêm phần giới thiệu và đổi chữ hiển thị. Bộ lọc giữ original value dù label đổi; excerpt gắn data-verbatim để không bị thay nội dung trích dẫn. Regression bản gốc/bản demo và bài kiểm tra presentation đều qua. Xóa thật chỉ chạy trên dữ liệu trong VM, trên browser đã thử confirmation và cancel.
 

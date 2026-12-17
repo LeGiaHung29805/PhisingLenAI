@@ -8,4 +8,4 @@
 
 **Việc đầu tiên.** Xây event schema với fixture chứa token giả trong query và kiểm trace sau khi che.
 
-[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../specs/001-phishing-assessment/tasks.md)
+[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../THIET_KE_GOC/001-phishing-assessment/tasks.md)

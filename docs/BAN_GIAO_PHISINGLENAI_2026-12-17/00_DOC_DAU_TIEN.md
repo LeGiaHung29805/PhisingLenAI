@@ -33,7 +33,7 @@ P1/P2 trong lộ trình có nghĩa là **ưu tiên làm trước/làm sau**. Tro
 
 ## Mã nguồn nằm ở đâu?
 
-Gói này chứa tài liệu, bản thử và SQL; **không phải bản sao toàn bộ mã nguồn dự án**. Khi viết ứng dụng thật, dùng repository PhisingLenAI gốc. Nếu đang đọc gói ngay trong dự án, mã nguồn nằm ở thư mục cha: `../src/`, `../frontend/`, `../phisingml/`.
+Gói này chứa tài liệu, bản thử và SQL; **không phải bản sao toàn bộ mã nguồn dự án**. Khi viết ứng dụng thật, dùng repository PhisingLenAI gốc. Nếu đang đọc gói ngay trong dự án, mã nguồn nằm ở gốc dự án, phía trên hai cấp: `../../src/`, `../../frontend/`, `../../phisingml/`.
 
 Các đường dẫn mã như `src/phisinglenai/...` trong tài liệu đều tính từ **gốc dự án**, không tính từ thư mục tài liệu. Nếu gửi riêng gói này cho người kế nhiệm, cần gửi kèm repository hoặc quyền truy cập repository; không gửi `.env`, mật khẩu hay dữ liệu riêng.
 
@@ -42,3 +42,5 @@ Các đường dẫn mã như `src/phisinglenai/...` trong tài liệu đều t�
 Bộ này là bản chốt tại ngày bàn giao. Khi sửa dự án, sửa tài liệu gốc trước rồi tạo lại gói bằng `python scripts/build_handover_package.py` từ gốc dự án. Công cụ sẽ dừng nếu phát hiện bản bàn giao đã bị sửa riêng, để tránh ghi đè mất ghi chú của người tiếp nhận.
 
 Từ thư mục gói, chạy `python KIEM_TRA_GOI_BAN_GIAO.py` để kiểm file có đủ và nội dung có bị thay đổi so với bản chốt hay không. Danh sách nguồn và mã kiểm tra nằm trong [DANH_MUC_TEP.json](DANH_MUC_TEP.json).
+
+Đặc tả chính được gom tại [mục lục đặc tả nguồn](07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/README.md) của dự án. Các tài liệu trong gói này là bản chép để đọc và chạy độc lập; tra hướng dẫn chung khi cần sửa bản nguồn.

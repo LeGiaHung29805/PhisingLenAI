@@ -84,7 +84,7 @@ Kiểm các bất biến đã yêu cầu trong spec và ghi bằng chứng thậ
 
 - [ ] T038 Triển khai acceptance API/auth/owner/2-worker/revision/idempotency/LLM/rollback/revoke/TTL theo spec tại `tests/integration/test_handover.py`; kiểm PostgreSQL nhiều connection, provider fake đếm sends.
 - [ ] T039 Giữ `scripts/sync_workbench_dataset.cjs` không drift với Workbench; thực thi 26 scenario, HAX keyboard/mobile/screen-reader và kiểm coverage toàn endpoint trong `tests/api/test_handover_contract.py`, `reports/handover-acceptance.md`; ghi thiếu bằng chứng người thật.
-- [ ] T040 Chạy hướng dẫn `specs/002-hax-postgresql-handover/quickstart.md`, cập nhật `README.md`, `.env.example` và deployment/backup restore deletion ledger ở `docs/OPERATIONS.md`.
+- [ ] T040 Chạy hướng dẫn `docs/specs/002-hax-postgresql-handover/quickstart.md`, cập nhật `README.md`, `.env.example` và deployment/backup restore deletion ledger ở `docs/OPERATIONS.md`.
 
 ## Dependencies & execution order
 

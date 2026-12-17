@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
-const folder = path.join(root, 'specs/002-hax-postgresql-handover');
+const folder = path.join(root, 'docs/specs/002-hax-postgresql-handover');
 const hash = x => createHash('sha256').update(x).digest('hex');
 const quote = x => x == null ? 'NULL' : "'" + String(x).replaceAll("'", "''") + "'";
 const html = fs.readFileSync(path.join(root, 'docs/specs/v4.1/ENG02_Workbench_v4.1.html'), 'utf8');

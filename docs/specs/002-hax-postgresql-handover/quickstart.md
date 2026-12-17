@@ -26,9 +26,9 @@ Cần PostgreSQL 18, psql và quyền tạo database. Thiết lập credential q
 
 ```powershell
 createdb phisinglenai_handover
-psql -X -v ON_ERROR_STOP=1 -d phisinglenai_handover -f specs/002-hax-postgresql-handover/database/001_schema.sql
-psql -X -v ON_ERROR_STOP=1 -d phisinglenai_handover -f specs/002-hax-postgresql-handover/database/002_seed.sql
-psql -X -v ON_ERROR_STOP=1 -d phisinglenai_handover -f specs/002-hax-postgresql-handover/database/003_assertions.sql
+psql -X -v ON_ERROR_STOP=1 -d phisinglenai_handover -f docs/specs/002-hax-postgresql-handover/database/001_schema.sql
+psql -X -v ON_ERROR_STOP=1 -d phisinglenai_handover -f docs/specs/002-hax-postgresql-handover/database/002_seed.sql
+psql -X -v ON_ERROR_STOP=1 -d phisinglenai_handover -f docs/specs/002-hax-postgresql-handover/database/003_assertions.sql
 ```
 
 Kỳ vọng 32 bảng trong app+research; 6 samples, 42 annotation, 26 scenario. Assertions tạo operational rows trong transaction rồi ROLLBACK: xác nhận chặn sửa P1, xác suất ngoài miền, evidence sai snapshot, reservation trùng, claim gửi lần hai, tự duyệt; xóa assessment giữ budget. Assertions không triển khai hoặc kiểm API/auth/đa worker.

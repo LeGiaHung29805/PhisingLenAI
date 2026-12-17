@@ -90,4 +90,4 @@ Chọn “Vai tri thức” là **mô phỏng quy trình**, không phải đăng
 
 ## Bản trình bày và lần kiểm trên web
 
-Đã thêm [bản demo mới](../../docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html) cùng thư mục prototype cũ. Các ghi chú chưa kiểm browser ở trên thuộc lần rà trước. Đợt tiếp theo đã mở Vite trên trình duyệt và bấm các luồng chính; xem [kết quả](../../docs/specs/v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md). Không nâng kết luận HAX thành đạt 18/18 chỉ từ kiểm thử chức năng.
+Đã thêm [bản demo mới](../v4.1/ENG02_Workbench_Demo_2026-12-17.html) cùng thư mục prototype cũ. Các ghi chú chưa kiểm browser ở trên thuộc lần rà trước. Đợt tiếp theo đã mở Vite trên trình duyệt và bấm các luồng chính; xem [kết quả](../v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md). Không nâng kết luận HAX thành đạt 18/18 chỉ từ kiểm thử chức năng.

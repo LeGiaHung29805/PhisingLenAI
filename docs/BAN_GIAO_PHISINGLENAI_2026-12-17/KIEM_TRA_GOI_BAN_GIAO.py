@@ -28,7 +28,8 @@ def main() -> None:
         if path.suffix != ".md":
             continue
         content = re.sub(r"^```[^\n]*\n[\s\S]*?^```[^\n]*$", "", path.read_text(encoding="utf-8"), flags=re.M)
-        for link in re.findall(r"\]\(([^)]+)\)", content):
+        for matches in re.findall(r'\]\(([^)]+)\)|href="([^"]+)"', content):
+            link = next(value for value in matches if value)
             if re.match(r"^(?:[a-z][a-z0-9+.-]*:|#)", link, re.I):
                 continue
             target = (path.parent / unquote(link.split("#", 1)[0])).resolve()

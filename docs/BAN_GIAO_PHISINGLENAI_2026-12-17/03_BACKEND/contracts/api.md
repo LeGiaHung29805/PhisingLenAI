@@ -2,7 +2,7 @@
 
 # Hợp đồng API bổ sung cho người kế nhiệm
 
-Base user: `/api/v1/phishing`; admin: `/api/v1/admin`. Hợp đồng có sẵn: [ENG02_OpenAPI_v4.1.json](../../07_TAI_LIEU_THAM_CHIEU/docs/specs/v4.1/ENG02_OpenAPI_v4.1.json). Bảng sau phân biệt API đã có thiết kế với API mới đề xuất; hiện code chỉ có health. Khi implementation phải bổ sung schema/path vào OpenAPI và kiểm drift trước nối frontend, không tự coi bảng Markdown là endpoint đã chạy.
+Base user: `/api/v1/phishing`; admin: `/api/v1/admin`. Hợp đồng có sẵn: [ENG02_OpenAPI_v4.1.json](../../07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/ENG02_OpenAPI_v4.1.json). Bảng sau phân biệt API đã có thiết kế với API mới đề xuất; hiện code chỉ có health. Khi implementation phải bổ sung schema/path vào OpenAPI và kiểm drift trước nối frontend, không tự coi bảng Markdown là endpoint đã chạy.
 
 Mọi datetime UTC ISO8601; UUID ở DB, API id là string; p1/p2 [0,1], null nghĩa chưa có; owner từ bearer token. Mutation có `idempotency_key` trong body theo v4.1, trừ DELETE dùng header `Idempotency-Key` mới đề xuất. Pagination cursor opaque theo `(created_at,id)`, limit mặc định 20, tối đa 100. JSON lỗi giữ envelope `Error` của OpenAPI gốc (fields code/message_vi/trace_id/retryable theo schema); bổ sung reason code khi mở rộng tương thích.
 

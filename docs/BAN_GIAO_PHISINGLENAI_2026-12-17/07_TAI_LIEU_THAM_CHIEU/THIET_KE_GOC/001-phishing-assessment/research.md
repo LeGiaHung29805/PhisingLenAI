@@ -21,7 +21,7 @@ OpenAPI xác định đường dẫn, trường và dạng lỗi HTTP. Tài li�
 
 ## Nguồn đối chiếu
 
-- [Giao thức lõi](../../docs/specs/v4.1/ENG02_03_Core_Features_and_Protocol_v4.1.docx) và [OpenAPI](../../docs/specs/v4.1/ENG02_OpenAPI_v4.1.json)
-- [Điều phối và agent](../../docs/specs/v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx)
-- [Thực nghiệm dữ liệu và ML](../../docs/specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx) và [XAI](../../docs/specs/v4.1/ml/ENG02_07_XAI_and_Evidence_v4.1.docx)
-- [MLOps](../../docs/specs/v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx), [AgentOps](../../docs/specs/v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx) và [ma trận nghiệm thu](../../docs/specs/v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx)
+- [Giao thức lõi](../v4.1/ENG02_03_Core_Features_and_Protocol_v4.1.docx) và [OpenAPI](../v4.1/ENG02_OpenAPI_v4.1.json)
+- [Điều phối và agent](../v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx)
+- [Thực nghiệm dữ liệu và ML](../v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx) và [XAI](../v4.1/ml/ENG02_07_XAI_and_Evidence_v4.1.docx)
+- [MLOps](../v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx), [AgentOps](../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx) và [ma trận nghiệm thu](../v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx)

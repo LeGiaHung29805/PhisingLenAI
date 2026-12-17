@@ -1,6 +1,6 @@
 # Đánh giá website và xác minh bằng chứng
 
-PhisingLenAI · Đặc tả làm việc ngày 15/12/2026 · Phạm vi v4.1. [Bộ tài liệu gốc và hợp đồng OpenAPI](../../README.md#tài-liệu-thiết-kế)
+PhisingLenAI · Đặc tả làm việc ngày 15/12/2026 · Phạm vi v4.1. [Bộ tài liệu gốc và hợp đồng OpenAPI](../../../README.md#tài-liệu-thiết-kế)
 
 ## Người dùng và tình huống nghiệm thu
 

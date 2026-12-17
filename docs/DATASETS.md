@@ -32,4 +32,4 @@ Ngày rà soát 16/12/2026. Số lượng do tác giả công bố, trước khi
 
 ## Schema PostgreSQL và dataset kiểm thử bàn giao
 
-[Bàn giao tập trung](../specs/002-hax-postgresql-handover/HANDOVER.md) quy định app/research dataset, tiếp nhận nguồn và nhãn, split chống rò rỉ, cùng 6 snapshot tổng hợp/42 ô nhãn/26 kịch bản. [Schema và seed](../specs/002-hax-postgresql-handover/database/001_schema.sql) dùng cho development; chưa có tập huấn luyện thực trong repository.
+[Bàn giao tập trung](specs/002-hax-postgresql-handover/HANDOVER.md) quy định app/research dataset, tiếp nhận nguồn và nhãn, split chống rò rỉ, cùng 6 snapshot tổng hợp/42 ô nhãn/26 kịch bản. [Schema và seed](specs/002-hax-postgresql-handover/database/001_schema.sql) dùng cho development; chưa có tập huấn luyện thực trong repository.

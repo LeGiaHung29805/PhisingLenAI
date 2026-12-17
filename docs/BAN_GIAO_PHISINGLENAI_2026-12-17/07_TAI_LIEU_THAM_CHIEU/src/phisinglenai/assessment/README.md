@@ -8,4 +8,4 @@
 
 **Việc đầu tiên.** Kiểm trường hợp hết bundle, lỗi ghi và retry. Chỉ trả điểm đã lưu thành công.
 
-[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../specs/001-phishing-assessment/tasks.md)
+[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../THIET_KE_GOC/001-phishing-assessment/tasks.md)

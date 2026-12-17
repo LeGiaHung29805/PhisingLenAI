@@ -6,4 +6,4 @@
 
 **Việc đầu tiên.** Thiết kế giao dịch idempotent. Kiểm hai yêu cầu đồng thời và ca cùng khóa khác nội dung.
 
-[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../specs/001-phishing-assessment/tasks.md)
+[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../docs/specs/001-phishing-assessment/tasks.md)

@@ -15,4 +15,4 @@ FastAPI trên Python 3.12–3.13 phục vụ HTTP. React, TypeScript và Vite cu
 
 ## Đối chiếu nguyên tắc
 
-[Mô hình dữ liệu](data-model.md) xác định P1 bất biến, nguồn evidence và nhóm split. [Hợp đồng tích hợp](contracts/README.md) quy định điểm nối FE/API. [Bản đồ module](../../docs/DEVELOPMENT.md) chỉ vị trí implementation. Sau thiết kế, kiểm lại bốn nguyên tắc qua [các ca xác minh](quickstart.md) và bằng chứng từng PR.
+[Mô hình dữ liệu](data-model.md) xác định P1 bất biến, nguồn evidence và nhóm split. [Hợp đồng tích hợp](contracts/README.md) quy định điểm nối FE/API. [Bản đồ module](../../DEVELOPMENT.md) chỉ vị trí implementation. Sau thiết kế, kiểm lại bốn nguyên tắc qua [các ca xác minh](quickstart.md) và bằng chứng từng PR.

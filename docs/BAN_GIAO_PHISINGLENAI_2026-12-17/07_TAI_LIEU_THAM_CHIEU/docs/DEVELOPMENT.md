@@ -21,7 +21,7 @@ Mỗi dòng là một package dưới `src/phisinglenai/`.
 | [observability/](../src/phisinglenai/observability/README.md) | Trace đã che dữ liệu, chỉ số MLOps và AgentOps. |
 | [feedback/](../src/phisinglenai/feedback/README.md) | Thu nhận phản hồi và chuyển sang luồng thẩm định. |
 
-API chuyển yêu cầu nghiệp vụ cho orchestrator. Gate 1 phối hợp snapshots, features, inference và assessment để ghi P1. Gate 2 dùng verification, knowledge và agents để làm rõ dữ kiện và tạo lời khuyên. P2 chạy ở chế độ shadow. Phạm vi của ORC-01 liên engine nằm ngoài orchestrator nội bộ PhisingLenAI. Xem [đặc tả điều phối](specs/v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx).
+API chuyển yêu cầu nghiệp vụ cho orchestrator. Gate 1 phối hợp snapshots, features, inference và assessment để ghi P1. Gate 2 dùng verification, knowledge và agents để làm rõ dữ kiện và tạo lời khuyên. P2 chạy ở chế độ shadow. Phạm vi của ORC-01 liên engine nằm ngoài orchestrator nội bộ PhisingLenAI. Xem [đặc tả điều phối](../THIET_KE_GOC/v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx).
 
 ## ML và đánh giá
 
@@ -36,7 +36,7 @@ API chuyển yêu cầu nghiệp vụ cho orchestrator. Gate 1 phối hợp snap
 | `eval/ml/`, `eval/xai/`, `eval/agents/` | Đo chất lượng mô hình, bằng chứng và hành vi agent |
 | `reports/` | Báo cáo đã rà soát để chia sẻ |
 
-Xem [quy trình thực nghiệm](specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx) để phân biệt train, calibration, validation và test. Khi bắt đầu một thí nghiệm, thêm cấu hình vào `phisingml/experiments/`, thêm mã fit vào `phisingml/training/` và dùng lại `phisinglenai.features`. Cài môi trường ở gốc dự án bằng `uv sync --locked` để import package này.
+Xem [quy trình thực nghiệm](../THIET_KE_GOC/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx) để phân biệt train, calibration, validation và test. Khi bắt đầu một thí nghiệm, thêm cấu hình vào `phisingml/experiments/`, thêm mã fit vào `phisingml/training/` và dùng lại `phisinglenai.features`. Cài môi trường ở gốc dự án bằng `uv sync --locked` để import package này.
 
 ## Frontend, kiểm thử và công cụ
 

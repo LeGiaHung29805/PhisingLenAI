@@ -12,8 +12,8 @@ import subprocess
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "BAN_GIAO_PHISINGLENAI_2026-12-17"
-FEATURE = Path("specs/002-hax-postgresql-handover")
+DEST = ROOT / "docs" / "BAN_GIAO_PHISINGLENAI_2026-12-17"
+FEATURE = Path("docs/specs/002-hax-postgresql-handover")
 DOCS = Path("docs/specs/v4.1")
 MANIFEST = "DANH_MUC_TEP.json"
 
@@ -24,14 +24,20 @@ def digest(data: bytes) -> str:
 
 def mapping() -> dict[Path, Path]:
     result: dict[Path, Path] = {}
+    def reference_target(rel: Path) -> Path:
+        if rel.is_relative_to(Path("docs/specs")):
+            return Path("07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC") / rel.relative_to(Path("docs/specs"))
+        return Path("07_TAI_LIEU_THAM_CHIEU") / rel
     for source in (ROOT / "docs").rglob("*"):
+        if source.is_relative_to(DEST):
+            continue
         if source.is_file():
             rel = source.relative_to(ROOT)
-            result[rel] = Path("07_TAI_LIEU_THAM_CHIEU") / rel
-    for source in (ROOT / "specs/001-phishing-assessment").rglob("*"):
+            result[rel] = reference_target(rel)
+    for source in (ROOT / "docs/specs/001-phishing-assessment").rglob("*"):
         if source.is_file():
             rel = source.relative_to(ROOT)
-            result[rel] = Path("07_TAI_LIEU_THAM_CHIEU") / rel
+            result[rel] = reference_target(rel)
     for rel in [Path("README.md"), Path("CONTRIBUTING.md"),
                 Path(".specify/memory/constitution.md")]:
         result[rel] = Path("07_TAI_LIEU_THAM_CHIEU") / rel
@@ -77,7 +83,9 @@ def rewrite_links(text: str, source: Path, target: Path, files: dict[Path, Path]
             relative = resolved.relative_to(ROOT)
         except ValueError:
             raise RuntimeError(f"Out-of-project document link: {source}: {link}")
-        if relative not in files:
+        if resolved.is_relative_to(DEST):
+            destination = resolved.relative_to(DEST)
+        elif relative not in files:
             if resolved.is_dir():
                 # Folder links remain portable when all mapped descendants share a destination.
                 descendants = [(s, t) for s, t in files.items() if relative in s.parents]
@@ -98,6 +106,12 @@ def rewrite_links(text: str, source: Path, target: Path, files: dict[Path, Path]
     pieces = re.split(r"(^```[^\n]*\n[\s\S]*?^```[^\n]*$)", text, flags=re.M)
     for index in range(0, len(pieces), 2):
         pieces[index] = re.sub(r"\]\(([^)]+)\)", replace, pieces[index])
+        def replace_href(match: re.Match[str]) -> str:
+            if re.match(r"^(?:[a-z][a-z0-9+.-]*:|#)", match.group(1), re.I):
+                return match.group(0)
+            rewritten = replace(match)
+            return 'href="' + rewritten[2:-1] + '"'
+        pieces[index] = re.sub(r'href="([^"]+)"', replace_href, pieces[index])
     return "".join(pieces)
 
 
@@ -117,7 +131,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", help="Explicitly allow replacing copied files in an edited package")
     args = parser.parse_args()
-    if DEST.resolve().parent != ROOT.resolve():
+    if DEST.resolve().parent != (ROOT / "docs").resolve():
         raise RuntimeError("Unexpected package location")
     check_old_snapshot(args.refresh)
     files = mapping()
@@ -150,6 +164,11 @@ def main() -> None:
     for file in sorted(DEST.rglob("*")):
         if not file.is_file() or file.name == MANIFEST or "__pycache__" in file.parts:
             continue
+        if file.suffix in {".md", ".py", ".cjs", ".html", ".sql", ".json"}:
+            content = file.read_bytes()
+            normalized = content.replace(b"\r\n", b"\n")
+            if normalized != content:
+                file.write_bytes(normalized)
         rel = file.relative_to(DEST).as_posix()
         entries.append({"path": rel, "bytes": file.stat().st_size, "sha256": digest(file.read_bytes()),
                         **source_records.get(rel, {"source": None, "note": "Guide authored for this package"})})
@@ -158,7 +177,7 @@ def main() -> None:
                 "source_commit": commit, "includes_uncommitted_work": True,
                 "scope": "Documentation, runnable offline prototypes, SQL and synthetic fixtures; no secrets or full application checkout",
                 "file_count": len(entries), "files": entries}
-    (DEST / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (DEST / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Built {DEST.name}: {len(entries)} files, {sum(x['bytes'] for x in entries):,} bytes")
 
 
