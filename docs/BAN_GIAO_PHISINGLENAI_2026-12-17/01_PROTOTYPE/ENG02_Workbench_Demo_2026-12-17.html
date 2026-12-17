@@ -1,0 +1,436 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'"><title>PhisingLenAI — Bản thử mới dễ đọc</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;font:15px/1.55 "Segoe UI",Arial,sans-serif;color:#152a42}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,select,.btn{border:1px solid #dce4ec;background:white;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;font-weight:600;font-size:14px;padding:10px 15px;transition:.18s}button:hover,select:hover{border-color:#108879;color:#05766c;background:#effcf8}button:focus-visible,input:focus,textarea:focus{outline:3px solid #62dfc6;outline-offset:2px}button:disabled{opacity:.5;pointer-events:none}.primary{background:#096b60;color:white;border-color:#096b60}.primary:hover{background:#05524c;color:#fff}.ghost{background:transparent;border-color:transparent;color:#52667d}.ico{width:20px;height:20px;flex:none;vertical-align:middle}.row,header,.spread,nav,.brand,.pill{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,header{justify-content:space-between}.brand{font-size:20px;font-weight:730;letter-spacing:-.6px;flex-wrap:nowrap}.brand b,.badge{display:grid;place-items:center;background:#b4f5dc;color:#105342;border-radius:12px;width:38px;height:38px;flex:none}.badge{background:#e4f6ef;color:#147967}.brand b .ico{width:25px;height:25px}.brand em{color:#53c9b4;font-style:normal}header{background:white;padding:15px max(4%,calc((100% - 1130px)/2));border-bottom:1px solid #e2e7ee}nav button{border:0;background:none;color:#546680}nav .sel,.sel{background:#e5f6ef;color:#06685c}.pill,small{font-size:12px;font-weight:600;color:#62778e}.pill{width:fit-content;display:inline-flex;gap:6px;letter-spacing:.1px;border-radius:30px;padding:5px 10px;background:#eff3f8}.cyan{background:#dbf6eb;color:#006556}.amber{background:#fff1d7;color:#975309}.red{background:#fee7e4;color:#af3533}.blue{background:#e9edff;color:#4456aa}main{max-width:1178px;margin:auto;padding:24px}h1,h2,h3,p{margin:0}h1{font-size:31px;line-height:1.22;letter-spacing:-1px}h2{font-size:21px;letter-spacing:-.5px;line-height:1.35}h3{font-size:16px}p{color:#576d83;margin:6px 0 12px}.steps{display:flex;align-items:center;margin:0 auto 20px;max-width:1000px;gap:10px}.steps b{border-radius:50%;display:grid;place-items:center;background:#e4eaf1;color:#697b92;width:28px;height:28px}.steps .current b{background:#0b7164;color:white;box-shadow:0 0 0 4px #def1e9}.steps .passed b{color:#087365;background:#cff1e7}.steps div{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#627389}.steps .current{color:#06685c}.steps i{height:1px;background:#d6e0e9;flex:1}
+.hero{background:radial-gradient(ellipse at 81% 51%,#125f68,transparent 43%),linear-gradient(108deg,#0c2037,#0f3347);padding:39px 44px 86px;position:relative;color:white;overflow:hidden;border-radius:26px}.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#c7fff424 1px,transparent 1.4px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent 30%,black)}.hero h1{font-size:clamp(31px,3.4vw,46px);letter-spacing:-1.6px;margin:12px 0}.hero p{color:#c3d7e1;max-width:58%;font-size:16px}.hero small{color:#89eed3;letter-spacing:2px}.art{position:absolute;right:3%;top:-8%;width:38%;height:110%}.orbit{transform-origin:200px 140px;animation:spin 26s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}section,.tile{background:white;border:1px solid #e0e7ee;padding:24px;border-radius:19px;min-width:0;box-shadow:0 4px 14px #16375e04}.entry{position:relative;margin:-60px 35px 30px;box-shadow:0 12px 26px #16375e0e}.entry input{border:0;flex:1;min-width:0;outline:none;font-size:16px;padding:12px 0}.entry .url{background:white;border:1px solid #cfdae4;padding:6px 6px 6px 16px;border-radius:14px;margin:12px 0}.entry .url:focus-within{border-color:#148c7a}.entry .primary{padding:14px 23px}.entry summary{color:#087267;font-weight:600;font-size:14px}textarea,input:not(.link),select{padding:11px 13px;border:1px solid #d6e0ea;border-radius:11px;background:#fbfcfe;min-width:0;max-width:100%}textarea{width:100%;min-height:110px;resize:vertical;margin:10px 0}textarea.source,code{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere}label{font-weight:650;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0;align-items:start}.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{text-align:left;flex-direction:column;align-items:start;gap:9px;padding:18px;font-weight:400;width:100%;height:100%;justify-content:flex-start}.tile strong{font-size:16px}.tile .spread{width:100%}.tile .ico{color:#1b8575}.tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px #16375e0b}.tile small{font-size:13px;font-weight:400}.muted,footer{font-size:13px;color:#687b91}footer{text-align:center;margin:26px auto 0}.stack>*+*{margin-top:15px}.stack{min-width:0}hr{border:0;border-top:1px solid #e4ebf2;margin:17px 0}.note,.bubble,blockquote{background:#eef4fb;border-radius:13px;padding:14px;margin:12px 0;color:#36536c;overflow-wrap:anywhere}.note{background:#e7f7f1;color:#155f55}.bubble{margin-right:8%;border-bottom-left-radius:2px}.reply{margin:10px 0 10px 15%;background:#116e65;color:white;border-radius:14px 14px 2px 14px}.dark{background:#102941;color:white;border:0}.dark p,.dark small{color:#c1d5e3}.score{font-size:40px;letter-spacing:-1px;line-height:1.15;font-weight:700}.meter{height:7px;border-radius:9px;background:#e6edf4;overflow:hidden;margin:10px 0}.meter div{height:100%;border-radius:10px;background:#17b090}.dark .meter{background:#395169}.evi{padding:13px 0;border-bottom:1px solid #e5ecf1;overflow-wrap:anywhere}.evi:last-child{border:0}summary{font-weight:600}.chatbox input{flex:1;width:120px}.chatbox{flex-wrap:nowrap;margin-top:16px}.chatbox button{padding:12px}.admin{display:grid;grid-template-columns:222px minmax(0,1fr);min-height:100vh}.side{background:#0e243b;color:white;padding:24px 15px}.side .brand{margin:0 7px 36px}.side button{width:100%;justify-content:flex-start;border:0;background:transparent;color:#bbccdc;margin:3px 0;padding:12px}.side button:hover,.side .sel{background:#194557;color:#92f6d5}.side small{display:block;margin:20px 12px 7px;color:#94aabf;text-transform:uppercase;font-size:11px;letter-spacing:1.5px}.admin main{width:100%;padding:32px;max-width:1360px}.kpi{font-weight:700;font-size:30px;letter-spacing:-1px;margin:5px 0}.stats section{padding:18px;height:100%}.item{border-top:1px solid #e6ebf1;padding:14px 0;overflow-wrap:anywhere}.item:last-child{padding-bottom:0}.chart{width:100%;height:170px;display:block}.dot{width:9px;height:9px;border-radius:50%;background:#1bae8c;display:inline-block}.timeline{border-left:2px solid #b8e9dc;padding:0 0 20px 20px;margin-left:8px;position:relative}.timeline:before{content:"";position:absolute;width:11px;height:11px;left:-7px;top:6px;background:#19ac90;border-radius:50%;box-shadow:0 0 0 4px #e7f8f3}.timeline:last-child{border-color:transparent;padding-bottom:0}button svg{pointer-events:none}main{animation:appear .25s ease-out}@keyframes appear{from{opacity:.65;transform:translateY(3px)}}.err{color:#aa3431}.linktext{color:#077365}.right{margin-left:auto}
+@media(max-width:980px){.admin{grid-template-columns:1fr}.side{padding:12px;display:flex;gap:5px;flex-wrap:wrap}.side button{width:auto;padding:8px}.side .brand,.side small{display:none}.cards{grid-template-columns:1fr 1fr}.grid:not(.cards){grid-template-columns:1fr}.admin main{padding:19px}.art{right:0}.steps div{flex-direction:column;gap:4px}.steps{gap:4px}.entry{margin-inline:15px}header nav{order:3;width:100%;justify-content:center}header{padding:12px 4%}.hero{padding:30px 28px 76px}}
+@media(max-width:620px){body{font-size:14px}main,.admin main{padding:14px}section{padding:17px}.steps div{font-size:10px}.steps i{max-width:14px}.steps{justify-content:space-between}.steps b{width:22px;height:22px}.hero{padding:22px 19px 54px;border-radius:18px}.hero p{max-width:96%;font-size:14px}.hero h1{max-width:79%;font-size:29px}.hero small{font-size:10px}.art{width:33%;height:115px;top:3%;right:-4%}.entry{margin:-34px 7px 22px;padding:15px}.entry .url{padding:9px;gap:6px}.entry .primary{width:100%;padding:11px}.entry input{font-size:14px}.row{gap:8px}button{font-size:13px;padding:9px 10px}header nav{gap:3px}.tile,.stats section{padding:13px}.tile strong{font-size:14px}.cards{gap:9px}h1{font-size:25px}h2{font-size:18px}.side button{font-size:12px}.side button svg{display:none}.brand{font-size:17px}.kpi{font-size:24px}.hide{display:none}.entry .spread small{font-size:11px}.pill{font-size:11px}.score{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+main:focus{outline:none}dialog{border:1px solid #dce5f0;border-radius:20px;max-height:86vh;width:min(620px,94%);padding:25px;color:#172d47;box-shadow:0 16px 70px #0a1d3f30}dialog::backdrop{background:#0b1e3b72;backdrop-filter:blur(3px)}.todo{display:flex;gap:14px;margin:16px 0;align-items:flex-start}.todo b{width:25px;height:25px;text-align:center;flex:none;color:#0c6a5e;background:#e0f5ee;border-radius:50%}.ask>.row:first-child{margin-bottom:20px;color:#0d6d60}.ask .bubble{margin-right:0}.ask .bubble p{font-size:14px;margin:8px 0 0}.host,.item,.todo{overflow-wrap:anywhere;max-width:100%}.hero h1{position:relative}.entry .url:focus-within{box-shadow:0 0 0 3px #a8eede}.admin{background:radial-gradient(ellipse at top right,#edefef55,transparent 350px),#f6f8fc;color:#0c1e3e;font:14px/1.55 "Segoe UI",sans-serif;grid-template-columns:245px minmax(0,1fr)}.admin .side{background:white;border-right:1px solid #e2e9f3;padding:30px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}.admin .brand{color:#1564cb;margin:0 10px 3px;font-size:25px}.admin .brand b,.admin .sel{background:#eaf2ff;color:#1365df}.admin .brand em{color:#1168dd}.side>.muted{margin:0 9px 24px}.admin .side button{color:#496283;padding:13px 14px;justify-content:flex-start;font-size:14px;gap:14px;border-radius:14px}.admin .side .sel,.admin .side button:hover{background:#eaf3ff;color:#0566dc}.admin .side .sel{box-shadow:inset 3px 0 #2673ee}.admin .side small{margin:16px 12px 12px;color:#7087aa}.lower{margin-top:auto;border-top:1px solid #e4ebf4;padding-top:10px}.lower p{margin-left:14px}.toolbar{padding:16px 4%;min-height:75px;background:white;border-bottom:1px solid #e3eaf5;font-size:13px;color:#516988}.toolbar b{color:#102341}.workspace{min-width:0}.admin main{padding:40px 4% 35px;animation:none}.admin h1{font-size:30px;letter-spacing:-1px}.admin h3{font-size:16px}.admin section{border-color:#dae5f4;box-shadow:0 5px 16px #1b4a8b07;border-radius:18px;padding:23px}.admin .grid{align-items:stretch;gap:20px;margin:20px 0}.admin .cards{gap:12px}.admin .stats section{padding:17px 18px;border-radius:12px}.admin small,.admin .muted,.admin p{color:#536a87}.admin .dark p,.admin .dark small{color:#c5daf3}.admin small{font-size:13px;font-weight:500}.admin .kpi{margin:6px 0 0;font-size:29px}.admin button,.admin select,.admin input{border-radius:9px}.admin button:not(.side button):hover{color:#125bc6;background:#eff5ff;border-color:#96b9f8}.admin .primary{background:#1669e4;border-color:#1669e4}.admin .blue,.admin .state.blue{background:#eaf2ff;color:#1052a6}.admin .pill,.admin .state{font-weight:600;font-size:12px;padding:5px 9px;border:none;border-radius:6px}.admin .item{padding:15px 0}.admin .item:last-child{padding-bottom:2px}.admin section>.spread:first-child{margin-bottom:12px}.admin .meter{height:9px;background:#edf2fa}.band{margin:21px 0}.lnk,.admin .lnk{background:none;border:0;color:#145ecf;padding:3px;font-weight:600}.admin .refresh,.toolbar button{color:#135ec9;border-color:#bed5fa}.tabs{display:flex;gap:25px;border-bottom:1px solid #dce5f2;margin:22px 0 20px;flex-wrap:wrap}.admin .tabs button{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;padding:9px 1px 13px;color:#546988}.admin .tabs button.active{color:#1069e2;border-bottom-color:#1669ef}.filters{margin:20px 0}.filters input{min-width:190px;flex:1}.tablewrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}th,td{border-bottom:1px solid #e4ebf5;padding:15px 12px}th{color:#506682;font-size:13px}td{white-space:normal;overflow-wrap:anywhere;min-width:85px}td:first-child{font-weight:600;white-space:nowrap}tr:hover td{background:#f8faff}.blank{text-align:center;padding:30px}.foot{margin-top:17px}.bars{height:175px;border-bottom:1px solid #d7e3f4;display:flex;align-items:flex-end;gap:2%;margin:26px 0 12px;background:repeating-linear-gradient(to top,#e8eef7 0px,transparent 1px,transparent 44px)}.bars div{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px}.bars i{width:50%;max-width:35px;background:#3982df;position:relative;border-radius:5px 5px 0 0;color:#1557b5}.bars i+i{width:25%;background:#dd5863;color:#bc3947}.bars b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal}.admin .dark{background:#0f315c}
+@media(max-width:1080px){.admin{grid-template-columns:minmax(0,1fr)}.admin .side{position:static;flex-direction:row;align-items:center;height:auto;padding:10px 14px;gap:6px;flex-wrap:wrap}.admin .side button{width:auto;font-size:13px;gap:5px;padding:10px}.admin .side>.muted,.admin .side small,.lower p,.admin .side .brand{display:none}.lower{border:0;padding:0;margin:0}.admin main{padding:23px}.toolbar{min-height:auto;padding:12px 20px}}
+@media(max-width:980px){.checkrow.step4 .ask,.checkrow.step5 .ask,.checkrow.step3 .ask{grid-row:1}.checkrow .ask:before{content:none}.admin .grid{gap:13px}.admin .side button svg{display:none}}
+@media(max-width:680px){.admin main{padding:16px 12px}.admin h1{font-size:23px}.admin .side{padding:6px;gap:0 3px}.admin .side button{font-size:12px;padding:7px}.admin .stats section,.admin section{padding:14px}.admin .item{gap:7px}.admin .item>div:first-child{min-width:0}.admin .tabs{gap:9px;margin:13px 0}.admin .tabs button{font-size:12px;padding:6px 1px}.admin .kpi{font-size:22px}.toolbar{padding:12px}.admin .grid{gap:10px}.admin .filters>*{width:100%}.admin .filters button{width:auto}.brand{font-size:17px}.admin .bars{gap:1%}.admin .bars div{gap:2px}header nav button{font-size:13px}.admin td,.admin th{padding:11px 8px}.admin select{font-size:13px}.entry .spread label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.context summary{color:#096b60;font-size:14px}.context p{margin:10px 0 0}.context svg{margin-right:4px}.context{border-top:1px solid #e4eaf1}.admin h3{overflow-wrap:anywhere}@media(max-width:680px){.checkrow.step2 .note{background:#edf3fa;color:#26405e}.ask .bubble{margin:10px 0}.ask .item{padding:7px 0}.ask .item small{font-size:13px}.ask .item>div{max-width:78%}}
+
+.historyPage h2{margin:0}.historyItem{gap:14px}.historyItem strong{font-size:16px;letter-spacing:0}.historyItem>div:first-child{min-width:0;overflow-wrap:anywhere}.emptyHistory{text-align:center;padding:28px 10px}.emptyHistory .badge{margin:0 auto 16px}.emptyHistory p{max-width:430px;margin:8px auto 18px}.del{color:#a03237;border-color:#ecd7d7}.del:hover{background:#fff1f0;color:#982b32;border-color:#deb7b7}.danger,.danger:hover{background:#ae3038;color:white;border-color:#ae3038}.historyPage .item:last-child{padding-bottom:0}
+</style></head><body><div id="root"></div><dialog id="pop" aria-labelledby="dialog-title"></dialog>
+<script>
+const icons={shield:'M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6Z M8 12l3 3 5-6',scan:'M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20',history:'M4 5v5h5M4 10a8 8 0 1 1 1 7M12 7v5l3 2',bot:'M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10ZM20 2v5m-2.5-2.5h5',dash:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',arrow:'M4 12h16m-6-6 6 6-6 6',box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',bank:'M2 9l10-6 10 6H2zm3 3v6m7-6v6m7-6v6M2 21h20',job:'M3 7h18v13H3zm5 0V4h8v3M3 12q9 5 18 0m-9 0v4',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',line:'M3 4v16h18M6 15l5-6 4 3 6-8',flow:'M3 3h6v6H3zm12 12h6v6h-6zM9 6h9v9M6 9v9h9',msg:'M3 4h18v13H9l-6 4zM7 9h10M7 13h6',send:'M3 3l19 9-19 9 3-9zM6 12h16'}
+const I=n=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),pill=(x,c='')=>'<span class="pill '+c+'">'+x+'</span>',btn=(x,act,c='',ic='')=>'<button type="button" class="'+c+'" onclick="'+act+'">'+(ic?I(ic):'')+x+'</button>',brand='<div class="brand"><b>'+I('shield')+'</b><span>ENG<em>02</em></span></div>',bar=(x,c='#12b092')=>'<div class="meter"><div style="width:'+x+'%;background:'+c+'"></div></div>',by=id=>document.getElementById(id)
+const art=`<svg class="art" viewBox="0 0 400 280" fill="none" aria-hidden="true"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#bdffe6"/><stop offset="1" stop-color="#27d3b1"/></linearGradient><radialGradient id="r"><stop stop-color="#4ae8c0" stop-opacity=".48"/><stop offset="1" stop-color="#5ffbd2" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="140" r="135" fill="url(#r)"/><g stroke="#58dcbf" opacity=".4"><circle cx="200" cy="140" r="93"/><circle cx="200" cy="140" r="116" stroke-dasharray="2 6"/><ellipse cx="200" cy="140" rx="182" ry="59" transform="rotate(-21 200 140)"/><ellipse cx="200" cy="140" rx="166" ry="52" transform="rotate(25 200 140)"/></g><g class="orbit" fill="#93ffe0"><circle cx="200" cy="47" r="5"/><circle cx="84" cy="140" r="3"/><circle cx="280" cy="224" r="4"/></g><path d="M200 67L260 91V140Q260 185 200 216Q140 185 140 140V91Z" fill="#154f59" stroke="#92ebd6" stroke-width="2"/><path d="M200 77L251 98V140Q251 177 200 205Q149 177 149 140V98Z" fill="url(#g)"/><path d="M200 77V205Q149 177 149 140V98Z" fill="white" opacity=".24"/><path d="M177 137l16 16 31-34" stroke="#0e5e59" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g fill="#95f5d9"><circle cx="50" cy="92" r="4"/><circle cx="349" cy="83" r="6"/><circle cx="83" cy="216" r="5"/></g></svg>`
+const samples=[
+['Phí giao hàng','Tin nhắn thu phí giao lại','box','parcel-check.example/retry','<title>Giao lại đơn hàng</title><h1>Thanh toán phí giao lại 15.000đ</h1><p>Đơn hàng sẽ hết hạn sau 15 phút.</p>',58,['T03'],[3,1,5]],
+['Xác thực tài khoản','Trang yêu cầu nhập OTP','bank','id-check.example/login','<title>Ngân hàng Mây</title><h1>Nhập mã OTP để mở khóa</h1><form action="https://other.example"><input type="password"></form>',94,['T01'],[]],
+['Việc làm online','Đề nghị nạp tiền trước','job','job-task.example/offer','<h1>Nạp tiền làm nhiệm vụ nhận hoa hồng</h1><p>Cài ứng dụng để rút thưởng</p>',76,['T04','T05'],[6,7]],
+['Trang hướng dẫn','Kiểm tra trường hợp hợp lệ','book','support.example/help','<title>Hướng dẫn an toàn</title><p>Không cung cấp OTP cho bất kỳ ai.</p>',12,[],[5]],
+['Link rút gọn','Không có bản sao HTML','link','go.example/a7','',41,[],[2,4,3]],
+['Trúng thưởng','Hứa tặng quà và quét mã QR','bot','gift.example/claim','<h1>Nhận quà miễn phí</h1><p>Quét mã QR để liên kết thiết bị.</p>',68,['T06','T07'],[7,2]]]
+const tags={T01:'Thu thông tin',T02:'Mạo danh',T03:'Phí giả',T04:'Việc làm / đầu tư',T05:'Cài đặt',T06:'Nhận thưởng',T07:'Liên kết qua QR'}
+const questions=[null,['Tin nhắn riêng có thúc ép bạn làm ngay không?','Bị thúc ép',12],['Bạn nhận đường dẫn qua tin nhắn từ người lạ phải không?','Kênh lạ',10],['Người gửi có yêu cầu bạn đưa mật khẩu hoặc mã OTP qua tin nhắn không?','Yêu cầu bí mật',18],['Người gửi có tự xưng là đại diện của một tổ chức không?','Tự xưng',0],['Bạn đã tự kiểm tra bằng ứng dụng hoặc số liên hệ chính thức chưa?','Đã kiểm tra riêng',0],['Người gửi có yêu cầu cài thêm ứng dụng từ một liên kết khác không?','Cài ứng dụng khác',15],['Tin nhắn riêng có hứa tặng quà hoặc hoàn tiền thêm không?','Hứa quà',10]]
+let tab=0,step=1,current,records=[],release=12,state='Nháp',audit=['Khởi tạo KB12 và ngân hàng câu hỏi Q12'],windowIndex=1,filter='',alt=false,rev=0,study=false
+let userSettings={verify:true,explain:true,remember:false,contribute:false,simple:false};
+let inputURL='',inputHTML='',pending='',feedback=[],proposal='Mở lịch sử đơn hàng trong ứng dụng mua hàng và đối chiếu mã vận đơn với đơn đang chờ giao.'
+function go(n){tab=n;render();window.scrollTo(0,0);document.querySelector("main")?.focus({preventScroll:true})}
+function resetScan(){step=1;inputURL=inputHTML='';pending='';current=null;go(0)}
+function loadSample(i){demoPick=true;inputURL='https://'+samples[i][3];inputHTML=samples[i][4];start()}
+function entry(){return `<div class="hero"><small>ENG02　/　KIỂM CHỨNG WEBSITE</small><h1>Kiểm tra trước khi tin.</h1><p>Xem điều gì đáng ngờ và cách kiểm tra lại. Bạn có thể bổ sung tình huống ngay trong từng bước.</p>${art}</div>
+<section class="entry"><div class="spread"><label for="url">Đường dẫn website</label>${pill('Bản thử ngoại tuyến','cyan')}</div>
+<form onsubmit="event.preventDefault();start()"><div class="row url">${I('link')}<input id="url" class="link" autocomplete="off" value="${esc(inputURL)}" placeholder="https://example.com" required oninput="inputURL=this.value"><button class="primary">Kiểm tra ngay ${I('arrow')}</button></div>
+<details ${inputHTML?'open':''}><summary>Có bản sao trang web? Thêm mã HTML</summary><textarea aria-label="HTML" class="source" placeholder="Dán HTML đã loại bỏ thông tin riêng tư, tối đa 2 MiB" oninput="inputHTML=this.value">${esc(inputHTML)}</textarea></details><div id="error" role="alert" class="err"></div></form>
+<div class="muted" style="margin-top:10px">Dữ liệu chỉ tồn tại trong tab này và mất khi tải lại. Bạn có thể tắt đề xuất xác minh, diễn giải và đóng góp mẫu trong Tùy chọn. Chỉ mẫu đã được duyệt và phát hành mới giúp gợi ý trong các lượt thử tiếp theo. Không gửi URL, HTML hay văn bản tự do. Bản thử không mở website. Nếu chỉ dán đường dẫn, bạn sẽ chưa biết nội dung bên trong. Kết quả có thể sai. Không gửi mật khẩu hoặc mã dùng một lần.</div></section>
+<div class="spread"><h2>Thử với tình huống có sẵn</h2>${pill('6 ca mô phỏng')}</div><div class="grid cards" style="grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr))">${samples.map(([n,s,i],j)=>btn('<div class="spread"><div class="badge">'+I(i)+'</div>'+I('arrow')+'</div><strong>'+n+'</strong><small>'+s+'</small>','loadSample('+j+')','tile')).join('')}</div>`}
+function start(){
+let u;try{u=new URL(inputURL.trim());if(!['http:','https:'].includes(u.protocol)||u.password||u.username)throw Error()}catch{by('error').textContent='Hãy nhập URL http hoặc https hợp lệ, không có thông tin đăng nhập.';return}
+let item=demoPick?samples.find(x=>u.href==='https://'+x[3]&&inputHTML===x[4]):null;demoPick=false;let big=new Blob([inputHTML]).size>2097152,raw=big?'':inputHTML.trim(),ev=[['Hostname',u.hostname]],types=[],s='',form=false
+if(raw){let doc=new DOMParser().parseFromString(raw,'text/html');doc.querySelectorAll('script,style,noscript,template,[hidden]').forEach(e=>e.remove());let walk=doc.createTreeWalker(doc,5),n
+function push(key,v){if(v&&v.trim()&&ev.length<101){s+=' '+v.slice(0,500);ev.push([key,v.trim().slice(0,150).replace(/\d{5,}/g,'•••').replace(/[\w.+-]+@[\w.-]+/g,'[đã che]')])}}
+while((n=walk.nextNode())&&ev.length<101){if(n.nodeType===3)push(n.parentElement.localName,n.data);else{for(let k of ['placeholder','alt','aria-label'])push(k,n.getAttribute(k));if(n.matches('meta[name=description],meta[property="og:title"]'))push('meta',n.content);if(n.matches('input[type=password]')){form=true;push('input','Trường mật khẩu')}if(n.matches('form[action]'))try{push('form',new URL(n.getAttribute('action'),u).hostname)}catch{}}}}
+if(form||/(nhập|cung cấp|gửi).{0,20}(otp|mật khẩu|pin)/i.test(s.replace(/không (?:bao giờ )?(cung cấp|gửi|nhập)/gi,'')))types.push('T01')
+for(let [r,t] of [[/thanh toán phí|nộp phí/i,'T03'],[/nạp tiền|hoa hồng/i,'T04'],[/cài ứng dụng|tải apk/i,'T05'],[/nhận quà|trúng thưởng/i,'T06'],[/quét mã qr/i,'T07']])if(r.test(s))types.push(t)
+let p=item?item[5]:null,limit=p===null?2:p>=85?0:p>=65?2:p>=35?3:1
+current={at:Date.now(),sample:samples.indexOf(item),opened:false,id:'ENG-'+(++seq),host:u.hostname,p,ev,types,labels:item?item[6]:[],q:item?item[7]:types.includes('T05')?[6,2]:[3,2],limit:userSettings.verify?limit:0,a:[],simple:userSettings.simple,explainMode:mode5,kb:release,extra:release===13?proposal:'',mode:item?(raw?'B3':'B1'):'Luật cục bộ',coverage:big?'Quá 2 MiB, chỉ đọc URL':!raw?'Chỉ có URL':ev.length===1?'Không đọc được chữ':'URL và bản sao HTML',done:false,stage:2,tm:new Date().toLocaleTimeString('vi-VN'),reason:'',draft:''}
+records.unshift(current);inputURL=inputHTML='';pending='';move(2)}
+function openCase(i){current=records[i];if(!current)return;refreshCitation(current);step=current.stage;edit=-1;pending='';go(0)}
+const level=p=>p===null?'Chưa có điểm ML':p>=85?'Nghiêm trọng':p>=65?'Nguy cơ cao':p>=35?'Cần xác minh':'Ít dấu hiệu',shade=p=>p===null?'blue':p>=65?'red':p>=35?'amber':'cyan'
+function shadow(c){return c.p!==null&&c.a.length?Math.min(100,c.p+c.a.reduce((v,[id,y])=>v+(y===1?questions[id][2]:0),0)):null}
+function route(c){return c.p===null?'CONTEXT_ONLY':c.p>=85?'EXPLAIN_ONLY':c.p<35?'SKIP':'VERIFY'}
+function answer(v){return commit(v)}
+function finish(why){if(!current||current.done)return;if(why==='Đã hoàn tất câu hỏi'&&(step!==4||current.a.length!==current.q.length))return;current.done=true;current.reason=why;pending='';move(5)}
+function confirmText(v){if(!current||current.done||step!==4)return;let s=v.trim().toLowerCase();if(!s)return;pending=/\d{4,}|@|https?:|mật khẩu là/.test(s)?'secret':/không rõ|không biết|chưa chắc|không chắc/.test(s)?2:/^(không|chưa|ko|khong|chả)/.test(s)?0:/^(có|đúng|rồi|đã)|yêu cầu|bắt tôi|thúc ép/.test(s)?1:2;render()}
+function explain(c){
+if(c.p===null)return '<p class="muted">Chưa có mô hình cho đầu vào này.</p>'
+let feats=({58:[['Nội dung thu phí',0.64],['Thời hạn ngắn',0.38],['Không có trường mật khẩu',-0.24]],94:[['Trường mật khẩu',1.34],['Đích biểu mẫu khác miền',1.03],['Yêu cầu OTP',0.85]],76:[['Nạp tiền làm nhiệm vụ',1.12],['Cài ứng dụng',0.57],['Không có biểu mẫu',-0.17]],12:[['Phủ định yêu cầu OTP',-1.18],['Tiêu đề hướng dẫn',-0.72],['Từ khóa OTP',0.21]],41:[['Đường dẫn ngắn',0.31],['Ít ký tự đặc biệt',-0.15]],68:[['Hứa quà',0.65],['Liên kết thiết bị',0.59]]})[c.p]
+return '<details class="evi"><summary>Yếu tố ảnh hưởng P1 · SHAP mẫu</summary><p class="muted">Số giả lập trên thang đầu ra thô. Dấu + làm tăng điểm, dấu − làm giảm điểm. Không cộng trực tiếp vào xác suất.</p>'+feats.map(([n,v])=>'<div class="spread"><small>'+n+'</small><b>'+(v>0?'+':'')+v+'</b></div>'+bar(Math.abs(v)*70,v>0?'#e9a140':'#1aa58a')).join('')+'</details>'}
+function log(x){eventLog(x,"Tri thức");audit.unshift(new Date().toLocaleTimeString('vi-VN')+'　'+x);render()}
+let knowledgeActor='EDITOR'
+const knowledgeActors={EDITOR:'Biên tập viên',REVIEWER:'Người duyệt',RELEASER:'Người phát hành'}
+function knowledgePermission(actor){if(knowledgeActor===actor)return true;modal('Chưa đúng vai mô phỏng','<p>Hãy chọn vai '+knowledgeActors[actor]+' trong thanh quản trị để thử thao tác này. Đây là mô phỏng quy trình, không phải xác thực thật.</p>');return false}
+function updateKB(n){let required={1:'EDITOR',2:'REVIEWER',3:'RELEASER',4:'RELEASER',5:'REVIEWER'}[n];if(!required||!knowledgePermission(required))return;let expected={1:'Nháp',2:'Chờ duyệt',3:'Đã duyệt',4:'Đang dùng',5:'Chờ duyệt'}[n];if(state!==expected)return;if(n===1){let text=by('proposal').value.trim();if(!text||/https?:|\d{5,}|@/.test(text)){by('msg').textContent='Cần nội dung không có liên kết hoặc định danh.';return}proposal=text;state='Chờ duyệt';log('Biên tập viên gửi bản nháp K03')}
+if(n===2){state='Đã duyệt';log('Người duyệt mẫu xác nhận K03')}
+if(n===3){state='Đang dùng';release=13;notifyKB=true;log('Phát hành KB13 cùng Q13 cho phiên mới')}
+if(n===4){release=12;notifyKB=true;state='Nháp';log('Quay lui về KB12 và Q12')}
+if(n===5){let reason=by('reason').value.trim();if(!reason){by('reason').focus();return}state='Nháp';log('Trả bản nháp. '+reason)}}
+function knowledge(){return `<div class="grid"><section class="stack"><div class="spread"><h2>Cập nhật tri thức</h2>${pill(state,'blue')}</div><h3>K03　/　Phí giao lại đơn hàng</h3><p>Nguồn mẫu nội bộ S03, rà soát 14/12/2026. Phạm vi T03. Bản thử vai trò biên tập, duyệt và phát hành.</p><small>KB12　/　BẢN GỐC</small><blockquote>Đối chiếu khoản phí trong đơn hàng gốc trước khi thanh toán.</blockquote>
+<label for="proposal">Nội dung đề xuất KB13</label><textarea id="proposal" maxlength=280 ${state==='Nháp'?'':'readonly'}>${esc(proposal)}</textarea><div id="msg" class="err"></div>
+${state==='Nháp'?btn('Gửi duyệt','updateKB(1)','primary'):state==='Chờ duyệt'?'<p><label><input type="checkbox" onchange="by(\'approve\').disabled=!this.checked"> Đã kiểm tra nguồn, quyền riêng tư và ca hợp lệ</label></p><button id="approve" disabled class="primary" onclick="updateKB(2)">Duyệt bản mẫu</button><hr><input id="reason" aria-label="Lý do trả lại" placeholder="Lý do trả lại"> '+btn('Trả lại','updateKB(5)'):state==='Đã duyệt'?btn('Phát hành KB13 + Q13','updateKB(3)','primary'):btn('Quay lui KB12','updateKB(4)')}</section>
+<div class="stack"><section class="dark"><small>PHIÊN BẢN ĐANG DÙNG</small><h1>KB${release} + Q${release}</h1><p>Phiên cũ giữ bản đã ghim. Hãy mở ca mới để xem lời khuyên ở bước 5.</p>${btn('Thử ca giao hàng','loadSample(0)','','box')}</section><section><h2>Lịch sử thay đổi</h2><br>${audit.map(x=>'<div class="timeline">'+esc(x)+'</div>').join('')}</section></div></div>`}
+let seq=4100,notifyKB=false,demoPick=false,edit=-1
+const B=btn,P=pill,$=by,labels=['Không','Có','Không rõ']
+function modal(t,html){if($('pop').open)$('pop').close();$('pop').innerHTML='<div class="spread"><h2 id="dialog-title">'+esc(t)+'</h2>'+B('Đóng','closePop()')+'</div><hr>'+html;$('pop').showModal();$('pop').scrollTop=0;$('pop').querySelector?.('button')?.focus()}
+function closePop(){$('pop').close();render();document.querySelector('main')?.focus({preventScroll:true})}
+function settingsDialog(){modal('Tùy chọn cho toàn bộ tab',`<p>Áp dụng cho lượt mới. Lượt đang mở giữ câu trả lời và đánh giá ban đầu. Ghi nhớ cách trình bày và đóng góp mẫu là hai lựa chọn độc lập, mặc định tắt. Tắt đóng góp sẽ ngừng tạo mẫu mới; mẫu đã xuất bản cần Admin thu hồi. Tải lại trang đặt lại các tùy chọn.</p>${[['verify','Mời xác minh cho lượt mới'],['explain','Cho phép diễn giải mô phỏng'],['remember','Ghi nhớ cách trình bày từ góp ý'],['contribute','Đóng góp mẫu đã lọc cho các lượt thử sau'],['simple','Ưu tiên lời giải thích ngắn']].map(([k,t])=>'<p><label><input type="checkbox" '+(userSettings[k]?'checked':'')+' onchange="userSettings[\''+k+'\']=this.checked"> '+t+'</label></p>').join('')}<p>Đổi tùy chọn không đổi P1 hoặc cấp thêm lượt diễn giải. Diễn giải mô phỏng bị tắt ngay cả với phiên đang mở.</p>${B('Xóa dữ liệu kiểm tra','closePop();go(1)')}${B('Xem đối chiếu 18 HAX','hax()')}`)}
+const row=(a,b)=>'<div class="spread item"><div>'+a+'</div>'+b+'</div>'
+function confirmDeletion(i){
+const all=i===-1,c=records[i]
+if(!all&&!c)return
+modal(all?'Xóa toàn bộ lịch sử?':'Xóa lượt kiểm tra?',`
+<p>${all?'Bạn sẽ xóa '+records.length+' lượt kiểm tra của bạn, kể cả lượt đang làm dở.':'Bạn sẽ xóa lượt kiểm tra <b>'+esc(c.host)+'</b> lúc '+c.tm+'.'}</p>
+<p>Câu trả lời đi kèm cũng sẽ bị xóa. Góp ý đã gửi vẫn còn ở phần quản trị. Bạn không thể hoàn tác.</p>
+<div class="row"><button type="button" autofocus onclick="closePop()">Hủy</button>${B(all?'Xóa tất cả':'Xóa lượt này','deleteRecords('+i+')','danger')}</div>`)}
+async function deleteRecords(i){
+
+
+const removed=i===-1?records.splice(0):records.splice(i,1)
+if(removed.includes(current)){current=null;step=1;pending='';edit=-1}
+closePop();go(1)}
+function historyPage(){return `<section class="historyPage"><div class="spread"><h2>Lịch sử kiểm tra</h2>${records.length?B('Xóa lịch sử','confirmDeletion(-1)','del'):''}</div>
+<p>Tải lại trang sẽ xóa toàn bộ lượt thử và mẫu. Xóa lượt không xóa mẫu đã tách vì mẫu không lưu liên kết với bạn.</p>
+${records.length?records.map((c,i)=>`<div class="spread item historyItem"><div><strong>${esc(c.host)}</strong><div class="muted">${c.tm}　·　${c.done?'Đã hoàn tất':'Đang ở bước '+c.stage+' / 5'}${c.sample>=0?'　·　Mẫu':''}</div></div>
+<div class="row">${B(c.done?'Xem kết quả':'Tiếp tục','openCase('+i+')',c.done?'':'primary')}${B('Xóa','confirmDeletion('+i+')','del')}</div></div>`).join(''):`<div class="emptyHistory"><div class="badge">${I('history')}</div><h3>Chưa có lượt kiểm tra nào</h3><p>Khi kiểm tra một liên kết, bạn có thể quay lại đây để xem kết quả hoặc tiếp tục trả lời.</p>${B('Kiểm tra website','go(0)','primary','scan')}</div>`}</section>`}
+function track(c){
+const sh=shadow(c),key=JSON.stringify([c.a,c.done,c.opened,c.was3])
+if(c.lastKey===key)return
+c.lastKey=key
+c.events??=[]
+const old=c.events.at(-1)
+const codes=c.a.map(([j,y])=>'CTX_R0'+j+' '+['NO','YES','UNKNOWN'][y])
+const name=c.done?c.reason:!old?'Ghi đánh giá ban đầu':codes.length>old.codes.length?'Ghi câu trả lời':codes.join()!=old.codes.join()?'Sửa câu trả lời':c.opened?'Mở xác minh':'Đề nghị xác minh'
+c.events.push({time:Date.now(),name,codes,sh})
+}
+async function move(n){step=n;current.stage=n;if(n===3)current.was3=true;pending='';edit=-1;if(n===4)current.opened=true;track(current);await sync(current);go(0)}
+function revise(i){if(!current||current.done||step!==4||!Number.isInteger(i)||i< -1||i>=current.a.length)return;edit=i;pending='';render()}
+async function commit(y){
+ let c=current;if(!c||c.done||step!==4||![0,1,2].includes(y))return
+ if(edit>=0){if(!c.a[edit])return;c.a[edit][1]=y;track(c);await sync(c);edit=-1;pending='';render();return}
+ let id=c.q[c.a.length];if(!id||c.a.length>=c.limit)return
+ c.a.push([id,y]);pending='';await move(4)
+}
+function stop(){finish('Đã bỏ qua')}
+const whyQ=['','Thời hạn trong tin nhắn có thể khác với thời hạn ghi trên trang.','Để chọn cách liên hệ lại phù hợp. Người lạ không nhất thiết là người lừa đảo.','Bản sao trang không cho biết người gửi còn yêu cầu gì riêng. Đừng gửi mã thật tại đây.','Tên người gửi tự giới thiệu chưa đủ để xác minh danh tính.','Việc đối chiếu qua kênh riêng giúp bạn biết có cần kiểm tra thêm hay không.','Lời mời cài đặt có thể xuất hiện trong tin nhắn, ngoài nội dung trang.','Phần thưởng trong tin nhắn có thể khác với điều kiện ghi trên trang.']
+const stories=[
+['Khoan trả phí giao lại','Trang yêu cầu đóng 15.000đ và đặt thời hạn 15 phút. Áp lực thời gian có thể khiến bạn thanh toán trước khi kiểm tra đơn.','Chưa biết đơn vị giao hàng có thực sự yêu cầu khoản phí này không.','Mở ứng dụng đã đặt hàng và đối chiếu khoản phí trong đơn gốc.'],
+['Đóng trang và không nhập mã','Trang yêu cầu mã dùng một lần để mở khóa tài khoản. Biểu mẫu gửi thông tin sang một tên miền khác.','Chưa xác minh được ai quản lý trang nhận dữ liệu.','Nếu đã nhập thông tin, hãy liên hệ ngay đơn vị quản lý tài khoản qua kênh bạn đã biết.'],
+['Tạm dừng nạp tiền','Trang hứa trả hoa hồng sau khi nạp tiền và đề nghị cài ứng dụng để nhận tiền.','Chưa xác minh được đơn vị tuyển dụng hoặc điều kiện rút tiền.','Tự tìm kênh tuyển dụng của tổ chức và hỏi lại trước khi nạp tiền hay cài ứng dụng.'],
+['Chưa thấy yêu cầu cung cấp mã','Trang này nhắc bạn không chia sẻ mã dùng một lần (OTP). Đây là lời cảnh báo, không phải yêu cầu nhập mã.','Bản sao chỉ phản ánh nội dung tại một thời điểm. Bạn vẫn nên kiểm tra người gửi.','Tiếp tục giữ kín mã. Nếu có người yêu cầu gửi mã, hãy kiểm tra lại qua kênh chính thức.'],
+['Chưa đủ thông tin về trang đích','Chỉ có đường dẫn ngắn. Không thể biết nội dung cuối cùng từ địa chỉ này.','Một đường dẫn ngắn cũng có thể hợp lệ. Chưa kiểm tra được nơi nhận thông tin.','Hãy tự mở ứng dụng chính thức để kiểm tra yêu cầu thay vì đi theo liên kết.'],
+['Chưa nên quét mã nhận quà','Trang hứa tặng quà và yêu cầu quét mã để liên kết thiết bị. Đây có thể là thao tác cấp quyền truy cập.','Chưa đọc được đích của mã hoặc xác thực đơn vị tặng quà.','Mở ứng dụng chính thức và kiểm tra xem chương trình có thật không.']]
+function story(c){if(c.sample>=0)return stories[c.sample];let clues={T01:'thông tin đăng nhập hoặc mã xác thực',T03:'khoản phí',T04:'nạp tiền hoặc hoa hồng',T05:'cài đặt ứng dụng',T06:'quà tặng',T07:'quét mã QR'}
+return ['Chưa thể kết luận về website',c.types.length?'Bản sao có nhắc đến '+c.types.map(x=>clues[x]).join(', ')+'. Các từ này cũng có thể xuất hiện trong hướng dẫn hợp lệ.':c.ev.length>1?'Chưa thấy cụm từ cần lưu ý trong phần chữ đọc được.':'Chưa có nội dung trang để kiểm tra. '+(c.coverage.startsWith('Quá')?'Bản sao lớn hơn 2 MiB.':''),'Bản thử chỉ đọc một phần văn bản có sẵn, không mở website hoặc chạy mô hình dự đoán.','Tự tìm kênh liên hệ của đơn vị tự xưng và kiểm tra yêu cầu trước khi làm theo.']}
+function promptBox(c){let i=edit>=0?edit:c.a.length,id=c.q[i]
+if(!id)return `<h2>Kiểm tra lại câu trả lời</h2><p>Mình sẽ dựa vào những câu bạn đã xác nhận để đưa ra lời khuyên. Bạn có thể sửa từng câu.</p>${c.a.map(([j,v],k)=>row('<small>'+esc(questions[j][0])+'</small><br><b>'+labels[v]+'</b>',B('Sửa','revise('+k+')','ghost'))).join('')}<hr>${B('Xác nhận và xem lời khuyên',"finish('Đã hoàn tất câu hỏi')",'primary','arrow')}`
+return `<div class="spread"><h2>Làm rõ tình huống</h2>${P((edit>=0?'Sửa câu ':'Câu ')+(i+1)+' / '+c.q.length,'blue')}</div>
+${c.a.map(([j,v],k)=>row('<small>'+esc(questions[j][0])+'</small><br><b>'+labels[v]+'</b>',B('Sửa', 'revise('+k+')','ghost'))).join('')}
+<div class="bubble"><h3>${questions[id][0]}</h3><p>${whyQ[id]}</p></div>
+${pending==='secret'?'<p role="alert" class="err">Mình đã bỏ nội dung có thể chứa dữ liệu riêng tư. Bạn chỉ cần chọn một phương án.</p>':pending!==''?'<p role="status">Mình hiểu là <b>'+labels[pending]+'</b>. Chọn lại bên dưới để xác nhận hoặc sửa.</p>':''}
+<div class="row">${[1,0,2].map(y=>B(labels[y],'commit('+y+')',pending===y?'primary':'')).join('')}</div>
+<form class="row chatbox" onsubmit="event.preventDefault();confirmText(this.elements[0].value)"><input maxlength="220" required aria-label="Diễn đạt bằng lời" placeholder="Hoặc trả lời bằng lời của bạn…"><button class="primary" aria-label="Gửi để xác nhận">${I('send')}</button></form>
+<p class="muted">Chỉ ghi lựa chọn bạn xác nhận. Không gửi mã hoặc mật khẩu. Bạn có thể xem lại và sửa trước khi kết thúc.</p>
+${edit>=0?B('Hủy sửa','revise(-1)'):B('Bỏ qua và xem lời khuyên','stop()','ghost')}`}
+function situational(c){
+let pair=[
+['Nếu tôi đang đợi một đơn hàng thì sao?','Việc bạn đang đợi hàng chưa chứng minh tin nhắn này đến từ đơn vị giao hàng. Hãy đối chiếu mã đơn và số tiền trong ứng dụng bạn dùng để mua hàng.'],
+['Tôi đã nhập mã rồi thì làm gì?','Dừng nhập thêm thông tin. Hãy mở trực tiếp ứng dụng chính thức hoặc dùng số liên hệ đã biết để báo sự việc và kiểm tra hoạt động tài khoản.'],
+['Vì sao cần kiểm tra người tuyển dụng?','Lời hứa trả hoa hồng có thể khiến bạn nạp tiền trước khi xác minh công việc. Kiểm tra tên vị trí và thông tin liên hệ qua nguồn tuyển dụng độc lập.'],
+['Vì sao có chữ OTP mà ít dấu hiệu?','Điểm khác biệt nằm ở câu “không cung cấp”. Trang đang khuyên bạn giữ kín mã. Hãy xem cả câu thay vì chỉ nhìn từ OTP.'],
+['Tôi có cần mở trang để kiểm tra không?','Không cần mở liên kết. Hãy xem thông báo trong ứng dụng chính thức hoặc xác minh bằng kênh liên hệ đã biết.'],
+['Vì sao cần chú ý yêu cầu quét mã?','Lời mời nói về quà tặng nhưng hành động lại là liên kết thiết bị. Hai việc khác nhau, nên hãy xác minh mục đích qua kênh chính thức trước.']
+][c.sample]||['Vì sao chưa có kết luận?','Bản thử không truy cập trang hoặc chạy mô hình thật. Các đoạn chữ có thể thiếu bối cảnh. Bạn có thể cung cấp bản sao HTML đã loại bỏ dữ liệu riêng tư hoặc trả lời câu hỏi về người gửi.']
+return '<details class="evi context"><summary>'+I('bot')+' '+pair[0]+'</summary><p>'+pair[1]+'</p></details>'}
+function technical(c){return `<div class="row">${P(['B1','B3'].includes(c.mode)?'XGBoost · '+c.mode:c.mode,'blue')}${P('KB'+c.kb)}${P('P1 '+(c.p??'—'))}${P('P2 '+(shadow(c)??'—'))}</div>
+<p class="muted">Thang 100 điểm minh họa. Điểm trên trang (P1) giữ nguyên. Chỉ số theo câu trả lời (P2) dùng thử nghiệm, không phải xác suất. Dấu gạch ngang là chưa có điểm.</p>${explain(c)}<p>Nhãn mô phỏng · ${c.labels.map(t=>tags[t]).join(', ')||'Chưa có'}</p>`}
+function reasons(c){let s=story(c)
+return `<div class="stack"><section><div class="spread">${P(c.p===null?'Chưa xác định':level(c.p),shade(c.p))}<small>${c.sample<0?'Dữ liệu bạn nhập':'Tình huống mẫu'}</small></div><h2 style="margin-top:14px">${s[0]}</h2><p>${s[1]}</p><p class="muted">${c.mode==='B3'?'Mẫu này có đường dẫn và bản sao HTML. Ảnh và tài liệu đính kèm chưa được phân tích. Mở phần căn cứ để xem dấu hiệu cụ thể.':c.mode==='B1'?'Chỉ có đường dẫn. Chưa thể kiểm tra nội dung trang hoặc nơi liên kết dẫn đến.':'Chỉ kiểm tra dấu hiệu trong dữ liệu bạn nhập. Chưa có dự đoán từ mô hình.'}</p><div class="note">${s[2]}</div>${situational(c)}
+<details class="evi"><summary>Xem căn cứ của nhận xét</summary><p class="muted">Đây là thông tin có trong ${c.sample>=0?'tình huống mẫu':'dữ liệu bạn cung cấp'}. Trang thật chưa được mở.</p>${c.ev.map((e,i)=>[...e,i]).map(([key,x,i])=>'<div class="item"><small>E'+String(i+1).padStart(2,'0')+' · '+(({Hostname:'Tên miền',title:'Tiêu đề trang',h1:'Dòng chính',p:'Nội dung trang',form:'Nơi nhận thông tin',input:'Thông tin trang yêu cầu',label:'Nhãn trên trang',button:'Nút trên trang',placeholder:'Gợi ý nhập thông tin',meta:'Siêu dữ liệu',alt:'Mô tả ảnh','aria-label':'Nhãn trợ năng'})[key]||esc(key))+'</small><div data-verbatim>'+esc(x)+'</div></div>').join('')}</details>
+</section></div>`}
+function outcome(c){
+let yes=c.a.filter(x=>x[1]===1).map(x=>x[0]),advice=[c.extra&&c.sample===0?c.extra:story(c)[3]]
+if(yes.includes(3))advice.unshift('Không gửi mã hay mật khẩu cho người nhắn. Nếu đã gửi, hãy liên hệ ngay đơn vị quản lý tài khoản qua kênh đã biết.')
+if(yes.includes(1))advice.push('Bạn nói tin nhắn cũng thúc ép. Hãy dành thời gian đối chiếu dù sắp hết hạn.')
+if(yes.includes(2))advice.push('Để kiểm tra người gửi lạ, dùng số đã lưu hoặc kênh công khai mà bạn tự tìm.')
+if(yes.includes(4))advice.push('Đối chiếu tên tổ chức người gửi tự xưng với kênh liên hệ do bạn tự tìm.')
+if(yes.includes(5))advice.push('Dựa vào kết quả bạn đã kiểm tra qua kênh riêng. Nếu còn mâu thuẫn, tạm dừng thao tác.')
+if(yes.includes(6))advice.unshift('Không cài thêm ứng dụng qua liên kết người gửi cung cấp.')
+if(yes.includes(7))advice.push('Đọc điều kiện nhận quà ngay trong ứng dụng của đơn vị tổ chức.')
+if(c.template&&c.ragAdvice){let card=cards.find(r=>'C'+r[0]===c.template);if(card?.[4]==='PUBLISHED')advice.unshift(c.ragAdvice);else advice.unshift('Hướng dẫn tham chiếu đã bị thu hồi. Hãy kiểm tra qua kênh chính thức do bạn tự tìm.')}
+return `<h2>Việc bạn nên làm</h2>${c.a.length?'<p>Bạn đã xác nhận '+c.a.filter(x=>x[1]!==2).length+' trong '+c.a.length+' câu. '+(c.a.some(x=>x[1]===2)?'Những mục chưa rõ vẫn để ngỏ. ':'')+'Thông tin bạn cung cấp giúp chọn cách xử lý phù hợp.</p>':''}${(c.simple||userSettings.simple)?simpler(c):""}${advice.map((t,i)=>'<div class="todo"><b>'+(i+1)+'</b><div>'+esc(t)+'</div></div>').join('')}
+<p class="muted">Dựa trên hướng dẫn minh họa${c.a.length?' và câu trả lời của bạn':''}. ${c.kb!==release?'Có hướng dẫn mới. Phiên này giữ kết quả trước đó.':''}</p>
+${c.a.length?'<details class="evi"><summary>Những gì bạn đã chia sẻ</summary>'+c.a.map(([id,v])=>'<p>'+questions[id][0]+' <b>'+labels[v]+'</b></p>').join('')+'<small>Đây là thông tin tự khai. Để thay đổi sau khi kết thúc, hãy mở lượt kiểm tra mới.</small></details>':''}
+${c.sent?P('Đã gửi để rà soát trong bản thử','cyan'):`<details class="evi"><summary>Góp ý về kết quả</summary><p>Chỉ chuyển mã phiên, loại góp ý và phần bạn chọn đến phần quản trị trong tab này. Nếu bạn chọn “Lý do khó hiểu”, mình sẽ giải thích ngắn hơn cho lượt này. Đánh giá ban đầu vẫn giữ nguyên. Nếu bật ghi nhớ cách trình bày, các lượt sau trong tab cũng dùng cách giải thích ngắn.</p><div class="row"><select id="fbTarget" aria-label="Phần cần góp ý"><option value="RESULT">Toàn bộ kết quả</option><option value="ADVICE">Lời khuyên</option><option value="QUESTION">Câu hỏi</option>${c.ev.map((e,i)=>'<option value="E'+String(i+1).padStart(2,'0')+'">Căn cứ E'+String(i+1).padStart(2,'0')+'</option>').join('')}</select><select id="fb" aria-label="Loại góp ý">${['Báo nhầm','Bỏ sót dấu hiệu','Lý do khó hiểu','Câu hỏi không phù hợp','Lời khuyên chưa hữu ích'].map(x=>'<option>'+x+'</option>').join('')}</select>${B('Gửi góp ý','sendFeedback()')}</div></details>`}
+<hr>${B('Kiểm tra liên kết mới','resetScan()','primary','scan')}`}
+function simpler(c){
+let plain=['Có đơn hàng thật hay không vẫn chưa rõ. Chỉ trả phí sau khi kiểm tra trong ứng dụng đặt hàng.','Trang muốn bạn nhập mã bí mật. Hãy đóng trang và tự liên hệ ngân hàng.','Bạn đang được yêu cầu trả tiền để nhận việc. Hãy dừng lại và hỏi trực tiếp nơi tuyển dụng.','Trang nhắc bạn giữ kín mã. Trang không yêu cầu bạn gửi mã.','Chỉ nhìn đường dẫn này thì chưa biết nó dẫn tới đâu. Hãy tự mở ứng dụng chính thức.','Trang mời nhận quà nhưng lại yêu cầu kết nối thiết bị. Đừng quét mã khi chưa rõ mục đích.']
+return '<div class="note" role="status"><b>Giải thích ngắn gọn</b><div>'+(plain[c.sample]||'Bản thử chưa kiểm tra được website thật. Bạn nên hỏi lại đơn vị liên quan qua kênh do bạn tự tìm.')+'</div><small>Hiển thị theo tùy chọn hoặc góp ý của bạn. Đánh giá ban đầu giữ nguyên.</small></div>'}
+function sendFeedback(){if(!current||!current.done||current.sent)return;let target=$('fbTarget').value;if(!['RESULT','ADVICE','QUESTION',...current.ev.map((e,i)=>'E'+String(i+1).padStart(2,'0'))].includes(target)||!['Báo nhầm','Bỏ sót dấu hiệu','Lý do khó hiểu','Câu hỏi không phù hợp','Lời khuyên chưa hữu ích'].includes($('fb').value))return;current.simple=$('fb').value==='Lý do khó hiểu';if(current.simple&&userSettings.remember)userSettings.simple=true;feedback.unshift({id:current.id,kind:$('fb').value,target:$('fbTarget').value});current.sent=true;eventLog('Gửi góp ý cho '+current.id,'Phản hồi');render()}
+function review(){let c=current,s=story(c),opt=c.p===12
+let content=step===2?`<h2>Bước tiếp theo</h2><p>${esc(c.extra&&c.sample===0?c.extra:s[3])}</p>
+${c.limit?'<p>Trang web không cho biết bạn nhận tin trong hoàn cảnh nào. Bạn có thể bổ sung thông tin để nhận hướng dẫn sát hơn.</p>':c.p>=85?'<p>Dừng tương tác với trang này. Bạn không cần trả lời thêm.</p>':'<p>Bạn đã tắt lời mời xác minh. Bạn vẫn có thể xem hướng dẫn và kiểm tra qua kênh độc lập.</p>'}
+<div class="row">${c.limit?B(opt?'Bổ sung tình huống':'Xem cách xác minh','move(3)',opt?'':'primary','arrow'):''}${B('Xem lời khuyên',c.limit?'stop()':"finish('Dừng sớm')",opt||!c.limit?'primary':'ghost')}</div>
+`:
+step===3?`<h2>Bạn muốn kiểm tra thêm?</h2><div class="bubble">${whyQ[c.q[0]]} Mình có thể hỏi tối đa ${c.q.length} câu ngắn để làm rõ tình huống.</div><p>Bạn có thể bỏ qua bất cứ lúc nào. Trả lời chỉ giúp bổ sung lời khuyên, không làm thay đổi đánh giá ban đầu.</p><div class="row">${B('Trả lời câu hỏi','move(4)','primary','msg')}${B('Bỏ qua','stop()','ghost')}</div>`:step===4?promptBox(c):outcome(c)
+return `<div class="spread"><div><small>${c.ev.length>1?'Đã đọc bản sao trang':'Chỉ đọc được địa chỉ'}　/　${c.tm}</small><h2 class="host">${esc(c.host)}</h2></div>${B('Kiểm tra mới','resetScan()','ghost','scan')}</div>
+<div class="grid checkrow step${step}">${reasons(c)}<section class="ask"><div class="row"><div class="badge">${I('bot')}</div><b>Hướng dẫn cho bạn</b></div>${content}</section></div>`}
+function userView(){let nav=(i,n,ic)=>B(n,'go('+i+')',tab===i?'sel':'',ic)
+return `<header>${brand}<nav>${nav(0,'Kiểm tra','scan')}${nav(1,'Lịch sử','history')}${B('Các phần mới','showChanges()')}${B('Tùy chọn','settingsDialog()','','book')}</nav>${B('Quản trị','adminGo(0)','','dash')}</header>
+<main tabindex="-1">${notifyKB?'<div class="note spread">Hướng dẫn vừa được cập nhật. Các lượt mới sẽ dùng nội dung mới.'+B('Đã hiểu','notifyKB=false;render()')+'</div>':''}
+${tab===1?historyPage():
+'<div class="steps">'+['Nhập liệu','Dấu hiệu','Xác minh','Hỏi đáp','Lời khuyên'].map((x,i)=>(i?'<i></i>':'')+'<div class="'+(i+1===step?'current':i<step?'passed':'')+'"'+(i+1===step?' aria-current="step"':'')+'><b>'+(step===5&&((i===3&&!current.opened)||(i===2&&!current.was3))?'–':i+1<step?'✓':i+1)+'</b>'+x+'</div>').join('')+'</div>'+(step===1?entry():review())}
+<footer>ENG02 v4.1　/　Bản thử ENG02. Dữ liệu tạm trong tab. Câu hỏi và lời khuyên dùng quy tắc có sẵn.</footer></main>`}
+
+const adminNames=['Tổng quan quản trị','Người dùng','Giám sát hệ thống','Nguồn cảnh báo','Quản lý tri thức','Phản hồi','Quản lý mô hình']
+const subNames=['Lượt kiểm tra','Nhật ký hoạt động','Giám sát vận hành'],opsNames=['Tổng quan Engine','Trợ lý kiểm chứng','Cập nhật tri thức','MLOps']
+let area=0,sub=0,view=0,page=0,search='',risk='',status='',audKind='',asof=Date.now(),focusUser='',srcState='Chờ duyệt',fromTime='',toTime='',engineFilter='',logs=[],kbTab=0
+const fmt=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit',day:'2-digit',month:'2-digit'}),pct=(x,n)=>n?Math.round(x*100/n)+'%':'Chưa có mẫu',value=(x)=>x??'—',avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length)+' ms':'—',p95=arr=>{if(!arr.length)return '—';let a=[...arr].sort((x,y)=>x-y),j=.95*(a.length-1),r=j%1;return Math.round(a[Math.floor(j)]*(1-r)+a[Math.ceil(j)]*r)+' ms'}
+const seeded=Array.from({length:62},(_,i)=>{let k=[0,3,4,1,2,5,3,3,0,4,3][i%11],o=samples[k],fail=i%23===6,deg=k===4&&i%2===0,p=fail?null:o[5],routeAsk=p!==null&&p>=35&&p<85,opened=routeAsk&&i%5!==3,a=opened?o[7].slice(0,i%4===2?1:2).map((j,n)=>[j,(i+n)%3]):[],at=Date.now()-60000*(i<7?3+8*i:i<35?62+43*(i-7):1500+(i-35)*310);return {idx:i,at,host:o[3].split('/')[0],sample:k,p,mode:fail?'—':k===4?'B1':'B3',id:'ENG-'+(3999-i),user:'U-'+(101+i%12),state:fail?'Lỗi 503':deg?'Hạ cấp':'Thành công',duration:fail?null:k===4?55+i%49:183+(i*37)%270,opened,a,done:true,kb:12,reason:fail?'Không có mô hình khả dụng':opened?i%4===2?'Đã bỏ qua':'Hoàn tất':routeAsk?'Từ chối trước mở':'Dừng theo ngưỡng',labels:o[6],types:[],coverage:deg?'Bản sao lỗi':k===4?'Chỉ URL':'URL và HTML',seed:true}})
+const timeSpan=()=>[3600000,86400000,604800000][windowIndex]
+function data(){return [...records.map(c=>({...c,state:c.p===null?'Đọc cục bộ':'Thành công',user:'U-local',duration:null})),...seeded].sort((a,b)=>b.at-a.at)}
+function windowed(arr){return arr.filter(c=>windowIndex===3?c.at>=Date.parse(fromTime)&&c.at<=Date.parse(toTime):c.at>=asof-timeSpan())}
+function eventLog(x,k){asof=Date.now();logs.unshift({at:Date.now(),kind:k,text:x,actor:k==='Phản hồi'?'U-local':'Quản trị mẫu',status:'Thành công'})}
+function ledger(){return windowed([...logs,...data().map(c=>({at:c.at,kind:'Phân tích',actor:c.user,text:'Kiểm tra '+c.id,id:c.id,status:c.state}))].sort((x,y)=>y.at-x.at))}
+function resetFilters(){page=0;search=risk=status=audKind=focusUser=engineFilter=''}
+function adminGo(i,s=0,v=0){if(i===4)tab5=0;area=i;sub=s;view=v;resetFilters();asof=Date.now();go(3)}
+function mon(s=2,v=0){adminGo(2,s,v)}
+const arrow=(t,f)=>B(t+' →',f,'lnk'),grid2=(...x)=>'<div class="grid">'+x.join('')+'</div>',box=(h,t,act='')=>'<section><div class="spread"><h3>'+h+'</h3>'+act+'</div>'+t+'</section>',kpis=a=>'<div class="grid cards stats">'+a.map(([x,y,n=''])=>'<section><small>'+x+'</small><div class="kpi">'+value(y)+'</div>'+(n?'<small>'+n+'</small>':'')+'</section>').join('')+'</div>'
+const tabs=(a,i,fn)=>'<div class="tabs">'+a.map((x,j)=>B(x,fn(j),i===j?'active':'')).join('')+'</div>',detailsList=a=>a.map(([x,y])=>row(x,'<b>'+y+'</b>')).join(''),tone=x=>x==='Lỗi 503'||x==='Có lỗi'||x==='Nghiêm trọng'?'red':/Hạ cấp|Chờ|cao|rà soát|Cần/.test(x)?'amber':x==='—'?'':'blue'
+function table(cols,rows){return '<div class="tablewrap"><table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(!rows.length?'<p class="blank">Không có bản ghi phù hợp trong khoảng này.</p>':'')}
+function choose(id,name,vals,selected=''){return '<select id="'+id+'" aria-label="'+name+'"><option value="">'+name+'</option>'+vals.map(x=>'<option '+(selected===x?'selected':'')+'>'+x+'</option>').join('')+'</select>'}
+function pager(a,fun){let n=Math.max(1,Math.ceil(a.length/8));page=Math.min(page,n-1);return fun(a.slice(page*8,page*8+8))+'<div class="spread foot"><small>'+a.length+' bản ghi　·　Trang '+(page+1)+' / '+n+'</small><div class="row"><button '+(!page?'disabled':'')+' onclick="page--;render()">Trang trước</button><button '+(page+1>=n?'disabled':'')+' onclick="page++;render()">Trang sau</button></div></div>'}
+function customRange(){modal('Khoảng thời gian',`<p>Tối đa 7 ngày. Dùng giờ trên thiết bị.</p><div class="stack"><label>Từ <input type=datetime-local id="from" value="${fromTime}"></label><br><label>Đến <input type=datetime-local id="to" value="${toTime}"></label><div id="bad" role="alert" class="err"></div>${B('Áp dụng','applyRange()','primary')}</div>`)}
+function applyRange(){let x=$('from').value,y=$('to').value,dt=Date.parse(y)-Date.parse(x);if(!dt||dt<0||dt>604800000){$('bad').textContent='Chọn đủ hai mốc, theo thứ tự và tối đa 7 ngày.';return}fromTime=x;toTime=y;windowIndex=3;page=0;closePop();render()}
+function controls(){return `<div class="row"><select aria-label="Khoảng thời gian" onchange="if(this.selectedIndex===3){this.selectedIndex=windowIndex;customRange()}else{windowIndex=this.selectedIndex;page=0;render()}">${['1 giờ qua','24 giờ qua','7 ngày qua','Tùy chỉnh'].map((x,j)=>'<option '+(j===windowIndex?'selected':'')+'>'+x+'</option>').join('')}</select>${windowIndex===3?B('Đổi mốc','customRange()'):''}${B('↻　Làm mới','asof=Date.now();render()','refresh')}</div>`}
+function influence(c){
+let cumulative=0
+return contextTrace(c)+'<hr><h3>Phân tích kỹ thuật</h3>'+technical(c)+'<h3>Ảnh hưởng của ngữ cảnh</h3>'+ (c.a.map(([id,y])=>{
+let before=cumulative; cumulative+=y===1?questions[id][2]:0
+let delta=c.p===null?'Không tính điểm':'+'+(Math.min(100,c.p+cumulative)-Math.min(100,c.p+before))
+return row('CTX_R0'+id+' · '+questions[id][1]+' · '+labels[y],'<b>'+delta+'</b>')
+}).join('')||'<p>Chưa có câu trả lời.</p>')+'<p class="muted">Trọng số thử nghiệm, chỉ áp dụng cho P2. P1 giữ nguyên.</p>'+
+(c.events?'<h3>Nhật ký phiên</h3>'+c.events.map((e,i)=>'<div class="item"><small>'+fmt(e.time)+'</small><br><b>'+esc(e.name)+'</b> · P2 '+(e.sh??'—')+'<div class="muted">'+e.codes.join(' / ')+'</div></div>').join(''):'<small>Bản ghi mẫu không có lịch sử từng lần sửa.</small>')+
+(c.ev?'<details><summary>Chỉ mục nguồn đã đọc</summary>'+c.ev.map(([k],i)=>'<div>E'+String(i+1).padStart(2,'0')+' · '+esc(k)+'</div>').join('')+'</details>':'')
+}
+function showTrace(id){let c=data().find(x=>x.id===id);if(!c)return
+let fail=c.state==='Lỗi 503',line=[['Tiếp nhận',esc(c.host)+' · '+c.coverage],['Orchestrator / Gate 1',fail?'FAIL_CLOSED · MODEL_UNAVAILABLE':c.mode+' · '+c.state]]
+if(!fail)line.push(['Luật và mô hình',c.p===null?'Không chạy ML':c.labels.map(t=>t+' '+tags[t]).join(', ')||'Không có nhãn'],['Kết quả',c.p===null?'Chỉ đọc nội dung':'P1 '+c.p+' / 100 · '+level(c.p)],['Gate 2',c.stage===2?'Chưa tiếp tục':c.p>=85?'EXPLAIN_ONLY · EARLY_STOP':c.opened&&c.p<35?'SKIP · Làm rõ tự chọn':route(c)],['Trợ lý kiểm chứng',c.a.map(([j,y])=>'CTX_R0'+j+' · '+labels[y]).join('<br>')||'Chưa ghi nhận câu trả lời'],['Kết thúc',(c.reason||'Đang xem')+' · P2 '+value(shadow(c))+' · KB'+c.kb])
+modal('Chi tiết '+c.id,`<p>${c.seed?'Bản ghi mẫu':'Lượt trong tab'}　/　${fmt(c.at)}　/　${c.duration===null?'Chưa đo độ trễ':c.duration+' ms'}</p>${line.map(x=>'<div class="timeline"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>').join('')}${fail?'<p>Không tạo đánh giá. Không tự gán mức thấp.</p>':influence(c)+'<hr><small>Điểm minh họa. P2 không ghi đè P1. Không lưu tin nhắn tự do.</small>'}`)}
+const traceBtn=c=>B(c.id,"showTrace('"+c.id+"')",'lnk')
+function openUser(u){adminGo(2);focusUser=u;render()}
+function homeAdmin(a){let scored=a.filter(c=>c.p!==null),n=scored.length,errors=a.filter(c=>c.state==='Lỗi 503').length
+let bands=[['Thấp',0,35,'#367fda'],['Trung bình',35,65,'#e19820'],['Cao',65,85,'#ed6c37'],['Nghiêm trọng',85,101,'#d5404e']]
+return kpis([['Người dùng có hoạt động',new Set(a.map(c=>c.user)).size],['Lượt kiểm tra',a.length],['Rủi ro cao và nghiêm trọng',scored.filter(c=>c.p>=65).length],['Đã mở xác minh',a.filter(c=>c.opened).length]])+
+grid2(box('Phân bố rủi ro',bands.map(([x,l,r,col])=>{let count=scored.filter(c=>c.p>=l&&c.p<r).length;return '<div class="band"><div class="spread">'+x+'<b>'+count+'　'+pct(count,n)+'</b></div>'+bar(n?100*count/n:0,col)+'</div>'}).join('')+'<small>Chỉ tính '+n+' lượt có điểm. '+(a.length-n)+' lượt chưa có kết quả ML.</small>'),
+box('Trạng thái hệ thống',[['Orchestrator',a.length+' lượt tiếp nhận',errors?'Có lỗi':a.length?'Đã ghi nhận':'—'],['Machine Learning',n+' lượt có điểm',n?'Mô phỏng':'—'],['Trợ lý kiểm chứng','Câu hỏi theo quy tắc','Không gọi LLM'],['Cập nhật tri thức','KB'+release+' và Q'+release,state]].map(([x,y,z],i)=>row('<b>'+x+'</b><div class="muted">'+y+'</div>',B(z,'mon(2,'+[0,3,1,2][i]+')','state '+tone(z)))).join(''),arrow('Chi tiết','mon()')),
+box('Công việc cần xử lý', [['Nguồn cảnh báo chờ duyệt',+ (srcState==='Chờ duyệt'),'adminGo(3)'],['Đề xuất tri thức chờ duyệt',+(state==='Chờ duyệt'),'adminGo(4)'],['Phản hồi chưa tiếp nhận',feedback.filter(x=>!x.done).length,'adminGo(5)'],['Lỗi phân tích trong kỳ',errors,"mon(0);status='Lỗi 503';render()"]].map(([x,n,f])=>row(x,arrow(n,f))).join('')),
+box('Hoạt động gần đây',ledger().slice(0,4).map(x=>row('<b>'+esc(x.text)+'</b><div class="muted">'+fmt(x.at)+'</div>',P(x.status,tone(x.status)))).join('')||'<p>Chưa có hoạt động.</p>',arrow('Nhật ký','mon(1)')))}
+function listPage(a,isLog=false){
+let arr=(isLog?ledger():a).filter(c=>[c.id,c.text,c.host,c.actor,c.user].join(' ').toLowerCase().includes(search.toLowerCase())&&(!risk||level(c.p)===risk)&&(!status||c.state===status)&&(!audKind||c.kind===audKind)&&(!focusUser||c.user===focusUser))
+return box(isLog?'Nhật ký hoạt động':'Danh sách kiểm tra website',`
+<form class="row filters" onsubmit="event.preventDefault();search=$('s').value.trim();risk=$('r')?.value||'';status=$('st')?.value||'';audKind=$('kind')?.value||'';page=0;render()"><input id="s" aria-label="Tìm kiếm" placeholder="${isLog?'Sự kiện hoặc người thực hiện':'Mã lượt, tên miền hoặc người dùng'}" value="${esc(search)}">${isLog?choose('kind','Loại sự kiện',['Phân tích','Tri thức','Phản hồi','Nguồn','MLOps'],audKind):choose('r','Mọi mức rủi ro',[12,41,76,94,null].map(level),risk)+choose('st','Mọi trạng thái',['Thành công','Đọc cục bộ','Hạ cấp','Lỗi 503'],status)}<button class="primary">Lọc</button>${B('Xóa lọc','resetFilters();render()','ghost')}</form>${focusUser?P(focusUser,'blue'):''}
+${pager(arr,xs=>isLog?table(['Thời điểm','Sự kiện','Thực hiện','Loại','Trạng thái'],xs.map(x=>[fmt(x.at),x.id?traceBtn(x):esc(x.text),x.actor,x.kind,P(x.status,tone(x.status))])):table(['Mã lượt','Website','Người dùng','Rủi ro','Trạng thái','Thời điểm'],xs.map(c=>[traceBtn(c),esc(c.host),c.user,P(level(c.p),shade(c.p)),P(c.state,tone(c.state)),fmt(c.at)])))}`)}
+function trend(a){let end=windowIndex===3?Date.parse(toTime):Date.now(),start=windowIndex===3?Date.parse(fromTime):end-timeSpan(),bins=Array.from({length:12},()=>[0,0])
+a.forEach(c=>{let b=bins[Math.min(11,Math.max(0,Math.floor(12*(c.at-start)/(end-start))))];b[0]++;if(c.state==='Lỗi 503')b[1]++})
+let max=Math.max(1,...bins.map(z=>z[0]))
+return box('Lượt kiểm tra và lỗi theo thời gian','<div class="bars">'+bins.map(([n,e],j)=>'<div title="'+fmt(start+(end-start)*j/12)+' · '+n+' lượt, '+e+' lỗi"><i style="height:'+n/max*90+'%"><b>'+(n||'')+'</b></i><i style="height:'+e/max*90+'%"><b>'+(e||'')+'</b></i></div>').join('')+'</div><div class="spread foot"><small>'+fmt(start)+'</small><small style="color:#2164cb">■ Lượt kiểm tra　<span style="color:#be3445">■ Lỗi</span></small><small>'+fmt(end)+'</small></div>')}
+function engines(a){let faults=a.filter(c=>c.state==='Lỗi 503'),dur=a.map(c=>c.duration).filter(Number.isFinite)
+let modules=[['Orchestrator',a],['Luật B0',a.filter(c=>c.state!=='Lỗi 503')],['Machine Learning',a.filter(c=>c.p!==null)],['Trợ lý kiểm chứng',a.filter(c=>c.opened)],['Hạ cấp B1',a.filter(c=>c.state==='Hạ cấp')]]
+return kpis([['Lượt đánh giá',a.length],['Lượt lỗi',faults.length],['Hạ cấp',modules[4][1].length],['Độ trễ p95',p95(dur)]])+box('Hoạt động các thành phần',table(['Thành phần','Trạng thái','Lượt','Độ trễ TB','Lỗi'],modules.map(([x,arr],i)=>[B(x,'engineDetails('+i+')','lnk'),P(!arr.length?'Chưa có dữ liệu':!i&&faults.length?'Cần kiểm tra':'Đã ghi nhận',!i&&faults.length?'amber':'blue'),arr.length,i===0?avg(dur):'—',i===0?faults.length:'—']))+'<p class="muted">Chọn thành phần để xem các lượt liên quan. Độ trễ chỉ có ở lượt mẫu đo tới điểm ban đầu, không suy ra thời gian từng thành phần.</p>')+'<br>'+trend(a)+'<br>'+box('Lỗi cần kiểm tra',faults.map(c=>row('503 · Không có mô hình khả dụng　'+fmt(c.at),traceBtn(c))).join('')||'<p>Chưa ghi nhận lỗi trong khoảng này.</p>')}
+function engineDetails(i){let arr=windowed(data()).filter(c=>[true,c.state!=='Lỗi 503',c.p!==null,c.opened,c.state==='Hạ cấp'][i]);modal('Các lượt liên quan',table(['Mã','Thời điểm','Trạng thái'],arr.map(c=>[B(c.id,"closePop();showTrace('"+c.id+"')",'lnk'),fmt(c.at),c.state])))}
+function agentView(a){let cohort=a.filter(c=>c.opened),n=cohort.length,sk=cohort.filter(c=>c.reason==='Đã bỏ qua').length,done=cohort.filter(c=>c.done).length-sk,turns=cohort.reduce((s,c)=>s+c.a.length,0)
+return kpis([['Phiên kiểm chứng',n],['Đã hoàn tất',done],['Tỷ lệ hoàn tất',pct(done,n)],['Bỏ qua sau mở',sk]])+
+grid2(box('Truy xuất tri thức',detailsList([['Bản đang dùng','KB'+release],['Phạm vi','Hướng dẫn mẫu'],['Tỷ lệ tìm thấy','Chưa đo']])),box('Bộ chọn câu hỏi',detailsList([['Giới hạn','0–3 câu'],['Tổng câu đã trả lời',turns],['Trung bình mỗi phiên',n?(turns/n).toFixed(1):'—']])),box('AgentOps',detailsList([['Lượt trong tab',a.filter(c=>c.saved).length],['Khớp mẫu',a.filter(c=>c.lookup==='MATCH').length],['LLM mô phỏng',a.reduce((v,c)=>v+(c.calls?.length||0),0)],['Lượt gọi LLM thực tế',0],['Token và chi phí','Chưa đo']])),box('Chính sách P2',detailsList([['Vai trò','Chỉ quan sát'],['Phiên có P2',cohort.filter(c=>shadow(c)!==null).length],['Thay đổi điểm P1','Không cho phép']])))+
+box('Lịch sử phiên xác minh',pager(cohort,xs=>table(['Mã lượt','Thời gian','Câu trả lời','P1','P2','Kết quả'],xs.map(c=>[traceBtn(c),fmt(c.at),c.a.length,value(c.p),value(shadow(c)),c.reason||'Đang xem']))))}
+function knowledgeOps(){let jobs=ledger().filter(x=>x.kind==='Tri thức')
+return kpis([['Nguồn mẫu',2],['Đề xuất chờ duyệt',+(state==='Chờ duyệt')],['Tác vụ trong kỳ',jobs.length],['Bản đang dùng','KB'+release]])+box('Trạng thái vận hành tri thức',detailsList([['Kho tri thức','KB'+release],['Bộ câu hỏi','Q'+release],['Đề xuất phí giao lại',state],['Lịch thu thập','Tắt trong bản thử'],['Cập nhật gần nhất',jobs.length?fmt(jobs[0].at):'Chưa có trong kỳ']]),arrow('Quản lý cập nhật','adminGo(4)'))+'<br>'+box('Lịch sử công việc',jobs.map(c=>row(esc(c.text),fmt(c.at))).join('')||'<p>Chưa có tác vụ trong khoảng đang xem.</p>')}
+function mlView(a){let done=a.filter(c=>c.p!==null),dur=done.map(c=>c.duration).filter(Number.isFinite)
+return kpis([['Lượt có điểm mẫu',done.length],['Chỉ đọc dữ liệu',a.filter(c=>c.p===null&&c.state!=='Lỗi 503').length],['Lỗi 503',a.filter(c=>c.state==='Lỗi 503').length],['Hạ cấp',a.filter(c=>c.state==='Hạ cấp').length]])+
+grid2(box('Mô hình phục vụ',detailsList(['B1','B3'].map(x=>[x+' · lượt có điểm',done.filter(c=>c.mode===x).length]))),box('Hiệu năng tới P1',detailsList([['Độ trễ trung bình',avg(dur)],['Phân vị 95',p95(dur)],['Số mẫu có thời gian',dur.length]])))+box('Đánh giá chất lượng mô hình','<p>Chưa có tập kiểm thử được thẩm định. Không hiển thị F1, tỷ lệ báo nhầm hoặc độ lệch dữ liệu khi chưa đủ bằng chứng.</p>'+table(['Gói','Vai trò','Mục tiêu p95'],[['B1','Chỉ URL','150 ms'],['B3','URL và HTML','500 ms'],['B4','Sau ML · Late Fusion','Chưa phục vụ'],['H3','Dự đoán nhiều nhãn','Chưa chốt']]))}
+function adminBody(a){if(area===7)return ops5();
+if(area===0)return homeAdmin(a)
+if(area===1)return box('Người dùng trong kỳ',pager([...new Set(a.map(c=>c.user))],xs=>table(['Mã ẩn danh','Lượt kiểm tra','Gần nhất',''],xs.map(u=>{let arr=a.filter(c=>c.user===u);return [u,arr.length,fmt(arr[0].at),arrow('Xem lịch sử',"openUser('"+u+"')")]}))))
+if(area===2)return tabs(subNames,sub,i=>'mon('+i+')')+(sub<2?listPage(a,sub===1):tabs(opsNames,view,i=>'mon(2,'+i+')')+[engines,agentView,knowledgeOps,mlView][view](a))
+if(area===3)return box('Danh mục nguồn cảnh báo',table(['Nguồn mẫu','Phạm vi','Trạng thái',''],[['S03 · Phí giao lại','Hướng dẫn đối chiếu đơn hàng',P('Đang dùng','blue'),arrow('Xem đề xuất','adminGo(4)')],['S07 · Liên kết thiết bị','Cảnh báo nhận quà qua QR',P(srcState,tone(srcState)),B('Xem chi tiết','sourceDialog()')]])+'<p class="muted">Duyệt nguồn không tự động đưa nội dung vào hướng dẫn hoặc tập huấn luyện.</p>')
+if(area===4)return center5();if(area===6)return registry()
+return box('Góp ý từ người dùng','<p>Phản hồi cần thẩm định trước khi sử dụng. Bản thử chỉ giữ mã lượt, loại góp ý và phần bạn chọn.</p>'+ (feedback.map((c,i)=>row(esc(c.id)+' · '+esc(c.kind)+' · '+esc(c.target||'RESULT'),c.done?P('Đã tiếp nhận','blue'):B('Nhận rà soát','receive('+i+')'))).join('')||'<p>Chưa có phản hồi trong tab này.</p>'))}
+function sourceDialog(){modal('S07 · Liên kết thiết bị','<p>Nguồn nội bộ mô phỏng. Dấu hiệu cần đối chiếu là lời mời quét mã nhận quà kèm yêu cầu liên kết thiết bị. Chưa phát hành vào kho tri thức.</p><div class="row">'+B('Duyệt nguồn',"srcChange('Đã duyệt')",'primary')+B('Trả lại',"srcChange('Trả lại')")+'</div>')}
+function srcChange(t){srcState=t;eventLog(t+' S07','Nguồn');closePop();render()}
+function receive(i){feedback[i].done=true;eventLog('Tiếp nhận '+feedback[i].id,'Phản hồi');render()}
+
+let mlChecks=[false,false,false],signed=false,trial=0
+function checkML(i){mlChecks[i]=!mlChecks[i];signed=false;trial=0;study=false;render()}
+function acceptML(){if(!mlChecks.every(Boolean))return;signed=true;eventLog('Nghiệm thu ML mô phỏng','MLOps');render()}
+const plan7=['Dừng thử','Thử Character CNN','Thử XLM-R','Thử Late Fusion','Kiểm tra XAI','Xác nhận đủ nguồn lực','Thử OCR','Thử Vision Model','Thử Document Understanding']
+function advanceDL(n){
+ if(!signed||n<0||n>8||n!==0&&n!==trial+1)return
+ trial=n;study=n>0;eventLog('Mô phỏng · '+plan7[n],'MLOps');render()
+}
+function step7(n){
+ let label=plan7[n]
+ return trial>=n?P('✓ '+label,'green'):signed&&n===trial+1?B(label,'advanceDL('+n+')','primary'):'<button disabled>'+label+'</button>'
+}
+function registry(){
+ let ready=mlChecks.every(Boolean)
+ let list=['Dữ liệu cùng thời điểm, tách miền và chiến dịch','Đã đối chiếu E01–E03, FPR, hiệu chuẩn và p95','Đã kiểm tra TreeSHAP, căn cứ E-ID và dự phòng B1']
+ return kpis([['Nhánh chính','B3'],['Đặc trưng',62],['Dự phòng','B1'],['Xác nhận',mlChecks.filter(Boolean).length+' / 3']])+
+ grid2(box('01 · XGBoost và XAI',P('Ưu tiên ML','blue')+'<p>28 biến URL, 24 biến HTML và 10 biến tương tác. Khi thiếu HTML, chuyển sang B1 và nêu rõ phạm vi cho người dùng.</p>'+detailsList([['E01','Logistic Regression · URL'],['E02','XGBoost · URL'],['E03','XGBoost · URL + HTML'],['Giải thích','TreeSHAP → E-ID']])) ,
+ box('Nghiệm thu mô phỏng',list.map((t,i)=>'<label style="display:flex;align-items:flex-start;gap:10px;margin:12px 0"><input style="width:auto" type="checkbox" '+(mlChecks[i]?'checked':'')+' onchange="checkML('+i+')">'+t+'</label>').join('')+(signed?P('Đã xác nhận ML','green'):ready?B('Xác nhận ML','acceptML()','primary'):'<small>Hoàn tất ba mục để xác nhận.</small>')))+
+ box('02 · Học sâu và giải thích',P(!signed?'Chờ nghiệm thu ML':trial>=4?'Đã kiểm tra XAI':'Nên triển khai sau ML','blue')+'<p>E04a đọc ký tự URL. E04b đọc nội dung văn bản. E05 ghép hai điểm với B3. Kiểm tra đóng góp của từng nhánh và đối chiếu đoạn nguồn.</p><div class="row">'+[1,2,3,4].map(step7).join('')+'</div>')+
+ box('03 · Mở rộng khi đủ nguồn lực',P(trial<4?'Chờ giai đoạn 2':trial<5?'Chờ nguồn lực':trial===8?'Đã thử đủ ba nhánh':'Đang thử','blue')+'<p>Kiểm tra quyền sử dụng ảnh và PDF, nhãn chuẩn, thời gian và tài nguyên tính toán. So sánh OCR, tín hiệu ảnh và bố cục tài liệu.</p><div class="row">'+[5,6,7,8].map(step7).join('')+'</div><p class="muted">Mô phỏng trong tab. Không thay đổi P1, lời khuyên hay ngân sách LLM.</p>'+(trial?B('Dừng thử','advanceDL(0)'):''))
+}
+
+function adminView(){let a=windowed(data());return `<div class="admin"><aside class="side">${brand}<div class="muted">Quản trị kiểm chứng</div><small>Điều hướng</small>${adminNames.map((x,i)=>B(x,'adminGo('+i+')',area===i?'sel':'',['dash','users','pulse','shield','book','msg','line','book'][i])).join('')}<div class="lower">${B('18 nguyên tắc HAX','hax()','','book')}<p class="muted">Bản mô phỏng ngoại tuyến</p></div></aside>
+<div class="workspace"><div class="toolbar spread"><div>ENG02　/　Quản trị　/　<b>${adminNames[area]}</b></div><div class="row">${B('Các phần mới','showChanges()')}${P('Dữ liệu mô phỏng','blue')}<label>Vai tri thức <select aria-label="Vai tri thức mô phỏng" onchange="knowledgeActor=this.value;render()">${Object.entries(knowledgeActors).map(([k,v])=>'<option value="'+k+'" '+(knowledgeActor===k?'selected':'')+'>'+v+'</option>').join('')}</select></label>${B('Về người dùng','go(0)','','arrow')}</div></div>
+<main tabindex="-1"><div class="spread"><h1>${adminNames[area]}</h1>${area<3?controls():''}</div>
+<p class="muted">${area<3?(windowIndex===3?fmt(Date.parse(fromTime))+' – '+fmt(Date.parse(toTime))+'　·　':'')+'Cập nhật '+fmt(asof)+'　·　U-local là các lượt của bạn. Các tài khoản khác là dữ liệu mẫu.':'Thao tác quản trị chỉ có hiệu lực trong tab này.'}</p>
+${adminBody(a)}<footer>ENG02　/　Quản trị mô phỏng theo FIN-19 V3. ML và LLM được mô phỏng.</footer></main></div></div>`}
+function hax(){let principles=['Nêu rõ khả năng đọc địa chỉ và bản sao.','Cảnh báo giới hạn và sai sót trước khi nhập.','Chỉ mời xác minh sau đánh giá, dừng sớm khi nghiêm trọng.','Chọn câu hỏi theo tình huống.','Dùng cách nói tôn trọng, không đổ lỗi.','Đánh giá hành vi thay vì danh tính người gửi. Cần kiểm thử thiên lệch với người thật.','Có thể chủ động làm rõ ngay trong lượt.','Bỏ qua ngay ở bước xác minh hoặc giữa lúc trả lời. Không ảnh hưởng các lượt sau.','Xác nhận lời tự do và sửa câu khi phiên còn mở.','Thiếu dữ liệu thì nêu rõ điều chưa biết.','Giải thích bằng dấu hiệu trên trang và lý do hỏi. Chỉ Admin xem SHAP, điểm và nhật ký kỹ thuật.','Tiếp tục phiên gần đây từ Lịch sử.','Góp ý khó hiểu giúp hiển thị ngắn hơn; khi cho phép ghi nhớ, áp dụng cho lượt sau trong tab. Không tự học lại mô hình.','Chỉ đổi cách trình bày khi được cho phép; không tự huấn luyện. Giữ nguyên P1 và phiên bản hướng dẫn của lượt đang mở.','Góp ý theo từng loại vấn đề.','Nêu tác động trước khi trả lời, gửi góp ý hoặc xóa lịch sử.','Tùy chọn toàn tab: mời xác minh, diễn giải, đóng góp mẫu và cách trình bày. Lịch sử hỗ trợ xóa từng lượt hoặc tất cả.','Thông báo khi bản hướng dẫn thay đổi.'];modal('18 hướng dẫn Microsoft HAX','<p>Đã bổ sung kiểm soát và ca kiểm tra thiết kế. Chưa chứng minh đạt 18/18 với người tham gia; G6 cần đánh giá thiên lệch, G12 chỉ nhớ trong tab, G13 chỉ thích nghi cách trình bày. Xem tài liệu bàn giao để nghiệm thu.</p>'+principles.map((x,j)=>'<div class="item"><b>G'+(j+1)+'</b>　'+x+'</div>').join(''))}
+icons.users='M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M17 4q6 3 0 6M18 14q5 1 4 7'
+icons.pulse='M2 12h5L10 3l4 18 3-9h5'
+if(location.hash==='#admin')tab=3
+function refreshCitation(c){if(c?.template){let r=cards.find(x=>'C'+x[0]===c.template);if(r?.[4]!=='PUBLISHED'){c.lookup='REVOKED';c.status5='Nguồn đã thu hồi · dùng hướng dẫn chung'}}}
+function render(){records.forEach(refreshCitation);$('root').innerHTML=(dbWarn?'<div class="note" role="status">'+dbWarn+'</div>':'')+(tab===3?adminView():userView())}
+
+
+let dbWarn='',cards=[],demoAudit=[],stats={},nextId=1
+let version5=0,mode5=0,tab5=0,round5=0,auto5=false,timer5,updates5=[],freq5={},ledger5=new Map()
+function sync(c){
+ if(c.sealed)return
+ c.pin5??=version5
+ c.explainMode??=mode5
+ c.facts=Object.fromEntries(c.a.map(([id,v])=>[id,['NO','YES','UNKNOWN'][v]]))
+
+ let scope='K'+c.kb+'-'+(c.types.join('.')||(c.sample===4?'SHORT':'NONE')),pos=c.a.filter(x=>x[1]===1).map(x=>x[0]).sort(),key=JSON.stringify(pos)
+ let rows=cards.filter(r=>r[1]===scope&&r[4]==='PUBLISHED'&&r[5]<=c.pin5)
+ function score(r){let p=JSON.parse(r[2]);return p.filter(x=>pos.includes(x)).length/new Set([...p,...pos]).size}
+ rows.sort((a,b)=>score(b)-score(a));rows=rows.slice(0,5)
+ if(!c.rev){c.q=c.q.slice(0,c.limit??c.q.length);let freq=k=>rows.filter(r=>JSON.parse(r[2]).includes(k)).length;c.q.sort((a,b)=>freq(b)-freq(a))}
+ let complete=c.stage===5&&c.reason!=='Đã bỏ qua'&&pos.length&&c.a.length===c.q.length,hit=complete&&rows.find(r=>r[2]===key)
+ c.lookup=hit?'MATCH':rows.length?'HINT':'MISS';c.template=hit?'C'+hit[0]:'';c.ragAdvice=hit?hit[3]:''
+ c.saved=true;c.rev=(c.rev||0)+1;c.calls??=[];c.serverEvents??=[]
+ c.status5='Đang xác minh'
+ if(c.stage===5){
+  c.sealed=true
+  c.status5=hit?'Mẫu đã phát hành':'Hướng dẫn có sẵn'
+  if(complete&&!hit&&route(c)==='VERIFY'&&[2,4,5].includes(c.sample)&&c.explainMode!==2&&userSettings.explain&&!ledger5.has(c.id)){
+   ledger5.set(c.id,'RESERVED')
+   c.calls.push({purpose:'EXPLAIN',at:Date.now()})
+   c.status5=c.explainMode===1?'Timeout · dùng mẫu':'Diễn giải mô phỏng'
+   ledger5.set(c.id,c.explainMode===1?'TIMEOUT':'SUCCESS')
+  }
+  if(userSettings.contribute&&complete&&!scope.endsWith('NONE'))freq5[scope+key]=(freq5[scope+key]||0)+1
+ }
+ if(userSettings.contribute&&complete&&!scope.endsWith('NONE')&&!cards.some(r=>r[1]===scope&&r[2]===key)){
+ let id=nextId++,guide=['','Tạm dừng dù tin nhắn thúc giục.','Chọn kênh liên hệ do chính bạn tìm được.','Giữ kín mã xác thực.','Kiểm tra danh tính người gửi qua kênh chính thức.','Nếu chưa chắc chắn, hãy tạm dừng.','Không cài ứng dụng theo yêu cầu qua tin nhắn.','Xác minh điều kiện nhận quà qua kênh chính thức.'][pos[0]]
+ cards.unshift([id,scope,key,guide,'PENDING']);demoAudit.unshift([id,'PENDING',Date.now()])}
+ stats[c.lookup]=(stats[c.lookup]||0)+1
+ c.serverEvents.push({at:Date.now(),rev:c.rev,stage:c.stage,a:structuredClone(c.a),decision:c.lookup,budget:c.calls.length,sources:rows.map(r=>r[0])})
+}
+function contextTrace(c){if(c.seed)return ''
+return '<hr><h3>Ngữ cảnh mô phỏng</h3>'+detailsList([['Trạng thái',c.saved?'Trong bộ nhớ tạm':'Chưa đồng bộ'],['Bản tri thức ngữ cảnh','R'+(c.pin5||0)],['Kết quả',c.status5||'—'],['Truy xuất',c.lookup||'—'],['Mã mẫu',c.template||'—'],['Lượt mô phỏng',(c.calls||[]).length+' / 1'],['Gọi nhà cung cấp thật',0]])+'<p>MISS · chưa có ca khớp. HINT · có nhóm tương tự để chọn câu hỏi. MATCH · khớp cả tín hiệu người dùng vừa xác nhận.</p>'+(c.serverEvents||[]).map(e=>'<div class="item"><small>'+fmt(e.at)+' · v'+e.rev+' · Bước '+e.stage+'</small><br>'+e.decision+' · '+(e.sources||[]).map(x=>'C'+x).join(', ')+' · '+e.budget+' lượt mô phỏng<br>'+e.a.map(([j,v])=>'CTX_R0'+j+' '+labels[v]).join(' / ')+'</div>').join('')+(c.calls||[]).map(x=>row(x.purpose,fmt(x.at))).join('')}
+
+
+adminNames.push('AgentOps và LLMOps')
+function center5(){
+ let nav=['Đề xuất mới','Thu thập định kỳ','KB và câu hỏi'].map((t,i)=>B(t,'tab5='+i+';render()',tab5===i?'primary':'')).join('')
+ return '<div class="row" style="margin-bottom:18px">'+nav+'</div>'+(tab5===0?reviewPanel():tab5===1?feed5():knowledge())
+}
+function moderationDialog(op,id){
+ let r=cards.find(x=>x[0]===id);if(!r)return
+ let expected=r[4],name={approve:'Duyệt',reject:'Từ chối',publish:'Xuất bản',revoke:'Thu hồi'}[op];if(!name)return
+ modal(name+' mẫu C'+id,'<p>'+esc(r[3])+'</p><p>Xuất bản áp dụng cho lượt mới. Thu hồi chặn cả khi đọc lại kết quả cũ. Bản thử cho duyệt từ một mẫu; production yêu cầu ngưỡng tổng hợp và quyền thật.</p><label for="moderation-reason">Lý do quyết định</label><textarea id="moderation-reason" maxlength="280"></textarea><p id="moderation-error" role="alert"></p>'+B('Xác nhận',"moderate('"+op+"',"+id+",$('moderation-reason').value,'"+expected+"')",'primary'))
+}
+function moderate(op,id,reason='',expected=''){
+ let r=cards.find(x=>x[0]===id),required=['approve','reject'].includes(op)?'REVIEWER':'RELEASER'
+ if(!r||!knowledgePermission(required))return
+ if(expected!==r[4]){modal('Mẫu đã thay đổi','<p>Hãy mở lại mẫu trước khi quyết định.</p>');return}
+ reason=reason.trim();if(!reason||/https?:|\d{5,}|@/.test(reason)){$('moderation-error').textContent='Cần lý do không có liên kết hoặc dữ liệu riêng tư.';return}
+ let next=({PENDING:{approve:'APPROVED',reject:'REJECTED'},APPROVED:{publish:'PUBLISHED',reject:'REJECTED'},PUBLISHED:{revoke:'REVOKED'}})[r[4]]?.[op]
+ if(!next)return
+ r[4]=next;if(next==='PUBLISHED')r[5]=++version5
+ demoAudit.unshift([id,next,Date.now(),knowledgeActors[knowledgeActor],reason]);eventLog('C'+id+' · '+next,'Tri thức');closePop()
+}
+function reviewPanel(){
+ let act=(name,op,id)=>B(name,"moderationDialog('"+op+"',"+id+")")
+ return kpis([['Chờ duyệt',cards.filter(r=>r[4]==='PENDING').length],['Chờ xuất bản',cards.filter(r=>r[4]==='APPROVED').length],['Đang dùng',cards.filter(r=>r[4]==='PUBLISHED').length],['Phiên bản','R'+version5]])+
+ box('Đề xuất tri thức từ nhóm ngữ cảnh','<p>Chỉ xem nhóm tín hiệu đã lọc. Kiểm tra hướng dẫn với thư viện mẫu nội bộ trước khi duyệt. Các lượt giống nhau tăng bộ đếm. Xuất bản để áp dụng cho lượt mới. Thu hồi chặn lần tra cứu tiếp theo.</p>'+
+ table(['Nhóm','Tín hiệu · số lượt','Hướng dẫn và nguồn','Trạng thái','Thao tác'],cards.map(([id,g,p,t,st,v])=>['C'+id+' · '+esc(g),JSON.parse(p).map(k=>questions[k][1]).join(', ')+' × '+(freq5[g+p]||1),esc(t)+'<br><small>Thư viện mẫu Q'+JSON.parse(p)[0]+'</small>',st+(v?' · R'+v:''),st==='PENDING'?act('Duyệt','approve',id)+act('Từ chối','reject',id):st==='APPROVED'?act('Xuất bản','publish',id)+act('Từ chối','reject',id):st==='PUBLISHED'?act('Thu hồi','revoke',id):'—'])))+
+ box('Nhật ký quyết định',table(['Mẫu','Trạng thái','Thời điểm','Vai và lý do'],demoAudit.slice(0,100).map(([id,st,t,actor,reason])=>['C'+id,st,fmt(t),esc(actor||'Hệ thống mẫu')+' · '+esc(reason||'Tạo đề xuất')])))
+}
+function collect5(){
+ round5++
+ let initial=round5===1
+ updates5.unshift([fmt(Date.now()),'S03 · Cảnh báo phí giao lại',initial?'K03 · đối chiếu bản nháp':'Trùng nội dung · bỏ qua'])
+ eventLog('Đọc nguồn mẫu S03 · '+round5,'Tri thức')
+ if(tab===3&&area===4&&tab5===1)render()
+}
+function toggle5(){
+ auto5=!auto5;clearInterval(timer5)
+ if(auto5){timer5=setInterval(collect5,30000);collect5()}else render()
+}
+function feed5(){
+ return box('Lịch thu thập mô phỏng',P(auto5?'Đang chạy':'Đang dừng',auto5?'green':'blue')+'<p>Mỗi 30 giây khi bật lịch, hệ thống đọc lại nguồn mẫu S03 trong tab và phát hiện nội dung trùng. Không kết nối Internet. Bản nháp K03 có sẵn ở mục KB và câu hỏi.</p>'+B(auto5?'Dừng lịch':'Bật lịch','toggle5()','primary')+B('Quét thử','collect5()'))+
+ box('Lịch sử thu thập · '+round5+' lượt',table(['Thời gian','Nguồn','Kết quả'],updates5.slice(0,20)))
+}
+function ops5(){
+ let cases=records.filter(c=>c.rev),done=cases.filter(c=>c.done)
+ return kpis([['Đã kết thúc',done.length],['Không gọi',done.filter(c=>!c.calls.length).length],['Một lần',done.filter(c=>c.calls.length===1).length],['Vượt giới hạn',cases.filter(c=>c.calls.length>1).length]])+
+ box('Chính sách diễn giải cuối','<p>Chọn tình huống thử cho lượt tiếp theo. Hỏi, sửa và tra cứu không gọi LLM. Mỗi lượt đánh giá có tối đa một lần gửi mô phỏng. Số gọi thật bằng 0.</p>'+['Bình thường','Giả lập timeout','Tắt diễn giải'].map((t,i)=>B(t,'mode5='+i+';render()',i===mode5?'primary':'')).join(''))+
+ box('Theo dõi trong tab',table(['Lượt','Dữ kiện','KB / RAG','Giữ chỗ','Lượt gửi','Kết quả'],cases.map(c=>[c.id,Object.entries(c.facts).map(([id,v])=>'R0'+id+' '+v).join(' · ')||'—','KB'+c.kb+' / R'+c.pin5+' · '+c.lookup,ledger5.has(c.id)?'1':'0',c.calls.length+' / 1',c.status5])))
+}
+
+function showChanges(){modal('Các phần vừa sửa',
+ '<p>Đây là bản dùng để xem thử. Không dùng để kết luận một website thật có an toàn hay không.</p>'+
+ '<ol><li><b>Tùy chọn riêng:</b> ghi nhớ cách trình bày và đóng góp mẫu là hai lựa chọn độc lập.</li>'+
+ '<li><b>Kiểm tra lại trước khi xong:</b> sửa được cả câu trả lời cuối; khi đã kết thúc thì không sửa thêm.</li>'+
+ '<li><b>Góp ý rõ chỗ:</b> chọn góp ý về câu hỏi, lời khuyên hoặc một căn cứ cụ thể; không gửi lặp.</li>'+
+ '<li><b>Duyệt có người phụ trách:</b> người soạn, người duyệt và người phát hành có vai trò khác nhau.</li>'+
+ '<li><b>Thu hồi hướng dẫn:</b> lời khuyên đã bị thu hồi không được dùng tiếp khi xem lại.</li>'+
+ '<li><b>Không tự đổi đánh giá:</b> trả lời thêm chỉ giúp chọn lời khuyên; điểm ban đầu giữ nguyên.</li></ol>'+
+ '<p>Dữ liệu thử chỉ nằm trong trang đang mở. Tải lại sẽ bắt đầu lại từ đầu.</p>')}
+function plainWords(){
+ if(!document.createTreeWalker)return;
+ const words=[
+ ['Truy xuất tri thức','Tìm hướng dẫn đã duyệt'],['Độ trễ p95','Thời gian chờ thường gặp'],
+ ['Phân vị 95','Thời gian chờ thường gặp'],['Độ trễ TB','Thời gian chờ trung bình'],
+ ['Logistic Regression','Cách đánh giá cơ bản'],['Character CNN','đọc ký tự trong đường dẫn'],
+ ['XLM-R','đọc nội dung bằng nhiều ngôn ngữ'],['Late Fusion','kết hợp các kết quả kiểm tra'],
+ ['Document Understanding','đọc nội dung và bố cục tài liệu'],['Vision Model','đọc hình ảnh'],
+ ['XGBoost','Cách đánh giá dựa trên dấu hiệu'],['XAI','giải thích kết quả'],['OCR','đọc chữ trong ảnh'],
+ ['FPR','tỷ lệ cảnh báo nhầm'],['hiệu chuẩn','kiểm tra độ tin cậy của điểm'],
+ ['Đặc trưng','Dấu hiệu được xem xét'],['timeout','chờ quá lâu'],['Timeout','Hết thời gian chờ'],
+ ['Mô hình phục vụ','Cách đánh giá đang dùng'],['Quản lý mô hình','Quản lý cách đánh giá'],
+ ['KB và câu hỏi','Hướng dẫn và câu hỏi'],['E-ID','mã căn cứ'],
+ ['AgentOps và LLMOps','Theo dõi phần hỏi đáp'],['AgentOps','Theo dõi phần hỏi đáp'],['LLMOps','Theo dõi việc soạn lời khuyên'],
+ ['MLOps','Theo dõi phần đánh giá'],['Machine Learning','Phần đánh giá tự động'],['Orchestrator','Bộ điều phối công việc'],
+ ['EXPLAIN_ONLY','Chỉ đưa hướng dẫn'],['EARLY_STOP','Dừng hỏi sớm'],['CONTEXT_ONLY','Chỉ xem thông tin đã cung cấp'],
+ ['FAIL_CLOSED','Chưa thể đánh giá'],['SELF_DECLARED','Người dùng tự cho biết'],['PUBLISHED','Đã phát hành'],
+ ['APPROVED','Đã duyệt'],['REJECTED','Đã từ chối'],['REVOKED','Đã thu hồi'],['PENDING','Chờ duyệt'],
+ ['RESERVED','Đã giữ lượt'],['SUCCESS','Đã xong'],['TIMEOUT','Hết thời gian chờ'],['ERROR','Có lỗi'],
+ ['VERIFY','Hỏi thêm'],['EXPLAIN','Soạn lời khuyên'],['MATCH','Có mẫu phù hợp'],['HINT','Có mẫu gần giống'],['MISS','Chưa có mẫu phù hợp'],
+ ['SKIP','Bỏ qua hỏi thêm'],['TreeSHAP','Phân tích yếu tố ảnh hưởng'],['SHAP','Yếu tố ảnh hưởng'],
+ ['LLM','phần soạn lời khuyên'],['RAG','tìm hướng dẫn đã duyệt'],['Engine','phần xử lý'],
+ ['Snapshot','Bản sao trang'],['snapshot','bản sao trang'],['Admin','quản trị viên'],['production','bản dùng thật'],['tab','trang đang mở'],['ML','phần đánh giá tự động'],['P1','điểm ban đầu'],['P2','điểm tham khảo'],
+ ['p95','thời gian chờ của phần lớn lượt'],['Token','Lượng chữ đã xử lý'],['token','lượng chữ đã xử lý'],
+ ['Vai tri thức','Vai phụ trách hướng dẫn'],['Tri thức','Hướng dẫn'],['tri thức','hướng dẫn'],
+ ['Truy xuất','Tìm hướng dẫn'],['truy xuất','tìm hướng dẫn'],['Hạ cấp','Dùng cách kiểm tra đơn giản hơn'],
+ ['FIN-19 V3','quy trình kiểm tra mẫu'],['18 nguyên tắc HAX','18 điều cần kiểm tra về trải nghiệm']
+ ];
+ for(const id of ['root','pop']){let host=document.getElementById(id);if(!host)continue;
+  let walk=document.createTreeWalker(host,4),node;while((node=walk.nextNode())){
+   if(node.parentElement?.closest('script,style,[data-verbatim]'))continue;
+   if(node.parentElement?.tagName==='OPTION'&&!node.parentElement.hasAttribute('value'))node.parentElement.setAttribute('value',node.parentElement.value);
+   let text=node.nodeValue;for(const [from,to] of words){if(from==='ML')text=text.replace(/\bML\b/g,to);else text=text.split(from).join(to)}node.nodeValue=text;
+  }
+ }
+}
+const originalRender=render;render=function(){originalRender();plainWords()};
+const originalModal=modal;modal=function(...args){originalModal(...args);plainWords()};
+render()
+</script></body></html>

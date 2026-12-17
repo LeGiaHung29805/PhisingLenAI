@@ -25,16 +25,16 @@ API chuyển yêu cầu nghiệp vụ cho orchestrator. Gate 1 phối hợp snap
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `ml/datasets/` | Mã chuẩn bị manifest, xử lý trùng và chia nhóm |
+| `phisingml/datasets/` | Mã chuẩn bị manifest, xử lý trùng và chia nhóm |
 | `data/raw/`, `data/processed/`, `data/splits/` | Dữ liệu nguồn, mẫu đã xử lý và chỉ mục chia tập trên máy |
 | `src/phisinglenai/features/` | Cùng một bộ trích xuất cho train và inference |
-| **`ml/training/`** | **Mã train và calibration** cho các nhánh nhị phân và đa nhãn |
-| `ml/experiments/` | Cấu hình chạy theo mã thí nghiệm trong tài liệu 06 |
+| **`phisingml/training/`** | **Mã train và calibration** cho các nhánh nhị phân và đa nhãn |
+| `phisingml/experiments/` | Cấu hình chạy theo mã thí nghiệm trong tài liệu 06 |
 | `artifacts/runs/`, `artifacts/models/` | Manifest từng lần chạy và bundle mô hình trên máy |
 | `eval/ml/`, `eval/xai/`, `eval/agents/` | Đo chất lượng mô hình, bằng chứng và hành vi agent |
 | `reports/` | Báo cáo đã rà soát để chia sẻ |
 
-Xem [quy trình thực nghiệm](specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx) để phân biệt train, calibration, validation và test. Khi bắt đầu một thí nghiệm, thêm cấu hình vào `ml/experiments/`, thêm mã fit vào `ml/training/` và dùng lại `phisinglenai.features`. Cài môi trường ở gốc dự án bằng `uv sync --locked` để import package này.
+Xem [quy trình thực nghiệm](specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx) để phân biệt train, calibration, validation và test. Khi bắt đầu một thí nghiệm, thêm cấu hình vào `phisingml/experiments/`, thêm mã fit vào `phisingml/training/` và dùng lại `phisinglenai.features`. Cài môi trường ở gốc dự án bằng `uv sync --locked` để import package này.
 
 ## Frontend, kiểm thử và công cụ
 

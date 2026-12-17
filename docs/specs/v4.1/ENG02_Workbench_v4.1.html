@@ -13,14 +13,14 @@ main:focus{outline:none}dialog{border:1px solid #dce5f0;border-radius:20px;max-h
 .context summary{color:#096b60;font-size:14px}.context p{margin:10px 0 0}.context svg{margin-right:4px}.context{border-top:1px solid #e4eaf1}.admin h3{overflow-wrap:anywhere}@media(max-width:680px){.checkrow.step2 .note{background:#edf3fa;color:#26405e}.ask .bubble{margin:10px 0}.ask .item{padding:7px 0}.ask .item small{font-size:13px}.ask .item>div{max-width:78%}}
 
 .historyPage h2{margin:0}.historyItem{gap:14px}.historyItem strong{font-size:16px;letter-spacing:0}.historyItem>div:first-child{min-width:0;overflow-wrap:anywhere}.emptyHistory{text-align:center;padding:28px 10px}.emptyHistory .badge{margin:0 auto 16px}.emptyHistory p{max-width:430px;margin:8px auto 18px}.del{color:#a03237;border-color:#ecd7d7}.del:hover{background:#fff1f0;color:#982b32;border-color:#deb7b7}.danger,.danger:hover{background:#ae3038;color:white;border-color:#ae3038}.historyPage .item:last-child{padding-bottom:0}
-</style></head><body><div id="root"></div><dialog id="pop" aria-label="Chi tiết"></dialog>
+</style></head><body><div id="root"></div><dialog id="pop" aria-labelledby="dialog-title"></dialog>
 <script>
 const icons={shield:'M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6Z M8 12l3 3 5-6',scan:'M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20',history:'M4 5v5h5M4 10a8 8 0 1 1 1 7M12 7v5l3 2',bot:'M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10ZM20 2v5m-2.5-2.5h5',dash:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',arrow:'M4 12h16m-6-6 6 6-6 6',box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',bank:'M2 9l10-6 10 6H2zm3 3v6m7-6v6m7-6v6M2 21h20',job:'M3 7h18v13H3zm5 0V4h8v3M3 12q9 5 18 0m-9 0v4',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',line:'M3 4v16h18M6 15l5-6 4 3 6-8',flow:'M3 3h6v6H3zm12 12h6v6h-6zM9 6h9v9M6 9v9h9',msg:'M3 4h18v13H9l-6 4zM7 9h10M7 13h6',send:'M3 3l19 9-19 9 3-9zM6 12h16'}
 const I=n=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),pill=(x,c='')=>'<span class="pill '+c+'">'+x+'</span>',btn=(x,act,c='',ic='')=>'<button type="button" class="'+c+'" onclick="'+act+'">'+(ic?I(ic):'')+x+'</button>',brand='<div class="brand"><b>'+I('shield')+'</b><span>ENG<em>02</em></span></div>',bar=(x,c='#12b092')=>'<div class="meter"><div style="width:'+x+'%;background:'+c+'"></div></div>',by=id=>document.getElementById(id)
 const art=`<svg class="art" viewBox="0 0 400 280" fill="none" aria-hidden="true"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#bdffe6"/><stop offset="1" stop-color="#27d3b1"/></linearGradient><radialGradient id="r"><stop stop-color="#4ae8c0" stop-opacity=".48"/><stop offset="1" stop-color="#5ffbd2" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="140" r="135" fill="url(#r)"/><g stroke="#58dcbf" opacity=".4"><circle cx="200" cy="140" r="93"/><circle cx="200" cy="140" r="116" stroke-dasharray="2 6"/><ellipse cx="200" cy="140" rx="182" ry="59" transform="rotate(-21 200 140)"/><ellipse cx="200" cy="140" rx="166" ry="52" transform="rotate(25 200 140)"/></g><g class="orbit" fill="#93ffe0"><circle cx="200" cy="47" r="5"/><circle cx="84" cy="140" r="3"/><circle cx="280" cy="224" r="4"/></g><path d="M200 67L260 91V140Q260 185 200 216Q140 185 140 140V91Z" fill="#154f59" stroke="#92ebd6" stroke-width="2"/><path d="M200 77L251 98V140Q251 177 200 205Q149 177 149 140V98Z" fill="url(#g)"/><path d="M200 77V205Q149 177 149 140V98Z" fill="white" opacity=".24"/><path d="M177 137l16 16 31-34" stroke="#0e5e59" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g fill="#95f5d9"><circle cx="50" cy="92" r="4"/><circle cx="349" cy="83" r="6"/><circle cx="83" cy="216" r="5"/></g></svg>`
 const samples=[
 ['Phí giao hàng','Tin nhắn thu phí giao lại','box','parcel-check.example/retry','<title>Giao lại đơn hàng</title><h1>Thanh toán phí giao lại 15.000đ</h1><p>Đơn hàng sẽ hết hạn sau 15 phút.</p>',58,['T03'],[3,1,5]],
-['Xác thực tài khoản','Trang yêu cầu nhập OTP','bank','id-check.example/login','<title>Ngân hàng Mây</title><h1>Nhập mã OTP để mở khóa</h1><form action="https://other.example"><input type="password"></form>',94,['T01','T02'],[]],
+['Xác thực tài khoản','Trang yêu cầu nhập OTP','bank','id-check.example/login','<title>Ngân hàng Mây</title><h1>Nhập mã OTP để mở khóa</h1><form action="https://other.example"><input type="password"></form>',94,['T01'],[]],
 ['Việc làm online','Đề nghị nạp tiền trước','job','job-task.example/offer','<h1>Nạp tiền làm nhiệm vụ nhận hoa hồng</h1><p>Cài ứng dụng để rút thưởng</p>',76,['T04','T05'],[6,7]],
 ['Trang hướng dẫn','Kiểm tra trường hợp hợp lệ','book','support.example/help','<title>Hướng dẫn an toàn</title><p>Không cung cấp OTP cho bất kỳ ai.</p>',12,[],[5]],
 ['Link rút gọn','Không có bản sao HTML','link','go.example/a7','',41,[],[2,4,3]],
@@ -28,6 +28,7 @@ const samples=[
 const tags={T01:'Thu thông tin',T02:'Mạo danh',T03:'Phí giả',T04:'Việc làm / đầu tư',T05:'Cài đặt',T06:'Nhận thưởng',T07:'Liên kết qua QR'}
 const questions=[null,['Tin nhắn riêng có thúc ép bạn làm ngay không?','Bị thúc ép',12],['Bạn nhận đường dẫn qua tin nhắn từ người lạ phải không?','Kênh lạ',10],['Người gửi có yêu cầu bạn đưa mật khẩu hoặc mã OTP qua tin nhắn không?','Yêu cầu bí mật',18],['Người gửi có tự xưng là đại diện của một tổ chức không?','Tự xưng',0],['Bạn đã tự kiểm tra bằng ứng dụng hoặc số liên hệ chính thức chưa?','Đã kiểm tra riêng',0],['Người gửi có yêu cầu cài thêm ứng dụng từ một liên kết khác không?','Cài ứng dụng khác',15],['Tin nhắn riêng có hứa tặng quà hoặc hoàn tiền thêm không?','Hứa quà',10]]
 let tab=0,step=1,current,records=[],release=12,state='Nháp',audit=['Khởi tạo KB12 và ngân hàng câu hỏi Q12'],windowIndex=1,filter='',alt=false,rev=0,study=false
+let userSettings={verify:true,explain:true,remember:false,contribute:false,simple:false};
 let inputURL='',inputHTML='',pending='',feedback=[],proposal='Mở lịch sử đơn hàng trong ứng dụng mua hàng và đối chiếu mã vận đơn với đơn đang chờ giao.'
 function go(n){tab=n;render();window.scrollTo(0,0);document.querySelector("main")?.focus({preventScroll:true})}
 function resetScan(){step=1;inputURL=inputHTML='';pending='';current=null;go(0)}
@@ -36,7 +37,7 @@ function entry(){return `<div class="hero"><small>ENG02　/　KIỂM CHỨNG WEB
 <section class="entry"><div class="spread"><label for="url">Đường dẫn website</label>${pill('Bản thử ngoại tuyến','cyan')}</div>
 <form onsubmit="event.preventDefault();start()"><div class="row url">${I('link')}<input id="url" class="link" autocomplete="off" value="${esc(inputURL)}" placeholder="https://example.com" required oninput="inputURL=this.value"><button class="primary">Kiểm tra ngay ${I('arrow')}</button></div>
 <details ${inputHTML?'open':''}><summary>Có bản sao trang web? Thêm mã HTML</summary><textarea aria-label="HTML" class="source" placeholder="Dán HTML đã loại bỏ thông tin riêng tư, tối đa 2 MiB" oninput="inputHTML=this.value">${esc(inputHTML)}</textarea></details><div id="error" role="alert" class="err"></div></form>
-<div class="muted" style="margin-top:10px">Dữ liệu chỉ tồn tại trong tab này và mất khi tải lại. Chỉ mẫu đã được duyệt và phát hành mới giúp gợi ý cho người khác. Không gửi URL, HTML hay văn bản tự do. Bản thử không mở website. Nếu chỉ dán đường dẫn, bạn sẽ chưa biết nội dung bên trong. Kết quả có thể sai. Không gửi mật khẩu hoặc mã dùng một lần.</div></section>
+<div class="muted" style="margin-top:10px">Dữ liệu chỉ tồn tại trong tab này và mất khi tải lại. Bạn có thể tắt đề xuất xác minh, diễn giải và đóng góp mẫu trong Tùy chọn. Chỉ mẫu đã được duyệt và phát hành mới giúp gợi ý trong các lượt thử tiếp theo. Không gửi URL, HTML hay văn bản tự do. Bản thử không mở website. Nếu chỉ dán đường dẫn, bạn sẽ chưa biết nội dung bên trong. Kết quả có thể sai. Không gửi mật khẩu hoặc mã dùng một lần.</div></section>
 <div class="spread"><h2>Thử với tình huống có sẵn</h2>${pill('6 ca mô phỏng')}</div><div class="grid cards" style="grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr))">${samples.map(([n,s,i],j)=>btn('<div class="spread"><div class="badge">'+I(i)+'</div>'+I('arrow')+'</div><strong>'+n+'</strong><small>'+s+'</small>','loadSample('+j+')','tile')).join('')}</div>`}
 function start(){
 let u;try{u=new URL(inputURL.trim());if(!['http:','https:'].includes(u.protocol)||u.password||u.username)throw Error()}catch{by('error').textContent='Hãy nhập URL http hoặc https hợp lệ, không có thông tin đăng nhập.';return}
@@ -47,21 +48,24 @@ while((n=walk.nextNode())&&ev.length<101){if(n.nodeType===3)push(n.parentElement
 if(form||/(nhập|cung cấp|gửi).{0,20}(otp|mật khẩu|pin)/i.test(s.replace(/không (?:bao giờ )?(cung cấp|gửi|nhập)/gi,'')))types.push('T01')
 for(let [r,t] of [[/thanh toán phí|nộp phí/i,'T03'],[/nạp tiền|hoa hồng/i,'T04'],[/cài ứng dụng|tải apk/i,'T05'],[/nhận quà|trúng thưởng/i,'T06'],[/quét mã qr/i,'T07']])if(r.test(s))types.push(t)
 let p=item?item[5]:null,limit=p===null?2:p>=85?0:p>=65?2:p>=35?3:1
-current={at:Date.now(),sample:samples.indexOf(item),opened:false,id:'ENG-'+(++seq),host:u.hostname,p,ev,types,labels:item?item[6]:[],q:item?item[7]:types.includes('T05')?[6,2]:[3,2],limit,a:[],kb:release,extra:release===13?proposal:'',mode:item?(raw?'B3':'B1'):'Luật cục bộ',coverage:big?'Quá 2 MiB, chỉ đọc URL':!raw?'Chỉ có URL':ev.length===1?'Không đọc được chữ':'URL và bản sao HTML',done:false,stage:2,tm:new Date().toLocaleTimeString('vi-VN'),reason:'',draft:''}
+current={at:Date.now(),sample:samples.indexOf(item),opened:false,id:'ENG-'+(++seq),host:u.hostname,p,ev,types,labels:item?item[6]:[],q:item?item[7]:types.includes('T05')?[6,2]:[3,2],limit:userSettings.verify?limit:0,a:[],simple:userSettings.simple,explainMode:mode5,kb:release,extra:release===13?proposal:'',mode:item?(raw?'B3':'B1'):'Luật cục bộ',coverage:big?'Quá 2 MiB, chỉ đọc URL':!raw?'Chỉ có URL':ev.length===1?'Không đọc được chữ':'URL và bản sao HTML',done:false,stage:2,tm:new Date().toLocaleTimeString('vi-VN'),reason:'',draft:''}
 records.unshift(current);inputURL=inputHTML='';pending='';move(2)}
-function openCase(i){current=records[i];step=current.stage;edit=-1;pending='';go(0)}
+function openCase(i){current=records[i];if(!current)return;refreshCitation(current);step=current.stage;edit=-1;pending='';go(0)}
 const level=p=>p===null?'Chưa có điểm ML':p>=85?'Nghiêm trọng':p>=65?'Nguy cơ cao':p>=35?'Cần xác minh':'Ít dấu hiệu',shade=p=>p===null?'blue':p>=65?'red':p>=35?'amber':'cyan'
 function shadow(c){return c.p!==null&&c.a.length?Math.min(100,c.p+c.a.reduce((v,[id,y])=>v+(y===1?questions[id][2]:0),0)):null}
-function route(c){return c.p===null?'CONTEXT_ONLY':c.p>=85?'EARLY_STOP':c.p<35?'SKIP':'VERIFY'}
-function answer(v){let c=current,id=c.q[c.a.length];if(!id||c.done)return;c.a.push([id,v]);pending='';if(c.a.length>=Math.min(c.limit,c.q.length))finish('Đã hoàn tất câu hỏi');else move(4)}
-function finish(why){current.done=true;current.reason=why;pending='';move(5)}
-function confirmText(v){let s=v.trim().toLowerCase();if(!s)return;pending=/\d{4,}|@|https?:|mật khẩu là/.test(s)?'secret':/không rõ|không biết|chưa chắc|không chắc/.test(s)?2:/^(không|chưa|ko|khong|chả)/.test(s)?0:/^(có|đúng|rồi|đã)|yêu cầu|bắt tôi|thúc ép/.test(s)?1:2;render()}
+function route(c){return c.p===null?'CONTEXT_ONLY':c.p>=85?'EXPLAIN_ONLY':c.p<35?'SKIP':'VERIFY'}
+function answer(v){return commit(v)}
+function finish(why){if(!current||current.done)return;if(why==='Đã hoàn tất câu hỏi'&&(step!==4||current.a.length!==current.q.length))return;current.done=true;current.reason=why;pending='';move(5)}
+function confirmText(v){if(!current||current.done||step!==4)return;let s=v.trim().toLowerCase();if(!s)return;pending=/\d{4,}|@|https?:|mật khẩu là/.test(s)?'secret':/không rõ|không biết|chưa chắc|không chắc/.test(s)?2:/^(không|chưa|ko|khong|chả)/.test(s)?0:/^(có|đúng|rồi|đã)|yêu cầu|bắt tôi|thúc ép/.test(s)?1:2;render()}
 function explain(c){
 if(c.p===null)return '<p class="muted">Chưa có mô hình cho đầu vào này.</p>'
 let feats=({58:[['Nội dung thu phí',0.64],['Thời hạn ngắn',0.38],['Không có trường mật khẩu',-0.24]],94:[['Trường mật khẩu',1.34],['Đích biểu mẫu khác miền',1.03],['Yêu cầu OTP',0.85]],76:[['Nạp tiền làm nhiệm vụ',1.12],['Cài ứng dụng',0.57],['Không có biểu mẫu',-0.17]],12:[['Phủ định yêu cầu OTP',-1.18],['Tiêu đề hướng dẫn',-0.72],['Từ khóa OTP',0.21]],41:[['Đường dẫn ngắn',0.31],['Ít ký tự đặc biệt',-0.15]],68:[['Hứa quà',0.65],['Liên kết thiết bị',0.59]]})[c.p]
 return '<details class="evi"><summary>Yếu tố ảnh hưởng P1 · SHAP mẫu</summary><p class="muted">Số giả lập trên thang đầu ra thô. Dấu + làm tăng điểm, dấu − làm giảm điểm. Không cộng trực tiếp vào xác suất.</p>'+feats.map(([n,v])=>'<div class="spread"><small>'+n+'</small><b>'+(v>0?'+':'')+v+'</b></div>'+bar(Math.abs(v)*70,v>0?'#e9a140':'#1aa58a')).join('')+'</details>'}
 function log(x){eventLog(x,"Tri thức");audit.unshift(new Date().toLocaleTimeString('vi-VN')+'　'+x);render()}
-function updateKB(n){if(n===1){let text=by('proposal').value.trim();if(!text||/https?:|\d{5,}|@/.test(text)){by('msg').textContent='Cần nội dung không có liên kết hoặc định danh.';return}proposal=text;state='Chờ duyệt';log('Biên tập viên gửi bản nháp K03')}
+let knowledgeActor='EDITOR'
+const knowledgeActors={EDITOR:'Biên tập viên',REVIEWER:'Người duyệt',RELEASER:'Người phát hành'}
+function knowledgePermission(actor){if(knowledgeActor===actor)return true;modal('Chưa đúng vai mô phỏng','<p>Hãy chọn vai '+knowledgeActors[actor]+' trong thanh quản trị để thử thao tác này. Đây là mô phỏng quy trình, không phải xác thực thật.</p>');return false}
+function updateKB(n){let required={1:'EDITOR',2:'REVIEWER',3:'RELEASER',4:'RELEASER',5:'REVIEWER'}[n];if(!required||!knowledgePermission(required))return;let expected={1:'Nháp',2:'Chờ duyệt',3:'Đã duyệt',4:'Đang dùng',5:'Chờ duyệt'}[n];if(state!==expected)return;if(n===1){let text=by('proposal').value.trim();if(!text||/https?:|\d{5,}|@/.test(text)){by('msg').textContent='Cần nội dung không có liên kết hoặc định danh.';return}proposal=text;state='Chờ duyệt';log('Biên tập viên gửi bản nháp K03')}
 if(n===2){state='Đã duyệt';log('Người duyệt mẫu xác nhận K03')}
 if(n===3){state='Đang dùng';release=13;notifyKB=true;log('Phát hành KB13 cùng Q13 cho phiên mới')}
 if(n===4){release=12;notifyKB=true;state='Nháp';log('Quay lui về KB12 và Q12')}
@@ -72,8 +76,9 @@ ${state==='Nháp'?btn('Gửi duyệt','updateKB(1)','primary'):state==='Chờ du
 <div class="stack"><section class="dark"><small>PHIÊN BẢN ĐANG DÙNG</small><h1>KB${release} + Q${release}</h1><p>Phiên cũ giữ bản đã ghim. Hãy mở ca mới để xem lời khuyên ở bước 5.</p>${btn('Thử ca giao hàng','loadSample(0)','','box')}</section><section><h2>Lịch sử thay đổi</h2><br>${audit.map(x=>'<div class="timeline">'+esc(x)+'</div>').join('')}</section></div></div>`}
 let seq=4100,notifyKB=false,demoPick=false,edit=-1
 const B=btn,P=pill,$=by,labels=['Không','Có','Không rõ']
-function modal(t,html){$('pop').innerHTML='<div class="spread"><h2>'+t+'</h2>'+B('Đóng','closePop()')+'</div><hr>'+html;$('pop').showModal();$('pop').scrollTop=0}
-function closePop(){$('pop').close()}
+function modal(t,html){if($('pop').open)$('pop').close();$('pop').innerHTML='<div class="spread"><h2 id="dialog-title">'+esc(t)+'</h2>'+B('Đóng','closePop()')+'</div><hr>'+html;$('pop').showModal();$('pop').scrollTop=0;$('pop').querySelector?.('button')?.focus()}
+function closePop(){$('pop').close();render();document.querySelector('main')?.focus({preventScroll:true})}
+function settingsDialog(){modal('Tùy chọn cho toàn bộ tab',`<p>Áp dụng cho lượt mới. Lượt đang mở giữ câu trả lời và đánh giá ban đầu. Ghi nhớ cách trình bày và đóng góp mẫu là hai lựa chọn độc lập, mặc định tắt. Tắt đóng góp sẽ ngừng tạo mẫu mới; mẫu đã xuất bản cần Admin thu hồi. Tải lại trang đặt lại các tùy chọn.</p>${[['verify','Mời xác minh cho lượt mới'],['explain','Cho phép diễn giải mô phỏng'],['remember','Ghi nhớ cách trình bày từ góp ý'],['contribute','Đóng góp mẫu đã lọc cho các lượt thử sau'],['simple','Ưu tiên lời giải thích ngắn']].map(([k,t])=>'<p><label><input type="checkbox" '+(userSettings[k]?'checked':'')+' onchange="userSettings[\''+k+'\']=this.checked"> '+t+'</label></p>').join('')}<p>Đổi tùy chọn không đổi P1 hoặc cấp thêm lượt diễn giải. Diễn giải mô phỏng bị tắt ngay cả với phiên đang mở.</p>${B('Xóa dữ liệu kiểm tra','closePop();go(1)')}${B('Xem đối chiếu 18 HAX','hax()')}`)}
 const row=(a,b)=>'<div class="spread item"><div>'+a+'</div>'+b+'</div>'
 function confirmDeletion(i){
 const all=i===-1,c=records[i]
@@ -103,8 +108,13 @@ const name=c.done?c.reason:!old?'Ghi đánh giá ban đầu':codes.length>old.co
 c.events.push({time:Date.now(),name,codes,sh})
 }
 async function move(n){step=n;current.stage=n;if(n===3)current.was3=true;pending='';edit=-1;if(n===4)current.opened=true;track(current);await sync(current);go(0)}
-function revise(i){edit=i;pending='';render()}
-async function commit(y){if(edit>=0){let c=current;c.a[edit][1]=y;track(c);await sync(c);edit=-1;pending='';render();return}if(current.a.length+1===current.q.length){current.a.push([current.q[current.a.length],y]);pending='';move(4)}else answer(y)}
+function revise(i){if(!current||current.done||step!==4||!Number.isInteger(i)||i< -1||i>=current.a.length)return;edit=i;pending='';render()}
+async function commit(y){
+ let c=current;if(!c||c.done||step!==4||![0,1,2].includes(y))return
+ if(edit>=0){if(!c.a[edit])return;c.a[edit][1]=y;track(c);await sync(c);edit=-1;pending='';render();return}
+ let id=c.q[c.a.length];if(!id||c.a.length>=c.limit)return
+ c.a.push([id,y]);pending='';await move(4)
+}
 function stop(){finish('Đã bỏ qua')}
 const whyQ=['','Thời hạn trong tin nhắn có thể khác với thời hạn ghi trên trang.','Để chọn cách liên hệ lại phù hợp. Người lạ không nhất thiết là người lừa đảo.','Bản sao trang không cho biết người gửi còn yêu cầu gì riêng. Đừng gửi mã thật tại đây.','Tên người gửi tự giới thiệu chưa đủ để xác minh danh tính.','Việc đối chiếu qua kênh riêng giúp bạn biết có cần kiểm tra thêm hay không.','Lời mời cài đặt có thể xuất hiện trong tin nhắn, ngoài nội dung trang.','Phần thưởng trong tin nhắn có thể khác với điều kiện ghi trên trang.']
 const stories=[
@@ -140,7 +150,7 @@ function technical(c){return `<div class="row">${P(['B1','B3'].includes(c.mode)?
 <p class="muted">Thang 100 điểm minh họa. Điểm trên trang (P1) giữ nguyên. Chỉ số theo câu trả lời (P2) dùng thử nghiệm, không phải xác suất. Dấu gạch ngang là chưa có điểm.</p>${explain(c)}<p>Nhãn mô phỏng · ${c.labels.map(t=>tags[t]).join(', ')||'Chưa có'}</p>`}
 function reasons(c){let s=story(c)
 return `<div class="stack"><section><div class="spread">${P(c.p===null?'Chưa xác định':level(c.p),shade(c.p))}<small>${c.sample<0?'Dữ liệu bạn nhập':'Tình huống mẫu'}</small></div><h2 style="margin-top:14px">${s[0]}</h2><p>${s[1]}</p><p class="muted">${c.mode==='B3'?'Mẫu này có đường dẫn và bản sao HTML. Ảnh và tài liệu đính kèm chưa được phân tích. Mở phần căn cứ để xem dấu hiệu cụ thể.':c.mode==='B1'?'Chỉ có đường dẫn. Chưa thể kiểm tra nội dung trang hoặc nơi liên kết dẫn đến.':'Chỉ kiểm tra dấu hiệu trong dữ liệu bạn nhập. Chưa có dự đoán từ mô hình.'}</p><div class="note">${s[2]}</div>${situational(c)}
-<details class="evi"><summary>Xem căn cứ của nhận xét</summary><p class="muted">Đây là thông tin có trong ${c.sample>=0?'tình huống mẫu':'dữ liệu bạn cung cấp'}. Trang thật chưa được mở.</p>${c.ev.filter(([k])=>['Hostname','title','h1','p','form','input','label','button','placeholder'].includes(k)).slice(0,5).map(([key,x])=>'<div class="item"><small>'+({Hostname:'Tên miền',title:'Tiêu đề trang',h1:'Dòng chính',p:'Nội dung trang',form:'Nơi nhận thông tin',input:'Thông tin trang yêu cầu',label:'Nhãn trên trang',button:'Nút trên trang',placeholder:'Gợi ý nhập thông tin'})[key]+'</small><div>'+esc(x)+'</div></div>').join('')}</details>
+<details class="evi"><summary>Xem căn cứ của nhận xét</summary><p class="muted">Đây là thông tin có trong ${c.sample>=0?'tình huống mẫu':'dữ liệu bạn cung cấp'}. Trang thật chưa được mở.</p>${c.ev.map((e,i)=>[...e,i]).map(([key,x,i])=>'<div class="item"><small>E'+String(i+1).padStart(2,'0')+' · '+(({Hostname:'Tên miền',title:'Tiêu đề trang',h1:'Dòng chính',p:'Nội dung trang',form:'Nơi nhận thông tin',input:'Thông tin trang yêu cầu',label:'Nhãn trên trang',button:'Nút trên trang',placeholder:'Gợi ý nhập thông tin',meta:'Siêu dữ liệu',alt:'Mô tả ảnh','aria-label':'Nhãn trợ năng'})[key]||esc(key))+'</small><div>'+esc(x)+'</div></div>').join('')}</details>
 </section></div>`}
 function outcome(c){
 let yes=c.a.filter(x=>x[1]===1).map(x=>x[0]),advice=[c.extra&&c.sample===0?c.extra:story(c)[3]]
@@ -151,29 +161,29 @@ if(yes.includes(4))advice.push('Đối chiếu tên tổ chức người gửi t
 if(yes.includes(5))advice.push('Dựa vào kết quả bạn đã kiểm tra qua kênh riêng. Nếu còn mâu thuẫn, tạm dừng thao tác.')
 if(yes.includes(6))advice.unshift('Không cài thêm ứng dụng qua liên kết người gửi cung cấp.')
 if(yes.includes(7))advice.push('Đọc điều kiện nhận quà ngay trong ứng dụng của đơn vị tổ chức.')
-if(c.template&&c.ragAdvice)advice.unshift(c.ragAdvice)
-return `<h2>Việc bạn nên làm</h2>${c.a.length?'<p>Bạn đã xác nhận '+c.a.filter(x=>x[1]!==2).length+' trong '+c.a.length+' câu. '+(c.a.some(x=>x[1]===2)?'Những mục chưa rõ vẫn để ngỏ. ':'')+'Thông tin bạn cung cấp giúp chọn cách xử lý phù hợp.</p>':''}${c.simple?simpler(c):""}${advice.map((t,i)=>'<div class="todo"><b>'+(i+1)+'</b><div>'+esc(t)+'</div></div>').join('')}
+if(c.template&&c.ragAdvice){let card=cards.find(r=>'C'+r[0]===c.template);if(card?.[4]==='PUBLISHED')advice.unshift(c.ragAdvice);else advice.unshift('Hướng dẫn tham chiếu đã bị thu hồi. Hãy kiểm tra qua kênh chính thức do bạn tự tìm.')}
+return `<h2>Việc bạn nên làm</h2>${c.a.length?'<p>Bạn đã xác nhận '+c.a.filter(x=>x[1]!==2).length+' trong '+c.a.length+' câu. '+(c.a.some(x=>x[1]===2)?'Những mục chưa rõ vẫn để ngỏ. ':'')+'Thông tin bạn cung cấp giúp chọn cách xử lý phù hợp.</p>':''}${(c.simple||userSettings.simple)?simpler(c):""}${advice.map((t,i)=>'<div class="todo"><b>'+(i+1)+'</b><div>'+esc(t)+'</div></div>').join('')}
 <p class="muted">Dựa trên hướng dẫn minh họa${c.a.length?' và câu trả lời của bạn':''}. ${c.kb!==release?'Có hướng dẫn mới. Phiên này giữ kết quả trước đó.':''}</p>
 ${c.a.length?'<details class="evi"><summary>Những gì bạn đã chia sẻ</summary>'+c.a.map(([id,v])=>'<p>'+questions[id][0]+' <b>'+labels[v]+'</b></p>').join('')+'<small>Đây là thông tin tự khai. Để thay đổi sau khi kết thúc, hãy mở lượt kiểm tra mới.</small></details>':''}
-${c.sent?P('Đã gửi để rà soát trong bản thử','cyan'):`<details class="evi"><summary>Góp ý về kết quả</summary><p>Chỉ chuyển mã phiên và loại góp ý đến phần quản trị trong tab này. Nếu bạn chọn “Lý do khó hiểu”, mình sẽ giải thích ngắn hơn cho lượt này. Đánh giá ban đầu vẫn giữ nguyên.</p><div class="row"><select id="fb" aria-label="Loại góp ý">${['Báo nhầm','Bỏ sót dấu hiệu','Lý do khó hiểu','Câu hỏi không phù hợp','Lời khuyên chưa hữu ích'].map(x=>'<option>'+x+'</option>').join('')}</select>${B('Gửi góp ý','sendFeedback()')}</div></details>`}
+${c.sent?P('Đã gửi để rà soát trong bản thử','cyan'):`<details class="evi"><summary>Góp ý về kết quả</summary><p>Chỉ chuyển mã phiên, loại góp ý và phần bạn chọn đến phần quản trị trong tab này. Nếu bạn chọn “Lý do khó hiểu”, mình sẽ giải thích ngắn hơn cho lượt này. Đánh giá ban đầu vẫn giữ nguyên. Nếu bật ghi nhớ cách trình bày, các lượt sau trong tab cũng dùng cách giải thích ngắn.</p><div class="row"><select id="fbTarget" aria-label="Phần cần góp ý"><option value="RESULT">Toàn bộ kết quả</option><option value="ADVICE">Lời khuyên</option><option value="QUESTION">Câu hỏi</option>${c.ev.map((e,i)=>'<option value="E'+String(i+1).padStart(2,'0')+'">Căn cứ E'+String(i+1).padStart(2,'0')+'</option>').join('')}</select><select id="fb" aria-label="Loại góp ý">${['Báo nhầm','Bỏ sót dấu hiệu','Lý do khó hiểu','Câu hỏi không phù hợp','Lời khuyên chưa hữu ích'].map(x=>'<option>'+x+'</option>').join('')}</select>${B('Gửi góp ý','sendFeedback()')}</div></details>`}
 <hr>${B('Kiểm tra liên kết mới','resetScan()','primary','scan')}`}
 function simpler(c){
 let plain=['Có đơn hàng thật hay không vẫn chưa rõ. Chỉ trả phí sau khi kiểm tra trong ứng dụng đặt hàng.','Trang muốn bạn nhập mã bí mật. Hãy đóng trang và tự liên hệ ngân hàng.','Bạn đang được yêu cầu trả tiền để nhận việc. Hãy dừng lại và hỏi trực tiếp nơi tuyển dụng.','Trang nhắc bạn giữ kín mã. Trang không yêu cầu bạn gửi mã.','Chỉ nhìn đường dẫn này thì chưa biết nó dẫn tới đâu. Hãy tự mở ứng dụng chính thức.','Trang mời nhận quà nhưng lại yêu cầu kết nối thiết bị. Đừng quét mã khi chưa rõ mục đích.']
-return '<div class="note" role="status"><b>Giải thích ngắn gọn</b><div>'+(plain[c.sample]||'Bản thử chưa kiểm tra được website thật. Bạn nên hỏi lại đơn vị liên quan qua kênh do bạn tự tìm.')+'</div><small>Hiển thị theo góp ý của bạn trong lượt này. Đánh giá ban đầu giữ nguyên.</small></div>'}
-function sendFeedback(){current.simple=$('fb').value==='Lý do khó hiểu';feedback.unshift({id:current.id,kind:$('fb').value});current.sent=true;eventLog('Gửi góp ý cho '+current.id,'Phản hồi');render()}
+return '<div class="note" role="status"><b>Giải thích ngắn gọn</b><div>'+(plain[c.sample]||'Bản thử chưa kiểm tra được website thật. Bạn nên hỏi lại đơn vị liên quan qua kênh do bạn tự tìm.')+'</div><small>Hiển thị theo tùy chọn hoặc góp ý của bạn. Đánh giá ban đầu giữ nguyên.</small></div>'}
+function sendFeedback(){if(!current||!current.done||current.sent)return;let target=$('fbTarget').value;if(!['RESULT','ADVICE','QUESTION',...current.ev.map((e,i)=>'E'+String(i+1).padStart(2,'0'))].includes(target)||!['Báo nhầm','Bỏ sót dấu hiệu','Lý do khó hiểu','Câu hỏi không phù hợp','Lời khuyên chưa hữu ích'].includes($('fb').value))return;current.simple=$('fb').value==='Lý do khó hiểu';if(current.simple&&userSettings.remember)userSettings.simple=true;feedback.unshift({id:current.id,kind:$('fb').value,target:$('fbTarget').value});current.sent=true;eventLog('Gửi góp ý cho '+current.id,'Phản hồi');render()}
 function review(){let c=current,s=story(c),opt=c.p===12
 let content=step===2?`<h2>Bước tiếp theo</h2><p>${esc(c.extra&&c.sample===0?c.extra:s[3])}</p>
-${c.limit?'<p>Trang web không cho biết bạn nhận tin trong hoàn cảnh nào. Bạn có thể bổ sung thông tin để nhận hướng dẫn sát hơn.</p>':'<p>Dừng tương tác với trang này. Bạn không cần trả lời thêm.</p>'}
+${c.limit?'<p>Trang web không cho biết bạn nhận tin trong hoàn cảnh nào. Bạn có thể bổ sung thông tin để nhận hướng dẫn sát hơn.</p>':c.p>=85?'<p>Dừng tương tác với trang này. Bạn không cần trả lời thêm.</p>':'<p>Bạn đã tắt lời mời xác minh. Bạn vẫn có thể xem hướng dẫn và kiểm tra qua kênh độc lập.</p>'}
 <div class="row">${c.limit?B(opt?'Bổ sung tình huống':'Xem cách xác minh','move(3)',opt?'':'primary','arrow'):''}${B('Xem lời khuyên',c.limit?'stop()':"finish('Dừng sớm')",opt||!c.limit?'primary':'ghost')}</div>
 `:
 step===3?`<h2>Bạn muốn kiểm tra thêm?</h2><div class="bubble">${whyQ[c.q[0]]} Mình có thể hỏi tối đa ${c.q.length} câu ngắn để làm rõ tình huống.</div><p>Bạn có thể bỏ qua bất cứ lúc nào. Trả lời chỉ giúp bổ sung lời khuyên, không làm thay đổi đánh giá ban đầu.</p><div class="row">${B('Trả lời câu hỏi','move(4)','primary','msg')}${B('Bỏ qua','stop()','ghost')}</div>`:step===4?promptBox(c):outcome(c)
 return `<div class="spread"><div><small>${c.ev.length>1?'Đã đọc bản sao trang':'Chỉ đọc được địa chỉ'}　/　${c.tm}</small><h2 class="host">${esc(c.host)}</h2></div>${B('Kiểm tra mới','resetScan()','ghost','scan')}</div>
 <div class="grid checkrow step${step}">${reasons(c)}<section class="ask"><div class="row"><div class="badge">${I('bot')}</div><b>Hướng dẫn cho bạn</b></div>${content}</section></div>`}
 function userView(){let nav=(i,n,ic)=>B(n,'go('+i+')',tab===i?'sel':'',ic)
-return `<header>${brand}<nav>${nav(0,'Kiểm tra','scan')}${nav(1,'Lịch sử','history')}</nav>${B('Quản trị','adminGo(0)','','dash')}</header>
+return `<header>${brand}<nav>${nav(0,'Kiểm tra','scan')}${nav(1,'Lịch sử','history')}${B('Tùy chọn','settingsDialog()','','book')}</nav>${B('Quản trị','adminGo(0)','','dash')}</header>
 <main tabindex="-1">${notifyKB?'<div class="note spread">Hướng dẫn vừa được cập nhật. Các lượt mới sẽ dùng nội dung mới.'+B('Đã hiểu','notifyKB=false;render()')+'</div>':''}
 ${tab===1?historyPage():
-'<div class="steps">'+['Nhập liệu','Dấu hiệu','Xác minh','Hỏi đáp','Lời khuyên'].map((x,i)=>(i?'<i></i>':'')+'<div class="'+(i+1===step?'current':i<step?'passed':'')+'"><b>'+(step===5&&((i===3&&!current.opened)||(i===2&&!current.was3))?'–':i+1<step?'✓':i+1)+'</b>'+x+'</div>').join('')+'</div>'+(step===1?entry():review())}
+'<div class="steps">'+['Nhập liệu','Dấu hiệu','Xác minh','Hỏi đáp','Lời khuyên'].map((x,i)=>(i?'<i></i>':'')+'<div class="'+(i+1===step?'current':i<step?'passed':'')+'"'+(i+1===step?' aria-current="step"':'')+'><b>'+(step===5&&((i===3&&!current.opened)||(i===2&&!current.was3))?'–':i+1<step?'✓':i+1)+'</b>'+x+'</div>').join('')+'</div>'+(step===1?entry():review())}
 <footer>ENG02 v4.1　/　Bản thử ENG02. Dữ liệu tạm trong tab. Câu hỏi và lời khuyên dùng quy tắc có sẵn.</footer></main>`}
 
 const adminNames=['Tổng quan quản trị','Người dùng','Giám sát hệ thống','Nguồn cảnh báo','Quản lý tri thức','Phản hồi','Quản lý mô hình']
@@ -209,7 +219,7 @@ return row('CTX_R0'+id+' · '+questions[id][1]+' · '+labels[y],'<b>'+delta+'</b
 }
 function showTrace(id){let c=data().find(x=>x.id===id);if(!c)return
 let fail=c.state==='Lỗi 503',line=[['Tiếp nhận',esc(c.host)+' · '+c.coverage],['Orchestrator / Gate 1',fail?'FAIL_CLOSED · MODEL_UNAVAILABLE':c.mode+' · '+c.state]]
-if(!fail)line.push(['Luật và mô hình',c.p===null?'Không chạy ML':c.labels.map(t=>t+' '+tags[t]).join(', ')||'Không có nhãn'],['Kết quả',c.p===null?'Chỉ đọc nội dung':'P1 '+c.p+' / 100 · '+level(c.p)],['Gate 2',c.stage===2?'Chưa tiếp tục':c.p>=85?'EXPLAIN_ONLY · EARLY_STOP':c.opened&&c.p===12?'VERIFY · Tự chọn':route(c)],['Trợ lý kiểm chứng',c.a.map(([j,y])=>'CTX_R0'+j+' · '+labels[y]).join('<br>')||'Chưa ghi nhận câu trả lời'],['Kết thúc',(c.reason||'Đang xem')+' · P2 '+value(shadow(c))+' · KB'+c.kb])
+if(!fail)line.push(['Luật và mô hình',c.p===null?'Không chạy ML':c.labels.map(t=>t+' '+tags[t]).join(', ')||'Không có nhãn'],['Kết quả',c.p===null?'Chỉ đọc nội dung':'P1 '+c.p+' / 100 · '+level(c.p)],['Gate 2',c.stage===2?'Chưa tiếp tục':c.p>=85?'EXPLAIN_ONLY · EARLY_STOP':c.opened&&c.p<35?'SKIP · Làm rõ tự chọn':route(c)],['Trợ lý kiểm chứng',c.a.map(([j,y])=>'CTX_R0'+j+' · '+labels[y]).join('<br>')||'Chưa ghi nhận câu trả lời'],['Kết thúc',(c.reason||'Đang xem')+' · P2 '+value(shadow(c))+' · KB'+c.kb])
 modal('Chi tiết '+c.id,`<p>${c.seed?'Bản ghi mẫu':'Lượt trong tab'}　/　${fmt(c.at)}　/　${c.duration===null?'Chưa đo độ trễ':c.duration+' ms'}</p>${line.map(x=>'<div class="timeline"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>').join('')}${fail?'<p>Không tạo đánh giá. Không tự gán mức thấp.</p>':influence(c)+'<hr><small>Điểm minh họa. P2 không ghi đè P1. Không lưu tin nhắn tự do.</small>'}`)}
 const traceBtn=c=>B(c.id,"showTrace('"+c.id+"')",'lnk')
 function openUser(u){adminGo(2);focusUser=u;render()}
@@ -248,7 +258,7 @@ if(area===1)return box('Người dùng trong kỳ',pager([...new Set(a.map(c=>c.
 if(area===2)return tabs(subNames,sub,i=>'mon('+i+')')+(sub<2?listPage(a,sub===1):tabs(opsNames,view,i=>'mon(2,'+i+')')+[engines,agentView,knowledgeOps,mlView][view](a))
 if(area===3)return box('Danh mục nguồn cảnh báo',table(['Nguồn mẫu','Phạm vi','Trạng thái',''],[['S03 · Phí giao lại','Hướng dẫn đối chiếu đơn hàng',P('Đang dùng','blue'),arrow('Xem đề xuất','adminGo(4)')],['S07 · Liên kết thiết bị','Cảnh báo nhận quà qua QR',P(srcState,tone(srcState)),B('Xem chi tiết','sourceDialog()')]])+'<p class="muted">Duyệt nguồn không tự động đưa nội dung vào hướng dẫn hoặc tập huấn luyện.</p>')
 if(area===4)return center5();if(area===6)return registry()
-return box('Góp ý từ người dùng','<p>Phản hồi cần thẩm định trước khi sử dụng. Bản thử chỉ giữ mã lượt và loại góp ý.</p>'+ (feedback.map((c,i)=>row(c.id+' · '+c.kind,c.done?P('Đã tiếp nhận','blue'):B('Nhận rà soát','receive('+i+')'))).join('')||'<p>Chưa có phản hồi trong tab này.</p>'))}
+return box('Góp ý từ người dùng','<p>Phản hồi cần thẩm định trước khi sử dụng. Bản thử chỉ giữ mã lượt, loại góp ý và phần bạn chọn.</p>'+ (feedback.map((c,i)=>row(esc(c.id)+' · '+esc(c.kind)+' · '+esc(c.target||'RESULT'),c.done?P('Đã tiếp nhận','blue'):B('Nhận rà soát','receive('+i+')'))).join('')||'<p>Chưa có phản hồi trong tab này.</p>'))}
 function sourceDialog(){modal('S07 · Liên kết thiết bị','<p>Nguồn nội bộ mô phỏng. Dấu hiệu cần đối chiếu là lời mời quét mã nhận quà kèm yêu cầu liên kết thiết bị. Chưa phát hành vào kho tri thức.</p><div class="row">'+B('Duyệt nguồn',"srcChange('Đã duyệt')",'primary')+B('Trả lại',"srcChange('Trả lại')")+'</div>')}
 function srcChange(t){srcState=t;eventLog(t+' S07','Nguồn');closePop();render()}
 function receive(i){feedback[i].done=true;eventLog('Tiếp nhận '+feedback[i].id,'Phản hồi');render()}
@@ -276,15 +286,16 @@ function registry(){
 }
 
 function adminView(){let a=windowed(data());return `<div class="admin"><aside class="side">${brand}<div class="muted">Quản trị kiểm chứng</div><small>Điều hướng</small>${adminNames.map((x,i)=>B(x,'adminGo('+i+')',area===i?'sel':'',['dash','users','pulse','shield','book','msg','line','book'][i])).join('')}<div class="lower">${B('18 nguyên tắc HAX','hax()','','book')}<p class="muted">Bản mô phỏng ngoại tuyến</p></div></aside>
-<div class="workspace"><div class="toolbar spread"><div>ENG02　/　Quản trị　/　<b>${adminNames[area]}</b></div><div class="row">${P('Dữ liệu mô phỏng','blue')}${B('Về người dùng','go(0)','','arrow')}</div></div>
+<div class="workspace"><div class="toolbar spread"><div>ENG02　/　Quản trị　/　<b>${adminNames[area]}</b></div><div class="row">${P('Dữ liệu mô phỏng','blue')}<label>Vai tri thức <select aria-label="Vai tri thức mô phỏng" onchange="knowledgeActor=this.value;render()">${Object.entries(knowledgeActors).map(([k,v])=>'<option value="'+k+'" '+(knowledgeActor===k?'selected':'')+'>'+v+'</option>').join('')}</select></label>${B('Về người dùng','go(0)','','arrow')}</div></div>
 <main tabindex="-1"><div class="spread"><h1>${adminNames[area]}</h1>${area<3?controls():''}</div>
 <p class="muted">${area<3?(windowIndex===3?fmt(Date.parse(fromTime))+' – '+fmt(Date.parse(toTime))+'　·　':'')+'Cập nhật '+fmt(asof)+'　·　U-local là các lượt của bạn. Các tài khoản khác là dữ liệu mẫu.':'Thao tác quản trị chỉ có hiệu lực trong tab này.'}</p>
 ${adminBody(a)}<footer>ENG02　/　Quản trị mô phỏng theo FIN-19 V3. ML và LLM được mô phỏng.</footer></main></div></div>`}
-function hax(){let principles=['Nêu rõ khả năng đọc địa chỉ và bản sao.','Cảnh báo giới hạn và sai sót trước khi nhập.','Chỉ mời xác minh sau đánh giá, dừng sớm khi nghiêm trọng.','Chọn câu hỏi theo tình huống.','Dùng cách nói tôn trọng, không đổ lỗi.','Đánh giá hành vi thay vì danh tính người gửi. Cần kiểm thử thiên lệch với người thật.','Có thể chủ động làm rõ ngay trong lượt.','Bỏ qua ngay ở bước xác minh hoặc giữa lúc trả lời. Không ảnh hưởng các lượt sau.','Xác nhận lời tự do và sửa câu khi phiên còn mở.','Thiếu dữ liệu thì nêu rõ điều chưa biết.','Giải thích bằng dấu hiệu trên trang và lý do hỏi. Chỉ Admin xem SHAP, điểm và nhật ký kỹ thuật.','Tiếp tục phiên gần đây từ Lịch sử.','Khi người dùng góp ý “Lý do khó hiểu”, hiển thị giải thích ngắn hơn trong lượt đó.','Chỉ điều chỉnh cách giải thích trong lượt được góp ý. Giữ nguyên P1 và phiên bản hướng dẫn của lượt đang mở.','Góp ý theo từng loại vấn đề.','Nêu tác động trước khi trả lời, gửi góp ý hoặc xóa lịch sử.','Quản lý toàn bộ dữ liệu kiểm tra của tab ngay trong Lịch sử. Có thể xóa từng lượt hoặc xóa tất cả sau xác nhận.','Thông báo khi bản hướng dẫn thay đổi.'];modal('18 hướng dẫn Microsoft HAX','<p>Đối chiếu thiết kế, chưa đánh giá với người tham gia.</p>'+principles.map((x,j)=>'<div class="item"><b>G'+(j+1)+'</b>　'+x+'</div>').join(''))}
+function hax(){let principles=['Nêu rõ khả năng đọc địa chỉ và bản sao.','Cảnh báo giới hạn và sai sót trước khi nhập.','Chỉ mời xác minh sau đánh giá, dừng sớm khi nghiêm trọng.','Chọn câu hỏi theo tình huống.','Dùng cách nói tôn trọng, không đổ lỗi.','Đánh giá hành vi thay vì danh tính người gửi. Cần kiểm thử thiên lệch với người thật.','Có thể chủ động làm rõ ngay trong lượt.','Bỏ qua ngay ở bước xác minh hoặc giữa lúc trả lời. Không ảnh hưởng các lượt sau.','Xác nhận lời tự do và sửa câu khi phiên còn mở.','Thiếu dữ liệu thì nêu rõ điều chưa biết.','Giải thích bằng dấu hiệu trên trang và lý do hỏi. Chỉ Admin xem SHAP, điểm và nhật ký kỹ thuật.','Tiếp tục phiên gần đây từ Lịch sử.','Góp ý khó hiểu giúp hiển thị ngắn hơn; khi cho phép ghi nhớ, áp dụng cho lượt sau trong tab. Không tự học lại mô hình.','Chỉ đổi cách trình bày khi được cho phép; không tự huấn luyện. Giữ nguyên P1 và phiên bản hướng dẫn của lượt đang mở.','Góp ý theo từng loại vấn đề.','Nêu tác động trước khi trả lời, gửi góp ý hoặc xóa lịch sử.','Tùy chọn toàn tab: mời xác minh, diễn giải, đóng góp mẫu và cách trình bày. Lịch sử hỗ trợ xóa từng lượt hoặc tất cả.','Thông báo khi bản hướng dẫn thay đổi.'];modal('18 hướng dẫn Microsoft HAX','<p>Đã bổ sung kiểm soát và ca kiểm tra thiết kế. Chưa chứng minh đạt 18/18 với người tham gia; G6 cần đánh giá thiên lệch, G12 chỉ nhớ trong tab, G13 chỉ thích nghi cách trình bày. Xem tài liệu bàn giao để nghiệm thu.</p>'+principles.map((x,j)=>'<div class="item"><b>G'+(j+1)+'</b>　'+x+'</div>').join(''))}
 icons.users='M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M17 4q6 3 0 6M18 14q5 1 4 7'
 icons.pulse='M2 12h5L10 3l4 18 3-9h5'
 if(location.hash==='#admin')tab=3
-function render(){$('root').innerHTML=(dbWarn?'<div class="note" role="status">'+dbWarn+'</div>':'')+(tab===3?adminView():userView())}
+function refreshCitation(c){if(c?.template){let r=cards.find(x=>'C'+x[0]===c.template);if(r?.[4]!=='PUBLISHED'){c.lookup='REVOKED';c.status5='Nguồn đã thu hồi · dùng hướng dẫn chung'}}}
+function render(){records.forEach(refreshCitation);$('root').innerHTML=(dbWarn?'<div class="note" role="status">'+dbWarn+'</div>':'')+(tab===3?adminView():userView())}
 
 
 let dbWarn='',cards=[],demoAudit=[],stats={},nextId=1
@@ -292,13 +303,14 @@ let version5=0,mode5=0,tab5=0,round5=0,auto5=false,timer5,updates5=[],freq5={},l
 function sync(c){
  if(c.sealed)return
  c.pin5??=version5
+ c.explainMode??=mode5
  c.facts=Object.fromEntries(c.a.map(([id,v])=>[id,['NO','YES','UNKNOWN'][v]]))
 
  let scope='K'+c.kb+'-'+(c.types.join('.')||(c.sample===4?'SHORT':'NONE')),pos=c.a.filter(x=>x[1]===1).map(x=>x[0]).sort(),key=JSON.stringify(pos)
  let rows=cards.filter(r=>r[1]===scope&&r[4]==='PUBLISHED'&&r[5]<=c.pin5)
  function score(r){let p=JSON.parse(r[2]);return p.filter(x=>pos.includes(x)).length/new Set([...p,...pos]).size}
  rows.sort((a,b)=>score(b)-score(a));rows=rows.slice(0,5)
- if(!c.rev){c.q=c.q.slice();let freq=k=>rows.filter(r=>JSON.parse(r[2]).includes(k)).length;c.q.sort((a,b)=>freq(b)-freq(a))}
+ if(!c.rev){c.q=c.q.slice(0,c.limit??c.q.length);let freq=k=>rows.filter(r=>JSON.parse(r[2]).includes(k)).length;c.q.sort((a,b)=>freq(b)-freq(a))}
  let complete=c.stage===5&&c.reason!=='Đã bỏ qua'&&pos.length&&c.a.length===c.q.length,hit=complete&&rows.find(r=>r[2]===key)
  c.lookup=hit?'MATCH':rows.length?'HINT':'MISS';c.template=hit?'C'+hit[0]:'';c.ragAdvice=hit?hit[3]:''
  c.saved=true;c.rev=(c.rev||0)+1;c.calls??=[];c.serverEvents??=[]
@@ -306,15 +318,15 @@ function sync(c){
  if(c.stage===5){
   c.sealed=true
   c.status5=hit?'Mẫu đã phát hành':'Hướng dẫn có sẵn'
-  if(complete&&!hit&&route(c)==='VERIFY'&&[2,4,5].includes(c.sample)&&mode5!==2&&!ledger5.has(c.id)){
+  if(complete&&!hit&&route(c)==='VERIFY'&&[2,4,5].includes(c.sample)&&c.explainMode!==2&&userSettings.explain&&!ledger5.has(c.id)){
    ledger5.set(c.id,'RESERVED')
    c.calls.push({purpose:'EXPLAIN',at:Date.now()})
-   c.status5=mode5===1?'Timeout · dùng mẫu':'Diễn giải mô phỏng'
-   ledger5.set(c.id,mode5===1?'TIMEOUT':'SUCCESS')
+   c.status5=c.explainMode===1?'Timeout · dùng mẫu':'Diễn giải mô phỏng'
+   ledger5.set(c.id,c.explainMode===1?'TIMEOUT':'SUCCESS')
   }
-  if(complete&&!scope.endsWith('NONE'))freq5[scope+key]=(freq5[scope+key]||0)+1
+  if(userSettings.contribute&&complete&&!scope.endsWith('NONE'))freq5[scope+key]=(freq5[scope+key]||0)+1
  }
- if(complete&&!scope.endsWith('NONE')&&!cards.some(r=>r[1]===scope&&r[2]===key)){
+ if(userSettings.contribute&&complete&&!scope.endsWith('NONE')&&!cards.some(r=>r[1]===scope&&r[2]===key)){
  let id=nextId++,guide=['','Tạm dừng dù tin nhắn thúc giục.','Chọn kênh liên hệ do chính bạn tìm được.','Giữ kín mã xác thực.','Kiểm tra danh tính người gửi qua kênh chính thức.','Nếu chưa chắc chắn, hãy tạm dừng.','Không cài ứng dụng theo yêu cầu qua tin nhắn.','Xác minh điều kiện nhận quà qua kênh chính thức.'][pos[0]]
  cards.unshift([id,scope,key,guide,'PENDING']);demoAudit.unshift([id,'PENDING',Date.now()])}
  stats[c.lookup]=(stats[c.lookup]||0)+1
@@ -329,20 +341,27 @@ function center5(){
  let nav=['Đề xuất mới','Thu thập định kỳ','KB và câu hỏi'].map((t,i)=>B(t,'tab5='+i+';render()',tab5===i?'primary':'')).join('')
  return '<div class="row" style="margin-bottom:18px">'+nav+'</div>'+(tab5===0?reviewPanel():tab5===1?feed5():knowledge())
 }
-function moderate(op,id){
- let r=cards.find(x=>x[0]===id)
- let next=({PENDING:{approve:'APPROVED',reject:'REJECTED'},APPROVED:{publish:'PUBLISHED',reject:'REJECTED'},PUBLISHED:{revoke:'REVOKED'}})[r?.[4]]?.[op]
+function moderationDialog(op,id){
+ let r=cards.find(x=>x[0]===id);if(!r)return
+ let expected=r[4],name={approve:'Duyệt',reject:'Từ chối',publish:'Xuất bản',revoke:'Thu hồi'}[op];if(!name)return
+ modal(name+' mẫu C'+id,'<p>'+esc(r[3])+'</p><p>Xuất bản áp dụng cho lượt mới. Thu hồi chặn cả khi đọc lại kết quả cũ. Bản thử cho duyệt từ một mẫu; production yêu cầu ngưỡng tổng hợp và quyền thật.</p><label for="moderation-reason">Lý do quyết định</label><textarea id="moderation-reason" maxlength="280"></textarea><p id="moderation-error" role="alert"></p>'+B('Xác nhận',"moderate('"+op+"',"+id+",$('moderation-reason').value,'"+expected+"')",'primary'))
+}
+function moderate(op,id,reason='',expected=''){
+ let r=cards.find(x=>x[0]===id),required=['approve','reject'].includes(op)?'REVIEWER':'RELEASER'
+ if(!r||!knowledgePermission(required))return
+ if(expected!==r[4]){modal('Mẫu đã thay đổi','<p>Hãy mở lại mẫu trước khi quyết định.</p>');return}
+ reason=reason.trim();if(!reason||/https?:|\d{5,}|@/.test(reason)){$('moderation-error').textContent='Cần lý do không có liên kết hoặc dữ liệu riêng tư.';return}
+ let next=({PENDING:{approve:'APPROVED',reject:'REJECTED'},APPROVED:{publish:'PUBLISHED',reject:'REJECTED'},PUBLISHED:{revoke:'REVOKED'}})[r[4]]?.[op]
  if(!next)return
- r[4]=next
- if(next==='PUBLISHED')r[5]=++version5
- demoAudit.unshift([id,next,Date.now()]);eventLog('C'+id+' · '+next,'Tri thức');render()
+ r[4]=next;if(next==='PUBLISHED')r[5]=++version5
+ demoAudit.unshift([id,next,Date.now(),knowledgeActors[knowledgeActor],reason]);eventLog('C'+id+' · '+next,'Tri thức');closePop()
 }
 function reviewPanel(){
- let act=(name,op,id)=>B(name,"moderate('"+op+"',"+id+")")
+ let act=(name,op,id)=>B(name,"moderationDialog('"+op+"',"+id+")")
  return kpis([['Chờ duyệt',cards.filter(r=>r[4]==='PENDING').length],['Chờ xuất bản',cards.filter(r=>r[4]==='APPROVED').length],['Đang dùng',cards.filter(r=>r[4]==='PUBLISHED').length],['Phiên bản','R'+version5]])+
  box('Đề xuất tri thức từ nhóm ngữ cảnh','<p>Chỉ xem nhóm tín hiệu đã lọc. Kiểm tra hướng dẫn với thư viện mẫu nội bộ trước khi duyệt. Các lượt giống nhau tăng bộ đếm. Xuất bản để áp dụng cho lượt mới. Thu hồi chặn lần tra cứu tiếp theo.</p>'+
  table(['Nhóm','Tín hiệu · số lượt','Hướng dẫn và nguồn','Trạng thái','Thao tác'],cards.map(([id,g,p,t,st,v])=>['C'+id+' · '+esc(g),JSON.parse(p).map(k=>questions[k][1]).join(', ')+' × '+(freq5[g+p]||1),esc(t)+'<br><small>Thư viện mẫu Q'+JSON.parse(p)[0]+'</small>',st+(v?' · R'+v:''),st==='PENDING'?act('Duyệt','approve',id)+act('Từ chối','reject',id):st==='APPROVED'?act('Xuất bản','publish',id)+act('Từ chối','reject',id):st==='PUBLISHED'?act('Thu hồi','revoke',id):'—'])))+
- box('Nhật ký quyết định',table(['Mẫu','Trạng thái','Thời điểm'],demoAudit.slice(0,100).map(([id,st,t])=>['C'+id,st,fmt(t)])))
+ box('Nhật ký quyết định',table(['Mẫu','Trạng thái','Thời điểm','Vai và lý do'],demoAudit.slice(0,100).map(([id,st,t,actor,reason])=>['C'+id,st,fmt(t),esc(actor||'Hệ thống mẫu')+' · '+esc(reason||'Tạo đề xuất')])))
 }
 function collect5(){
  round5++

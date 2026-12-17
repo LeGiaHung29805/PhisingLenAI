@@ -1,0 +1,1482 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ENG02 · Hợp đồng đề xuất",
+    "version": "4.1.0"
+  },
+  "paths": {
+    "/api/v1/phishing/analyze": {
+      "post": {
+        "summary": "Phân tích một URL",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assessment"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phishing/analyze/batch": {
+      "post": {
+        "summary": "Từ 1 đến 100 ca",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Results"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Batch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phishing/verify/start": {
+      "post": {
+        "summary": "Mở xác minh trên P1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Start"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phishing/verify/answer": {
+      "post": {
+        "summary": "Trả lời, sửa hoặc bỏ qua",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Answer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phishing/assessments/{id}": {
+      "get": {
+        "summary": "Đọc hồ sơ theo quyền",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assessment"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/phishing/feedback": {
+      "post": {
+        "summary": "Phản hồi chờ duyệt",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Feedback"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phishing/health": {
+      "get": {
+        "summary": "Kiểm tra tiến trình",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phishing/ready": {
+      "get": {
+        "summary": "Kiểm tra khả năng phục vụ",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/monitoring/traces/{id}": {
+      "get": {
+        "summary": "Đọc trace theo quyền",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trace"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/knowledge/review": {
+      "post": {
+        "summary": "Duyệt đúng hash, tách người soạn",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/knowledge/publish": {
+      "post": {
+        "summary": "Phát hành KB và câu hỏi",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Publish"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/models/promote": {
+      "post": {
+        "summary": "Chuyển gói đã duyệt",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Change"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/rollback": {
+      "post": {
+        "summary": "Quay lui bản tương thích",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401, 403, 409, 413, 422, 429, 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Change"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phishing/verify/sessions/{id}": {
+      "delete": {
+        "summary": "Xóa nội dung theo chủ phiên, giữ hạn mức của assessment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Đã xóa"
+          },
+          "default": {
+            "description": "Lỗi quyền hoặc trạng thái",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/context/cards": {
+      "get": {
+        "summary": "Admin xem mẫu đã lọc, không có khóa phiên.",
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cards"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sai quyền"
+          },
+          "409": {
+            "description": "Xung đột"
+          }
+        }
+      }
+    },
+    "/api/v1/context/decision": {
+      "post": {
+        "summary": "Duyệt, từ chối, xuất bản hoặc thu hồi đề xuất tri thức",
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Card"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sai quyền"
+          },
+          "409": {
+            "description": "Xung đột"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Input": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "format": "uri"
+          },
+          "html": {
+            "type": "string"
+          },
+          "snapshot_ref": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "include_explanation": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "url",
+          "idempotency_key"
+        ],
+        "not": {
+          "required": [
+            "html",
+            "snapshot_ref"
+          ]
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message_vi": {
+            "type": "string"
+          },
+          "trace_id": {
+            "type": "string"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message_vi",
+          "trace_id",
+          "retryable"
+        ]
+      },
+      "Evidence": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "snapshot_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "locator",
+          "excerpt",
+          "snapshot_id"
+        ]
+      },
+      "Label": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T07"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "SUSPECTED",
+              "BELOW_THRESHOLD",
+              "ABSTAIN"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "model",
+          "score",
+          "threshold",
+          "evidence_ids"
+        ]
+      },
+      "Assessment": {
+        "type": "object",
+        "properties": {
+          "assessment_id": {
+            "type": "string"
+          },
+          "trace_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEGRADED"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B3",
+              "B4"
+            ],
+            "description": "AUTO ưu tiên B3 XGBoost khi HTML dùng được, B1 khi chỉ có URL. B4 dành cho phát hành tương lai sau nghiệm thu riêng. Thử nghiệm DL không thay P1."
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "boolean"
+              },
+              "dom": {
+                "type": "boolean"
+              },
+              "text": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "dom",
+              "text"
+            ]
+          },
+          "p1": {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              }
+            },
+            "required": [
+              "score",
+              "level"
+            ]
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            }
+          },
+          "versions": {
+            "type": "object",
+            "properties": {
+              "bundle": {
+                "type": "string"
+              },
+              "kb": {
+                "type": "string"
+              },
+              "questions": {
+                "type": "string"
+              },
+              "extractor": {
+                "type": "string"
+              },
+              "calibration": {
+                "type": "string"
+              },
+              "taxonomy": {
+                "type": "string"
+              },
+              "policy": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "bundle",
+              "kb",
+              "questions",
+              "extractor",
+              "calibration",
+              "taxonomy",
+              "policy"
+            ]
+          },
+          "route": {
+            "type": "string",
+            "enum": [
+              "SKIP",
+              "EXPLAIN_ONLY",
+              "VERIFY"
+            ]
+          },
+          "max_turns": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "p2_shadow": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rule_hits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "advice": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stop_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assessment_id",
+          "trace_id",
+          "status",
+          "mode",
+          "coverage",
+          "p1",
+          "labels",
+          "evidence",
+          "versions",
+          "route",
+          "max_turns",
+          "p2_shadow"
+        ]
+      },
+      "Batch": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Input"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "Results": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "result": {
+                  "$ref": "#/components/schemas/Assessment"
+                },
+                "error": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "required": [
+                "index"
+              ],
+              "oneOf": [
+                {
+                  "required": [
+                    "result"
+                  ]
+                },
+                {
+                  "required": [
+                    "error"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "Start": {
+        "type": "object",
+        "properties": {
+          "assessment_id": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "deep_check": {
+            "type": "boolean"
+          },
+          "resume_session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assessment_id",
+          "idempotency_key"
+        ]
+      },
+      "Answer": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "session_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "question_id": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "YES",
+              "NO",
+              "UNKNOWN"
+            ]
+          },
+          "skip": {
+            "const": true
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "replaces_turn_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "session_version",
+          "question_id",
+          "idempotency_key"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "answer"
+            ]
+          },
+          {
+            "required": [
+              "skip"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "session_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "COMPLETED",
+              "EARLY_STOPPED",
+              "EXPIRED"
+            ]
+          },
+          "next_question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remaining_turns": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "p2_shadow": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fact": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "SELF_DECLARED"
+                ]
+              },
+              "answer": {
+                "type": "string",
+                "enum": [
+                  "YES",
+                  "NO",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            "required": [
+              "origin",
+              "answer"
+            ]
+          },
+          "turn_id": {
+            "type": "string"
+          },
+          "stop_reason": {
+            "type": "string"
+          },
+          "advice": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "context_saved": {
+            "type": "boolean"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "session_id",
+          "session_version",
+          "state",
+          "next_question",
+          "remaining_turns",
+          "p2_shadow"
+        ]
+      },
+      "Feedback": {
+        "type": "object",
+        "properties": {
+          "assessment_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "assessment_id",
+          "kind",
+          "idempotency_key"
+        ]
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "Trace": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stage": {
+                  "type": "string"
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "type": "string"
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "stage",
+                "duration_ms",
+                "status",
+                "reason"
+              ]
+            }
+          },
+          "context_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "resume_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lookup": {
+            "type": "string",
+            "enum": [
+              "HIT",
+              "MISS",
+              "ERROR",
+              "REVOKED",
+              "OFF",
+              "HINT",
+              "MATCH"
+            ]
+          },
+          "llm_calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "purpose": {
+                  "type": "string",
+                  "enum": [
+                    "EXPLAIN"
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "purpose",
+                "status",
+                "version"
+              ]
+            },
+            "maxItems": 1,
+            "description": "Một quyền EXPLAIN duy nhất theo assessment. RESERVED chưa phải lần gửi. Lỗi hoặc timeout không thử lại."
+          },
+          "model_family": {
+            "type": "string",
+            "examples": [
+              "XGBoost"
+            ]
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "ML",
+              "DL_SHADOW",
+              "EXTENDED_SHADOW"
+            ]
+          },
+          "shadow_mode": {
+            "type": "string",
+            "enum": [
+              "OFF",
+              "CHAR_CNN",
+              "XLM_R",
+              "B4",
+              "OCR",
+              "VISION",
+              "DOCUMENT"
+            ],
+            "default": "OFF"
+          }
+        },
+        "required": [
+          "trace_id",
+          "stages"
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "APPROVED",
+              "REJECTED"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "candidate_id",
+          "hash",
+          "decision",
+          "reason",
+          "idempotency_key"
+        ]
+      },
+      "Publish": {
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "kb": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "string"
+          },
+          "current_version": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "hash",
+          "kb",
+          "questions",
+          "current_version",
+          "idempotency_key"
+        ]
+      },
+      "Change": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "MODEL",
+              "KNOWLEDGE"
+            ]
+          },
+          "target_version": {
+            "type": "string"
+          },
+          "current_version": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "scope",
+          "target_version",
+          "current_version",
+          "reason",
+          "idempotency_key"
+        ]
+      },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "card_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "scope": {
+            "type": "string"
+          },
+          "positive": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "guide_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "REVOKED",
+              "PUBLISHED"
+            ]
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "card_id",
+          "scope",
+          "positive",
+          "guide_id",
+          "state",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "Cards": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Card"
+        }
+      },
+      "Decision": {
+        "type": "object",
+        "properties": {
+          "card_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject",
+              "revoke",
+              "publish"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "card_id",
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "AdminToken": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ]
+}
