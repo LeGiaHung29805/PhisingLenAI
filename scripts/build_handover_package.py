@@ -38,7 +38,7 @@ def mapping() -> dict[Path, Path]:
         if source.is_file():
             rel = source.relative_to(ROOT)
             result[rel] = reference_target(rel)
-    for rel in [Path("README.md"), Path("CONTRIBUTING.md"),
+    for rel in [Path("README.md"), Path("TREE.md"), Path("CONTRIBUTING.md"),
                 Path(".specify/memory/constitution.md")]:
         result[rel] = Path("07_TAI_LIEU_THAM_CHIEU") / rel
     for source in (ROOT / "src").rglob("README.md"):

@@ -11,13 +11,27 @@
 </p>
 
 <p align="center">
-  <a href="THIET_KE_GOC/v4.1/README.md">Xem bản thử</a> ·
+  <a href="../01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html">Prototype mới</a> ·
+  <a href="TREE.md">Bản đồ thư mục</a> ·
+  <a href="..">Bộ bàn giao</a> ·
   <a href="THIET_KE_GOC/001-phishing-assessment/spec.md">Yêu cầu sản phẩm</a> ·
   <a href="docs/DEVELOPMENT.md">Hướng dẫn phát triển</a> ·
   <a href="CONTRIBUTING.md">Đóng góp</a>
 </p>
 
 ---
+
+## Dành cho người tiếp nhận dự án
+
+Bắt đầu với ba tài liệu sau để xem sản phẩm và biết phải làm tiếp ở đâu:
+
+| Mở tài liệu | Bạn sẽ biết gì? |
+|---|---|
+| **[Prototype mới](../01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html)** | Xem thử các luồng người dùng, quản trị và nút **Các phần mới** |
+| **[TREE.md — bản đồ thư mục](TREE.md)** | Từng thư mục dùng để làm gì và nơi cần sửa khi phát triển |
+| **[Thư mục bàn giao](..)** | Toàn bộ bản thử, chức năng user/admin, hướng dẫn backend, PostgreSQL và kết quả kiểm tra |
+
+Trong bộ bàn giao, đọc **[00_DOC_DAU_TIEN.md](../00_DOC_DAU_TIEN.md)** trước, rồi làm theo **[thứ tự P1/P2](../01_THU_TU_LAM_P1_P2.md)**. Chức năng được trình bày riêng cho [người dùng](../02_CHUC_NANG/CHUC_NANG_NGUOI_DUNG.md) và [quản trị viên](../02_CHUC_NANG/CHUC_NANG_QUAN_TRI.md).
 
 ## Giới thiệu
 
@@ -31,10 +45,10 @@ Dự án kết hợp đánh giá tự động, bằng chứng từ bản sao tra
 
 | Bạn muốn làm gì? | Bắt đầu ở đâu? |
 |---|---|
-| Xem luồng người dùng và quản trị | [Workbench tương tác](../01_PROTOTYPE/ENG02_Workbench_v4.1.html) · [Hướng dẫn chạy thử](THIET_KE_GOC/v4.1/README.md) |
+| Xem luồng người dùng và quản trị | [Prototype mới, câu chữ dễ đọc](../01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html) · [Hướng dẫn chạy thử](THIET_KE_GOC/v4.1/README.md) |
 | Hiểu mục tiêu và phạm vi sản phẩm | [Đặc tả chức năng](THIET_KE_GOC/001-phishing-assessment/spec.md) |
 | Tìm công việc cần triển khai | [Kế hoạch](THIET_KE_GOC/001-phishing-assessment/plan.md) · [Danh sách công việc](THIET_KE_GOC/001-phishing-assessment/tasks.md) |
-| Tìm nơi viết mã | [Bản đồ mã nguồn](docs/DEVELOPMENT.md) |
+| Tìm nơi viết mã | [Bản đồ thư mục TREE.md](TREE.md) · [Trách nhiệm các phần](docs/DEVELOPMENT.md) |
 | Tìm hiểu nguồn dữ liệu nghiên cứu | [Danh mục dữ liệu](docs/DATASETS.md) |
 | Xem cách các phần kết nối với nhau | [Khám phá kiến trúc](THIET_KE_GOC/v4.1/ENG02_04_Architecture_Explorer_v4.1.html) · [Hợp đồng API](THIET_KE_GOC/v4.1/ENG02_OpenAPI_v4.1.json) |
 
@@ -64,7 +78,7 @@ Người dùng có thể bỏ qua phần hỏi đáp. Kết quả đánh giá ba
 Mở file sau bằng trình duyệt:
 
 ```text
-docs/specs/v4.1/ENG02_Workbench_v4.1.html
+docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html
 ```
 
 Chọn một tình huống mẫu để xem thử. Cách này không cần cài thư viện, chạy API hoặc cung cấp khóa dịch vụ. Chỉ dùng dữ liệu giả; tải lại trang sẽ đặt lại trạng thái bản thử.
@@ -108,8 +122,10 @@ PhisingLenAI/
 ├── frontend/          # Giao diện React, TypeScript và Vite
 ├── src/phisinglenai/  # API, xử lý trang, đánh giá, hỏi đáp và quản trị
 ├── phisingml/         # Chuẩn bị dữ liệu, huấn luyện và thực nghiệm
-├── specs/             # Yêu cầu, thiết kế và công việc triển khai
+├── TREE.md            # Giải thích mục đích từng thư mục
 ├── docs/              # Tài liệu sản phẩm, kiến trúc và prototype
+│   ├── specs/         # Các bộ đặc tả 001, 002 và v4.1
+│   └── BAN_GIAO_PHISINGLENAI_2026-12-17/ # Gói dành cho người tiếp nhận
 ├── tests/             # Kiểm thử phần mềm
 ├── eval/              # Đánh giá mô hình, căn cứ và phần hỏi đáp
 ├── data/              # Dữ liệu nghiên cứu trên máy

@@ -1,10 +1,10 @@
 {
   "package": "BAN_GIAO_PHISINGLENAI_2026-12-17",
-  "created_at_utc": "2026-12-17T07:00:06.635517+00:00",
-  "source_commit": "180ef6f46718e3a66a11a57b1e548a7d83e9c723",
+  "created_at_utc": "2026-12-17T07:08:07.864518+00:00",
+  "source_commit": "da3a7eb4cb03e0a4bbd5ef953296661adca9ce97",
   "includes_uncommitted_work": true,
   "scope": "Documentation, runnable offline prototypes, SQL and synthetic fixtures; no secrets or full application checkout",
-  "file_count": 75,
+  "file_count": 76,
   "files": [
     {
       "path": "00_DOC_DAU_TIEN.md",
@@ -39,7 +39,7 @@
       "bytes": 3932,
       "sha256": "d7783d0bf212a17f6f9142e02895017db3721442ed30e686c3e141ce02a11e6a",
       "source": "docs/specs/v4.1/CHUC_NANG_NGUOI_DUNG.md",
-      "source_sha256": "d6260bcffe256177ae74db6926f280d583bc5c286a4ce4a9fe0d5481a08f43dc"
+      "source_sha256": "46590cca52280a61b3d6c437c767492bf07ae7050a4ba8ffab5d89ba37f36345"
     },
     {
       "path": "02_CHUC_NANG/CHUC_NANG_QUAN_TRI.md",
@@ -60,7 +60,7 @@
       "bytes": 2008,
       "sha256": "68461e8b5f35321c90d48a30d7841fb437a85e2aff583d5b2426e491c400b1bb",
       "source": "docs/specs/002-hax-postgresql-handover/checklists/requirements.md",
-      "source_sha256": "4d3fe261f2676f1012b85b1878632044c6fa2cc1eeb6846d53c125c46964631d"
+      "source_sha256": "e895a92c4222fef5f43ec96c1f4f0ae114cc222c707e0932118020ed4410268e"
     },
     {
       "path": "03_BACKEND/contracts/api.md",
@@ -74,7 +74,7 @@
       "bytes": 69204,
       "sha256": "071c867f34d5ccdbfad279331040f225430c77972cda86fed6f86f5a6e1cd9d4",
       "source": "docs/specs/002-hax-postgresql-handover/HANDOVER.md",
-      "source_sha256": "f44dce8f72474379bbefa7533755cd06168d365cb913343c62d73de6114f7532"
+      "source_sha256": "612535f931cc1d422564157995e6e865e8f55745742b74a30dc989d73e4eed29"
     },
     {
       "path": "03_BACKEND/plan.md",
@@ -88,14 +88,14 @@
       "bytes": 3630,
       "sha256": "291a4c7703b67fc8ef33c8092c14ea7900728f8bd312288a3ea9b233f8f4687b",
       "source": "docs/specs/002-hax-postgresql-handover/research.md",
-      "source_sha256": "e6e53c244364c6acfa45cd8fdf3c35de83f8739d5d35bb38cdbd9137b1e91557"
+      "source_sha256": "8f7262997e382e96f496656448785550a5bf03db1158bc976ab8d439db08c704"
     },
     {
       "path": "03_BACKEND/spec.md",
       "bytes": 9245,
       "sha256": "4af3b8da6b76342528e14a5b77dbacec6bbfda14f28b43d8dd76bb0b19c34a61",
       "source": "docs/specs/002-hax-postgresql-handover/spec.md",
-      "source_sha256": "be9e473e5109e40160ca53f9fa711f4a19457091b328411977d6bb6780816684"
+      "source_sha256": "64b422e333f8a652755a9992a43825f206a1ef20827d4936c75cc03e650e4948"
     },
     {
       "path": "03_BACKEND/tasks.md",
@@ -281,10 +281,10 @@
     },
     {
       "path": "07_TAI_LIEU_THAM_CHIEU/README.md",
-      "bytes": 9285,
-      "sha256": "61d7098f252f7b83a949ed6483ce64d732a577f4514927177ac93a90f6102201",
+      "bytes": 10613,
+      "sha256": "50599588fed26f5318bad61909bf1d0cc13b68cbf340f8170d7d0ff837887a91",
       "source": "README.md",
-      "source_sha256": "e9859863e65e16eccadd30abae6a9eca0eec4de84ee15d3d8352ae18644713c3"
+      "source_sha256": "8ecbaa7f2a622d5050e3cb3422a9e7e53e8bafcfe909ab29078a54153cb3e07a"
     },
     {
       "path": "07_TAI_LIEU_THAM_CHIEU/src/phisinglenai/agents/README.md",
@@ -431,7 +431,7 @@
       "bytes": 2106,
       "sha256": "39598645ea223fad57218d5f4610d5ff418178be74af510313eea0af36b196ea",
       "source": "docs/specs/README.md",
-      "source_sha256": "b4ce33b90533cf1d45471ea6eb4fe59a316a77b69dbde094831865af8e05061a"
+      "source_sha256": "df0b52370fd3c2914608109b126c56931619755e859c702623f14e63f7d2e2cd"
     },
     {
       "path": "07_TAI_LIEU_THAM_CHIEU/THIET_KE_GOC/v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx",
@@ -516,6 +516,13 @@
       "sha256": "4bf2cc546773beaae74c5bdbe01af950e71b76d79ee7230d4005d253f35ae0a0",
       "source": "docs/specs/v4.1/README.md",
       "source_sha256": "66c822c8bd0597079a00f817b65bf0621b5f4b1b0b794a502fb14cef46ec87ac"
+    },
+    {
+      "path": "07_TAI_LIEU_THAM_CHIEU/TREE.md",
+      "bytes": 17424,
+      "sha256": "c7dce1a642d5e03b160cdf17468fa21c8b77cf24481736aba75ba0a8c843e2fb",
+      "source": "TREE.md",
+      "source_sha256": "db6620cb518586590ef7244d0ad41babcfa9c8cc1684c0fc65243324d3550045"
     },
     {
       "path": "KIEM_TRA_GOI_BAN_GIAO.py",
