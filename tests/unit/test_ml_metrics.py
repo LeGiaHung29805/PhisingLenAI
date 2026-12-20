@@ -22,3 +22,11 @@ def test_paired_bootstrap_identical():
     result=group_ci(y,{"ref":y,"other":y},np.repeat(np.arange(8),2),100,42)
     assert result["other"]["delta_vs_first_macro_f1"] == [0,0]
     assert result["ref"]["recall"]==[1,1]
+
+
+def test_single_class_bootstrap_reports_undefined_metrics():
+    y = np.ones(8, dtype=int)
+    result = group_ci(y, {"ref": y}, np.arange(8), 10, 42)
+    assert result["ref"]["recall"] == [1, 1]
+    assert result["ref"]["fpr"] == [None, None]
+    assert result["ref"]["macro_f1"] == [None, None]

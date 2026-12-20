@@ -7,12 +7,13 @@
 | [001-phishing-assessment](001-phishing-assessment/spec.md) | Yêu cầu ban đầu, kế hoạch và công việc nền tảng | Khi cần hiểu phạm vi ban đầu và các quyết định cốt lõi |
 | [002-hax-postgresql-handover](002-hax-postgresql-handover/HANDOVER.md) | Rà 18 HAX, chức năng user/admin, hướng dẫn backend, PostgreSQL và công việc triển khai | Khi tiếp nhận phần prototype và xây ứng dụng thật |
 | [v4.1](v4.1/README.md) | Bộ thiết kế gốc, kiến trúc, prototype, dữ liệu và quy trình nghiệm thu | Khi muốn xem bản thử hoặc tra tài liệu thiết kế chi tiết |
+| [Training](training/README.md) | Đặc tả theo mốc huấn luyện và các báo cáo thực nghiệm | Khi tiếp tục train, kiểm tra bằng chứng hoặc đánh giá ứng viên |
 
 Người tiếp nhận dự án nên bắt đầu từ [file đọc đầu tiên của bộ bàn giao](../BAN_GIAO_PHISINGLENAI_2026-12-17/00_DOC_DAU_TIEN.md), rồi theo [thứ tự làm P1/P2](../BAN_GIAO_PHISINGLENAI_2026-12-17/01_THU_TU_LAM_P1_P2.md).
 
 ## Quy ước lưu tài liệu
 
-- Đặc tả mới tạo tại `docs/specs/003-ten-tinh-nang/`, tiếp tục đánh số từ các bộ đang có.
+- Đặc tả Training mới dùng `docs/specs/training/<NNN>-<ten-moc>/` và đánh số trong mảng. Các bộ dùng chung giữ đường dẫn hiện có. Trong Spec Kit, truyền `SPECIFY_FEATURE_DIRECTORY` trỏ tới thư mục của mốc.
 - Không tạo lại thư mục `specs/` ở gốc repository.
 - Các bản nằm trong bộ bàn giao là bản chép để mở độc lập; phần tham chiếu được đặt tên `THIET_KE_GOC`, không phải một thư mục đặc tả đang phát triển khác.
 - Khi chỉnh cách hoạt động, cập nhật bộ đặc tả chính trước, kiểm lại prototype/SQL rồi tạo lại bộ bàn giao bằng `python scripts/build_handover_package.py` từ gốc dự án.

@@ -13,3 +13,4 @@
 - **US3** Người nghiệm thu cần biết khi nào chuyển sang test. Tuning chỉ dùng fold train. Fit Platt trên calibration. Chọn ngưỡng một lần trên validation cho ứng viên đã chọn. Giữ FPR ≤ 1% và các ngưỡng chất lượng B1/B3 của bộ 002. Đo p95 theo phạm vi đã nói rõ.
 - **SC-001** Kết quả truy từ cấu hình đến revision, split, code, seed, kích thước từng fold và số liệu đối chứng.
 - **SC-002** Mốc G2 yêu cầu kết quả B1/B3, đối chiếu tiếng Việt, âm khó, ca thiếu HTML, bằng chứng đúng vị trí và độ trễ toàn tuyến. Việc đạt chỉ tiêu trên validation pilot cho phép giữ ứng viên để nghiên cứu tiếp.
+- **SC-003** Trước khi diễn giải kết quả chuyển nguồn, báo độ phủ hai lớp và kiểu URL theo nguồn. Khi URL thiếu giao thức, đo riêng độ nhạy với giả định HTTP và HTTPS ở cùng ngưỡng đã khóa. Dùng dữ liệu có giao thức đã xác minh để nghiệm thu B1 tại Việt Nam. Giữ nhãn dương gốc và các giới hạn kiểm toán nhãn trong báo cáo.

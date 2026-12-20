@@ -10,3 +10,5 @@ Khi thay đổi frontend, backend, train model, agent, RAG, tài liệu hoặc x
 - Chỉ đưa `develop` vào `main` sau khi kiểm thử lại bản tích hợp đạt và người dùng duyệt riêng. Không merge nhánh công việc thẳng vào `main`.
 
 Khi làm ML, theo [kế hoạch sáu phase](phisingml/KE_HOACH_TRAIN.md), [thiết kế tập thực nghiệm](docs/DATASETS.md) và [hướng dẫn huấn luyện](phisingml/training/README.md).
+
+Trước khi train tiếp, đọc [nhật ký lượt trước](docs/next_turn/README.md), [bài học](docs/rut_kinh_nghiem/README.md) và spec, plan, tasks của mốc trong [Training](docs/specs/training/README.md). Sau mỗi lượt, cập nhật hai nhật ký và bằng chứng trong task tương ứng.

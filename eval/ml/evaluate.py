@@ -44,15 +44,20 @@ def group_ci(y, predictions, groups, count, seed):
     for i in range(count):
         tn, fp, fn, tp = block[rng.integers(0,n,n)].sum(0).T
         with np.errstate(invalid="ignore"):
+            has_both = ((tp + fn) > 0) & ((tn + fp) > 0)
             draws[i] = np.stack([tp/(tp+fn), fp/(tn+fp),
-                                 tp/(2*tp+fp+fn)+tn/(2*tn+fp+fn)],axis=1)
+                                 np.where(has_both, tp/(2*tp+fp+fn)+tn/(2*tn+fp+fn),
+                                          np.nan)],axis=1)
     result = {}
+    def interval(values):
+        finite = values[np.isfinite(values)]
+        return np.quantile(finite, [.025, .975]).tolist() if len(finite) else [None, None]
+
     for j, name in enumerate(predictions):
         sample = draws[:,j]
-        result[name] = dict(zip(("recall","fpr","macro_f1"),
-                                 np.nanquantile(sample,[.025,.975],axis=0).T.tolist()))
+        result[name] = {metric: interval(sample[:, i])
+                        for i, metric in enumerate(("recall", "fpr", "macro_f1"))}
         result[name]["invalid"] = int((~np.isfinite(sample)).any(axis=1).sum())
         if j:
-            result[name]["delta_vs_first_macro_f1"] = np.nanquantile(
-                sample[:,2]-draws[:,0,2],[.025,.975]).tolist()
+            result[name]["delta_vs_first_macro_f1"] = interval(sample[:, 2] - draws[:, 0, 2])
     return result

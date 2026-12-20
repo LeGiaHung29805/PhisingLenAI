@@ -9,6 +9,8 @@ Chỉ áp dụng trong PhisingLenAI. Đường dẫn tính từ gốc repo. Vớ
 
 ## 1. Công bố nhánh trước khi sửa
 
+Với ML, đọc `docs/next_turn/README.md` và bản ghi liên quan, bài học cùng tên trong `docs/rut_kinh_nghiem/`, rồi đối chiếu `docs/specs/training/README.md`, spec, plan, tasks và kế hoạch sáu phase. Sau mỗi lượt train, ghi run ID, trạng thái, kết quả, giới hạn và bước tiếp theo vào hai nhật ký có liên kết qua lại. Cập nhật checklist theo bằng chứng.
+
 - Kiểm tra `git status --short --branch`, `git branch -avv`, `git worktree list` và diff đã/chưa stage. Bảo toàn thay đổi của người dùng. Xác minh ref từ xa nếu có origin, cập nhật ref cần dùng trước khi phân nhánh. Tránh tự reset nhánh có commit riêng.
 - Dùng `develop` làm gốc. Nếu chỉ có `origin/develop`, tạo nhánh theo dõi. Nếu chưa có cả hai, xác minh tình trạng `main` rồi tạo `develop` cục bộ từ bản main đã xác minh, báo rõ nguồn. Không suy ra nhánh chưa tồn tại khi không truy cập được remote.
 - Ghi cho người dùng từng phần, tên nhánh đầy đủ, nhánh đích và phạm vi. Dùng tên ngắn không dấu, chữ thường, phân tách bằng gạch ngang. Tái sử dụng nhánh đang làm nếu đúng phạm vi. Chỉ tạo nhánh cho việc thực hiện lần này. Không sửa trực tiếp trên `main` hoặc `develop`.

@@ -1,6 +1,6 @@
 # Kế hoạch huấn luyện PhisingLenAI
 
-**Lượt 001 · 20/12/2026** — Đã chạy [baseline thử nghiệm](../reports/baseline.md) trên 6/56 tệp train. Xem [nhật ký tiếp nối](../docs/next_turn/README.md) và [bài học](../docs/rut_kinh_nghiem/README.md) trước khi tiếp tục. Các ô đã đánh dấu áp dụng trong phạm vi lượt thử. Test vẫn đóng.
+**Lượt 002 · 20/12/2026** — Đã chạy [baseline](../reports/baseline.md), [ablation](../reports/p04-ablation.md) và [tuning](../reports/p05-selection.md) trên 6/56 tệp train. Xem [nhật ký tiếp nối](../docs/next_turn/README.md), [bài học](../docs/rut_kinh_nghiem/README.md) và [checklist Training 001](../docs/specs/training/001-ml-ablation-selection/tasks.md). Chưa đạt G2. Test vẫn đóng.
 
 **Câu hỏi nghiên cứu** — Trên những miền chưa từng thấy, mô hình nào phát hiện được nhiều trang phishing nhất khi giới hạn báo nhầm ở 1% trang hợp lệ? Trên cùng snapshot, HTML và tương tác thương hiệu–miền giúp thêm bao nhiêu so với URL? Khi thiếu HTML, chất lượng và độ phủ còn bao nhiêu?
 
@@ -8,7 +8,7 @@
 
 ## Bảng theo dõi
 
-Đánh dấu từng ô khi có đầu ra và đã chạy kiểm tra tương ứng. Mỗi khi dừng, ghi bước tiếp theo vào nhật ký cuối file. Các nhánh trong bảng là **dự kiến**, tạo lần lượt từ `develop` theo [quy trình duyệt](../.agents/skills/phisinglenai-workflow/SKILL.md).
+Đánh dấu từng ô khi có đầu ra và đã chạy kiểm tra tương ứng. Sau mỗi lượt, ghi kết quả và bước tiếp trong hai nhật ký. Dùng tên nhánh trong bảng theo [quy trình duyệt](../.agents/skills/phisinglenai-workflow/SKILL.md).
 
 Theo mẫu `<type>/<scope>-<description>`, dùng `feature/ml-…` khi xây dựng pipeline hoặc đóng gói mô hình và `experiment/ml-…` khi so sánh các phương án nghiên cứu.
 
@@ -192,3 +192,4 @@ lỗi hoặc giới hạn / bước tiếp theo / điều kiện hoàn thành
 | Ngày | Bước | Nhánh và commit | Run hoặc bằng chứng | Quyết định | Bước tiếp |
 |---|---|---|---|---|---|
 | 20/12/2026 | P01–P03, kiểm tra ban đầu P04 | `experiment/ml-feature-groups` · `b863bc5` | [baseline-20261220T104943Z](../reports/baseline.md) | Giữ CatBoost và XGBoost, chưa chốt G2 | Kiểm tra biến hằng, B1 và XAI. Bổ sung tập tiếng Việt |
+| 20/12/2026 | P04–P05 | `experiment/ml-feature-ablation` · `790125b`, `experiment/ml-hyperparameter-tuning` · `349992a` | [ablation-001](../reports/p04-ablation.md), [tuning-001](../reports/p05-selection.md) | Giữ CatBoost và baseline XGBoost. G2 chưa đạt | Xác nhận dữ liệu Việt Nam, hiệu chuẩn B1, E-ID và độ trễ toàn tuyến |
