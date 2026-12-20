@@ -123,6 +123,16 @@ def main(full=False):
     csv = split.to_csv(index=False, lineterminator="\n").encode()
     if (dest/"splits.csv").exists() and (dest/"splits.csv").read_bytes() != csv:
         raise ValueError("Frozen split changed. Use a new revision.")
+    if (dest/"manifest.json").exists():
+        previous = json.loads((dest/"manifest.json").read_bytes())
+        if (previous["hashes"] != {n: hashes[n] for n in files}
+                or previous["schema"] != digest(FEATURES/"schema.json")
+                or previous["extractor"] != digest(FEATURES/"web.py")
+                or previous["psl"] != digest(Path(tldextract.__file__).parent/".tld_set_snapshot")
+                or any(digest(dest/name) != value for name,value in previous["checksums"].items())):
+            raise ValueError("Frozen input changed. Use a new revision.")
+        print("Reproduced identical split. Retaining frozen manifest and files:", dest)
+        return
     (dest/"splits.csv").write_bytes(csv)
     internal[["snapshot_id", "label"]].astype({"label":"int8"}).to_parquet(dest/"labels.parquet", index=False)
     internal.drop(columns=["label", "author", "error"]).to_parquet(dest/"samples.parquet", index=False)
