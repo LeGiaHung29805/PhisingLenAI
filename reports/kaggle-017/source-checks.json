@@ -1,0 +1,50 @@
+{
+  "rmit": {
+    "1": {
+      "n": 178,
+      "https": 165,
+      "path_at_most_one_character": 177
+    }
+  },
+  "uci": {
+    "0": {
+      "n": 119894,
+      "https": 119894,
+      "path_at_most_one_character": 119894
+    },
+    "1": {
+      "n": 59277,
+      "https": 14640,
+      "path_at_most_one_character": 43449
+    }
+  },
+  "scamshield": {
+    "sha256": "c851f2a972ec2c37bae14a00555a25da3c8b8152ceb3d008cfaa413bae11595f",
+    "counts": [
+      {
+        "record_type": "domain",
+        "label": "benign_url",
+        "scheme": false,
+        "n": 1000
+      },
+      {
+        "record_type": "message",
+        "label": "benign_message",
+        "scheme": false,
+        "n": 25
+      },
+      {
+        "record_type": "url",
+        "label": "phishing_url",
+        "scheme": true,
+        "n": 15648
+      }
+    ]
+  },
+  "api": {
+    "health": 200,
+    "paths": [
+      "/api/v1/phishing/health"
+    ]
+  }
+}

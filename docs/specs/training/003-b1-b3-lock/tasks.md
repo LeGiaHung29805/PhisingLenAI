@@ -26,8 +26,10 @@
 
 ## Lượt 017 · Đánh giá bản 016 đã khóa
 
-- [ ] V01 Kiểm kê ba nguồn, quyền, lớp, giao nhóm và khả năng dùng dữ liệu hiện có.
-- [ ] V02 Rà nguồn bổ sung Việt Nam và quốc tế, khóa phạm vi phép đo.
-- [ ] V03 Kiểm SHA, tái hiện pilot trên Kaggle, đo độ trễ mô hình và TreeSHAP.
-- [ ] V04 Đo ngoài nguồn đủ điều kiện, báo mức độc lập và giới hạn.
+[Bằng chứng Kaggle 017](../../../../reports/kaggle-017.md) · B1 có FPR 42,29% trên PhiUSIIL. Chưa đo được FPR Việt Nam. Giữ test đóng.
+
+- [x] V01 Kiểm kê ba nguồn, quyền, lớp, giao nhóm và khả năng dùng dữ liệu hiện có.
+- [x] V02 Rà nguồn bổ sung Việt Nam và quốc tế, khóa phạm vi phép đo.
+- [x] V03 Kiểm SHA, tái hiện pilot trên Kaggle, đo độ trễ mô hình và TreeSHAP.
+- [x] V04 Đo ngoài nguồn đủ điều kiện, báo mức độc lập và giới hạn.
 - [ ] V05 Xác nhận đầy đủ B1, B3, toàn tuyến và Việt Nam trên nhóm mới đủ chuẩn. Đối chiếu L07e, L08.

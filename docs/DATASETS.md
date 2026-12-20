@@ -2,6 +2,8 @@
 
 Ngày rà soát 16/12/2026. Số lượng do tác giả công bố, trước khi loại trùng giữa các nguồn. Mỗi hàng ghi số mẫu theo thứ tự hợp lệ / phishing hoặc lớp dương do tác giả định nghĩa.
 
+[Rà soát 017 ngày 21/12/2026](../reports/kaggle-017.md) · Ba nguồn đã chốt chưa có nhóm mới đủ điều kiện xác nhận. RMIT và PhiUSIIL chỉ dùng chẩn đoán B1.
+
 ## Ưu tiên Việt Nam
 
 | Nguồn | Hai lớp | Cách dùng và giới hạn |

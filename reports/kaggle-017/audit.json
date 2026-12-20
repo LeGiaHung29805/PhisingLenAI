@@ -1,0 +1,44 @@
+{
+  "run": "017",
+  "device": "CPU",
+  "seed": 42,
+  "timeout_s": 1800,
+  "sklearn": "1.6.1",
+  "catboost": "1.2.10",
+  "thresholds": {
+    "b1": 0.5768211260464604,
+    "b3": 0.8097757217068369
+  },
+  "bundle_sha256": "d6cdc6e59ee3deb7ad2bbe5d036762d37120e2c873d9bf484cd4c3e8328443b3",
+  "cbm_sha": "3695ef3787a1bbfad2f5ff1d1214b20de6f3f8738965cd355366fa91d2df4e4b",
+  "hashes": {
+    "rmit017-keys.npz": "d75383c16a3eea8b094011cc76badee9a436c1ad0550eea8b6f09157efd2db5d",
+    "rmit017.npy": "89b58c71bd762f17da704659352de586109b62719cb3cc430abc7c2911fa7898",
+    "rmit017.npz": "a25704a0fbd92a14f9325e64c0dd42d790e93d879bc788fa9cb1e0db71ceb1ea",
+    "uci017-keys.npz": "41ba70981b6cc71135f6e904b6d8cd89a1018826d87e8280777419ef51963294",
+    "uci017.npy": "d101a25b0ea49c66c0dca02d11d6431868522d6a61fb0d9237174fa91f848d46",
+    "uci017.npz": "109edd6eec15984d66c244b984e8c8b9f62045140af423a643a93cea0e277ad0"
+  },
+  "extractor": "434367634ddbda1914dc3518427023ffcd6c4760ff242c5ddec67fd47b64da76",
+  "evaluation": "frozen, no fitting",
+  "bootstrap": 2000,
+  "latency": {
+    "B1": {
+      "n": 100,
+      "p50_ms": 164.59994650000453,
+      "p95_ms": 175.20358129999067
+    },
+    "B3": {
+      "n": 100,
+      "p50_ms": 0.7410764999917774,
+      "p95_ms": 0.7755784000067933
+    }
+  },
+  "shap": {
+    "n": 100,
+    "max_error": 6.217248937900877e-15
+  },
+  "seconds": 64.03728404200001,
+  "cpu_seconds": 76.239184602,
+  "peak_mib": 1233.28515625
+}
