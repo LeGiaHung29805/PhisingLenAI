@@ -120,20 +120,20 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False),encoding="utf8")
 
 
-def fit(model, cols, frame, x, folder, name):
+def fit(model, cols, frame, x, folder, name, *, fit_params=None):
     train, cal, val = [frame.split.eq(s).to_numpy() for s in ("train","calibration","validation")]
     y = frame.label.to_numpy(dtype=int)
     X = x[:,cols]
     if not np.isfinite(X).all():
         raise ValueError("Missing feature values")
-    fitted = clone(model).fit(X[train], y[train])
+    fitted = clone(model).fit(X[train], y[train], **(fit_params or {}))
     def raw(z):
         s = score(fitted,z)
         if hasattr(fitted,"decision_function"):
             return s[:,None]
         s = np.clip(s.astype(float),1e-7,1-1e-7)
         return np.log(s/(1-s))[:,None]
-    calibration = LogisticRegression(C=1e4, max_iter=2000).fit(raw(X[cal]), y[cal])
+    calibration = LogisticRegression(alpha=1e-4, max_iter=2000).fit(raw(X[cal]), y[cal])
     v = X[val]
     p = calibration.predict_proba(raw(v))[:,1]
     t = threshold(y[val], p, CAP)
