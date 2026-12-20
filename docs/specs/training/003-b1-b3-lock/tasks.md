@@ -55,8 +55,10 @@
 
 ## Lượt 020 · Chuẩn hóa root B1
 
-- [ ] N01 Khóa dữ liệu, đối chiếu đủ biểu diễn trước và sau.
-- [ ] N02 Kiểm train và inference dùng cùng quy tắc, B3 bất biến.
-- [ ] N03 Fit, hiệu chuẩn, khóa và kiểm nạp lại trên Kaggle.
-- [ ] N04 Đo theo nhóm, kiểm cặp và bàn giao.
+[Bằng chứng 020](../../../../reports/kaggle-020.md) · PhiUSIIL FPR 1,46%, recall 76,28%. B3 bất biến. N05 và V05 còn mở.
+
+- [x] N01 Khóa dữ liệu, đối chiếu đủ biểu diễn trước và sau.
+- [x] N02 Kiểm train và inference dùng cùng quy tắc, B3 bất biến.
+- [x] N03 Fit, hiệu chuẩn, khóa và kiểm nạp lại trên Kaggle.
+- [x] N04 Đo theo nhóm, kiểm cặp và bàn giao.
 - [ ] N05 Xác nhận độc lập đạt theo V05 trước tích hợp.
