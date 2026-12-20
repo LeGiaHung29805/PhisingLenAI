@@ -1,0 +1,12 @@
+{
+  "policy": "b1-root-slash-020",
+  "policy_sha": "28ea23d37a088f93d4beb35e7cdea38d831240c6f57dd73c9bf2a4ae7487ac46",
+  "hashes": {
+    "dev020-text.npz": "9fcff41ddf685271c16ed9891f20e58fccdf969c9600013940b241f9ad9d7e0f",
+    "dev020.npz": "89d9e72bda603ebed444eccc0b9750183d2cd266a0c42fa705ca71a2a4c0fb92",
+    "outside020-text.npz": "fc520b96ef355f81b32efc002e8b3297907e81ef5718a2da3ee8cb7212c9c32e",
+    "outside020.npz": "57448127b8916599e73a7377ac3a5e3b2abfa92f1778ffb05f416ab7ca22169c",
+    "reverse020-text.npz": "97f1392b29168996f10445270a6e08a1fc02c323e73da9f08b4d79d0b75189f0",
+    "reverse020.npz": "63c77f53a9fb7c324908697f90e7426521cf8c94cc3c8ad0aea4acff38ce068a"
+  }
+}
