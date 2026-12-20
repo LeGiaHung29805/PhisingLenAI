@@ -60,22 +60,39 @@ def run(name, iteration="006"):
         candidates = [(f"svm-{c}", LinearSVC(C=c, dual=True, random_state=42, max_iter=5000))
                       for c in (.25, 2, 5)]
         x = hstack([lex, np.clip(scaler.transform(num), -4, 4)*.045], format="csr")
-    if iteration == "008":
+    if iteration in ("008", "009"):
         from sklearn.ensemble import ExtraTreesClassifier
         trees = ExtraTreesClassifier(n_estimators=400, random_state=42, n_jobs=2,
                                      min_samples_leaf=2).fit(num[tr], y[tr])
         tree_score = trees.predict_proba(num)[:, 1]
         joblib.dump(trees, name+"-trees.joblib")
         candidates = [("blend", LinearSVC(C=1, dual=True, random_state=42, max_iter=5000))]
+    if iteration == "009":
+        from catboost import CatBoostClassifier
+        import catboost
+        import sklearn
+        print("CPU", catboost.__version__, sklearn.__version__, flush=True)
+        cat = CatBoostClassifier(iterations=300, depth=6, learning_rate=.08, random_seed=42,
+                                 task_type="CPU", thread_count=2, verbose=False,
+                                 allow_writing_files=False).fit(num[tr], y[tr])
+        cat_margin = cat.predict(num, prediction_type="RawFormulaVal")
+        joblib.dump(cat, name+"-cat.joblib")
+        candidates = [("svm-extra-cat", LinearSVC(C=1, dual=True, random_state=42, max_iter=5000))]
     for tag, model in candidates:
         model.fit(x[tr], y[tr])
         z = model.decision_function(x)[:, None]
-        if iteration == "008":
+        if iteration in ("008", "009"):
             z = np.column_stack([z, tree_score])
-        platt = LogisticRegression(C=10000).fit(z[cal], y[cal])
+        if iteration == "009":
+            z = np.column_stack([z, cat_margin])
+        platt = LogisticRegression(C=10 if iteration == "009" else 10000).fit(z[cal], y[cal])
         p = platt.predict_proba(z)[:, 1]
         denominator = {"007": 100, "008": 80}.get(iteration, 50) if vn else 50
-        t = choose(y[select], p[select], ((y[select]==0).sum()-1)//denominator)
+        negatives = int((y[select] == 0).sum())
+        budget = (negatives-1)//denominator
+        if vn and iteration == "009":
+            budget = (3*negatives-1)//200  # strict 1.5% on operating only
+        t = choose(y[select], p[select], budget)
         joblib.dump((keep, tf, scaler, model, platt, t), f"{name}-{tag}.joblib")
         for split in ([op, "challenge"] if vn else [op]):
             mask = df.split.eq(split).to_numpy()

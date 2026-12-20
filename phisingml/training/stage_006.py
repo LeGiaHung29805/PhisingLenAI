@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def build(folder, owner, iteration="006"):
-    assert iteration in ("006", "007", "008")
+    assert iteration in ("006", "007", "008", "009")
     folder.mkdir(exist_ok=False)
     src = Path("phisingml/training/kaggle_006.py").read_text()
     shared = Path("phisingml/training/kaggle_005.py").read_text()

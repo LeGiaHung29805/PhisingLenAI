@@ -2,6 +2,7 @@
 
 Đọc cùng [nhật ký tiếp nối](../next_turn/README.md). Ghi rõ quan sát, giả thuyết cần xác minh và phép thử tiếp theo.
 
+- [20/12/2026 · Kaggle 009](2026-12-20-009-kaggle.md)
 - [20/12/2026 · Kaggle 008](2026-12-20-008-kaggle.md)
 - [20/12/2026 · Kaggle 007](2026-12-20-007-kaggle.md)
 - [20/12/2026 · Kaggle 006](2026-12-20-006-kaggle.md)
