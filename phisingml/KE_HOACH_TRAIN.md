@@ -1,6 +1,6 @@
 # Kế hoạch huấn luyện PhisingLenAI
 
-**Lượt 002 · 20/12/2026** — Đã chạy [baseline](../reports/baseline.md), [ablation](../reports/p04-ablation.md) và [tuning](../reports/p05-selection.md) trên 6/56 tệp train. Xem [nhật ký tiếp nối](../docs/next_turn/README.md), [bài học](../docs/rut_kinh_nghiem/README.md) và [checklist Training 001](../docs/specs/training/001-ml-ablation-selection/tasks.md). Chưa đạt G2. Test vẫn đóng.
+**Lượt 003 · 20/12/2026** — Sau [baseline](../reports/baseline.md), [ablation](../reports/p04-ablation.md) và [tuning](../reports/p05-selection.md), đã kiểm tra thêm [B1 Việt Nam](../reports/g2-vietnam.md) và [E-ID qua ASGI](../reports/g2-http-replay.md). Xem [nhật ký tiếp nối](../docs/next_turn/README.md) và [checklist Training 001](../docs/specs/training/001-ml-ablation-selection/tasks.md). Chưa đạt G2. Test vẫn đóng.
 
 **Câu hỏi nghiên cứu** — Trên những miền chưa từng thấy, mô hình nào phát hiện được nhiều trang phishing nhất khi giới hạn báo nhầm ở 1% trang hợp lệ? Trên cùng snapshot, HTML và tương tác thương hiệu–miền giúp thêm bao nhiêu so với URL? Khi thiếu HTML, chất lượng và độ phủ còn bao nhiêu?
 
