@@ -46,7 +46,9 @@
 
 ## Lượt 019 · Phân tích lỗi B1
 
-- [ ] D01 Kiểm SHA, phát lại hai bản trên Kaggle.
-- [ ] D02 Đối chiếu thành phần, nhóm và ngưỡng chéo.
-- [ ] D03 Kiểm độ nhạy slash theo cặp, nêu giới hạn.
-- [ ] D04 Rà nguồn Việt Nam và ghi bằng chứng, bàn giao.
+[Bằng chứng 019](../../../../reports/kaggle-019.md) · Path trống làm thay đổi mạnh điểm. Không áp dụng thêm / đơn lẻ. W05 và V05 còn mở.
+
+- [x] D01 Kiểm SHA, phát lại hai bản trên Kaggle.
+- [x] D02 Đối chiếu thành phần, nhóm và ngưỡng chéo.
+- [x] D03 Kiểm độ nhạy slash theo cặp, nêu giới hạn.
+- [x] D04 Rà nguồn Việt Nam và ghi bằng chứng, bàn giao.

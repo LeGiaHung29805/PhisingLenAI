@@ -46,3 +46,11 @@ Ngày rà soát 16/12/2026. Số lượng do tác giả công bố, trước khi
 | [ChongLuaDao trong nghiên cứu đa ngôn ngữ](https://link.springer.com/article/10.1007/s10791-026-10641-9) | 19.446 mẫu sau xử lý trong nghiên cứu, chỉ đối tác được duyệt có quyền truy cập. Nhãn độc hại rộng hơn phishing. Cần xác minh quyền, thời gian, hai lớp đúng nghĩa, HTML gốc, giao nhóm với PhishVN và các nguồn cũ trước khi sử dụng. |
 
 Chỉ rà metadata công khai. Chưa có nguồn đủ điều kiện để tách tập xác nhận mới. Không ghép miền trong danh sách chặn với URL hợp lệ từ nguồn khác.
+
+## Rà soát 019 · 21/12/2026
+
+- [PhishFinder](https://github.com/DevVoid-echoi/PhishFinder/tree/fde21ba658460f187b9ff13af493a883f9be7c52) có danh sách benign_vn.txt do tác giả kiểm tra thủ công. Đọc trong bộ nhớ, không truy cập trang, không chấm điểm. [Kiểm kê](../reports/kaggle-019/vn-screen.json) cho 153 URL khác nhau có giao thức, 150 miền đăng ký, 109 miền đuôi .vn. Loại 14 miền giao chỉ mục PhreshPhish, thêm 7 giao fixture và 6 giao toàn bộ PhiUSIIL. Còn tối đa 123 miền trước khi xét các nguồn khác. Kho MIT, cần xác minh quyền dùng dữ liệu, địa bàn, nhãn, thời điểm, HTML cùng snapshot và giao PhishVN, RMIT, cụm nội dung. Không suy địa bàn chỉ theo TLD, không ghép với RMIT để nghiệm thu.
+- [PhishVN Infra](https://github.com/vuthainguyen1602/phishvn-infra) mô tả hai nhóm miền và dữ liệu DNS, TLS, WHOIS. Kho mã không chứa bộ dữ liệu gốc đủ đầu vào B1/B3.
+- [PhishVN URL benchmark](https://zenodo.org/records/23338781) công bố các mẫu chuyển nguồn từ PhiUSIIL, ISCX-URL2016 và PhishStorm, không xác lập quần thể Việt Nam mới. [PhishVN QR](https://zenodo.org/records/23333518) dùng định danh băm trong bảng benchmark và ảnh tạo sinh. Chưa đủ URL gốc hai lớp cho phép đo này.
+
+Tách riêng nguồn ứng viên. Để lặp lại kiểm kê, dùng commit và SHA tệp trong JSON, chuẩn hóa bằng normalize và domain, trừ lần lượt hợp miền từ phresh của audit_017, hai fixture vietnam_hard_negatives qua neutral_url và mọi miền chuẩn hóa hợp lệ từ uci.zip theo SHA 017. Chỉ dùng khóa chống trùng đã có, không mở test.

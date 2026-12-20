@@ -1,0 +1,12 @@
+{
+  "revision": "fde21ba658460f187b9ff13af493a883f9be7c52",
+  "sha256": "74dbda74dafffec85e0e14dc416bfa791625fcdb6d1417f3c222bad47704b66a",
+  "rows": 153,
+  "unique": 153,
+  "groups": 150,
+  "vn_suffix": 109,
+  "phresh_overlap": 14,
+  "fixture_additional": 7,
+  "uci_additional": 6,
+  "remaining_upper_bound": 123
+}
