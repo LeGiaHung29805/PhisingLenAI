@@ -13,7 +13,9 @@ def build(out):
     old = ast.parse((root/"kaggle_006.py").read_text())
     hashes = ast.literal_eval(next(n.value for n in old.body if isinstance(n, ast.Assign)
                                    and n.targets[0].id == "HASHES"))
-    hashes["freeze010.json"] = hashlib.sha256(Path("reports/freeze010.json").read_bytes()).hexdigest()
+    # Kaggle received the Windows CRLF manifest before Git normalized it to LF.
+    manifest = Path("reports/freeze010.json").read_text().replace("\n", "\r\n")
+    hashes["freeze010.json"] = hashlib.sha256(manifest.encode()).hexdigest()
     script = script.replace("LOCK = {}", "LOCK = "+repr(hashes))
     script = script.replace("from eval.ml.evaluate import metrics, group_ci",
                             Path("eval/ml/evaluate.py").read_text())

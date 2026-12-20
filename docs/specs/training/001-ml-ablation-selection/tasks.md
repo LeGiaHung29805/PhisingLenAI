@@ -19,3 +19,5 @@
 - [x] T015 [US3] [Kaggle CPU 007](../../../next_turn/2026-12-20-007-kaggle.md) · Giảm báo nhầm đi kèm giảm recall. Không chọn cấu hình theo val tác giả.
 - [x] T016 [US3] [Kaggle CPU 008](../../../next_turn/2026-12-20-008-kaggle.md) · B1 đạt trên tập chọn ngưỡng. Cần xác nhận độc lập mới. VN chỉ phát hiện 14/24, cần ít nhất 20/24.
 - [x] T017 [US3] [Kaggle CPU 009](../../../next_turn/2026-12-20-009-kaggle.md) · Đo SVM, Extra Trees và CatBoost kết hợp. Val PhishVN chưa đạt cả hai mục tiêu.
+- [x] T018 [US3] [Xác nhận B1 008 trên nhóm mới](../../../next_turn/2026-12-20-010-b1-confirmation.md) · Recall 83,00%, FPR 2,97%. Chưa đạt.
+- [ ] T019 [US3] Xác minh nguồn Việt Nam hai lớp có giao thức gốc, quyền dùng và nhóm độc lập.

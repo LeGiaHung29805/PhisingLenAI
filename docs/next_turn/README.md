@@ -2,6 +2,7 @@
 
 Trước lượt tiếp theo, đọc bản mới nhất của đúng thí nghiệm, [bài học cùng tên](../rut_kinh_nghiem/README.md), [đặc tả](../specs/README.md) và [kế hoạch](../../phisingml/KE_HOACH_TRAIN.md). Kiểm tra SHA, run, schema và split trước khi tái sử dụng artifact.
 
+- [20/12/2026 · Xác nhận B1 010](2026-12-20-010-b1-confirmation.md)
 - [20/12/2026 · Kaggle 009](2026-12-20-009-kaggle.md)
 - [20/12/2026 · Kaggle 008](2026-12-20-008-kaggle.md)
 - [20/12/2026 · Kaggle 007](2026-12-20-007-kaggle.md)
