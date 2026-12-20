@@ -1,6 +1,6 @@
 # Huấn luyện mô hình
 
-Mọi lượt fit mới chạy trong [Kaggle Notebooks trên GPU](../../docs/specs/training/README.md). Các đường dẫn artifact bên dưới tính trong job. Phải lưu đầu ra cần giữ trước khi job kết thúc.
+Mọi lượt fit mới chạy trong Kaggle Notebooks. Áp dụng [quy định thiết bị và nhật ký bắt buộc từ lượt 013](../../docs/specs/training/README.md) cả khi dùng CPU theo phê duyệt. Các đường dẫn artifact bên dưới tính trong job. Phải lưu đầu ra cần giữ trước khi job kết thúc.
 
 Theo [kế hoạch huấn luyện sáu phase](../KE_HOACH_TRAIN.md) để chọn công việc và điều kiện hoàn thành.
 

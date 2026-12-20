@@ -199,3 +199,5 @@ lỗi hoặc giới hạn / bước tiếp theo / điều kiện hoàn thành
 |---|---|---|---|---|---|
 | 20/12/2026 | P01–P03, kiểm tra ban đầu P04 | `experiment/ml-feature-groups` · `b863bc5` | [baseline-20261220T104943Z](../reports/baseline.md) | Giữ CatBoost và XGBoost, chưa chốt G2 | Kiểm tra biến hằng, B1 và XAI. Bổ sung tập tiếng Việt |
 | 20/12/2026 | P04–P05 | `experiment/ml-feature-ablation` · `790125b`, `experiment/ml-hyperparameter-tuning` · `349992a` | [ablation-001](../reports/p04-ablation.md), [tuning-001](../reports/p05-selection.md) | Giữ CatBoost và baseline XGBoost. G2 chưa đạt | Xác nhận dữ liệu Việt Nam, hiệu chuẩn B1, E-ID và độ trễ toàn tuyến |
+
+Từ lượt 013, mọi phase có fit phải thực hiện [quy định ghi log, xuất biểu đồ và kiểm tra đầu ra Kaggle](../docs/specs/training/README.md).
