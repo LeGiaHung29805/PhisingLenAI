@@ -52,3 +52,11 @@
 - [x] D02 Đối chiếu thành phần, nhóm và ngưỡng chéo.
 - [x] D03 Kiểm độ nhạy slash theo cặp, nêu giới hạn.
 - [x] D04 Rà nguồn Việt Nam và ghi bằng chứng, bàn giao.
+
+## Lượt 020 · Chuẩn hóa root B1
+
+- [ ] N01 Khóa dữ liệu, đối chiếu đủ biểu diễn trước và sau.
+- [ ] N02 Kiểm train và inference dùng cùng quy tắc, B3 bất biến.
+- [ ] N03 Fit, hiệu chuẩn, khóa và kiểm nạp lại trên Kaggle.
+- [ ] N04 Đo theo nhóm, kiểm cặp và bàn giao.
+- [ ] N05 Xác nhận độc lập đạt theo V05 trước tích hợp.

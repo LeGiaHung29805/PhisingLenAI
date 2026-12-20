@@ -68,3 +68,9 @@ Theo [bàn giao](../../../next_turn/2026-12-21-017-independent-audit.md) và [b�
 Theo [bàn giao](../../../next_turn/2026-12-21-018-b1-fpr.md) và [bài học 018](../../../rut_kinh_nghiem/2026-12-21-018-b1-fpr.md), tách ba câu hỏi. Thành phần nào báo nhầm ở cùng ngân sách FP phát triển? Bao nhiêu trong 8.280 FP tăng thêm do đổi ngưỡng trên cùng điểm 018? Hình thức biểu diễn URL gốc có làm đảo quyết định trên cùng host không?
 
 Giữ nguyên B1 016 và 018, B3 không tham gia. Chỉ chẩn đoán, không fit, không chọn ứng viên theo nguồn ngoài, không mở test hay nhãn confirmation. Phân biệt tương quan theo nguồn, tác động của can thiệp trên mô hình và nguyên nhân thu thập chưa kiểm chứng. Không suy rộng thành kết luận Việt Nam. W05 và V05 vẫn mở.
+
+## SC-020 · Phase 5 · Chuẩn hóa root đồng nhất riêng B1
+
+Theo [bàn giao](../../../next_turn/2026-12-21-019-b1-diagnosis.md) và [bài học 019](../../../rut_kinh_nghiem/2026-12-21-019-b1-diagnosis.md), so với 016 bằng một lượt fit lại không tăng trọng số. Đưa path rỗng về / sau normalize, trước khi tính cả A và n-gram trong train, calibration, validation và inference B1. Giữ nguyên query, port, giao thức, www và path không rỗng. Không sửa web.py, 62 cột hoặc model, Platt và ngưỡng B3.
+
+Bắt buộc kiểm biểu diễn cũ khớp trước thay thế, không thiếu hàng, không đổi nhóm hoặc nhãn. Hai dạng root cùng URL phải có đặc trưng và điểm B1 giống nhau. Không chọn theo PhiUSIIL, RMIT, không mở test hoặc nhãn confirmation. Báo riêng recall ≥ 80%, FPR < 2% theo số đếm và trạng thái V05. Không triển khai khi thiếu xác nhận độc lập.
