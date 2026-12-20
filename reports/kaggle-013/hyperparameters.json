@@ -1,0 +1,147 @@
+{
+  "run": "013",
+  "seed": 42,
+  "device": "CPU",
+  "gpu": "disabled",
+  "vram": "N/A",
+  "timeout_s": 900,
+  "sklearn": "1.6.1",
+  "optuna": "5.1.0",
+  "numpy": "2.1.3",
+  "sampler": "TPESampler",
+  "objective": "mean fold recall at FPR < 0.015",
+  "space": {
+    "trees": [
+      96,
+      192,
+      400
+    ],
+    "leaf": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "fraction": [
+      0.2,
+      0.5,
+      1.0
+    ],
+    "weight": [
+      null,
+      "balanced"
+    ],
+    "alpha": [
+      0.15,
+      0.35,
+      0.55,
+      0.75
+    ]
+  },
+  "trials": 20,
+  "folds": 5,
+  "calibration": {
+    "C": 10,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": null,
+    "max_iter": 2000,
+    "multi_class": "deprecated",
+    "n_jobs": null,
+    "penalty": "l2",
+    "random_state": null,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "hashes": {
+    "schemes012.npz": "c0b948f72fec65161686cf88210df8cc5c36a35432970a94d49a27ec75114a06",
+    "vn012-keys.npz": "3fd82b82f3f90b809f996fa375233b29a0189578e2fd40473fe8951fa33547f5",
+    "vn012.npz": "ca731d348bb75fb55d5d4b0123142a5196ecc3156137bfa1249b807c4652bb2e"
+  },
+  "counts": {
+    "calibration": [
+      2007,
+      410
+    ],
+    "operating": [
+      2029,
+      410
+    ],
+    "train": [
+      6043,
+      1226
+    ]
+  },
+  "revision": "308351e9d0c0fca13a81f2f63524a7dee08ccba6c775848d125b3da5525d0ab5",
+  "tfidf": {
+    "norm": "l2",
+    "smooth_idf": true,
+    "sublinear_tf": true,
+    "use_idf": true
+  },
+  "numeric_scale": 0.12,
+  "min_df": 2,
+  "loss": "evaluation log loss, not training objective",
+  "svm": {
+    "C": 1,
+    "class_weight": null,
+    "dual": true,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "loss": "squared_hinge",
+    "max_iter": 5000,
+    "multi_class": "ovr",
+    "penalty": "l2",
+    "random_state": 42,
+    "tol": 0.0001,
+    "verbose": 0
+  },
+  "svm_iterations": [
+    44,
+    42,
+    45,
+    49,
+    42
+  ],
+  "best": 19,
+  "best_params": {
+    "trees": 400,
+    "leaf": 2,
+    "fraction": 1.0,
+    "weight": "balanced",
+    "alpha": 0.15
+  },
+  "forest": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 400,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": true
+  },
+  "refit_iterations": 44,
+  "platt_iterations": [
+    11
+  ],
+  "artifact_sha256": "6a9094ed54e00e560ea3b05d711739ef506b4aa3b4eee111bad657e65b2f41ea",
+  "seconds": 154.82230097500002,
+  "cpu_seconds": 261.450887678,
+  "peak_mib": 422.5703125
+}
