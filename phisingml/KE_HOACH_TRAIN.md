@@ -10,14 +10,16 @@
 
 Đánh dấu từng ô khi có đầu ra và đã chạy kiểm tra tương ứng. Mỗi khi dừng, ghi bước tiếp theo vào nhật ký cuối file. Các nhánh trong bảng là **dự kiến**, tạo lần lượt từ `develop` theo [quy trình duyệt](../.agents/skills/phisinglenai-workflow/SKILL.md).
 
+Theo mẫu `<type>/<scope>-<description>`, dùng `feature/ml-…` khi xây dựng pipeline hoặc đóng gói mô hình và `experiment/ml-…` khi so sánh các phương án nghiên cứu.
+
 | Phase | Nhánh dự kiến | Việc cần chốt | Báo cáo dự kiến trong `reports/` |
 |---|---|---|---|
-| 1. Dữ liệu | `codex/ml-p01-data-split` | G1, manifest, split, schema, chống rò rỉ | `p01-data.md` |
-| 2. Benchmark | `codex/ml-p02-url-benchmark` | Xếp hạng mô hình URL, giữ tối đa 3 ứng viên | `p02-benchmark.md` |
-| 3. Nhóm feature | `codex/ml-p03-feature-groups` | So B1, B2, B3 trên cùng mẫu | `p03-groups.md` |
-| 4. Ablation và XAI | `codex/ml-p04-ablation-xai` | Chọn bộ biến, kiểm bằng chứng | `p04-ablation.md` |
-| 5. Tối ưu | `codex/ml-p05-tuning-calibration` | G2, mô hình, hiệu chuẩn và ngưỡng đã khóa | `p05-selection.md` |
-| 6. Đánh giá cuối | `codex/ml-p06-final-evaluation` | Báo cáo test, model card và bundle | `baseline.md` |
+| 1. Dữ liệu | `feature/ml-data-pipeline` | G1, manifest, split, schema, chống rò rỉ | `p01-data.md` |
+| 2. Benchmark | `experiment/ml-model-benchmark` | Xếp hạng mô hình URL, giữ tối đa 3 ứng viên | `p02-benchmark.md` |
+| 3. Nhóm feature | `experiment/ml-feature-groups` | So B1, B2, B3 trên cùng mẫu | `p03-groups.md` |
+| 4. Ablation và XAI | `experiment/ml-feature-ablation` | Chọn bộ biến, kiểm bằng chứng | `p04-ablation.md` |
+| 5. Tối ưu | `experiment/ml-hyperparameter-tuning` | G2, mô hình, hiệu chuẩn và ngưỡng đã khóa | `p05-selection.md` |
+| 6. Đánh giá cuối | `feature/ml-final-model` | Báo cáo test, model card và bundle | `baseline.md` |
 
 Theo mốc v4.1, dự kiến khóa G1 tuần 4, G2 tuần 8, chạy kiểm thử tích hợp trên fixture trong tuần 9–12 và mở test tuần 13–14. Nếu thiếu bằng chứng thì dời mốc. Duyệt merge mã nguồn và nghiệm thu chất lượng mô hình là hai quyết định riêng.
 
@@ -163,11 +165,11 @@ Chỉ mở từng hướng khi có dữ liệu, tài nguyên và tiêu chí đá
 
 | Hướng | Nhánh dự kiến | Cách kiểm chứng |
 |---|---|---|
-| MLP bổ sung nếu đã hoãn | `codex/ml-s07-mlp` | Chạy lại đối chứng với cùng fold, ghi bảng riêng |
-| E04a và E04b | `codex/ml-e04-url-text` | Character CNN trên URL, XLM-R trên chữ cùng snapshot. Báo theo ngôn ngữ, độ dài và phần bị cắt |
-| E05, B4 | `codex/ml-e05-late-fusion` | Fit tầng kết hợp trên điểm ngoài fold của B3, E04a và E04b. Chỉ đề xuất thay B3 nếu cận dưới CI 95% của Δ Macro-F1 trên validation lớn hơn 0, đạt FPR và p95 ≤ 800 ms |
-| T01–T07 | `codex/ml-multilabel-tactics` | Hai người gán độc lập 100 trang, rà lại nếu đồng thuận dưới 85%, báo kappa. Bỏ UNKNOWN khỏi loss từng nhãn. Báo support, F1 và ABSTAIN. Cần ít nhất 50 dương và 100 âm đã thẩm định trên test mỗi nhãn để xét pilot |
-| E06–E08 | `codex/ml-multimodal-eval` | Chỉ sau đánh giá giai đoạn học sâu. Thử OCR, ảnh, tài liệu trên mẫu có quyền dùng và nhãn đối chứng |
+| MLP bổ sung nếu đã hoãn | `experiment/ml-s07-mlp` | Chạy lại đối chứng với cùng fold, ghi bảng riêng |
+| E04a và E04b | `experiment/ml-e04-url-text` | Character CNN trên URL, XLM-R trên chữ cùng snapshot. Báo theo ngôn ngữ, độ dài và phần bị cắt |
+| E05, B4 | `experiment/ml-e05-late-fusion` | Fit tầng kết hợp trên điểm ngoài fold của B3, E04a và E04b. Chỉ đề xuất thay B3 nếu cận dưới CI 95% của Δ Macro-F1 trên validation lớn hơn 0, đạt FPR và p95 ≤ 800 ms |
+| T01–T07 | `experiment/ml-multilabel-tactics` | Hai người gán độc lập 100 trang, rà lại nếu đồng thuận dưới 85%, báo kappa. Bỏ UNKNOWN khỏi loss từng nhãn. Báo support, F1 và ABSTAIN. Cần ít nhất 50 dương và 100 âm đã thẩm định trên test mỗi nhãn để xét pilot |
+| E06–E08 | `experiment/ml-multimodal-eval` | Chỉ sau đánh giá giai đoạn học sâu. Thử OCR, ảnh, tài liệu trên mẫu có quyền dùng và nhãn đối chứng |
 
 ## Hồ sơ chạy và cách tiếp tục
 

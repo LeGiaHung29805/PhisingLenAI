@@ -14,14 +14,23 @@ Chỉ áp dụng trong PhisingLenAI. Đường dẫn tính từ gốc repo. Vớ
 - Ghi cho người dùng từng phần, tên nhánh đầy đủ, nhánh đích và phạm vi. Dùng tên ngắn không dấu, chữ thường, phân tách bằng gạch ngang. Tái sử dụng nhánh đang làm nếu đúng phạm vi. Chỉ tạo nhánh cho việc thực hiện lần này. Không sửa trực tiếp trên `main` hoặc `develop`.
 - Tách các phần có thể kiểm tra và merge độc lập. Với thay đổi bắt buộc đi cùng nhau, liệt kê từng phần trên cùng nhánh và nêu lý do. Nếu nhánh sau phụ thuộc nhánh trước, báo thứ tự tích hợp và kiểm tra lại trên develop mới.
 
+### Quy ước đặt tên nhánh
+
+Dùng `<type>/<scope>-<description>` cho mọi nhánh công việc. Bắt đầu ngay bằng loại thay đổi, bỏ tiền tố mặc định của công cụ và tên người thực hiện. Chọn phạm vi như `frontend`, `backend`, `ml`, `agent`, `rag`, `db` hoặc `ci`. Kiểm tra tên bằng `git check-ref-format --branch <tên-nhánh>`.
+
+- `feature` cho chức năng mới, `experiment` cho thí nghiệm mô hình, đặc trưng và thuật toán.
+- `fix` cho sửa lỗi, `hotfix` cho lỗi khẩn cấp trên bản phát hành. Vẫn tuân thủ quy trình duyệt qua `develop`.
+- `refactor` cho tái cấu trúc, `test` cho kiểm thử, `docs` cho tài liệu và hướng dẫn.
+- `chore` cho cấu hình, môi trường và phụ thuộc, `release` cho chuẩn bị phát hành.
+
 | Phần | Ví dụ tên nhánh | Phạm vi điển hình |
 |---|---|---|
-| Frontend | `codex/frontend-assessment-result` | `frontend/` |
-| Backend | `codex/backend-snapshot-api` | API, orchestrator, snapshot, inference |
-| Train model | `codex/ml-p02-url-benchmark` | `phisingml/`, features, eval ML và XAI |
-| Agent | `codex/agent-explain-fallback` | `src/phisinglenai/agents/`, verification, `eval/agents/` |
-| RAG | `codex/rag-revoke-cache` | `src/phisinglenai/knowledge/`, chỉ mục, truy xuất, cache |
-| Tài liệu và quy trình | `codex/docs-ml-plan-workflow` | Kế hoạch, hướng dẫn, skill |
+| Frontend | `feature/frontend-assessment-result` | `frontend/` |
+| Backend | `feature/backend-snapshot-api` | API, orchestrator, snapshot, inference |
+| Train model | `experiment/ml-model-benchmark` | `phisingml/`, features, eval ML và XAI |
+| Agent | `feature/agent-explain-fallback` | `src/phisinglenai/agents/`, verification, `eval/agents/` |
+| RAG | `fix/rag-revoke-cache` | `src/phisinglenai/knowledge/`, chỉ mục, truy xuất, cache |
+| Tài liệu và quy trình | `docs/ml-training-plan-and-workflow` | Kế hoạch, hướng dẫn, skill |
 
 ## 2. Kiểm tra theo phạm vi
 
