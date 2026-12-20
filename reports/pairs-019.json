@@ -1,0 +1,13 @@
+{
+  "source": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "seed": 42,
+  "eligible": [
+    134850,
+    28451
+  ],
+  "hashes": {
+    "pair019-keys.npz": "ddd58c2058030fb3d8a36cb242705a181d78c7da34d4ae7eedd6a5853cd49857",
+    "pair019.npy": "fac2ce6618ca956b612f002644182e72a1179ee28cba60aa1488a4040fa1e14d",
+    "pair019.npz": "846f92f05dd0a3f67e4580c9e106b9f697096c64dfbfd64475a7205d99149bbb"
+  }
+}
