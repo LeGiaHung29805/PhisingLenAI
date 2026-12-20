@@ -65,8 +65,10 @@
 
 ## Lượt 021 · Tăng recall B1
 
-- [ ] R01 Kiểm khóa, phát lại 020 và phân tích FN.
-- [ ] R02 Fit ba cấu hình, xuất đường học và đối chiếu ngân sách.
-- [ ] R03 Chọn trên validation, nạp lại, kiểm cặp và B3.
-- [ ] R04 Đo ngoài nguồn, ghi chỉ số và bàn giao.
+[Bằng chứng 021](../../../../reports/kaggle-021.md) · B đạt 87,80% recall trên validation, 78,26% trên PhiUSIIL. R05 và V05 còn mở.
+
+- [x] R01 Kiểm khóa, phát lại 020 và phân tích FN.
+- [x] R02 Fit ba cấu hình, xuất đường học và đối chiếu ngân sách.
+- [x] R03 Chọn trên validation, nạp lại, kiểm cặp và B3.
+- [x] R04 Đo ngoài nguồn, ghi chỉ số và bàn giao.
 - [ ] R05 Đạt recall ≥ 80%, FPR < 2% trên xác nhận mới theo V05.
