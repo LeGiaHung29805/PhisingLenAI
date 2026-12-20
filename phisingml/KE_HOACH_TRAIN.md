@@ -1,6 +1,6 @@
 # Kế hoạch huấn luyện PhisingLenAI
 
-Từ lượt 005, áp dụng [quy định Hugging Face Jobs](../docs/specs/training/README.md) cho cả sáu phase. Chạy các lệnh xử lý dataset và train trong job GPU. Không tải dataset về máy cá nhân.
+Từ lượt 005, áp dụng [quy định Kaggle Notebooks](../docs/specs/training/README.md) cho cả sáu phase. Chạy các lệnh xử lý dataset và train trong job GPU hoặc phiên đối chứng CPU riêng trên Kaggle. Ưu tiên dữ liệu trên Kaggle. Khi cần chuyển dữ liệu, kiểm checksum và dọn file tạm sau khi tải lên riêng tư.
 
 **Lượt 002 · 20/12/2026** — Đã chạy [baseline](../reports/baseline.md), [ablation](../reports/p04-ablation.md) và [tuning](../reports/p05-selection.md) trên 6/56 tệp train. Xem [nhật ký tiếp nối](../docs/next_turn/README.md), [bài học](../docs/rut_kinh_nghiem/README.md) và [checklist Training 001](../docs/specs/training/001-ml-ablation-selection/tasks.md). Chưa đạt G2. Test vẫn đóng.
 

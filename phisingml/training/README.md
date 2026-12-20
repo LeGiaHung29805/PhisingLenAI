@@ -1,6 +1,6 @@
 # Huấn luyện mô hình
 
-Mọi lượt fit mới chạy trong [Hugging Face Jobs trên GPU](../../docs/specs/training/README.md). Các đường dẫn artifact bên dưới tính trong job. Phải lưu đầu ra cần giữ trước khi job kết thúc.
+Mọi lượt fit mới chạy trong [Kaggle Notebooks trên GPU](../../docs/specs/training/README.md). Các đường dẫn artifact bên dưới tính trong job. Phải lưu đầu ra cần giữ trước khi job kết thúc.
 
 Theo [kế hoạch huấn luyện sáu phase](../KE_HOACH_TRAIN.md) để chọn công việc và điều kiện hoàn thành.
 

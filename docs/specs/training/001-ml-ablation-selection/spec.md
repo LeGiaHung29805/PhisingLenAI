@@ -17,4 +17,4 @@
 
 ## Môi trường và bằng chứng từ lượt 005
 
-Mọi lượt train phải tuân thủ [quy định Hugging Face Jobs](../README.md). Chấp nhận bất kỳ GPU phù hợp. Để xác nhận một lượt train GPU, cần link job hoàn tất, bằng chứng estimator dùng GPU và báo cáo CSV kèm bảng chỉ số theo từng tuyến. Phân biệt các bước CPU trong job. Giữ nguyên tiêu chí G2.
+Mọi lượt train phải tuân thủ [quy định Kaggle Notebooks](../README.md). Chấp nhận bất kỳ GPU phù hợp. Để xác nhận một lượt train GPU, cần link job hoàn tất, bằng chứng estimator dùng GPU và báo cáo CSV kèm bảng chỉ số theo từng tuyến. Phân biệt các bước CPU trong job. Giữ nguyên tiêu chí G2.

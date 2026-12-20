@@ -1,6 +1,6 @@
 # Dữ liệu cho baseline nhị phân
 
-Từ lượt 005, chỉ chạy lệnh tải và xử lý dữ liệu trong [Hugging Face Jobs](../../docs/specs/training/README.md). Khi test còn khóa, không gọi lệnh mặc định lấy cả shard test.
+Từ lượt 005, ưu tiên xử lý dữ liệu trong [Kaggle Notebooks](../../docs/specs/training/README.md). Khi test còn khóa, không gọi lệnh mặc định lấy cả shard test.
 
 Nguồn [PhreshPhish v1.0.1](https://huggingface.co/datasets/phreshphish/phreshphish/tree/eca603e0ecd4f698f8d4d226c088659e72681239) do nhóm tác giả [PhreshPhish](https://arxiv.org/abs/2507.10854) công bố theo CC BY 4.0. Dùng nội bộ cho nghiên cứu. Biến đổi gồm chuẩn hóa miền, tạo đặc trưng tĩnh, kiểm trùng, loại nhãn mâu thuẫn và chia lại phần train. Dùng `label`, tuyệt đối không lấy `target` làm nhãn. Không truy cập trang trong dữ liệu hoặc chạy mã nhúng.
 

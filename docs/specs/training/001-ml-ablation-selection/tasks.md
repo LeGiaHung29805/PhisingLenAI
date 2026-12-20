@@ -12,5 +12,6 @@
 
 - [x] T010 [US3] Train lại B1, khóa ngưỡng và [xác nhận mục tiêu recall ≥ 80%, FPR < 2%](../../../../reports/g2-b1-recall-fpr.md). Toàn tuyến đạt trên PhreshPhish, B1 chạy riêng còn thiếu.
 
-- [ ] T011 [US3] Xác minh GPU trên Hugging Face Jobs. Lần kiểm tra T4 trước lượt 005 bị HTTP 402 do thiếu credit, chưa tạo job.
+- [ ] T011 [US3] Xác minh GPU trên Kaggle. Lượt 005 yêu cầu T4 nhưng môi trường PyTorch chỉ có CPU.
+- [x] T013 [US3] Đóng gói hai dataset riêng tư và chạy [đối chứng CPU trên Kaggle](../../../../reports/kaggle-005.md).
 - [ ] T012 [US3] Kiểm nguồn, revision, hash và giao nhóm trong job. Train theo [plan](plan.md), lưu bằng chứng CUDA, xuất CSV và cập nhật hai nhật ký theo [quy định](../README.md). Giữ test đóng.
