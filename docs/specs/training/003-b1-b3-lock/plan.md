@@ -2,9 +2,9 @@
 
 [Spec](spec.md) · [Công việc](tasks.md) · [Đối chiếu 14 lượt](../../../../reports/ml-review-001-014.md)
 
-## Lượt 015 dự kiến · Kiểm chứng đầu vào chung và tuning B1
+## Lượt 015 · Kiểm chứng đầu vào chung và tuning B1
 
-**Trạng thái**. Chưa gửi job. Kế hoạch này thay đề xuất tối ưu một SVM Việt Nam riêng trong nhật ký 014. Giữ B3 cố định trong lượt này. Thứ tự dưới đây tránh mở thêm vòng benchmark.
+**Trạng thái**. [Đã chạy 015 v1](../../../../reports/kaggle-015.md) trên train quốc tế. Trial 4 được chọn cho L07, chưa xác nhận độc lập. Kế hoạch này thay đề xuất tối ưu một SVM Việt Nam riêng trong nhật ký 014. Giữ B3 cố định trong lượt này. Thứ tự dưới đây tránh mở thêm vòng benchmark.
 
 1. **Nguồn và dữ liệu**. Kiểm SHA của [manifest 011](../../../../reports/scale-011.json), [schema](features.json), ID nhóm, quyền sử dụng, mốc thu thập, nhãn và giao thức gốc. Chỉ dùng phần train hợp lệ để tuning. Cách ly miền, URL chuẩn hóa, hash và cụm nội dung xuyên nguồn trước khi gộp. Tách cả thành phần liên thông. Dùng chỉ mục chống trùng đã xác minh, không mở test. Cấm dùng lại confirmation 004, 010, 011, challenge PhishVN hoặc operating để chọn cấu hình.
 2. **T019**. Ghi số mẫu mỗi lớp theo nguồn trước và sau lọc. B1 cần URL HTTP(S) gốc và đủ A. B3 cần thêm snapshot đủ B và C cùng thời điểm. Không tự gán scheme cho URL thiếu giao thức, điền HTML giả hoặc đổi schema xuống 27 biến. Chỉ gộp dữ liệu VN khi có cả hai lớp đủ điều kiện và đã dành riêng nhóm xác nhận mới. Nếu chưa đủ, công bố thiếu hụt, chỉ chạy phần phát triển quốc tế hợp lệ và để trống kết quả VN. Không tạo model VN riêng.

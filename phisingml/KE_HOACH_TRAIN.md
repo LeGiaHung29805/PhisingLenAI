@@ -139,8 +139,8 @@ Nếu J trống hoặc hai cấu hình trùng cột, tái sử dụng cùng kế
 
 [Training 002](../docs/specs/training/002-b1-scale-up/spec.md) bổ sung thí nghiệm quy mô B1 trên CPU Kaggle sau lượt 010. So pilot, 50.000, 100.000 và toàn bộ phần train đủ điều kiện trước khi xét G2.
 
-- [ ] **P05.1** Đã khóa kiến trúc theo Training 003. Còn chạy 6 cấu hình Optuna của B1 theo kế hoạch 015. Lưu seed, miền tìm kiếm, tiêu chí dừng, lượt lỗi và log. Không dùng calibration, validation hoặc test để early stop.
-- [ ] **P05.2** Tối ưu trên các fold theo nhóm trong train. So với cấu hình gốc cùng fold. Kiểm tra độ ổn định bằng nhiều seed cho ứng viên cuối, đề xuất 42, 2026 và 2027. Giữ nhóm đánh giá cố định khi đo biến thiên do khởi tạo.
+- [x] **P05.1** Đã khóa kiến trúc theo Training 003 và [chạy 6 cấu hình Optuna của B1](../reports/kaggle-015.md). Lưu seed, miền tìm kiếm, tiêu chí dừng, lượt lỗi và log. Không dùng calibration, validation hoặc test để early stop.
+- [x] **P05.2** Tối ưu trên các fold theo nhóm trong train. So với cấu hình gốc cùng fold. Kiểm tra độ ổn định bằng nhiều seed cho ứng viên cuối, đề xuất 42, 2026 và 2027. Giữ nhóm đánh giá cố định khi đo biến thiên do khởi tạo.
 
 | Thành phần | Phạm vi lượt 015 |
 |---|---|
@@ -148,7 +148,7 @@ Nếu J trống hoặc hai cấu hình trùng cột, tái sử dụng cùng kế
 | Extra Trees trong B1 | Giữ 400 cây, lá tối thiểu 2, max_features=sqrt |
 | CatBoost B3 | Giữ nguyên F07, không tuning trong lượt 015 |
 
-- [ ] **P05.3** So phân bố gốc và trọng số lớp trong phần fit. Lượt 014 đã thử 1:1, không lặp lại trong 015. Không cân bằng tập đánh giá.
+- [x] **P05.3** So phân bố gốc và trọng số lớp trong phần fit. Lượt 014 đã thử 1:1, không lặp lại trong 015. Không cân bằng tập đánh giá.
 - [ ] **P05.4** B1 kết hợp hai điểm bằng hồi quy logistic. B3 dùng Platt trên logit. Fit lại pipeline đã chọn trên toàn train, fit calibrator trên calibration. Lưu model, extractor, calibrator và hash. Đo Brier và ECE với biên khoảng đã ghi trước, ví dụ 10 khoảng đều nhau.
 - [ ] **P05.5** Trên validation, dùng quy tắc `p ≥ t`. Quét các giá trị điểm duy nhất, giữ nguyên cả nhóm đồng điểm. Từ 015, dùng ngân sách chọn ngưỡng của Training 003 và báo riêng mốc FPR ≤ 1%. Trong ngân sách, ưu tiên recall cao nhất, sau đó FPR thấp hơn rồi ngưỡng cao hơn. Nếu chỉ có phương án không phát hiện dương nào, ghi chưa đạt. Khóa ngưỡng cho từng tuyến, xác nhận lại FPR toàn tuyến. Tách khỏi các mốc định tuyến 0,35 / 0,65 / 0,85.
 - [ ] **P05.6** Kiểm chỉ tiêu chung, chi phí, XAI, lát tiếng Việt, âm khó thuộc phần phát triển và ca thiếu HTML. Ghi biên bản G2 gồm ID ứng viên, lý do chọn, ngưỡng, SHA, hash bundle, schema và kế hoạch test. Nếu không đạt, giữ test đóng, ghi nguyên nhân và phiên bản thử tiếp. Nếu đã khai thác validation nhiều vòng, dành nhóm xác nhận mới trước khi kết luận.
