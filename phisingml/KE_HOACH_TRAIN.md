@@ -1,6 +1,6 @@
 # Kế hoạch huấn luyện PhisingLenAI
 
-**Trạng thái ban đầu** — Chưa chạy thí nghiệm. Bắt đầu bằng P01.1. Các số dưới đây là mục tiêu hoặc cấu hình đề xuất. Chỉ điền kết quả khi có bằng chứng từ lần chạy thực tế.
+**Lượt 001 · 20/12/2026** — Đã chạy [baseline thử nghiệm](../reports/baseline.md) trên 6/56 tệp train. Xem [nhật ký tiếp nối](../docs/next_turn/README.md) và [bài học](../docs/rut_kinh_nghiem/README.md) trước khi tiếp tục. Các ô đã đánh dấu áp dụng trong phạm vi lượt thử. Test vẫn đóng.
 
 **Câu hỏi nghiên cứu** — Trên những miền chưa từng thấy, mô hình nào phát hiện được nhiều trang phishing nhất khi giới hạn báo nhầm ở 1% trang hợp lệ? Trên cùng snapshot, HTML và tương tác thương hiệu–miền giúp thêm bao nhiêu so với URL? Khi thiếu HTML, chất lượng và độ phủ còn bao nhiêu?
 
@@ -41,24 +41,24 @@ Theo mốc v4.1, dự kiến khóa G1 tuần 4, G2 tuần 8, chạy kiểm thử
 ```powershell
 git status --short --branch
 git rev-parse HEAD
-uv sync --locked
-uv run --locked pytest
+uv sync --locked --group ml
+uv run --locked --group ml pytest
 ```
 
-- [ ] Kiểm tra `pyproject.toml` và `uv.lock`. Trong nhánh triển khai, khai báo nhóm dependency ML cần thiết, cập nhật lockfile, kiểm tra import và ghi lại lệnh cài. Ban đầu repo chỉ có khung ứng dụng và test health. Các runner, config và báo cáo ML bên dưới là đầu ra cần xây dựng.
-- [ ] Chốt cấu hình trong `phisingml/experiments/baseline.toml`. Đề xuất seed 42, chia theo nhóm xấp xỉ 70/10/10/10 theo thứ tự train/calibration/validation/test và 5 fold trong train. Ghi tỷ lệ thực đạt được. Giảm số fold nếu thiếu nhóm của một lớp và ghi lý do.
+- [x] Kiểm tra `pyproject.toml` và `uv.lock`. Trong nhánh triển khai, khai báo nhóm dependency ML cần thiết, cập nhật lockfile, kiểm tra import và ghi lại lệnh cài. Ban đầu repo chỉ có khung ứng dụng và test health. Các runner, config và báo cáo ML bên dưới là đầu ra cần xây dựng.
+- [x] Chốt cấu hình trong `phisingml/experiments/baselines.json`. Đề xuất seed 42, chia theo nhóm xấp xỉ 70/10/10/10 theo thứ tự train/calibration/validation/test và 5 fold trong train. Ghi tỷ lệ thực đạt được. Giảm số fold nếu thiếu nhóm của một lớp và ghi lý do.
 
 **P01.2 · Lập danh mục và xác minh nhãn**
 
-- [ ] Dùng PhreshPhish theo revision đã xác minh làm nguồn chính cho URL và HTML. Giữ test gốc riêng. Thử pipeline với mẫu nhỏ lấy từ phần train trước khi xử lý toàn bộ. Đọc theo lô khi giới hạn RAM hoặc đĩa.
+- [x] Dùng PhreshPhish theo revision đã xác minh làm nguồn chính cho URL và HTML. Giữ test gốc riêng. Thử pipeline với mẫu nhỏ lấy từ phần train trước khi xử lý toàn bộ. Đọc theo lô khi giới hạn RAM hoặc đĩa.
 - [ ] Để riêng PhishVN cho đánh giá URL tại Việt Nam sau khi rà định nghĩa nhãn. Tách các trường hợp scam khác hoặc báo thành lát riêng. Chỉ so HTML trên snapshot có HTML tương ứng. Lập tập âm khó gồm trang ngân hàng thật, hướng dẫn OTP và thanh toán hợp lệ. Không dùng demo Workbench để tính điểm nghiên cứu.
-- [ ] Ghi `data/processed/manifest.json` gồm nguồn, revision, checksum, quyền dùng, ngày nhận, hạn lưu, số mẫu theo lớp và lý do loại. Cách ly mẫu chưa đủ quyền, nhãn mâu thuẫn hoặc chưa xác minh. Lưu `samples.parquet` và `labels.parquet` với khóa `snapshot_id`, thời gian, ngôn ngữ, độ phủ đầu vào và căn cứ nhãn.
+- [ ] Ghi `data/splits/<extractor>/pilot/manifest.json` gồm nguồn, revision, checksum, quyền dùng, ngày nhận, hạn lưu, số mẫu theo lớp và lý do loại. Cách ly mẫu chưa đủ quyền, nhãn mâu thuẫn hoặc chưa xác minh. Lưu `samples.parquet` và `labels.parquet` với khóa `snapshot_id`, thời gian, ngôn ngữ, độ phủ đầu vào và căn cứ nhãn.
 
 **P01.3 · Chia tập và chống rò rỉ**
 
-- [ ] Viết `phisingml/datasets/split.py`. Chuẩn hóa URL và host, ghi phiên bản danh sách hậu tố công cộng. Nhóm theo miền đăng ký eTLD+1 hoặc host chuẩn hóa nếu là IP. Nối thêm mẫu cùng chiến dịch đã xác nhận hoặc cụm nội dung gần trùng. Dùng thành phần liên thông để giữ các chuỗi liên kết trong cùng nhóm.
+- [x] Viết `phisingml/datasets/split_groups.py`. Chuẩn hóa URL và host, ghi phiên bản danh sách hậu tố công cộng. Nhóm theo miền đăng ký eTLD+1 hoặc host chuẩn hóa nếu là IP. Nối thêm mẫu cùng chiến dịch đã xác nhận hoặc cụm nội dung gần trùng. Dùng thành phần liên thông để giữ các chuỗi liên kết trong cùng nhóm.
 - [ ] Xử lý trùng giữa các nguồn và với benchmark gốc trước khi fit. Giữ benchmark gốc nguyên vẹn, loại bản trùng khỏi dữ liệu phát triển. Kiểm tra cụm quá lớn, trang lỗi và hash rỗng. Với lát miền mới theo thời gian, loại nhóm đi qua mốc và ghi số bị loại.
-- [ ] Xuất `data/splits/splits.csv` chứa `snapshot_id, group_id, split, fold, seed, split_version`. Lưu hash danh sách đã sắp xếp. Báo số nhóm, miền, mẫu, tỷ lệ dương, ngôn ngữ và thiếu HTML từng tập. Chỉ lấy mẫu lại trong phần huấn luyện của từng fold.
+- [x] Xuất `data/splits/<extractor>/pilot/splits.csv` chứa `snapshot_id, group_id, split, fold, seed, split_version`. Lưu hash danh sách đã sắp xếp. Báo số nhóm, miền, mẫu, tỷ lệ dương, ngôn ngữ và thiếu HTML từng tập. Chỉ lấy mẫu lại trong phần huấn luyện của từng fold.
 
 **P01.4 · Chuẩn hóa feature và kiểm tra G1**
 
@@ -70,8 +70,8 @@ uv run --locked pytest
 
 ## Phase 2 — Benchmark mô hình trên cùng đầu vào URL
 
-- [ ] **P02.1** Viết runner `phisingml/training/train.py` và bộ đo `eval/ml/benchmark.py`. Chạy thử một fold trên fixture nhỏ để kiểm tra fit, predict, lưu và nạp lại. Ghi lệnh thật vào báo cáo ngay khi runner hoạt động.
-- [ ] **P02.2** Chạy E01 và E02 trước với cùng 28 biến A. Tách pipeline tiền xử lý theo mô hình. Imputation, scaler, chọn biến và mọi thống kê học từ dữ liệu chỉ fit ở phần train của fold.
+- [ ] **P02.1** Viết runner `phisingml/training/train_baselines.py` và bộ đo `eval/ml/evaluate.py`. Chạy thử một fold trên fixture nhỏ để kiểm tra fit, predict, lưu và nạp lại. Ghi lệnh thật vào báo cáo ngay khi runner hoạt động.
+- [x] **P02.2** Chạy E01 và E02 trước với cùng 28 biến A. Tách pipeline tiền xử lý theo mô hình. Imputation, scaler, chọn biến và mọi thống kê học từ dữ liệu chỉ fit ở phần train của fold.
 - [ ] **P02.3** Mở rộng bảng dưới theo cùng ngân sách sàng lọc. Chưa tuning sâu. Mã S là thử nghiệm bổ sung, giữ nguyên ý nghĩa E01–E03 của tài liệu 06.
 
 | Mã | Mô hình | Lưu ý khi sàng lọc |
@@ -86,17 +86,17 @@ uv run --locked pytest
 | S06 | SVM | Ưu tiên LinearSVC nếu dữ liệu lớn, dùng điểm quyết định và chuẩn hóa A |
 | S07 | MLP nhỏ | Chuẩn hóa A, ghi kiến trúc và điểm dừng. Chạy sau khi nghiệm thu ML và XAI nếu áp dụng thứ tự học sâu v4.1 |
 
-- [ ] **P02.4** Tạo dự đoán ngoài fold cho từng mẫu train bằng chia nhóm phân tầng khi khả thi. Dùng đường ROC trên điểm giữ ra từng fold để ước lượng recall tốt nhất dưới ngân sách FPR. Đây là điểm sàng lọc. Không mang ngưỡng này sang test. Nếu dùng early stopping, tách nhóm con trong phần fit.
+- [x] **P02.4** Tạo dự đoán ngoài fold cho từng mẫu train bằng chia nhóm phân tầng khi khả thi. Dùng đường ROC trên điểm giữ ra từng fold để ước lượng recall tốt nhất dưới ngân sách FPR. Đây là điểm sàng lọc. Không mang ngưỡng này sang test. Nếu dùng early stopping, tách nhóm con trong phần fit.
 - [ ] **P02.5** Ghi điểm trung bình và độ phân tán theo fold, PR-AUC theo cùng một cách tính, thời gian fit, p95 dự đoán, RAM và dung lượng model. Ghi riêng timeout, lỗi hoặc hoãn. Nếu phải lấy mẫu nhỏ, cho mọi ứng viên trong cùng bảng dùng cùng tập con, sau đó kiểm lại ứng viên dẫn đầu trên toàn train.
-- [ ] **P02.6** Chọn tối đa ba ứng viên theo giao thức chung. Ghi lý do giữ và loại từng mô hình. Luôn chạy các đối chứng E01, E02 và E03 dù XGBoost không lọt Top 3. Nếu chưa đủ ứng viên hợp lệ, ghi rõ giới hạn.
+- [x] **P02.6** Chọn tối đa ba ứng viên theo giao thức chung. Ghi lý do giữ và loại từng mô hình. Luôn chạy các đối chứng E01, E02 và E03 dù XGBoost không lọt Top 3. Nếu chưa đủ ứng viên hợp lệ, ghi rõ giới hạn.
 
 **Hoàn thành** khi có bảng xếp hạng tái lập được, dự đoán theo fold và danh sách đi tiếp. Chưa chốt mô hình cuối trên URL.
 
 ## Phase 3 — Đo đóng góp của từng nhóm feature
 
-- [ ] **P03.1** Tạo danh sách ID theo độ phủ. Dùng cùng tập đủ đầu vào cho cả huấn luyện và đánh giá trong từng phép so cặp. Chạy B1 lần nữa trên tập cặp nếu B1 ở phase 2 dùng nhiều trang hơn. Báo riêng B1 trên toàn bộ URL.
-- [ ] **P03.2** Chốt ánh xạ từng biến vào nhóm từ schema trước khi chạy. Gọi L là phần lexical của A, D là phần miền còn lại, H là phần HTML tĩnh của B, J là phần tín hiệu script tĩnh nếu đã có trong schema. Không chạy JavaScript của trang. Không tự gán một biến cho hai nhóm.
-- [ ] **P03.3** Chạy các hàng đủ điều kiện cho từng ứng viên. Bắt buộc có XGBoost B2, B3 và B3 bỏ C. Chỉ gọi **XGBoost A+B+C** là E03. Các mô hình khác ghi tên thuật toán và mã cấu hình riêng.
+- [x] **P03.1** Tạo danh sách ID theo độ phủ. Dùng cùng tập đủ đầu vào cho cả huấn luyện và đánh giá trong từng phép so cặp. Chạy B1 lần nữa trên tập cặp nếu B1 ở phase 2 dùng nhiều trang hơn. Báo riêng B1 trên toàn bộ URL.
+- [x] **P03.2** Chốt ánh xạ từng biến vào nhóm từ schema trước khi chạy. Gọi L là phần lexical của A, D là phần miền còn lại, H là phần HTML tĩnh của B, J là phần tín hiệu script tĩnh nếu đã có trong schema. Không chạy JavaScript của trang. Không tự gán một biến cho hai nhóm.
+- [x] **P03.3** Chạy các hàng đủ điều kiện cho từng ứng viên. Bắt buộc có XGBoost B2, B3 và B3 bỏ C. Chỉ gọi **XGBoost A+B+C** là E03. Các mô hình khác ghi tên thuật toán và mã cấu hình riêng.
 
 | Cấu hình | Đầu vào | Phép so sánh |
 |---|---|---|
@@ -191,4 +191,4 @@ lỗi hoặc giới hạn / bước tiếp theo / điều kiện hoàn thành
 
 | Ngày | Bước | Nhánh và commit | Run hoặc bằng chứng | Quyết định | Bước tiếp |
 |---|---|---|---|---|---|
-| Chưa bắt đầu | Chuẩn bị | Chưa tạo nhánh train | Chưa có run | Giữ test đóng | P01.1, kiểm tra môi trường và tài nguyên |
+| 20/12/2026 | P01–P03, kiểm tra ban đầu P04 | `experiment/ml-feature-groups` · `b863bc5` | [baseline-20261220T104943Z](../reports/baseline.md) | Giữ CatBoost và XGBoost, chưa chốt G2 | Kiểm tra biến hằng, B1 và XAI. Bổ sung tập tiếng Việt |

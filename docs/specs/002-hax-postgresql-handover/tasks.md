@@ -64,7 +64,7 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 - [ ] T027 [US4] Importer streaming/quarantine/manifest/hash/license/label map và object path tại `phisingml/datasets/import_sources.py`; PhreshPhish label khác target.
 - [ ] T028 [US4] Connected component domain OR content cluster + exact hash, frozen split train/calibration/validation/test và AUTHOR_TEST tại `phisingml/datasets/split_groups.py`.
 - [ ] T029 [P] [US4] Annotation handbook/gán đôi 100 mẫu/disagreement/adjudication/UNKNOWN mask tại `phisingml/datasets/annotation.py`, `phisingml/datasets/annotation-handbook.md`.
-- [ ] T030 [US4] E01/E02/E03 + B2 ablation, train-only fit/calibration/validation threshold và manifest run tại `phisingml/training/train_baselines.py`, `phisingml/experiments/baselines.json`.
+- [x] T030 [US4] E01/E02/E03 + B2 ablation, train-only fit/calibration/validation threshold và manifest run tại `phisingml/training/train_baselines.py`, `phisingml/experiments/baselines.json`. [Kết quả lượt thử trên 6/56 tệp train](../../../reports/baseline.md) · chưa mở test.
 - [ ] T031 [US4] Đánh giá group CI95/FPR/PR-AUC/ECE/Brier/slices/coverage/p95/XAI trên artifact thật tại `eval/ml/evaluate.py`, `eval/xai/validate_evidence.py`; không dùng fixture score.
 
 ## Phase 7: US5 — Hoàn thiện (Ưu tiên P2)
