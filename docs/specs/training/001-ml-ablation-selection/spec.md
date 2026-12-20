@@ -18,3 +18,12 @@
 ## Môi trường và bằng chứng từ lượt 005
 
 Mọi lượt train phải tuân thủ [quy định Kaggle Notebooks](../README.md). Chấp nhận bất kỳ GPU phù hợp. Để xác nhận một lượt train GPU, cần link job hoàn tất, bằng chứng estimator dùng GPU và báo cáo CSV kèm bảng chỉ số theo từng tuyến. Phân biệt các bước CPU trong job. Giữ nguyên tiêu chí G2.
+
+## Phase 5 · Lượt 014 · Độ ổn định B1 Việt Nam
+
+Theo [bàn giao 013](../../../next_turn/2026-12-20-013-vn-tuning.md) và [bài học 013](../../../rut_kinh_nghiem/2026-12-20-013-vn-tuning.md), cần trả lời hai câu hỏi. Thêm 15% điểm Extra Trees có giúp SVM khi chuyển ngưỡng sang miền khác không? Cân bằng 1:1 có giảm khoảng cách recall train và validation mà vẫn giữ FPR dưới 2% không?
+
+- **US4** So sánh ghép cặp bốn cấu hình cố định trên đúng các miền giữ ra. Công bố từng seed, từng fold, số lỗi, độ phân tán và chênh lệch recall train với validation. Báo riêng biến động khi chuyển ngưỡng và khi thay đổi cách lấy mẫu.
+- **SC-014a** Chỉ dùng phần train của ma trận 012. Mỗi hàng được chấm đúng một lần mỗi seed và cấu hình. Nhóm chọn ngưỡng, nhóm fit và nhóm chấm không giao nhau. Không chọn lại bằng operating, challenge, calibration của 012 hay test.
+- **SC-014b** Với từng seed, cộng số đếm trên 5 fold, xét 5 × TP ≥ 4 × (TP + FN) và 50 × FP < FP + TN. Cấu hình ổn định phải đạt cả hai ở cả ba seed. Báo số fold đạt để nhận diện rủi ro. Nếu không có cấu hình đạt, không chọn ứng viên để tích hợp.
+- **SC-014c** Đánh giá nội bộ có lặp lại mẫu qua các seed. Không dùng kết quả này làm xác nhận độc lập cho T019, G2, toàn tuyến hoặc merge. Giữ nguyên 011.

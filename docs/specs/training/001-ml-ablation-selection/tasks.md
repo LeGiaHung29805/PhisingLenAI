@@ -22,3 +22,6 @@
 - [x] T018 [US3] [Xác nhận B1 008 trên nhóm mới](../../../next_turn/2026-12-20-010-b1-confirmation.md) · Recall 83,00%, FPR 2,97%. Chưa đạt.
 - [ ] T019 [US3] Xác minh nguồn Việt Nam hai lớp có giao thức gốc, quyền dùng và nhóm độc lập.
 - [x] T021 [US3] [Kaggle CPU 013](../../../../reports/kaggle-013.md) · 20 trial, 5 fold, lịch sử và biểu đồ đã kiểm tra. T019 còn mở.
+- [ ] T022 [US4] Kiểm tra nguồn T019, khóa dữ liệu 012 và vai trò fold cho 014.
+- [ ] T023 [US4] Chạy Kaggle CPU bốn cấu hình, ba seed, năm lượt quay. Kiểm tra tách miền và ngưỡng cố định.
+- [ ] T024 [US4] Đối chiếu log và số đếm, báo độ ổn định, cập nhật hai nhật ký và kết luận theo SC-014.
