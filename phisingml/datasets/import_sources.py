@@ -41,14 +41,14 @@ def shards(full=False):
             + [f"test-{i:03}.parquet" for i in range(21)])
 
 
-def fetch(item):
+def fetch(item, *, free_reserve=4_000_000_000, expected_size=0):
     name, expected = item
     path = RAW / name
     if path.exists():
         if digest(path) != expected:
             raise ValueError(f"Quarantine {name}: checksum mismatch")
         return path
-    if shutil.disk_usage(RAW).free < 4_000_000_000:
+    if shutil.disk_usage(RAW).free < free_reserve + expected_size:
         raise OSError("Insufficient space for another shard")
     temp = path.with_suffix(".parquet.part")
     download(f"https://huggingface.co/datasets/{REPO}/resolve/{REV}/data/{name}", temp)
