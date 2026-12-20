@@ -24,6 +24,13 @@ PhisingLenAI/
 │   ├── prd/                         # Tài liệu mục tiêu và kế hoạch khởi tạo sản phẩm
 │   ├── specs/                       # Nơi duy nhất chứa đặc tả chính của dự án
 │   │   ├── README.md                # Mục lục các bộ đặc tả
+│   │   ├── workspace/               # Môi trường, công cụ chung
+│   │   ├── frontend/                # Giao diện và tương tác
+│   │   ├── backend/                 # API, lưu trữ và tích hợp
+│   │   ├── training/                # Dữ liệu, mô hình và thí nghiệm
+│   │   ├── agent/                   # Xác minh và tư vấn
+│   │   ├── rag/                     # Tri thức và truy xuất
+│   │   ├── operations/              # Giám sát và nghiệm thu
 │   │   ├── 001-phishing-assessment/  # Yêu cầu và kế hoạch nền tảng ban đầu
 │   │   ├── 002-hax-postgresql-handover/
 │   │   │                            # HAX, bàn giao, phần xử lý và PostgreSQL
@@ -97,7 +104,7 @@ Các thư mục như `node_modules/`, `dist/` hoặc `__pycache__/` cũng có th
 | [docs/specs/v4.1/](docs/specs/v4.1/README.md) | Bản thử và bộ thiết kế gốc | Sửa Workbench gốc khi cần thay đổi cách hoạt động của bản thử |
 | [Bộ bàn giao](docs/BAN_GIAO_PHISINGLENAI_2026-12-17/00_DOC_DAU_TIEN.md) | Bản chép được gom để người khác mở riêng vẫn đọc và thử được | Tạo lại sau khi sửa bản nguồn; tránh sửa riêng bản chép rồi quên cập nhật nguồn |
 
-Không tạo lại thư mục `specs/` ở gốc. Các đặc tả mới tiếp tục nằm trong `docs/specs/`.
+Mỗi mảng có mục lục riêng tại `docs/specs/<mảng>/README.md`. Mốc mới đánh số từ 001 trong từng mảng. Hai bộ dùng chung 001 và 002 giữ nguyên đường dẫn.
 
 Trong bộ 001 và 002, các tên file thường có nghĩa như sau:
 

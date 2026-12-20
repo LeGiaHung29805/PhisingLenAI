@@ -44,6 +44,7 @@ Dự án kết hợp đánh giá tự động, bằng chứng từ bản sao tra
 | Bạn muốn làm gì? | Bắt đầu ở đâu? |
 |---|---|
 | Xem luồng người dùng và quản trị | [Prototype mới, câu chữ dễ đọc](docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html) · [Hướng dẫn chạy thử](docs/specs/v4.1/README.md) |
+| Tìm đặc tả và task theo mảng | [Danh mục đặc tả](docs/specs/README.md) |
 | Hiểu mục tiêu và phạm vi sản phẩm | [Đặc tả chức năng](docs/specs/001-phishing-assessment/spec.md) |
 | Tìm công việc cần triển khai | [Kế hoạch](docs/specs/001-phishing-assessment/plan.md) · [Danh sách công việc](docs/specs/001-phishing-assessment/tasks.md) |
 | Tìm nơi viết mã | [Bản đồ thư mục TREE.md](TREE.md) · [Trách nhiệm các phần](docs/DEVELOPMENT.md) |

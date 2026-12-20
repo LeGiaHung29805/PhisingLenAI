@@ -7,6 +7,12 @@ description: Quản lý thay đổi trong repo PhisingLenAI cho frontend, backen
 
 Chỉ áp dụng trong PhisingLenAI. Đường dẫn tính từ gốc repo. Với câu hỏi thuần túy, chỉ trả lời. Với kế hoạch chưa triển khai, phân biệt nhánh dự kiến và nhánh đã tạo. Đọc `AGENTS.md`, `CONTRIBUTING.md`, `docs/DEVELOPMENT.md` và đặc tả liên quan. Khi làm ML, theo `phisingml/KE_HOACH_TRAIN.md`, ghi phase và mã thí nghiệm đang xử lý.
 
+## Chọn đặc tả
+
+Tra `docs/specs/README.md` và README của mảng. Phân biệt bộ dùng chung 001/002 với mã mốc trong từng mảng. Nếu thay đổi thuộc mốc đã có, cập nhật tại chỗ. Với mốc độc lập, chọn mảng theo đầu ra nghiệm thu, lấy số kế tiếp trong mảng và truyền đường dẫn đầy đủ qua `SPECIFY_FEATURE_DIRECTORY` theo `CONTRIBUTING.md`. Với ML, xem thêm `docs/specs/training/README.md` để phân biệt mốc, cấu hình B và thí nghiệm E.
+
+Liên kết spec, plan, tasks với nhau và với mục lục mảng. Báo mã task kèm đường dẫn mốc và nhánh Git tương ứng. Nếu thay đổi liên mảng, dẫn tới nguồn chung thay vì nhân bản yêu cầu. Kiểm tra liên kết, task và đường dẫn Spec Kit trước khi bàn giao.
+
 ## 1. Công bố nhánh trước khi sửa
 
 - Kiểm tra `git status --short --branch`, `git branch -avv`, `git worktree list` và diff đã/chưa stage. Bảo toàn thay đổi của người dùng. Xác minh ref từ xa nếu có origin, cập nhật ref cần dùng trước khi phân nhánh. Tránh tự reset nhánh có commit riêng.

@@ -1,8 +1,8 @@
 ---
 name: "speckit-specify"
 description: "Create or update the feature specification from a natural language feature description."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
+  compatibility: "Requires spec-kit project structure with .specify/ directory"
   author: "github-spec-kit"
   source: "templates/commands/specify.md"
   version: "1.5.0"
@@ -79,16 +79,16 @@ Given that feature description, do this:
 
 3. **Create the spec feature directory**:
 
-   Specs live under the default `docs/specs/` directory unless the user explicitly provides `SPECIFY_FEATURE_DIRECTORY`.
+   Read `docs/specs/README.md` and the relevant area index. Keep the existing shared specifications in place. For a new milestone, choose the area responsible for its acceptance criteria.
 
    **Resolution order for `SPECIFY_FEATURE_DIRECTORY`**:
    1. If the user explicitly provided `SPECIFY_FEATURE_DIRECTORY` (e.g., via environment variable, argument, or configuration), use it as-is
-   2. Otherwise, auto-generate it under `docs/specs/`:
+   2. Otherwise, auto-generate it under `docs/specs/<area>/` using the area names in the index:
       - Check `.specify/init-options.json` for `feature_numbering` (preferred) or `branch_numbering` (deprecated, migration only — will be removed in a future release)
       - If `"timestamp"`: prefix is `YYYYMMDD-HHMMSS` (current timestamp)
-      - If `"sequential"` or absent: prefix is `NNN` (next available 3-digit number after scanning existing directories in `docs/specs/`)
-      - Construct the directory name: `<prefix>-<short-name>` (e.g., `003-user-auth` or `20260319-143022-user-auth`)
-      - Set `SPECIFY_FEATURE_DIRECTORY` to `docs/specs/<directory-name>`
+      - If `"sequential"` or absent, scan only direct child directories matching `NNN-*` in that area. Use the highest number plus one, padded to three digits, or `001` for the first milestone.
+      - Construct the directory name as `<prefix>-<short-name>` (e.g., `001-user-auth`).
+      - Set `SPECIFY_FEATURE_DIRECTORY` to `docs/specs/<area>/<directory-name>`.
       - If `branch_numbering` was used (and `feature_numbering` was absent), emit a one-line warning: "⚠️ `branch_numbering` in init-options.json is deprecated. Rename to `feature_numbering`."
 
    **Create the directory and spec file**:
@@ -102,11 +102,12 @@ Given that feature description, do this:
        "feature_directory": "<resolved feature dir>"
      }
      ```
-     Write the actual resolved directory path value (for example, `docs/specs/003-user-auth`), not the literal string `SPECIFY_FEATURE_DIRECTORY`.
+     Write the actual resolved directory path value (for example, `docs/specs/backend/001-user-auth`), not the literal string `SPECIFY_FEATURE_DIRECTORY`.
      This allows downstream commands (`$speckit-plan`, `$speckit-tasks`, etc.) to locate the feature directory without relying on git branch name conventions.
 
    **IMPORTANT**:
    - You must only create one feature per `$speckit-specify` invocation
+   - Link the completed draft from the area's README with its status and expected outcome. Link back to the area index from the draft.
    - The spec directory name and the git branch name are independent — they may be the same but that is the user's choice
    - The spec directory and file are always created by this command, never by the hook
 
