@@ -1,6 +1,6 @@
 # Bài học từ các lần train
 
-**Trước 015** · Đọc [tổng kết 001–014](../../reports/ml-review-001-014.md) và [Training 003](../specs/training/003-b1-b3-lock/spec.md). Dùng [kế hoạch mới](../specs/training/003-b1-b3-lock/plan.md) thay đề xuất train SVM riêng. Chưa chạy 015.
+**Sau 016** · [Lượt 016](2026-12-20-016-calibration.md) · [Lượt 015](https://github.com/LeGiaHung29805/PhisingLenAI/blob/c4012fc136cff43d5164f76ed411b6f43ff1d5f8/docs/rut_kinh_nghiem/2026-12-20-015-b1-tuning.md) · [Tổng kết 001–014](../../reports/ml-review-001-014.md) · [Training 003](../specs/training/003-b1-b3-lock/spec.md)
 
 Đọc cùng [nhật ký tiếp nối](../next_turn/README.md). Ghi rõ quan sát, giả thuyết cần xác minh và phép thử tiếp theo.
 

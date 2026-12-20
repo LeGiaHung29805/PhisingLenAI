@@ -1,6 +1,6 @@
 # Tiếp tục huấn luyện
 
-**Trước 015** · Đọc [tổng kết 001–014](../../reports/ml-review-001-014.md) và [Training 003](../specs/training/003-b1-b3-lock/spec.md). Dùng [kế hoạch mới](../specs/training/003-b1-b3-lock/plan.md) thay đề xuất train SVM riêng. Chưa chạy 015.
+**Sau 016** · [Lượt 016](2026-12-20-016-calibration.md) · [Lượt 015](https://github.com/LeGiaHung29805/PhisingLenAI/blob/c4012fc136cff43d5164f76ed411b6f43ff1d5f8/docs/next_turn/2026-12-20-015-b1-tuning.md) · [Tổng kết 001–014](../../reports/ml-review-001-014.md) · [Training 003](../specs/training/003-b1-b3-lock/spec.md)
 
 Trước lượt tiếp theo, đọc bản mới nhất của đúng thí nghiệm, [bài học cùng tên](../rut_kinh_nghiem/README.md), [đặc tả](../specs/README.md) và [kế hoạch](../../phisingml/KE_HOACH_TRAIN.md). Kiểm tra SHA, run, schema và split trước khi tái sử dụng artifact.
 
