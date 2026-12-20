@@ -5,3 +5,5 @@
 /docs/specs/002-hax-postgresql-handover/database/*.json text eol=lf
 /docs/specs/v4.1/*.html text eol=lf
 /scripts/*.cjs text eol=lf
+/src/phisinglenai/features/*.py text eol=lf
+/src/phisinglenai/features/schema.json text eol=lf
