@@ -14,3 +14,7 @@
 - **SC-001** Kết quả truy từ cấu hình đến revision, split, code, seed, kích thước từng fold và số liệu đối chứng.
 - **SC-002** Mốc G2 yêu cầu kết quả B1/B3, đối chiếu tiếng Việt, âm khó, ca thiếu HTML, bằng chứng đúng vị trí và độ trễ toàn tuyến. Việc đạt chỉ tiêu trên validation pilot cho phép giữ ứng viên để nghiên cứu tiếp.
 - **SC-003** Trước khi diễn giải kết quả chuyển nguồn, báo độ phủ hai lớp và kiểu URL theo nguồn. Khi URL thiếu giao thức, đo riêng độ nhạy với giả định HTTP và HTTPS ở cùng ngưỡng đã khóa. Dùng dữ liệu có giao thức đã xác minh để nghiệm thu B1 tại Việt Nam. Giữ nhãn dương gốc và các giới hạn kiểm toán nhãn trong báo cáo.
+
+## Môi trường và bằng chứng từ lượt 005
+
+Mọi lượt train phải tuân thủ [quy định Hugging Face Jobs](../README.md). Chấp nhận bất kỳ GPU phù hợp. Để xác nhận một lượt train GPU, cần link job hoàn tất, bằng chứng estimator dùng GPU và báo cáo CSV kèm bảng chỉ số theo từng tuyến. Phân biệt các bước CPU trong job. Giữ nguyên tiêu chí G2.

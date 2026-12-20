@@ -10,3 +10,5 @@
 6. Đo chuyển nguồn trên phần train và val của PhishVN v4, giữ gold/silver và loại miền giao với PhreshPhish đã đọc. Dùng cùng B1 và ngưỡng từ PhreshPhish cho xử lý nguyên trạng, giả định HTTP và giả định HTTPS. Báo kết quả từng chế độ, số thiếu giao thức theo lớp và miền bị loại. Dùng test của tác giả ở bước đánh giá cuối.
 
 **Lượt 004 · B1 và tuyến kết hợp.** So các ứng viên B1 trên fold train với ngân sách FPR < 2%. Giữ CatBoost B3, chọn ngưỡng trên validation cũ theo số lỗi của từng tuyến. Dùng tập xác nhận theo nhóm từ các shard train mới và giữ nguyên ngưỡng. Mỗi lượt xuất recall, FPR, số mẫu, TP/FP/TN/FN, precision, Macro-F1, PR-AUC, ROC-AUC, ECE, Brier và ghi rõ cách chọn ngưỡng.
+
+**Phase 5 · Lượt 005 dự kiến.** Kiểm tra credit và thử GPU trong [Hugging Face Jobs](../README.md). Xác minh nguồn phát triển Việt Nam có giao thức gốc, hai lớp và miền độc lập. Nếu chưa đủ dữ liệu, ghi rõ phần đánh giá bị chặn. Đối chiếu B1 XGBoost với device=cuda và B1 n-gram trên cùng split hợp lệ. Fit preprocessing trong train, hiệu chuẩn riêng và chọn ngưỡng trên validation. Báo riêng B1 và tuyến kết hợp. Không dùng tập xác nhận lượt 004 để vừa tối ưu vừa kết luận.

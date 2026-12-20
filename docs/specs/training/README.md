@@ -8,3 +8,13 @@
 | 001 · Loại thử biến và chọn ứng viên | [Spec](001-ml-ablation-selection/spec.md) | [Plan](001-ml-ablation-selection/plan.md) | [Tasks](001-ml-ablation-selection/tasks.md) | [Ablation và kiểm bằng chứng](../../../reports/p04-ablation.md) |
 
 Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm mốc, tạo thư mục số kế tiếp trong Training, liên kết spec, plan, tasks và báo cáo trong mục lục này.
+
+## Quy định cho mọi lượt train từ lượt 005
+
+Áp dụng cho cả chạy lại baseline, thử mô hình, ablation, tuning, hiệu chuẩn và fit cuối. Các lượt 001–004 giữ nguyên thông tin môi trường đã ghi.
+
+1. **Trước khi chạy**. Dùng xác thực Hugging Face đã cấu hình. Kiểm tra quyền Jobs, credit và job trùng. Chọn một GPU đủ bộ nhớ, ưu tiên chi phí thấp như T4. Đặt timeout và ghi dự toán. Nếu thiếu credit, quyền hoặc GPU, ghi lý do dừng và giữ nguyên kết quả gần nhất. Không tự nạp tiền hay chuyển sang train trên máy cá nhân.
+2. **Dữ liệu**. Chạy pipeline trong Hugging Face Jobs. Đọc trực tiếp từ nguồn được phép theo revision và checksum đã khóa, dùng streaming hoặc thư mục tạm của job. Không tải dataset về máy cá nhân. Chỉ lấy phần được phép cho phase hiện tại. Kiểm tra split_hash và giao nhóm trước khi fit. Nếu pipeline cũ cần test để tái tạo split, dùng chỉ mục nhóm đã xác minh hoặc dừng để sửa pipeline. Giữ test đóng đến khi đạt G2 và được duyệt mở.
+3. **Thiết bị**. Ghi job ID, link, GPU thực tế từ nvidia-smi, commit, phiên bản thư viện, seed và cấu hình. Chạy thử nhỏ trong job. Bật CUDA cho estimator có hỗ trợ và kiểm tra thiết bị sau fit. Dừng nếu estimator yêu cầu CUDA rơi về CPU. Ghi rõ các bước CPU trong job như tiền xử lý hoặc logistic regression của scikit-learn. Máy cá nhân chỉ điều phối, chạy unit test với fixture và nhận kết quả.
+4. **Đầu ra**. Đưa artifact cần giữ vào kho riêng đã được phép, kiểm checksum trước khi kết thúc job. Chỉ đưa báo cáo tổng hợp về máy. Không ghi token, URL mẫu hoặc HTML vào log, CSV hay Git. Dọn bản tạm và cache dataset của job. Nếu lần chạy lỗi, ghi bước lỗi, trạng thái job và chi phí đã biết, không gán chỉ số cũ cho lượt mới.
+5. **Bàn giao**. Gửi bảng so sánh với lượt trước và CSV theo run, model, tuyến và split. Ghi revision, split_hash, ngưỡng, số mẫu từng lớp, TP/FP/TN/FN, recall, FPR, precision, Macro-F1, PR-AUC, ROC-AUC, Brier, ECE, thời gian và chi phí. Nêu rõ khác biệt tập đo. Xét recall ≥ 80% và FPR < 2% trên số đếm chưa làm tròn. Cập nhật tasks, next_turn và rut_kinh_nghiem. Hai chỉ số này chưa đủ để kết luận đạt G2.
