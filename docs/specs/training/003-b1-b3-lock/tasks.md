@@ -15,3 +15,11 @@
 - [ ] L06 Cập nhật số đếm, độ ổn định, CSV, biểu đồ, trạng thái và cả hai nhật ký.
 - [ ] L07 Hiệu chuẩn riêng, khóa ngưỡng và kiểm cặp mới trên nhóm độc lập cho quốc tế, VN và tổng hợp. Báo riêng B1, B3 và toàn tuyến.
 - [ ] L08 Duyệt G2 gồm XAI, P1, độ trễ, âm khó, thiếu HTML và chất lượng xác suất. Giữ test đóng đến khi có phê duyệt riêng.
+
+## Lượt 016 · Thành phần của L07
+
+- [ ] L07a Kiểm nguồn, SHA, giao nhóm, giới hạn T019 và nguồn xác nhận.
+- [ ] L07b Fit B1, hiệu chuẩn riêng, chọn ngưỡng và đo đối chiếu 1%.
+- [ ] L07c Phát lại B3, trừ ngân sách FP dự phòng, khóa và kiểm cặp sau khi nạp lại.
+- [ ] L07d Xuất kết quả, đối chiếu số đếm, cập nhật hai nhật ký.
+- [ ] L07e Xác nhận trên nhóm mới đủ điều kiện quốc tế, Việt Nam và toàn tuyến. Không dùng lại validation.
