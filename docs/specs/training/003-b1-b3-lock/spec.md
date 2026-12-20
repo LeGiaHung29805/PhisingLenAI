@@ -74,3 +74,9 @@ Giữ nguyên B1 016 và 018, B3 không tham gia. Chỉ chẩn đoán, không fi
 Theo [bàn giao](../../../next_turn/2026-12-21-019-b1-diagnosis.md) và [bài học 019](../../../rut_kinh_nghiem/2026-12-21-019-b1-diagnosis.md), so với 016 bằng một lượt fit lại không tăng trọng số. Đưa path rỗng về / sau normalize, trước khi tính cả A và n-gram trong train, calibration, validation và inference B1. Giữ nguyên query, port, giao thức, www và path không rỗng. Không sửa web.py, 62 cột hoặc model, Platt và ngưỡng B3.
 
 Bắt buộc kiểm biểu diễn cũ khớp trước thay thế, không thiếu hàng, không đổi nhóm hoặc nhãn. Hai dạng root cùng URL phải có đặc trưng và điểm B1 giống nhau. Không chọn theo PhiUSIIL, RMIT, không mở test hoặc nhãn confirmation. Báo riêng recall ≥ 80%, FPR < 2% theo số đếm và trạng thái V05. Không triển khai khi thiếu xác nhận độc lập.
+
+## SC-021 · Phase 5 · Tăng recall B1 sau chuẩn hóa
+
+Theo [bàn giao](../../../next_turn/2026-12-21-020-b1-root.md) và [bài học 020](../../../rut_kinh_nghiem/2026-12-21-020-b1-root.md), giữ nguyên encode và predict_b1 của 020, schema, split và B3 của 016. B1 020 bỏ sót 70/294 mẫu dương validation có path khác root. Kiểm tra liệu tăng trọng số dương cho nhóm này hoặc cho HTTPS có cải thiện recall ở cùng ngân sách FP. Đối chiếu với chỉ đổi ngưỡng 020.
+
+Mục tiêu trên mỗi tập đủ lớp là recall ≥ 80%, hướng tới ≥ 90%, FPR < 2% xét theo số đếm. Không đổi tiêu chí để đạt 90%. Chỉ chọn trên validation 011, không dùng pilot, PhiUSIIL, RMIT để chọn. Không mở test, nhãn confirmation hoặc nguồn Việt Nam để dành. Thiếu xác nhận mới đủ điều kiện thì không tự merge, không thay bản phục vụ.

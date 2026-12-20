@@ -62,3 +62,11 @@
 - [x] N03 Fit, hiệu chuẩn, khóa và kiểm nạp lại trên Kaggle.
 - [x] N04 Đo theo nhóm, kiểm cặp và bàn giao.
 - [ ] N05 Xác nhận độc lập đạt theo V05 trước tích hợp.
+
+## Lượt 021 · Tăng recall B1
+
+- [ ] R01 Kiểm khóa, phát lại 020 và phân tích FN.
+- [ ] R02 Fit ba cấu hình, xuất đường học và đối chiếu ngân sách.
+- [ ] R03 Chọn trên validation, nạp lại, kiểm cặp và B3.
+- [ ] R04 Đo ngoài nguồn, ghi chỉ số và bàn giao.
+- [ ] R05 Đạt recall ≥ 80%, FPR < 2% trên xác nhận mới theo V05.
