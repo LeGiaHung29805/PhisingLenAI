@@ -1,5 +1,7 @@
 # Kế hoạch huấn luyện PhisingLenAI
 
+**Quyết định sau lượt 014** · [Training 003](../docs/specs/training/003-b1-b3-lock/spec.md) khóa B1 LinearSVC + Extra Trees và B3 CatBoost F07. Các mục thử thuật toán và chọn biến bên dưới ghi quá trình nghiên cứu. Từ 015 theo [kế hoạch đã chốt](../docs/specs/training/003-b1-b3-lock/plan.md). Mục tiêu recall ≥ 80% và FPR < 2%, báo riêng mốc ≤ 1%. G2 chưa đạt, test đóng.
+
 Từ lượt 005, áp dụng [quy định Kaggle Notebooks](../docs/specs/training/README.md) cho cả sáu phase. Chạy các lệnh xử lý dataset và train trong job GPU hoặc phiên đối chứng CPU riêng trên Kaggle. Ưu tiên dữ liệu trên Kaggle. Khi cần chuyển dữ liệu, kiểm checksum và dọn file tạm sau khi tải lên riêng tư.
 
 **Lượt 002 · 20/12/2026** — Đã chạy [baseline](../reports/baseline.md), [ablation](../reports/p04-ablation.md) và [tuning](../reports/p05-selection.md) trên 6/56 tệp train. Xem [nhật ký tiếp nối](../docs/next_turn/README.md), [bài học](../docs/rut_kinh_nghiem/README.md) và [checklist Training 001](../docs/specs/training/001-ml-ablation-selection/tasks.md). Chưa đạt G2. Test vẫn đóng.
@@ -137,19 +139,18 @@ Nếu J trống hoặc hai cấu hình trùng cột, tái sử dụng cùng kế
 
 [Training 002](../docs/specs/training/002-b1-scale-up/spec.md) bổ sung thí nghiệm quy mô B1 trên CPU Kaggle sau lượt 010. So pilot, 50.000, 100.000 và toàn bộ phần train đủ điều kiện trước khi xét G2.
 
-- [ ] **P05.1** Khóa tập ứng viên nhỏ từ phase 4. Chọn Optuna hoặc Randomized Search. Ví dụ bắt đầu với 20 cấu hình cho mỗi ứng viên dưới cùng giới hạn thời gian. Lưu seed, miền tìm kiếm, tiêu chí dừng, lượt lỗi và log. Không dùng calibration, validation hoặc test để early stop.
+- [ ] **P05.1** Đã khóa kiến trúc theo Training 003. Còn chạy 6 cấu hình Optuna của B1 theo kế hoạch 015. Lưu seed, miền tìm kiếm, tiêu chí dừng, lượt lỗi và log. Không dùng calibration, validation hoặc test để early stop.
 - [ ] **P05.2** Tối ưu trên các fold theo nhóm trong train. So với cấu hình gốc cùng fold. Kiểm tra độ ổn định bằng nhiều seed cho ứng viên cuối, đề xuất 42, 2026 và 2027. Giữ nhóm đánh giá cố định khi đo biến thiên do khởi tạo.
 
-| Họ mô hình | Không gian khởi đầu đề xuất |
+| Thành phần | Phạm vi lượt 015 |
 |---|---|
-| Logistic Regression, LinearSVC | C từ 0,001 đến 100 theo thang log, có hoặc không có trọng số lớp |
-| Decision Tree, Random Forest, Extra Trees | max_depth 4–24 hoặc không giới hạn, min_samples_leaf 1–50. Với rừng, 200–800 cây |
-| XGBoost, LightGBM, CatBoost | learning_rate 0,02–0,2, depth 3–10, 100–1.000 vòng, regularization theo thư viện |
-| MLP nếu được mở | 1–2 lớp ẩn, 32–128 nút mỗi lớp, learning rate và regularization |
+| LinearSVC trong B1 | C thuộc 0,25 hoặc 1 hoặc 4, class_weight mặc định hoặc balanced |
+| Extra Trees trong B1 | Giữ 400 cây, lá tối thiểu 2, max_features=sqrt |
+| CatBoost B3 | Giữ nguyên F07, không tuning trong lượt 015 |
 
-- [ ] **P05.3** Thử phân bố gốc, trọng số lớp và lấy mẫu 1:1 như các cấu hình riêng. Chỉ thay đổi phần fit trong từng fold. Ghi tỷ lệ gốc và tỷ lệ sau xử lý. Không cân bằng tập đánh giá.
-- [ ] **P05.4** Chốt phương pháp hiệu chuẩn trước khi mở calibration, ví dụ Platt mặc định hoặc Isotonic nếu đủ dữ liệu và đã có lý do từ kiểm định nội bộ. Fit lại pipeline đã chọn trên toàn train, fit calibrator trên calibration. Lưu model, extractor, calibrator và hash. Đo Brier và ECE với biên khoảng đã ghi trước, ví dụ 10 khoảng đều nhau.
-- [ ] **P05.5** Trên validation, dùng quy tắc `p ≥ t`. Quét các giá trị điểm duy nhất, giữ nguyên cả nhóm đồng điểm. Trong các ngưỡng có FPR ≤ 1%, ưu tiên recall cao nhất, sau đó FPR thấp hơn rồi ngưỡng cao hơn. Nếu chỉ có phương án không phát hiện dương nào, ghi chưa đạt. Khóa ngưỡng cho từng tuyến, xác nhận lại FPR toàn tuyến. Tách khỏi các mốc định tuyến 0,35 / 0,65 / 0,85.
+- [ ] **P05.3** So phân bố gốc và trọng số lớp trong phần fit. Lượt 014 đã thử 1:1, không lặp lại trong 015. Không cân bằng tập đánh giá.
+- [ ] **P05.4** B1 kết hợp hai điểm bằng hồi quy logistic. B3 dùng Platt trên logit. Fit lại pipeline đã chọn trên toàn train, fit calibrator trên calibration. Lưu model, extractor, calibrator và hash. Đo Brier và ECE với biên khoảng đã ghi trước, ví dụ 10 khoảng đều nhau.
+- [ ] **P05.5** Trên validation, dùng quy tắc `p ≥ t`. Quét các giá trị điểm duy nhất, giữ nguyên cả nhóm đồng điểm. Từ 015, dùng ngân sách chọn ngưỡng của Training 003 và báo riêng mốc FPR ≤ 1%. Trong ngân sách, ưu tiên recall cao nhất, sau đó FPR thấp hơn rồi ngưỡng cao hơn. Nếu chỉ có phương án không phát hiện dương nào, ghi chưa đạt. Khóa ngưỡng cho từng tuyến, xác nhận lại FPR toàn tuyến. Tách khỏi các mốc định tuyến 0,35 / 0,65 / 0,85.
 - [ ] **P05.6** Kiểm chỉ tiêu chung, chi phí, XAI, lát tiếng Việt, âm khó thuộc phần phát triển và ca thiếu HTML. Ghi biên bản G2 gồm ID ứng viên, lý do chọn, ngưỡng, SHA, hash bundle, schema và kế hoạch test. Nếu không đạt, giữ test đóng, ghi nguyên nhân và phiên bản thử tiếp. Nếu đã khai thác validation nhiều vòng, dành nhóm xác nhận mới trước khi kết luận.
 
 **Đạt G2** khi đã chọn được cấu hình đáp ứng các tiêu chí, tái lập được và khóa toàn tuyến. Mọi thay đổi ở model, calibrator hoặc feature sau G2 phải quay lại kiểm tra tương ứng trước khi mở test.

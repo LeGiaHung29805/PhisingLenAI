@@ -1,5 +1,7 @@
 # Tiếp tục huấn luyện
 
+**Trước 015** · Đọc [tổng kết 001–014](../../reports/ml-review-001-014.md) và [Training 003](../specs/training/003-b1-b3-lock/spec.md). Dùng [kế hoạch mới](../specs/training/003-b1-b3-lock/plan.md) thay đề xuất train SVM riêng. Chưa chạy 015.
+
 Trước lượt tiếp theo, đọc bản mới nhất của đúng thí nghiệm, [bài học cùng tên](../rut_kinh_nghiem/README.md), [đặc tả](../specs/README.md) và [kế hoạch](../../phisingml/KE_HOACH_TRAIN.md). Kiểm tra SHA, run, schema và split trước khi tái sử dụng artifact.
 
 - [20/12/2026 · B1 quy mô 011](2026-12-20-011-b1-scale.md)

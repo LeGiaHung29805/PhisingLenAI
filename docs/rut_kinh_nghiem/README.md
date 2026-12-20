@@ -1,5 +1,7 @@
 # Bài học từ các lần train
 
+**Trước 015** · Đọc [tổng kết 001–014](../../reports/ml-review-001-014.md) và [Training 003](../specs/training/003-b1-b3-lock/spec.md). Dùng [kế hoạch mới](../specs/training/003-b1-b3-lock/plan.md) thay đề xuất train SVM riêng. Chưa chạy 015.
+
 Đọc cùng [nhật ký tiếp nối](../next_turn/README.md). Ghi rõ quan sát, giả thuyết cần xác minh và phép thử tiếp theo.
 
 - [20/12/2026 · B1 quy mô 011](2026-12-20-011-b1-scale.md)
