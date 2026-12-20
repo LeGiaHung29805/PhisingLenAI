@@ -168,13 +168,13 @@ Nếu J trống hoặc hai cấu hình trùng cột, tái sử dụng cùng kế
 
 ## Sau nghiệm thu ML và XAI
 
-Chỉ mở từng hướng khi có dữ liệu, tài nguyên và tiêu chí đánh giá tương ứng. Nếu đã mở test ở phase 6, chuẩn bị tập xác nhận độc lập cho nghiên cứu tiếp theo. Có thể dừng ở baseline.
+Theo [Training 004](../docs/specs/training/004-text-fusion/spec.md) sau Phase 6. Giữ nguyên B1 và B3 của Training 003. Chỉ mở từng hướng khi có dữ liệu, tài nguyên và tiêu chí đánh giá tương ứng. Nếu đã mở test ở phase 6, chuẩn bị tập xác nhận độc lập cho nghiên cứu tiếp theo. Có thể dừng ở baseline.
 
 | Hướng | Nhánh dự kiến | Cách kiểm chứng |
 |---|---|---|
 | MLP bổ sung nếu đã hoãn | `experiment/ml-s07-mlp` | Chạy lại đối chứng với cùng fold, ghi bảng riêng |
-| E04a và E04b | `experiment/ml-e04-url-text` | Character CNN trên URL, XLM-R trên chữ cùng snapshot. Báo theo ngôn ngữ, độ dài và phần bị cắt |
-| E05, B4 | `experiment/ml-e05-late-fusion` | Fit tầng kết hợp trên điểm ngoài fold của B3, E04a và E04b. Chỉ đề xuất thay B3 nếu cận dưới CI 95% của Δ Macro-F1 trên validation lớn hơn 0, đạt FPR và p95 ≤ 800 ms |
+| E04a và E04b | `experiment/ml-e04-url-text` | Character CNN trên URL tùy chọn. So PhoBERT và XLM-R trên văn bản cùng snapshot tiếng Việt. Báo theo ngôn ngữ, độ dài và phần bị cắt |
+| E05, B4 | `experiment/ml-e05-late-fusion` | Fit tầng kết hợp trên điểm ngoài fold của B3 và E04b, đo E04a riêng nếu đủ điều kiện. Chỉ đề xuất thay B3 nếu cận dưới CI 95% của Δ Macro-F1 trên validation lớn hơn 0, đạt FPR và p95 ≤ 800 ms |
 | T01–T07 | `experiment/ml-multilabel-tactics` | Hai người gán độc lập 100 trang, rà lại nếu đồng thuận dưới 85%, báo kappa. Bỏ UNKNOWN khỏi loss từng nhãn. Báo support, F1 và ABSTAIN. Cần ít nhất 50 dương và 100 âm đã thẩm định trên test mỗi nhãn để xét pilot |
 | E06–E08 | `experiment/ml-multimodal-eval` | Chỉ sau đánh giá giai đoạn học sâu. Thử OCR, ảnh, tài liệu trên mẫu có quyền dùng và nhãn đối chứng |
 

@@ -1,0 +1,10 @@
+# Kế hoạch nghiên cứu sau nghiệm thu
+
+[Spec](spec.md) · [Tasks](tasks.md)
+
+1. Khóa bản ML đã nghiệm thu, giấy phép checkpoint và dữ liệu, revision, seed, split, chi phí, tài nguyên Kaggle và ngân sách tuning trước khi chạy. Chỉ dùng văn bản hiển thị của snapshot được phép, loại mã script, CSS, nội dung ẩn, trường bí mật và thông tin cá nhân. Không truy cập lại trang. Không dùng nhãn nguồn, URL hoặc tên tệp làm đặc trưng văn bản. Không gửi nội dung trang sang dịch vụ ngoài.
+2. Nhóm theo miền, URL chuẩn hóa, hash và cụm nội dung gần trùng xuyên nguồn và ngôn ngữ. Tách train, calibration, validation, xác nhận và test trước khi học. Khóa phân bố và nhãn hai lớp. Đo tỷ lệ thiếu chữ, độ dài và tỷ lệ bị cắt theo tokenizer. Giữ các ca thiếu chữ khi báo toàn tuyến.
+3. **E04b**. Fine-tune riêng PhoBERT với tách từ tiếng Việt tương thích và XLM-R với tokenizer của checkpoint. So cùng ID, nhãn, ngân sách tìm kiếm và fold tiếng Việt. Đo XLM-R trên toàn bộ ngôn ngữ riêng. Khóa cách chia đoạn, giới hạn token và gộp điểm theo trang. Báo epoch, loss, learning rate, early stopping trong train, RAM, VRAM và thời gian. Không ghi văn bản gốc vào log.
+4. **E05/B4**. So B3, từng bộ phân loại văn bản, B3 + PhoBERT và B3 + XLM-R trên lát chung. Có thể thử E04a Character CNN trên URL như một ablation riêng nếu đủ bằng chứng. Huấn luyện tầng logistic trên dự đoán ngoài fold trong train. Mỗi điểm thành phần phải đến từ model và calibrator chưa thấy nhóm đó. Nếu bundle đóng băng từng thấy nhóm, dùng bản sao huấn luyện chéo theo cùng cấu hình hoặc tập mới không giao nhóm. Không sửa bundle gốc. Chỉ hiệu chuẩn B4 trên calibration riêng và khóa ngưỡng bằng validation.
+5. Đánh giá theo spec, ghép cặp từng snapshot, bootstrap 2.000 lần theo nhóm. Báo TP/FP/TN/FN, recall, FPR, Macro-F1, precision, PR-AUC, ROC-AUC, ECE, Brier, độ trễ p95 bao gồm tokenizer, tỷ lệ dự phòng và chi phí. Rà cảnh báo hợp lệ, trang giả mạo, OTP, áp lực thời gian và lỗi ngôn ngữ. Không diễn giải attention đơn lẻ là bằng chứng nhân quả.
+6. Xuất báo cáo, CSV, cấu hình, lịch sử, biểu đồ, cập nhật hai nhật ký. Dừng ở B3 nếu không đạt điều kiện. Không dùng lại tập xác nhận để tiếp tục tối ưu.
