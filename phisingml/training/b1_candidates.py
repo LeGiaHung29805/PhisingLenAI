@@ -1,5 +1,4 @@
 """Shared B1 selection, strict FPR thresholds and offline URL inputs."""
-from pathlib import Path
 from urllib.parse import urlsplit
 
 import numpy as np
@@ -65,7 +64,7 @@ def url_candidates(names):
         ColumnTransformer([("numeric", "passthrough", numeric)]), estimator
     ) for name, estimator in numeric_choices.items()}
     models["URL n-grams + numeric"] = make_pipeline(
-        lexical, LogisticRegression(C=5., max_iter=1500)
+        lexical, LogisticRegression(alpha=.2, max_iter=1500)
     )
     return models
 

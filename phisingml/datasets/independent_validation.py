@@ -25,12 +25,12 @@ def prepare_shard(item):
     return name
 
 
-def remove_overlap(new, prior, vietnam_domains):
+def remove_overlap(new, prior):
     original = len(new)
     joined = pd.concat([prior[list(KEYS)], new[list(KEYS)]], ignore_index=True)
     groups = components(joined)
     new = new.assign(group_id=groups[len(prior):])
-    touched = set(groups[:len(prior)]) | set(new.loc[new.domain.isin(vietnam_domains), "group_id"])
+    touched = set(groups[:len(prior)])
     keep = ~new.group_id.isin(touched)
     kept = new[keep]
     valid = kept.error.eq("") & kept.label.isin([0, 1]) & kept.coverage.isin([28, 62])
@@ -64,7 +64,7 @@ def main(out):
         block["row_num"] = range(len(block))
         blocks.append(block)
     # Keep candidate and reference evaluation on the same frozen set.
-    new, counts = remove_overlap(pd.concat(blocks, ignore_index=True), prior, set())
+    new, counts = remove_overlap(pd.concat(blocks, ignore_index=True), prior)
     if set(new.label) != {0, 1}:
         raise ValueError("Validation requires both classes")
     old = prior.assign(part="previous", group_id=-1)
