@@ -68,3 +68,31 @@ def test_scoring_survives_bundle_roundtrip(tmp_path):
     path = tmp_path/"fixture.joblib"
     joblib.dump(bundle, path)
     np.testing.assert_allclose(margins(joblib.load(path), x, numeric), scores)
+
+
+def test_scale_accounting_and_selection():
+    import csv
+    from pathlib import Path
+
+    report = json.loads(Path("reports/scale-011.json").read_bytes())
+    counts = report["counts"]
+    splits = report["summary"]
+    removed = sum(counts[k] for k in ("reserved", "overlap", "invalid", "duplicates_or_conflicts"))
+    assert removed + sum(s["n"] for s in splits.values()) == counts["source_train"] == 498255
+    assert counts["author_keys"] == 168060
+    with Path("reports/kaggle-011.csv").open() as stream:
+        *curve, final = csv.DictReader(stream)
+    assert [int(row["fit_n"]) for row in curve] == [10889, 50000, splits["train"]["n"]]
+    assert final["split"] == "confirmation"
+    for row in curve + [final]:
+        assert row["revision"] == report["revision"]
+        assert row["split_hash"] == report["hashes"]["split011.npz"]
+        tp, fp, tn, fn = (int(row[k]) for k in ("tp", "fp", "tn", "fn"))
+        assert tp + fn == splits[row["split"]]["positive"]
+        assert tp + fp + tn + fn == splits[row["split"]]["n"]
+        assert float(row["recall"]) == pytest.approx(tp/(tp+fn))
+        assert float(row["fpr"]) == pytest.approx(fp/(fp+tn))
+        if row["split"] == "validation":
+            assert 200*fp < 3*(tn+fp)
+    winner = max(curve, key=lambda r: rank({k:float(r[k]) for k in ("recall","fpr","pr_auc")}))
+    assert (final["fit_n"], final["threshold"]) == (winner["fit_n"], winner["threshold"])

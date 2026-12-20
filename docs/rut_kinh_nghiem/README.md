@@ -2,6 +2,7 @@
 
 Đọc cùng [nhật ký tiếp nối](../next_turn/README.md). Ghi rõ quan sát, giả thuyết cần xác minh và phép thử tiếp theo.
 
+- [20/12/2026 · B1 quy mô 011](2026-12-20-011-b1-scale.md)
 - [20/12/2026 · Xác nhận B1 010](2026-12-20-010-b1-confirmation.md)
 - [20/12/2026 · Kaggle 009](2026-12-20-009-kaggle.md)
 - [20/12/2026 · Kaggle 008](2026-12-20-008-kaggle.md)

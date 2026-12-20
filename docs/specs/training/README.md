@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Baseline Phase 1–3 | [Phạm vi ML trong bộ 002](../002-hax-postgresql-handover/spec.md) | [Kế hoạch](../../../phisingml/KE_HOACH_TRAIN.md) | [T027–T031](../002-hax-postgresql-handover/tasks.md) | [Baseline PhreshPhish](../../../reports/baseline.md) |
 | 001 · Loại thử biến và chọn ứng viên | [Spec](001-ml-ablation-selection/spec.md) | [Plan](001-ml-ablation-selection/plan.md) | [Tasks](001-ml-ablation-selection/tasks.md) | [Ablation và kiểm bằng chứng](../../../reports/p04-ablation.md) |
-| 002 · Quy mô B1 | [Spec](002-b1-scale-up/spec.md) | [Plan](002-b1-scale-up/plan.md) | [Tasks](002-b1-scale-up/tasks.md) | CSV theo số mẫu fit và xác nhận |
+| 002 · Quy mô B1 | [Spec](002-b1-scale-up/spec.md) | [Plan](002-b1-scale-up/plan.md) | [Tasks](002-b1-scale-up/tasks.md) | [Kết quả 011](../../../reports/kaggle-011.md) |
 
 Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm mốc, tạo thư mục số kế tiếp trong Training, liên kết spec, plan, tasks và báo cáo trong mục lục này.
 
