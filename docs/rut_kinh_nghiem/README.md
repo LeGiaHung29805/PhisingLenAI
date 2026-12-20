@@ -1,6 +1,6 @@
 # Bài học từ các lần train
 
-**Sau 017** · [Lượt 017](2026-12-21-017-independent-audit.md) · [Lượt 016](2026-12-20-016-calibration.md) · [Lượt 015](https://github.com/LeGiaHung29805/PhisingLenAI/blob/c4012fc136cff43d5164f76ed411b6f43ff1d5f8/docs/rut_kinh_nghiem/2026-12-20-015-b1-tuning.md) · [Tổng kết 001–014](../../reports/ml-review-001-014.md) · [Training 003](../specs/training/003-b1-b3-lock/spec.md)
+**Sau 018** · [Lượt 018](2026-12-21-018-b1-fpr.md) · [Lượt 017](2026-12-21-017-independent-audit.md) · [Lượt 016](2026-12-20-016-calibration.md) · [Lượt 015](https://github.com/LeGiaHung29805/PhisingLenAI/blob/c4012fc136cff43d5164f76ed411b6f43ff1d5f8/docs/rut_kinh_nghiem/2026-12-20-015-b1-tuning.md) · [Tổng kết 001–014](../../reports/ml-review-001-014.md) · [Training 003](../specs/training/003-b1-b3-lock/spec.md)
 
 Đọc cùng [nhật ký tiếp nối](../next_turn/README.md). Ghi rõ quan sát, giả thuyết cần xác minh và phép thử tiếp theo.
 

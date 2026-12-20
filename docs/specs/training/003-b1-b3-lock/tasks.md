@@ -36,8 +36,10 @@
 
 ## Lượt 018 · FPR của B1
 
-- [ ] W01 Kiểm pipeline, phát lại và đo theo nhóm.
-- [ ] W02 Fit trọng số trên Kaggle và kiểm nạp lại.
-- [ ] W03 So pilot, chẩn đoán ngoài nguồn và ghi mức thay đổi.
-- [ ] W04 Rà thêm nguồn xác nhận Việt Nam và bàn giao.
+[Bằng chứng 018](../../../../reports/kaggle-018.md) · FPR PhiUSIIL 49,20%, giữ mốc 016.
+
+- [x] W01 Kiểm pipeline, phát lại và đo theo nhóm.
+- [x] W02 Fit trọng số trên Kaggle và kiểm nạp lại.
+- [x] W03 So pilot, chẩn đoán ngoài nguồn và ghi mức thay đổi.
+- [x] W04 Rà thêm nguồn xác nhận Việt Nam và bàn giao.
 - [ ] W05 Đạt mục tiêu và xác nhận độc lập theo V05 trước khi thay bản 016.

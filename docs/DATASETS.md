@@ -35,3 +35,14 @@ Ngày rà soát 16/12/2026. Số lượng do tác giả công bố, trước khi
 ## Schema PostgreSQL và dataset kiểm thử bàn giao
 
 [Bàn giao tập trung](specs/002-hax-postgresql-handover/HANDOVER.md) quy định app/research dataset, tiếp nhận nguồn và nhãn, split chống rò rỉ, cùng 6 snapshot tổng hợp/42 ô nhãn/26 kịch bản. [Schema và seed](specs/002-hax-postgresql-handover/database/001_schema.sql) dùng cho development; chưa có tập huấn luyện thực trong repository.
+
+## Rà soát 018 · 21/12/2026
+
+| Nguồn Việt Nam | Kết luận trước khi lấy mẫu |
+|---|---|
+| [PhishVN v5](https://data.mendeley.com/datasets/b97hxbxtpd/5) | Tác giả xác nhận các tệp dữ liệu v4 được giữ nguyên. Bổ sung chỉ mục trùng, không có mẫu độc lập mới. HTML yêu cầu thỏa thuận nghiên cứu. |
+| [VNPhish USTH](https://huggingface.co/datasets/wikiepeidia/vnphish-dataset/blob/main/README.md) | 2.097 tin nhắn tạo sinh, CC BY-NC 4.0. Nhãn theo tin nhắn, thiếu cặp URL và HTML. |
+| [VN Malicious Domains Blocklist](https://github.com/curbengh/vn-badsite-filter) | Danh sách chặn miền đã ngừng cập nhật hằng ngày từ 03/05/2025. Thiếu mẫu âm đối chiếu và nhãn phishing riêng. |
+| [ChongLuaDao trong nghiên cứu đa ngôn ngữ](https://link.springer.com/article/10.1007/s10791-026-10641-9) | 19.446 mẫu sau xử lý trong nghiên cứu, chỉ đối tác được duyệt có quyền truy cập. Nhãn độc hại rộng hơn phishing. Cần xác minh quyền, thời gian, hai lớp đúng nghĩa, HTML gốc, giao nhóm với PhishVN và các nguồn cũ trước khi sử dụng. |
+
+Chỉ rà metadata công khai. Chưa có nguồn đủ điều kiện để tách tập xác nhận mới. Không ghép miền trong danh sách chặn với URL hợp lệ từ nguồn khác.
