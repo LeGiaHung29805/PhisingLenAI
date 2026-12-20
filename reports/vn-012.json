@@ -1,0 +1,104 @@
+{
+  "source": "10.17632/b97hxbxtpd.4",
+  "revision": "308351e9d0c0fca13a81f2f63524a7dee08ccba6c775848d125b3da5525d0ab5",
+  "reference": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "old_exclusions": {
+    "domain_overlap": 789,
+    "duplicate": 0,
+    "cross_partition_domain": 0
+  },
+  "extra_excluded": 370,
+  "groups": 9226,
+  "counts": [
+    {
+      "split": "calibration",
+      "label": 0,
+      "scheme": "https",
+      "n": 270
+    },
+    {
+      "split": "calibration",
+      "label": 0,
+      "scheme": "missing",
+      "n": 1737
+    },
+    {
+      "split": "calibration",
+      "label": 1,
+      "scheme": "missing",
+      "n": 410
+    },
+    {
+      "split": "challenge",
+      "label": 0,
+      "scheme": "https",
+      "n": 9
+    },
+    {
+      "split": "challenge",
+      "label": 0,
+      "scheme": "missing",
+      "n": 1348
+    },
+    {
+      "split": "challenge",
+      "label": 1,
+      "scheme": "missing",
+      "n": 24
+    },
+    {
+      "split": "operating",
+      "label": 0,
+      "scheme": "http",
+      "n": 2
+    },
+    {
+      "split": "operating",
+      "label": 0,
+      "scheme": "https",
+      "n": 288
+    },
+    {
+      "split": "operating",
+      "label": 0,
+      "scheme": "missing",
+      "n": 1739
+    },
+    {
+      "split": "operating",
+      "label": 1,
+      "scheme": "missing",
+      "n": 410
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "scheme": "http",
+      "n": 3
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "scheme": "https",
+      "n": 1064
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "scheme": "missing",
+      "n": 4976
+    },
+    {
+      "split": "train",
+      "label": 1,
+      "scheme": "missing",
+      "n": 1226
+    }
+  ],
+  "scheme_column": 21,
+  "hashes": {
+    "schemes012.npz": "c0b948f72fec65161686cf88210df8cc5c36a35432970a94d49a27ec75114a06",
+    "vn012-keys.npz": "3fd82b82f3f90b809f996fa375233b29a0189578e2fd40473fe8951fa33547f5",
+    "vn012.npz": "ca731d348bb75fb55d5d4b0123142a5196ecc3156137bfa1249b807c4652bb2e"
+  }
+}
