@@ -62,3 +62,9 @@ Theo [bàn giao](../../../next_turn/2026-12-20-016-calibration.md) và [bài h�
 Theo [bàn giao](../../../next_turn/2026-12-21-017-independent-audit.md) và [bài học](../../../rut_kinh_nghiem/2026-12-21-017-independent-audit.md), kiểm giả thuyết URL hợp lệ có path dài tối đa một ký tự bị thiếu đại diện khi fit. Đo riêng HTTPS, giao thức khác, path ngắn và dài theo nguồn và nhóm miền. So với 016 trên cùng hàng. Giữ B3, schema B1, phép chuẩn hóa và tập chia. Chỉ thay trọng số train B1. Không suy diễn nguyên nhân từ tương quan.
 
 Đích trên từng tập hai lớp là recall ≥ 80% và FPR < 2% theo số đếm, theo dõi cả suy giảm recall và FPR theo nhóm. Dừng đề xuất thay thế khi trượt mục tiêu hoặc thiếu xác nhận mới. V05 vẫn bắt buộc. Không mở test hay confirmation, không chọn mô hình hoặc ngưỡng theo RMIT, UCI. Tìm thêm nguồn Việt Nam theo SC-017b.
+
+## SC-019 · Phase 5 · Truy nguyên báo nhầm B1
+
+Theo [bàn giao](../../../next_turn/2026-12-21-018-b1-fpr.md) và [bài học 018](../../../rut_kinh_nghiem/2026-12-21-018-b1-fpr.md), tách ba câu hỏi. Thành phần nào báo nhầm ở cùng ngân sách FP phát triển? Bao nhiêu trong 8.280 FP tăng thêm do đổi ngưỡng trên cùng điểm 018? Hình thức biểu diễn URL gốc có làm đảo quyết định trên cùng host không?
+
+Giữ nguyên B1 016 và 018, B3 không tham gia. Chỉ chẩn đoán, không fit, không chọn ứng viên theo nguồn ngoài, không mở test hay nhãn confirmation. Phân biệt tương quan theo nguồn, tác động của can thiệp trên mô hình và nguyên nhân thu thập chưa kiểm chứng. Không suy rộng thành kết luận Việt Nam. W05 và V05 vẫn mở.

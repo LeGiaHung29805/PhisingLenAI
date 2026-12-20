@@ -43,3 +43,10 @@
 - [x] W03 So pilot, chẩn đoán ngoài nguồn và ghi mức thay đổi.
 - [x] W04 Rà thêm nguồn xác nhận Việt Nam và bàn giao.
 - [ ] W05 Đạt mục tiêu và xác nhận độc lập theo V05 trước khi thay bản 016.
+
+## Lượt 019 · Phân tích lỗi B1
+
+- [ ] D01 Kiểm SHA, phát lại hai bản trên Kaggle.
+- [ ] D02 Đối chiếu thành phần, nhóm và ngưỡng chéo.
+- [ ] D03 Kiểm độ nhạy slash theo cặp, nêu giới hạn.
+- [ ] D04 Rà nguồn Việt Nam và ghi bằng chứng, bàn giao.
