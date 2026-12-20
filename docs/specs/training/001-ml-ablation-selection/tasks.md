@@ -15,3 +15,6 @@
 - [ ] T011 [US3] Xác minh GPU trên Kaggle. Lượt 005 yêu cầu T4 nhưng môi trường PyTorch chỉ có CPU.
 - [x] T013 [US3] Đóng gói hai dataset riêng tư và chạy [đối chứng CPU trên Kaggle](../../../../reports/kaggle-005.md).
 - [ ] T012 [US3] Kiểm nguồn, revision, hash và giao nhóm trong job. Train theo [plan](plan.md), lưu bằng chứng CUDA, xuất CSV và cập nhật hai nhật ký theo [quy định](../README.md). Giữ test đóng.
+- [x] T014 [US3] [Kaggle CPU 006](../../../next_turn/2026-12-20-006-kaggle.md) · B1 SVM còn thiếu hai TP. Hai mô hình vượt ngân sách FP trên val Việt Nam.
+- [x] T015 [US3] [Kaggle CPU 007](../../../next_turn/2026-12-20-007-kaggle.md) · Giảm báo nhầm đi kèm giảm recall. Không chọn cấu hình theo val tác giả.
+- [x] T016 [US3] [Kaggle CPU 008](../../../next_turn/2026-12-20-008-kaggle.md) · B1 đạt trên tập chọn ngưỡng. Cần xác nhận độc lập mới. VN chỉ phát hiện 14/24, cần ít nhất 20/24.

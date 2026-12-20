@@ -2,6 +2,9 @@
 
 Trước lượt tiếp theo, đọc bản mới nhất của đúng thí nghiệm, [bài học cùng tên](../rut_kinh_nghiem/README.md), [đặc tả](../specs/README.md) và [kế hoạch](../../phisingml/KE_HOACH_TRAIN.md). Kiểm tra SHA, run, schema và split trước khi tái sử dụng artifact.
 
+- [20/12/2026 · Kaggle 008](2026-12-20-008-kaggle.md)
+- [20/12/2026 · Kaggle 007](2026-12-20-007-kaggle.md)
+- [20/12/2026 · Kaggle 006](2026-12-20-006-kaggle.md)
 - [20/12/2026 · Kaggle 005](2026-12-20-005-kaggle.md)
 - [20/12/2026 · Train lại B1 và xác nhận recall/FPR](2026-12-20-004-b1-recall-fpr.md)
 - [20/12/2026 · Ablation, tuning và PhishVN](2026-12-20-002-ablation-tuning.md)
