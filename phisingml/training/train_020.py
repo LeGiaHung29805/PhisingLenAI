@@ -121,9 +121,9 @@ def run():
         assert LOCK["summary"][tag] == dict(n=len(ix),positive=int(y[ix].sum()),groups=len(np.unique(groups[ix])))
     py, full, plex, pa, abc, phash = pilot_validation()
     assert phash == CFG["pilot_split"]
-    for tag, truth, text, a, g, expected in [
-            ("validation",y[val],lex[val],num[val],groups[val],[795,45,3045,115]),
-            ("pilot",py,plex,pa,pg,[490,9,932,123])]:
+    for tag, truth, text, a, expected in [
+            ("validation",y[val],lex[val],num[val],[795,45,3045,115]),
+            ("pilot",py,plex,pa,[490,9,932,123])]:
         p = probabilities(saved,text,a)
         t = saved["thresholds"]["b1"]
         m = score(truth,p,t)
