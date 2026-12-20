@@ -2,6 +2,7 @@
 
 Đọc cùng [nhật ký tiếp nối](../next_turn/README.md). Ghi rõ quan sát, giả thuyết cần xác minh và phép thử tiếp theo.
 
+- [20/12/2026 · B1 Việt Nam 014](2026-12-20-014-vn-stability.md)
 - [20/12/2026 · B1 Việt Nam 013](2026-12-20-013-vn-tuning.md)
 - [20/12/2026 · B1 quy mô 011](2026-12-20-011-b1-scale.md)
 - [20/12/2026 · Xác nhận B1 010](2026-12-20-010-b1-confirmation.md)
