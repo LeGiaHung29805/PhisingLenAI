@@ -135,6 +135,8 @@ Nếu J trống hoặc hai cấu hình trùng cột, tái sử dụng cùng kế
 
 ## Phase 5 — Tuning, hiệu chuẩn và chọn ngưỡng
 
+[Training 002](../docs/specs/training/002-b1-scale-up/spec.md) bổ sung thí nghiệm quy mô B1 trên CPU Kaggle sau lượt 010. So pilot, 50.000, 100.000 và toàn bộ phần train đủ điều kiện trước khi xét G2.
+
 - [ ] **P05.1** Khóa tập ứng viên nhỏ từ phase 4. Chọn Optuna hoặc Randomized Search. Ví dụ bắt đầu với 20 cấu hình cho mỗi ứng viên dưới cùng giới hạn thời gian. Lưu seed, miền tìm kiếm, tiêu chí dừng, lượt lỗi và log. Không dùng calibration, validation hoặc test để early stop.
 - [ ] **P05.2** Tối ưu trên các fold theo nhóm trong train. So với cấu hình gốc cùng fold. Kiểm tra độ ổn định bằng nhiều seed cho ứng viên cuối, đề xuất 42, 2026 và 2027. Giữ nhóm đánh giá cố định khi đo biến thiên do khởi tạo.
 
