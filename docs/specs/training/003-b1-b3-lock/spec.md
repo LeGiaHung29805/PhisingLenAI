@@ -56,3 +56,9 @@ Theo [bàn giao](../../../next_turn/2026-12-20-016-calibration.md) và [bài h�
 - **SC-017a** Đối chiếu PhreshPhish, PhishVN v4 và PhishVN Content Study. Tách số đã dùng, mẫu bị loại, phần được bảo vệ và phần chưa xác minh. Không lấy chênh lệch số lượng làm bằng chứng có dữ liệu mới. Kiểm nguồn Việt Nam trước rồi nguồn quốc tế.
 - **SC-017b** Xác nhận đầy đủ cần quyền sử dụng, thời gian, nhãn hai lớp đúng nghĩa, URL gốc, miền và cụm không giao với các lần trước, HTML cùng snapshot cho B3. Không dùng tin nhắn, URL giả định giao thức hay test. Một nguồn chỉ có URL có thể cung cấp phép đo bổ sung B1 khi kiểm được giao thức, nhãn và miền. Báo rõ thiếu thời gian, HTML hay khóa đối chiếu. Không tính phép đo bổ sung vào G2.
 - **SC-017c** Trên Kaggle kiểm SHA trước nạp, phát lại 016 trên pilot với số đếm bất biến, đo độ trễ suy luận và kiểm giải thích thành phần. Báo riêng phát lại, thử ngoài nguồn, xác nhận độc lập và mục chưa đủ dữ liệu. Thiếu xác nhận thì không merge hoặc triển khai.
+
+## SC-018 · Phase 5 · Giảm báo nhầm B1
+
+Theo [bàn giao](../../../next_turn/2026-12-21-017-independent-audit.md) và [bài học](../../../rut_kinh_nghiem/2026-12-21-017-independent-audit.md), kiểm giả thuyết URL hợp lệ có path dài tối đa một ký tự bị thiếu đại diện khi fit. Đo riêng HTTPS, giao thức khác, path ngắn và dài theo nguồn và nhóm miền. So với 016 trên cùng hàng. Giữ B3, schema B1, phép chuẩn hóa và tập chia. Chỉ thay trọng số train B1. Không suy diễn nguyên nhân từ tương quan.
+
+Đích trên từng tập hai lớp là recall ≥ 80% và FPR < 2% theo số đếm, theo dõi cả suy giảm recall và FPR theo nhóm. Dừng đề xuất thay thế khi trượt mục tiêu hoặc thiếu xác nhận mới. V05 vẫn bắt buộc. Không mở test hay confirmation, không chọn mô hình hoặc ngưỡng theo RMIT, UCI. Tìm thêm nguồn Việt Nam theo SC-017b.

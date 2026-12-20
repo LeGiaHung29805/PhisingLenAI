@@ -39,3 +39,10 @@
 5. Kiểm TreeSHAP cộng lại raw margin CatBoost sai số dưới 0,001 trên tối đa 100 hàng pilot đủ HTML. Đo p50/p95 batch 1 trên 100 hàng sau warm-up từng tuyến từ feature đã tính, phân biệt với API. Kiểm khả năng lưu P1 và E-ID bằng fixture nếu có triển khai. Nêu phần chưa kiểm chứng. Xuất JSON, CSV, cập nhật nhật ký và kết luận từng điều kiện. Không có epoch hoặc đường học vì không train.
 
 **Bổ sung trước khi chấm 017**. RMIT dùng [.] để vô hiệu hóa liên kết. Đổi dấu này trong bộ nhớ, không truy cập mạng hay thêm giao thức. Chỉ giữ URL HTTP(S) rõ ràng, loại trùng và miền đã biết. Chỉ báo tỷ lệ phát hiện trên mẫu dương, không suy ra FPR. Loại miền RMIT khỏi UCI. Hai phép đo đều mang tính thăm dò.
+
+## Lượt 018 · Đăng ký trước khi fit
+
+1. Kaggle riêng tư CPU theo quyền đã cấp cho sklearn, Internet tắt, seed 42, tối đa 1.800 giây, không mua quota. Kiểm SHA đầu vào, nhóm tách biệt, so mã chuẩn hóa và thứ tự A, n-gram cùng phép biến đổi 016. Phát lại B1 016 trên validation 011 và pilot. Kiểm phân bố train và lỗi validation theo HTTPS × path_length ≤ 1, đếm nhóm. Chạy smoke test.
+2. Một thử nghiệm cố định. Trên 89.827 hàng train, gán trọng số 6 cho âm có path_length ≤ 1 và 1 cho phần còn lại, chuẩn hóa trung bình 1 để giữ tổng trọng số. Dùng cùng trọng số cho LinearSVC C=4 và ExtraTrees 400 cây, leaf=2, sqrt. Giữ TF-IDF min_df=2, sublinear, A chuẩn hóa clip ±5 nhân 0,12. Hồi quy logistic C=10000 trên 3.000 calibration không trọng số. Log tham số, số vòng, tài nguyên, loss và metric tại 64/200/400 cây. Giữ 400 cây.
+3. Chọn ngưỡng trên 4.000 validation 011 theo choose của 016, tối đa recall với FPR < 1,5%, ưu tiên ít FP khi hòa. Khóa rồi kiểm nạp lại trước khi đo pilot và hai nguồn 017. B3 giữ ngưỡng 016. Báo riêng B1, B3, dự phòng, toàn tuyến. So TP/FP/TN/FN, recall, FPR, precision, Macro-F1, AUC, ECE, Brier. RMIT chỉ báo recall. Không quay lại tuning theo nguồn ngoài.
+4. Tìm nguồn Việt Nam khác, kiểm quyền, thời gian, hai lớp cùng quy trình, URL thật có giao thức, HTML cùng snapshot, khả năng loại trùng theo miền và nội dung trước khi cách ly. Không dùng test để bù thiếu. Ghi bằng chứng, cập nhật hai nhật ký, giữ bản 016 nếu không đạt.

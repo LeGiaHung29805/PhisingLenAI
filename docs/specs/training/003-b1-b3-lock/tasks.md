@@ -33,3 +33,11 @@
 - [x] V03 Kiểm SHA, tái hiện pilot trên Kaggle, đo độ trễ mô hình và TreeSHAP.
 - [x] V04 Đo ngoài nguồn đủ điều kiện, báo mức độc lập và giới hạn.
 - [ ] V05 Xác nhận đầy đủ B1, B3, toàn tuyến và Việt Nam trên nhóm mới đủ chuẩn. Đối chiếu L07e, L08.
+
+## Lượt 018 · FPR của B1
+
+- [ ] W01 Kiểm pipeline, phát lại và đo theo nhóm.
+- [ ] W02 Fit trọng số trên Kaggle và kiểm nạp lại.
+- [ ] W03 So pilot, chẩn đoán ngoài nguồn và ghi mức thay đổi.
+- [ ] W04 Rà thêm nguồn xác nhận Việt Nam và bàn giao.
+- [ ] W05 Đạt mục tiêu và xác nhận độc lập theo V05 trước khi thay bản 016.
