@@ -1,0 +1,4 @@
+interface:
+  display_name: "PhisingLenAI"
+  short_description: "Quản lý nhánh, kiểm thử và duyệt merge theo từng phần"
+  default_prompt: "Dùng $phisinglenai-workflow để triển khai thay đổi, báo tên nhánh, chạy kiểm thử và chờ tôi duyệt trước khi merge vào develop."
