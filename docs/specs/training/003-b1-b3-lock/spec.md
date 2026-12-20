@@ -48,3 +48,11 @@ Dùng cả 62 cột, giữ tín hiệu script tĩnh J, hai cột từng hằng v
 - **SC-016a** Fit đúng B1 C=4, class_weight=None, seed 42, giữ đủ âm. Hiệu chuẩn riêng trên phần calibration của 011. Giữ B3 CatBoost F07 và Platt của tuning-001. Chỉ chọn lại ngưỡng. Không dùng trọng số, ngưỡng CV hoặc ngưỡng vận hành cũ của B1.
 - **SC-016b** Kiểm chứng điểm B3 bằng ngưỡng lịch sử trước khi ghép. Chọn ngưỡng B1 trước và giữ cố định khi tối ưu ngân sách FP còn lại cho B3. Báo riêng B1, B3 đủ HTML, B1 thiếu HTML, toàn tuyến và độ phủ. Lưu cặp ngưỡng và hash. Nạp lại, đối chiếu điểm và mọi quyết định trên validation.
 - **SC-016c** Hai validation đều đã sử dụng. Kết quả chỉ chứng minh quy trình fit, hiệu chuẩn và định tuyến. Xác nhận mới phải không giao nhóm với các lượt trước, đủ lớp, có quyền dùng, giao thức gốc và đủ snapshot cho từng phép đo. Thiếu nguồn thì để trống chỉ số xác nhận, không đổi tên validation thành confirmation. Không tự merge, không triển khai, không mở test.
+
+## SC-017 · Phase 5 · Kiểm tính độc lập và nghiệm thu kỹ thuật
+
+Theo [bàn giao](../../../next_turn/2026-12-20-016-calibration.md) và [bài học 016](../../../rut_kinh_nghiem/2026-12-20-016-calibration.md), B1 thiếu một TP trên pilot và chỉ 11 hàng đi qua tuyến dự phòng. Giữ nguyên hai bundle, hiệu chuẩn, feature và thresholds.primary. Không fit, không tối ưu và không mở test.
+
+- **SC-017a** Đối chiếu PhreshPhish, PhishVN v4 và PhishVN Content Study. Tách số đã dùng, mẫu bị loại, phần được bảo vệ và phần chưa xác minh. Không lấy chênh lệch số lượng làm bằng chứng có dữ liệu mới. Kiểm nguồn Việt Nam trước rồi nguồn quốc tế.
+- **SC-017b** Xác nhận đầy đủ cần quyền sử dụng, thời gian, nhãn hai lớp đúng nghĩa, URL gốc, miền và cụm không giao với các lần trước, HTML cùng snapshot cho B3. Không dùng tin nhắn, URL giả định giao thức hay test. Một nguồn chỉ có URL có thể cung cấp phép đo bổ sung B1 khi kiểm được giao thức, nhãn và miền. Báo rõ thiếu thời gian, HTML hay khóa đối chiếu. Không tính phép đo bổ sung vào G2.
+- **SC-017c** Trên Kaggle kiểm SHA trước nạp, phát lại 016 trên pilot với số đếm bất biến, đo độ trễ suy luận và kiểm giải thích thành phần. Báo riêng phát lại, thử ngoài nguồn, xác nhận độc lập và mục chưa đủ dữ liệu. Thiếu xác nhận thì không merge hoặc triển khai.

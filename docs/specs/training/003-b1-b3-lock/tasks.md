@@ -23,3 +23,11 @@
 - [x] L07c Phát lại B3, trừ ngân sách FP dự phòng, khóa và kiểm cặp sau khi nạp lại.
 - [x] L07d Xuất kết quả, đối chiếu số đếm, cập nhật hai nhật ký.
 - [ ] L07e Xác nhận trên nhóm mới đủ điều kiện quốc tế, Việt Nam và toàn tuyến. Không dùng lại validation.
+
+## Lượt 017 · Đánh giá bản 016 đã khóa
+
+- [ ] V01 Kiểm kê ba nguồn, quyền, lớp, giao nhóm và khả năng dùng dữ liệu hiện có.
+- [ ] V02 Rà nguồn bổ sung Việt Nam và quốc tế, khóa phạm vi phép đo.
+- [ ] V03 Kiểm SHA, tái hiện pilot trên Kaggle, đo độ trễ mô hình và TreeSHAP.
+- [ ] V04 Đo ngoài nguồn đủ điều kiện, báo mức độc lập và giới hạn.
+- [ ] V05 Xác nhận đầy đủ B1, B3, toàn tuyến và Việt Nam trên nhóm mới đủ chuẩn. Đối chiếu L07e, L08.
