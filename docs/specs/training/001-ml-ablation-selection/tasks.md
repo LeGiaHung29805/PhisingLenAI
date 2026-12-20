@@ -21,3 +21,4 @@
 - [x] T017 [US3] [Kaggle CPU 009](../../../next_turn/2026-12-20-009-kaggle.md) · Đo SVM, Extra Trees và CatBoost kết hợp. Val PhishVN chưa đạt cả hai mục tiêu.
 - [x] T018 [US3] [Xác nhận B1 008 trên nhóm mới](../../../next_turn/2026-12-20-010-b1-confirmation.md) · Recall 83,00%, FPR 2,97%. Chưa đạt.
 - [ ] T019 [US3] Xác minh nguồn Việt Nam hai lớp có giao thức gốc, quyền dùng và nhóm độc lập.
+- [x] T020 [US3] [Đo chuyển nguồn 012](../../../../reports/kaggle-012.md) trên val đã dùng, khóa 011 và đối chiếu VN có hoặc không thêm điểm 011. Không thay thế T019.
