@@ -9,3 +9,5 @@
 - [x] T005 [US3] Fit Platt trên calibration, cố định ngưỡng validation và ghi [biên bản G2 chưa đạt](../../../../reports/p05-selection.md).
 - [ ] T006 [US3] Kiểm chứng bằng chứng thực, độ phủ tiếng Việt, âm khó và độ trễ toàn tuyến trước khi mở test.
 - [x] T007 [US3] Đo thử chuyển nguồn PhishVN v4 trên phần train và val, cố định ngưỡng và [báo theo cách xử lý giao thức](../../../../reports/p05-phishvn.md).
+
+- [x] T010 [US3] Train lại B1, khóa ngưỡng và [xác nhận mục tiêu recall ≥ 80%, FPR < 2%](../../../../reports/g2-b1-recall-fpr.md). Toàn tuyến đạt trên PhreshPhish, B1 chạy riêng còn thiếu.

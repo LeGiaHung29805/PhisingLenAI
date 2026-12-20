@@ -47,7 +47,7 @@ def new_challenges(known, local, international, intl_threshold, vietnam, vn_thre
             "vietnam_fp": sum(r["vietnam_alarm"] is True for r in independent), "cases": cases}
 
 
-def run(archive, baseline, intl_result, previous, out):
+def development(archive, baseline):
     br, source = source_from_baseline(baseline)
     manifest = json.loads((source / "manifest.json").read_bytes())
     cache = Path("data/processed") / br["revision"][:12] / source.parent.name
@@ -55,6 +55,11 @@ def run(archive, baseline, intl_result, previous, out):
     for name in manifest["hashes"]:
         known.update(pd.read_parquet(cache / name, columns=["domain"]).domain)
     frame, exclusions = read_development(archive, known)
+    return frame, exclusions, known
+
+
+def run(archive, baseline, intl_result, previous, out):
+    frame, exclusions, known = development(archive, baseline)
     # Same deterministic domain split as the previous Vietnam run.
     fit_pool = np.flatnonzero(frame.part.eq("train"))
     check_pool = np.flatnonzero(frame.part.eq("val"))
@@ -101,10 +106,29 @@ def run(archive, baseline, intl_result, previous, out):
     print(json.dumps(report, indent=2))
 
 
+def followup_audit(archive, baseline, intl_result, out):
+    frame, _, known = development(archive, baseline)
+    intl_info = json.loads((intl_result / "run.json").read_bytes())
+    vn_info = json.loads((out / "run.json").read_bytes())
+    intl = trustworthy_bundle(intl_result / "candidate.joblib", intl_info["bundle_sha256"])
+    vn = trustworthy_bundle(out / "candidate-vn.joblib", vn_info["bundle_sha256"])
+    report = new_challenges(
+        known, set(frame.group), intl, intl_info["locked_thresholds"]["candidate_B1"],
+        vn, vn["threshold"],
+    )
+    report["fixture_sha256"] = {p.name: digest(p) for p in FIXTURES}
+    save(out / "official-negatives-expanded.json", report)
+    print(json.dumps(report, indent=2))
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for item in ("archive", "baseline", "international", "previous", "output"):
         cli.add_argument(item, type=Path)
+    cli.add_argument("--audit-only", action="store_true")
     args = cli.parse_args()
     with threadpool_limits(limits=THREADS):
-        run(args.archive, args.baseline, args.international, args.previous, args.output)
+        if args.audit_only:
+            followup_audit(args.archive, args.baseline, args.international, args.output)
+        else:
+            run(args.archive, args.baseline, args.international, args.previous, args.output)

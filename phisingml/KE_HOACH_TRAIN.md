@@ -4,6 +4,8 @@
 
 **Câu hỏi nghiên cứu** — Trên những miền chưa từng thấy, mô hình nào phát hiện được nhiều trang phishing nhất khi giới hạn báo nhầm ở 1% trang hợp lệ? Trên cùng snapshot, HTML và tương tác thương hiệu–miền giúp thêm bao nhiêu so với URL? Khi thiếu HTML, chất lượng và độ phủ còn bao nhiêu?
 
+**Lượt 004 · 20/12/2026** — Đo theo mốc mới recall ≥ 80%, FPR < 2%. Toàn tuyến đạt trên tập xác nhận PhreshPhish mới. B1 chạy riêng và B1 Việt Nam còn thiếu. G2 chưa đạt, tập test vẫn khóa. [Báo cáo lượt 004](../reports/g2-b1-recall-fpr.md)
+
 Đối chiếu [tài liệu 06 v4.1](../docs/specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v4.1.docx), [danh mục dữ liệu](../docs/DATASETS.md), [từ điển đặc trưng trong Explorer](../docs/specs/v4.1/ENG02_04_Architecture_Explorer_v4.1.html) và [T013–T015](../docs/specs/001-phishing-assessment/tasks.md). Các đường dẫn `ml/` trong backlog cũ tương ứng với `phisingml/` trong repo.
 
 ## Bảng theo dõi
