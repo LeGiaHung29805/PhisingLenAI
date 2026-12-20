@@ -1,0 +1,91 @@
+{
+  "inputs": {
+    "phishvn.zip": "308351e9d0c0fca13a81f2f63524a7dee08ccba6c775848d125b3da5525d0ab5",
+    "rmit.xlsx": "1c2ced98e251eddcb7128a744da2da3cd922ec6a8b0beb6f63ae10b9b390221d",
+    "uci.zip": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+  },
+  "phresh": {
+    "test_keys": 168060,
+    "train_keys": 498255,
+    "partitions": {
+      "calibration": {
+        "n": 3000,
+        "positive": 720,
+        "groups": 2513
+      },
+      "confirmation": {
+        "n": 8000,
+        "positive": 1867,
+        "groups": 6683
+      },
+      "train": {
+        "n": 89827,
+        "positive": 22707,
+        "groups": 72208
+      },
+      "validation": {
+        "n": 4000,
+        "positive": 910,
+        "groups": 3317
+      }
+    },
+    "exclusions": {
+      "source_train": 498255,
+      "author_keys": 168060,
+      "reserved": 89982,
+      "overlap": 298155,
+      "invalid": 3141,
+      "duplicates_or_conflicts": 2150
+    }
+  },
+  "phishvn": {
+    "train/silver/phishing/absent": 457,
+    "train/gold/phishing/absent": 1619,
+    "train/gold/benign/absent": 3362,
+    "train/gold/benign/present": 1659,
+    "train/silver/benign/absent": 5983,
+    "train/bronze/phishing/present": 208,
+    "train/bronze/phishing/absent": 23621,
+    "val/silver/phishing/absent": 24,
+    "val/gold/benign/absent": 271,
+    "val/gold/benign/present": 9,
+    "val/silver/benign/absent": 1281,
+    "val/bronze/phishing/present": 58,
+    "val/bronze/phishing/absent": 5623
+  },
+  "extractor": "434367634ddbda1914dc3518427023ffcd6c4760ff242c5ddec67fd47b64da76",
+  "phishvn_dev_domains": 24413,
+  "phresh_domains": 185810,
+  "external": {
+    "rmit": {
+      "raw_1": 607,
+      "phishvn_dev": 79,
+      "missing_protocol": 279,
+      "duplicate": 65,
+      "phresh": 6,
+      "conflicting_keys": 0,
+      "kept_0": 0,
+      "kept_1": 178,
+      "groups": 176
+    },
+    "uci": {
+      "raw_0": 134850,
+      "phresh": 55892,
+      "raw_1": 100945,
+      "phishvn_dev": 551,
+      "duplicate": 181,
+      "conflicting_keys": 0,
+      "kept_0": 119894,
+      "kept_1": 59277,
+      "groups": 161923
+    }
+  },
+  "hashes": {
+    "rmit017-keys.npz": "d75383c16a3eea8b094011cc76badee9a436c1ad0550eea8b6f09157efd2db5d",
+    "rmit017.npy": "89b58c71bd762f17da704659352de586109b62719cb3cc430abc7c2911fa7898",
+    "rmit017.npz": "a25704a0fbd92a14f9325e64c0dd42d790e93d879bc788fa9cb1e0db71ceb1ea",
+    "uci017-keys.npz": "41ba70981b6cc71135f6e904b6d8cd89a1018826d87e8280777419ef51963294",
+    "uci017.npy": "d101a25b0ea49c66c0dca02d11d6431868522d6a61fb0d9237174fa91f848d46",
+    "uci017.npz": "109edd6eec15984d66c244b984e8c8b9f62045140af423a643a93cea0e277ad0"
+  }
+}
