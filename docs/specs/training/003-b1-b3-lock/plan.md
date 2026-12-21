@@ -160,3 +160,10 @@
 1. Kaggle CPU riêng tư offline, seed 42. FULL tái lập 033. SVM_MASK đặt riêng cột 21 bằng 0 trước scaler của hai LinearSVC 022 và P từ fit tới suy luận. Giữ n-gram và 27 cột còn lại, kể cả biến gián tiếp. ExtraTrees luôn nhận đủ 28 biến gốc. Kiểm số điểm cây trùng trên calibration, threshold và held với sai số tối đa 1e-10.
 2. Giữ cùng 20 hash phần chia, 5 hash trọng số x3 từ dữ liệu gốc. Mỗi fold học lại TF-IDF, scaler, hai LinearSVC, ExtraTrees 400 cây, calibration và ngưỡng riêng như 032. Đánh giá AVG chính và quy trình 022 đối chứng, ngân sách chính <2%, phụ ≤1,8%. Không chỉnh theo held.
 3. Báo delta SVM_MASK trừ FULL, CI 95% bootstrap ghép cặp 2.000 lần theo nhóm, log loss, TP cứu/mất và FP thêm/bớt theo giao thức, gốc, query, subdomain và độ dài path. Đánh giá độ ổn định giữa fold. Không suy ra đã loại toàn bộ thông tin giao thức.
+
+## Lượt 035 · Đăng ký trước khi chạy
+
+1. Kaggle CPU riêng tư offline, seed 42. Học lại FULL như 034, kiểm 20 hash phần chia, 5 hash x3, calibration và ngưỡng nội bộ. Đối chiếu 022, AVG, replay B3. Dùng AVG primary cho phân tích.
+2. Chia trước 32 ô giao thức × path (1, 2–10, 11–30, >30) × query có/không × subdomain có/không, kể cả ô trống. Đếm hàng và nhóm miền riêng từng lớp ở fit và held. Ghi TP, FP, FN, TN, nhóm lỗi. Phân loại theo số nhóm fit ít hơn giữa hai lớp (0, 1–9, 10–49, ≥50), thêm đối chiếu theo độ phủ riêng mỗi lớp. Đây là dải mô tả, chưa phải tiêu chuẩn đủ dữ liệu.
+3. Đo từng biến số trong 28 biến (nhị phân 0/1, còn lại dùng tứ phân vị fit và tách giá trị ngoài miền fit). Đo tỷ lệ số lần xuất hiện n-gram còn lại sau lọc min_df ở từng kênh theo các dải trống, <50%, 50–<90%, ≥90%. Không dùng thông tin held để xây từ điển hoặc biên phân vị.
+4. Chỉ cộng số đếm held trong cùng một phân hoạch. Báo khoảng fit theo fold, không gộp tứ phân vị khác biên thành cùng giá trị. Không suy diễn nhân quả. Lưu CSV, log, tham số, SHA, hai nhật ký và kiến nghị kiểm chứng trên nguồn độc lập.

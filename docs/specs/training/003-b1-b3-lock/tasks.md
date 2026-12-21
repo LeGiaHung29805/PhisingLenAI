@@ -197,3 +197,10 @@
 - [ ] F3404 AVG đạt recall ≥90%, FPR <2% OOF.
 
 [Bằng chứng 034](../../../../reports/kaggle-034.md) · [CSV](../../../../reports/kaggle-034/pooled.csv). Giữ FULL x3, chưa đạt F3404 và V05.
+
+## Lượt 035 · Độ phủ dữ liệu
+
+- [ ] F3501 Tái lập FULL, B3, trọng số và chia nhóm.
+- [ ] F3502 Kiểm độ phủ 32 ô, 28 biến và n-gram theo fold, đối chiếu tổng OOF.
+- [ ] F3503 Ghi bằng chứng, giới hạn và hai nhật ký.
+- [ ] F3504 AVG đạt recall ≥90%, FPR <2% ngoài fold.
