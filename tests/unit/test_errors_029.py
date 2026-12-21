@@ -38,3 +38,32 @@ def test_diagnosis(job):
     assert row.joint==2 and row.joint_groups==1 and row.fnAVG==3
     assert row.fp022==row.fpAVG==1
     assert set(job["REFERENCE"])=={"splits","metrics","changes"}
+
+
+def test_reproduction(job):
+    folder = Path("reports/kaggle-029")
+    for name,raw in job["REFERENCE"].items():
+        with (folder/(name+".csv")).open() as f:
+            actual = list(csv.DictReader(f))
+        expected = list(csv.DictReader(raw.splitlines()))
+        assert len(actual)==len(expected)
+        for a,b in zip(actual,expected):
+            for key in a:
+                if a[key]!=b[key]:
+                    assert float(a[key])==pytest.approx(float(b[key]),abs=1e-10)
+    cfg = json.loads((folder/"hyperparameters.json").read_bytes())
+    assert cfg["run"]=="029" and cfg["b3"]==job["CFG"]["b3"]
+
+
+def test_partition_totals():
+    with Path("reports/kaggle-029/diagnosis.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    axes = {r["axis"] for r in rows}
+    assert len(axes)==12
+    counts = "positive negative joint fn022 fnAVG fp022 fpAVG tn022 tnAVG".split()
+    for axis in axes:
+        subset = [r for r in rows if r["axis"]==axis]
+        for folds in ({"all"},set("01234")):
+            part = [r for r in subset if r["fold"] in folds]
+            assert [sum(int(r[k]) for r in part) for k in counts]==[22707,67120,2995,3224,3208,1272,1240,65848,65880]
+    assert not any(int(r["joint"]) for r in rows if r["level"]=="flag")

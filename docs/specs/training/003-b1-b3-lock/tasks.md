@@ -145,7 +145,9 @@
 
 ## Lượt 029 · Chẩn đoán FN
 
-- [ ] D2901 Tái lập 028 trên Kaggle và kiểm B3.
-- [ ] D2902 Phân nhóm FN, độ phủ, khoảng ngưỡng và bất đồng.
-- [ ] D2903 Đối chiếu ngân sách, báo cáo và bàn giao.
+- [x] D2901 Tái lập 028 trên Kaggle và kiểm B3.
+- [x] D2902 Phân nhóm FN, độ phủ, khoảng ngưỡng và bất đồng.
+- [x] D2903 Đối chiếu ngân sách, báo cáo và bàn giao.
 - [ ] D2904 Đạt recall ≥90%, FPR <2% trên xác nhận mới theo V05.
+
+[Bằng chứng 029](../../../../reports/kaggle-029.md) · [Chẩn đoán](../../../../reports/kaggle-029/diagnosis.csv). 2.995 FN chung, chưa đạt recall. Giữ 022, B3 và test đóng.
