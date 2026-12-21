@@ -37,7 +37,8 @@ def perturb(models,z,x,b):
     out = z.copy()
     for j,model in enumerate(models):
         scaler,svm = model[2:4]
-        delta = np.clip(scaler.transform(b),-5,5)*.12 - np.clip(scaler.transform(x),-5,5)*.12
+        delta = (np.clip(scaler.transform(b),-5,5)*.12).astype(np.float64)
+        delta -= np.clip(scaler.transform(x),-5,5)*.12
         out[:,j] += delta @ svm.coef_[0,-28:]
     out[:,2] = models[0][4].predict_proba(b)[:,1]
     return out
@@ -77,8 +78,8 @@ def audit_fold(store,variant,f,held,models,frozen,zh,y,raw,alt,old,new):
     if variant=="FULL":
         flag[:,21] = 1-flag[:,21]
     for intervention,b in (("scheme",other),("flag",flag)):
-        z = perturb(models,zh,x,b)
-        np.testing.assert_allclose(z,triple(models,(old[held],new[held]),b),atol=1e-8,rtol=0)
+        z = triple(models,(old[held],new[held]),b)
+        np.testing.assert_allclose(z,perturb(models,zh,x,b),atol=1e-8,rtol=0)
         prob = predict(z)
         after = prob>=cuts
         if variant=="NEUTRAL" or (variant=="MASK" and intervention=="flag"):
