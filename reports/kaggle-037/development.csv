@@ -1,0 +1,7 @@
+ref,id,version,license,role,approved,reason,metadata_files_sample
+pak3k8/scamshield-vn-vietnamese-scam-and-phishing-detection,10968081,1,Attribution 4.0 International (CC BY 4.0),development,0,Previously inspected in 017. Review label scope and upstream rights.,LICENSE_NOTES.md | README.md | data_manifest.json
+daddychillonkaggle/vifiar-url,9687799,1,CC-BY-NC-SA-4.0,development,0,Vietnamese finance article URLs. Unlabelled. Research-only review.,cafef.json | dantri.json | dautu.json
+ltngphqu/tranco-list-top-websites-in-vietnam,9115280,1,CC0-1.0,development,0,Vietnam Tranco ranking. Unlabelled domains only.,tranco_full.csv | vietnam_whitelist_tranco.csv
+dhrubangtalukdar/real-world-phishing-url-classification-data,9200606,1,MIT,development,0,Mixed feeds OpenPhish URLhaus Tranco. Inspect label specificity.,phishing_url_dataset_unique.csv
+victusadi/phishing-urls-dataset-with-extracted-features,8967048,1,CC0-1.0,development,0,Mixed feeds including URLhaus and ranked sites. Check overlap.,phishing_features.csv
+peyamowar/phishing-and-benign-websites,1826210,1,Attribution 4.0 International (CC BY 4.0),development,0,Check raw URL coverage. Collection provenance incomplete.,phishing_and_benign_websites.csv

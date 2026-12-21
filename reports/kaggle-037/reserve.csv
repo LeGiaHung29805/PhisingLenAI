@@ -1,0 +1,4 @@
+ref,id,version,license,role,approved,reason,metadata_files_sample
+rmdhirr/look-for-mallory,5168578,2,apache-2.0,reserve,0,"Separate URL and HTML files. Verify joins, time and feed independence first.",html.xlsx | urls.xlsx
+niklaslange/html-url-metadata-for-phishing-sites,9892823,2,CC0-1.0,reserve,0,Parquet including Common Crawl. Missing methodology.,commoncrawl_legit_CC-MAIN-2025-47.parquet | df_combined.parquet | df_main_old.xlsx
+shadowgibbon6/phishing-and-benign-pre-training-dataset,8431350,1,Attribution 4.0 International (CC BY 4.0),reserve,0,PhishTank and Common Crawl. Possible feed overlap. Never treat as independent by default.,pt_dataset (1).json

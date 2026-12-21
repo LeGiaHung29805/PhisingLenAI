@@ -1,0 +1,11 @@
+ref,id,version,license,role,approved,reason,metadata_files_sample
+nhthongakari/phishing,11708578,1,apache-2.0,exclude,0,PhishVN v3 results bundle. Existing family.,PhishVN A Time-Stamped Vietnamese URL Phishing Dat/PhishVN_v3.0.0_results_bundle/p1a_results_bundle/MANIFEST.txt | PhishVN A Time-Stamped Vietnamese URL Phishing Dat/PhishVN_v3.0.0_results_bundle/p1a_results_bundle/README.md | PhishVN A Time-Stamped Vietnamese URL Phishing Dat/PhishVN_v3.0.0_results_bundle/p1a_results_bundle/environment.json
+ngovanhh/vi-fraud-bench-vi,13248200,2,CC0-1.0,exclude,0,Vietnamese fraud text and SMS.,README.md | ext_anti.jsonl | ext_phishvn.jsonl
+htrnthi/manual,8181493,1,unknown,exclude,0,Agricultural images.,manual/benh-chay-bia-la-tren-cay-lua-va-bien-phap-phong-tru-ra-sao.jpg | manual/benh-dao-on-lua-01.jpg | manual/benh-dao-on-lua-01_da_edit.jpg
+ocodata/phishing-url-dataset-2026-11-26,13704006,2,Attribution 4.0 International (CC BY 4.0),exclude,0,Masked hostnames and no benign class.,phishing-url-dataset-2026-11-26.csv
+svspraveen/large-scale-phishing-and-safe-urls-dataset-2026,10229005,1,CC-BY-NC-SA-4.0,exclude,0,Missing provenance.,My_Big_Phishing_Dataset.csv
+harisudhan411/phishing-and-legitimate-urls,3763810,1,CC0-1.0,exclude,0,Binary status but no verifiable sampling history.,new_data_urls.csv
+taruntiwarihp/phishing-site-urls,791543,1,DbCL-1.0,exclude,0,Older good/bad data. Source and dates unclear.,phishing_site_urls.csv
+huntingdata11/phishing-website-html-classification,2082740,1,CC-BY-SA-3.0,exclude,0,HTML without verified URL mapping.,training/NotPhish/0_17track_net.html | training/NotPhish/0_1lib_in.html | training/NotPhish/0_550909_com.html
+winson13/dataset-for-link-phishing-detection,4496013,2,MIT,exclude,0,Engineered features with incomplete provenance.,dataset_link_phishing.csv
+mdsultanulislamovi/phishing-website-detection-datasets,7938550,1,apache-2.0,exclude,0,Repackaged datasets. Possible duplicates.,dataset1.csv | dataset2.csv | dataset3.csv
