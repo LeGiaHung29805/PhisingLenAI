@@ -160,3 +160,7 @@ Theo [bàn giao](../../../next_turn/2026-12-21-035-b1-coverage.md) và [bài h�
 ## SC-037 · Phase 5 · Nguồn bổ sung và xác nhận độc lập
 
 Theo [bàn giao](../../../next_turn/2026-12-22-036-b1-source-bias.md) và [bài học 036](../../../rut_kinh_nghiem/2026-12-22-036-b1-source-bias.md), ưu tiên nguồn Việt Nam trên Kaggle có URL, hai nhãn đúng nghĩa, thời gian, xuất xứ và giấy phép. Tách nguồn phát triển khỏi ứng viên xác nhận trước khi phân tích. Không suy nhãn từ đuôi miền, thứ hạng hay danh sách chặn. Không dùng lại nguồn đã xem làm xác nhận mới. Giữ [022](baseline-b1.json), B3, 020, x3, test và nhãn confirmation đóng. Không fit, chấm điểm hay đổi ngưỡng.
+
+## SC-038 · Phase 5 · Tương thích ba nguồn đã chốt
+
+Theo [bàn giao](../../../next_turn/2026-12-22-037-dataset-audit.md) và [bài học 037](../../../rut_kinh_nghiem/2026-12-22-037-dataset-audit.md), giữ tách nguồn theo mục đích. Theo yêu cầu mới, hoãn Mowar–Jain, kiểm toán PhreshPhish, PhishVN v4 và PhishVN Content Study. Đối chiếu từng biến B1, B3 và n-gram, chỉ rõ phần có thể ghép sau tái trích xuất. Không tự gán giao thức thực hoặc nhãn. Giữ [022](baseline-b1.json), B3, 020, x3, test và nhãn confirmation đóng. Không fit hoặc chấm điểm.

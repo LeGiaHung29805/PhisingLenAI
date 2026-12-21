@@ -181,3 +181,10 @@
 2. Gán vai trò theo nguồn. Ứng viên xác nhận chỉ xem metadata và schema, không nạp nhãn hoặc hàng dữ liệu. Cách ly nguồn có khả năng chung feed tới khi kiểm chứng. Không dùng tập test có sẵn để phát triển.
 3. Chạy Kaggle riêng tư CPU offline trên nguồn train dự kiến. Chỉ đọc tệp tĩnh, không truy cập URL. Kiểm SHA, schema, nhãn, thiếu, lặp, xung đột, nhóm miền, dấu hiệu .vn, HTTP gốc, query, risky_tld và HTTPS ngoài gốc. Không xuất URL. Đối chiếu giao nguồn khi có khóa tương thích, nếu thiếu giữ cách ly.
 4. Đóng băng danh mục train và xác nhận riêng. Chỉ duyệt khi xác minh được quyền, thời điểm, nguồn, nhãn và khóa chống trùng với dữ liệu cũ và giữa hai phần. B3 cần HTML cùng mẫu. Thiếu nguồn đủ điều kiện thì ghi rõ V05 còn mở, không ép chỉ tiêu.
+
+## Lượt 038 · Đăng ký trước khi chạy
+
+1. Kiểm metadata, phiên bản, quyền truy cập và các gói phát triển có sẵn. Không nạp bản sao không xác minh, test hay dữ liệu dự phòng 037. Nếu nguồn hạn chế truy cập, chỉ đối chiếu mô tả công khai và ghi trạng thái chưa xác minh.
+2. Trên Kaggle riêng tư CPU offline kiểm SHA, schema, split và nhóm. Thống kê thiếu, hữu hạn, biến hằng, độ phủ HTML và n-gram của phần phát triển theo từng nguồn. Phân biệt pilot và train quy mô 011, phân biệt số lịch sử 017 với dữ liệu đo lại.
+3. Đối chiếu thứ tự và công thức 28 URL, 24 HTML, 10 liên kết URL–HTML cùng biểu diễn ký tự. Kiểm ảnh hưởng giao thức, path rỗng, nhóm tham số và n-gram. Ghi các điểm cần tái tạo từ URL gốc. Không suy tương thích từ số cột.
+4. Chỉ đề xuất thử trên train đủ quyền và cùng schema sau loại trùng URL, miền, nội dung và kiểm nhãn. Giữ val, test, nguồn xác nhận riêng. Báo cáo, CSV và hai nhật ký, không cấp quyền ghép hoặc thay mô hình.

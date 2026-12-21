@@ -226,3 +226,11 @@
 - [ ] F3705 Có tập xác nhận Việt Nam mới độc lập đủ hai lớp theo V05.
 
 [Bằng chứng 037](../../../../reports/kaggle-037.md) · [CSV](../../../../reports/kaggle-037/screen.csv). F3704 và F3705 còn mở. Chỉ tách danh mục, chưa duyệt hàng dữ liệu.
+
+## Lượt 038 · Kiểm toán tính tương thích
+
+- [ ] F3801 Kiểm kê phiên bản, metadata và quyền truy cập ba nguồn.
+- [ ] F3802 Kiểm nghiệm các gói phát triển truy cập được trên Kaggle.
+- [ ] F3803 Lập bảng từng feature, phân loại khả năng ghép và cập nhật nhật ký.
+- [ ] F3804 Xác minh trực tiếp hàng và giao nhóm Content Study khi có quyền.
+- [ ] F3805 Kiểm trùng toàn phạm vi và tương thích trước khi ghép thực tế.
