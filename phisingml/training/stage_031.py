@@ -18,7 +18,17 @@ def build(out):
         assert hashlib.sha256(data).hexdigest()==hashes["files"][name+".csv"]
         reference[name] = data.decode()
     audit = Path("phisingml/training/audit_031.py").read_text()
+    replay_check = """            t = bundle["thresholds"]["b1"]
+            log("RAW_REPLAY",name,method,m["tp"],m["fp"],float(np.min(abs(p-t))))
+            if (m["tp"],m["fp"])!=counts:
+                # Validation thresholds are observed ROC scores. Resolve only a single numeric tie.
+                tie = (p<t)&(t-p<=1e-12)
+                assert name=="validation" and tie.sum()==1
+                log("REPLAY_TIE",method,float((t-p)[tie][0]))
+                m = score(truth,np.where(tie,t,p),t)
+            assert (m["tp"],m["fp"])==counts"""
     changes = [
+        ('            assert (m["tp"],m["fp"])==counts',replay_check),
         ('w = trial_weights("B",y[fit],a[fit])','w = trial_weights("B",y[fit],raw[fit])'),
         ('        ci[k] = paired_ci(y,g,v)', '        ci[k] = paired_ci(y,g,v)\n        if k=="primary":\n            if variant=="FULL":\n                store["full"] = v.copy()\n            else:\n                for i,method in enumerate(METHODS):\n                    ci["vs_full_"+method] = paired_ci(y,g,np.stack([store["full"][i],v[i]]))'),
         ("def evaluate(old,new,a,y,g,template):",audit+"\nREFERENCE = "+repr(reference)+
