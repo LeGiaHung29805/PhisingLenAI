@@ -100,3 +100,9 @@ Mục tiêu recall ≥ 90%, FPR < 2% theo số đếm trên từng tập đủ l
 Theo [bàn giao](../../../next_turn/2026-12-21-023-b1-hard-positives.md) và [bài học 023](../../../rut_kinh_nghiem/2026-12-21-023-b1-hard-positives.md), giữ [022 làm baseline B1](baseline-b1.json), chuẩn hóa 020, B3 016, test và nhãn confirmation đóng. Mục tiêu recall ≥ 90% và FPR < 2%, tương ứng ít nhất 819 TP và tối đa 61 FP trên validation. Không dùng validation để tìm mẫu train. Tách kiểm tính nhất quán của nhãn nguồn khỏi xác minh thực địa. Không tự sửa nhãn hoặc loại mẫu.
 
 Cho phép thử nghiệm riêng B1 với cột dẫn xuất từ 28 biến A và ma trận n-gram sau chuẩn hóa. Không đổi schema chung hay bundle 022. Chỉ chấp nhận kết quả có kiểm tương thích suy luận, không tự merge khi thiếu nghiệm thu độc lập V05.
+
+## SC-025 · Phase 5 · Tách thống kê n-gram theo thành phần B1
+
+Theo [bàn giao 024](../../../next_turn/2026-12-21-024-b1-features.md) và [bài học 024](../../../rut_kinh_nghiem/2026-12-21-024-b1-features.md), L dùng chung tăng 4 TP validation nhưng mất 8 TP pilot, 7 TP RMIT và 4.055 TP PhiUSIIL. Thử L chỉ trên LinearSVC (LS) và chỉ trên ExtraTrees (LT). Mỗi cấu hình giữ đầu vào và dự đoán của thành phần còn lại như 022. Giữ nguyên TF-IDF ký tự, chuẩn hóa 020, [baseline 022](baseline-b1.json), B3 016. Không mở test hay nhãn confirmation.
+
+Mục tiêu recall ≥ 90%, FPR < 2% tương ứng ≥ 819/910 TP và ≤ 61/3.090 FP validation. Báo cả hai cấu hình, độ ổn định ngoài fold và thay đổi so 022. Chỉ đo ngoài nguồn cho ứng viên đã khóa. Tách kết quả phát triển với nghiệm thu V05, không chỉnh ngưỡng theo nguồn ngoài.

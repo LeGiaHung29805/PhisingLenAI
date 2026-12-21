@@ -102,3 +102,11 @@
 - [ ] A05 Xác nhận mới đạt recall ≥ 90%, FPR < 2% theo V05.
 
 [Bằng chứng 024](../../../../reports/kaggle-024.md) · [Nhãn](../../../../reports/kaggle-024/label_audit.csv) · [Kết quả](../../../../reports/kaggle-024/metrics.csv). L đạt 806/60 validation, thiếu 13 TP. Giữ 022, B3 và test đóng.
+
+## Lượt 025 · N-gram riêng từng thành phần
+
+- [ ] N01 Phát lại 022 và so ngoài fold theo nhóm, độ dài host.
+- [ ] N02 Kiểm định tuyến biến của LS, LT và tính nhất quán suy luận.
+- [ ] N03 Fit, so ngân sách FP, khóa ứng viên và kiểm B3 trên Kaggle.
+- [ ] N04 Đo ngoài nguồn, báo cáo và cập nhật hai nhật ký.
+- [ ] N05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới đủ điều kiện V05.
