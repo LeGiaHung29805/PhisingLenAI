@@ -82,3 +82,11 @@
 - [x] F03 Khóa ứng viên, kiểm nạp lại, cặp URL và B3.
 - [x] F04 Báo kết quả, giới hạn và bàn giao.
 - [ ] F05 Xác nhận mới đủ lớp đạt recall ≥ 90%, FPR < 2% theo SC-022 và V05.
+
+## Lượt 023 · Dương khó ngoài fold
+
+- [ ] H01 Khóa baseline 022 và tái lập 021/022.
+- [ ] H02 Dự đoán ngoài fold theo nhóm chỉ trên train, kiểm độ phủ và phân bố.
+- [ ] H03 Fit H2, H4, H2N trên Kaggle và khóa theo validation.
+- [ ] H04 So FN chung, FP, cặp URL, B3, ngoài nguồn và bàn giao.
+- [ ] H05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới đủ điều kiện V05.

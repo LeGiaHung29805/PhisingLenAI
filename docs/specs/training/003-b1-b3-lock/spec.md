@@ -86,3 +86,11 @@ Mục tiêu trên mỗi tập đủ lớp là recall ≥ 80%, hướng tới ≥
 Theo [bàn giao](../../../next_turn/2026-12-21-021-b1-recall.md) và [bài học 021](../../../rut_kinh_nghiem/2026-12-21-021-b1-recall.md), giữ nguyên LinearSVC và ExtraTrees của B 021, 28 cột A, n-gram, chuẩn hóa và predict_b1 020, B3 016. Chỉ train logistic kết hợp từ hai điểm liên tục, không bổ sung nguồn, nhãn hoặc đặc trưng URL. Phân tích riêng khi hai thành phần bất đồng và khi cùng bỏ sót.
 
 Mục tiêu lượt này là recall ≥ 90% và FPR < 2% theo số đếm trên từng tập đủ lớp. Validation cần ít nhất 819 TP trong 910 mẫu dương và tối đa 61 FP trong 3.090 mẫu âm. Không thay mục tiêu sau khi xem kết quả. Chỉ chọn trên validation. Giữ test, nhãn confirmation và nguồn Việt Nam dành riêng đóng. Không tự merge khi thiếu bằng chứng độc lập.
+
+## SC-023 · Phase 5 · Baseline B1 022 và mẫu dương khó
+
+Chốt [022](../../../../reports/kaggle-022.md) làm baseline B1 từ lượt này. Giữ nguyên bundle research022.joblib, SHA-256 6960452cdfcb9ae49810242f346eea799c6e56f202983638da1d83091c98a5f3, ngưỡng 0,534131775186149. Mọi ứng viên có tên riêng. Giữ chuẩn hóa 020, schema và B3 016 với ngưỡng 0,8097757217068369.
+
+Theo [bàn giao](../../../next_turn/2026-12-21-022-b1-fusion.md) và [bài học 022](../../../rut_kinh_nghiem/2026-12-21-022-b1-fusion.md), 97/108 FN trên validation đều dưới hai ngưỡng thành phần 021. Đánh giá liệu tăng trọng số các mẫu dương tương tự do hai mô hình cùng bỏ sót ngoài fold trong train có giúp giảm FN ở cùng ngân sách. Không lấy mẫu validation để huấn luyện. Giữ test, nhãn confirmation và nguồn Việt Nam để dành đóng.
+
+Mục tiêu recall ≥ 90%, FPR < 2% theo số đếm trên từng tập đủ lớp. Validation cần ≥ 819 TP và ≤ 61 FP. Chỉ chọn trên validation. Không thay baseline theo kết quả ngoài nguồn. Thiếu xác nhận mới đủ điều kiện V05 thì không tự merge.
