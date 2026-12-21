@@ -23,6 +23,26 @@ def profiles(source,split,a,labels,groups,lex,names,features,parts):
                       lexical_nonempty=int(sum(lex.getnnz(axis=1)>0))))
 
 
+def lexical_keys(matrix):
+    x = matrix.copy().tocsr()
+    x.sort_indices()
+    for i in range(x.shape[0]):
+        start,end = x.indptr[i:i+2]
+        yield hashlib.sha256(x.indices[start:end].astype("<i4").tobytes()+
+                             x.data[start:end].astype("<f4").tobytes()).digest()
+
+
+def details(source,a,y,lex):
+    rows = []
+    for label in (0,1):
+        m = y==label
+        rows.append(dict(source=source,label=label,n=int(m.sum()),empty=int(sum(a[m,3]==0)),
+                         slash=int(sum(a[m,3]==1)),other=int(sum(a[m,3]>1)),
+                         query=int(sum(a[m,4]>0)),risky=int(sum(a[m,24 if source=="vn" else 25]>0)),
+                         subdomain=int(sum(a[m,6]>0))))
+    return rows
+
+
 def run():
     features,parts = [],[]
     for key,name in (("vn","vn005.parquet"),("intl","phresh005.parquet")):
@@ -42,6 +62,9 @@ def run():
             a[i,:width] = v[:width]
         for split in sorted(df.split.unique()):
             ix = df.split.eq(split).to_numpy()
+            if key=="vn" and split=="train":
+                vn_keys = set(lexical_keys(lex[ix]))
+                comparison = details("vn",a[ix],df.label.to_numpy()[ix],lex[ix])
             profiles(key,split,a[ix],df.label.to_numpy()[ix],df.group_id.to_numpy()[ix],
                      lex[ix],names,features,parts)
     y,g,split,n,lex,a = load_inputs()
@@ -50,7 +73,9 @@ def run():
     profiles("scale020","train",a,y[:n],g[:n],lex,NAMES[:28],features,parts)
     channels = remap(mapping(),lex,a)
     assert len(np.unique(g[:n]))==72208
-    report = dict(verified=HASHES,content_metadata_only=CONTENT,content_rows_read=0,
+    comparison.extend(details("scale020",a,y[:n],lex))
+    pd.DataFrame(comparison).to_csv("train_slices.csv",index=False)
+    report = dict(vn_unique_lex=len(vn_keys),common_lex=len(vn_keys.intersection(lexical_keys(lex))),verified=HASHES,content_metadata_only=CONTENT,content_rows_read=0,
                   host_nonempty=int(sum(channels[:,:2**20].getnnz(axis=1)>0)),
                   path_nonempty=int(sum(channels[:,2**20:].getnnz(axis=1)>0)))
     assert all(d["access"]=="restricted" and not d["html"] for d in CONTENT)
