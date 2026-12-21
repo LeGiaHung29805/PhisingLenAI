@@ -1,0 +1,5 @@
+view,unique_keys,repeated_keys,extra_rows,label_keys,label_rows,group_keys,group_rows,cohort_keys,cohort_rows
+group,72208,10380,17619,53,193,0,0,2094,7037
+numeric,83511,3380,6316,782,2840,3179,9256,749,2780
+lexical,89314,495,513,1,2,0,0,75,156
+full,89826,1,1,0,0,0,0,0,0

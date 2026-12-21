@@ -209,8 +209,10 @@
 
 ## Lượt 036 · Thiên lệch dữ liệu và nguồn
 
-- [ ] F3601 Kiểm nguồn, nhãn và trùng biểu diễn train.
-- [ ] F3602 Tái lập FULL và đo phân bố, lỗi cùng khả năng phân biệt đợt lấy mẫu ngoài fold.
-- [ ] F3603 Báo cáo CSV, giới hạn và hai nhật ký.
+- [x] F3601 Kiểm nguồn, nhãn và trùng biểu diễn train.
+- [x] F3602 Tái lập FULL và đo phân bố, lỗi cùng khả năng phân biệt đợt lấy mẫu ngoài fold.
+- [x] F3603 Báo cáo CSV, giới hạn và hai nhật ký.
 - [ ] F3604 AVG đạt recall ≥90%, FPR <2% OOF.
 - [ ] F3605 Kiểm chứng chéo giữa các nguồn thu thập độc lập có provenance.
+
+[Bằng chứng 036](../../../../reports/kaggle-036.md) · [CSV](../../../../reports/kaggle-036/cohorts.csv). Chưa đạt F3604 và V05. F3605 thiếu nguồn độc lập có thông tin xuất xứ từng mẫu.

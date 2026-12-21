@@ -1,0 +1,24 @@
+{
+  "kernel": 153877977,
+  "version": 1,
+  "code": "f679530",
+  "script": "5db0ca9c3c68d0f5635795440f711b1d7310bdf2bd6f6378bd290e2468775cd5",
+  "files": {
+    "cohorts.csv": "85bf809b9fea9b32d9147b0eda2722e3398fe1ba34059a6fae91e38a9d4d80e3",
+    "collisions.csv": "00b14945d00a58e73f50520fcb0fe71d5232f41f297107939bd161d71983b5c2",
+    "coverage.csv": "b9efab78704f245a22bff7decef5e2ad336aef11cef9d4a2e19a0a9a1eba0718",
+    "feature_stats.csv": "48a64d404d2914abf88211abc86bece269d06460d06d60b18ebd2f0ca358638d",
+    "FULL_changes.csv": "867bd0fac38697dd6d5bf424550a690d3c9956d3e63546cfc2786921cff1135b",
+    "FULL_history.csv": "58c3be9c1d6e3437a5a7438ded5931df841cf8875dd9e29be7eb4e318f54f673",
+    "FULL_metrics.csv": "d7ee221dec734faa38c25f64e283a9f07574d67fd51391eb312de38ec739a597",
+    "FULL_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "FULL_stability.png": "ba4330eadfd147f9517d907af6a007b942493292ce70365b46a7bda76d564294",
+    "hyperparameters.json": "da720fa87e26bae232685ce5d7b7ed54449f079bb39e9695a7e69cd7b147775c",
+    "kaggle-log.json": "abf05563cd8de842be9c4a3377dceeaacb4ac1f1b2dcffeb900ecdaf56de03bc",
+    "labels.csv": "cab7a46bdc0343fefd9bfc6f98b4522aec78f74ba208c4a5d63949136b3fbc6c",
+    "pilot_auc.csv": "5a006678bc21c6e653a167f8d601cc2fb705f5d94953182844ece9539d841185",
+    "probe_folds.csv": "895f56d41b720afb526c89396369e51327ce29220539ff68582ea07ea3f72382",
+    "replay.csv": "e225d6150c6e6fafbe121a385607125874de104b1e256690ae71ed035cdb5abb",
+    "slices.csv": "c113a5161f2d267d673dcbe5bea02f426c5c65c53953b7ccc8154e20079fa46a"
+  }
+}
