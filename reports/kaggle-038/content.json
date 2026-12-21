@@ -1,0 +1,24 @@
+[
+  {
+    "id": "23634300",
+    "version": "1.1.0",
+    "access": "restricted",
+    "url_columns": 21,
+    "js_columns": 33,
+    "html": false,
+    "positive": 207,
+    "negative": 1712,
+    "api_sha256": "f81658d31d8b4458673404d661a01b03a96a8de984b5098db2ea34dd7367bc47"
+  },
+  {
+    "id": "24149594",
+    "version": "1.6.0",
+    "access": "restricted",
+    "url_columns": 21,
+    "js_columns": 33,
+    "html": false,
+    "positive": 207,
+    "negative": 1712,
+    "api_sha256": "8a117a77b0a2c1ca40d20c83fec3dbbc9192cad6799b5c14ff6139c19af9ee4e"
+  }
+]
