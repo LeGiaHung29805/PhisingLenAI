@@ -144,3 +144,7 @@ Theo [bàn giao](../../../next_turn/2026-12-21-031-b1-path-ablation.md) và [bà
 ## SC-033 · Phase 5 · Sai số theo giao thức và path
 
 Theo [bàn giao](../../../next_turn/2026-12-21-032-b1-path-weights.md) và [bài học 032](../../../rut_kinh_nghiem/2026-12-21-032-b1-path-weights.md), tái lập 1.540 FN HTTPS ngoài gốc và 189 FP HTTP gốc của AVG x3. Phân biệt độ phủ dữ liệu, ảnh hưởng của giao thức lên từng thành phần và sai số còn lại. Mục tiêu recall ≥90% và FPR <2% theo số đếm ngoài fold. Không chỉnh theo nhãn held, không thay [022](baseline-b1.json), chuẩn hóa 020 hoặc B3. Giữ test và nhãn confirmation đóng, không thay V05.
+
+## SC-034 · Phase 5 · Che cờ HTTPS riêng cho LinearSVC
+
+Theo [bàn giao](../../../next_turn/2026-12-21-033-b1-protocol-errors.md) và [bài học 033](../../../rut_kinh_nghiem/2026-12-21-033-b1-protocol-errors.md), kiểm tra liệu học lại hai SVM khi che cờ HTTPS có cải thiện AVG, nhất là 1.540 FN HTTPS ngoài gốc và 189 FP HTTP gốc, mà không làm tăng lỗi ở lớp đối diện. Mục tiêu recall ≥90%, FPR <2% theo số đếm từng fold và gộp. Giữ [baseline 022](baseline-b1.json), B3, chuẩn hóa 020, x3. Đóng test và nhãn confirmation, không dùng OOF thay V05.

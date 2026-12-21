@@ -154,3 +154,9 @@
 1. Kaggle CPU riêng tư offline, seed 42. Học lại FULL x3 với 28 biến trên 5 fold nhóm, kiểm SHA, 20 phần chia, trọng số, calibration, hai ngân sách và replay như 032. Chỉ dùng ngưỡng primary đã khóa để phân tích AVG, giữ 022 làm đối chứng.
 2. Với HTTPS ngoài gốc và HTTP gốc, so tỷ lệ hai lớp ở fit và held, số nhóm có lỗi, nhóm nhiều lỗi nhất, tỷ lệ theo path 2–10, 11–30, >30, query, subdomain và độ dài host ≤12, 13–20, >20. Đếm lỗi trong khoảng 0,05 điểm xác suất quanh ngưỡng.
 3. Ghép cặp theo 030, thay giao thức và tính lại cả bốn biến phụ thuộc. Đưa lần lượt điểm SVM mới, điểm cây mới hoặc cả hai vào cùng tầng hiệu chuẩn. Đếm lỗi sửa, lỗi phát sinh và lỗi còn lại trên cả hai lớp từng fold. Kiểm thêm riêng cờ HTTPS để đo độ nhạy trực tiếp. Đây là phép thử mô hình, không chứng minh nguyên nhân thực địa hoặc cách triển khai. Chỉ xuất tổng hợp.
+
+## Lượt 034 · Đăng ký trước khi train
+
+1. Kaggle CPU riêng tư offline, seed 42. FULL tái lập 033. SVM_MASK đặt riêng cột 21 bằng 0 trước scaler của hai LinearSVC 022 và P từ fit tới suy luận. Giữ n-gram và 27 cột còn lại, kể cả biến gián tiếp. ExtraTrees luôn nhận đủ 28 biến gốc. Kiểm số điểm cây trùng trên calibration, threshold và held với sai số tối đa 1e-10.
+2. Giữ cùng 20 hash phần chia, 5 hash trọng số x3 từ dữ liệu gốc. Mỗi fold học lại TF-IDF, scaler, hai LinearSVC, ExtraTrees 400 cây, calibration và ngưỡng riêng như 032. Đánh giá AVG chính và quy trình 022 đối chứng, ngân sách chính <2%, phụ ≤1,8%. Không chỉnh theo held.
+3. Báo delta SVM_MASK trừ FULL, CI 95% bootstrap ghép cặp 2.000 lần theo nhóm, log loss, TP cứu/mất và FP thêm/bớt theo giao thức, gốc, query, subdomain và độ dài path. Đánh giá độ ổn định giữa fold. Không suy ra đã loại toàn bộ thông tin giao thức.
