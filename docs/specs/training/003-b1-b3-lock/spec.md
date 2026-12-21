@@ -164,3 +164,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-036-b1-source-bias.md) và [bài 
 ## SC-038 · Phase 5 · Tương thích ba nguồn đã chốt
 
 Theo [bàn giao](../../../next_turn/2026-12-22-037-dataset-audit.md) và [bài học 037](../../../rut_kinh_nghiem/2026-12-22-037-dataset-audit.md), giữ tách nguồn theo mục đích. Theo yêu cầu mới, hoãn Mowar–Jain, kiểm toán PhreshPhish, PhishVN v4 và PhishVN Content Study. Đối chiếu từng biến B1, B3 và n-gram, chỉ rõ phần có thể ghép sau tái trích xuất. Không tự gán giao thức thực hoặc nhãn. Giữ [022](baseline-b1.json), B3, 020, x3, test và nhãn confirmation đóng. Không fit hoặc chấm điểm.
+
+## SC-039 · Phase 5 · Hostname chung
+
+Theo [bàn giao](../../../next_turn/2026-12-22-038-feature-compatibility.md) và [bài học 038](../../../rut_kinh_nghiem/2026-12-22-038-feature-compatibility.md), tạo bộ đầu vào chỉ từ hostname cho PhreshPhish và PhishVN v4. Kiểm trùng miền đăng ký thay vì dựa vào chuỗi có path. Không nhập bronze, val, challenge, test, confirmation, nguồn 037 hoặc Content Study. Giữ [022](baseline-b1.json), 020, B3 và x3 ở quy trình gốc. Không fit hoặc chọn ngưỡng.

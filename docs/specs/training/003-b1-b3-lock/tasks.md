@@ -236,3 +236,10 @@
 - [ ] F3805 Kiểm trùng toàn phạm vi và tương thích trước khi ghép thực tế.
 
 [Bằng chứng 038](../../../../reports/kaggle-038.md) · [Ma trận](../../../../reports/kaggle-038/compatibility.csv). Chưa có quyền đọc hàng Content Study, chưa đủ khóa ghép toàn nguồn.
+
+## Lượt 039 · Chuẩn hóa hostname
+
+- [ ] F3901 Tái lập train, kiểm khóa nhóm và chuẩn hóa 9 cột.
+- [ ] F3902 Kiểm giao miền, lặp và xung đột đầu vào.
+- [ ] F3903 Dựng hai ma trận riêng trên Kaggle và xác minh thống kê.
+- [ ] F3904 Báo cáo, bằng chứng và hai nhật ký.

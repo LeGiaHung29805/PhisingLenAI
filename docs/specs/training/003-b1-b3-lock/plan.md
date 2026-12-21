@@ -188,3 +188,10 @@
 2. Trên Kaggle riêng tư CPU offline kiểm SHA, schema, split và nhóm. Thống kê thiếu, hữu hạn, biến hằng, độ phủ HTML và n-gram của phần phát triển theo từng nguồn. Phân biệt pilot và train quy mô 011, phân biệt số lịch sử 017 với dữ liệu đo lại.
 3. Đối chiếu thứ tự và công thức 28 URL, 24 HTML, 10 liên kết URL–HTML cùng biểu diễn ký tự. Kiểm ảnh hưởng giao thức, path rỗng, nhóm tham số và n-gram. Ghi các điểm cần tái tạo từ URL gốc. Không suy tương thích từ số cột.
 4. Chỉ đề xuất thử trên train đủ quyền và cùng schema sau loại trùng URL, miền, nội dung và kiểm nhãn. Giữ val, test, nguồn xác nhận riêng. Báo cáo, CSV và hai nhật ký, không cấp quyền ghép hoặc thay mô hình.
+
+## Lượt 039 · Đăng ký trước khi chạy
+
+1. PhreshPhish chỉ dùng 89.827 hàng train 011 với bản vá 020 và kênh host 026 đã kiểm SHA. PhishVN tái lập thứ tự gói 005, gold/silver không LLM, đối chiếu vector và n-gram 006. Chỉ tạo đầu vào cho split train 7.452 hàng. Không suy giao thức thực từ tiền tố dùng để parse.
+2. Cùng normalize của web.py, hostname chữ thường, IDNA, bỏ dấu chấm cuối, không cổng, userinfo, path hay query. Dùng cùng quy tắc miền ngoại tuyến. Chọn chỉ số gốc 1, 2, 6, 9, 14, 18, 20, 25, 27. Băm ký tự 2–5, 2^20 cột, không dấu âm, không chuẩn hóa, không học TF-IDF hoặc scaler ngoài fit.
+3. Dùng chỉ mục loại trừ không nhãn có sẵn của PhreshPhish để kiểm miền PhishVN. Loại toàn nhóm giao ở phía Việt Nam trước khi tạo tập ứng viên. Tách khóa nhóm theo nguồn. Kiểm lặp và nhãn mâu thuẫn ở biểu diễn host, giữ riêng nguồn và đánh dấu nhóm cần cách ly. Không gộp nhãn hay suy URL trùng từ hash n-gram.
+4. Kaggle riêng tư CPU offline, so SHA và schema, xuất ma trận đặc trưng, chỉ số hàng, nhóm và thống kê theo nguồn. Không commit dữ liệu hàng hoặc URL. Báo riêng giới hạn về miền, snapshot và các nguồn được bảo vệ. Chưa cho phép ghép vào baseline.
