@@ -164,7 +164,9 @@
 
 ## Lượt 031 · Đối chứng path
 
-- [ ] F3101 Tái lập 028 và kiểm trọng số, B3.
-- [ ] F3102 Train bốn cấu hình trên năm fold và đo tín hiệu thay thế.
-- [ ] F3103 So ghép cặp, phân nhóm, xác minh và bàn giao.
+- [x] F3101 Tái lập 028 và kiểm trọng số, B3.
+- [x] F3102 Train bốn cấu hình trên năm fold và đo tín hiệu thay thế.
+- [x] F3103 So ghép cặp, phân nhóm, xác minh và bàn giao.
 - [ ] F3104 Xác nhận mới đạt recall ≥90%, FPR <2% theo V05.
+
+[Bằng chứng 031](../../../../reports/kaggle-031.md) · [Kết quả](../../../../reports/kaggle-031/pooled.csv). Giữ hai biến, baseline 022, B3 và test đóng.

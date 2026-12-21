@@ -1,0 +1,32 @@
+{
+  "kernel": 153855511,
+  "version": 2,
+  "code": "5b40789",
+  "script": "28310007e4a9ddb0e76a598af5803d9cc38561ebef585eccb357fcaa7a2f9349",
+  "files": {
+    "FULL_changes.csv": "867bd0fac38697dd6d5bf424550a690d3c9956d3e63546cfc2786921cff1135b",
+    "FULL_history.csv": "2dc19454c83095f708a1d6ff442a3909918b3d83ec6bb0c361027dcea6a359ae",
+    "FULL_metrics.csv": "946740ba9be455c9a001b577b03a240f70709784daa3e5287a850e851cf96fb7",
+    "FULL_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "FULL_stability.png": "ba4330eadfd147f9517d907af6a007b942493292ce70365b46a7bda76d564294",
+    "hyperparameters.json": "9bc499f246ddb47bffc16ab5dc9357fb9f9f40dd3615401c88cb7a1e32cf07bb",
+    "NEITHER_changes.csv": "37829e4aae184b498f38a7344c062cec9eb427a92d0d6bb7c410b4d995b82105",
+    "NEITHER_history.csv": "d3a6a1bfa7495a14a70575730297a95e38e2579d41d0b1b95cdcd493c721c5d2",
+    "NEITHER_metrics.csv": "cf179ef3c803ce51bb76d72c493d85a64268ef24418948850e10ac451f8fcb74",
+    "NEITHER_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "NEITHER_stability.png": "3b53b7e21041bed1dbd53d749d6e7a87895d7f2cf9c7ace06ca9d3ea6bd78026",
+    "NO_DEPTH_changes.csv": "c7f2ccd15dbbdc82354722b83cd7d91c7714edf3db7bde7db8d0fd823ef56fa6",
+    "NO_DEPTH_history.csv": "7c061ee714acb064132b9b0d12c5475a70b4bee3c607e698bb6901e8369526ed",
+    "NO_DEPTH_metrics.csv": "82b54731dcac5d61d2baf82c626e49d87dbfa16c09af50f40204a4b59a798ec1",
+    "NO_DEPTH_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "NO_DEPTH_stability.png": "83ee05c58cfe21fc0367c2a9c35c10fe14d6e465ae81f425a438dd129318825a",
+    "NO_LEN_changes.csv": "85e72d1ab1fbff647ec622ff90ac5761498250443a081394d48e69417fe8aa9e",
+    "NO_LEN_history.csv": "d7266cef1318a45cf0ccaea53d8ce9f39caf5413e4ee938fc13fa3257f177195",
+    "NO_LEN_metrics.csv": "684aca4d758afc2c34ab408c8c494093ba91808d7dc39085ae6e02c06c33d533",
+    "NO_LEN_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "NO_LEN_stability.png": "e497bf2cf7f58f2e299827ad3b8da397de901a2a58558289c5c15b846781faad",
+    "kaggle-log.json": "be0ff3f5cef2f74430fb204f030ab938781c8a8e3af680ee14fe467a71de234a",
+    "replay.csv": "1fd3155887570546a90f03b26bd67d4996d5c3191fef0921091405bd6f5ae1f4",
+    "slices.csv": "57bc8d598d3abf88d6a2cd41a1b01f719c4d99c0dab64e9ba8cdf9615a04cbeb"
+  }
+}
