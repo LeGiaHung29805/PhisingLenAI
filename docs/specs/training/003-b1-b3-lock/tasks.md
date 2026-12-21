@@ -142,3 +142,10 @@
 - [ ] K05 Xác nhận mới đạt recall ≥90%, FPR <2% theo V05.
 
 [Bằng chứng 028](../../../../reports/kaggle-028.md) · [Chia nhóm](../../../../reports/kaggle-028/splits.csv) · [Kết quả](../../../../reports/kaggle-028/metrics.csv). AVG 85,87% recall và 1,85% FPR, 0/5 fold đạt cả hai. Giữ 022, B3 và test đóng.
+
+## Lượt 029 · Chẩn đoán FN
+
+- [ ] D2901 Tái lập 028 trên Kaggle và kiểm B3.
+- [ ] D2902 Phân nhóm FN, độ phủ, khoảng ngưỡng và bất đồng.
+- [ ] D2903 Đối chiếu ngân sách, báo cáo và bàn giao.
+- [ ] D2904 Đạt recall ≥90%, FPR <2% trên xác nhận mới theo V05.

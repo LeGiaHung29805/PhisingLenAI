@@ -124,3 +124,7 @@ Cần ≥819 TP và ≤61 FP trên 4.000 validation để đạt recall ≥90% v
 Theo [bàn giao](../../../next_turn/2026-12-21-027-b1-fusion.md) và [bài học 027](../../../rut_kinh_nghiem/2026-12-21-027-b1-fusion.md), AVG tăng 8 TP và 1 FP validation nhưng mất 2 TP và thêm 1 FP pilot. So hai quy trình đã cố định, [022](baseline-b1.json) và AVG 027. Mỗi mẫu train phải được chấm đúng một lần ngoài fold cho từng quy trình và từng ngân sách. Nhóm được chấm không tham gia học đặc trưng, mô hình, calibration hay chọn ngưỡng của fold đó.
 
 Báo riêng đạt mục tiêu recall ≥90% và FPR <2% trên tổng ngoài fold và số fold đạt đồng thời. Đánh giá lợi thế AVG bằng chênh lệch ghép cặp theo nhóm. Không chọn lại cấu hình bằng kết quả này. Đây là kiểm tra nội bộ trên train đã dùng nghiên cứu. Giữ 022, B3 016, chuẩn hóa 020, test và nhãn confirmation đóng. Chưa thay thế xác nhận mới V05.
+
+## SC-029 · Phase 5 · Chẩn đoán phishing bị bỏ sót ngoài fold
+
+Theo [bàn giao](../../../next_turn/2026-12-21-028-b1-stability.md) và [bài học 028](../../../rut_kinh_nghiem/2026-12-21-028-b1-stability.md), kiểm tra nguyên nhân có thể quan sát trong B1. Phân biệt thiếu tín hiệu URL, thành phần bất đồng và điểm sát ngưỡng. Đo cả số lỗi lẫn tỷ lệ theo mẫu số từng nhóm. Không suy ra nhãn sai hay quan hệ nhân quả từ tương quan. Giữ [022](baseline-b1.json), B3, test và nhãn confirmation đóng. Mục tiêu ≥90% recall, FPR <2%, không điều chỉnh bằng nhãn ngoài fold.
