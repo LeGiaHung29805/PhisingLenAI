@@ -152,3 +152,7 @@ Theo [bàn giao](../../../next_turn/2026-12-21-033-b1-protocol-errors.md) và [b
 ## SC-035 · Phase 5 · Độ phủ dữ liệu
 
 Theo [bàn giao](../../../next_turn/2026-12-21-034-b1-svm-https.md) và [bài học 034](../../../rut_kinh_nghiem/2026-12-21-034-b1-svm-https.md), kiểm tra độ phủ theo lớp của dữ liệu fit và sai số ngoài fold, ưu tiên âm HTTP gốc và dương HTTPS ngoài gốc. Recall ≥90%, FPR <2% là mục tiêu nghiên cứu. Không ép B1 đạt mốc bằng cách học đặc điểm nguồn, chỉnh ngưỡng theo held hoặc mở test. Giữ [baseline 022](baseline-b1.json), B3, chuẩn hóa 020, FULL x3 và nhãn confirmation đóng. Phân biệt nguồn bổ sung train và xác nhận mới V05.
+
+## SC-036 · Phase 5 · Thiên lệch dữ liệu và nguồn
+
+Theo [bàn giao](../../../next_turn/2026-12-21-035-b1-coverage.md) và [bài học 035](../../../rut_kinh_nghiem/2026-12-21-035-b1-coverage.md), kiểm tra phân bố nhãn, dấu hiệu nhận biết đợt lấy mẫu và lỗi ngoài fold. Một nguồn PhreshPhish, hai đợt pilot và fresh theo chỉ mục có sẵn. Không suy nguồn từ nhãn hoặc coi các đợt là hai nhà cung cấp độc lập. Mục tiêu recall ≥90%, FPR <2% không biện minh việc chỉnh theo held. Giữ [022](baseline-b1.json), B3, FULL x3, 020, test và nhãn confirmation đóng. Không thay V05.

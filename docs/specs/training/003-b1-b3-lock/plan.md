@@ -167,3 +167,10 @@
 2. Chia trước 32 ô giao thức × path (1, 2–10, 11–30, >30) × query có/không × subdomain có/không, kể cả ô trống. Đếm hàng và nhóm miền riêng từng lớp ở fit và held. Ghi TP, FP, FN, TN, nhóm lỗi. Phân loại theo số nhóm fit ít hơn giữa hai lớp (0, 1–9, 10–49, ≥50), thêm đối chiếu theo độ phủ riêng mỗi lớp. Đây là dải mô tả, chưa phải tiêu chuẩn đủ dữ liệu.
 3. Đo từng biến số trong 28 biến (nhị phân 0/1, còn lại dùng tứ phân vị fit và tách giá trị ngoài miền fit). Đo tỷ lệ số lần xuất hiện n-gram còn lại sau lọc min_df ở từng kênh theo các dải trống, <50%, 50–<90%, ≥90%. Không dùng thông tin held để xây từ điển hoặc biên phân vị.
 4. Chỉ cộng số đếm held trong cùng một phân hoạch. Báo khoảng fit theo fold, không gộp tứ phân vị khác biên thành cùng giá trị. Không suy diễn nhân quả. Lưu CSV, log, tham số, SHA, hai nhật ký và kiến nghị kiểm chứng trên nguồn độc lập.
+
+## Lượt 036 · Đăng ký trước khi chạy
+
+1. Kaggle riêng tư CPU offline, seed 42. Tái lập FULL 035 trên 5 fold, kiểm SHA 011 và 024, 20 phần chia, 5 hash x3, calibration, ngưỡng, replay 022 và B3. Chỉ dùng train cho phân tích AVG primary.
+2. Dùng pilot ≥0 trong split011 để phân biệt đợt pilot và fresh. So số nhóm, tỷ lệ dương, TP/FP/TN/FN, giao thức × gốc, query, subdomain và risky_tld. Đo tỷ lệ từng feature theo đợt trong từng lớp. Không gán feed hay shard cho từng hàng nếu thiếu khóa.
+3. Đo khả năng đoán pilot từ 28 biến số, riêng từng nhãn bằng ExtraTrees 100 cây, min_samples_leaf=5, class_weight=balanced, random_state=42. Chỉ fit trên phần fit nội bộ, tính ROC AUC trên held và báo theo fold. So AUC từng biến thô với pilot là 1. Không dùng điểm này trong B1. Đo liên hệ đơn biến với nhãn ở cả hai đợt.
+4. Kiểm nhãn gốc 024 theo nhóm và dấu vân tay đặc trưng. Đếm lặp, trộn nhãn và giao giữa nhóm theo biểu diễn số, n-gram và kết hợp. Phân biệt trùng biểu diễn với trùng URL. Chỉ xuất thống kê, không thay nhãn, chọn feature hoặc tối ưu ngưỡng. Ghi giới hạn và nguồn cần bổ sung tách khỏi xác nhận Việt Nam.
