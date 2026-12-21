@@ -125,8 +125,10 @@
 
 ## Lượt 027 · Kết hợp ba thành phần
 
-- [ ] J01 Kiểm khóa và phát lại 022, 026.
-- [ ] J02 Đếm bất đồng ngoài fold, TP cứu và FP mới.
-- [ ] J03 Fit bốn lớp kết hợp, kiểm suy luận, khóa ứng viên và kiểm B3.
-- [ ] J04 Đo ngoài nguồn, đối chiếu log và bàn giao.
+- [x] J01 Kiểm khóa và phát lại 022, 026.
+- [x] J02 Đếm bất đồng ngoài fold, TP cứu và FP mới.
+- [x] J03 Fit bốn lớp kết hợp, kiểm suy luận, khóa ứng viên và kiểm B3.
+- [x] J04 Đo ngoài nguồn, đối chiếu log và bàn giao.
 - [ ] J05 Xác nhận mới đạt recall ≥90% và FPR <2% theo V05.
+
+[Bằng chứng 027](../../../../reports/kaggle-027.md) · [Bất đồng](../../../../reports/kaggle-027/folds.csv) · [Kết quả](../../../../reports/kaggle-027/metrics.csv). AVG đạt 810/61, thiếu 9 TP. Giữ 022, B3 và test đóng.

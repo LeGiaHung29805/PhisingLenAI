@@ -1,0 +1,17 @@
+{
+  "kernel": 153741610,
+  "version": 1,
+  "code": "0668749",
+  "script": "5da2bd7dcabfbad66f12a2748789fd71b9cb4105584b7c1051e3fb65e0b3b291",
+  "files": {
+    "budgets.csv": "7d47b325057b75b47c0e0a70d1f313ab38edec946787f17a7077f55313674838",
+    "comparison.png": "744931ba913d9d3e55eb83f933bfdaf9c9adc3d4f91d77bf61854a09d5e4e31a",
+    "errors.csv": "4eaa1a0f6a5b45b8e347f78158f2af1305edd19021e67d8522f206da3bc05bb1",
+    "folds.csv": "d134a2398dec8e45bba37f1e0b103bc90ae5c296cf00de579b193ff44294dc3e",
+    "history.csv": "e179ca3404e09a4b3ec99987ec3fda232de90febef9a44f8a9d301a794dac6bf",
+    "hyperparameters.json": "7a26d22140ba2e939698ed52df82616ce2f9a9bf2ac2f64d5f9b859a7b62d918",
+    "kaggle-log.json": "3f537241a816db356381ef91dde1f3ee09f126b4eefbe02834bb1dc0ece631cd",
+    "metrics.csv": "2394c6c52f56b53e88685256f073a046400a5e634b4440d8220793077439caf6",
+    "strata.csv": "dafe5c97b5377bb7512edb6f1b48f60c115220b14d8f8fa7b1487a309577cc41"
+  }
+}
