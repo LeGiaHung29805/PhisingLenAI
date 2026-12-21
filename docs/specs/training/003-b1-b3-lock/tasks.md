@@ -112,3 +112,11 @@
 - [ ] N05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới đủ điều kiện V05.
 
 [Bằng chứng 025](../../../../reports/kaggle-025.md) · [Fold](../../../../reports/kaggle-025/folds.csv) · [Kết quả](../../../../reports/kaggle-025/metrics.csv). LS 801/59, LT 799/60. Giữ 022, B3 và test đóng.
+
+## Lượt 026 · Tách hostname và path
+
+- [ ] U01 Dựng lại URL, kiểm hash và ánh xạ tách kênh.
+- [ ] U02 So ba fold và nhóm hostname, kiểm nhất quán suy luận.
+- [ ] U03 Fit trên Kaggle, kiểm ExtraTrees và B3, khóa ứng viên.
+- [ ] U04 Báo cáo đánh giá sau khóa, bằng chứng và hai nhật ký.
+- [ ] U05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới theo V05.

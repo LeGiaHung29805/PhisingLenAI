@@ -106,3 +106,9 @@ Cho phép thử nghiệm riêng B1 với cột dẫn xuất từ 28 biến A và
 Theo [bàn giao 024](../../../next_turn/2026-12-21-024-b1-features.md) và [bài học 024](../../../rut_kinh_nghiem/2026-12-21-024-b1-features.md), L dùng chung tăng 4 TP validation nhưng mất 8 TP pilot, 7 TP RMIT và 4.055 TP PhiUSIIL. Thử L chỉ trên LinearSVC (LS) và chỉ trên ExtraTrees (LT). Mỗi cấu hình giữ đầu vào và dự đoán của thành phần còn lại như 022. Giữ nguyên TF-IDF ký tự, chuẩn hóa 020, [baseline 022](baseline-b1.json), B3 016. Không mở test hay nhãn confirmation.
 
 Mục tiêu recall ≥ 90%, FPR < 2% tương ứng ≥ 819/910 TP và ≤ 61/3.090 FP validation. Báo cả hai cấu hình, độ ổn định ngoài fold và thay đổi so 022. Chỉ đo ngoài nguồn cho ứng viên đã khóa. Tách kết quả phát triển với nghiệm thu V05, không chỉnh ngưỡng theo nguồn ngoài.
+
+## SC-026 · Phase 5 · Tách hostname và path cho LinearSVC
+
+Theo [bàn giao](../../../next_turn/2026-12-21-025-b1-ngram.md) và [bài học 025](../../../rut_kinh_nghiem/2026-12-21-025-b1-ngram.md), không thêm thống kê L. Kiểm giả thuyết n-gram giống nhau có giá trị khác nhau trong hostname và path. Chỉ đổi đầu vào văn bản của LinearSVC. Giữ [022](baseline-b1.json), chuẩn hóa 020, 28 biến số, ExtraTrees 400 cây đã fit từ 022, B3 016 và nhãn confirmation cùng test đóng.
+
+Điều kiện phát triển là recall ≥ 90% và FPR < 2% (≥819 TP và ≤61 FP trên validation). Không dùng nguồn ngoài để chọn mô hình hay ngưỡng. Xác nhận mới V05 vẫn cần riêng trước khi tích hợp.
