@@ -105,8 +105,10 @@
 
 ## Lượt 025 · N-gram riêng từng thành phần
 
-- [ ] N01 Phát lại 022 và so ngoài fold theo nhóm, độ dài host.
-- [ ] N02 Kiểm định tuyến biến của LS, LT và tính nhất quán suy luận.
-- [ ] N03 Fit, so ngân sách FP, khóa ứng viên và kiểm B3 trên Kaggle.
-- [ ] N04 Đo ngoài nguồn, báo cáo và cập nhật hai nhật ký.
+- [x] N01 Phát lại 022 và so ngoài fold theo nhóm, độ dài host.
+- [x] N02 Kiểm định tuyến biến của LS, LT và tính nhất quán suy luận.
+- [x] N03 Fit, so ngân sách FP, khóa ứng viên và kiểm B3 trên Kaggle.
+- [x] N04 Đo ngoài nguồn, báo cáo và cập nhật hai nhật ký.
 - [ ] N05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới đủ điều kiện V05.
+
+[Bằng chứng 025](../../../../reports/kaggle-025.md) · [Fold](../../../../reports/kaggle-025/folds.csv) · [Kết quả](../../../../reports/kaggle-025/metrics.csv). LS 801/59, LT 799/60. Giữ 022, B3 và test đóng.
