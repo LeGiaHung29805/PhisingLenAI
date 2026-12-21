@@ -118,3 +118,9 @@ Theo [bàn giao](../../../next_turn/2026-12-21-025-b1-ngram.md) và [bài học 
 Theo [bàn giao](../../../next_turn/2026-12-21-026-b1-host-path.md) và [bài học 026](../../../rut_kinh_nghiem/2026-12-21-026-b1-host-path.md), P cứu 326 dương và mất 397 dương ngoài fold với quy tắc báo nếu một thành phần vượt ngưỡng. Kiểm xem tín hiệu riêng của P có giúp phân biệt các mẫu [022](baseline-b1.json) bỏ sót với âm dễ báo nhầm. Chỉ học lớp kết hợp trên calibration. Giữ SVM 022, SVM P 026, ExtraTrees 022, chuẩn hóa 020, B3 016, test và nhãn confirmation đóng.
 
 Cần ≥819 TP và ≤61 FP trên 4.000 validation để đạt recall ≥90% và FPR <2%. Đối chiếu số đếm chưa làm tròn. Không thay 022, không dùng nguồn ngoài để chọn, không coi dữ liệu đã dùng là xác nhận mới V05.
+
+## SC-028 · Phase 5 · Kiểm độ ổn định của AVG ngoài fold
+
+Theo [bàn giao](../../../next_turn/2026-12-21-027-b1-fusion.md) và [bài học 027](../../../rut_kinh_nghiem/2026-12-21-027-b1-fusion.md), AVG tăng 8 TP và 1 FP validation nhưng mất 2 TP và thêm 1 FP pilot. So hai quy trình đã cố định, [022](baseline-b1.json) và AVG 027. Mỗi mẫu train phải được chấm đúng một lần ngoài fold cho từng quy trình và từng ngân sách. Nhóm được chấm không tham gia học đặc trưng, mô hình, calibration hay chọn ngưỡng của fold đó.
+
+Báo riêng đạt mục tiêu recall ≥90% và FPR <2% trên tổng ngoài fold và số fold đạt đồng thời. Đánh giá lợi thế AVG bằng chênh lệch ghép cặp theo nhóm. Không chọn lại cấu hình bằng kết quả này. Đây là kiểm tra nội bộ trên train đã dùng nghiên cứu. Giữ 022, B3 016, chuẩn hóa 020, test và nhãn confirmation đóng. Chưa thay thế xác nhận mới V05.

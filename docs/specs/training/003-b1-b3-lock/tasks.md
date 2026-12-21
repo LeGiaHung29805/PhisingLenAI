@@ -132,3 +132,11 @@
 - [ ] J05 Xác nhận mới đạt recall ≥90% và FPR <2% theo V05.
 
 [Bằng chứng 027](../../../../reports/kaggle-027.md) · [Bất đồng](../../../../reports/kaggle-027/folds.csv) · [Kết quả](../../../../reports/kaggle-027/metrics.csv). AVG đạt 810/61, thiếu 9 TP. Giữ 022, B3 và test đóng.
+
+## Lượt 028 · Độ ổn định ngoài fold
+
+- [ ] K01 Kiểm hash và phát lại 022, AVG và B3.
+- [ ] K02 Chứng minh tách nhóm và bao phủ ngoài fold.
+- [ ] K03 Fit lại cả calibration, khóa ngưỡng trước chấm và kiểm hai ngân sách.
+- [ ] K04 Đối chiếu ghép cặp, log, kết quả và bàn giao.
+- [ ] K05 Xác nhận mới đạt recall ≥90%, FPR <2% theo V05.
