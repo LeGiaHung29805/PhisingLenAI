@@ -95,8 +95,10 @@
 
 ## Lượt 024 · Nhãn và đặc trưng B1
 
-- [ ] A01 Tái tạo mẫu khó, kiểm nhãn nguồn và mâu thuẫn biểu diễn.
-- [ ] A02 Kiểm đặc trưng S, L, SL nhất quán khi fit và suy luận.
-- [ ] A03 Fit trên Kaggle, khóa ứng viên và kiểm bất biến B3.
-- [ ] A04 So 022, đo ngoài nguồn và bàn giao.
+- [x] A01 Tái tạo mẫu khó, kiểm nhãn nguồn và mâu thuẫn biểu diễn.
+- [x] A02 Kiểm đặc trưng S, L, SL nhất quán khi fit và suy luận.
+- [x] A03 Fit trên Kaggle, khóa ứng viên và kiểm bất biến B3.
+- [x] A04 So 022, đo ngoài nguồn và bàn giao.
 - [ ] A05 Xác nhận mới đạt recall ≥ 90%, FPR < 2% theo V05.
+
+[Bằng chứng 024](../../../../reports/kaggle-024.md) · [Nhãn](../../../../reports/kaggle-024/label_audit.csv) · [Kết quả](../../../../reports/kaggle-024/metrics.csv). L đạt 806/60 validation, thiếu 13 TP. Giữ 022, B3 và test đóng.

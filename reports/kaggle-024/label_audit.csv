@@ -1,0 +1,4 @@
+subset,n,groups,missing,conflicting,mismatch,unique_match,multiple_same,group_mixed_rows,group_mixed_keys,numeric_mixed_rows,numeric_mixed_keys,lexical_mixed_rows,lexical_mixed_keys,full_mixed_rows,full_mixed_keys
+hard,2762,2225,0,0,0,2761,1,46,34,354,294,0,0,0,0
+positive,22707,17260,0,0,0,22696,11,110,53,1166,782,1,1,0,0
+negative,67120,55001,0,0,0,67120,0,83,53,1674,782,1,1,0,0
