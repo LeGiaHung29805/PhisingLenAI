@@ -58,3 +58,7 @@ Tách riêng nguồn ứng viên. Để lặp lại kiểm kê, dùng commit và
 ## Sàng lọc Kaggle 037
 
 [Kiểm kê 037](../reports/kaggle-037.md) tách [6 nguồn phát triển](../reports/kaggle-037/development.csv) và [3 nguồn dự phòng](../reports/kaggle-037/reserve.csv) trước khi phân tích. Tất cả chưa được duyệt. Không ghép nguồn dương với danh sách xếp hạng miền để tạo tập xác nhận Việt Nam. Kiểm tra quyền, nguồn, nhãn, thời gian và giao nhóm trước khi nhập dữ liệu.
+
+## Tương thích 038
+
+[Kiểm toán ba nguồn](../reports/kaggle-038.md) · [Ma trận từng biến](../reports/kaggle-038/compatibility.csv). API Zenodo 1.1.0 và 1.6.0 đều hạn chế truy cập khi kiểm ngày 22/12/2026. Không dùng pages.csv.xz khi chưa được cấp quyền. PhishVN 005 là gói trung hòa giao thức. Chưa nhập vào B1 022 hay B3. Ưu tiên kiểm hostname và trùng nhóm trước khi kết hợp.

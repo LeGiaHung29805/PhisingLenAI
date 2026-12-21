@@ -229,8 +229,10 @@
 
 ## Lượt 038 · Kiểm toán tính tương thích
 
-- [ ] F3801 Kiểm kê phiên bản, metadata và quyền truy cập ba nguồn.
-- [ ] F3802 Kiểm nghiệm các gói phát triển truy cập được trên Kaggle.
-- [ ] F3803 Lập bảng từng feature, phân loại khả năng ghép và cập nhật nhật ký.
+- [x] F3801 Kiểm kê phiên bản, metadata và quyền truy cập ba nguồn.
+- [x] F3802 Kiểm nghiệm các gói phát triển truy cập được trên Kaggle.
+- [x] F3803 Lập bảng từng feature, phân loại khả năng ghép và cập nhật nhật ký.
 - [ ] F3804 Xác minh trực tiếp hàng và giao nhóm Content Study khi có quyền.
 - [ ] F3805 Kiểm trùng toàn phạm vi và tương thích trước khi ghép thực tế.
+
+[Bằng chứng 038](../../../../reports/kaggle-038.md) · [Ma trận](../../../../reports/kaggle-038/compatibility.csv). Chưa có quyền đọc hàng Content Study, chưa đủ khóa ghép toàn nguồn.

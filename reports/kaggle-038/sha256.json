@@ -1,0 +1,27 @@
+{
+  "kernel": 153885229,
+  "runs": [
+    {
+      "version": 1,
+      "code": "df5a46d",
+      "script": "bef7bb4c6a9405613666eefb427dba4637ad13ff9b006cc7606e9975e694c371"
+    },
+    {
+      "version": 2,
+      "code": "41006cd",
+      "script": "b8cc902e140e8d3df949096fbfee541abf875cc94fb75630a606f4300952924e"
+    }
+  ],
+  "script_lf": "858b77182503d161b369edbee6709e4799f60c2ecef10420681278cbc0943f8f",
+  "files": {
+    "audit.json": "daa4a64cada8cde59f8282069d57cf08f9de8fabf907a9b727330aa38cbda8a2",
+    "compatibility.csv": "fd732b07951710f7784f1af9f72f1e03515f1056919486f2cb271c831e03c4bb",
+    "content.json": "1da9bc70f6dbc88b9ef970d50d859da2774e1000e6a8b6549a5ddf8cd5f44b3a",
+    "content_crosswalk.csv": "6ffaab186c6a4b54320f49bf95eab7f01b4aab4c036c976b382f5c7c767ac366",
+    "log-v1.json": "a8547d93543ef53b7011bac2baa1c7175b1cc858d59f3f7323fa651ca45fb698",
+    "log-v2.json": "373686df078b5ac2ac7704b2aee994861f5735f2457a0df1bc666560868d4f6f",
+    "profiles.csv": "d9bf75455d4026e3522d6cf6e786b87815b1f6d49e46eb9314442a792251decd",
+    "splits.csv": "744afea6028b2eeec3bab6f054b2ee14663b888ddf2d242440f05389b86700ee",
+    "train_slices.csv": "75b50d5801984dfa9d5d785f7e2402d2c872230f6ee410ce37d8fd070303da43"
+  }
+}

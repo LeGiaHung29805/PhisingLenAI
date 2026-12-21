@@ -1,0 +1,66 @@
+project_index_0,feature,group,PhreshPhish,PhishVN_v4_index_0,PhishVN_v4,Content_Study_metadata_only,decision
+0,url_length,A,B1 020 và pilot,0,Phụ thuộc giao thức và path rỗng,Gần nghĩa: url_len,Tính lại trên biểu diễn chung hoặc loại
+1,hostname_length,A,B1 020 và pilot,1,Cùng công thức,Gần nghĩa: url_len,Ứng viên chung sau kiểm nhóm và lệch nguồn
+2,etld1_length,A,B1 020 và pilot,2,Cùng công thức,Gần nghĩa: dom_len,Ứng viên chung sau kiểm nhóm và lệch nguồn
+3,path_length,A,B1 020 và pilot,3,Path rỗng khác chuẩn 020,Gần nghĩa: path_len,Tính lại sau quy tắc path chung
+4,query_length,A,B1 020 và pilot,4,Cùng công thức,Gần nghĩa: query_len,Ứng viên chung sau kiểm nhóm và lệch nguồn
+5,path_depth,A,B1 020 và pilot,5,Path rỗng khác chuẩn 020,Gần nghĩa: slash_cnt,Tính lại sau quy tắc path chung
+6,subdomain_count,A,B1 020 và pilot,6,Cùng công thức,Gần nghĩa: subdom_cnt,Ứng viên chung sau kiểm nhóm và lệch nguồn
+7,query_param_count,A,B1 020 và pilot,7,Cùng công thức,Gần nghĩa: eq_cnt,Ứng viên chung sau kiểm nhóm và lệch nguồn
+8,dot_count,A,B1 020 và pilot,8,Cùng công thức,Gần nghĩa: dot_cnt,Ứng viên chung sau kiểm nhóm và lệch nguồn
+9,hyphen_count_domain,A,B1 020 và pilot,9,Cùng công thức,Gần nghĩa: dash_cnt,Ứng viên chung sau kiểm nhóm và lệch nguồn
+10,at_symbol_present,A,B1 020 và pilot,10,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+11,double_slash_in_path,A,B1 020 và pilot,11,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+12,underscore_count,A,B1 020 và pilot,12,Cùng công thức,Gần nghĩa: under_cnt,Ứng viên chung sau kiểm nhóm và lệch nguồn
+13,percent_encoded_count,A,B1 020 và pilot,13,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+14,digit_count_domain,A,B1 020 và pilot,14,Cùng công thức,Gần nghĩa: digit_cnt,Ứng viên chung sau kiểm nhóm và lệch nguồn
+15,digit_ratio_url,A,B1 020 và pilot,15,Phụ thuộc giao thức và path rỗng,Gần nghĩa: digit_ratio,Tính lại trên biểu diễn chung hoặc loại
+16,uppercase_ratio_url,A,B1 020 và pilot,16,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+17,shannon_entropy_url,A,B1 020 và pilot,17,Phụ thuộc giao thức và path rỗng,Gần nghĩa: entropy,Tính lại trên biểu diễn chung hoặc loại
+18,shannon_entropy_domain,A,B1 020 và pilot,18,Cùng công thức,Gần nghĩa: entropy,Ứng viên chung sau kiểm nhóm và lệch nguồn
+19,has_raw_ip_host,A,B1 020 và pilot,19,Cùng công thức,Gần nghĩa: is_ip,Ứng viên chung sau kiểm nhóm và lệch nguồn
+20,is_punycode_xn,A,B1 020 và pilot,20,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+21,is_https,A,B1 020 và pilot,,Không có giao thức đáng tin cậy,Chưa có ánh xạ,Loại ở cả hai trong thử nghiệm chung
+22,non_standard_port,A,B1 020 và pilot,21,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+23,is_url_shortener,A,B1 020 và pilot,22,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+24,is_free_hosting_platform,A,B1 020 và pilot,23,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+25,is_suspicious_tld,A,B1 020 và pilot,24,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+26,sensitive_kw_count_url,A,B1 020 và pilot,25,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+27,min_brand_levenshtein,A,B1 020 và pilot,26,Cùng công thức,Chưa có ánh xạ,Ứng viên chung sau kiểm nhóm và lệch nguồn
+28,html_byte_size,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+29,dom_tag_total_count,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+30,form_count,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+31,post_form_count,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+32,password_input_count,B,Pilot đủ 62 biến,,Thiếu HTML,Gần nghĩa: js_password_fields,Chỉ PhreshPhish có đủ đầu vào B3
+33,otp_pin_input_count,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+34,hidden_input_count,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+35,has_cross_domain_form_action,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+36,external_link_ratio,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+37,external_script_ratio,B,Pilot đủ 62 biến,,Thiếu HTML,Gần nghĩa: js_n_external,Chỉ PhreshPhish có đủ đầu vào B3
+38,external_img_ratio,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+39,null_anchor_ratio,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+40,iframe_count,B,Pilot đủ 62 biến,,Thiếu HTML,Gần nghĩa: js_has_iframe,Chỉ PhreshPhish có đủ đầu vào B3
+41,hidden_iframe_count,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+42,has_meta_refresh,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+43,has_inline_js_redirect,B,Pilot đủ 62 biến,,Thiếu HTML,Gần nghĩa: js_api_locationhref,Chỉ PhreshPhish có đủ đầu vào B3
+44,missing_title_tag,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+45,missing_favicon_link,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+46,missing_contact_policy_links,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+47,right_click_or_copy_disabled,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+48,urgency_kw_density_html,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+49,visible_text_to_html_ratio,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+50,base64_embedded_asset_count,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+51,dom_completeness_score,B,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+52,title_brand_matches_etld1,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+53,h1_brand_matches_etld1,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+54,logo_alt_matches_etld1,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+55,copyright_brand_matches_etld1,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+56,form_action_matches_host_etld1,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+57,favicon_domain_matches_etld1,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+58,claimed_bank_on_suspicious_tld,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+59,claimed_gov_not_gov_vn,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+60,brand_mentioned_in_subdomain_only,C,Pilot đủ 62 biến,,"Không có trong gói, có thể tính từ host",Chưa có ánh xạ,"Kiểm công thức riêng, không đủ cho B3"
+61,brand_claim_conflict_score,C,Pilot đủ 62 biến,,Thiếu HTML,Chưa có ánh xạ,Chỉ PhreshPhish có đủ đầu vào B3
+,host_space_path_2_5,lexical,022,,006 trước 020,Chưa xác minh URL gốc,Tái trích xuất path gốc đồng nhất
+,host_2_5,lexical,026,,Chưa tách,Chưa xác minh URL gốc,Tái trích xuất từ host
+,path_2_5,lexical,026,,Chưa tách,Chưa xác minh URL gốc,"Tái trích xuất, kiểm tỷ lệ trống"
