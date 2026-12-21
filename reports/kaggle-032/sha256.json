@@ -1,0 +1,22 @@
+{
+  "kernel": 153862637,
+  "version": 1,
+  "code": "87db419",
+  "script": "c6492e8b30a59a52a56f8887c978866f586666c067fbddacc505259c65944cef",
+  "files": {
+    "FULL_changes.csv": "867bd0fac38697dd6d5bf424550a690d3c9956d3e63546cfc2786921cff1135b",
+    "FULL_history.csv": "4948cafa1816fe61df0570c0634dec934e2e64966da08b9a3810f2f629d1fca0",
+    "FULL_metrics.csv": "1e32e6f6ac60e18e7c4526e174b646855cb2aaf4175d7e6e34de40fb7836d45c",
+    "FULL_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "FULL_stability.png": "ba4330eadfd147f9517d907af6a007b942493292ce70365b46a7bda76d564294",
+    "hyperparameters.json": "365af656b08679b4d06499b21d047464243214f38d55871479fe7d08316ffd44",
+    "kaggle-log.json": "ed0e2851813d26490b63bafa029df492da3e52b2730a880aee9a2abd0c83da6a",
+    "replay.csv": "1fd3155887570546a90f03b26bd67d4996d5c3191fef0921091405bd6f5ae1f4",
+    "slices.csv": "55a761a02a4081c21bf2a00f07d829a925d1c8c3565ec498518378569c747504",
+    "UNIFORM_changes.csv": "b07889827538846562b228245931ecff676d150e894292496bae2709fb16eb7d",
+    "UNIFORM_history.csv": "00f7ef64734a122f993e98fab58c00f4410d604aed22aa132d846777005df739",
+    "UNIFORM_metrics.csv": "5bc1313e8855e516e78f04982ebec0e466d8b508b9b62f088cf5279b88a8150e",
+    "UNIFORM_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "UNIFORM_stability.png": "4943d795b37a8ed625376141005f4aabe1bc78283873761fea156e32392d4d6b"
+  }
+}

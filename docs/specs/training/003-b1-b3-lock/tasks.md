@@ -173,7 +173,9 @@
 
 ## Lượt 032 · Trọng số ngoài gốc
 
-- [ ] F3201 Kiểm hash, replay, tái lập FULL và cách ly nhóm.
-- [ ] F3202 Train hai chính sách, lưu tham số, log, CSV, kiểm số đếm và CI.
-- [ ] F3203 Phân tích các lát, cập nhật báo cáo và hai nhật ký.
+- [x] F3201 Kiểm hash, replay, tái lập FULL và cách ly nhóm.
+- [x] F3202 Train hai chính sách, lưu tham số, log, CSV, kiểm số đếm và CI.
+- [x] F3203 Phân tích các lát, cập nhật báo cáo và hai nhật ký.
 - [ ] F3204 Đạt recall ≥90% với FPR <2% ngoài fold trên AVG.
+
+[Bằng chứng 032](../../../../reports/kaggle-032.md) · [CSV](../../../../reports/kaggle-032/pooled.csv). Giữ x3, 022 và B3. Chưa đạt F3204 và V05.
