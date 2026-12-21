@@ -75,8 +75,10 @@
 
 ## Lượt 022 · Ghép điểm B1
 
-- [ ] F01 Phát lại 021 và đếm bất đồng theo nhóm.
-- [ ] F02 Fit bảy cấu hình logistic trên calibration, so đối chứng ở hai trần FP.
-- [ ] F03 Khóa ứng viên, kiểm nạp lại, cặp URL và B3.
-- [ ] F04 Báo kết quả, giới hạn và bàn giao.
+[Bằng chứng 022](../../../../reports/kaggle-022.md) · Validation 802/910 TP và 60/3.090 FP. Chưa đủ 90%. F05 và V05 còn mở.
+
+- [x] F01 Phát lại 021 và đếm bất đồng theo nhóm.
+- [x] F02 Fit bảy cấu hình logistic trên calibration, so đối chứng ở hai trần FP.
+- [x] F03 Khóa ứng viên, kiểm nạp lại, cặp URL và B3.
+- [x] F04 Báo kết quả, giới hạn và bàn giao.
 - [ ] F05 Xác nhận mới đủ lớp đạt recall ≥ 90%, FPR < 2% theo SC-022 và V05.

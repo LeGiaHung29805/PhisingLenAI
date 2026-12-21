@@ -1,0 +1,13 @@
+source,signal,n,groups,positive,negative,fn021,https_fn021,recovered,lost,fp021,fp022,fn022
+train,both,17186,13505,17186,0,0,0,0,0,0,0,0
+train,svm,5521,4487,5521,0,3,3,1,0,0,0,2
+train,trees,547,538,0,547,0,0,0,0,4,31,0
+train,neither,66573,54510,0,66573,0,0,0,0,0,0,0
+calibration,both,479,411,471,8,0,0,0,0,8,8,0
+calibration,svm,182,160,148,34,7,7,2,0,25,26,5
+calibration,trees,40,39,16,24,9,9,0,0,7,8,9
+calibration,neither,2299,1954,85,2214,79,78,0,1,1,1,80
+validation,both,586,501,574,12,0,0,0,0,12,12,0
+validation,svm,249,222,207,42,5,5,1,0,33,35,4
+validation,trees,68,67,26,42,9,9,2,0,9,11,7
+validation,neither,3097,2576,103,2994,97,97,1,1,0,2,97
