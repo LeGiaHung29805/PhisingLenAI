@@ -1,0 +1,18 @@
+{
+  "kernel": 153866175,
+  "version": 1,
+  "code": "34fe97c",
+  "script": "2ec9089e9d3e7dcf47170ec53d65f597a1809e83d2792ba668b13739101c479b",
+  "files": {
+    "diagnostics.csv": "a62dcb7c42f8e4beaae639ca976523ac16c91f96cc139d1e9e451c9f43c0d0bb",
+    "FULL_changes.csv": "867bd0fac38697dd6d5bf424550a690d3c9956d3e63546cfc2786921cff1135b",
+    "FULL_history.csv": "a0b89fc8072cd9cf28fee05009eabf9e7ac5d783e6a6f355918042c6d90c4103",
+    "FULL_metrics.csv": "8435afbe07493b094252834383fd9db7e4ce1c27faeb11ab32bec7080fa1390d",
+    "FULL_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "FULL_stability.png": "ba4330eadfd147f9517d907af6a007b942493292ce70365b46a7bda76d564294",
+    "hyperparameters.json": "fb8aacf26f4bf2d721ba50a9b9f91d6867f6a9a7dfecca4ee454df618f304b26",
+    "kaggle-log.json": "115b5bc12d73e9a43cc62445238234014fede75ee68276efd790330af8f75a1d",
+    "replay.csv": "1fd3155887570546a90f03b26bd67d4996d5c3191fef0921091405bd6f5ae1f4",
+    "slices.csv": "c113a5161f2d267d673dcbe5bea02f426c5c65c53953b7ccc8154e20079fa46a"
+  }
+}

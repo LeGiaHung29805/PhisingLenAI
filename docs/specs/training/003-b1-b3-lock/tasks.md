@@ -182,7 +182,9 @@
 
 ## Lượt 033 · Chẩn đoán theo giao thức
 
-- [ ] F3301 Tái lập FULL x3, 022, B3 và hai nhóm lỗi 032.
-- [ ] F3302 Đo độ phủ, tác động từng thành phần, kiểm số đếm.
-- [ ] F3303 Ghi CSV, bằng chứng và hai nhật ký.
+- [x] F3301 Tái lập FULL x3, 022, B3 và hai nhóm lỗi 032.
+- [x] F3302 Đo độ phủ, tác động từng thành phần, kiểm số đếm.
+- [x] F3303 Ghi CSV, bằng chứng và hai nhật ký.
 - [ ] F3304 AVG đạt recall ≥90% với FPR <2% ngoài fold.
+
+[Bằng chứng 033](../../../../reports/kaggle-033.md) · [CSV](../../../../reports/kaggle-033/diagnostic_summary.csv). Tái lập 032, chưa đạt F3304 và V05.
