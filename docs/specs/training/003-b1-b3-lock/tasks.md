@@ -72,3 +72,11 @@
 - [x] R03 Chọn trên validation, nạp lại, kiểm cặp và B3.
 - [x] R04 Đo ngoài nguồn, ghi chỉ số và bàn giao.
 - [ ] R05 Đạt recall ≥ 80%, FPR < 2% trên xác nhận mới theo V05.
+
+## Lượt 022 · Ghép điểm B1
+
+- [ ] F01 Phát lại 021 và đếm bất đồng theo nhóm.
+- [ ] F02 Fit bảy cấu hình logistic trên calibration, so đối chứng ở hai trần FP.
+- [ ] F03 Khóa ứng viên, kiểm nạp lại, cặp URL và B3.
+- [ ] F04 Báo kết quả, giới hạn và bàn giao.
+- [ ] F05 Xác nhận mới đủ lớp đạt recall ≥ 90%, FPR < 2% theo SC-022 và V05.

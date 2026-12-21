@@ -80,3 +80,9 @@ Bắt buộc kiểm biểu diễn cũ khớp trước thay thế, không thiếu
 Theo [bàn giao](../../../next_turn/2026-12-21-020-b1-root.md) và [bài học 020](../../../rut_kinh_nghiem/2026-12-21-020-b1-root.md), giữ nguyên encode và predict_b1 của 020, schema, split và B3 của 016. B1 020 bỏ sót 70/294 mẫu dương validation có path khác root. Kiểm tra liệu tăng trọng số dương cho nhóm này hoặc cho HTTPS có cải thiện recall ở cùng ngân sách FP. Đối chiếu với chỉ đổi ngưỡng 020.
 
 Mục tiêu trên mỗi tập đủ lớp là recall ≥ 80%, hướng tới ≥ 90%, FPR < 2% xét theo số đếm. Không đổi tiêu chí để đạt 90%. Chỉ chọn trên validation 011, không dùng pilot, PhiUSIIL, RMIT để chọn. Không mở test, nhãn confirmation hoặc nguồn Việt Nam để dành. Thiếu xác nhận mới đủ điều kiện thì không tự merge, không thay bản phục vụ.
+
+## SC-022 · Phase 5 · Tối ưu cách kết hợp B1
+
+Theo [bàn giao](../../../next_turn/2026-12-21-021-b1-recall.md) và [bài học 021](../../../rut_kinh_nghiem/2026-12-21-021-b1-recall.md), giữ nguyên LinearSVC và ExtraTrees của B 021, 28 cột A, n-gram, chuẩn hóa và predict_b1 020, B3 016. Chỉ train logistic kết hợp từ hai điểm liên tục, không bổ sung nguồn, nhãn hoặc đặc trưng URL. Phân tích riêng khi hai thành phần bất đồng và khi cùng bỏ sót.
+
+Mục tiêu lượt này là recall ≥ 90% và FPR < 2% theo số đếm trên từng tập đủ lớp. Validation cần ít nhất 819 TP trong 910 mẫu dương và tối đa 61 FP trong 3.090 mẫu âm. Không thay mục tiêu sau khi xem kết quả. Chỉ chọn trên validation. Giữ test, nhãn confirmation và nguồn Việt Nam dành riêng đóng. Không tự merge khi thiếu bằng chứng độc lập.
