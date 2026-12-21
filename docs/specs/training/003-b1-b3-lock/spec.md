@@ -140,3 +140,7 @@ Theo [bàn giao](../../../next_turn/2026-12-21-030-b1-feature-audit.md) và [bà
 ## SC-032 · Phase 5 · Trọng số phishing ngoài gốc
 
 Theo [bàn giao](../../../next_turn/2026-12-21-031-b1-path-ablation.md) và [bài học 031](../../../rut_kinh_nghiem/2026-12-21-031-b1-path-ablation.md), giữ đủ 28 biến, kể cả độ dài và độ sâu. Kiểm tra liệu x3 có cứu thêm phishing ngoài gốc với chi phí bỏ sót ở gốc hoặc tăng báo nhầm. So AVG chính và quy trình 022 đối chứng. Đo recall ≥90% và FPR <2% theo số đếm chưa làm tròn, từng fold và gộp. Không thay [baseline 022](baseline-b1.json), B3 hay chuẩn hóa 020. Đóng test và nhãn confirmation. OOF không thay V05.
+
+## SC-033 · Phase 5 · Sai số theo giao thức và path
+
+Theo [bàn giao](../../../next_turn/2026-12-21-032-b1-path-weights.md) và [bài học 032](../../../rut_kinh_nghiem/2026-12-21-032-b1-path-weights.md), tái lập 1.540 FN HTTPS ngoài gốc và 189 FP HTTP gốc của AVG x3. Phân biệt độ phủ dữ liệu, ảnh hưởng của giao thức lên từng thành phần và sai số còn lại. Mục tiêu recall ≥90% và FPR <2% theo số đếm ngoài fold. Không chỉnh theo nhãn held, không thay [022](baseline-b1.json), chuẩn hóa 020 hoặc B3. Giữ test và nhãn confirmation đóng, không thay V05.

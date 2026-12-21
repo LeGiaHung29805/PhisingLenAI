@@ -179,3 +179,10 @@
 - [ ] F3204 Đạt recall ≥90% với FPR <2% ngoài fold trên AVG.
 
 [Bằng chứng 032](../../../../reports/kaggle-032.md) · [CSV](../../../../reports/kaggle-032/pooled.csv). Giữ x3, 022 và B3. Chưa đạt F3204 và V05.
+
+## Lượt 033 · Chẩn đoán theo giao thức
+
+- [ ] F3301 Tái lập FULL x3, 022, B3 và hai nhóm lỗi 032.
+- [ ] F3302 Đo độ phủ, tác động từng thành phần, kiểm số đếm.
+- [ ] F3303 Ghi CSV, bằng chứng và hai nhật ký.
+- [ ] F3304 AVG đạt recall ≥90% với FPR <2% ngoài fold.

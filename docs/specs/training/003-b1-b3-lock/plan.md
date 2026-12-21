@@ -148,3 +148,9 @@
 1. Kaggle riêng tư CPU offline, seed 42. Phát lại artifact khóa, kiểm SHA, năm fold nhóm và 20 hash như 028. FULL tái lập 031 với trọng số B 021, UNIFORM mọi mẫu bằng 1.
 2. Với FULL, nhân 3 riêng nhãn dương có độ dài hoặc độ sâu path khác 1, chia trung bình trên fit. Ghi phân bố và hash mỗi fold. Chỉ thay sample_weight hai LinearSVC và ExtraTrees, giữ class_weight và mọi tham số khác. Học lại TF-IDF, scaler, mô hình, calibration và ngưỡng riêng trên phần nội bộ như 028. Không dùng nhãn held để chọn ngưỡng. Ngân sách chính <2%, phụ ≤1,8%.
 3. So UNIFORM trừ FULL, TP cứu/mất và FP thêm/bớt theo gốc, ngoài gốc, độ dài 2–10, 11–30, >30, query, subdomain và giao với HTTP/HTTPS. Báo log loss, độ ổn định theo fold, CI 95% bootstrap ghép cặp 2.000 lần theo nhóm. Không suy rộng lát ít mẫu hay thay đổi baseline theo OOF.
+
+## Lượt 033 · Đăng ký trước khi chạy
+
+1. Kaggle CPU riêng tư offline, seed 42. Học lại FULL x3 với 28 biến trên 5 fold nhóm, kiểm SHA, 20 phần chia, trọng số, calibration, hai ngân sách và replay như 032. Chỉ dùng ngưỡng primary đã khóa để phân tích AVG, giữ 022 làm đối chứng.
+2. Với HTTPS ngoài gốc và HTTP gốc, so tỷ lệ hai lớp ở fit và held, số nhóm có lỗi, nhóm nhiều lỗi nhất, tỷ lệ theo path 2–10, 11–30, >30, query, subdomain và độ dài host ≤12, 13–20, >20. Đếm lỗi trong khoảng 0,05 điểm xác suất quanh ngưỡng.
+3. Ghép cặp theo 030, thay giao thức và tính lại cả bốn biến phụ thuộc. Đưa lần lượt điểm SVM mới, điểm cây mới hoặc cả hai vào cùng tầng hiệu chuẩn. Đếm lỗi sửa, lỗi phát sinh và lỗi còn lại trên cả hai lớp từng fold. Kiểm thêm riêng cờ HTTPS để đo độ nhạy trực tiếp. Đây là phép thử mô hình, không chứng minh nguyên nhân thực địa hoặc cách triển khai. Chỉ xuất tổng hợp.
