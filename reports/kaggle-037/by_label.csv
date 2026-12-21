@@ -1,0 +1,13 @@
+owner,label,source,rows,valid,vn,http_root,query,risky,https_other
+pak3k8,benign_message,all,25,0,0,0,0,0,0
+pak3k8,benign_url,all,1000,0,0,0,0,0,0
+pak3k8,phishing_url,all,15648,15648,8,93,185,3,8436
+ltngphqu,unlabelled,all,12179,0,12179,0,0,0,0
+dhrubangtalukdar,0,tranco,24406,24406,65,0,0,95,0
+dhrubangtalukdar,1,openphish,300,300,2,34,31,9,159
+dhrubangtalukdar,1,urlhaus,24106,24106,3,126,372,186,4870
+victusadi,0,all,820,0,0,0,0,0,0
+victusadi,1,all,159244,159242,129,1252,15771,864,54881
+peyamowar,Benign,all,19400,19400,0,3816,1893,2,1
+peyamowar,Phishing,all,19400,19400,41,2691,5808,356,6484
+daddychillonkaggle,unlabelled,all,120461,120461,119861,0,0,0,120162

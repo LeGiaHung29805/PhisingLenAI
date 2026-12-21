@@ -54,3 +54,7 @@ Chỉ rà metadata công khai. Chưa có nguồn đủ điều kiện để tác
 - [PhishVN URL benchmark](https://zenodo.org/records/23338781) công bố các mẫu chuyển nguồn từ PhiUSIIL, ISCX-URL2016 và PhishStorm, không xác lập quần thể Việt Nam mới. [PhishVN QR](https://zenodo.org/records/23333518) dùng định danh băm trong bảng benchmark và ảnh tạo sinh. Chưa đủ URL gốc hai lớp cho phép đo này.
 
 Tách riêng nguồn ứng viên. Để lặp lại kiểm kê, dùng commit và SHA tệp trong JSON, chuẩn hóa bằng normalize và domain, trừ lần lượt hợp miền từ phresh của audit_017, hai fixture vietnam_hard_negatives qua neutral_url và mọi miền chuẩn hóa hợp lệ từ uci.zip theo SHA 017. Chỉ dùng khóa chống trùng đã có, không mở test.
+
+## Sàng lọc Kaggle 037
+
+[Kiểm kê 037](../reports/kaggle-037.md) tách [6 nguồn phát triển](../reports/kaggle-037/development.csv) và [3 nguồn dự phòng](../reports/kaggle-037/reserve.csv) trước khi phân tích. Tất cả chưa được duyệt. Không ghép nguồn dương với danh sách xếp hạng miền để tạo tập xác nhận Việt Nam. Kiểm tra quyền, nguồn, nhãn, thời gian và giao nhóm trước khi nhập dữ liệu.

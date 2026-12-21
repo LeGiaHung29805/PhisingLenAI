@@ -1,0 +1,28 @@
+[{"stream_name":"stdout","time":7.630768194,"data":"domain parser libpsl.so.5\n"}
+,{"stream_name":"stdout","time":9.600083358,"data":"SCAM_FLAGS {('benign_message', 'True', 'True', 'True'): 25, ('benign_url', 'True', '', ''): 1000, ('phishing_url', 'True', '', ''): 15648}\n"}
+,{"stream_name":"stdout","time":9.621674234,"data":"SCAM_DATES {'min': Timestamp('2026-06-29 10:13:38.505213+0000', tz='UTC'), 'max': Timestamp('2026-06-30 13:31:04.604488+0000', tz='UTC')}\n"}
+,{"stream_name":"stdout","time":10.132716288,"data":"pak3k8 schema ['redistribution_policy_applied', 'record_id', 'source_ids', 'first_seen', 'last_seen', 'record_type', 'label', 'scam_types', 'evidence_level', 'redistribution_status', 'training_ready', 'source_type', 'credibility_level', 'text_sanitized', 'benign_message_type', 'synthetic', 'human_reviewed', 'url', 'domain_hash', 'domain', 'category', 'organization_name', 'verification_method', 'url_length', 'path_length', 'query_length', 'tld', 'has_ip_address', 'has_punycode', 'has_url_shortener', 'threat_type'] selected url label\n"}
+,{"stream_name":"stdout","time":29.538626496,"data":"ltngphqu schema ['rank', 'domain', 'label', 'source'] selected domain None\n"}
+,{"stream_name":"stdout","time":31.10349162,"data":"dhrubangtalukdar schema ['url', 'label', 'source'] selected url label\n"}
+,{"stream_name":"stdout","time":77.541579425,"data":"victusadi schema ['url', 'label', 'url_length', 'num_dots', 'has_https', 'has_ip', 'num_subdirs', 'num_params', 'suspicious_words', 'tld', 'special_char_count', 'digits_count', 'entropy'] selected url label\n"}
+,{"stream_name":"stdout","time":248.614618121,"data":"peyamowar schema ['urls', 'label'] selected urls label\n"}
+,{"stream_name":"stdout","time":306.143742636,"data":"JSON_COUNTS cafef.json 3 74991\n"}
+,{"stream_name":"stdout","time":306.189517882,"data":"JSON_COUNTS dantri.json 3 600\n"}
+,{"stream_name":"stdout","time":306.193773238,"data":"JSON_COUNTS dautu.json 3 358\n"}
+,{"stream_name":"stdout","time":306.205992793,"data":"JSON_COUNTS daututaichinh.json 3 2000\n"}
+,{"stream_name":"stdout","time":306.2321072,"data":"JSON_COUNTS taichinhdoanhnghiep.json 3 5382\n"}
+,{"stream_name":"stdout","time":306.306464629,"data":"JSON_COUNTS tapchikinhte.json 3 15194\n"}
+,{"stream_name":"stdout","time":306.354346476,"data":"JSON_COUNTS thanhnien.json 3 5800\n"}
+,{"stream_name":"stdout","time":306.412508154,"data":"JSON_COUNTS thoibaotaichinhvietnam.json 3 10036\n"}
+,{"stream_name":"stdout","time":306.436435752,"data":"JSON_COUNTS tinnhanhchungkhoan.json 3 2800\n"}
+,{"stream_name":"stdout","time":306.45058247,"data":"JSON_COUNTS vneconomy.json 3 2700\n"}
+,{"stream_name":"stdout","time":306.459692126,"data":"JSON_COUNTS vnexpress.json 3 600\n"}
+,{"stream_name":"stdout","time":308.340596159,"data":"daddychillonkaggle schema ['url'] selected url None\n"}
+,{"stream_name":"stdout","time":429.141941178,"data":"DONE [{'owner': 'pak3k8', 'hits024': 0, 'skipped': 0, 'rows': 16673, 'missing': 1025, 'valid': 15648, 'distinct': 15648, 'duplicates': 0, 'conflicts': 0, 'domains': 1757, 'vn': 8, 'missing_label': 0}, {'owner': 'ltngphqu', 'hits024': 0, 'skipped': 0, 'rows': 12179, 'missing': 0, 'valid': 0, 'distinct': 0, 'duplicates': 0, 'conflicts': 0, 'domains': 12179, 'vn': 12179, 'missing_label': 0}, {'owner': 'dhrubangtalukdar', 'hits024': 30, 'skipped': 0, 'rows': 48812, 'missing': 0, 'valid': 48812, 'distinct': 48809, 'duplicates': 3, 'conflicts': 0, 'domains': 31984, 'vn': 70, 'missing_label': 0}, {'owner': 'victusadi', 'hits024': 430, 'skipped': 0, 'rows': 160064, 'missing': 0, 'valid': 159242, 'distinct': 159112, 'duplicates': 130, 'conflicts': 0, 'domains': 38003, 'vn': 129, 'missing_label': 0}, {'owner': 'peyamowar', 'hits024': 0, 'skipped': 0, 'rows': 38800, 'missing': 0, 'valid': 38800, 'distinct': 36285, 'duplicates': 2515, 'conflicts': 0, 'domains': 15034, 'vn': 41, 'missing_label': 0}, {'owner': 'daddychillonkaggle', 'hits024': 0, 'skipped': 0, 'rows': 120461, 'missing': 0, 'valid': 120461, 'distinct': 117765, 'duplicates': 2696, 'conflicts': 0, 'domains': 11, 'vn': 119861, 'missing_label': 0}]\n"}
+,{"stream_name":"stderr","time":433.55632295,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":433.556382958,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":434.173347676,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":434.173431323,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":437.514978792,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":439.666636083,"data":"[NbConvertApp] Writing 347522 bytes to __results__.html\n"}
+]

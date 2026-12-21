@@ -219,8 +219,10 @@
 
 ## Lượt 037 · Kiểm kê Kaggle
 
-- [ ] F3701 Tìm và phân loại nguồn, ưu tiên Việt Nam.
-- [ ] F3702 Kiểm tĩnh dữ liệu phát triển trên Kaggle, lưu bằng chứng.
-- [ ] F3703 Tách danh mục, báo cáo và hai nhật ký.
+- [x] F3701 Tìm và phân loại nguồn, ưu tiên Việt Nam.
+- [x] F3702 Kiểm tĩnh dữ liệu phát triển trên Kaggle, lưu bằng chứng.
+- [x] F3703 Tách danh mục, báo cáo và hai nhật ký.
 - [ ] F3704 Có tập bổ sung đủ điều kiện nhập train.
 - [ ] F3705 Có tập xác nhận Việt Nam mới độc lập đủ hai lớp theo V05.
+
+[Bằng chứng 037](../../../../reports/kaggle-037.md) · [CSV](../../../../reports/kaggle-037/screen.csv). F3704 và F3705 còn mở. Chỉ tách danh mục, chưa duyệt hàng dữ liệu.
