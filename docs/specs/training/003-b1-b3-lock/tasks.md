@@ -191,7 +191,9 @@
 
 ## Lượt 034 · Che HTTPS riêng cho SVM
 
-- [ ] F3401 Tái lập FULL, kiểm SHA, x3, B3 và chia nhóm.
-- [ ] F3402 Học đối chứng, kiểm đầu vào và điểm cây, xuất lịch sử và CSV.
-- [ ] F3403 So sai số ghép cặp và cập nhật hai nhật ký.
+- [x] F3401 Tái lập FULL, kiểm SHA, x3, B3 và chia nhóm.
+- [x] F3402 Học đối chứng, kiểm đầu vào và điểm cây, xuất lịch sử và CSV.
+- [x] F3403 So sai số ghép cặp và cập nhật hai nhật ký.
 - [ ] F3404 AVG đạt recall ≥90%, FPR <2% OOF.
+
+[Bằng chứng 034](../../../../reports/kaggle-034.md) · [CSV](../../../../reports/kaggle-034/pooled.csv). Giữ FULL x3, chưa đạt F3404 và V05.

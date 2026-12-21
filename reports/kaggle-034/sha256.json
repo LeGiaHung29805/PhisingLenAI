@@ -1,0 +1,23 @@
+{
+  "kernel": 153868639,
+  "version": 1,
+  "code": "7213ee4",
+  "script": "f36cd717b15df4cbd2e38aafcd7b25a90b7c84f574b848d49728f173e46b8565",
+  "files": {
+    "FULL_changes.csv": "867bd0fac38697dd6d5bf424550a690d3c9956d3e63546cfc2786921cff1135b",
+    "FULL_history.csv": "11a6080e557ed9cff91fc65b2afaa0c87911ba8aba714995394f00dbcad89582",
+    "FULL_metrics.csv": "986dfc087b3bb67609e0ee6036569247c284471f5288a4180bede986f325b474",
+    "FULL_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "FULL_stability.png": "ba4330eadfd147f9517d907af6a007b942493292ce70365b46a7bda76d564294",
+    "hyperparameters.json": "8ed9af0cd9d8ecb66c0287e144909a805926b75f5f24d9802ce04568c698db36",
+    "kaggle-log.json": "957110e7752801a50966ed9a86d206c0b71a94f5d2af5b1b509f91fc69502dcd",
+    "replay.csv": "1fd3155887570546a90f03b26bd67d4996d5c3191fef0921091405bd6f5ae1f4",
+    "slices.csv": "e31978d2f986c765ac33a822cb53310f514b52964253d22c8e62de83e96b017b",
+    "SVM_MASK_changes.csv": "a64f74744ffa0fc8d47941867ff0313eca13cd16e679217fa99fd008e4af9610",
+    "SVM_MASK_history.csv": "f1610088b3aebbc9a812622c90622a11102ef3ce1fe5f4b877137fec05f8a1c4",
+    "SVM_MASK_metrics.csv": "340411c118d60e2c0c54cf50ca2422b81ac0a3fd76e98597392906d941f430e8",
+    "SVM_MASK_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "SVM_MASK_stability.png": "2311f8b6f3c0f591ca02a8d985a56808791ad8e3d7f44df24c00d323532bb9ce",
+    "tree_checks.csv": "fb17e5ef07d933e7c03b9ae4ecb6d44323f6d1d816fc7d7a018d6fc90d114449"
+  }
+}

@@ -1,0 +1,13 @@
+fold,limit,rescued,lost,added_fp,removed_fp
+0,primary,56,27,42,14
+0,guard,52,32,23,25
+1,primary,33,50,26,33
+1,guard,35,63,19,33
+2,primary,52,22,49,35
+2,guard,71,19,64,25
+3,primary,47,27,32,19
+3,guard,26,46,19,30
+4,primary,47,68,25,37
+4,guard,53,47,32,30
+all,primary,235,194,174,138
+all,guard,237,207,157,143
