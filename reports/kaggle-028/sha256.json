@@ -1,0 +1,16 @@
+{
+  "kernel": 153745000,
+  "version": 1,
+  "code": "e6948e1",
+  "script": "56d9266bb7229dbb299082212035c2612c365d642294b23d7eacaa76b4779631",
+  "files": {
+    "changes.csv": "867bd0fac38697dd6d5bf424550a690d3c9956d3e63546cfc2786921cff1135b",
+    "history.csv": "3fb0c9de8df6fb655c63113cd5e8d6fa07e4ddeef8becdd07e6b745ed0f7b2b6",
+    "hyperparameters.json": "4fd02bc5a07281b196b6252edf2f1b2c07aea1301c038374b89a8e77d0ad4326",
+    "kaggle-log.json": "e527b23fd916d124f4620e57cf66bbb9927655d3ca585fc4297aba48106b7f05",
+    "metrics.csv": "930919dafceb32901267d3b6dcdcaf6523bd6d1dd97ab907e2f803c276f09231",
+    "replay.csv": "1fd3155887570546a90f03b26bd67d4996d5c3191fef0921091405bd6f5ae1f4",
+    "splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "stability.png": "ba4330eadfd147f9517d907af6a007b942493292ce70365b46a7bda76d564294"
+  }
+}

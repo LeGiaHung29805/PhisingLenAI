@@ -135,8 +135,10 @@
 
 ## Lượt 028 · Độ ổn định ngoài fold
 
-- [ ] K01 Kiểm hash và phát lại 022, AVG và B3.
-- [ ] K02 Chứng minh tách nhóm và bao phủ ngoài fold.
-- [ ] K03 Fit lại cả calibration, khóa ngưỡng trước chấm và kiểm hai ngân sách.
-- [ ] K04 Đối chiếu ghép cặp, log, kết quả và bàn giao.
+- [x] K01 Kiểm hash và phát lại 022, AVG và B3.
+- [x] K02 Chứng minh tách nhóm và bao phủ ngoài fold.
+- [x] K03 Fit lại cả calibration, khóa ngưỡng trước chấm và kiểm hai ngân sách.
+- [x] K04 Đối chiếu ghép cặp, log, kết quả và bàn giao.
 - [ ] K05 Xác nhận mới đạt recall ≥90%, FPR <2% theo V05.
+
+[Bằng chứng 028](../../../../reports/kaggle-028.md) · [Chia nhóm](../../../../reports/kaggle-028/splits.csv) · [Kết quả](../../../../reports/kaggle-028/metrics.csv). AVG 85,87% recall và 1,85% FPR, 0/5 fold đạt cả hai. Giữ 022, B3 và test đóng.
