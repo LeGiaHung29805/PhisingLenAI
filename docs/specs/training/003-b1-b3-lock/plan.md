@@ -174,3 +174,10 @@
 2. Dùng pilot ≥0 trong split011 để phân biệt đợt pilot và fresh. So số nhóm, tỷ lệ dương, TP/FP/TN/FN, giao thức × gốc, query, subdomain và risky_tld. Đo tỷ lệ từng feature theo đợt trong từng lớp. Không gán feed hay shard cho từng hàng nếu thiếu khóa.
 3. Đo khả năng đoán pilot từ 28 biến số, riêng từng nhãn bằng ExtraTrees 100 cây, min_samples_leaf=5, class_weight=balanced, random_state=42. Chỉ fit trên phần fit nội bộ, tính ROC AUC trên held và báo theo fold. So AUC từng biến thô với pilot là 1. Không dùng điểm này trong B1. Đo liên hệ đơn biến với nhãn ở cả hai đợt.
 4. Kiểm nhãn gốc 024 theo nhóm và dấu vân tay đặc trưng. Đếm lặp, trộn nhãn và giao giữa nhóm theo biểu diễn số, n-gram và kết hợp. Phân biệt trùng biểu diễn với trùng URL. Chỉ xuất thống kê, không thay nhãn, chọn feature hoặc tối ưu ngưỡng. Ghi giới hạn và nguồn cần bổ sung tách khỏi xác nhận Việt Nam.
+
+## Lượt 037 · Đăng ký trước khi tìm nguồn
+
+1. Tra danh mục Kaggle bằng từ khóa Việt Nam, phishing, URL hợp pháp, website. Ghi truy vấn, mã nguồn, phiên bản, giấy phép, tệp, quy trình gán nhãn và thời gian nếu có. Loại tin nhắn, feature thiếu URL, nhãn độc hại gộp, bản sao và nguồn không rõ quyền khỏi diện sẵn sàng.
+2. Gán vai trò theo nguồn. Ứng viên xác nhận chỉ xem metadata và schema, không nạp nhãn hoặc hàng dữ liệu. Cách ly nguồn có khả năng chung feed tới khi kiểm chứng. Không dùng tập test có sẵn để phát triển.
+3. Chạy Kaggle riêng tư CPU offline trên nguồn train dự kiến. Chỉ đọc tệp tĩnh, không truy cập URL. Kiểm SHA, schema, nhãn, thiếu, lặp, xung đột, nhóm miền, dấu hiệu .vn, HTTP gốc, query, risky_tld và HTTPS ngoài gốc. Không xuất URL. Đối chiếu giao nguồn khi có khóa tương thích, nếu thiếu giữ cách ly.
+4. Đóng băng danh mục train và xác nhận riêng. Chỉ duyệt khi xác minh được quyền, thời điểm, nguồn, nhãn và khóa chống trùng với dữ liệu cũ và giữa hai phần. B3 cần HTML cùng mẫu. Thiếu nguồn đủ điều kiện thì ghi rõ V05 còn mở, không ép chỉ tiêu.

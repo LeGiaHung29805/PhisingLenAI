@@ -156,3 +156,7 @@ Theo [bàn giao](../../../next_turn/2026-12-21-034-b1-svm-https.md) và [bài h�
 ## SC-036 · Phase 5 · Thiên lệch dữ liệu và nguồn
 
 Theo [bàn giao](../../../next_turn/2026-12-21-035-b1-coverage.md) và [bài học 035](../../../rut_kinh_nghiem/2026-12-21-035-b1-coverage.md), kiểm tra phân bố nhãn, dấu hiệu nhận biết đợt lấy mẫu và lỗi ngoài fold. Một nguồn PhreshPhish, hai đợt pilot và fresh theo chỉ mục có sẵn. Không suy nguồn từ nhãn hoặc coi các đợt là hai nhà cung cấp độc lập. Mục tiêu recall ≥90%, FPR <2% không biện minh việc chỉnh theo held. Giữ [022](baseline-b1.json), B3, FULL x3, 020, test và nhãn confirmation đóng. Không thay V05.
+
+## SC-037 · Phase 5 · Nguồn bổ sung và xác nhận độc lập
+
+Theo [bàn giao](../../../next_turn/2026-12-22-036-b1-source-bias.md) và [bài học 036](../../../rut_kinh_nghiem/2026-12-22-036-b1-source-bias.md), ưu tiên nguồn Việt Nam trên Kaggle có URL, hai nhãn đúng nghĩa, thời gian, xuất xứ và giấy phép. Tách nguồn phát triển khỏi ứng viên xác nhận trước khi phân tích. Không suy nhãn từ đuôi miền, thứ hạng hay danh sách chặn. Không dùng lại nguồn đã xem làm xác nhận mới. Giữ [022](baseline-b1.json), B3, 020, x3, test và nhãn confirmation đóng. Không fit, chấm điểm hay đổi ngưỡng.

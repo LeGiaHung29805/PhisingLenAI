@@ -216,3 +216,11 @@
 - [ ] F3605 Kiểm chứng chéo giữa các nguồn thu thập độc lập có provenance.
 
 [Bằng chứng 036](../../../../reports/kaggle-036.md) · [CSV](../../../../reports/kaggle-036/cohorts.csv). Chưa đạt F3604 và V05. F3605 thiếu nguồn độc lập có thông tin xuất xứ từng mẫu.
+
+## Lượt 037 · Kiểm kê Kaggle
+
+- [ ] F3701 Tìm và phân loại nguồn, ưu tiên Việt Nam.
+- [ ] F3702 Kiểm tĩnh dữ liệu phát triển trên Kaggle, lưu bằng chứng.
+- [ ] F3703 Tách danh mục, báo cáo và hai nhật ký.
+- [ ] F3704 Có tập bổ sung đủ điều kiện nhập train.
+- [ ] F3705 Có tập xác nhận Việt Nam mới độc lập đủ hai lớp theo V05.
