@@ -92,3 +92,11 @@
 - [x] H03 Fit H2, H4, H2N trên Kaggle và khóa theo validation.
 - [x] H04 So FN chung, FP, cặp URL, B3, ngoài nguồn và bàn giao.
 - [ ] H05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới đủ điều kiện V05.
+
+## Lượt 024 · Nhãn và đặc trưng B1
+
+- [ ] A01 Tái tạo mẫu khó, kiểm nhãn nguồn và mâu thuẫn biểu diễn.
+- [ ] A02 Kiểm đặc trưng S, L, SL nhất quán khi fit và suy luận.
+- [ ] A03 Fit trên Kaggle, khóa ứng viên và kiểm bất biến B3.
+- [ ] A04 So 022, đo ngoài nguồn và bàn giao.
+- [ ] A05 Xác nhận mới đạt recall ≥ 90%, FPR < 2% theo V05.

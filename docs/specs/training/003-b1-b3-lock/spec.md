@@ -94,3 +94,9 @@ Chốt [022](../../../../reports/kaggle-022.md) làm baseline B1 từ lượt n�
 Theo [bàn giao](../../../next_turn/2026-12-21-022-b1-fusion.md) và [bài học 022](../../../rut_kinh_nghiem/2026-12-21-022-b1-fusion.md), 97/108 FN trên validation đều dưới hai ngưỡng thành phần 021. Đánh giá liệu tăng trọng số các mẫu dương tương tự do hai mô hình cùng bỏ sót ngoài fold trong train có giúp giảm FN ở cùng ngân sách. Không lấy mẫu validation để huấn luyện. Giữ test, nhãn confirmation và nguồn Việt Nam để dành đóng.
 
 Mục tiêu recall ≥ 90%, FPR < 2% theo số đếm trên từng tập đủ lớp. Validation cần ≥ 819 TP và ≤ 61 FP. Chỉ chọn trên validation. Không thay baseline theo kết quả ngoài nguồn. Thiếu xác nhận mới đủ điều kiện V05 thì không tự merge.
+
+## SC-024 · Phase 5 · Kiểm nhãn và bổ sung đặc trưng B1
+
+Theo [bàn giao](../../../next_turn/2026-12-21-023-b1-hard-positives.md) và [bài học 023](../../../rut_kinh_nghiem/2026-12-21-023-b1-hard-positives.md), giữ [022 làm baseline B1](baseline-b1.json), chuẩn hóa 020, B3 016, test và nhãn confirmation đóng. Mục tiêu recall ≥ 90% và FPR < 2%, tương ứng ít nhất 819 TP và tối đa 61 FP trên validation. Không dùng validation để tìm mẫu train. Tách kiểm tính nhất quán của nhãn nguồn khỏi xác minh thực địa. Không tự sửa nhãn hoặc loại mẫu.
+
+Cho phép thử nghiệm riêng B1 với cột dẫn xuất từ 28 biến A và ma trận n-gram sau chuẩn hóa. Không đổi schema chung hay bundle 022. Chỉ chấp nhận kết quả có kiểm tương thích suy luận, không tự merge khi thiếu nghiệm thu độc lập V05.
