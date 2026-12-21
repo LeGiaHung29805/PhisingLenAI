@@ -1,0 +1,5 @@
+source,part,rows,positive,groups,signatures,mixed_rows,mixed_keys,multi_rows,blocked,nnz
+ph,train,89827,22707,72208,78551,59,21,29,101,5775057
+ph,candidate,89726,22674,72167,78501,0,0,0,0,5770260
+vn,train,7452,1228,4918,7449,0,0,20,183,432458
+vn,candidate,7269,1226,4742,7266,0,0,0,0,424694

@@ -239,7 +239,9 @@
 
 ## Lượt 039 · Chuẩn hóa hostname
 
-- [ ] F3901 Tái lập train, kiểm khóa nhóm và chuẩn hóa 9 cột.
-- [ ] F3902 Kiểm giao miền, lặp và xung đột đầu vào.
-- [ ] F3903 Dựng hai ma trận riêng trên Kaggle và xác minh thống kê.
-- [ ] F3904 Báo cáo, bằng chứng và hai nhật ký.
+- [x] F3901 Tái lập train, kiểm khóa nhóm và chuẩn hóa 9 cột.
+- [x] F3902 Kiểm giao miền, lặp và xung đột đầu vào.
+- [x] F3903 Dựng hai ma trận riêng trên Kaggle và xác minh thống kê.
+- [x] F3904 Báo cáo, bằng chứng và hai nhật ký.
+
+[Bằng chứng 039](../../../../reports/kaggle-039.md) · [Kiểm giao](../../../../reports/kaggle-039/overlap.json) · [Bảng feature](../../../../reports/kaggle-039/features.csv). Kaggle 153887781 v1 hoàn tất. Chưa fit hoặc thay baseline.

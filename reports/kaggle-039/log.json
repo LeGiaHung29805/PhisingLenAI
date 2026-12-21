@@ -1,0 +1,11 @@
+[{"stream_name":"stdout","time":6.551261237,"data":"VN aligned 7452\n"}
+,{"stream_name":"stdout","time":11.249581711,"data":"PATCH 2988 missing 0\n"}
+,{"stream_name":"stdout","time":15.486508537,"data":"MAPPED 89827\n"}
+,{"stream_name":"stdout","time":19.691787377,"data":"DONE [{'source': 'ph', 'part': 'train', 'rows': 89827, 'positive': 22707, 'groups': 72208, 'signatures': 78551, 'mixed_rows': 59, 'mixed_keys': 21, 'multi_rows': 29, 'blocked': 101, 'nnz': 5775057}, {'source': 'ph', 'part': 'candidate', 'rows': 89726, 'positive': 22674, 'groups': 72167, 'signatures': 78501, 'mixed_rows': 0, 'mixed_keys': 0, 'multi_rows': 0, 'blocked': 0, 'nnz': 5770260}, {'source': 'vn', 'part': 'train', 'rows': 7452, 'positive': 1228, 'groups': 4918, 'signatures': 7449, 'mixed_rows': 0, 'mixed_keys': 0, 'multi_rows': 20, 'blocked': 183, 'nnz': 432458}, {'source': 'vn', 'part': 'candidate', 'rows': 7269, 'positive': 1226, 'groups': 4742, 'signatures': 7266, 'mixed_rows': 0, 'mixed_keys': 0, 'multi_rows': 0, 'blocked': 0, 'nnz': 424694}]\n"}
+,{"stream_name":"stderr","time":23.145305072,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":23.145382455,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":23.560361315,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":23.560411623,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":26.051254089,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27.856675148,"data":"[NbConvertApp] Writing 347362 bytes to __results__.html\n"}
+]
