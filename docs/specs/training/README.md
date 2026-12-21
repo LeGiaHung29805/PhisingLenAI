@@ -2,6 +2,8 @@
 
 [Đặc tả gốc](../README.md) · [Kế hoạch sáu phase](../../../phisingml/KE_HOACH_TRAIN.md) · [Nhật ký tiếp nối](../../next_turn/README.md)
 
+**Baseline B1 từ lượt 023** · [022](../../../reports/kaggle-022.md) · [Khóa artifact và ngưỡng](003-b1-b3-lock/baseline-b1.json). Dùng làm đối chứng nghiên cứu, giữ nguyên B3 016 và test đóng.
+
 | Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
 |---|---|---|---|---|
 | Baseline Phase 1–3 | [Phạm vi ML trong bộ 002](../002-hax-postgresql-handover/spec.md) | [Kế hoạch](../../../phisingml/KE_HOACH_TRAIN.md) | [T027–T031](../002-hax-postgresql-handover/tasks.md) | [Baseline PhreshPhish](../../../reports/baseline.md) |

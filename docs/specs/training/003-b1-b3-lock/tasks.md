@@ -85,8 +85,10 @@
 
 ## Lượt 023 · Dương khó ngoài fold
 
-- [ ] H01 Khóa baseline 022 và tái lập 021/022.
-- [ ] H02 Dự đoán ngoài fold theo nhóm chỉ trên train, kiểm độ phủ và phân bố.
-- [ ] H03 Fit H2, H4, H2N trên Kaggle và khóa theo validation.
-- [ ] H04 So FN chung, FP, cặp URL, B3, ngoài nguồn và bàn giao.
+[Bằng chứng 023](../../../../reports/kaggle-023.md) · Giữ [baseline 022](baseline-b1.json). H2 đạt 802/910 TP, 61/3.090 FP. H05 và V05 còn mở.
+
+- [x] H01 Khóa baseline 022 và tái lập 021/022.
+- [x] H02 Dự đoán ngoài fold theo nhóm chỉ trên train, kiểm độ phủ và phân bố.
+- [x] H03 Fit H2, H4, H2N trên Kaggle và khóa theo validation.
+- [x] H04 So FN chung, FP, cặp URL, B3, ngoài nguồn và bàn giao.
 - [ ] H05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới đủ điều kiện V05.
