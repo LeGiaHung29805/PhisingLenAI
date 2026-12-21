@@ -1,0 +1,29 @@
+{
+  "kernel": 153749080,
+  "version": 2,
+  "code": "2b3fc95",
+  "script": "7b521bae216669b85ee4b5a228fd0198f196dcb20d1cb86e094f6f647b951f68",
+  "files": {
+    "FULL_changes.csv": "867bd0fac38697dd6d5bf424550a690d3c9956d3e63546cfc2786921cff1135b",
+    "FULL_history.csv": "a7e9b8c4409ac733c2d3fb12336ff6df43206304ffcc60684162e13ca56e462a",
+    "FULL_metrics.csv": "0039df9451e093ae5b6b98d8254ce443bc417a515e675c98421509b2ba759289",
+    "FULL_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "FULL_stability.png": "ba4330eadfd147f9517d907af6a007b942493292ce70365b46a7bda76d564294",
+    "hyperparameters.json": "459bc4079012d06ed966f3100dce1d32f17ded1c346359b47c65ba7213e91884",
+    "MASK_changes.csv": "eb931470c224b75f8079445b948b5757864b0d2dc858ff3324987b11eb75c5a6",
+    "MASK_history.csv": "6cefbb551abdefbd850a12ead5d77108069ccb4a06ff0d198d7c553fe5454aa1",
+    "MASK_metrics.csv": "3dcbc9c62b7cca4f9ca153922ec1b985cc4f51e3e02fd92ed0b1766eee7bc1dc",
+    "MASK_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "MASK_stability.png": "183db374bccb49b08601544d5d0baa959c1e24c7a5b252d47078fafa14cf4225",
+    "NEUTRAL_changes.csv": "3af5d46560968cf7a7ebcd29c72fa2821ed0b2089248895f0f2dc8eef09a62ff",
+    "NEUTRAL_history.csv": "57dda7fe0ba7e2719f65b87a7dd642fcf130b50d5a5f8b08a18ee707f246303a",
+    "NEUTRAL_metrics.csv": "d7cb5e68ee765d052d181c3f305ec75e0e03c2ca72d7d80e67f519e1db8b7b8b",
+    "NEUTRAL_splits.csv": "0f2b94e4e7df800cea62e080fb89c1b6d56c1b72f67a707658e434d768cd4deb",
+    "NEUTRAL_stability.png": "b657d1f399874792e86c424fdb1e9269ab4fec42ec4a7c95984490a65935fd01",
+    "pairs.csv": "3316b1420151b331b1fbf0aefabb2637e8bad29cc8be7daad326d9e4b762c2dd",
+    "kaggle-log.json": "af8e34b19b69f931beb20dfa70768c2ce273559bea1fddfe134754e1f2678d82",
+    "replay.csv": "1fd3155887570546a90f03b26bd67d4996d5c3191fef0921091405bd6f5ae1f4",
+    "sensitivity.csv": "a31fafcf3c2b23012a4a4f733abf86e528ffef97404a9f39e40aebedb0e173cd",
+    "slices.csv": "ab2f333a3c3479d184b8a0a938500318cd9a285a5c3b5d00fc407e14b9b8bfe4"
+  }
+}

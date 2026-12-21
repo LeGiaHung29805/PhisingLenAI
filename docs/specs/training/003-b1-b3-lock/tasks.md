@@ -154,8 +154,10 @@
 
 ## Lượt 030 · Giá trị feature
 
-- [ ] F3001 Kiểm cặp giao thức và tái lập đối chứng.
-- [ ] F3002 Học lại MASK và NEUTRAL ngoài fold, kiểm B3.
-- [ ] F3003 Đo độ nhạy từng cột và giải thích FN, FP.
-- [ ] F3004 Báo cáo, xác minh và bàn giao.
+- [x] F3001 Kiểm cặp giao thức và tái lập đối chứng.
+- [x] F3002 Học lại MASK và NEUTRAL ngoài fold, kiểm B3.
+- [x] F3003 Đo độ nhạy từng cột và giải thích FN, FP.
+- [x] F3004 Báo cáo, xác minh và bàn giao.
 - [ ] F3005 Đạt recall ≥90%, FPR <2% trên xác nhận mới V05.
+
+[Bằng chứng 030](../../../../reports/kaggle-030.md) · [28 biến](../../../../reports/kaggle-030/features.md). Bỏ giao thức giảm TP. Giữ 022, B3 và test đóng.
