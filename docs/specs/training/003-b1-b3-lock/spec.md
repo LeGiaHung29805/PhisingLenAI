@@ -112,3 +112,9 @@ Mục tiêu recall ≥ 90%, FPR < 2% tương ứng ≥ 819/910 TP và ≤ 61/3.0
 Theo [bàn giao](../../../next_turn/2026-12-21-025-b1-ngram.md) và [bài học 025](../../../rut_kinh_nghiem/2026-12-21-025-b1-ngram.md), không thêm thống kê L. Kiểm giả thuyết n-gram giống nhau có giá trị khác nhau trong hostname và path. Chỉ đổi đầu vào văn bản của LinearSVC. Giữ [022](baseline-b1.json), chuẩn hóa 020, 28 biến số, ExtraTrees 400 cây đã fit từ 022, B3 016 và nhãn confirmation cùng test đóng.
 
 Điều kiện phát triển là recall ≥ 90% và FPR < 2% (≥819 TP và ≤61 FP trên validation). Không dùng nguồn ngoài để chọn mô hình hay ngưỡng. Xác nhận mới V05 vẫn cần riêng trước khi tích hợp.
+
+## SC-027 · Phase 5 · Hai LinearSVC và ExtraTrees
+
+Theo [bàn giao](../../../next_turn/2026-12-21-026-b1-host-path.md) và [bài học 026](../../../rut_kinh_nghiem/2026-12-21-026-b1-host-path.md), P cứu 326 dương và mất 397 dương ngoài fold với quy tắc báo nếu một thành phần vượt ngưỡng. Kiểm xem tín hiệu riêng của P có giúp phân biệt các mẫu [022](baseline-b1.json) bỏ sót với âm dễ báo nhầm. Chỉ học lớp kết hợp trên calibration. Giữ SVM 022, SVM P 026, ExtraTrees 022, chuẩn hóa 020, B3 016, test và nhãn confirmation đóng.
+
+Cần ≥819 TP và ≤61 FP trên 4.000 validation để đạt recall ≥90% và FPR <2%. Đối chiếu số đếm chưa làm tròn. Không thay 022, không dùng nguồn ngoài để chọn, không coi dữ liệu đã dùng là xác nhận mới V05.

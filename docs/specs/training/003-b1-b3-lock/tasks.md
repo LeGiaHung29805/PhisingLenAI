@@ -122,3 +122,11 @@
 - [ ] U05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới theo V05.
 
 [Bằng chứng 026](../../../../reports/kaggle-026.md) · [Fold](../../../../reports/kaggle-026/folds.csv) · [Kết quả](../../../../reports/kaggle-026/metrics.csv). P đạt 800/61, thiếu 19 TP. Giữ 022, B3 và test đóng.
+
+## Lượt 027 · Kết hợp ba thành phần
+
+- [ ] J01 Kiểm khóa và phát lại 022, 026.
+- [ ] J02 Đếm bất đồng ngoài fold, TP cứu và FP mới.
+- [ ] J03 Fit bốn lớp kết hợp, kiểm suy luận, khóa ứng viên và kiểm B3.
+- [ ] J04 Đo ngoài nguồn, đối chiếu log và bàn giao.
+- [ ] J05 Xác nhận mới đạt recall ≥90% và FPR <2% theo V05.
