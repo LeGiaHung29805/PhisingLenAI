@@ -161,3 +161,10 @@
 - [ ] F3005 Đạt recall ≥90%, FPR <2% trên xác nhận mới V05.
 
 [Bằng chứng 030](../../../../reports/kaggle-030.md) · [28 biến](../../../../reports/kaggle-030/features.md). Bỏ giao thức giảm TP. Giữ 022, B3 và test đóng.
+
+## Lượt 031 · Đối chứng path
+
+- [ ] F3101 Tái lập 028 và kiểm trọng số, B3.
+- [ ] F3102 Train bốn cấu hình trên năm fold và đo tín hiệu thay thế.
+- [ ] F3103 So ghép cặp, phân nhóm, xác minh và bàn giao.
+- [ ] F3104 Xác nhận mới đạt recall ≥90%, FPR <2% theo V05.

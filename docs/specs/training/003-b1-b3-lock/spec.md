@@ -132,3 +132,7 @@ Theo [bàn giao](../../../next_turn/2026-12-21-028-b1-stability.md) và [bài h�
 ## SC-030 · Phase 5 · Giá trị của feature và phụ thuộc giao thức
 
 Theo [bàn giao](../../../next_turn/2026-12-21-029-b1-errors.md) và [bài học 029](../../../rut_kinh_nghiem/2026-12-21-029-b1-errors.md), 2.961/2.995 FN chung là HTTPS nhưng AVG báo nhầm 352/894 âm HTTP. Kiểm tra riêng ảnh hưởng trực tiếp, dấu vết gián tiếp và giá trị dự đoán khi học lại. Tách độ nhạy của điểm số khỏi khả năng khái quát. Không kết luận nhãn hay nguyên nhân thực địa từ URL. Giữ [022](baseline-b1.json), B3, test và nhãn confirmation đóng. Mục tiêu recall ≥90%, FPR <2%. Không chọn lại bằng nhãn ngoài fold.
+
+## SC-031 · Phase 5 · Giá trị bổ sung của độ dài và độ sâu path
+
+Theo [bàn giao](../../../next_turn/2026-12-21-030-b1-feature-audit.md) và [bài học 030](../../../rut_kinh_nghiem/2026-12-21-030-b1-feature-audit.md), hoán vị độ dài làm AVG mất 1.023 TP nhưng chưa đo khả năng học lại. So bốn cấu hình trên cùng nhóm để xem hai biến bổ sung hay thay thế nhau. Giữ [baseline 022](baseline-b1.json), chuẩn hóa 020, B3, test và nhãn confirmation đóng. Không dùng phần giữ lại để chỉnh ngưỡng. Đánh giá ≥90% recall và FPR <2% theo số đếm, không thay xác nhận mới V05.
