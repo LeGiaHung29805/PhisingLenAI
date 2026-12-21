@@ -1,0 +1,52 @@
+"""Stage feature trials against 022."""
+import ast
+import json
+from pathlib import Path
+import sys
+
+
+def build(out):
+    root = Path("phisingml/training")
+    audit = json.loads(Path("reports/audit-017.json").read_bytes())
+    cfg = json.loads(Path("reports/kaggle-022/hyperparameters.json").read_bytes())
+    assert audit["extractor"] == cfg["lock"]["extractor"]
+    import hashlib
+    policy = json.loads(Path("reports/root-020.json").read_bytes())
+    assert hashlib.sha256((root/"b1_020.py").read_bytes().replace(b"\r\n",b"\n")).hexdigest() == policy["policy_sha"]
+    pairs = json.loads(Path("reports/pairs-019.json").read_bytes())
+    code = (root/"train_024.py").read_text()
+    code = code.replace("ROOT = None","ROOT = "+repr(policy)).replace("PAIRS = None","PAIRS = "+repr(pairs))
+    source = json.loads(Path("reports/source-024.json").read_bytes())
+    sha = hashlib.sha256((root/"b1_024.py").read_bytes().replace(b"\r\n",b"\n")).hexdigest()
+    code = code.replace("SOURCE = None","SOURCE = "+repr(source)).replace("FEATURE_SHA = None","FEATURE_SHA = "+repr(sha))
+    for module, names in [("train_023","negative_cut, prepare, mine"),("b1_024","extend"),
+                          ("train_021","rank, diagnose, trial_weights"),
+                          ("train_020","patches, apply_patch, report, parts, probabilities"),
+                          ("diagnose_019","matched, fingerprint, counts"), ("scale_011","digest, checked, load_inputs, margins"),
+                          ("kaggle_005","choose"), ("evaluate_017","verified"),
+                          ("calibrate_016","cap, score, pilot_validation, b3_score, plot")]:
+        src = (root/(module+".py")).read_text()
+        funcs = [ast.get_source_segment(src,n) for n in ast.parse(src).body
+                 if isinstance(n, ast.FunctionDef) and n.name in names.split(", ")]
+        assert len(funcs) == len(names.split(", "))
+        code = code.replace(f"from phisingml.training.{module} import {names}", "\n\n".join(funcs))
+    patch = Path("phisingml/datasets/patch_020.py").read_text()
+    fn = next(n for n in ast.parse(patch).body if isinstance(n,ast.FunctionDef) and n.name=="fingerprints")
+    code = code.replace("from phisingml.datasets.patch_020 import fingerprints",ast.get_source_segment(patch,fn))
+    code = code.replace("from eval.ml.evaluate import group_ci, metrics",Path("eval/ml/evaluate.py").read_text())
+    code = code.replace("CFG = None","CFG = "+repr(cfg)).replace("AUDIT = None","AUDIT = "+repr(audit))
+    compile(code,"train.py","exec")
+    out.mkdir(exist_ok=False)
+    (out/"train.py").write_text(code)
+    meta = dict(id="thomastedison/phisinglenai-b1-features-024",title="PhisingLenAI B1 Features 024",
+                language="python",code_file="train.py",kernel_type="script",is_private=True,
+                enable_gpu=False,enable_internet=False,
+                kernel_sources=["thomastedison/phisinglenai-calibration-016","thomastedison/phisinglenai-b1-recall-021",
+                                "thomastedison/phisinglenai-b1-fusion-022"],
+                dataset_sources=["thomastedison/phisinglenai-"+n for n in
+                                 ("scale-011","lexical-006","phresh-dev","external-017","root-020","pairs-019","audit-labels-024")])
+    (out/"kernel-metadata.json").write_text(json.dumps(meta))
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1]))
