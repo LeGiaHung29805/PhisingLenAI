@@ -136,3 +136,7 @@ Theo [bàn giao](../../../next_turn/2026-12-21-029-b1-errors.md) và [bài học
 ## SC-031 · Phase 5 · Giá trị bổ sung của độ dài và độ sâu path
 
 Theo [bàn giao](../../../next_turn/2026-12-21-030-b1-feature-audit.md) và [bài học 030](../../../rut_kinh_nghiem/2026-12-21-030-b1-feature-audit.md), hoán vị độ dài làm AVG mất 1.023 TP nhưng chưa đo khả năng học lại. So bốn cấu hình trên cùng nhóm để xem hai biến bổ sung hay thay thế nhau. Giữ [baseline 022](baseline-b1.json), chuẩn hóa 020, B3, test và nhãn confirmation đóng. Không dùng phần giữ lại để chỉnh ngưỡng. Đánh giá ≥90% recall và FPR <2% theo số đếm, không thay xác nhận mới V05.
+
+## SC-032 · Phase 5 · Trọng số phishing ngoài gốc
+
+Theo [bàn giao](../../../next_turn/2026-12-21-031-b1-path-ablation.md) và [bài học 031](../../../rut_kinh_nghiem/2026-12-21-031-b1-path-ablation.md), giữ đủ 28 biến, kể cả độ dài và độ sâu. Kiểm tra liệu x3 có cứu thêm phishing ngoài gốc với chi phí bỏ sót ở gốc hoặc tăng báo nhầm. So AVG chính và quy trình 022 đối chứng. Đo recall ≥90% và FPR <2% theo số đếm chưa làm tròn, từng fold và gộp. Không thay [baseline 022](baseline-b1.json), B3 hay chuẩn hóa 020. Đóng test và nhãn confirmation. OOF không thay V05.

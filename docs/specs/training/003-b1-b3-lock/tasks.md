@@ -170,3 +170,10 @@
 - [ ] F3104 Xác nhận mới đạt recall ≥90%, FPR <2% theo V05.
 
 [Bằng chứng 031](../../../../reports/kaggle-031.md) · [Kết quả](../../../../reports/kaggle-031/pooled.csv). Giữ hai biến, baseline 022, B3 và test đóng.
+
+## Lượt 032 · Trọng số ngoài gốc
+
+- [ ] F3201 Kiểm hash, replay, tái lập FULL và cách ly nhóm.
+- [ ] F3202 Train hai chính sách, lưu tham số, log, CSV, kiểm số đếm và CI.
+- [ ] F3203 Phân tích các lát, cập nhật báo cáo và hai nhật ký.
+- [ ] F3204 Đạt recall ≥90% với FPR <2% ngoài fold trên AVG.
