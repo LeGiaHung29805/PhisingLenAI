@@ -115,8 +115,10 @@
 
 ## Lượt 026 · Tách hostname và path
 
-- [ ] U01 Dựng lại URL, kiểm hash và ánh xạ tách kênh.
-- [ ] U02 So ba fold và nhóm hostname, kiểm nhất quán suy luận.
-- [ ] U03 Fit trên Kaggle, kiểm ExtraTrees và B3, khóa ứng viên.
-- [ ] U04 Báo cáo đánh giá sau khóa, bằng chứng và hai nhật ký.
+- [x] U01 Dựng lại URL, kiểm hash và ánh xạ tách kênh.
+- [x] U02 So ba fold và nhóm hostname, kiểm nhất quán suy luận.
+- [x] U03 Fit trên Kaggle, kiểm ExtraTrees và B3, khóa ứng viên.
+- [x] U04 Báo cáo đánh giá sau khóa, bằng chứng và hai nhật ký.
 - [ ] U05 Đạt recall ≥ 90%, FPR < 2% trên xác nhận mới theo V05.
+
+[Bằng chứng 026](../../../../reports/kaggle-026.md) · [Fold](../../../../reports/kaggle-026/folds.csv) · [Kết quả](../../../../reports/kaggle-026/metrics.csv). P đạt 800/61, thiếu 19 TP. Giữ 022, B3 và test đóng.
