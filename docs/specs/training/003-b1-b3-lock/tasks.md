@@ -151,3 +151,11 @@
 - [ ] D2904 Đạt recall ≥90%, FPR <2% trên xác nhận mới theo V05.
 
 [Bằng chứng 029](../../../../reports/kaggle-029.md) · [Chẩn đoán](../../../../reports/kaggle-029/diagnosis.csv). 2.995 FN chung, chưa đạt recall. Giữ 022, B3 và test đóng.
+
+## Lượt 030 · Giá trị feature
+
+- [ ] F3001 Kiểm cặp giao thức và tái lập đối chứng.
+- [ ] F3002 Học lại MASK và NEUTRAL ngoài fold, kiểm B3.
+- [ ] F3003 Đo độ nhạy từng cột và giải thích FN, FP.
+- [ ] F3004 Báo cáo, xác minh và bàn giao.
+- [ ] F3005 Đạt recall ≥90%, FPR <2% trên xác nhận mới V05.

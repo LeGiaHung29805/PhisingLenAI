@@ -128,3 +128,7 @@ Báo riêng đạt mục tiêu recall ≥90% và FPR <2% trên tổng ngoài fol
 ## SC-029 · Phase 5 · Chẩn đoán phishing bị bỏ sót ngoài fold
 
 Theo [bàn giao](../../../next_turn/2026-12-21-028-b1-stability.md) và [bài học 028](../../../rut_kinh_nghiem/2026-12-21-028-b1-stability.md), kiểm tra nguyên nhân có thể quan sát trong B1. Phân biệt thiếu tín hiệu URL, thành phần bất đồng và điểm sát ngưỡng. Đo cả số lỗi lẫn tỷ lệ theo mẫu số từng nhóm. Không suy ra nhãn sai hay quan hệ nhân quả từ tương quan. Giữ [022](baseline-b1.json), B3, test và nhãn confirmation đóng. Mục tiêu ≥90% recall, FPR <2%, không điều chỉnh bằng nhãn ngoài fold.
+
+## SC-030 · Phase 5 · Giá trị của feature và phụ thuộc giao thức
+
+Theo [bàn giao](../../../next_turn/2026-12-21-029-b1-errors.md) và [bài học 029](../../../rut_kinh_nghiem/2026-12-21-029-b1-errors.md), 2.961/2.995 FN chung là HTTPS nhưng AVG báo nhầm 352/894 âm HTTP. Kiểm tra riêng ảnh hưởng trực tiếp, dấu vết gián tiếp và giá trị dự đoán khi học lại. Tách độ nhạy của điểm số khỏi khả năng khái quát. Không kết luận nhãn hay nguyên nhân thực địa từ URL. Giữ [022](baseline-b1.json), B3, test và nhãn confirmation đóng. Mục tiêu recall ≥90%, FPR <2%. Không chọn lại bằng nhãn ngoài fold.
