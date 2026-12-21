@@ -200,7 +200,9 @@
 
 ## Lượt 035 · Độ phủ dữ liệu
 
-- [ ] F3501 Tái lập FULL, B3, trọng số và chia nhóm.
-- [ ] F3502 Kiểm độ phủ 32 ô, 28 biến và n-gram theo fold, đối chiếu tổng OOF.
-- [ ] F3503 Ghi bằng chứng, giới hạn và hai nhật ký.
+- [x] F3501 Tái lập FULL, B3, trọng số và chia nhóm.
+- [x] F3502 Kiểm độ phủ 32 ô, 28 biến và n-gram theo fold, đối chiếu tổng OOF.
+- [x] F3503 Ghi bằng chứng, giới hạn và hai nhật ký.
 - [ ] F3504 AVG đạt recall ≥90%, FPR <2% ngoài fold.
+
+[Bằng chứng 035](../../../../reports/kaggle-035.md) · [CSV](../../../../reports/kaggle-035/support.csv). Giữ FULL x3, chưa đạt F3504 và V05.
