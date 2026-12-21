@@ -26,7 +26,8 @@ def test_separation(tmp_path):
             assert row["ref"] not in all_refs and row["role"]==role and row["approved"]=="0"
             assert (row["ref"] in meta["dataset_sources"])==(role=="development")
             all_refs.add(row["ref"])
-    assert len(all_refs)==19 and len(meta["dataset_sources"])==6
+    assert len(all_refs)==19 and len(meta["dataset_sources"])==7
+    assert meta["dataset_sources"][-1]=="thomastedison/phisinglenai-audit-labels-024"
 
 
 def test_static(tmp_path):
