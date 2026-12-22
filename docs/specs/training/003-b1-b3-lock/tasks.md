@@ -281,3 +281,10 @@
 - [x] F4304 Kiểm thử, báo cáo và hai nhật ký.
 
 [Tổng kết 001–042](../../../../reports/ml-review-001-042.md) · [Báo cáo 043](../../../../reports/kaggle-043.md) · [Đối chứng theo tầng](../../../../reports/kaggle-043/matched.csv). Kaggle 154005262 v1 tái lập 032 FULL và 2.995 FN chung, chưa có xác nhận độc lập mới.
+
+## Lượt 044 · Kiểm tra n-gram và đuôi miền
+
+- [ ] F4401 Khôi phục và kiểm đếm n-gram chạm đuôi theo khóa train.
+- [ ] F4402 Kaggle tái lập 043 và đo sức hỗ trợ theo nhóm fit.
+- [ ] F4403 Kiểm độ nhạy, FN/TP cùng tầng và thay đổi quyết định.
+- [ ] F4404 Kiểm thử, báo cáo và cập nhật hai nhật ký.

@@ -184,3 +184,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-041-weights.md) và [bài học](
 ## SC-043 · Phase 5 · B1 đầy đủ và lỗi chung
 
 Theo [bàn giao](../../../next_turn/2026-12-22-042-calibration.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-042-calibration.md), dừng chỉnh calibration hostname. Theo yêu cầu mới quay lại PhreshPhish B1 đủ 28 biến và n-gram, tách kết quả VN chỉ hostname. Tổng kết 001–042 theo loại bằng chứng. Giữ baseline 022, chuẩn 020, x3, B3, test và nhãn confirmation đóng. Không tối ưu theo lỗi, không sửa nhãn, không xuất mô hình triển khai.
+
+## SC-044 · Phase 5 · N-gram hostname và đuôi miền
+
+Theo [bàn giao](../../../next_turn/2026-12-22-043-b1-errors.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-043-b1-errors.md), kiểm nguy cơ học thuộc các chuỗi hiếm và độ nhạy với đuôi miền trên B1 đầy đủ. Phân biệt khả năng khái quát sang nhóm miền mới với mức phụ thuộc tín hiệu. Giữ 022, 020, x3, B3, test và nhãn confirmation đóng. Không đổi mô hình hoặc ngưỡng theo kết quả held.
