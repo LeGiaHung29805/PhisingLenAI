@@ -1,0 +1,5 @@
+kind,clusters,duplicate_clusters,duplicate_rows,cross_clusters,cross_rows,mixed_clusters,miss_clusters,miss_with_peer,miss_redundant,miss_largest,miss_any_peer,miss_other_group,miss_mixed,miss_other_rows
+html,10787,0,0,0,0,0,327,0,0,1,0,0,0,0
+visible,10228,228,787,0,0,2,322,10,5,2,28,0,1,24
+dom_all,9421,381,1747,210,1098,3,309,29,18,5,44,7,0,24
+dom,9472,363,1678,194,1038,2,309,29,18,5,44,7,0,24

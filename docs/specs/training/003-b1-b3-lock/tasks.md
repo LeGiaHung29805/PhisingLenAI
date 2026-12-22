@@ -414,10 +414,10 @@
 - [x] F6402 Phân tầng liên kết, bốn nhóm URL và tín hiệu 063.
 - [x] F6403 Ghép ba phía, kiểm độ phủ, khoảng cách ngưỡng và SHAP ngoài fold.
 - [x] F6404 Ghi giới hạn, bằng chứng, kiểm thử và hai nhật ký.
-- [ ] F6501 Rà trùng giao diện và cụm HTML.
-- [ ] F6502 Đối chứng không query, trọng số theo cụm và độ nhạy với mười nhóm lớn nhất theo 064.
-- [ ] F6503 Kiểm giao learn–held và độ nhạy khi tách nhóm theo khung DOM.
-- [ ] F6504 Kiểm thử, kết luận, giới hạn và hai nhật ký.
+- [x] F6501 Rà trùng giao diện và cụm HTML.
+- [x] F6502 Đối chứng không query, trọng số theo cụm và độ nhạy với mười nhóm lớn nhất theo 064.
+- [x] F6503 Kiểm giao learn–held và độ nhạy khi tách nhóm theo khung DOM.
+- [x] F6504 Kiểm thử, kết luận, giới hạn và hai nhật ký.
 - [ ] F6601 Đo xuyên nguồn, giữ riêng dữ liệu xác nhận.
 - [ ] F6701 Khóa bộ feature và pipeline ML truyền thống.
 - [ ] F6801 Fit quy mô lớn nếu đủ điều kiện, khóa artifact và ngưỡng.
@@ -427,3 +427,5 @@
 [Báo cáo 063](../../../../reports/kaggle-063.md) · [Kaggle 154153159 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-diagnosis-063/versions/1) COMPLETE. 208 kiểm thử đạt. Khớp ba đối chứng 062. Ghép được 709/723 trang thiếu đích ít dấu hiệu HTML thiếu. Không xác định được lỗi thu thập từ snapshot tĩnh. [Bàn giao](../../../next_turn/2026-12-23-063-link-diagnosis.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-063-link-diagnosis.md).
 
 [Báo cáo 064](../../../../reports/kaggle-064.md) · [Kaggle 154155154 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-miss-audit-064/versions/1) COMPLETE. 213 kiểm thử đạt. Ghép ba phía đủ 327 hàng trên 22 tầng. 272 hàng xa cả hai ngưỡng, 18 hàng giao 723 trang của 063. [Bàn giao](../../../next_turn/2026-12-23-064-miss-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-064-miss-audit.md).
+
+[Báo cáo 065](../../../../reports/kaggle-065.md) · [Kaggle 154162808 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-template-audit-065/versions/1) COMPLETE. 218 kiểm thử đạt. Khớp 064, ghép không query 324/327 hàng, 194 khung DOM xuyên nhóm. Đã đo lại 25 fold sau gộp. [Bàn giao](../../../next_turn/2026-12-23-065-template-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-065-template-audit.md).
