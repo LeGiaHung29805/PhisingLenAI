@@ -248,7 +248,9 @@
 
 ## Lượt 040 · Đối chứng nguồn
 
-- [ ] F4001 Xác minh 039 và cách ly nhóm giữa ba phần.
-- [ ] F4002 Kaggle 3 phương án × 5 fold, log quá trình fit.
-- [ ] F4003 Kiểm confusion matrix, hiệu chuẩn và ảnh hưởng hàng lặp.
-- [ ] F4004 Bằng chứng, giới hạn, hai nhật ký và kiểm thử.
+- [x] F4001 Xác minh 039 và cách ly nhóm giữa ba phần.
+- [x] F4002 Kaggle 3 phương án × 5 fold, log quá trình fit.
+- [x] F4003 Kiểm confusion matrix, hiệu chuẩn và ảnh hưởng hàng lặp.
+- [x] F4004 Bằng chứng, giới hạn, hai nhật ký và kiểm thử.
+
+[Báo cáo 040](../../../../reports/kaggle-040.md) · [Theo nguồn và fold](../../../../reports/kaggle-040/metrics.csv) · [Lịch sử](../../../../reports/kaggle-040/history.csv). Kaggle 153972856 v1 hoàn tất 15 lần fit. Chưa đạt hai chỉ tiêu, chưa xác nhận độc lập.
