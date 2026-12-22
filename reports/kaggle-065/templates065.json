@@ -1,0 +1,16 @@
+{
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "split": "080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44",
+  "signature": "89e16de23d943cd9269adda5d019c29c9ab33fe65cd9a988e9099c4e278d6c15",
+  "shards": {
+    "train-000.parquet": "9a9c693a95daeddb127c4446df4c5673b3f1a39e457ffe964b9849069bd739fe",
+    "train-001.parquet": "260cb9c93299f6b244d48321fe115523159770f4e73446b382473628c6e81d74",
+    "train-014.parquet": "e179724438ea500e2a171b8b8f7b01dc51f312fb7bad94af4657bf199fff65c6",
+    "train-028.parquet": "30b2b5f3dbcaeae4da5a2d08d1021e5bb365404592994d0c824b34477284f4af",
+    "train-042.parquet": "efc332a8f4e84acd524e34e4b862f3a9f6d415ca2227c4fe5f12cad2e2d0033b",
+    "train-054.parquet": "f862faba880c17573779cdfd4e93b4152edcaa12fb0ac237deae0a2adfa7674c"
+  },
+  "selectolax": "1.0.2",
+  "sha256": "714b0308838ebbec0cb84774db015476be5b136a56ebf75890a98cd4efdaef17",
+  "extractor": "8a4f4c993f39857a935ea50fac9dcc0a5ee85a52b5e37e93cfe00bd393fba52f"
+}
