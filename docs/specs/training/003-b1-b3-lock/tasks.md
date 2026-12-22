@@ -416,6 +416,8 @@
 - [x] F6404 Ghi giới hạn, bằng chứng, kiểm thử và hai nhật ký.
 - [ ] F6501 Rà trùng giao diện và cụm HTML.
 - [ ] F6502 Đối chứng không query, trọng số theo cụm và độ nhạy với mười nhóm lớn nhất theo 064.
+- [ ] F6503 Kiểm giao learn–held và độ nhạy khi tách nhóm theo khung DOM.
+- [ ] F6504 Kiểm thử, kết luận, giới hạn và hai nhật ký.
 - [ ] F6601 Đo xuyên nguồn, giữ riêng dữ liệu xác nhận.
 - [ ] F6701 Khóa bộ feature và pipeline ML truyền thống.
 - [ ] F6801 Fit quy mô lớn nếu đủ điều kiện, khóa artifact và ngưỡng.

@@ -358,3 +358,11 @@ Kiểm tái lập bổ sung 058 v2 sau v1. Các quyết định chấm gốc v1 
 ## Điều chỉnh 065 theo [bằng chứng 064](../../../../reports/kaggle-064.md)
 
 Lượt 065 giữ kiểm toán trùng HTML và giao diện. Ghép lại ba phía chỉ trên URL không query, so với phép ghép 064. Kiểm độ phủ, số hàng bị loại, chênh lệch SHAP từng khối và cờ khẩn cấp khi mỗi cụm có trọng số bằng nhau. Tách ảnh hưởng của mười nhóm lớn nhất (103/327 hàng). Không dùng chính 327 hàng để chọn ngưỡng hoặc fit. Cần dấu vân tay nội dung từ nguồn train đã xác minh, không coi trùng 62 cột là trùng HTML.
+
+## Lượt 065 · Đăng ký trước khi chạy
+
+1. Dùng sáu shard train đã xác minh tại 059, chỉ trích các hàng pilot train, kiểm SHA, URL, nội dung, chữ ký và thứ tự. Cục bộ tạo mã cụm không nhãn, không xuất nội dung, miền, URL hay hash từng trang. Kaggle CPU riêng tư offline, dự kiến 4–15 phút, timeout 1.800 giây. 102 hàng thiếu HTML chỉ dùng B1 dự phòng. Phát lại 25 fold và ba cấu hình 064, 180 vòng CatBoost, Platt riêng.
+2. So hash HTML nguyên văn, văn bản chuẩn hóa của pipeline (văn bản ngắn dùng hash HTML), cấu trúc DOM theo thứ tự thẻ và quan hệ cha con, bỏ chữ và thuộc tính. Báo riêng cây dưới 20 thẻ, không gộp các cây nhỏ theo cấu trúc trong phân tích chính. Đếm hàng trùng trong 327, trùng với toàn train và xuyên nhóm, giao learn–held qua 25 fold, nhãn khác nhau. Không coi cùng cấu trúc là cùng thương hiệu hoặc cùng nhãn.
+3. Tái hiện 327 hàng / 206 nhóm, 22 tầng của 064. Lặp ghép ba phía chỉ với URL không query, giữ cùng thước đo theo hàng và cân bằng theo nhóm, văn bản và khung DOM. Loại mười nhóm lỗi lớn nhất (hòa theo mã nhóm tăng dần), báo số hàng còn lại. Đối chiếu biên SVM, ExtraTrees, SHAP các khối, query_length và cờ khẩn cấp. Đánh giá độ phủ, chỉ so chênh theo cùng vùng có đối chứng. Không sửa URL hay quy hiệu ứng nhân quả cho query.
+4. Nếu có giao khung DOM ≥20 thẻ giữa các nhóm, nối bắc cầu với nhóm gốc trên train, phát lại bản gốc trên 5 seed × 5 fold với nhóm mới. Kiểm không giao, ghi hash và so Recall/FPR W25, W50, B1, B3 và số mẫu lỗi cũ còn bỏ sót. Giữ giá trị ngưỡng theo seed/fold 047 và B3 riêng 051 để kiểm độ nhạy. Các ngưỡng cũ không độc lập với cách chia mới, phép so đổi cả thành phần fold. Không dùng làm nghiệm thu hay tối ưu.
+5. Ghi bằng chứng tổng hợp, giới hạn, điều kiện 066 và hai nhật ký. Không xuất model hoặc mã cụm vào Git.

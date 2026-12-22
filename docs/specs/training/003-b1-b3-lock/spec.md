@@ -252,3 +252,7 @@ Theo [bàn giao 062](../../../next_turn/2026-12-23-062-link-bins.md) và [bài h
 ## SC-064 · Phase 5 · Kiểm toán 327 hàng lỗi chung
 
 Theo [bàn giao 063](../../../next_turn/2026-12-23-063-link-diagnosis.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-063-link-diagnosis.md), xác định lỗi do điểm gần ngưỡng, thiếu tín hiệu đang đo hay tín hiệu có mặt nhưng đóng góp không đủ. Kiểm giao với 723 trang thiếu đích ít dấu hiệu HTML thiếu trước khi áp dụng kết luận 063. Giữ chuẩn 020, baseline 022, B3 016, ngưỡng số 047 và ngưỡng B3 riêng 051. Chỉ pilot train. Không chọn mẫu fit từ lỗi, chỉnh nhãn, xuất định danh, thay ngưỡng hoặc mở pilot validation, confirmation và test. Không suy ra nguyên nhân nhân quả hay số mẫu cần PhoBERT từ HTML tĩnh.
+
+## SC-065 · Phase 5 · HTML trùng, cấu trúc DOM và query
+
+Theo [bàn giao 064](../../../next_turn/2026-12-23-064-miss-audit.md) và [bài học 064](../../../rut_kinh_nghiem/2026-12-23-064-miss-audit.md), kiểm tra 327 mẫu có tập trung ở mẫu trang lặp và chênh lệch điểm còn bao nhiêu khi đối chứng cũng không có query. Phân biệt trùng byte, dấu vân tay văn bản và khung DOM. Không suy ra giao diện hiển thị giống nhau từ HTML tĩnh. Giữ chuẩn 020, baseline 022, B3 016, ngưỡng số 047 và B3 riêng 051. Chỉ pilot train, không thay nhãn, không mở pilot validation, confirmation hoặc test. Không dùng lỗi để fit hay chọn ngưỡng.
