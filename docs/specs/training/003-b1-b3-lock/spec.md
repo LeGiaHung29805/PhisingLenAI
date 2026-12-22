@@ -172,3 +172,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-038-feature-compatibility.md) và
 ## SC-040 · Phase 5 · Đối chứng nguồn B1
 
 Theo [bàn giao](../../../next_turn/2026-12-22-039-hostname.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-039-hostname.md), so PH, VN và BOTH trên 9 số hostname cùng n-gram 2–5. So tác động của cả quy trình fit và hiệu chuẩn theo nguồn trên cùng train ngoài fold. Không dùng đường dẫn, cờ giao thức, nguồn, nhóm hay mã hàng làm feature. Không suy x3 ngoài root từ hostname. Không sửa baseline 022, B3, x3 gốc, không dùng validation, confirmation hoặc test để fit hay đo. Thiếu khóa nội dung PhishVN nên BOTH chỉ là thí nghiệm phát triển, chưa chứng minh độc lập nội dung.
+
+## SC-041 · Phase 5 · Trọng số nguồn B1
+
+Theo [bàn giao](../../../next_turn/2026-12-22-040-hostname.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-040-hostname.md), so BOTH 040 tự nhiên và cân bằng 50/50 chỉ khi fit hai bộ phân loại. Kiểm giả thuyết PH lấn át VN qua AP, phân bố điểm và số đếm từng nguồn. Giữ 9 biến hostname, n-gram 2–5, baseline 022, B3, x3 gốc, test và confirmation đóng. Không coi nguồn dữ liệu là feature hoặc tuyến suy luận. Chỉ đánh giá phát triển do thiếu đối chiếu nội dung xuyên nguồn.

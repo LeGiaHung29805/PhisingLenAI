@@ -254,3 +254,10 @@
 - [x] F4004 Bằng chứng, giới hạn, hai nhật ký và kiểm thử.
 
 [Báo cáo 040](../../../../reports/kaggle-040.md) · [Theo nguồn và fold](../../../../reports/kaggle-040/metrics.csv) · [Lịch sử](../../../../reports/kaggle-040/history.csv). Kaggle 153972856 v1 hoàn tất 15 lần fit. Chưa đạt hai chỉ tiêu, chưa xác nhận độc lập.
+
+## Lượt 041 · Trọng số theo nguồn
+
+- [ ] F4101 Tái lập split và đối chứng tự nhiên 040.
+- [ ] F4102 Kiểm tổng trọng số, chạy 2 × 5 fold Kaggle.
+- [ ] F4103 So điểm từng mô hình, ngưỡng và thay đổi quyết định theo nguồn.
+- [ ] F4104 Kiểm thử, báo cáo và cập nhật hai nhật ký.
