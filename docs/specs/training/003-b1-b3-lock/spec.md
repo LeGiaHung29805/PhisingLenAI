@@ -248,3 +248,7 @@ Theo [bàn giao 062](../../../next_turn/2026-12-23-062-link-bins.md) và [bài h
 ## Lộ trình 063–070 · ML truyền thống
 
 [Chi tiết từng lượt](plan.md#lộ-trình-063070) · [Theo dõi](tasks.md#lộ-trình-063070). 063–067 thuộc Phase 5. Mục tiêu là kiểm tra tính tổng quát và chốt đầu vào. 068–070 phụ thuộc điều kiện dữ liệu và nghiệm thu Phase 6. Không tự động chuyển bước khi thiếu bằng chứng. Mỗi lượt cần đăng ký chi tiết trước khi chạy theo nhật ký mới nhất. Giữ test cuối đóng trong toàn bộ lộ trình, không dùng lại confirmation cũ để chọn mô hình, không thay điều kiện G2. B1 022, chuẩn URL 020, B3 016 và ngưỡng 047 là đối chứng cố định. W25, W50 là các tuyến nghiên cứu. PhoBERT, XLM-R và B4 tiếp tục theo bộ 004 sau khi đủ điều kiện.
+
+## SC-064 · Phase 5 · Kiểm toán 327 hàng lỗi chung
+
+Theo [bàn giao 063](../../../next_turn/2026-12-23-063-link-diagnosis.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-063-link-diagnosis.md), xác định lỗi do điểm gần ngưỡng, thiếu tín hiệu đang đo hay tín hiệu có mặt nhưng đóng góp không đủ. Kiểm giao với 723 trang thiếu đích ít dấu hiệu HTML thiếu trước khi áp dụng kết luận 063. Giữ chuẩn 020, baseline 022, B3 016, ngưỡng số 047 và ngưỡng B3 riêng 051. Chỉ pilot train. Không chọn mẫu fit từ lỗi, chỉnh nhãn, xuất định danh, thay ngưỡng hoặc mở pilot validation, confirmation và test. Không suy ra nguyên nhân nhân quả hay số mẫu cần PhoBERT từ HTML tĩnh.

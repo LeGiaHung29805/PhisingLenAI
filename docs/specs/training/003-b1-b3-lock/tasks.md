@@ -410,7 +410,10 @@
 - [x] F6302 Tách trạng thái đích, kiểm dấu hiệu chất lượng HTML và bốn nhóm URL.
 - [x] F6303 Ghép tầng, kiểm độ phủ, thay đổi theo nhãn và độ nhạy theo nhóm.
 - [x] F6304 Kiểm thử, báo cáo, giới hạn và hai nhật ký.
-- [ ] F6401 Kiểm toán 327 mẫu 051 và đối chứng.
+- [ ] F6401 Tái hiện 051 và 063, kiểm ngưỡng, split, 327 hàng và 206 nhóm.
+- [ ] F6402 Phân tầng liên kết, bốn nhóm URL và tín hiệu 063.
+- [ ] F6403 Ghép ba phía, kiểm độ phủ, khoảng cách ngưỡng và SHAP ngoài fold.
+- [ ] F6404 Ghi giới hạn, bằng chứng, kiểm thử và hai nhật ký.
 - [ ] F6501 Rà trùng giao diện và cụm HTML.
 - [ ] F6601 Đo xuyên nguồn, giữ riêng dữ liệu xác nhận.
 - [ ] F6701 Khóa bộ feature và pipeline ML truyền thống.
