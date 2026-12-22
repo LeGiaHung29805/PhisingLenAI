@@ -1,0 +1,79 @@
+{
+  "run": "041",
+  "spec": "b3e8279",
+  "weights": "natural or N/(2*n_source) for SVM and ET only",
+  "device": "Kaggle CPU",
+  "seed": 42,
+  "epoch": "N/A",
+  "sklearn": "1.6.1",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "params": {
+    "svm": {
+      "C": 4,
+      "class_weight": null,
+      "dual": true,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "loss": "squared_hinge",
+      "max_iter": 5000,
+      "multi_class": "ovr",
+      "penalty": "l2",
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    },
+    "forest": {
+      "bootstrap": false,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 2,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 400,
+      "n_jobs": 2,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": true
+    }
+  },
+  "calibrator": "Pipeline(steps=[('featureunion',\n                 FeatureUnion(transformer_list=[('splinetransformer',\n                                                 SplineTransformer(degree=2,\n                                                                   include_bias=False)),\n                                                ('polynomialfeatures',\n                                                 PolynomialFeatures(include_bias=False,\n                                                                    interaction_only=True))])),\n                ('logisticregression',\n                 LogisticRegression(C=10, max_iter=2000, random_state=42))])",
+  "tfidf": {
+    "norm": "l2",
+    "smooth_idf": true,
+    "sublinear_tf": false,
+    "use_idf": true
+  },
+  "numeric": "StandardScaler clip 5 x0.12",
+  "columns": [
+    1,
+    2,
+    6,
+    9,
+    14,
+    18,
+    20,
+    25,
+    27
+  ],
+  "inputs": {
+    "ph-host.npz": "58e46f29d6cc7cc2a5ad5b096fc04459c4faf52fe1d04a449bc56ed69e845958",
+    "ph-rows.npz": "3eea9f9bd3339216376dc5fd788de3e5077491e8f161376b2dfb6b8b49262c33",
+    "vn-host.npz": "f5c330a037147525503f9db83989d958083056d55841db0b32d34a0dbb9b5287",
+    "vn-rows.npz": "b96217f075fb2943cb4c13e7d771f653c58f03ade1d292e5f9198c21a3f95dcc"
+  },
+  "split011": "dc543caa2412db6f1f97874caf3aed44f29763d9a70b8a136250bd3a3c8cc2a9",
+  "vn005": "527c6d8d1fe57fc930adc93593aa80c3801ceb6db3e0bcb6df265b33593710d7",
+  "components": 77012,
+  "split_hash": "d7cbd6ceca37b65adeafb30eb10a819ba3b54eab3dcbb444f7565888dc15ce57",
+  "seconds": 185.79933129300002,
+  "peak_mib": 787.30078125
+}

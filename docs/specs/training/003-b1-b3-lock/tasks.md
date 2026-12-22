@@ -257,7 +257,9 @@
 
 ## Lượt 041 · Trọng số theo nguồn
 
-- [ ] F4101 Tái lập split và đối chứng tự nhiên 040.
-- [ ] F4102 Kiểm tổng trọng số, chạy 2 × 5 fold Kaggle.
-- [ ] F4103 So điểm từng mô hình, ngưỡng và thay đổi quyết định theo nguồn.
-- [ ] F4104 Kiểm thử, báo cáo và cập nhật hai nhật ký.
+- [x] F4101 Tái lập split và đối chứng tự nhiên 040.
+- [x] F4102 Kiểm tổng trọng số, chạy 2 × 5 fold Kaggle.
+- [x] F4103 So điểm từng mô hình, ngưỡng và thay đổi quyết định theo nguồn.
+- [x] F4104 Kiểm thử, báo cáo và cập nhật hai nhật ký.
+
+[Báo cáo 041](../../../../reports/kaggle-041.md) · [Trọng số](../../../../reports/kaggle-041/splits.csv) · [Metrics](../../../../reports/kaggle-041/metrics.csv) · [Điểm](../../../../reports/kaggle-041/profiles.csv). Kaggle 153975340 v1 hoàn tất, tái lập 040, chưa đạt mục tiêu.
