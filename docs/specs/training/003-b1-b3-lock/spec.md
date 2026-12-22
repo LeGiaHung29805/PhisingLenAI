@@ -208,3 +208,7 @@ Theo [bàn giao 047](../../../next_turn/2026-12-22-047-fusion-stability.md) và 
 ## SC-049 · Phase 5 · Trung vị ngưỡng bootstrap
 
 Theo [bàn giao 048](../../../next_turn/2026-12-22-048-fpr-diagnosis.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-048-fpr-diagnosis.md), so ngưỡng 047 với trung vị bootstrap theo nhóm cho B1/B3 25/75 và 50/50. Giữ FPR phần chọn ngưỡng <1,5% kể cả dự phòng B1. Kiểm số fold chấm vượt 2%, độ phân tán, chi phí Recall và nhóm báo nhầm lặp. Không thay B1 022, chuẩn 020 hoặc B3 016. Chỉ dùng pilot train, đóng pilot validation, confirmation và test.
+
+## SC-050 · Phase 5 · Nhóm hợp pháp bị báo nhầm lặp lại
+
+Theo [bàn giao 049](../../../next_turn/2026-12-22-049-bootstrap-median.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-049-bootstrap-median.md), điều tra 57 nhóm âm có FP cả 5 seed ở B1/B3 25/75 và đối chiếu 53 nhóm ở 50/50. Đo đóng góp điểm và đặc trưng, đối chiếu nhóm tương đồng và tìm dấu hiệu xung đột nhãn. Không học ngoại lệ, loại hàng hay đổi ngưỡng. Giữ 047 ở 1,5%, baseline 022, chuẩn 020 và B3 016. Chỉ pilot train. Pilot validation, confirmation và test đóng.

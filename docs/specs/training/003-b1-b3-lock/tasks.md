@@ -335,3 +335,10 @@
 - [x] F4904 Kiểm thử, báo cáo và hai nhật ký.
 
 [Báo cáo 049](../../../../reports/kaggle-049.md) · [Kaggle 154082306 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-bootstrap-median-049/versions/1) COMPLETE · 25 fold khớp 048, 156 kiểm thử đạt. Số fold vượt FPR không giảm. Giữ đối chứng 047, chưa đủ G2.
+
+## Lượt 050 · Điều tra báo nhầm dai dẳng
+
+- [ ] F5001 Khớp nhóm, ngưỡng, số đếm và lỗi lặp.
+- [ ] F5002 Đối chiếu hai tỷ lệ và đóng góp điểm.
+- [ ] F5003 Kiểm SHAP, đặc trưng đối chứng, dấu hiệu nhãn và giới hạn.
+- [ ] F5004 Kiểm thử, báo cáo và hai nhật ký.
