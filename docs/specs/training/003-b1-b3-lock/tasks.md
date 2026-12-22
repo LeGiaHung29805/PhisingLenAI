@@ -344,3 +344,13 @@
 - [x] F5004 Kiểm thử, báo cáo và hai nhật ký.
 
 [Báo cáo 050](../../../../reports/kaggle-050.md) · [Kaggle 154112245 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-persistent-fp-050/versions/1) COMPLETE · 25 fold khớp 048, 161 kiểm thử đạt. 57 nhóm lặp cùng hàng, 42 nhóm chung. Chưa đủ G2.
+
+## Lượt 051–057 · Lỗi chung và feature
+
+- [ ] F51 Phân tích FN chung và đối chiếu FP 050.
+- [ ] F52 Kiểm 62 cột và hành vi trích xuất.
+- [ ] F53 Phân loại ứng viên và khóa thiết kế.
+- [ ] F54 Kiểm độ phủ, rò rỉ và nhất quán.
+- [ ] F55 So riêng từng nhóm.
+- [ ] F56 Kiểm kết hợp nếu đủ điều kiện.
+- [ ] F57 Kiểm ổn định và thiên lệch.

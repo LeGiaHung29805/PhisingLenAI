@@ -212,3 +212,7 @@ Theo [bàn giao 048](../../../next_turn/2026-12-22-048-fpr-diagnosis.md) và [b�
 ## SC-050 · Phase 5 · Nhóm hợp pháp bị báo nhầm lặp lại
 
 Theo [bàn giao 049](../../../next_turn/2026-12-22-049-bootstrap-median.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-049-bootstrap-median.md), điều tra 57 nhóm âm có FP cả 5 seed ở B1/B3 25/75 và đối chiếu 53 nhóm ở 50/50. Đo đóng góp điểm và đặc trưng, đối chiếu nhóm tương đồng và tìm dấu hiệu xung đột nhãn. Không học ngoại lệ, loại hàng hay đổi ngưỡng. Giữ 047 ở 1,5%, baseline 022, chuẩn 020 và B3 016. Chỉ pilot train. Pilot validation, confirmation và test đóng.
+
+## SC-051–057 · Phase 5 · Từ lỗi bỏ sót đến kiểm chứng feature
+
+Theo [bàn giao 050](../../../next_turn/2026-12-22-050-persistent-fp.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-050-persistent-fp.md), đo lỗi chung B1/B3, kiểm 62 biến và chỉ thử bổ sung tín hiệu có thể tính nhất quán. Giữ baseline 022, chuẩn 020, B3 016 và quy tắc 047 với ngân sách FPR <1,5%. Chỉ học bản đối chứng trên pilot train, giữ pilot validation, confirmation và test đóng. Không học theo ID hoặc nguồn. Không dùng dữ liệu chấm để fit, hiệu chuẩn hay chọn ngưỡng. Đây là nghiên cứu trước G2.
