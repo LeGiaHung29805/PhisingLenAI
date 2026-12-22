@@ -1,0 +1,10 @@
+{
+  "rows": 91748,
+  "unique": 91736,
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "hashes": {
+    "new044.npz": "46446be82c495ccf01a7e9e605c386f5191da4c466887eeaca79c6508817d182",
+    "old044.npz": "1edcd7dc35e6166fd77e881b156602102da5f2ea7fc0fdf292ac094770a0e17f",
+    "tails044.npz": "94459cbe13ae9d80d979b543fe260a53cfdcab80c5acf9d5f23617e260b6bed0"
+  }
+}
