@@ -272,3 +272,10 @@
 - [x] F4204 Kiểm thử, bằng chứng và hai nhật ký.
 
 [Báo cáo 042](../../../../reports/kaggle-042.md) · [SHA điểm, trọng số](../../../../reports/kaggle-042/splits.csv) · [Metrics](../../../../reports/kaggle-042/metrics.csv). Kaggle 153991310 v1 hoàn tất 5 cặp nền và 10 lần hiệu chuẩn, khớp 041, chưa đạt mục tiêu.
+
+## Lượt 043 · Trở lại B1 đầy đủ
+
+- [ ] F4301 Rà 001–042 theo phạm vi đánh giá và chọn cặp đối chiếu.
+- [ ] F4302 Kaggle tái lập 5 fold, trọng số, số đếm và kiểm B3.
+- [ ] F4303 Phân rã lỗi chung, bất đồng và đối chiếu theo tầng.
+- [ ] F4304 Kiểm thử, báo cáo và hai nhật ký.

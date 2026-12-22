@@ -180,3 +180,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-040-hostname.md) và [bài học]
 ## SC-042 · Phase 5 · Trọng số hiệu chuẩn B1
 
 Theo [bàn giao](../../../next_turn/2026-12-22-041-weights.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-041-weights.md), giữ fit 50/50 của 041 và so trọng số tự nhiên với 50/50 chỉ trong logistic hiệu chuẩn. Kiểm liệu cân bằng nguồn ở bước này cải thiện xác suất và phát hiện trên VN mà vẫn kiểm soát báo nhầm trên cả hai nguồn. Giữ baseline 022, B3 và x3 gốc. Không dùng nguồn làm feature hoặc chọn ngưỡng suy luận riêng. Test và confirmation đóng, không dùng validation để điều chỉnh.
+
+## SC-043 · Phase 5 · B1 đầy đủ và lỗi chung
+
+Theo [bàn giao](../../../next_turn/2026-12-22-042-calibration.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-042-calibration.md), dừng chỉnh calibration hostname. Theo yêu cầu mới quay lại PhreshPhish B1 đủ 28 biến và n-gram, tách kết quả VN chỉ hostname. Tổng kết 001–042 theo loại bằng chứng. Giữ baseline 022, chuẩn 020, x3, B3, test và nhãn confirmation đóng. Không tối ưu theo lỗi, không sửa nhãn, không xuất mô hình triển khai.
