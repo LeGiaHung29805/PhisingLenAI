@@ -370,7 +370,9 @@
 
 ## Lượt 059 · Độ phủ DOM
 
-- [ ] F5901 Xác minh nguồn, chỉ mục pilot train và bốn nhóm 058.
-- [ ] F5902 Trích xuất tín hiệu điều hướng và quan hệ form từ HTML gốc.
-- [ ] F5903 Kaggle kiểm độ phủ theo nhóm, nhãn và giới hạn.
-- [ ] F5904 Kiểm thử, CSV và hai nhật ký.
+- [x] F5901 Xác minh nguồn, chỉ mục pilot train và bốn nhóm 058.
+- [x] F5902 Trích xuất tín hiệu điều hướng và quan hệ form từ HTML gốc.
+- [x] F5903 Kaggle kiểm độ phủ theo nhóm, nhãn và giới hạn.
+- [x] F5904 Kiểm thử, CSV và hai nhật ký.
+
+[Báo cáo 059](../../../../reports/kaggle-059.md) · [Kaggle 154138895 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-dom-coverage-059/versions/1) COMPLETE. 187 kiểm thử đạt. 21 biến, 10.787 hàng đủ HTML, bốn nhóm khớp 058. Trích xuất cục bộ sau lỗi kết nối nguồn Kaggle, kiểm toán trên Kaggle. Không fit hay xét G2.

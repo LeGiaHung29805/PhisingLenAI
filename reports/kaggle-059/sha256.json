@@ -1,0 +1,16 @@
+{
+  "kernel": 154138895,
+  "version": 1,
+  "code": "1aba442",
+  "script": "707bc56bff3f55b0124fb0bf8347ec6bbebfa8621ad1173c7ae341d51af11211",
+  "files": {
+    "comparison.csv": "8c1b57a8fccc0cfb6c1f74048671ae14118bf3e02ac1aefcfe81489f8d494065",
+    "coverage.csv": "e43a667220408ea2deb260b42fec6f921c9b35d021e74449b3ea8eb3059ebc21",
+    "dom-coverage.png": "2846e2d60bdb6757d50703bced0b0aa3d32492974663629ce6b452dbdc51829c",
+    "dom059.json": "a35109002f6d839790bc8b6de45fa25634724b37f460a4ec40704ee792a76bb0",
+    "features.csv": "88d7d44e7ba58ffb842cab477dea5367239a105bbf1003ab17fea2cba4baae39",
+    "kaggle-log.json": "961ed8ffd479e00d531bd3007a479f08f776bbb4b21db0bb2a5d0d1a98f2918c",
+    "quality.csv": "b7859762f7cf9e1fadfce1f4c2de96ade6293c219b08c52fa345ca9f09c993e4",
+    "run.json": "57d1a7cae4fb4d454152bf7f108ddf044b085109ef37b1a8eb636784299fc298"
+  }
+}

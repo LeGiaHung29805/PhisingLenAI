@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":5.187816167,"data":"COVERAGE {'cell': -1, 'label': -1, 'total': 10889, 'groups': 9169, 'eligible': 10787, 'missing': 102, 'extracted': 10787, 'coverage': 0.990632748645422}\n"}
+,{"stream_name":"stdout","time":5.187887721,"data":"COVERAGE {'cell': -1, 'label': 0, 'total': 6592, 'groups': 6255, 'eligible': 6517, 'missing': 75, 'extracted': 6517, 'coverage': 0.988622572815534}\n"}
+,{"stream_name":"stdout","time":5.187895376,"data":"COVERAGE {'cell': -1, 'label': 1, 'total': 4297, 'groups': 2916, 'eligible': 4270, 'missing': 27, 'extracted': 4270, 'coverage': 0.9937165464277403}\n"}
+,{"stream_name":"stdout","time":5.188066704,"data":"COVERAGE {'cell': 0, 'label': -1, 'total': 335, 'groups': 276, 'eligible': 335, 'missing': 0, 'extracted': 335, 'coverage': 1.0}\n"}
+,{"stream_name":"stdout","time":5.188073666,"data":"COVERAGE {'cell': 0, 'label': 0, 'total': 56, 'groups': 54, 'eligible': 56, 'missing': 0, 'extracted': 56, 'coverage': 1.0}\n"}
+,{"stream_name":"stdout","time":5.188076732,"data":"COVERAGE {'cell': 0, 'label': 1, 'total': 279, 'groups': 222, 'eligible': 279, 'missing': 0, 'extracted': 279, 'coverage': 1.0}\n"}
+,{"stream_name":"stdout","time":5.188079555,"data":"COVERAGE {'cell': 1, 'label': -1, 'total': 752, 'groups': 677, 'eligible': 748, 'missing': 4, 'extracted': 748, 'coverage': 0.9946808510638298}\n"}
+,{"stream_name":"stdout","time":5.188082457,"data":"COVERAGE {'cell': 1, 'label': 0, 'total': 26, 'groups': 26, 'eligible': 26, 'missing': 0, 'extracted': 26, 'coverage': 1.0}\n"}
+,{"stream_name":"stdout","time":5.18808512,"data":"COVERAGE {'cell': 1, 'label': 1, 'total': 726, 'groups': 651, 'eligible': 722, 'missing': 4, 'extracted': 722, 'coverage': 0.9944903581267218}\n"}
+,{"stream_name":"stdout","time":5.188088183,"data":"COVERAGE {'cell': 2, 'label': -1, 'total': 7116, 'groups': 6136, 'eligible': 7038, 'missing': 78, 'extracted': 7038, 'coverage': 0.9890387858347386}\n"}
+,{"stream_name":"stdout","time":5.188097082,"data":"COVERAGE {'cell': 2, 'label': 0, 'total': 5531, 'groups': 5218, 'eligible': 5468, 'missing': 63, 'extracted': 5468, 'coverage': 0.9886096546736576}\n"}
+,{"stream_name":"stdout","time":5.188099677,"data":"COVERAGE {'cell': 2, 'label': 1, 'total': 1585, 'groups': 919, 'eligible': 1570, 'missing': 15, 'extracted': 1570, 'coverage': 0.9905362776025236}\n"}
+,{"stream_name":"stdout","time":5.188102699,"data":"COVERAGE {'cell': 3, 'label': -1, 'total': 2686, 'groups': 2203, 'eligible': 2666, 'missing': 20, 'extracted': 2666, 'coverage': 0.992553983618764}\n"}
+,{"stream_name":"stdout","time":5.188111655,"data":"COVERAGE {'cell': 3, 'label': 0, 'total': 979, 'groups': 977, 'eligible': 967, 'missing': 12, 'extracted': 967, 'coverage': 0.9877425944841676}\n"}
+,{"stream_name":"stdout","time":5.18811442,"data":"COVERAGE {'cell': 3, 'label': 1, 'total': 1707, 'groups': 1227, 'eligible': 1699, 'missing': 8, 'extracted': 1699, 'coverage': 0.9953134153485648}\n"}
+,{"stream_name":"stdout","time":5.218313392,"data":"DONE 1.8486871759999985\n"}
+,{"stream_name":"stderr","time":8.398781685,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8.398826197,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8.792798521,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8.792926856,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11.221214484,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12.813333857,"data":"[NbConvertApp] Writing 318341 bytes to __results__.html\n"}
+]

@@ -1,0 +1,4 @@
+*.csv -text whitespace=cr-at-eol
+kaggle-log.json -text whitespace=cr-at-eol
+dom059.json -text whitespace=cr-at-eol
+run.json -text whitespace=cr-at-eol
