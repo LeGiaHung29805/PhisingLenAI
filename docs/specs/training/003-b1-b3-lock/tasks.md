@@ -361,7 +361,9 @@
 
 ## Lượt 058 · Kiểm soát thiên lệch HTTPS và cấu trúc URL
 
-- [ ] F5801 Khóa ngưỡng, kiểm hash chia nhóm và đối chứng 047.
-- [ ] F5802 Kaggle cân bằng B1 trong phần học và dùng chung B3.
-- [ ] F5803 Kiểm độ phủ, chênh lệch có điều kiện, hiệu năng và lỗi ưu tiên.
-- [ ] F5804 Kiểm thử, CSV, báo cáo và hai nhật ký.
+- [x] F5801 Khóa ngưỡng, kiểm hash chia nhóm và đối chứng 047.
+- [x] F5802 Kaggle cân bằng B1 trong phần học và dùng chung B3.
+- [x] F5803 Kiểm độ phủ, chênh lệch có điều kiện, hiệu năng và lỗi ưu tiên.
+- [x] F5804 Kiểm thử, CSV, báo cáo và hai nhật ký.
+
+[Báo cáo 058](../../../../reports/kaggle-058.md) · [Kaggle 154131814 v2](https://www.kaggle.com/code/thomastedison/phisinglenai-url-bias-058/versions/2) COMPLETE. 174 kiểm thử đạt. Các ngưỡng số và kết quả chấm gốc khớp 047. Chênh lệch sát ngưỡng trên phần tune đã đo riêng. Giữ cấu hình gốc, chưa đủ G2.
