@@ -379,7 +379,9 @@
 
 ## Lượt 060 · Đối chứng DOM
 
-- [ ] F6001 Kiểm ma trận 059, ngưỡng 047 và 051, hash split.
-- [ ] F6002 Fit bốn cấu hình, ghi lịch sử và chỉ số từng tuyến.
-- [ ] F6003 Kiểm bốn nhóm URL và tái hiện lỗi chung 051.
-- [ ] F6004 Kiểm thử, báo cáo, hai nhật ký và quyết định.
+- [x] F6001 Kiểm ma trận 059, ngưỡng 047 và 051, hash split.
+- [x] F6002 Fit bốn cấu hình, ghi lịch sử và chỉ số từng tuyến.
+- [x] F6003 Kiểm bốn nhóm URL và tái hiện lỗi chung 051.
+- [x] F6004 Kiểm thử, báo cáo, hai nhật ký và quyết định.
+
+[Báo cáo 060](../../../../reports/kaggle-060.md) · [Kaggle 154140672 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-dom-ablation-060/versions/1) COMPLETE. 193 kiểm thử đạt. Khớp split và kết quả held gốc 047/051. W25 Navigation 84,864% / 1,517%, 9/25 fold tune ngoài ngân sách. Không thay baseline, không xét G2.
