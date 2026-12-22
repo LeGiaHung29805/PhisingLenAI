@@ -204,3 +204,7 @@ Theo [bàn giao 046](../../../next_turn/2026-12-22-046-score-fusion.md) và [bà
 ## SC-048 · Phase 5 · Vì sao một số fold vượt 2%?
 
 Theo [bàn giao 047](../../../next_turn/2026-12-22-047-fusion-stability.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-047-fusion-stability.md), đo độ nhạy FPR khi thay riêng mẫu chọn ngưỡng và khi thay riêng thành phần nhóm website chấm. Đo mức tập trung và lặp lại lỗi. Giữ 25/75 và 50/50, ngân sách chọn ngưỡng <1,5%, không tối ưu bằng nhãn chấm. Không đổi B1 022, chuẩn 020, B3 016. Chỉ dùng pilot train, đóng pilot validation, confirmation và test.
+
+## SC-049 · Phase 5 · Trung vị ngưỡng bootstrap
+
+Theo [bàn giao 048](../../../next_turn/2026-12-22-048-fpr-diagnosis.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-048-fpr-diagnosis.md), so ngưỡng 047 với trung vị bootstrap theo nhóm cho B1/B3 25/75 và 50/50. Giữ FPR phần chọn ngưỡng <1,5% kể cả dự phòng B1. Kiểm số fold chấm vượt 2%, độ phân tán, chi phí Recall và nhóm báo nhầm lặp. Không thay B1 022, chuẩn 020 hoặc B3 016. Chỉ dùng pilot train, đóng pilot validation, confirmation và test.

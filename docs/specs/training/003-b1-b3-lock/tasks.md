@@ -326,3 +326,10 @@
 - [x] F4804 Kiểm thử, báo cáo và hai nhật ký.
 
 [Báo cáo 048](../../../../reports/kaggle-048.md) · [Kaggle 154077027 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-fpr-diagnosis-048/versions/1) COMPLETE · 25 fold khớp 047, 151 kiểm thử đạt. 9/11 trường hợp vi phạm nhạy hơn với ngưỡng. Chưa đủ G2.
+
+## Lượt 049 · Bootstrap Median Threshold
+
+- [ ] F4901 Khóa thiết kế và kiểm hash, đối chứng 048.
+- [ ] F4902 Chạy Kaggle, so trung vị và kiểm ngân sách 1,5%.
+- [ ] F4903 Đo độ ổn định, Recall và báo nhầm lặp lại.
+- [ ] F4904 Kiểm thử, báo cáo và hai nhật ký.
