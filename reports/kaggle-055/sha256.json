@@ -1,0 +1,17 @@
+{
+  "kernel": 154126934,
+  "version": 1,
+  "code": "1aadb1b",
+  "script": "6be570ab4f2722fffcd40f08fa79829cc5550755a20f8dd41e1fd7c0ee8da923",
+  "files": {
+    "coverage.csv": "be0c05d95e3fb6762b283b9f7444d251ba96d25bef254cb5a376d115736c55c8",
+    "folds.csv": "ea2b9108a4582af685e1f7019a1fb548646d14b11036c55ce4347627ea6dbaee",
+    "history.csv": "903a698d3916a61b4bed20b4fcb7ed753d10477f4e1ae4f65f85493dc55f6e05",
+    "hyperparameters.json": "b0b4af74e4518a89654c17155067aa618513315066afd3e8742be01b0396f75e",
+    "kaggle-log.json": "07f2a7e510c5f5673f38a18515dcbd6b3251975a0c62aec4d842fa14385a7917",
+    "metrics.csv": "07cfd7e3ad3bb668cbf946b3d086c7f1b595a08473057e761f3a2c0b4391c768",
+    "slices.csv": "dae90d2b301a29b9ed2beab4921df86da6029f4bf1f0bc93ed504482bc34ef13",
+    "splits.csv": "bc754417d86da4e4312bb4f5da278ce5f28c8b6a02cc0709a1b11d9812698755",
+    "summary.csv": "12efd37c22c6417200f607d720f08ecd914942a9199fa2613ecf04fac5afd43c"
+  }
+}

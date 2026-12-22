@@ -349,10 +349,12 @@
 
 - [x] F51 Phân tích FN chung và đối chiếu FP 050.
 - [x] F52 Kiểm 62 cột và hành vi trích xuất.
-- [ ] F53 Phân loại ứng viên và khóa thiết kế.
-- [ ] F54 Kiểm độ phủ, rò rỉ và nhất quán.
-- [ ] F55 So riêng từng nhóm.
-- [ ] F56 Kiểm kết hợp nếu đủ điều kiện.
-- [ ] F57 Kiểm ổn định và thiên lệch.
+- [x] F53 Phân loại ứng viên và khóa thiết kế.
+- [x] F54 Kiểm độ phủ, rò rỉ và nhất quán.
+- [x] F55 So riêng từng nhóm.
+- [x] F56 Kiểm kết hợp nếu đủ điều kiện.
+- [x] F57 Kiểm ổn định và thiên lệch.
 
 [051–052 · Kaggle 154122760 v1](../../../../reports/kaggle-051.md) · Đã kiểm vector và fixture, chưa đối chiếu toàn bộ HTML.
+
+[053–057 · Kaggle 154126934 v1](../../../../reports/kaggle-055.md) · 9 biến từ vector, 150 lần fit CatBoost. 167 kiểm thử đạt. B+C 25/75 tăng 0,041 điểm Recall, chưa ổn định theo nhóm. Phần tái trích xuất HTML mới kiểm một tệp, chưa thử các biến cần DOM toàn pilot. Chưa đạt G2.

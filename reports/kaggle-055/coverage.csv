@@ -1,0 +1,10 @@
+block,feature,n,present,positive,negative
+A,password_and_sensitive_field,10787,71,13,58
+A,sensitive_cross_action,10787,101,53,48
+A,sensitive_urgency,10787,248,133,115
+B,sensitive_brand_conflict,10787,310,147,163
+B,sensitive_missing_policy,10787,862,384,478
+B,sensitive_url_keyword,10787,228,80,148
+C,sensitive_redirect,10787,450,184,266
+C,sensitive_zero_external,10787,664,350,314
+C,sensitive_post_no_local_action,10787,37,30,7
