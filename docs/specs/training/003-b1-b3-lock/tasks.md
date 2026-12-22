@@ -275,7 +275,9 @@
 
 ## Lượt 043 · Trở lại B1 đầy đủ
 
-- [ ] F4301 Rà 001–042 theo phạm vi đánh giá và chọn cặp đối chiếu.
-- [ ] F4302 Kaggle tái lập 5 fold, trọng số, số đếm và kiểm B3.
-- [ ] F4303 Phân rã lỗi chung, bất đồng và đối chiếu theo tầng.
-- [ ] F4304 Kiểm thử, báo cáo và hai nhật ký.
+- [x] F4301 Rà 001–042 theo phạm vi đánh giá và chọn cặp đối chiếu.
+- [x] F4302 Kaggle tái lập 5 fold, trọng số, số đếm và kiểm B3.
+- [x] F4303 Phân rã lỗi chung, bất đồng và đối chiếu theo tầng.
+- [x] F4304 Kiểm thử, báo cáo và hai nhật ký.
+
+[Tổng kết 001–042](../../../../reports/ml-review-001-042.md) · [Báo cáo 043](../../../../reports/kaggle-043.md) · [Đối chứng theo tầng](../../../../reports/kaggle-043/matched.csv). Kaggle 154005262 v1 tái lập 032 FULL và 2.995 FN chung, chưa có xác nhận độc lập mới.
