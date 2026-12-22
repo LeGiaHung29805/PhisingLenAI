@@ -347,10 +347,12 @@
 
 ## Lượt 051–057 · Lỗi chung và feature
 
-- [ ] F51 Phân tích FN chung và đối chiếu FP 050.
-- [ ] F52 Kiểm 62 cột và hành vi trích xuất.
+- [x] F51 Phân tích FN chung và đối chiếu FP 050.
+- [x] F52 Kiểm 62 cột và hành vi trích xuất.
 - [ ] F53 Phân loại ứng viên và khóa thiết kế.
 - [ ] F54 Kiểm độ phủ, rò rỉ và nhất quán.
 - [ ] F55 So riêng từng nhóm.
 - [ ] F56 Kiểm kết hợp nếu đủ điều kiện.
 - [ ] F57 Kiểm ổn định và thiên lệch.
+
+[051–052 · Kaggle 154122760 v1](../../../../reports/kaggle-051.md) · Đã kiểm vector và fixture, chưa đối chiếu toàn bộ HTML.
