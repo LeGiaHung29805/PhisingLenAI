@@ -299,3 +299,10 @@
 - [x] F4504 Kiểm thử, báo cáo và cập nhật hai nhật ký.
 
 [Báo cáo 045](../../../../reports/kaggle-045.md) · [Quyết định](../../../../reports/kaggle-045/metrics.csv) · [Lỗi](../../../../reports/kaggle-045/errors.csv). Kaggle 154061966 v1 hoàn tất, B3 bắt 65/115 FN của B1. OR vượt trần FP, chưa có xác nhận độc lập mới.
+
+## Lượt 046 · Ghép điểm B1 và B3
+
+- [ ] F4601 Kiểm nguồn và tách nhóm hai tầng.
+- [ ] F4602 Kaggle học điểm ngoài fold và Logistic, chốt ngưỡng riêng.
+- [ ] F4603 So ba trọng số và các đối chứng, kiểm bất đồng, coverage và khoảng theo nhóm.
+- [ ] F4604 Bằng chứng, kiểm thử và hai nhật ký.

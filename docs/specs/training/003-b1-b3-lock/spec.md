@@ -192,3 +192,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-043-b1-errors.md) và [bài học
 ## SC-045 · Phase 5 · B3 bổ sung được gì cho B1?
 
 Theo [bàn giao](../../../next_turn/2026-12-22-044-hostname.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-044-hostname.md), ngừng chỉnh n-gram, kiểm tính bổ sung trên pilot PhreshPhish. Đo B3 cứu bao nhiêu FN của B1, báo nhầm mới, lỗi chung và khả năng ghép ở ngưỡng gốc. Khóa B1 022, chuẩn 020, CatBoost F07 và hiệu chuẩn B3 016. Không fit, không chọn ngưỡng hay tuyến bằng pilot. Giữ test và nhãn confirmation đóng.
+
+## SC-046 · Phase 5 · Kết hợp điểm ngoài fold
+
+Theo [bàn giao](../../../next_turn/2026-12-22-045-b1-b3.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-045-b1-b3.md), so trung bình có trọng số và Logistic Regression trên cặp xác suất B1, B3 ngoài nhóm. Pilot train từng tham gia fit nên phải học lại bản đối chứng trong fold. Giữ nguyên artifact 022 và B3 016 cùng ngưỡng đã khóa. Không dùng pilot validation 045, test, confirmation hoặc nhãn nguồn ngoài để học hay chấm. Không xuất model triển khai.
