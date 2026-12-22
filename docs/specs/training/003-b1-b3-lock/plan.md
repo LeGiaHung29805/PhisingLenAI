@@ -281,3 +281,11 @@
 - 053 thiết kế biến theo kết quả 051–052, rà tín hiệu trùng lặp với schema và khả năng dùng khi suy luận. Tách biến cần DOM gốc khỏi tương tác tính được từ vector.
 - 054 trích xuất, kiểm điều kiện áp dụng, độ phủ và rò rỉ trước fit. Không giả định các trường nhập cùng form nếu chỉ có số đếm toàn trang.
 - 055 đối chứng từng nhóm với B3 gốc, cùng fold, thuật toán và ngân sách. 056 kết hợp nhóm đủ điều kiện. 057 đánh giá ổn định trên các seed tách riêng, kiểm bias theo nhóm cấu trúc, không coi chia lại pilot là xác nhận độc lập. Đăng ký tiêu chí trước chạy.
+
+## Khóa thiết kế 053–057 trước fit
+
+- 053. Ba nhóm nhị phân độc lập từ 62 cột gốc. A gồm đồng hiện mật khẩu và trường OTP/PIN/thẻ, thông tin nhạy cảm và form đi khác miền, thông tin nhạy cảm và từ thúc giục. B gồm thông tin nhạy cảm kèm xung đột thương hiệu, kèm thiếu link liên hệ/chính sách, kèm từ nhạy cảm trên URL. C gồm thông tin nhạy cảm kèm chuyển hướng, kèm tỷ lệ liên kết ngoài bằng 0, kèm form POST nhưng không thấy action nội miền. Nhạy cảm nghĩa là có ô mật khẩu hoặc trường OTP/PIN/thẻ. Không suy ra cùng form hay đích nhận thực tế. Không xem tỷ lệ 0 là thiếu điều hướng.
+- 054. Kiểm đủ 62 cột hữu hạn, nhị phân, số hàng dương theo biến, cột hằng/trùng, hash split. Kiểm fixture và dùng chung hàm với suy luận thử. Không học từ dữ liệu ngoài hay từ kết quả chấm. Ghi riêng các biến cần DOM chưa tái tạo được.
+- 055. Kaggle CPU riêng tư offline 3–15 phút, timeout 1.800 giây. Seed chia nhóm 47, 5 fold 047. Dùng chung B1, học lại bản nghiên cứu CatBoost 180 cây, Platt như 046 cho từng nhóm so với gốc. Từng cấu hình dùng quy tắc 047 trên cùng phần chọn ngưỡng, ngân sách <1,5%, không dùng ngưỡng số của mô hình khác. Tuyến chính 25/75, đối chiếu 50/50.
+- 056. Chọn nhóm tăng TP so với gốc trên seed 47, FPR gộp <2% và không tăng số fold vi phạm 2% ở 25/75. Nếu có từ hai nhóm đạt, thử ghép đúng các nhóm đó. Luôn đo thêm A+B+C như đối chứng tương tác đăng ký trước, không tự động đề cử.
+- 057. Đánh giá tất cả cấu hình cố định trên bốn seed 147, 247, 347, 447, tách kết quả khỏi sàng lọc. Đo số fold vi phạm, Recall, FP, FN theo HTTPS và path gốc so với ngoài gốc. Ưu tiên ứng viên vượt sàng lọc, tăng Recall trung bình, đạt 80% / <2% cả bốn lần và không tăng số fold vượt FPR. Cùng hàng chia lại, không phải kiểm định độc lập. Không đổi model đã khóa.

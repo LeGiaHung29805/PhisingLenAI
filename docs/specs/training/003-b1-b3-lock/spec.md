@@ -216,3 +216,7 @@ Theo [bàn giao 049](../../../next_turn/2026-12-22-049-bootstrap-median.md) và 
 ## SC-051–057 · Phase 5 · Từ lỗi bỏ sót đến kiểm chứng feature
 
 Theo [bàn giao 050](../../../next_turn/2026-12-22-050-persistent-fp.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-050-persistent-fp.md), đo lỗi chung B1/B3, kiểm 62 biến và chỉ thử bổ sung tín hiệu có thể tính nhất quán. Giữ baseline 022, chuẩn 020, B3 016 và quy tắc 047 với ngân sách FPR <1,5%. Chỉ học bản đối chứng trên pilot train, giữ pilot validation, confirmation và test đóng. Không học theo ID hoặc nguồn. Không dùng dữ liệu chấm để fit, hiệu chuẩn hay chọn ngưỡng. Đây là nghiên cứu trước G2.
+
+## SC-053–057 · Nhóm biến bổ sung cho B3 nghiên cứu
+
+Từ 051, nhóm FN có ô mật khẩu, form sang miền khác và từ thúc giục nhiều hơn đối chứng. Thử tương tác có sẵn ở thời điểm suy luận. Không gán nhãn mới, không dùng trường nhận dạng, thống kê theo nhãn hay nguồn. Tất cả biến dưới đây có phạm vi toàn trang. 052 xác minh cùng tỷ lệ liên kết ngoài 0 có thể có hoặc không có anchor. Việc tách hai trường hợp cần DOM gốc trên toàn pilot.
