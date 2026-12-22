@@ -376,3 +376,10 @@
 - [x] F5904 Kiểm thử, CSV và hai nhật ký.
 
 [Báo cáo 059](../../../../reports/kaggle-059.md) · [Kaggle 154138895 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-dom-coverage-059/versions/1) COMPLETE. 187 kiểm thử đạt. 21 biến, 10.787 hàng đủ HTML, bốn nhóm khớp 058. Trích xuất cục bộ sau lỗi kết nối nguồn Kaggle, kiểm toán trên Kaggle. Không fit hay xét G2.
+
+## Lượt 060 · Đối chứng DOM
+
+- [ ] F6001 Kiểm ma trận 059, ngưỡng 047 và 051, hash split.
+- [ ] F6002 Fit bốn cấu hình, ghi lịch sử và chỉ số từng tuyến.
+- [ ] F6003 Kiểm bốn nhóm URL và tái hiện lỗi chung 051.
+- [ ] F6004 Kiểm thử, báo cáo, hai nhật ký và quyết định.

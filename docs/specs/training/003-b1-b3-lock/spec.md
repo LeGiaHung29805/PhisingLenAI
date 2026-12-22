@@ -228,3 +228,7 @@ Theo [bàn giao 057](../../../next_turn/2026-12-22-057-study.md) và [bài học
 ## SC-059 · Phase 5 · Đặc trưng DOM từ HTML gốc
 
 Theo [bàn giao 058](../../../next_turn/2026-12-22-058-url-bias.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-058-url-bias.md), mở rộng bộ đo nghiên cứu, kiểm độ phủ và phân bố trên bốn nhóm giao thức × path trước khi fit. Không thay schema sản xuất, ngưỡng số 047, B1 022, chuẩn URL 020, B3 016. Không fit, không mở pilot validation, confirmation và test. Không truy cập website, chạy JS, tải tài nguyên trang hoặc gửi biểu mẫu.
+
+## SC-060 · Phase 5 · Giá trị dự đoán của DOM
+
+Theo [bàn giao 059](../../../next_turn/2026-12-22-059-dom-coverage.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-059-dom-coverage.md), so B3 016 gốc với Navigation, Form và Combined trên pilot train. Đo lợi ích trên bốn nhóm URL và lỗi chung 051. Giữ B1 022, chuẩn 020, ngưỡng số 047 và bản B3 đang khóa. Chỉ fit bản nghiên cứu. Không dùng lỗi 051 để chọn hàng học, không mở pilot validation, confirmation hay test.
