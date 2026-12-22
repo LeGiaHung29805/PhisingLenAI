@@ -1,0 +1,16 @@
+{
+  "kernel": 154112245,
+  "version": 1,
+  "code": "598de64",
+  "script": "88a96627adef41f5231b7deb27e83d183cb858105541d9131b64092849b2dd2b",
+  "files": {
+    "cohorts.csv": "c4d541da707dd9feb166f9c7f88d88cbb6d7b61cab397c127b92aa68c5b76e1e",
+    "components.csv": "965471488958a4057ddd0acb01b2788bd5c6d376084806dd8735f186ee63b8f0",
+    "folds.csv": "ac27f20dd67ffe25122b7668e86dc307278c57da1f6ed3a485d63fb64d3e647e",
+    "history.csv": "ff3bd208bf10014867a916c5691bad88a8ee1c60cc2511a20cea54d099e07833",
+    "hyperparameters.json": "fafe2b6c13f9f1127c0effb22b3229184bfefbb9cdcc97b15d111bbc2ca35ebf",
+    "kaggle-log.json": "9bf80b458cb4433a67fd21b19befc0b2e42e311b0425c9f20cb7314970b616b5",
+    "profiles.csv": "d8fa3e3f3198cdcca8cc08d3d963e2ecf67807e3f40eeeea072b07fd88ab8a5d",
+    "splits.csv": "bc754417d86da4e4312bb4f5da278ce5f28c8b6a02cc0709a1b11d9812698755"
+  }
+}

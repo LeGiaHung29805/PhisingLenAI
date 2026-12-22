@@ -338,7 +338,9 @@
 
 ## Lượt 050 · Điều tra báo nhầm dai dẳng
 
-- [ ] F5001 Khớp nhóm, ngưỡng, số đếm và lỗi lặp.
-- [ ] F5002 Đối chiếu hai tỷ lệ và đóng góp điểm.
-- [ ] F5003 Kiểm SHAP, đặc trưng đối chứng, dấu hiệu nhãn và giới hạn.
-- [ ] F5004 Kiểm thử, báo cáo và hai nhật ký.
+- [x] F5001 Khớp nhóm, ngưỡng, số đếm và lỗi lặp.
+- [x] F5002 Đối chiếu hai tỷ lệ và đóng góp điểm.
+- [x] F5003 Kiểm SHAP, đặc trưng đối chứng, dấu hiệu nhãn và giới hạn.
+- [x] F5004 Kiểm thử, báo cáo và hai nhật ký.
+
+[Báo cáo 050](../../../../reports/kaggle-050.md) · [Kaggle 154112245 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-persistent-fp-050/versions/1) COMPLETE · 25 fold khớp 048, 161 kiểm thử đạt. 57 nhóm lặp cùng hàng, 42 nhóm chung. Chưa đủ G2.
