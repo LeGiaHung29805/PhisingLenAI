@@ -245,3 +245,10 @@
 - [x] F3904 Báo cáo, bằng chứng và hai nhật ký.
 
 [Bằng chứng 039](../../../../reports/kaggle-039.md) · [Kiểm giao](../../../../reports/kaggle-039/overlap.json) · [Bảng feature](../../../../reports/kaggle-039/features.csv). Kaggle 153887781 v1 hoàn tất. Chưa fit hoặc thay baseline.
+
+## Lượt 040 · Đối chứng nguồn
+
+- [ ] F4001 Xác minh 039 và cách ly nhóm giữa ba phần.
+- [ ] F4002 Kaggle 3 phương án × 5 fold, log quá trình fit.
+- [ ] F4003 Kiểm confusion matrix, hiệu chuẩn và ảnh hưởng hàng lặp.
+- [ ] F4004 Bằng chứng, giới hạn, hai nhật ký và kiểm thử.

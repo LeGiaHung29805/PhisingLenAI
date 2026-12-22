@@ -168,3 +168,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-037-dataset-audit.md) và [bài h
 ## SC-039 · Phase 5 · Hostname chung
 
 Theo [bàn giao](../../../next_turn/2026-12-22-038-feature-compatibility.md) và [bài học 038](../../../rut_kinh_nghiem/2026-12-22-038-feature-compatibility.md), tạo bộ đầu vào chỉ từ hostname cho PhreshPhish và PhishVN v4. Kiểm trùng miền đăng ký thay vì dựa vào chuỗi có path. Không nhập bronze, val, challenge, test, confirmation, nguồn 037 hoặc Content Study. Giữ [022](baseline-b1.json), 020, B3 và x3 ở quy trình gốc. Không fit hoặc chọn ngưỡng.
+
+## SC-040 · Phase 5 · Đối chứng nguồn B1
+
+Theo [bàn giao](../../../next_turn/2026-12-22-039-hostname.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-039-hostname.md), so PH, VN và BOTH trên 9 số hostname cùng n-gram 2–5. So tác động của cả quy trình fit và hiệu chuẩn theo nguồn trên cùng train ngoài fold. Không dùng đường dẫn, cờ giao thức, nguồn, nhóm hay mã hàng làm feature. Không suy x3 ngoài root từ hostname. Không sửa baseline 022, B3, x3 gốc, không dùng validation, confirmation hoặc test để fit hay đo. Thiếu khóa nội dung PhishVN nên BOTH chỉ là thí nghiệm phát triển, chưa chứng minh độc lập nội dung.
