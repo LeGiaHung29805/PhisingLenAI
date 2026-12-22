@@ -320,7 +320,9 @@
 
 ## Lượt 048 · Ngưỡng và nhóm website
 
-- [ ] F4801 Tái hiện hash và quyết định tổng hợp 047.
-- [ ] F4802 Kaggle kiểm hai phép bootstrap riêng ở 1,5%.
-- [ ] F4803 Đo tập trung FP, tái diễn và độ nhạy từng fold.
-- [ ] F4804 Kiểm thử, báo cáo và hai nhật ký.
+- [x] F4801 Tái hiện hash và quyết định tổng hợp 047.
+- [x] F4802 Kaggle kiểm hai phép bootstrap riêng ở 1,5%.
+- [x] F4803 Đo tập trung FP, tái diễn và độ nhạy từng fold.
+- [x] F4804 Kiểm thử, báo cáo và hai nhật ký.
+
+[Báo cáo 048](../../../../reports/kaggle-048.md) · [Kaggle 154077027 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-fpr-diagnosis-048/versions/1) COMPLETE · 25 fold khớp 047, 151 kiểm thử đạt. 9/11 trường hợp vi phạm nhạy hơn với ngưỡng. Chưa đủ G2.

@@ -1,0 +1,17 @@
+{
+  "kernel": 154077027,
+  "version": 1,
+  "code": "f2ec78e",
+  "script": "96ff05d943d68f5f074fe7a05307394b4736e677bac594c11b40f2c74ee78d62",
+  "files": {
+    "comparison.csv": "b5a89dd235312491271a88fdf72cd222478885340e2a7fb567e85623a54ffcb3",
+    "concentration.csv": "6cee68b1ee9389c20d2cbab1738f4a010942dc3625a031d9b9eb3c95283a652c",
+    "folds.csv": "3cc0da2ec59042e0a8fe2a5a80951a51e30a8a5e422ca396a959a6fa2a212416",
+    "history.csv": "78d05775c339fd34a3758be4c4b5b82cde3618baa5b9a9dc7f9b76e0478b6df6",
+    "hyperparameters.json": "19face924c4c87f1b33f40b924411f3881192c6f808a4ecc5cf2ff5619222ffd",
+    "kaggle-log.json": "ed49d59eb5c3d2686dc2dfcbb0d76910772f4358d84a8ae0750f27e1fc7d7610",
+    "recurrence.csv": "b5c36f0574785453dd0f729134d8a67710f562e597694b32a4727e579360f75e",
+    "sensitivity.csv": "ba3b1f561bb0a7a32bde073da63bd344b0a5fc7b50575d54489f9f10e02c49c0",
+    "splits.csv": "bc754417d86da4e4312bb4f5da278ce5f28c8b6a02cc0709a1b11d9812698755"
+  }
+}
