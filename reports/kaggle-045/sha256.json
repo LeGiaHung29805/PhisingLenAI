@@ -1,0 +1,14 @@
+{
+  "kernel": 154061966,
+  "version": 1,
+  "code": "968e852",
+  "script": "3064a82e0c55aa43e2f2426cbdc2ea921a9b77bfeb8879d0607391075c713987",
+  "files": {
+    "comparison.png": "2ac93b3147aae0870b19e737823a500af01d653d3f9557ccf62a22632a8477bb",
+    "errors.csv": "49dc5028a9a63e9ce0c31ca5bfed301a1228fe7043d459653f0078d57f91d23d",
+    "hyperparameters.json": "32cf05f5329238cddc9d8fe9f44837cf35790ae38e74ef2870233ae859b17af8",
+    "kaggle-log.json": "4660c96ee0d3d43cafb160d2d09d460fb70f79be2c3b7f61369334a5e0c4d5f5",
+    "metrics.csv": "21c97b0c6899f975523d667de812fa78bb67972c990db9db1701c9b92fa83025",
+    "scores.csv": "9521342d7a4a78d529c0ca76f6a53389c23cbd44ac925f220d78aae032346b75"
+  }
+}

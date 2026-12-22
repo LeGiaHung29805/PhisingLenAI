@@ -1,0 +1,76 @@
+{
+  "run": "045",
+  "spec": "6c8ed64",
+  "seed": 42,
+  "draws": 2000,
+  "device": "CPU",
+  "fit": false,
+  "seconds": 8.561893890999983,
+  "numpy": "2.1.3",
+  "config": {
+    "lock": {
+      "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+      "extractor": "434367634ddbda1914dc3518427023ffcd6c4760ff242c5ddec67fd47b64da76",
+      "summary": {
+        "calibration": {
+          "n": 3000,
+          "positive": 720,
+          "groups": 2513
+        },
+        "confirmation": {
+          "n": 8000,
+          "positive": 1867,
+          "groups": 6683
+        },
+        "train": {
+          "n": 89827,
+          "positive": 22707,
+          "groups": 72208
+        },
+        "validation": {
+          "n": 4000,
+          "positive": 910,
+          "groups": 3317
+        }
+      },
+      "hashes": {
+        "lex011.npz": "efc7f230a6427d8e6e70f6bc7b2f2991330c093c30ce3b94dfc48f3ae9e39b67",
+        "numeric011.npy": "85323f2671b8df66a5ed20a56477b60c38433f5fab24daeb94d5c1903b9ee28b",
+        "split011.npz": "dc543caa2412db6f1f97874caf3aed44f29763d9a70b8a136250bd3a3c8cc2a9"
+      }
+    },
+    "pilot": {
+      "intl-keys.npz": "d79c4d50c0ebb4a9a3463cf3753cf690822556118f8e52ae4c9366e97fee660b",
+      "intl.npz": "e8564eb237557acac16a35be469af737a2539d78766816f3fcd59edfb60bc1df",
+      "phresh005.parquet": "b2df0064f9d42a60ad432edaa629db6dd70e9a552631d25b57414cfa946e8988"
+    },
+    "pilot_split": "080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44",
+    "b3": {
+      "original": "cc1140f781a8aa0ac45c38434980eceffdca5dceac541a2b08b894380ef4a505",
+      "cbm_sha": "3695ef3787a1bbfad2f5ff1d1214b20de6f3f8738965cd355366fa91d2df4e4b",
+      "slope": 1.0165252562429192,
+      "intercept": 0.4747513910393621,
+      "threshold": 0.8492289332888017,
+      "brier": 0.04514869411736052
+    },
+    "thresholds": {
+      "b1": 0.534131775186149,
+      "b3": 0.8097757217068369
+    },
+    "sklearn": "1.6.1",
+    "catboost": "1.2.10",
+    "bundle_sha256": "6960452cdfcb9ae49810242f346eea799c6e56f202983638da1d83091c98a5f3",
+    "normalization": {
+      "policy": "b1-root-slash-020",
+      "policy_sha": "28ea23d37a088f93d4beb35e7cdea38d831240c6f57dd73c9bf2a4ae7487ac46",
+      "hashes": {
+        "dev020-text.npz": "9fcff41ddf685271c16ed9891f20e58fccdf969c9600013940b241f9ad9d7e0f",
+        "dev020.npz": "89d9e72bda603ebed444eccc0b9750183d2cd266a0c42fa705ca71a2a4c0fb92",
+        "outside020-text.npz": "fc520b96ef355f81b32efc002e8b3297907e81ef5718a2da3ee8cb7212c9c32e",
+        "outside020.npz": "57448127b8916599e73a7377ac3a5e3b2abfa92f1778ffb05f416ab7ca22169c",
+        "reverse020-text.npz": "97f1392b29168996f10445270a6e08a1fc02c323e73da9f08b4d79d0b75189f0",
+        "reverse020.npz": "63c77f53a9fb7c324908697f90e7426521cf8c94cc3c8ad0aea4acff38ce068a"
+      }
+    }
+  }
+}

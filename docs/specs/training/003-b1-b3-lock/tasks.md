@@ -293,7 +293,9 @@
 
 ## Lượt 045 · Bổ sung B3
 
-- [ ] F4501 Kiểm khóa và tái lập B1, B3.
-- [ ] F4502 Kaggle đối chiếu quyết định ghép cặp và thiếu HTML.
-- [ ] F4503 Kiểm lỗi chung, khoảng theo nhóm và ngân sách FP.
-- [ ] F4504 Kiểm thử, báo cáo và cập nhật hai nhật ký.
+- [x] F4501 Kiểm khóa và tái lập B1, B3.
+- [x] F4502 Kaggle đối chiếu quyết định ghép cặp và thiếu HTML.
+- [x] F4503 Kiểm lỗi chung, khoảng theo nhóm và ngân sách FP.
+- [x] F4504 Kiểm thử, báo cáo và cập nhật hai nhật ký.
+
+[Báo cáo 045](../../../../reports/kaggle-045.md) · [Quyết định](../../../../reports/kaggle-045/metrics.csv) · [Lỗi](../../../../reports/kaggle-045/errors.csv). Kaggle 154061966 v1 hoàn tất, B3 bắt 65/115 FN của B1. OR vượt trần FP, chưa có xác nhận độc lập mới.
