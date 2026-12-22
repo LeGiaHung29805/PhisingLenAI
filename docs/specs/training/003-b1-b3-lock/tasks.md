@@ -263,3 +263,10 @@
 - [x] F4104 Kiểm thử, báo cáo và cập nhật hai nhật ký.
 
 [Báo cáo 041](../../../../reports/kaggle-041.md) · [Trọng số](../../../../reports/kaggle-041/splits.csv) · [Metrics](../../../../reports/kaggle-041/metrics.csv) · [Điểm](../../../../reports/kaggle-041/profiles.csv). Kaggle 153975340 v1 hoàn tất, tái lập 040, chưa đạt mục tiêu.
+
+## Lượt 042 · Hiệu chuẩn 50/50
+
+- [ ] F4201 Kiểm split, điểm chung và đối chứng tự nhiên khớp 041.
+- [ ] F4202 Kaggle 5 cặp nền và 10 lần hiệu chuẩn, kiểm tổng trọng số.
+- [ ] F4203 So chất lượng xác suất, quyết định và nhóm khó theo nguồn.
+- [ ] F4204 Kiểm thử, bằng chứng và hai nhật ký.

@@ -209,3 +209,10 @@
 2. Hai phương án dùng đúng train ứng viên, TF-IDF, scaler, LinearSVC C=4, ExtraTrees 400 cây, ba fold fit, fold hiệu chuẩn kế tiếp và fold chấm như 040. Natural mỗi hàng 1. Balanced đặt w_s=N/(2 n_s) cho mỗi hàng nguồn s với N và n_s chỉ tính trên fit hiện tại. Hai nguồn đều có tổng N/2, tổng N. Chỉ truyền sample_weight cho SVM và cây. Không nhân bản, không cân bằng nhãn.
 3. Cùng quy trình hiệu chuẩn spline, tương tác và logistic không trọng số. Học lại hệ số và ngưỡng trên fold hiệu chuẩn, lấy max hai ngưỡng FPR <2% như 040. Không chỉnh từ điểm ngoài fold. Giữ cả nhóm cách ly khi chấm.
 4. Ghi cấu hình, vòng lặp, tổng trọng số, AP và phân vị điểm theo nhãn từng nguồn, fold cho margin SVM, xác suất cây và điểm sau hiệu chuẩn. So hàng đổi quyết định, tổng ngoài fold, trọng số giảm lặp và nhóm khó. Mục tiêu Recall ≥80% hướng 90%, FPR <2% theo từng nguồn, chưa thay G2.
+
+## Lượt 042 · Đăng ký trước khi fit
+
+1. CPU Kaggle riêng tư offline, seed 42, dự toán 2–8 phút, timeout 1.800 giây. Kiểm SHA ma trận 039 và hash chia nhóm như 041. Đối chiếu TP/FP/TN/FN từng fold và nguồn của calibration tự nhiên với nhánh balanced 041 trước khi diễn giải.
+2. Giữ 9 số hostname, n-gram 2–5, TF-IDF, scaler và trọng số tổng mỗi nguồn N_fit/2 cho LinearSVC C=4 và ExtraTrees 400 cây. Một lần fit cặp nền mỗi fold trên ba fold ứng viên. Dùng chung điểm thô, kiểm SHA điểm trên calibration (i+1 mod 5) và đánh giá (i). Không lọc mẫu khó trên fold đánh giá.
+3. Giữ spline và tương tác. Chỉ logistic C=10 nhận trọng số, tự nhiên mỗi hàng 1 hoặc M/(2 m_s) với M và m_s chỉ đếm hàng calibration tổng và theo nguồn s. Chọn lại ngưỡng bằng số đếm âm không trọng số trên calibration, lấy max hai ngưỡng đảm bảo FPR <2% như 041. Không tối ưu trên dự đoán ngoài fold.
+4. So AP, Brier, ECE 10 khoảng, Recall, FPR, số chuyển quyết định, ngưỡng và phân vị điểm theo nguồn. Kiểm ảnh hưởng bản lặp và nhóm cách ly. Mục tiêu Recall ≥80% hướng 90%, FPR <2% trên từng nguồn. Chưa đủ đối chiếu nội dung, kết quả phát triển không thay xác nhận G2.

@@ -176,3 +176,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-039-hostname.md) và [bài học]
 ## SC-041 · Phase 5 · Trọng số nguồn B1
 
 Theo [bàn giao](../../../next_turn/2026-12-22-040-hostname.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-040-hostname.md), so BOTH 040 tự nhiên và cân bằng 50/50 chỉ khi fit hai bộ phân loại. Kiểm giả thuyết PH lấn át VN qua AP, phân bố điểm và số đếm từng nguồn. Giữ 9 biến hostname, n-gram 2–5, baseline 022, B3, x3 gốc, test và confirmation đóng. Không coi nguồn dữ liệu là feature hoặc tuyến suy luận. Chỉ đánh giá phát triển do thiếu đối chiếu nội dung xuyên nguồn.
+
+## SC-042 · Phase 5 · Trọng số hiệu chuẩn B1
+
+Theo [bàn giao](../../../next_turn/2026-12-22-041-weights.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-041-weights.md), giữ fit 50/50 của 041 và so trọng số tự nhiên với 50/50 chỉ trong logistic hiệu chuẩn. Kiểm liệu cân bằng nguồn ở bước này cải thiện xác suất và phát hiện trên VN mà vẫn kiểm soát báo nhầm trên cả hai nguồn. Giữ baseline 022, B3 và x3 gốc. Không dùng nguồn làm feature hoặc chọn ngưỡng suy luận riêng. Test và confirmation đóng, không dùng validation để điều chỉnh.
