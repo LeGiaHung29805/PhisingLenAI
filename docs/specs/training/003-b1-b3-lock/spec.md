@@ -240,3 +240,11 @@ Theo [bàn giao 060](../../../next_turn/2026-12-22-060-dom-ablation.md) và [bà
 ## SC-062 · Phase 5 · Số liên kết và tỷ lệ nội miền
 
 Theo [bàn giao 061](../../../next_turn/2026-12-23-061-navigation.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-061-navigation.md), so giá trị của số đếm chính xác, phân khoảng và tỷ lệ nội miền. Kiểm tra lợi ích khi có đích hữu dụng, với HTML ngắn và số đếm chưa gặp. Chỉ pilot train. Giữ B1 022, chuẩn 020, B3 016 và ngưỡng 047. Không mở pilot validation, confirmation hoặc test.
+
+## SC-063 · Thiếu liên kết và chất lượng bản HTML
+
+Theo [bàn giao 062](../../../next_turn/2026-12-23-062-link-bins.md) và [bài học 062](../../../rut_kinh_nghiem/2026-12-23-062-link-bins.md), kiểm tra vì sao 21,6/23,8 TP tăng ròng nằm ở trang không có đích hữu dụng. Phân biệt không có thẻ a, có a nhưng không có đích HTTP(S) hợp lệ, có đích, thiếu HTML. Thống kê theo nhãn gốc và dấu hiệu chất lượng trước khi so lỗi cùng cấu trúc. Không gán lại nhãn hay coi thiếu liên kết là lỗi thu thập. Không chạy JS, tải trang, thu thập thêm dữ liệu hoặc xuất định danh.
+
+## Lộ trình 063–070 · ML truyền thống
+
+[Chi tiết từng lượt](plan.md#lộ-trình-063070) · [Theo dõi](tasks.md#lộ-trình-063070). 063–067 thuộc Phase 5. Mục tiêu là kiểm tra tính tổng quát và chốt đầu vào. 068–070 phụ thuộc điều kiện dữ liệu và nghiệm thu Phase 6. Không tự động chuyển bước khi thiếu bằng chứng. Mỗi lượt cần đăng ký chi tiết trước khi chạy theo nhật ký mới nhất. Giữ test cuối đóng trong toàn bộ lộ trình, không dùng lại confirmation cũ để chọn mô hình, không thay điều kiện G2. B1 022, chuẩn URL 020, B3 016 và ngưỡng 047 là đối chứng cố định. W25, W50 là các tuyến nghiên cứu. PhoBERT, XLM-R và B4 tiếp tục theo bộ 004 sau khi đủ điều kiện.

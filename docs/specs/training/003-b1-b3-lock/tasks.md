@@ -403,3 +403,17 @@
 - [x] F6204 Kiểm thử, báo cáo và cập nhật hai nhật ký.
 
 [Báo cáo 062](../../../../reports/kaggle-062.md) · [Kaggle 154149627 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-bins-062/versions/1) COMPLETE. 203 kiểm thử đạt. Khớp ba đối chứng 061. W25 phân khoảng và tỷ lệ tách thiếu 84,775% / 1,535%, 8/25 fold tune không giữ ngân sách. Xem [bàn giao](../../../next_turn/2026-12-23-062-link-bins.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-062-link-bins.md).
+
+## Lộ trình 063–070
+
+- [ ] F6301 Khóa split, ngưỡng và phát lại ba đối chứng 062 trên Kaggle.
+- [ ] F6302 Tách trạng thái đích, kiểm dấu hiệu chất lượng HTML và bốn nhóm URL.
+- [ ] F6303 Ghép tầng, kiểm độ phủ, thay đổi theo nhãn và độ nhạy theo nhóm.
+- [ ] F6304 Kiểm thử, báo cáo, giới hạn và hai nhật ký.
+- [ ] F6401 Kiểm toán 327 mẫu 051 và đối chứng.
+- [ ] F6501 Rà trùng giao diện và cụm HTML.
+- [ ] F6601 Đo xuyên nguồn, giữ riêng dữ liệu xác nhận.
+- [ ] F6701 Khóa bộ feature và pipeline ML truyền thống.
+- [ ] F6801 Fit quy mô lớn nếu đủ điều kiện, khóa artifact và ngưỡng.
+- [ ] F6901 Kiểm T019 và nghiệm thu độc lập G2 nếu đủ bằng chứng.
+- [ ] F7001 Tổng kết ML và XAI, ghi quyết định theo từng điều kiện.
