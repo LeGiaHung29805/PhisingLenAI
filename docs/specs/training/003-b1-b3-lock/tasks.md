@@ -284,7 +284,9 @@
 
 ## Lượt 044 · Kiểm tra n-gram và đuôi miền
 
-- [ ] F4401 Khôi phục và kiểm đếm n-gram chạm đuôi theo khóa train.
-- [ ] F4402 Kaggle tái lập 043 và đo sức hỗ trợ theo nhóm fit.
-- [ ] F4403 Kiểm độ nhạy, FN/TP cùng tầng và thay đổi quyết định.
-- [ ] F4404 Kiểm thử, báo cáo và cập nhật hai nhật ký.
+- [x] F4401 Khôi phục và kiểm đếm n-gram chạm đuôi theo khóa train.
+- [x] F4402 Kaggle tái lập 043 và đo sức hỗ trợ theo nhóm fit.
+- [x] F4403 Kiểm độ nhạy, FN/TP cùng tầng và thay đổi quyết định.
+- [x] F4404 Kiểm thử, báo cáo và cập nhật hai nhật ký.
+
+[Báo cáo 044](../../../../reports/kaggle-044.md) · [Độ phổ biến](../../../../reports/kaggle-044/support_summary.csv) · [Tác động](../../../../reports/kaggle-044/pooled.csv). Kaggle 154052562 v1 hoàn tất, tái lập 043. Chưa có xác nhận độc lập mới.

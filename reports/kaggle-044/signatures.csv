@@ -1,0 +1,4 @@
+label,repeated,mixed,crossfold,n,groups,signatures,common,both_tp,positive022,positive_avg
+0,False,False,False,67120,55001,67120,0,0,1272,1240
+1,False,False,False,22705,17260,22705,2995,19268,19481,19497
+1,True,False,False,2,1,1,0,2,2,2
