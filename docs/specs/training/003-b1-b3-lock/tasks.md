@@ -302,7 +302,9 @@
 
 ## Lượt 046 · Ghép điểm B1 và B3
 
-- [ ] F4601 Kiểm nguồn và tách nhóm hai tầng.
-- [ ] F4602 Kaggle học điểm ngoài fold và Logistic, chốt ngưỡng riêng.
-- [ ] F4603 So ba trọng số và các đối chứng, kiểm bất đồng, coverage và khoảng theo nhóm.
-- [ ] F4604 Bằng chứng, kiểm thử và hai nhật ký.
+- [x] F4601 Kiểm nguồn và tách nhóm hai tầng.
+- [x] F4602 Kaggle học điểm ngoài fold và Logistic, chốt ngưỡng riêng.
+- [x] F4603 So ba trọng số và các đối chứng, kiểm bất đồng, coverage và khoảng theo nhóm.
+- [x] F4604 Bằng chứng, kiểm thử và hai nhật ký.
+
+[Báo cáo 046](../../../../reports/kaggle-046.md) · [Kaggle 154069560 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-score-fusion-046/versions/1) COMPLETE · 20 cặp ngoài nhóm, 141 test đạt. 50/50 đạt 85,11% / 1,987% gộp, vượt 2% ở ba fold. Chưa đạt G2.
