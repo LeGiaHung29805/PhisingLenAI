@@ -308,3 +308,10 @@
 - [x] F4604 Bằng chứng, kiểm thử và hai nhật ký.
 
 [Báo cáo 046](../../../../reports/kaggle-046.md) · [Kaggle 154069560 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-score-fusion-046/versions/1) COMPLETE · 20 cặp ngoài nhóm, 141 test đạt. 50/50 đạt 85,11% / 1,987% gộp, vượt 2% ở ba fold. Chưa đạt G2.
+
+## Lượt 047 · Độ ổn định B1 + B3
+
+- [ ] F4701 Khóa nguồn, cách chia và kiểm tách nhóm.
+- [ ] F4702 Chạy Kaggle và đối chiếu 046 ở 2%.
+- [ ] F4703 Đo biến động qua năm seed, chênh lệch ngân sách và thiếu HTML.
+- [ ] F4704 Kiểm thử, lưu báo cáo, cập nhật hai nhật ký.

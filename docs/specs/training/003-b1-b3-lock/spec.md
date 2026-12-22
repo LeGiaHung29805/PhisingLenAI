@@ -196,3 +196,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-044-hostname.md) và [bài học]
 ## SC-046 · Phase 5 · Kết hợp điểm ngoài fold
 
 Theo [bàn giao](../../../next_turn/2026-12-22-045-b1-b3.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-045-b1-b3.md), so trung bình có trọng số và Logistic Regression trên cặp xác suất B1, B3 ngoài nhóm. Pilot train từng tham gia fit nên phải học lại bản đối chứng trong fold. Giữ nguyên artifact 022 và B3 016 cùng ngưỡng đã khóa. Không dùng pilot validation 045, test, confirmation hoặc nhãn nguồn ngoài để học hay chấm. Không xuất model triển khai.
+
+## SC-047 · Phase 5 · Độ ổn định của ghép điểm
+
+Theo [bàn giao 046](../../../next_turn/2026-12-22-046-score-fusion.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-046-score-fusion.md), kiểm tra 25/75 và 50/50 B1/B3 ở hai ngân sách FPR nghiêm ngặt 1,5% và 2%. Đo số lần vượt giới hạn 2% trên nhóm mới và Recall đánh đổi. Không thay 022, chuẩn 020, B3 016, không dùng pilot validation, test, confirmation hay nhãn VN. Chỉ chấm đối chứng trên pilot train, không xuất mô hình.
