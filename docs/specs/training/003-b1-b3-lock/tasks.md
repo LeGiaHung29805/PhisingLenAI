@@ -410,11 +410,12 @@
 - [x] F6302 Tách trạng thái đích, kiểm dấu hiệu chất lượng HTML và bốn nhóm URL.
 - [x] F6303 Ghép tầng, kiểm độ phủ, thay đổi theo nhãn và độ nhạy theo nhóm.
 - [x] F6304 Kiểm thử, báo cáo, giới hạn và hai nhật ký.
-- [ ] F6401 Tái hiện 051 và 063, kiểm ngưỡng, split, 327 hàng và 206 nhóm.
-- [ ] F6402 Phân tầng liên kết, bốn nhóm URL và tín hiệu 063.
-- [ ] F6403 Ghép ba phía, kiểm độ phủ, khoảng cách ngưỡng và SHAP ngoài fold.
-- [ ] F6404 Ghi giới hạn, bằng chứng, kiểm thử và hai nhật ký.
+- [x] F6401 Tái hiện 051 và 063, kiểm ngưỡng, split, 327 hàng và 206 nhóm.
+- [x] F6402 Phân tầng liên kết, bốn nhóm URL và tín hiệu 063.
+- [x] F6403 Ghép ba phía, kiểm độ phủ, khoảng cách ngưỡng và SHAP ngoài fold.
+- [x] F6404 Ghi giới hạn, bằng chứng, kiểm thử và hai nhật ký.
 - [ ] F6501 Rà trùng giao diện và cụm HTML.
+- [ ] F6502 Đối chứng không query, trọng số theo cụm và độ nhạy với mười nhóm lớn nhất theo 064.
 - [ ] F6601 Đo xuyên nguồn, giữ riêng dữ liệu xác nhận.
 - [ ] F6701 Khóa bộ feature và pipeline ML truyền thống.
 - [ ] F6801 Fit quy mô lớn nếu đủ điều kiện, khóa artifact và ngưỡng.
@@ -422,3 +423,5 @@
 - [ ] F7001 Tổng kết ML và XAI, ghi quyết định theo từng điều kiện.
 
 [Báo cáo 063](../../../../reports/kaggle-063.md) · [Kaggle 154153159 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-diagnosis-063/versions/1) COMPLETE. 208 kiểm thử đạt. Khớp ba đối chứng 062. Ghép được 709/723 trang thiếu đích ít dấu hiệu HTML thiếu. Không xác định được lỗi thu thập từ snapshot tĩnh. [Bàn giao](../../../next_turn/2026-12-23-063-link-diagnosis.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-063-link-diagnosis.md).
+
+[Báo cáo 064](../../../../reports/kaggle-064.md) · [Kaggle 154155154 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-miss-audit-064/versions/1) COMPLETE. 213 kiểm thử đạt. Ghép ba phía đủ 327 hàng trên 22 tầng. 272 hàng xa cả hai ngưỡng, 18 hàng giao 723 trang của 063. [Bàn giao](../../../next_turn/2026-12-23-064-miss-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-064-miss-audit.md).
