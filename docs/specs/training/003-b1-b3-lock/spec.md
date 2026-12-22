@@ -188,3 +188,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-042-calibration.md) và [bài h�
 ## SC-044 · Phase 5 · N-gram hostname và đuôi miền
 
 Theo [bàn giao](../../../next_turn/2026-12-22-043-b1-errors.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-043-b1-errors.md), kiểm nguy cơ học thuộc các chuỗi hiếm và độ nhạy với đuôi miền trên B1 đầy đủ. Phân biệt khả năng khái quát sang nhóm miền mới với mức phụ thuộc tín hiệu. Giữ 022, 020, x3, B3, test và nhãn confirmation đóng. Không đổi mô hình hoặc ngưỡng theo kết quả held.
+
+## SC-045 · Phase 5 · B3 bổ sung được gì cho B1?
+
+Theo [bàn giao](../../../next_turn/2026-12-22-044-hostname.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-044-hostname.md), ngừng chỉnh n-gram, kiểm tính bổ sung trên pilot PhreshPhish. Đo B3 cứu bao nhiêu FN của B1, báo nhầm mới, lỗi chung và khả năng ghép ở ngưỡng gốc. Khóa B1 022, chuẩn 020, CatBoost F07 và hiệu chuẩn B3 016. Không fit, không chọn ngưỡng hay tuyến bằng pilot. Giữ test và nhãn confirmation đóng.

@@ -290,3 +290,10 @@
 - [x] F4404 Kiểm thử, báo cáo và cập nhật hai nhật ký.
 
 [Báo cáo 044](../../../../reports/kaggle-044.md) · [Độ phổ biến](../../../../reports/kaggle-044/support_summary.csv) · [Tác động](../../../../reports/kaggle-044/pooled.csv). Kaggle 154052562 v1 hoàn tất, tái lập 043. Chưa có xác nhận độc lập mới.
+
+## Lượt 045 · Bổ sung B3
+
+- [ ] F4501 Kiểm khóa và tái lập B1, B3.
+- [ ] F4502 Kaggle đối chiếu quyết định ghép cặp và thiếu HTML.
+- [ ] F4503 Kiểm lỗi chung, khoảng theo nhóm và ngân sách FP.
+- [ ] F4504 Kiểm thử, báo cáo và cập nhật hai nhật ký.
