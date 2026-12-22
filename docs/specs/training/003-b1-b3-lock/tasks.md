@@ -266,7 +266,9 @@
 
 ## Lượt 042 · Hiệu chuẩn 50/50
 
-- [ ] F4201 Kiểm split, điểm chung và đối chứng tự nhiên khớp 041.
-- [ ] F4202 Kaggle 5 cặp nền và 10 lần hiệu chuẩn, kiểm tổng trọng số.
-- [ ] F4203 So chất lượng xác suất, quyết định và nhóm khó theo nguồn.
-- [ ] F4204 Kiểm thử, bằng chứng và hai nhật ký.
+- [x] F4201 Kiểm split, điểm chung và đối chứng tự nhiên khớp 041.
+- [x] F4202 Kaggle 5 cặp nền và 10 lần hiệu chuẩn, kiểm tổng trọng số.
+- [x] F4203 So chất lượng xác suất, quyết định và nhóm khó theo nguồn.
+- [x] F4204 Kiểm thử, bằng chứng và hai nhật ký.
+
+[Báo cáo 042](../../../../reports/kaggle-042.md) · [SHA điểm, trọng số](../../../../reports/kaggle-042/splits.csv) · [Metrics](../../../../reports/kaggle-042/metrics.csv). Kaggle 153991310 v1 hoàn tất 5 cặp nền và 10 lần hiệu chuẩn, khớp 041, chưa đạt mục tiêu.

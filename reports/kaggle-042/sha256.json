@@ -1,0 +1,16 @@
+{
+  "kernel": 153991310,
+  "version": 1,
+  "code": "48a9718",
+  "script": "012b27b6ddb21058d0911d992d7956b0a1f3e340019b646cf831f2f484b12f35",
+  "files": {
+    "changes.csv": "8f8158498b260306c8a7aea1bbd7b5670a06fcb9d382da12ceedcc2a3fbb8b83",
+    "folds.png": "aaa6a5f9d56a052eccfcab948c0366413736b7267a62605eaee4f9230bfe5966",
+    "history.csv": "8d8eed26a8f0d18fa5265e36eface506e6fefbbf3ef58f813ed494a0161db260",
+    "hyperparameters.json": "6aad1bee360e5bf281c9aa33ff405a77da27d255391cac4299ab9f2a9198b0e7",
+    "kaggle-log.json": "b9716b221aa0ad1667be35f1fa782d9ba9a5011fdc94edba69c6bd7d86617816",
+    "metrics.csv": "cd09d94e64eb95aa29e81cf34afb7d360db0c8e5d13f8e408490030ede58bdaa",
+    "profiles.csv": "1beb609603a4fba89f3618f4ce52be7b1ce639414cdfa1cd155403bafc575859",
+    "splits.csv": "cb7f661a2c59e7794b0ade22ba29dccf2f7d0f33db553be4bfc49cac3a0d18eb"
+  }
+}
