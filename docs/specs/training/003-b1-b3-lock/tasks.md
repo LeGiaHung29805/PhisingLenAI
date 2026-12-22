@@ -397,7 +397,9 @@
 
 ## Lượt 062 · Cặp liên kết và phân khoảng
 
-- [ ] F6201 Kiểm mã hóa, ngưỡng, chữ ký, split và ba đối chứng 061.
-- [ ] F6202 Chạy chín cấu hình và lưu lịch sử Kaggle.
-- [ ] F6203 Đánh giá ngoài fold, lỗi 051, nguy cơ phụ thuộc dữ liệu.
-- [ ] F6204 Kiểm thử, báo cáo và cập nhật hai nhật ký.
+- [x] F6201 Kiểm mã hóa, ngưỡng, chữ ký, split và ba đối chứng 061.
+- [x] F6202 Chạy chín cấu hình và lưu lịch sử Kaggle.
+- [x] F6203 Đánh giá ngoài fold, lỗi 051, nguy cơ phụ thuộc dữ liệu.
+- [x] F6204 Kiểm thử, báo cáo và cập nhật hai nhật ký.
+
+[Báo cáo 062](../../../../reports/kaggle-062.md) · [Kaggle 154149627 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-bins-062/versions/1) COMPLETE. 203 kiểm thử đạt. Khớp ba đối chứng 061. W25 phân khoảng và tỷ lệ tách thiếu 84,775% / 1,535%, 8/25 fold tune không giữ ngân sách. Xem [bàn giao](../../../next_turn/2026-12-23-062-link-bins.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-062-link-bins.md).
