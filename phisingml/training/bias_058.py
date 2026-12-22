@@ -80,6 +80,7 @@ def run():
                                                    np.digitize(a[:,5],[2,3])])),
                 outside=(~root,np.column_stack(common+[https])))
     weights,history,splits,detail,metrics,slices,comparisons,changes = [],[],[],[],[],[],[],[]
+    boundary = []
     for seed in SEEDS[1:]:
         seen = np.zeros(len(y),int)
         preds,scores = {},{}
@@ -92,6 +93,18 @@ def run():
             history[-1].update(seed=seed,trial="base")
             alt = control(learn,cal,target,y,cell,text,a,seed,k,weights,history)
             cuts = {name:CUTS[seed,k,name] for name in ("B1",*WEIGHTS)}
+            # Reconstruct the old selection for diagnostics only. Both trials
+            # still use the serialized constants below without any tolerance.
+            for name,t,v,decision in decisions(y[tune],full[target],z,15):
+                gap = t-cuts[name]
+                row = dict(seed=seed,fold=k,route=name,delta=gap,recomputed=t,frozen=cuts[name])
+                original = {n:d for n,_,d in fixed(z[:,0],z[:,1],full[target],cuts)}[name]
+                changed = original!=decision
+                row.update(tune_changes=changed[:len(tune)].sum(),held_changes=changed[len(tune):].sum(),
+                           fp_changes=sum(changed & (y[target]==0)),
+                           replay_tp=sum(decision[:len(tune)] & (y[tune]==1)),
+                           replay_fp=sum(decision[:len(tune)] & (y[tune]==0)))
+                boundary.append(row)
             seen[held] += 1
             for trial,p in (("base",z[:,0]),("weighted",alt)):
                 for name,v,d in fixed(p,z[:,1],full[target],cuts):
@@ -121,7 +134,7 @@ def run():
                     comparisons.append(dict(**key,axis=axis,label=label,
                                             **matched(side[m],strata[m],d[m]!=label)))
     for name,rows in dict(history=history,splits=splits,folds=detail,metrics=metrics,slices=slices,
-                          weights=weights,matched=comparisons,changes=changes).items():
+                          boundary=boundary,weights=weights,matched=comparisons,changes=changes).items():
         pd.DataFrame(rows).to_csv(name+".csv",index=False)
     cfg["seconds"] = time.monotonic()-start
     Path("hyperparameters.json").write_text(json.dumps(cfg,indent=2))
