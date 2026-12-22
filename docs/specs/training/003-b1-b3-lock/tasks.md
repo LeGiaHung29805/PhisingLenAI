@@ -317,3 +317,10 @@
 - [x] F4704 Kiểm thử, lưu báo cáo, cập nhật hai nhật ký.
 
 [Báo cáo 047](../../../../reports/kaggle-047.md) · [Kaggle 154075280 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-fusion-stability-047/versions/1) COMPLETE · 30 cặp, khớp 046, 146 kiểm thử đạt. Ở 1,5%, cả hai đạt 5/5 lần chia gộp, vẫn có fold vượt 2%. Chưa đủ G2.
+
+## Lượt 048 · Ngưỡng và nhóm website
+
+- [ ] F4801 Tái hiện hash và quyết định tổng hợp 047.
+- [ ] F4802 Kaggle kiểm hai phép bootstrap riêng ở 1,5%.
+- [ ] F4803 Đo tập trung FP, tái diễn và độ nhạy từng fold.
+- [ ] F4804 Kiểm thử, báo cáo và hai nhật ký.

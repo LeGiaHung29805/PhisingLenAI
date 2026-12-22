@@ -200,3 +200,7 @@ Theo [bàn giao](../../../next_turn/2026-12-22-045-b1-b3.md) và [bài học](..
 ## SC-047 · Phase 5 · Độ ổn định của ghép điểm
 
 Theo [bàn giao 046](../../../next_turn/2026-12-22-046-score-fusion.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-046-score-fusion.md), kiểm tra 25/75 và 50/50 B1/B3 ở hai ngân sách FPR nghiêm ngặt 1,5% và 2%. Đo số lần vượt giới hạn 2% trên nhóm mới và Recall đánh đổi. Không thay 022, chuẩn 020, B3 016, không dùng pilot validation, test, confirmation hay nhãn VN. Chỉ chấm đối chứng trên pilot train, không xuất mô hình.
+
+## SC-048 · Phase 5 · Vì sao một số fold vượt 2%?
+
+Theo [bàn giao 047](../../../next_turn/2026-12-22-047-fusion-stability.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-047-fusion-stability.md), đo độ nhạy FPR khi thay riêng mẫu chọn ngưỡng và khi thay riêng thành phần nhóm website chấm. Đo mức tập trung và lặp lại lỗi. Giữ 25/75 và 50/50, ngân sách chọn ngưỡng <1,5%, không tối ưu bằng nhãn chấm. Không đổi B1 022, chuẩn 020, B3 016. Chỉ dùng pilot train, đóng pilot validation, confirmation và test.
