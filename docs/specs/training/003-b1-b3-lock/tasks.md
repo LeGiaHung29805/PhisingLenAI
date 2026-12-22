@@ -329,7 +329,9 @@
 
 ## Lượt 049 · Bootstrap Median Threshold
 
-- [ ] F4901 Khóa thiết kế và kiểm hash, đối chứng 048.
-- [ ] F4902 Chạy Kaggle, so trung vị và kiểm ngân sách 1,5%.
-- [ ] F4903 Đo độ ổn định, Recall và báo nhầm lặp lại.
-- [ ] F4904 Kiểm thử, báo cáo và hai nhật ký.
+- [x] F4901 Khóa thiết kế và kiểm hash, đối chứng 048.
+- [x] F4902 Chạy Kaggle, so trung vị và kiểm ngân sách 1,5%.
+- [x] F4903 Đo độ ổn định, Recall và báo nhầm lặp lại.
+- [x] F4904 Kiểm thử, báo cáo và hai nhật ký.
+
+[Báo cáo 049](../../../../reports/kaggle-049.md) · [Kaggle 154082306 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-bootstrap-median-049/versions/1) COMPLETE · 25 fold khớp 048, 156 kiểm thử đạt. Số fold vượt FPR không giảm. Giữ đối chứng 047, chưa đủ G2.
