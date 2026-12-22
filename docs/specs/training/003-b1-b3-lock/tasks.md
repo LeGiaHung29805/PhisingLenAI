@@ -388,7 +388,9 @@
 
 ## Lượt 061 · Từng biến Navigation
 
-- [ ] F6101 Xác minh SHA, split, ngưỡng và replay hai đối chứng 060.
-- [ ] F6102 Fit thêm và bỏ từng biến trên 25 fold Kaggle.
-- [ ] F6103 Phân tích lỗi 051, nhóm URL, biên tune và phụ thuộc điều hướng.
-- [ ] F6104 Kiểm thử, báo cáo và hai nhật ký.
+- [x] F6101 Xác minh SHA, split, ngưỡng và replay hai đối chứng 060.
+- [x] F6102 Fit thêm và bỏ từng biến trên 25 fold Kaggle.
+- [x] F6103 Phân tích lỗi 051, nhóm URL, biên tune và phụ thuộc điều hướng.
+- [x] F6104 Kiểm thử, báo cáo và hai nhật ký.
+
+[Báo cáo 061](../../../../reports/kaggle-061.md) · [Kaggle 154146788 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-navigation-061/versions/1) COMPLETE. 198 kiểm thử đạt. Khớp hai đối chứng 060. usable_links và internal_ratio đạt tiêu chí đóng góp, chưa cấu hình nào qua toàn bộ điều kiện. Xem [bàn giao](../../../next_turn/2026-12-23-061-navigation.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-061-navigation.md).

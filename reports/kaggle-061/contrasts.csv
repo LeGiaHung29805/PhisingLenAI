@@ -1,0 +1,11 @@
+feature,mode,tp,fp,wins,usable_tp,usable_fp,groups_up,groups_down,max_group_tp,consistent
+no_anchor,add,-7.4,-1.6,1,-2.2,-2.4,36.2,41.0,11.0,False
+no_anchor,drop,0.8,1.4,2,-4.8,1.6,40.0,37.6,10.0,False
+no_usable_target,add,-10.2,-3.4,1,-10.4,-3.8,38.6,42.6,8.0,False
+no_usable_target,drop,1.2,0.6,2,-4.6,0.8,39.4,36.4,10.0,False
+internal_only,add,-5.0,-2.6,2,-5.4,-3.8,37.0,36.8,8.0,False
+internal_only,drop,3.2,2.2,1,0.4,2.4,38.6,36.6,12.0,False
+usable_links,add,21.6,-7.0,5,4.2,-8.4,51.2,35.8,9.0,True
+usable_links,drop,14.2,-1.8,5,6.0,-2.6,45.6,35.4,17.0,True
+internal_ratio,add,18.0,-6.6,4,-2.4,-9.8,59.0,43.2,11.0,True
+internal_ratio,drop,20.0,-1.2,4,5.4,-3.0,49.4,39.6,10.0,True
