@@ -81,5 +81,3 @@ def audit(y,g,full,cell,abc,dom,pred):
     for name,rows in dict(profile=profile,effects=effects,matched=comparisons).items():
         pd.DataFrame(rows).to_csv(name+".csv",index=False)
     print("AUDIT",len(y),clean.sum(),len(comparisons),flush=True)
-
-

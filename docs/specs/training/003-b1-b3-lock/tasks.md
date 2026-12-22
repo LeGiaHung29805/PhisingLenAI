@@ -406,10 +406,10 @@
 
 ## Lộ trình 063–070
 
-- [ ] F6301 Khóa split, ngưỡng và phát lại ba đối chứng 062 trên Kaggle.
-- [ ] F6302 Tách trạng thái đích, kiểm dấu hiệu chất lượng HTML và bốn nhóm URL.
-- [ ] F6303 Ghép tầng, kiểm độ phủ, thay đổi theo nhãn và độ nhạy theo nhóm.
-- [ ] F6304 Kiểm thử, báo cáo, giới hạn và hai nhật ký.
+- [x] F6301 Khóa split, ngưỡng và phát lại ba đối chứng 062 trên Kaggle.
+- [x] F6302 Tách trạng thái đích, kiểm dấu hiệu chất lượng HTML và bốn nhóm URL.
+- [x] F6303 Ghép tầng, kiểm độ phủ, thay đổi theo nhãn và độ nhạy theo nhóm.
+- [x] F6304 Kiểm thử, báo cáo, giới hạn và hai nhật ký.
 - [ ] F6401 Kiểm toán 327 mẫu 051 và đối chứng.
 - [ ] F6501 Rà trùng giao diện và cụm HTML.
 - [ ] F6601 Đo xuyên nguồn, giữ riêng dữ liệu xác nhận.
@@ -417,3 +417,5 @@
 - [ ] F6801 Fit quy mô lớn nếu đủ điều kiện, khóa artifact và ngưỡng.
 - [ ] F6901 Kiểm T019 và nghiệm thu độc lập G2 nếu đủ bằng chứng.
 - [ ] F7001 Tổng kết ML và XAI, ghi quyết định theo từng điều kiện.
+
+[Báo cáo 063](../../../../reports/kaggle-063.md) · [Kaggle 154153159 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-diagnosis-063/versions/1) COMPLETE. 208 kiểm thử đạt. Khớp ba đối chứng 062. Ghép được 709/723 trang thiếu đích ít dấu hiệu HTML thiếu. Không xác định được lỗi thu thập từ snapshot tĩnh. [Bàn giao](../../../next_turn/2026-12-23-063-link-diagnosis.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-063-link-diagnosis.md).

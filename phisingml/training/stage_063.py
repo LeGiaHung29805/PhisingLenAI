@@ -15,7 +15,7 @@ def build(out):
         meta = json.loads((base/"kernel-metadata.json").read_bytes())
     audit = Path(__file__).with_name("diagnose_063.py").read_text()
     replacements = {
-        "def run():":audit+"\nBLOCKS = {k:BLOCKS[k] for k in ('add_usable_links','bin_split')}\n\ndef run():",
+        "def run():":audit+"\n\n\nBLOCKS = {k:BLOCKS[k] for k in ('add_usable_links','bin_split')}\n\ndef run():",
         'spec="f5a3939"':'spec="e0a1492"',
         "    misses,repeated = cohorts":"    audit(y,g,full,cell,abc,dom,pred)\n    misses,repeated = cohorts",
     }
