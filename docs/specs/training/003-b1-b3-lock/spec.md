@@ -236,3 +236,7 @@ Theo [bàn giao 059](../../../next_turn/2026-12-22-059-dom-coverage.md) và [bà
 ## SC-061 · Phase 5 · Tách từng biến điều hướng
 
 Theo [bàn giao 060](../../../next_turn/2026-12-22-060-dom-ablation.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-060-dom-ablation.md), đo riêng giá trị thêm vào B3 và giá trị khi có bốn biến còn lại. Kiểm nguy cơ dựa vào HTML thiếu điều hướng, cấu trúc URL hoặc một vài nhóm. Chỉ pilot train. Giữ baseline B1 022, chuẩn 020, B3 016, ngưỡng số 047. Đóng pilot validation, confirmation và test.
+
+## SC-062 · Phase 5 · Số liên kết và tỷ lệ nội miền
+
+Theo [bàn giao 061](../../../next_turn/2026-12-23-061-navigation.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-061-navigation.md), so giá trị của số đếm chính xác, phân khoảng và tỷ lệ nội miền. Kiểm tra lợi ích khi có đích hữu dụng, với HTML ngắn và số đếm chưa gặp. Chỉ pilot train. Giữ B1 022, chuẩn 020, B3 016 và ngưỡng 047. Không mở pilot validation, confirmation hoặc test.

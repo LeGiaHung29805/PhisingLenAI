@@ -394,3 +394,10 @@
 - [x] F6104 Kiểm thử, báo cáo và hai nhật ký.
 
 [Báo cáo 061](../../../../reports/kaggle-061.md) · [Kaggle 154146788 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-navigation-061/versions/1) COMPLETE. 198 kiểm thử đạt. Khớp hai đối chứng 060. usable_links và internal_ratio đạt tiêu chí đóng góp, chưa cấu hình nào qua toàn bộ điều kiện. Xem [bàn giao](../../../next_turn/2026-12-23-061-navigation.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-061-navigation.md).
+
+## Lượt 062 · Cặp liên kết và phân khoảng
+
+- [ ] F6201 Kiểm mã hóa, ngưỡng, chữ ký, split và ba đối chứng 061.
+- [ ] F6202 Chạy chín cấu hình và lưu lịch sử Kaggle.
+- [ ] F6203 Đánh giá ngoài fold, lỗi 051, nguy cơ phụ thuộc dữ liệu.
+- [ ] F6204 Kiểm thử, báo cáo và cập nhật hai nhật ký.
