@@ -220,3 +220,7 @@ Theo [bàn giao 050](../../../next_turn/2026-12-22-050-persistent-fp.md) và [b�
 ## SC-053–057 · Nhóm biến bổ sung cho B3 nghiên cứu
 
 Từ 051, nhóm FN có ô mật khẩu, form sang miền khác và từ thúc giục nhiều hơn đối chứng. Thử tương tác có sẵn ở thời điểm suy luận. Không gán nhãn mới, không dùng trường nhận dạng, thống kê theo nhãn hay nguồn. Tất cả biến dưới đây có phạm vi toàn trang. 052 xác minh cùng tỷ lệ liên kết ngoài 0 có thể có hoặc không có anchor. Việc tách hai trường hợp cần DOM gốc trên toàn pilot.
+
+## SC-058 · Phase 5 · Kiểm soát thiên lệch giao thức và cấu trúc URL
+
+Theo [bàn giao 057](../../../next_turn/2026-12-22-057-study.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-057-study.md), đo chênh lệch có điều kiện và thử cân bằng một phần dữ liệu học B1. Ưu tiên giảm FN HTTPS ngoài gốc và FP HTTP gốc. Giữ nguyên ngưỡng số 047 ở mức 1,5%, B1 022, chuẩn 020 và B3 016. Chỉ chạy bản nghiên cứu trên pilot train. Không dùng biến bổ sung 055, pilot validation, confirmation hay test. Không xuất model hoặc ngoại lệ theo miền.

@@ -358,3 +358,10 @@
 [051–052 · Kaggle 154122760 v1](../../../../reports/kaggle-051.md) · Đã kiểm vector và fixture, chưa đối chiếu toàn bộ HTML.
 
 [053–057 · Kaggle 154126934 v1](../../../../reports/kaggle-055.md) · 9 biến từ vector, 150 lần fit CatBoost. 167 kiểm thử đạt. B+C 25/75 tăng 0,041 điểm Recall, chưa ổn định theo nhóm. Phần tái trích xuất HTML mới kiểm một tệp, chưa thử các biến cần DOM toàn pilot. Chưa đạt G2.
+
+## Lượt 058 · Kiểm soát thiên lệch HTTPS và cấu trúc URL
+
+- [ ] F5801 Khóa ngưỡng, kiểm hash chia nhóm và đối chứng 047.
+- [ ] F5802 Kaggle cân bằng B1 trong phần học và dùng chung B3.
+- [ ] F5803 Kiểm độ phủ, chênh lệch có điều kiện, hiệu năng và lỗi ưu tiên.
+- [ ] F5804 Kiểm thử, CSV, báo cáo và hai nhật ký.
