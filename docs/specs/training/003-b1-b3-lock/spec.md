@@ -256,3 +256,7 @@ Theo [bàn giao 063](../../../next_turn/2026-12-23-063-link-diagnosis.md) và [b
 ## SC-065 · Phase 5 · HTML trùng, cấu trúc DOM và query
 
 Theo [bàn giao 064](../../../next_turn/2026-12-23-064-miss-audit.md) và [bài học 064](../../../rut_kinh_nghiem/2026-12-23-064-miss-audit.md), kiểm tra 327 mẫu có tập trung ở mẫu trang lặp và chênh lệch điểm còn bao nhiêu khi đối chứng cũng không có query. Phân biệt trùng byte, dấu vân tay văn bản và khung DOM. Không suy ra giao diện hiển thị giống nhau từ HTML tĩnh. Giữ chuẩn 020, baseline 022, B3 016, ngưỡng số 047 và B3 riêng 051. Chỉ pilot train, không thay nhãn, không mở pilot validation, confirmation hoặc test. Không dùng lỗi để fit hay chọn ngưỡng.
+
+## SC-066 · Phase 5 · Đánh giá khả năng chuyển nguồn
+
+Theo [bàn giao 065](../../../next_turn/2026-12-23-065-template-audit.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-065-template-audit.md), đo khả năng chuyển nguồn đúng phạm vi dữ liệu. Phân biệt B1 022 đủ URL, đối chứng hostname hai chiều 040 và hệ thống B3/W25/W50 trên snapshot đủ điều kiện. Không suy giao thức, query hoặc HTML bị thiếu, không gán âm từ nguồn khác. Không coi các lần đo trên nguồn phát triển đã xem là nghiệm thu độc lập. Giữ chuẩn 020, baseline 022, B3 016 và ngưỡng số 047. Chỉ dùng nguồn phát triển, đóng pilot validation, confirmation và test. Không dùng nguồn dành cho 069.

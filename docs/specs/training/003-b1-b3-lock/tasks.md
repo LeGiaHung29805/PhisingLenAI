@@ -418,7 +418,11 @@
 - [x] F6502 Đối chứng không query, trọng số theo cụm và độ nhạy với mười nhóm lớn nhất theo 064.
 - [x] F6503 Kiểm giao learn–held và độ nhạy khi tách nhóm theo khung DOM.
 - [x] F6504 Kiểm thử, kết luận, giới hạn và hai nhật ký.
-- [ ] F6601 Đo xuyên nguồn, giữ riêng dữ liệu xác nhận.
+- [ ] F6601 Replay B1 022 trên PhiUSIIL và RMIT, kiểm số đếm và bất định.
+- [ ] F6602 Kiểm hai chiều hostname PhreshPhish và PhishVN ở ngưỡng 040.
+- [ ] F6603 Chấm B3 và tuyến kết hợp trên nguồn HTML độc lập khi có nguồn đủ điều kiện.
+- [ ] F6604 Đo riêng dịch chuyển thời gian và ngôn ngữ trong pilot train, giữ ngưỡng 047.
+- [ ] F6605 Kiểm thử, ma trận độ phủ, giới hạn, hai nhật ký và bằng chứng.
 - [ ] F6701 Khóa bộ feature và pipeline ML truyền thống.
 - [ ] F6801 Fit quy mô lớn nếu đủ điều kiện, khóa artifact và ngưỡng.
 - [ ] F6901 Kiểm T019 và nghiệm thu độc lập G2 nếu đủ bằng chứng.
