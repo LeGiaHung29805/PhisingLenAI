@@ -232,3 +232,7 @@ Theo [bàn giao 058](../../../next_turn/2026-12-22-058-url-bias.md) và [bài h�
 ## SC-060 · Phase 5 · Giá trị dự đoán của DOM
 
 Theo [bàn giao 059](../../../next_turn/2026-12-22-059-dom-coverage.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-059-dom-coverage.md), so B3 016 gốc với Navigation, Form và Combined trên pilot train. Đo lợi ích trên bốn nhóm URL và lỗi chung 051. Giữ B1 022, chuẩn 020, ngưỡng số 047 và bản B3 đang khóa. Chỉ fit bản nghiên cứu. Không dùng lỗi 051 để chọn hàng học, không mở pilot validation, confirmation hay test.
+
+## SC-061 · Phase 5 · Tách từng biến điều hướng
+
+Theo [bàn giao 060](../../../next_turn/2026-12-22-060-dom-ablation.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-060-dom-ablation.md), đo riêng giá trị thêm vào B3 và giá trị khi có bốn biến còn lại. Kiểm nguy cơ dựa vào HTML thiếu điều hướng, cấu trúc URL hoặc một vài nhóm. Chỉ pilot train. Giữ baseline B1 022, chuẩn 020, B3 016, ngưỡng số 047. Đóng pilot validation, confirmation và test.

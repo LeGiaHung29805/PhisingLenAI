@@ -385,3 +385,10 @@
 - [x] F6004 Kiểm thử, báo cáo, hai nhật ký và quyết định.
 
 [Báo cáo 060](../../../../reports/kaggle-060.md) · [Kaggle 154140672 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-dom-ablation-060/versions/1) COMPLETE. 193 kiểm thử đạt. Khớp split và kết quả held gốc 047/051. W25 Navigation 84,864% / 1,517%, 9/25 fold tune ngoài ngân sách. Không thay baseline, không xét G2.
+
+## Lượt 061 · Từng biến Navigation
+
+- [ ] F6101 Xác minh SHA, split, ngưỡng và replay hai đối chứng 060.
+- [ ] F6102 Fit thêm và bỏ từng biến trên 25 fold Kaggle.
+- [ ] F6103 Phân tích lỗi 051, nhóm URL, biên tune và phụ thuộc điều hướng.
+- [ ] F6104 Kiểm thử, báo cáo và hai nhật ký.
