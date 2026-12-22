@@ -298,3 +298,10 @@
 4. Xét 25/75 chính, 50/50 và B1 đối chứng. Chỉ đề xuất nghiên cứu tiếp trọng số nếu giảm cả hai lỗi ưu tiên, không giảm Recall tổng, không tăng số fold vượt 2%, không vượt ngân sách tune, cả 5 seed gộp đạt Recall ≥80% / FPR <2%. Không dùng kết quả để xét G2.
 
 Kiểm tái lập bổ sung 058 v2 sau v1. Các quyết định chấm gốc v1 khớp 047, 40/75 dòng tune thiếu một TP. Đo chênh lệch ngưỡng nếu phát lại quy tắc 047 trong bộ nhớ. Chỉ dùng để chẩn đoán số học, giữ nguyên hằng số CSV cho cả hai cấu hình. Đối chiếu kết quả chấm v1 và v2.
+
+## Lượt 059 · Đăng ký trước khi chạy
+
+1. Kaggle CPU riêng tư, dự toán 3–20 phút nếu đọc được nguồn trực tiếp, timeout 3.600 giây. Chỉ lấy sáu shard train PhreshPhish đã khóa, SHA-256 từng tệp, chỉ mục pilot train đã xác minh 10.889 hàng. Chỉ xử lý URL và HTML tại vị trí train. Nếu mạng Kaggle bị giới hạn, chuyển dữ liệu dẫn xuất từ shard xác minh qua dataset riêng và kiểm trên Kaggle. Không dùng tệp thiếu byte. Dọn tệp thô tạm. Nêu rõ hàng thiếu và không suy rộng từ mẫu thiếu.
+2. Phân nhóm như 058 theo HTTPS × path gốc sau chuẩn 020 (độ dài 1), không dùng nhãn để trích xuất. Đếm riêng hàng train, hàng đủ HTML theo schema 62 cột, hàng khớp nguồn và xử lý được. Không điền 0 cho HTML thiếu. So hash nhóm, nhãn train và số đếm từng ô với 058.
+3. Tách không có anchor, anchor không có đích HTTP(S) hữu dụng, chỉ nội miền và có đích ngoài miền. Đo số liên kết, tỷ lệ nội miền, form có mật khẩu, OTP, thẻ, cùng form mật khẩu và OTP, input nhạy cảm không có form, action thiếu/rỗng, không xác định, khác miền và hạ xuống HTTP. Tôn trọng base href, form owner và kiểm riêng formaction. Phân biệt đích tĩnh và hành vi thực. Không ghi URL, HTML, định danh hay mức điểm từng hàng vào báo cáo.
+4. Báo độ phủ theo bốn nhóm và nhãn, tỷ lệ kích hoạt với mẫu số rõ ràng, hằng/trùng, kiểm lại trường hợp external_link_ratio=0, so tín hiệu khác miền toàn trang với cùng form. Kiểm fixture, chỉ đề xuất biến để ablation sau. Không suy luận hiệu năng mới hoặc G2.

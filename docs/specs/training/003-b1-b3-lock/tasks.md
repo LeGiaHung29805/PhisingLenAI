@@ -367,3 +367,10 @@
 - [x] F5804 Kiểm thử, CSV, báo cáo và hai nhật ký.
 
 [Báo cáo 058](../../../../reports/kaggle-058.md) · [Kaggle 154131814 v2](https://www.kaggle.com/code/thomastedison/phisinglenai-url-bias-058/versions/2) COMPLETE. 174 kiểm thử đạt. Các ngưỡng số và kết quả chấm gốc khớp 047. Chênh lệch sát ngưỡng trên phần tune đã đo riêng. Giữ cấu hình gốc, chưa đủ G2.
+
+## Lượt 059 · Độ phủ DOM
+
+- [ ] F5901 Xác minh nguồn, chỉ mục pilot train và bốn nhóm 058.
+- [ ] F5902 Trích xuất tín hiệu điều hướng và quan hệ form từ HTML gốc.
+- [ ] F5903 Kaggle kiểm độ phủ theo nhóm, nhãn và giới hạn.
+- [ ] F5904 Kiểm thử, CSV và hai nhật ký.

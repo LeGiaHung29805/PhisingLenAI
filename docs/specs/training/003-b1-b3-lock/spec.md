@@ -224,3 +224,7 @@ Từ 051, nhóm FN có ô mật khẩu, form sang miền khác và từ thúc gi
 ## SC-058 · Phase 5 · Kiểm soát thiên lệch giao thức và cấu trúc URL
 
 Theo [bàn giao 057](../../../next_turn/2026-12-22-057-study.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-057-study.md), đo chênh lệch có điều kiện và thử cân bằng một phần dữ liệu học B1. Ưu tiên giảm FN HTTPS ngoài gốc và FP HTTP gốc. Giữ nguyên ngưỡng số 047 ở mức 1,5%, B1 022, chuẩn 020 và B3 016. Chỉ chạy bản nghiên cứu trên pilot train. Không dùng biến bổ sung 055, pilot validation, confirmation hay test. Không xuất model hoặc ngoại lệ theo miền.
+
+## SC-059 · Phase 5 · Đặc trưng DOM từ HTML gốc
+
+Theo [bàn giao 058](../../../next_turn/2026-12-22-058-url-bias.md) và [bài học](../../../rut_kinh_nghiem/2026-12-22-058-url-bias.md), mở rộng bộ đo nghiên cứu, kiểm độ phủ và phân bố trên bốn nhóm giao thức × path trước khi fit. Không thay schema sản xuất, ngưỡng số 047, B1 022, chuẩn URL 020, B3 016. Không fit, không mở pilot validation, confirmation và test. Không truy cập website, chạy JS, tải tài nguyên trang hoặc gửi biểu mẫu.
