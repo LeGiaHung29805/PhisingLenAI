@@ -1,0 +1,3 @@
+kaggle-log.json -text whitespace=cr-at-eol
+*.csv -text whitespace=cr-at-eol
+hyperparameters.json -text

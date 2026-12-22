@@ -311,7 +311,9 @@
 
 ## Lượt 047 · Độ ổn định B1 + B3
 
-- [ ] F4701 Khóa nguồn, cách chia và kiểm tách nhóm.
-- [ ] F4702 Chạy Kaggle và đối chiếu 046 ở 2%.
-- [ ] F4703 Đo biến động qua năm seed, chênh lệch ngân sách và thiếu HTML.
-- [ ] F4704 Kiểm thử, lưu báo cáo, cập nhật hai nhật ký.
+- [x] F4701 Khóa nguồn, cách chia và kiểm tách nhóm.
+- [x] F4702 Chạy Kaggle và đối chiếu 046 ở 2%.
+- [x] F4703 Đo biến động qua năm seed, chênh lệch ngân sách và thiếu HTML.
+- [x] F4704 Kiểm thử, lưu báo cáo, cập nhật hai nhật ký.
+
+[Báo cáo 047](../../../../reports/kaggle-047.md) · [Kaggle 154075280 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-fusion-stability-047/versions/1) COMPLETE · 30 cặp, khớp 046, 146 kiểm thử đạt. Ở 1,5%, cả hai đạt 5/5 lần chia gộp, vẫn có fold vượt 2%. Chưa đủ G2.
