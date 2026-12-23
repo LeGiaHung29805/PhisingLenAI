@@ -44,3 +44,37 @@ def test_stage(tmp_path):
     assert "hold011" not in code and "def decisions(" not in code
     assert "CatBoostClassifier(**CB).fit(x[:n],y[:n])" in code
     assert "assert len(np.unique(merged))==8321" in code
+
+
+def test_pilot_evidence(tmp_path):
+    import hashlib
+    from phisingml.training.stage_pilot_071 import build as pilot
+    root = Path("reports/kaggle-071/pilot")
+    hashes = json.loads((root/"sha256.json").read_bytes())
+    for name, wanted in hashes["files"].items():
+        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==wanted
+    pilot(tmp_path/"job")
+    source = (tmp_path/"job/pilot.py").read_text().replace("\n","\r\n")
+    assert hashlib.sha256(source.encode()).hexdigest()==hashes["script"]
+    assert (root/"splits.csv").read_bytes()==Path("reports/kaggle-070/splits.csv").read_bytes()
+    hist = pd.read_csv(root/"history.csv")
+    assert len(hist)==75 and hist.cb_iter.eq(180).all()
+    for _,block in hist.groupby(["seed","fold"]):
+        assert block.sort_values("level").groups.tolist()==[1248,2496,4992]
+
+
+def test_pilot_controls():
+    root = Path("reports/kaggle-071/pilot")
+    folds = pd.read_csv(root/"folds.csv")
+    old = pd.read_csv("reports/kaggle-070/folds.csv")
+    cols = "seed fold route threshold tp tn fp fn".split()
+    def anchor(frame):
+        return frame[cols].sort_values(cols[:3]).reset_index(drop=True)
+    control = old.query("(level=='full' and route!='B3') or (level=='pilot' and route=='B3')")
+    pd.testing.assert_frame_equal(anchor(control),anchor(folds.query("level=='pilot'")),check_exact=True)
+    metrics = pd.read_csv(root/"metrics.csv").query("subset=='all'")
+    assert len(folds)==250 and len(metrics)==50
+    for _,block in metrics.groupby(["seed","route"]):
+        base = block.query("level=='pilot'").iloc[0]
+        assert (block.tp==base.tp+block.rescued-block.lost).all()
+        assert (block.fp==base.fp+block.added-block.fixed).all()

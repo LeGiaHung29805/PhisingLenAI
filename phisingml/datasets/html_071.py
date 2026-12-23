@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import sys
+import os
 import time
 
 import numpy as np
@@ -48,7 +49,7 @@ def extract(path,rows,pilot):
 
 
 def collect(raw,cache):
-    assert raw.resolve().name=="ph071-raw"
+    assert raw.resolve()==Path(os.environ["TEMP"]).resolve()/"ph071-raw"
     frame = pd.read_parquet(cache/"selected.parquet")
     pilot = index()
     subsets = {**dict(list(pilot[pilot.coverage==62].groupby("shard"))),
@@ -64,6 +65,7 @@ def collect(raw,cache):
             continue
         for name in ready:
             path = raw/name
+            assert path.resolve()==raw.resolve()/name and not path.is_symlink()
             is_pilot = name not in NEW
             data = extract(path,subsets[name],is_pilot)
             assert data
