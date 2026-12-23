@@ -342,7 +342,7 @@ Kiểm tái lập bổ sung 058 v2 sau v1. Các quyết định chấm gốc v1 
 | 068 | Kiểm sự bất đồng thương hiệu giữa hostname và HTML. | Kiểm trùng feature sẵn có, ablation từng biến và bỏ qua thương hiệu chưa biết. Không dùng danh sách từ held. |
 | 069 | Hard example mining bằng dự đoán ngoài nhóm trong learn. | Giới hạn trọng số, kiểm nhãn nhiễu, tách lỗi chung, không dùng lỗi held, calibration hay xác nhận làm đầu vào. |
 | 070 | Đường học theo quy mô PhreshPhish. | Đo B1 và tác động lên W25/W50 khi giữ B3. Hoãn ghép theo độ tin cậy. |
-| 071 | Tối ưu hyperparameter và calibration trong fold nội bộ. | Khóa pipeline, kiểm đồng nhất inference, fit quy mô lớn nếu đủ quyền, chốt SHA, ngưỡng trước xác nhận. Giữ đối chứng 047. |
+| 071 | Đường học HTML cho B3, cố định B1 mở rộng 070. | Kiểm giao DOM, so B3 và hai tuyến ở ngưỡng khóa. Hoãn tối ưu, khóa pipeline trước xác nhận. |
 | 072 | Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6. | Báo G2 từng tuyến, B1 Việt Nam và quốc tế riêng, XAI, hiệu chuẩn, độ trễ, P1 và tái lập. Thiếu nguồn mới hai lớp, sạch giao và đủ snapshot thì để mở. Không dùng test thay thế. |
 
 ## Lượt 063 · Đăng ký trước khi chạy
@@ -422,3 +422,9 @@ Trước quyết định khóa pipeline, đối chiếu trên cùng đích và n
 4. So mốc nhỏ, lớn và mức tăng cuối bằng Recall, FPR, TP/FP, FN, AP, fold vượt trần và biểu đồ. Mục tiêu 90% / dưới 2%. Một thứ tự lấy nhóm và ngưỡng khóa cũ không đủ chứng minh bão hòa hoặc giới hạn bản chất. Không tối ưu trên tập chấm.
 
 Sau job chính, kiểm riêng sai lệch 801 TP so 802 TP. Nạp artifact 022 đúng SHA, so với fit lại calibration, cây 400 một lần và 64/200/400 theo 021. Chỉ đo sai lệch, không thay đường học hay ngưỡng.
+
+## SC-071 · Đăng ký trước khi fit
+
+1. Chỉ lấy nhóm train 011 thuộc 77.243 hàng không giao pilot ở 070. Kiểm SHA các shard train theo revision đã duyệt, khóa miền, URL, HTML, cụm và snapshot. Không dùng nhãn khác ngoài train. Tái tạo thứ tự trong nhóm bằng thứ tự shard và hàng, loại nhóm không khớp số lượng an toàn. Kiểm nhãn khớp train 011 trước fit. Chỉ giữ hàng có đủ 62 biến gốc và HTML trong giới hạn 2 MiB. Đánh dấu khung DOM theo 065 từ 20 thẻ. Loại cả nhóm giao khung pilot và gộp nhóm ngoài nếu chung khung. Không thêm hash, ngôn ngữ hay ngày làm feature. Xóa tệp thô tạm. Chỉ chuyển gói số riêng tư. Job thăm dò Internet Kaggle không truy cập được nguồn nên đóng gói cục bộ, fit trên Kaggle CPU offline.
+2. Tách phép đo số lượng khỏi thay đổi phân bố. Học B3 chỉ trên nhóm mở rộng theo thứ tự nhóm 011, lồng nhau đến 10k, 30k, 50k và tối đa, mốc thiếu ghi rõ. Không cắt nhóm. Fit một CatBoost mỗi mốc, Platt riêng trên cal pilot từng fold, held và 8.321 nhóm cùng 070. So thêm đối chứng B3 học từ pilot trong fold đúng lượt 070. Không diễn giải chuyển từ đối chứng sang nguồn học khác là chỉ tăng số hàng.
+3. Cùng B1 mốc 77.243, năm seed × năm fold. Kiểm SHA split và tái lập số đếm 070. Giữ ngưỡng số 047 đúng seed/fold và B3 riêng 051. Báo B3, W25, W50, B1 dự phòng cho 102 hàng, TP/FN/FP thay đổi, HTTPS gốc/ngoài gốc, FPR từng fold. Không chọn lại ngưỡng. Giới hạn 1.800 giây cho job huấn luyện. Mục tiêu Recall ≥90%, FPR <2%. Không suy kết quả độc lập hoặc nghiệm thu G2 từ pilot.

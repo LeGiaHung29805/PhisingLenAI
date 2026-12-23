@@ -278,3 +278,7 @@ Theo [bàn giao 068](../../../next_turn/2026-12-23-068-brand.md) và [bài học
 ## SC-070 · Phase 5 · Đo ảnh hưởng quy mô B1
 
 Sau [bàn giao](../../../next_turn/2026-12-23-069-hard-mining.md) và [bài học 069](../../../rut_kinh_nghiem/2026-12-23-069-hard-mining.md), ưu tiên kiểm giả thuyết thiếu dữ liệu trước khi tinh chỉnh tiếp. Hoãn ghép theo độ tin cậy. So các mốc lồng nhau trên cùng hàng chấm, giữ chuẩn 020, cấu hình B1 022, B3 gốc và ngưỡng tương ứng. Không dùng nguồn 072, pilot validation, confirmation hay test. Không thay điều kiện G2.
+
+## SC-071 · Phase 5 · Quy mô HTML của B3
+
+Theo [bàn giao](../../../next_turn/2026-12-23-070-learning-curve.md) và [bài học 070](../../../rut_kinh_nghiem/2026-12-23-070-learning-curve.md), khóa B1 ở đường B 77.243 hàng. Chỉ thay quy mô learn B3. Giữ CatBoost 180 vòng, 62 biến gốc, calibration Platt tự nhiên, chuẩn 020 của B1, baseline 022 và ngưỡng 047, 051. Không dùng cờ thương hiệu mới, trọng số, mining hoặc điều chỉnh ngưỡng. Không mở pilot validation, confirmation, nguồn 072 và test. Hoãn tối ưu hyperparameter.

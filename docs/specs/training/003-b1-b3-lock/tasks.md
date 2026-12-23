@@ -436,7 +436,10 @@
 - [x] F7002 Kiểm nhóm giao, đo tuyến ghép giữ B3 theo fold.
 - [x] F7003 Đường học, kiểm thử và hai nhật ký.
 - [ ] F7004 Hoãn ghép theo độ tin cậy đến khi đánh giá kết quả quy mô.
-- [ ] F7101 Tối ưu hyperparameter và calibration trong fold nội bộ.
+- [ ] F7101 Xác minh HTML train và loại giao nhóm, khung DOM.
+- [ ] F7102 Đo đường học B3 và ghép với B1 mở rộng 070.
+- [ ] F7103 Kiểm thử, báo cáo và hai nhật ký.
+- [ ] F7104 Hoãn tối ưu hyperparameter và calibration trong fold nội bộ, chốt pipeline và SHA trước xác nhận.
 - [ ] F7201 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
 
 [Báo cáo 063](../../../../reports/kaggle-063.md) · [Kaggle 154153159 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-diagnosis-063/versions/1) COMPLETE. 208 kiểm thử đạt. Khớp ba đối chứng 062. Ghép được 709/723 trang thiếu đích ít dấu hiệu HTML thiếu. Không xác định được lỗi thu thập từ snapshot tĩnh. [Bàn giao](../../../next_turn/2026-12-23-063-link-diagnosis.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-063-link-diagnosis.md).
