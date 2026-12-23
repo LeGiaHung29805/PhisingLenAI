@@ -57,6 +57,8 @@ def test_stage(tmp_path):
 
 def test_outputs():
     sha = json.loads((ROOT/"sha256.json").read_bytes())
+    assert set(sha["files"])=={"comparison.csv","folds.csv","history.csv","hyperparameters.json",
+                               "kaggle-log.json","metrics.csv","splits.csv"}
     for name,expected in sha["files"].items():
         assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==expected
     assert sha["script"]=="d1633f75cfa8dcac382e7cab47c15e016bb38b72e16f71944cf6cc86c8646e91"
