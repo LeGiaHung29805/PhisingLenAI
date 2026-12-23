@@ -1,0 +1,9 @@
+{
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "signature": "89e16de23d943cd9269adda5d019c29c9ab33fe65cd9a988e9099c4e278d6c15",
+  "sha256": "1ac1a83fad1993afe11fa61b54552cd041eb1b13a6ab1e29c09d121c003dc935",
+  "n": 498255,
+  "shards": 56,
+  "pilot": 10889,
+  "groups": 8863
+}
