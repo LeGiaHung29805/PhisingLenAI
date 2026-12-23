@@ -418,11 +418,11 @@
 - [x] F6502 Đối chứng không query, trọng số theo cụm và độ nhạy với mười nhóm lớn nhất theo 064.
 - [x] F6503 Kiểm giao learn–held và độ nhạy khi tách nhóm theo khung DOM.
 - [x] F6504 Kiểm thử, kết luận, giới hạn và hai nhật ký.
-- [ ] F6601 Replay B1 022 trên PhiUSIIL và RMIT, kiểm số đếm và bất định.
-- [ ] F6602 Kiểm hai chiều hostname PhreshPhish và PhishVN ở ngưỡng 040.
+- [x] F6601 Replay B1 022 trên PhiUSIIL và RMIT, kiểm số đếm và bất định.
+- [x] F6602 Kiểm hai chiều hostname PhreshPhish và PhishVN ở ngưỡng 040.
 - [ ] F6603 Chấm B3 và tuyến kết hợp trên nguồn HTML độc lập khi có nguồn đủ điều kiện.
-- [ ] F6604 Đo riêng dịch chuyển thời gian và ngôn ngữ trong pilot train, giữ ngưỡng 047.
-- [ ] F6605 Kiểm thử, ma trận độ phủ, giới hạn, hai nhật ký và bằng chứng.
+- [x] F6604 Đo riêng dịch chuyển thời gian và ngôn ngữ trong pilot train, giữ ngưỡng 047.
+- [x] F6605 Kiểm thử, ma trận độ phủ, giới hạn, hai nhật ký và bằng chứng.
 - [ ] F6701 Khóa bộ feature và pipeline ML truyền thống.
 - [ ] F6801 Fit quy mô lớn nếu đủ điều kiện, khóa artifact và ngưỡng.
 - [ ] F6901 Kiểm T019 và nghiệm thu độc lập G2 nếu đủ bằng chứng.
@@ -433,3 +433,5 @@
 [Báo cáo 064](../../../../reports/kaggle-064.md) · [Kaggle 154155154 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-miss-audit-064/versions/1) COMPLETE. 213 kiểm thử đạt. Ghép ba phía đủ 327 hàng trên 22 tầng. 272 hàng xa cả hai ngưỡng, 18 hàng giao 723 trang của 063. [Bàn giao](../../../next_turn/2026-12-23-064-miss-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-064-miss-audit.md).
 
 [Báo cáo 065](../../../../reports/kaggle-065.md) · [Kaggle 154162808 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-template-audit-065/versions/1) COMPLETE. 218 kiểm thử đạt. Khớp 064, ghép không query 324/327 hàng, 194 khung DOM xuyên nhóm. Đã đo lại 25 fold sau gộp. [Bàn giao](../../../next_turn/2026-12-23-065-template-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-065-template-audit.md).
+
+[Báo cáo 066](../../../../reports/kaggle-066.md) · [URL 154214728 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-url-transfer-066/versions/1) và [HTML 154215160 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-html-shift-066/versions/1) COMPLETE. 223 kiểm thử đạt. Khớp 022, 040 và 065. F6603 thiếu nguồn HTML ngoài tương thích. [Bàn giao](../../../next_turn/2026-12-23-066-cross-source.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-066-cross-source.md).
