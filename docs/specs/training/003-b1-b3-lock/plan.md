@@ -328,7 +328,9 @@ Kiểm tái lập bổ sung 058 v2 sau v1. Các quyết định chấm gốc v1 
 3. W25 chính. Đối chiếu cặp phân khoảng tách thiếu với cặp đếm tách thiếu và với gốc. Đo thay đổi TP/FP theo nhóm website, bốn nhóm URL, 327 mẫu 051, tune gần biên ±0,02, hàng có và không có đích, từng khoảng. HTML nhỏ nếu dưới 4096 byte hoặc dưới 20 thẻ, chỉ là dấu hiệu gián tiếp. Đánh dấu số đếm dương chưa xuất hiện trong learn đủ HTML của chính fold. Kiểm mẫu số từng lớp. Không dùng các lát chẩn đoán làm feature.
 4. Tín hiệu ít lệ thuộc thiếu đích nếu tăng TP so gốc trên trang có đích và HTML không nhỏ ở ≥4/5 seed, tổng FP lát đó không tăng. So các số đếm chưa gặp để tìm dấu hiệu phụ thuộc giá trị cụ thể, không suy rộng khi ít mẫu. Giữ điều kiện 060 cho W25 (Recall trung bình tăng, mỗi seed ≥80% và FPR <2%, mọi tune <1,5%, không tăng số held ≥2%, FP HTTP gốc và FN HTTPS ngoài gốc). Chưa xét G2 hoặc đổi baseline.
 
-## Lộ trình 063–070
+<a id="lộ-trình-063070"></a>
+
+## Lộ trình 063–072
 
 | Lượt | Câu hỏi và phép kiểm | Đầu ra và điều kiện |
 |---|---|---|
@@ -336,10 +338,12 @@ Kiểm tái lập bổ sung 058 v2 sau v1. Các quyết định chấm gốc v1 
 | 064 | Kiểm toán 327 mẫu khó 051 thuộc 206 nhóm, ghép với phishing bắt đúng và trang hợp pháp cùng cấu trúc. So thiếu đích, form, thông tin thương hiệu và khoảng cách đến ngưỡng. | Bảng lỗi có đối chứng, không dùng chính nhóm lỗi để fit hoặc tự sửa nhãn. |
 | 065 | Đo trùng HTML, văn bản chuẩn hóa và mẫu cấu trúc qua các nhóm, so kết quả theo hàng và theo cụm. | Báo giao cụm, thử tách lại trên train nếu cần. Không đồng nhất trùng giao diện với trùng nhãn. |
 | 066 | Kiểm tra xuyên nguồn trên dữ liệu phát triển đủ quyền và tương thích. Tách B1 quốc tế, Việt Nam, B3 và tuyến kết hợp theo độ phủ, thời gian, giao miền và nội dung. | Ma trận nguồn × tuyến, số mẫu từng lớp, khoảng tin cậy theo nhóm. Ghi thiếu thay vì ghép nhãn giả hoặc tiêu hao nguồn dành cho 069. |
-| 067 | So ứng viên ổn định với bản khóa trên cùng split, kiểm tăng giảm TP/FP từng nhóm, độ trễ, chi phí và đồng nhất train/inference. | Chốt schema, thuật toán, dự phòng, quy tắc ngưỡng và SHA trước 068. Nếu không có lợi ích chắc chắn, giữ bản gốc. |
-| 068 | Fit quy mô lớn trên dữ liệu train được phép sau cách ly miền và cụm. Tách learn, calibration và chọn ngưỡng. Không suy ngưỡng bản mới từ xác nhận. | Manifest, số hàng thực dùng, hash model và ngưỡng khóa trước 069. Giữ đối chứng 047 riêng. Dừng nếu thiếu điều kiện đầu vào. |
-| 069 | Kiểm T019 trước khi chấm một lần trên xác nhận độc lập mới, không giao nguồn đã dùng theo spec, có đủ hai lớp và snapshot cho B3. | Báo từng tuyến và Việt Nam, Recall ≥80%, FPR <2% theo số đếm, kiểm toàn bộ G2. Thiếu dữ liệu thì để mở, không thay bằng pilot hay test. |
-| 070 | Tổng kết ML, kiểm XAI trên ca đúng và sai, hiệu chuẩn, âm khó, độ phủ, độ trễ, lưu P1 và tái lập theo kế hoạch sáu phase. | Báo cáo đạt/chưa đạt từng mục, giới hạn và quyết định tiếp tục. Không tự mở test, triển khai hay chuyển sang 004. |
+| 067 | Cân bằng ngôn ngữ và HTTPS × gốc/ngoài gốc trên learn. | So từng yếu tố, kết hợp và đối chứng ghép nhóm với 066. |
+| 068 | Kiểm sự bất đồng thương hiệu giữa hostname và HTML. | Kiểm trùng feature sẵn có, ablation từng biến và bỏ qua thương hiệu chưa biết. Không dùng danh sách từ held. |
+| 069 | Hard example mining bằng dự đoán ngoài nhóm trong learn. | Giới hạn trọng số, kiểm nhãn nhiễu, tách lỗi chung, không dùng lỗi held, calibration hay xác nhận làm đầu vào. |
+| 070 | Kết hợp theo độ tin cậy từ điểm ngoài fold và độ phủ HTML. | So W25, W50, fallback B1 và chi phí, kiểm khi thiếu HTML. |
+| 071 | Tối ưu hyperparameter và calibration trong fold nội bộ. | Khóa pipeline, kiểm đồng nhất inference, fit quy mô lớn nếu đủ quyền, chốt SHA, ngưỡng trước xác nhận. Giữ đối chứng 047. |
+| 072 | Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6. | Báo G2 từng tuyến, B1 Việt Nam và quốc tế riêng, XAI, hiệu chuẩn, độ trễ, P1 và tái lập. Thiếu nguồn mới hai lớp, sạch giao và đủ snapshot thì để mở. Không dùng test thay thế. |
 
 ## Lượt 063 · Đăng ký trước khi chạy
 
@@ -383,3 +387,10 @@ Lượt 066 theo lộ trình, kiểm khả năng chuyển nguồn trên dữ li�
 ### Điều chỉnh 067 sau 066
 
 Trước quyết định khóa pipeline, đối chiếu trên cùng đích và nhóm DOM 065. So học đa ngôn ngữ với chỉ tiếng Anh khi ghép quy mô học, calibration và tỷ lệ lớp theo nhóm, báo phần không ghép được. So tiếp với toàn bộ dữ liệu học. Kiểm riêng biến động thời gian, link ngoài bằng 0 và đích thiếu query. Không dùng nhãn held để ghép, đổi ngưỡng hoặc chọn feature. Giữ mục tiêu đo chi phí, độ trễ, đồng nhất inference và phương án dự phòng. F6603 chỉ đóng khi có nguồn ngoài đủ quyền, cùng snapshot URL và HTML, đúng schema và sạch giao nhóm. Không lấy nguồn 069 bù vào.
+
+## SC-067 · Đăng ký trước khi fit
+
+1. Lộ trình mới thay phần 067–070 cũ. Mọi tham chiếu lịch sử tới nguồn dự phòng 069 nay là nguồn cách ly cho 072. Kaggle riêng tư CPU offline, timeout 1.800 giây. Dùng duy nhất pilot train, chữ ký 066 và nhóm DOM 065. Năm seed × năm fold, giữ learn, cal, tune và held như 066. Không chọn lại ngưỡng. Kiểm khớp đối chứng 066.
+2. Bốn nhánh đủ dữ liệu cùng hàng và calibration tự nhiên. Gốc, ngôn ngữ (en / ngoài en có mã), URL (HTTP/HTTPS × root/path) và giao hai chiều. Chỉ learn, trong mỗi lớp nhân trọng số theo căn bậc hai tỷ lệ số hàng trung bình mỗi ô có mặt trên số hàng ô đó, giới hạn hệ số thô 0,5–2, chuẩn hóa giữ tổng trọng số từng lớp. Bảo toàn nền x3 của B1, B3 tính riêng trên hàng đủ HTML. Mã thiếu trung tính trên trục ngôn ngữ, báo riêng. Không thêm feature ngôn ngữ. Không suy ra từng tiếng hoặc Việt Nam.
+3. Đối chứng phụ chỉ tiếng Anh 066 và đa ngôn ngữ ghép ngẫu nhiên trong từng vai trò learn và cal theo nhóm DOM nguyên vẹn có cùng số âm/dương × có/thiếu HTML. Báo số nhóm thay được và số còn lại, giữ đúng số hàng và nhãn, không lấy nhãn held để ghép. Đánh giá cùng đích ngoài en. Không tách được ảnh hưởng của từng ngôn ngữ.
+4. W25 kết hợp hai trục là phép so chính với W25 gốc. Báo B1 pilot, B3, W25, W50, Recall, FPR, TP, FP, FN, thay đổi từng seed, fold vượt trần và lát thời gian, ngôn ngữ, cấu trúc URL, link ngoài, query. Thời gian là lát held, không phải forward split. Mục tiêu phát triển Recall ≥90%, FPR <2%. Chỉ cân nhắc nếu tăng Recall, FPR gộp <2% và số fold ≥2% không tăng. Giữ baseline, chưa xét G2.

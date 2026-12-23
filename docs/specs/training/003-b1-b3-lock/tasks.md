@@ -404,7 +404,9 @@
 
 [Báo cáo 062](../../../../reports/kaggle-062.md) · [Kaggle 154149627 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-bins-062/versions/1) COMPLETE. 203 kiểm thử đạt. Khớp ba đối chứng 061. W25 phân khoảng và tỷ lệ tách thiếu 84,775% / 1,535%, 8/25 fold tune không giữ ngân sách. Xem [bàn giao](../../../next_turn/2026-12-23-062-link-bins.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-062-link-bins.md).
 
-## Lộ trình 063–070
+<a id="lộ-trình-063070"></a>
+
+## Lộ trình 063–072
 
 - [x] F6301 Khóa split, ngưỡng và phát lại ba đối chứng 062 trên Kaggle.
 - [x] F6302 Tách trạng thái đích, kiểm dấu hiệu chất lượng HTML và bốn nhóm URL.
@@ -423,10 +425,12 @@
 - [ ] F6603 Chấm B3 và tuyến kết hợp trên nguồn HTML độc lập khi có nguồn đủ điều kiện.
 - [x] F6604 Đo riêng dịch chuyển thời gian và ngôn ngữ trong pilot train, giữ ngưỡng 047.
 - [x] F6605 Kiểm thử, ma trận độ phủ, giới hạn, hai nhật ký và bằng chứng.
-- [ ] F6701 Khóa bộ feature và pipeline ML truyền thống.
-- [ ] F6801 Fit quy mô lớn nếu đủ điều kiện, khóa artifact và ngưỡng.
-- [ ] F6901 Kiểm T019 và nghiệm thu độc lập G2 nếu đủ bằng chứng.
-- [ ] F7001 Tổng kết ML và XAI, ghi quyết định theo từng điều kiện.
+- [ ] F6701 Cân bằng ngôn ngữ và HTTPS × gốc/ngoài gốc trên learn.
+- [ ] F6801 Kiểm sự bất đồng thương hiệu giữa hostname và HTML.
+- [ ] F6901 Hard example mining bằng dự đoán ngoài nhóm trong learn.
+- [ ] F7001 Kết hợp theo độ tin cậy từ điểm ngoài fold và độ phủ HTML.
+- [ ] F7101 Tối ưu hyperparameter và calibration trong fold nội bộ.
+- [ ] F7201 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
 
 [Báo cáo 063](../../../../reports/kaggle-063.md) · [Kaggle 154153159 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-diagnosis-063/versions/1) COMPLETE. 208 kiểm thử đạt. Khớp ba đối chứng 062. Ghép được 709/723 trang thiếu đích ít dấu hiệu HTML thiếu. Không xác định được lỗi thu thập từ snapshot tĩnh. [Bàn giao](../../../next_turn/2026-12-23-063-link-diagnosis.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-063-link-diagnosis.md).
 

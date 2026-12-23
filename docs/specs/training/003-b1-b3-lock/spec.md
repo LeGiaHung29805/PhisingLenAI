@@ -245,9 +245,11 @@ Theo [bàn giao 061](../../../next_turn/2026-12-23-061-navigation.md) và [bài 
 
 Theo [bàn giao 062](../../../next_turn/2026-12-23-062-link-bins.md) và [bài học 062](../../../rut_kinh_nghiem/2026-12-23-062-link-bins.md), kiểm tra vì sao 21,6/23,8 TP tăng ròng nằm ở trang không có đích hữu dụng. Phân biệt không có thẻ a, có a nhưng không có đích HTTP(S) hợp lệ, có đích, thiếu HTML. Thống kê theo nhãn gốc và dấu hiệu chất lượng trước khi so lỗi cùng cấu trúc. Không gán lại nhãn hay coi thiếu liên kết là lỗi thu thập. Không chạy JS, tải trang, thu thập thêm dữ liệu hoặc xuất định danh.
 
-## Lộ trình 063–070 · ML truyền thống
+<a id="lộ-trình-063070"></a>
 
-[Chi tiết từng lượt](plan.md#lộ-trình-063070) · [Theo dõi](tasks.md#lộ-trình-063070). 063–067 thuộc Phase 5. Mục tiêu là kiểm tra tính tổng quát và chốt đầu vào. 068–070 phụ thuộc điều kiện dữ liệu và nghiệm thu Phase 6. Không tự động chuyển bước khi thiếu bằng chứng. Mỗi lượt cần đăng ký chi tiết trước khi chạy theo nhật ký mới nhất. Giữ test cuối đóng trong toàn bộ lộ trình, không dùng lại confirmation cũ để chọn mô hình, không thay điều kiện G2. B1 022, chuẩn URL 020, B3 016 và ngưỡng 047 là đối chứng cố định. W25, W50 là các tuyến nghiên cứu. PhoBERT, XLM-R và B4 tiếp tục theo bộ 004 sau khi đủ điều kiện.
+## Lộ trình 063–072 · ML truyền thống
+
+[Chi tiết từng lượt](plan.md#lộ-trình-063070) · [Theo dõi](tasks.md#lộ-trình-063070). 063–070 thuộc Phase 5. Mục tiêu là kiểm tra tính tổng quát và chốt đầu vào. 071–072 phụ thuộc điều kiện dữ liệu và nghiệm thu Phase 6. Không tự động chuyển bước khi thiếu bằng chứng. Mỗi lượt cần đăng ký chi tiết trước khi chạy theo nhật ký mới nhất. Giữ test cuối đóng trong toàn bộ lộ trình, không dùng lại confirmation cũ để chọn mô hình, không thay điều kiện G2. B1 022, chuẩn URL 020, B3 016 và ngưỡng 047 là đối chứng cố định. W25, W50 là các tuyến nghiên cứu. PhoBERT, XLM-R và B4 tiếp tục theo bộ 004 sau khi đủ điều kiện.
 
 ## SC-064 · Phase 5 · Kiểm toán 327 hàng lỗi chung
 
@@ -260,3 +262,7 @@ Theo [bàn giao 064](../../../next_turn/2026-12-23-064-miss-audit.md) và [bài 
 ## SC-066 · Phase 5 · Đánh giá khả năng chuyển nguồn
 
 Theo [bàn giao 065](../../../next_turn/2026-12-23-065-template-audit.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-065-template-audit.md), đo khả năng chuyển nguồn đúng phạm vi dữ liệu. Phân biệt B1 022 đủ URL, đối chứng hostname hai chiều 040 và hệ thống B3/W25/W50 trên snapshot đủ điều kiện. Không suy giao thức, query hoặc HTML bị thiếu, không gán âm từ nguồn khác. Không coi các lần đo trên nguồn phát triển đã xem là nghiệm thu độc lập. Giữ chuẩn 020, baseline 022, B3 016 và ngưỡng số 047. Chỉ dùng nguồn phát triển, đóng pilot validation, confirmation và test. Không dùng nguồn dành cho 069.
+
+## SC-067 · Phase 5 · Cân bằng dữ liệu
+
+Theo [bàn giao](../../../next_turn/2026-12-23-066-cross-source.md) và [bài học 066](../../../rut_kinh_nghiem/2026-12-23-066-cross-source.md), đo lợi ích trọng số ngôn ngữ và cấu trúc URL trên cùng hàng, kiểm riêng ảnh hưởng quy mô. Giữ B1 022, chuẩn 020, B3 016, ngưỡng 047 theo seed/fold và B3 riêng 051. Đóng pilot validation, confirmation và test. [Lộ trình mới](plan.md#lộ-trình-063072) chuyển xác nhận từ 069 sang 072, giữ cách ly nguồn, yêu cầu G2 và điều kiện sang 004.
