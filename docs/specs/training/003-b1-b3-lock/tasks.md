@@ -432,9 +432,9 @@
 - [x] F6901 Kiểm chia nhóm lồng nhau, độ phủ dự đoán và bộ lọc nhãn nghi nhiễu.
 - [x] F6902 So ba phương án học mẫu khó với gốc, hoán vị và cờ tiêu đề 068.
 - [x] F6903 Kiểm ngưỡng, số đếm, kiểm thử, bằng chứng và hai nhật ký.
-- [ ] F7001 Kiểm kê và đối chiếu các mốc B1 022.
-- [ ] F7002 Kiểm nhóm giao, đo tuyến ghép giữ B3 theo fold.
-- [ ] F7003 Đường học, kiểm thử và hai nhật ký.
+- [x] F7001 Kiểm kê và đối chiếu các mốc B1 022.
+- [x] F7002 Kiểm nhóm giao, đo tuyến ghép giữ B3 theo fold.
+- [x] F7003 Đường học, kiểm thử và hai nhật ký.
 - [ ] F7004 Hoãn ghép theo độ tin cậy đến khi đánh giá kết quả quy mô.
 - [ ] F7101 Tối ưu hyperparameter và calibration trong fold nội bộ.
 - [ ] F7201 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
@@ -452,3 +452,5 @@
 [Báo cáo 068](../../../../reports/kaggle-068.md) · [Kaggle 154273233 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-brand-068/versions/1) COMPLETE. 241 kiểm thử đạt. Đối chứng khớp 067, W25 cờ tiêu đề 84,077% / 1,772%. Giữ W25 gốc. [Bàn giao](../../../next_turn/2026-12-23-068-brand.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-068-brand.md).
 
 [Báo cáo 069](../../../../reports/kaggle-069.md) · [Kaggle 154276317 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-hard-mining-069/versions/1) COMPLETE. 248 kiểm thử đạt, 75 fold nội bộ. W25 học hai lớp khó 83,919% / 1,635%, 8/25 fold FPR ≥2%. [Bàn giao](../../../next_turn/2026-12-23-069-hard-mining.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-069-hard-mining.md).
+
+[Báo cáo 070](../../../../reports/kaggle-070.md) · [Đường học 154391156 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-learning-curve-070/versions/1) và [kiểm tra 022 154391621 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-replay-070/versions/1) COMPLETE. 252 kiểm thử đạt. W50 mốc 77.243 đạt 84,938% / 1,471%. B1 fit lại lệch một TP so artifact ở validation 011. [Bàn giao](../../../next_turn/2026-12-23-070-learning-curve.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-070-learning-curve.md).
