@@ -343,7 +343,10 @@ Kiểm tái lập bổ sung 058 v2 sau v1. Các quyết định chấm gốc v1 
 | 069 | Hard example mining bằng dự đoán ngoài nhóm trong learn. | Giới hạn trọng số, kiểm nhãn nhiễu, tách lỗi chung, không dùng lỗi held, calibration hay xác nhận làm đầu vào. |
 | 070 | Đường học theo quy mô PhreshPhish. | Đo B1 và tác động lên W25/W50 khi giữ B3. Hoãn ghép theo độ tin cậy. |
 | 071 | Đường học HTML cho B3, cố định B1 mở rộng 070. | Kiểm giao DOM, so B3 và hai tuyến ở ngưỡng khóa. Hoãn tối ưu, khóa pipeline trước xác nhận. |
-| 072 | Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6. | Báo G2 từng tuyến, B1 Việt Nam và quốc tế riêng, XAI, hiệu chuẩn, độ trễ, P1 và tái lập. Thiếu nguồn mới hai lớp, sạch giao và đủ snapshot thì để mở. Không dùng test thay thế. |
+| 072 | [Kiểm toán FN HTTPS](#sc-072) | Phân tích 5 seed ở W50 50.003. |
+| 073 | Kiểm thông tin nội dung | Độ phủ, ablation và FPR theo nhóm. |
+| 074 | Rà điều kiện chuyển phase | Đối chiếu 004 và phần còn thiếu. |
+| Phase 6 | Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6. | Báo G2 từng tuyến, B1 Việt Nam và quốc tế riêng, XAI, hiệu chuẩn, độ trễ, P1 và tái lập. Thiếu nguồn mới hai lớp, sạch giao và đủ snapshot thì để mở. Không dùng test thay thế. |
 
 ## Lượt 063 · Đăng ký trước khi chạy
 
@@ -390,7 +393,7 @@ Trước quyết định khóa pipeline, đối chiếu trên cùng đích và n
 
 ## SC-067 · Đăng ký trước khi fit
 
-1. Lộ trình mới thay phần 067–070 cũ. Mọi tham chiếu lịch sử tới nguồn dự phòng 069 nay là nguồn cách ly cho 072. Kaggle riêng tư CPU offline, timeout 1.800 giây. Dùng duy nhất pilot train, chữ ký 066 và nhóm DOM 065. Năm seed × năm fold, giữ learn, cal, tune và held như 066. Không chọn lại ngưỡng. Kiểm khớp đối chứng 066.
+1. Lộ trình mới thay phần 067–070 cũ. Mọi tham chiếu lịch sử tới nguồn dự phòng 069 nay là nguồn cách ly cho Phase 6. Kaggle riêng tư CPU offline, timeout 1.800 giây. Dùng duy nhất pilot train, chữ ký 066 và nhóm DOM 065. Năm seed × năm fold, giữ learn, cal, tune và held như 066. Không chọn lại ngưỡng. Kiểm khớp đối chứng 066.
 2. Bốn nhánh đủ dữ liệu cùng hàng và calibration tự nhiên. Gốc, ngôn ngữ (en / ngoài en có mã), URL (HTTP/HTTPS × root/path) và giao hai chiều. Chỉ learn, trong mỗi lớp nhân trọng số theo căn bậc hai tỷ lệ số hàng trung bình mỗi ô có mặt trên số hàng ô đó, giới hạn hệ số thô 0,5–2, chuẩn hóa giữ tổng trọng số từng lớp. Bảo toàn nền x3 của B1, B3 tính riêng trên hàng đủ HTML. Mã thiếu trung tính trên trục ngôn ngữ, báo riêng. Không thêm feature ngôn ngữ. Không suy ra từng tiếng hoặc Việt Nam.
 3. Đối chứng phụ chỉ tiếng Anh 066 và đa ngôn ngữ ghép ngẫu nhiên trong từng vai trò learn và cal theo nhóm DOM nguyên vẹn có cùng số âm/dương × có/thiếu HTML. Báo số nhóm thay được và số còn lại, giữ đúng số hàng và nhãn, không lấy nhãn held để ghép. Đánh giá cùng đích ngoài en. Không tách được ảnh hưởng của từng ngôn ngữ.
 4. W25 kết hợp hai trục là phép so chính với W25 gốc. Báo B1 pilot, B3, W25, W50, Recall, FPR, TP, FP, FN, thay đổi từng seed, fold vượt trần và lát thời gian, ngôn ngữ, cấu trúc URL, link ngoài, query. Thời gian là lát held, không phải forward split. Mục tiêu phát triển Recall ≥90%, FPR <2%. Chỉ cân nhắc nếu tăng Recall, FPR gộp <2% và số fold ≥2% không tăng. Giữ baseline, chưa xét G2.
@@ -430,3 +433,10 @@ Sau job chính, kiểm riêng sai lệch 801 TP so 802 TP. Nạp artifact 022 đ
 3. Cùng B1 mốc 77.243, năm seed × năm fold. Kiểm SHA split và tái lập số đếm 070. Giữ ngưỡng số 047 đúng seed/fold và B3 riêng 051. Báo B3, W25, W50, B1 dự phòng cho 102 hàng, TP/FN/FP thay đổi, HTTPS gốc/ngoài gốc, FPR từng fold. Không chọn lại ngưỡng. Giới hạn 1.800 giây cho job huấn luyện. Mục tiêu Recall ≥90%, FPR <2%. Không suy kết quả độc lập hoặc nghiệm thu G2 từ pilot.
 
 4. Trước job mở rộng, kiểm tra trên Kaggle bằng 25%, 50% và 100% số nhóm learn pilot lồng nhau, hoán vị theo seed × 100 + fold. Giữ nguyên cal và held. Kiểm 100% khớp 070 với B1 77.243. Không tính đây là mở rộng ngoài pilot, không thay thiết kế theo kết quả.
+
+## SC-072
+
+1. Đóng băng script 071 bằng SHA. Kaggle CPU riêng tư offline. Giữ bốn mốc replay để kiểm toàn bộ split, ngưỡng, TP/FP/TN/FN và cấu hình. B1 022 học 77.243 hàng theo 070, CatBoost 180 vòng 62 biến, Platt cùng fold. W50 tại 50.003, ngưỡng 047, B3 riêng 051. Không dùng 059/068 để fit. Chỉ phân tích phần held của pilot train, 5 seed × 5 fold, 8.321 nhóm.
+2. HTTPS và path_length > 1 theo 071. Kiểm 1.585 phishing, 2.192 lần FN W50. Báo phân bố số lần bỏ sót 0–5, số trang và nhóm phân biệt, lỗi chung B1/B3, bất đồng, dự phòng thiếu HTML và khoảng cách ngưỡng W50 ≤ 0,05. So cùng mẫu với 70.831. Không coi 5 lần chấm là độc lập.
+3. So FN 5/5 có HTML với TP 5/5 và trang hợp lệ HTTPS ngoài gốc, loại nhóm chạm FN khỏi hai đối chứng. Ghép theo path_length (16/48), path_depth (2), có query, kích thước HTML (4/64 KiB). Báo phần có hỗ trợ chung, tỷ lệ thô, chuẩn hóa theo tầng và trọng số đều theo nhóm. Xem cả 62 biến, cờ HTML thiếu, biểu mẫu, liên kết 059, thương hiệu 068 và khả năng kết hợp. So thêm FN 5/5 cả hai mô hình nếu đủ hỗ trợ.
+4. Báo tín hiệu có thể phân biệt FN với trang hợp lệ, nguy cơ nhầm, phần chưa quan sát được. Không suy diễn nhân quả, lợi ích tăng thêm hoặc nội dung văn bản từ biến đại diện. Chỉ xuất tổng hợp. Không tối ưu hay thay baseline. Đăng ký chi tiết 073 và 074 theo nhật ký mới trước khi chạy.

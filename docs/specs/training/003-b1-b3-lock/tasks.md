@@ -440,7 +440,7 @@
 - [x] F7102 Đo đường học B3 và ghép với B1 mở rộng 070.
 - [x] F7103 Kiểm thử, báo cáo và hai nhật ký.
 - [ ] F7104 Hoãn tối ưu hyperparameter và calibration trong fold nội bộ, chốt pipeline và SHA trước xác nhận.
-- [ ] F7201 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
+- [ ] F6G2 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
 
 [Báo cáo 063](../../../../reports/kaggle-063.md) · [Kaggle 154153159 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-link-diagnosis-063/versions/1) COMPLETE. 208 kiểm thử đạt. Khớp ba đối chứng 062. Ghép được 709/723 trang thiếu đích ít dấu hiệu HTML thiếu. Không xác định được lỗi thu thập từ snapshot tĩnh. [Bàn giao](../../../next_turn/2026-12-23-063-link-diagnosis.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-063-link-diagnosis.md).
 
@@ -459,3 +459,12 @@
 [Báo cáo 070](../../../../reports/kaggle-070.md) · [Đường học 154391156 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-learning-curve-070/versions/1) và [kiểm tra 022 154391621 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-replay-070/versions/1) COMPLETE. 252 kiểm thử đạt. W50 mốc 77.243 đạt 84,938% / 1,471%. B1 fit lại lệch một TP so artifact ở validation 011. [Bàn giao](../../../next_turn/2026-12-23-070-learning-curve.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-070-learning-curve.md).
 
 - [x] F7100 [Đối chứng pilot 071](../../../../reports/kaggle-071.md) · [Kaggle 154407456 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-pilot-curve-071/versions/1) COMPLETE. 257 kiểm thử đạt. Khớp 070 ở cả 25 fold. W50 84,938% / 1,471%. [Mở rộng 154442985 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-html-scale-071/versions/1) COMPLETE. 259 kiểm thử đạt. W50 50.003 đạt 85,446% / 1,289%, 4/25 fold FPR ≥ 2%. Giữ test đóng. [Bàn giao](../../../next_turn/2026-12-23-071-html-scale.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-071-html-scale.md).
+
+## Lộ trình 072–074
+
+- [ ] F7201 Kiểm lại SHA 071, 25 fold, ngưỡng và số đếm.
+- [ ] F7202 Đếm FN theo seed, giao lỗi và độ nhạy với mốc đầy đủ.
+- [ ] F7203 Đối chiếu ba nhóm và kiểm tín hiệu ngoài 62 biến.
+- [ ] F7204 Kiểm thử, bằng chứng, nhật ký và giới hạn.
+- [ ] F7301 Đăng ký kiểm nội dung, mục đích trang và hành vi yêu cầu thông tin theo kết quả 072.
+- [ ] F7401 Rà điều kiện Phase 6, T019, XAI và 004. Chỉ mở khi đạt.

@@ -2,7 +2,7 @@
 
 [Đặc tả gốc](../README.md) · [Kế hoạch sáu phase](../../../phisingml/KE_HOACH_TRAIN.md) · [Nhật ký tiếp nối](../../next_turn/README.md)
 
-[Lộ trình 063–072](003-b1-b3-lock/plan.md#lộ-trình-063072) · [Checklist](003-b1-b3-lock/tasks.md#lộ-trình-063072)
+[Lộ trình 063–074](003-b1-b3-lock/plan.md#lộ-trình-063072) · [Checklist](003-b1-b3-lock/tasks.md#lộ-trình-072074)
 
 **Baseline B1 từ lượt 023** · [022](../../../reports/kaggle-022.md) · [Khóa artifact và ngưỡng](003-b1-b3-lock/baseline-b1.json). Dùng làm đối chứng nghiên cứu, giữ nguyên B3 016 và test đóng.
 

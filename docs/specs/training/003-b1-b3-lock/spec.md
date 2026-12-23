@@ -245,11 +245,11 @@ Theo [bàn giao 061](../../../next_turn/2026-12-23-061-navigation.md) và [bài 
 
 Theo [bàn giao 062](../../../next_turn/2026-12-23-062-link-bins.md) và [bài học 062](../../../rut_kinh_nghiem/2026-12-23-062-link-bins.md), kiểm tra vì sao 21,6/23,8 TP tăng ròng nằm ở trang không có đích hữu dụng. Phân biệt không có thẻ a, có a nhưng không có đích HTTP(S) hợp lệ, có đích, thiếu HTML. Thống kê theo nhãn gốc và dấu hiệu chất lượng trước khi so lỗi cùng cấu trúc. Không gán lại nhãn hay coi thiếu liên kết là lỗi thu thập. Không chạy JS, tải trang, thu thập thêm dữ liệu hoặc xuất định danh.
 
-<a id="lộ-trình-063070"></a>
+<a id="lộ-trình-063072"></a>
 
 ## Lộ trình 063–072 · ML truyền thống
 
-[Chi tiết từng lượt](plan.md#lộ-trình-063070) · [Theo dõi](tasks.md#lộ-trình-063070). 063–070 thuộc Phase 5. Mục tiêu là kiểm tra tính tổng quát và chốt đầu vào. 071–072 phụ thuộc điều kiện dữ liệu và nghiệm thu Phase 6. Không tự động chuyển bước khi thiếu bằng chứng. Mỗi lượt cần đăng ký chi tiết trước khi chạy theo nhật ký mới nhất. Giữ test cuối đóng trong toàn bộ lộ trình, không dùng lại confirmation cũ để chọn mô hình, không thay điều kiện G2. B1 022, chuẩn URL 020, B3 016 và ngưỡng 047 là đối chứng cố định. W25, W50 là các tuyến nghiên cứu. PhoBERT, XLM-R và B4 tiếp tục theo bộ 004 sau khi đủ điều kiện.
+[Chi tiết từng lượt](plan.md#lộ-trình-063072) · [Theo dõi](tasks.md#lộ-trình-063072). 063–073 thuộc Phase 5. Lượt 074 rà điều kiện vào Phase 6 và 004. Không tự động chuyển bước khi thiếu bằng chứng. Mỗi lượt cần đăng ký chi tiết trước khi chạy theo nhật ký mới nhất. Giữ test cuối đóng trong toàn bộ lộ trình, không dùng lại confirmation cũ để chọn mô hình, không thay điều kiện G2. B1 022, chuẩn URL 020, B3 016 và ngưỡng 047 là đối chứng cố định. W25, W50 là các tuyến nghiên cứu. PhoBERT, XLM-R và B4 tiếp tục theo bộ 004 sau khi đủ điều kiện.
 
 ## SC-064 · Phase 5 · Kiểm toán 327 hàng lỗi chung
 
@@ -265,7 +265,7 @@ Theo [bàn giao 065](../../../next_turn/2026-12-23-065-template-audit.md) và [b
 
 ## SC-067 · Phase 5 · Cân bằng dữ liệu
 
-Theo [bàn giao](../../../next_turn/2026-12-23-066-cross-source.md) và [bài học 066](../../../rut_kinh_nghiem/2026-12-23-066-cross-source.md), đo lợi ích trọng số ngôn ngữ và cấu trúc URL trên cùng hàng, kiểm riêng ảnh hưởng quy mô. Giữ B1 022, chuẩn 020, B3 016, ngưỡng 047 theo seed/fold và B3 riêng 051. Đóng pilot validation, confirmation và test. [Lộ trình mới](plan.md#lộ-trình-063072) chuyển xác nhận từ 069 sang 072, giữ cách ly nguồn, yêu cầu G2 và điều kiện sang 004.
+Theo [bàn giao](../../../next_turn/2026-12-23-066-cross-source.md) và [bài học 066](../../../rut_kinh_nghiem/2026-12-23-066-cross-source.md), đo lợi ích trọng số ngôn ngữ và cấu trúc URL trên cùng hàng, kiểm riêng ảnh hưởng quy mô. Giữ B1 022, chuẩn 020, B3 016, ngưỡng 047 theo seed/fold và B3 riêng 051. Đóng pilot validation, confirmation và test. [Lộ trình mới](plan.md#lộ-trình-063072) hoãn xác nhận đến khi đủ điều kiện Phase 6, giữ cách ly nguồn, yêu cầu G2 và điều kiện sang 004.
 
 ## SC-068 · Phase 5 · Bất đồng thương hiệu
 
@@ -282,3 +282,11 @@ Sau [bàn giao](../../../next_turn/2026-12-23-069-hard-mining.md) và [bài họ
 ## SC-071 · Phase 5 · Quy mô HTML của B3
 
 Theo [bàn giao](../../../next_turn/2026-12-23-070-learning-curve.md) và [bài học 070](../../../rut_kinh_nghiem/2026-12-23-070-learning-curve.md), khóa B1 ở đường B 77.243 hàng. Chỉ thay quy mô learn B3. Giữ CatBoost 180 vòng, 62 biến gốc, calibration Platt tự nhiên, chuẩn 020 của B1, baseline 022 và ngưỡng 047, 051. Không dùng cờ thương hiệu mới, trọng số, mining hoặc điều chỉnh ngưỡng. Không mở pilot validation, confirmation, nguồn 072 và test. Hoãn tối ưu hyperparameter.
+
+## SC-072 · Lộ trình 072–074
+
+Theo [bàn giao 071](../../../next_turn/2026-12-23-071-html-scale.md) và [bài học 071](../../../rut_kinh_nghiem/2026-12-23-071-html-scale.md), ưu tiên phân tích thiếu thông tin. Giữ đề xuất đảo thứ tự nhóm làm đối chứng dự phòng. Lộ trình này thay lịch xác nhận 072 cũ. T019 còn mở. Cách ly nguồn xác nhận, test cuối và pilot validation. Không nghiệm thu bằng dữ liệu phát triển.
+
+- 072 tái lập W50 50.003 hàng, kiểm toán 438,4 FN HTTPS ngoài gốc trung bình mỗi seed. Phân biệt thiếu dữ liệu, thiếu tín hiệu trong 62 biến, bất đồng và lỗi chung. Không thay mô hình hoặc ngưỡng.
+- 073 kiểm độ phủ và giá trị tăng thêm của nội dung, mục đích trang, ngữ cảnh yêu cầu dữ liệu nhạy cảm trên train. So từng tín hiệu với 62 biến và nhóm hợp lệ tương đồng. Kiểm riêng FPR HTTPS gốc, trùng mẫu, ngôn ngữ và sai lệch nguồn. Chưa fit encoder.
+- 074 rà bằng chứng ML, T019, điều kiện xác nhận độc lập, G2 và XAI. Chỉ mở nghiên cứu PhoBERT, XLM-R và B4 theo [004](../004-text-fusion/spec.md) khi đủ điều kiện. Nếu chưa đủ, ghi phần thiếu và tiếp tục cách ly nguồn.
