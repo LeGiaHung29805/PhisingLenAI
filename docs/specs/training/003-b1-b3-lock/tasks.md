@@ -425,7 +425,7 @@
 - [ ] F6603 Chấm B3 và tuyến kết hợp trên nguồn HTML độc lập khi có nguồn đủ điều kiện.
 - [x] F6604 Đo riêng dịch chuyển thời gian và ngôn ngữ trong pilot train, giữ ngưỡng 047.
 - [x] F6605 Kiểm thử, ma trận độ phủ, giới hạn, hai nhật ký và bằng chứng.
-- [ ] F6701 Cân bằng ngôn ngữ và HTTPS × gốc/ngoài gốc trên learn.
+- [x] F6701 Cân bằng ngôn ngữ và HTTPS × gốc/ngoài gốc trên learn.
 - [ ] F6801 Kiểm sự bất đồng thương hiệu giữa hostname và HTML.
 - [ ] F6901 Hard example mining bằng dự đoán ngoài nhóm trong learn.
 - [ ] F7001 Kết hợp theo độ tin cậy từ điểm ngoài fold và độ phủ HTML.
@@ -439,3 +439,5 @@
 [Báo cáo 065](../../../../reports/kaggle-065.md) · [Kaggle 154162808 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-template-audit-065/versions/1) COMPLETE. 218 kiểm thử đạt. Khớp 064, ghép không query 324/327 hàng, 194 khung DOM xuyên nhóm. Đã đo lại 25 fold sau gộp. [Bàn giao](../../../next_turn/2026-12-23-065-template-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-065-template-audit.md).
 
 [Báo cáo 066](../../../../reports/kaggle-066.md) · [URL 154214728 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-url-transfer-066/versions/1) và [HTML 154215160 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-html-shift-066/versions/1) COMPLETE. 223 kiểm thử đạt. Khớp 022, 040 và 065. F6603 thiếu nguồn HTML ngoài tương thích. [Bàn giao](../../../next_turn/2026-12-23-066-cross-source.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-066-cross-source.md).
+
+[Báo cáo 067](../../../../reports/kaggle-067.md) · [Kaggle 154246502 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-language-url-067/versions/1) COMPLETE. 150 lần fit, 230 kiểm thử đạt. Giữ W25 gốc, chưa đạt 90%. [Bàn giao](../../../next_turn/2026-12-23-067-language-url.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-067-language-url.md).

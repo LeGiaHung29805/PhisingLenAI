@@ -394,3 +394,7 @@ Trước quyết định khóa pipeline, đối chiếu trên cùng đích và n
 2. Bốn nhánh đủ dữ liệu cùng hàng và calibration tự nhiên. Gốc, ngôn ngữ (en / ngoài en có mã), URL (HTTP/HTTPS × root/path) và giao hai chiều. Chỉ learn, trong mỗi lớp nhân trọng số theo căn bậc hai tỷ lệ số hàng trung bình mỗi ô có mặt trên số hàng ô đó, giới hạn hệ số thô 0,5–2, chuẩn hóa giữ tổng trọng số từng lớp. Bảo toàn nền x3 của B1, B3 tính riêng trên hàng đủ HTML. Mã thiếu trung tính trên trục ngôn ngữ, báo riêng. Không thêm feature ngôn ngữ. Không suy ra từng tiếng hoặc Việt Nam.
 3. Đối chứng phụ chỉ tiếng Anh 066 và đa ngôn ngữ ghép ngẫu nhiên trong từng vai trò learn và cal theo nhóm DOM nguyên vẹn có cùng số âm/dương × có/thiếu HTML. Báo số nhóm thay được và số còn lại, giữ đúng số hàng và nhãn, không lấy nhãn held để ghép. Đánh giá cùng đích ngoài en. Không tách được ảnh hưởng của từng ngôn ngữ.
 4. W25 kết hợp hai trục là phép so chính với W25 gốc. Báo B1 pilot, B3, W25, W50, Recall, FPR, TP, FP, FN, thay đổi từng seed, fold vượt trần và lát thời gian, ngôn ngữ, cấu trúc URL, link ngoài, query. Thời gian là lát held, không phải forward split. Mục tiêu phát triển Recall ≥90%, FPR <2%. Chỉ cân nhắc nếu tăng Recall, FPR gộp <2% và số fold ≥2% không tăng. Giữ baseline, chưa xét G2.
+
+### Sau 067
+
+068 giữ đối chứng W25 gốc và tách riêng phép ghép B1 pilot gốc với B3 cân bằng URL ở ngưỡng 047. Đo tác động từng feature thương hiệu so với gốc không cân bằng, tránh thay hai yếu tố cùng lúc. Báo riêng HTTPS gốc và ngoài gốc.

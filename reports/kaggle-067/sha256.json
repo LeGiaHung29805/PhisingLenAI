@@ -1,0 +1,16 @@
+{
+  "kernel": 154246502,
+  "version": 1,
+  "code": "10ff23d",
+  "script": "d1633f75cfa8dcac382e7cab47c15e016bb38b72e16f71944cf6cc86c8646e91",
+  "files": {
+    ".gitattributes": "095c8c01ff8d10e9ddb073cc6d521fd3162c84d3b7146c5d427887058042e5fc",
+    "comparison.csv": "040467402a171a98e7e5d1ee07ba8897683de5c5f88b06c08f16d8ead5966660",
+    "folds.csv": "a42b7c427b4810ea5ba96b36a47ffe485df34f7e462c3a966a9035ffdd964cfe",
+    "history.csv": "d30f24c43524cc24b0249faf4c91fdd08fa221a31ef28803ef8bffb9498b0261",
+    "hyperparameters.json": "0d43f39d8b33d4c05a330e9d6a5b46a9e81e98355887aca43f2f80c111227c24",
+    "kaggle-log.json": "8fbf5c607c6ea83c5d6529f66e67e739beae158c0d70ae7683f9d811026cac5e",
+    "metrics.csv": "4812622d1bf5faefd8ac234b0a8ec0e8158dc960e599fc77d4ca80987bc25ab6",
+    "splits.csv": "50b6d17c5f0d39489a972c80708523447167457bfc182653c770af08c86d84a1"
+  }
+}
