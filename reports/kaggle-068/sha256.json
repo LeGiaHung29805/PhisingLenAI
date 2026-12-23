@@ -1,0 +1,16 @@
+{
+  "kernel": 154273233,
+  "version": 1,
+  "code": "f314f41",
+  "script": "bfa70e3136931dfc6e389687fc2e583ec29dd06778e32a740e4f3160682fa2e1",
+  "files": {
+    "brands068.json": "12c7f847eed357f1b77473175546cdfa0121a50d8184fe6383ed9a65e6e8b618",
+    "coverage.csv": "2c9b38e13a8b7e9f2d50184f896521b832ac7f4c13be57ee0cd563842b098047",
+    "folds.csv": "0f012241764599167d081824c96a0fc32e6680fa6d7b1f4db944b835cd4fc6b0",
+    "history.csv": "9d2ee4d17f30173901f2e0033be7b7597981a07972cd40f3aab2f55f76d6a55f",
+    "hyperparameters.json": "ccf42eb798c9d5579b5b5a7ae9ae4d550bf60189520e74fea7e5d551971edcac",
+    "kaggle-log.json": "4b757e678cfad0985cb8816109e44d79ba6716b3f7ca8bd95d7b4af2b5ff2d54",
+    "metrics.csv": "0cb4794aef1182af9570499c95f008c7a2e8181a2c1cdfaa51fb5628aafe6b77",
+    "splits.csv": "00f9c3028ef40a7964e7e4d196e55ad83dda8f3684ac8e86b2591527b88dcb18"
+  }
+}

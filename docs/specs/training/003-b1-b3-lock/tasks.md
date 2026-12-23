@@ -426,9 +426,9 @@
 - [x] F6604 Đo riêng dịch chuyển thời gian và ngôn ngữ trong pilot train, giữ ngưỡng 047.
 - [x] F6605 Kiểm thử, ma trận độ phủ, giới hạn, hai nhật ký và bằng chứng.
 - [x] F6701 Cân bằng ngôn ngữ và HTTPS × gốc/ngoài gốc trên learn.
-- [ ] F6801 Kiểm độ phủ, trùng lặp và tách từng cờ bất đồng thương hiệu.
-- [ ] F6802 Ghép B1 gốc với B3 cân bằng URL và đối chiếu 067.
-- [ ] F6803 Báo kết quả, kiểm thử và cập nhật hai nhật ký.
+- [x] F6801 Kiểm độ phủ, trùng lặp và tách từng cờ bất đồng thương hiệu.
+- [x] F6802 Ghép B1 gốc với B3 cân bằng URL và đối chiếu 067.
+- [x] F6803 Báo kết quả, kiểm thử và cập nhật hai nhật ký.
 - [ ] F6901 Hard example mining bằng dự đoán ngoài nhóm trong learn.
 - [ ] F7001 Kết hợp theo độ tin cậy từ điểm ngoài fold và độ phủ HTML.
 - [ ] F7101 Tối ưu hyperparameter và calibration trong fold nội bộ.
@@ -443,3 +443,5 @@
 [Báo cáo 066](../../../../reports/kaggle-066.md) · [URL 154214728 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-url-transfer-066/versions/1) và [HTML 154215160 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-html-shift-066/versions/1) COMPLETE. 223 kiểm thử đạt. Khớp 022, 040 và 065. F6603 thiếu nguồn HTML ngoài tương thích. [Bàn giao](../../../next_turn/2026-12-23-066-cross-source.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-066-cross-source.md).
 
 [Báo cáo 067](../../../../reports/kaggle-067.md) · [Kaggle 154246502 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-language-url-067/versions/1) COMPLETE. 150 lần fit, 230 kiểm thử đạt. Giữ W25 gốc, chưa đạt 90%. [Bàn giao](../../../next_turn/2026-12-23-067-language-url.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-067-language-url.md).
+
+[Báo cáo 068](../../../../reports/kaggle-068.md) · [Kaggle 154273233 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-brand-068/versions/1) COMPLETE. 241 kiểm thử đạt. Đối chứng khớp 067, W25 cờ tiêu đề 84,077% / 1,772%. Giữ W25 gốc. [Bàn giao](../../../next_turn/2026-12-23-068-brand.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-068-brand.md).
