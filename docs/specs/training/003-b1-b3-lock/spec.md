@@ -270,3 +270,7 @@ Theo [bàn giao](../../../next_turn/2026-12-23-066-cross-source.md) và [bài h�
 ## SC-068 · Phase 5 · Bất đồng thương hiệu
 
 Theo [bàn giao 067](../../../next_turn/2026-12-23-067-language-url.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-067-language-url.md), kiểm riêng ghép B1 pilot gốc với B3 cân bằng URL và giá trị tăng thêm của hai cờ thương hiệu HTML so với tên miền đăng ký. Không sửa schema sản phẩm, chuẩn 020, B1 022, B3 016, ngưỡng 047 và 051. Chỉ pilot train, không mở validation, xác nhận, nguồn dự phòng 072 hoặc test.
+
+## SC-069 · Phase 5 · Học từ mẫu khó ngoài nhóm
+
+Theo [bàn giao 068](../../../next_turn/2026-12-23-068-brand.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-068-brand.md), thử tăng trọng số B3 cho lỗi khó do W25 dự đoán ngoài nhóm bên trong learn. Giữ B1 pilot gốc để cô lập tác động, so W25 gốc và cờ tiêu đề riêng. Không thay chuẩn 020, B1 022, B3 016, ngưỡng 047/051. Đóng pilot validation, confirmation, nguồn dành cho 072 và test. Không dùng danh sách lỗi 068.

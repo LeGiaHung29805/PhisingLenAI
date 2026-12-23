@@ -429,7 +429,9 @@
 - [x] F6801 Kiểm độ phủ, trùng lặp và tách từng cờ bất đồng thương hiệu.
 - [x] F6802 Ghép B1 gốc với B3 cân bằng URL và đối chiếu 067.
 - [x] F6803 Báo kết quả, kiểm thử và cập nhật hai nhật ký.
-- [ ] F6901 Hard example mining bằng dự đoán ngoài nhóm trong learn.
+- [ ] F6901 Kiểm chia nhóm lồng nhau, độ phủ dự đoán và bộ lọc nhãn nghi nhiễu.
+- [ ] F6902 So ba phương án học mẫu khó với gốc, hoán vị và cờ tiêu đề 068.
+- [ ] F6903 Kiểm ngưỡng, số đếm, kiểm thử, bằng chứng và hai nhật ký.
 - [ ] F7001 Kết hợp theo độ tin cậy từ điểm ngoài fold và độ phủ HTML.
 - [ ] F7101 Tối ưu hyperparameter và calibration trong fold nội bộ.
 - [ ] F7201 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
