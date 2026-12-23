@@ -274,3 +274,7 @@ Theo [bàn giao 067](../../../next_turn/2026-12-23-067-language-url.md) và [bà
 ## SC-069 · Phase 5 · Học từ mẫu khó ngoài nhóm
 
 Theo [bàn giao 068](../../../next_turn/2026-12-23-068-brand.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-068-brand.md), thử tăng trọng số B3 cho lỗi khó do W25 dự đoán ngoài nhóm bên trong learn. Giữ B1 pilot gốc để cô lập tác động, so W25 gốc và cờ tiêu đề riêng. Không thay chuẩn 020, B1 022, B3 016, ngưỡng 047/051. Đóng pilot validation, confirmation, nguồn dành cho 072 và test. Không dùng danh sách lỗi 068.
+
+## SC-070 · Phase 5 · Đo ảnh hưởng quy mô B1
+
+Sau [bàn giao](../../../next_turn/2026-12-23-069-hard-mining.md) và [bài học 069](../../../rut_kinh_nghiem/2026-12-23-069-hard-mining.md), ưu tiên kiểm giả thuyết thiếu dữ liệu trước khi tinh chỉnh tiếp. Hoãn ghép theo độ tin cậy. So các mốc lồng nhau trên cùng hàng chấm, giữ chuẩn 020, cấu hình B1 022, B3 gốc và ngưỡng tương ứng. Không dùng nguồn 072, pilot validation, confirmation hay test. Không thay điều kiện G2.

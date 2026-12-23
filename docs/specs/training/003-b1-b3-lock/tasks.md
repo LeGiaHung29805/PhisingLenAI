@@ -432,7 +432,10 @@
 - [x] F6901 Kiểm chia nhóm lồng nhau, độ phủ dự đoán và bộ lọc nhãn nghi nhiễu.
 - [x] F6902 So ba phương án học mẫu khó với gốc, hoán vị và cờ tiêu đề 068.
 - [x] F6903 Kiểm ngưỡng, số đếm, kiểm thử, bằng chứng và hai nhật ký.
-- [ ] F7001 Kết hợp theo độ tin cậy từ điểm ngoài fold và độ phủ HTML.
+- [ ] F7001 Kiểm kê và đối chiếu các mốc B1 022.
+- [ ] F7002 Kiểm nhóm giao, đo tuyến ghép giữ B3 theo fold.
+- [ ] F7003 Đường học, kiểm thử và hai nhật ký.
+- [ ] F7004 Hoãn ghép theo độ tin cậy đến khi đánh giá kết quả quy mô.
 - [ ] F7101 Tối ưu hyperparameter và calibration trong fold nội bộ.
 - [ ] F7201 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
 
