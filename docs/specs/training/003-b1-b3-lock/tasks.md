@@ -429,9 +429,9 @@
 - [x] F6801 Kiểm độ phủ, trùng lặp và tách từng cờ bất đồng thương hiệu.
 - [x] F6802 Ghép B1 gốc với B3 cân bằng URL và đối chiếu 067.
 - [x] F6803 Báo kết quả, kiểm thử và cập nhật hai nhật ký.
-- [ ] F6901 Kiểm chia nhóm lồng nhau, độ phủ dự đoán và bộ lọc nhãn nghi nhiễu.
-- [ ] F6902 So ba phương án học mẫu khó với gốc, hoán vị và cờ tiêu đề 068.
-- [ ] F6903 Kiểm ngưỡng, số đếm, kiểm thử, bằng chứng và hai nhật ký.
+- [x] F6901 Kiểm chia nhóm lồng nhau, độ phủ dự đoán và bộ lọc nhãn nghi nhiễu.
+- [x] F6902 So ba phương án học mẫu khó với gốc, hoán vị và cờ tiêu đề 068.
+- [x] F6903 Kiểm ngưỡng, số đếm, kiểm thử, bằng chứng và hai nhật ký.
 - [ ] F7001 Kết hợp theo độ tin cậy từ điểm ngoài fold và độ phủ HTML.
 - [ ] F7101 Tối ưu hyperparameter và calibration trong fold nội bộ.
 - [ ] F7201 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
@@ -447,3 +447,5 @@
 [Báo cáo 067](../../../../reports/kaggle-067.md) · [Kaggle 154246502 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-language-url-067/versions/1) COMPLETE. 150 lần fit, 230 kiểm thử đạt. Giữ W25 gốc, chưa đạt 90%. [Bàn giao](../../../next_turn/2026-12-23-067-language-url.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-067-language-url.md).
 
 [Báo cáo 068](../../../../reports/kaggle-068.md) · [Kaggle 154273233 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-brand-068/versions/1) COMPLETE. 241 kiểm thử đạt. Đối chứng khớp 067, W25 cờ tiêu đề 84,077% / 1,772%. Giữ W25 gốc. [Bàn giao](../../../next_turn/2026-12-23-068-brand.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-068-brand.md).
+
+[Báo cáo 069](../../../../reports/kaggle-069.md) · [Kaggle 154276317 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-hard-mining-069/versions/1) COMPLETE. 248 kiểm thử đạt, 75 fold nội bộ. W25 học hai lớp khó 83,919% / 1,635%, 8/25 fold FPR ≥2%. [Bàn giao](../../../next_turn/2026-12-23-069-hard-mining.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-069-hard-mining.md).
