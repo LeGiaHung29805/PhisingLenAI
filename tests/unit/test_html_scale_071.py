@@ -78,3 +78,40 @@ def test_pilot_controls():
         base = block.query("level=='pilot'").iloc[0]
         assert (block.tp==base.tp+block.rescued-block.lost).all()
         assert (block.fp==base.fp+block.added-block.fixed).all()
+
+
+def test_expansion_evidence(tmp_path):
+    import hashlib
+    from phisingml.datasets.scale_extract import NEW
+    root = Path("reports/kaggle-071")
+    manifest = json.loads((root/"html071.json").read_bytes())
+    assert tuple(manifest["shards"])==NEW
+    assert manifest["available"]-manifest["template_excluded"]-manifest["incomplete"]==manifest["eligible"]
+    build(tmp_path/"job")
+    hashes = json.loads((root/"sha256.json").read_bytes())
+    source = (tmp_path/"job/html_scale.py").read_text().replace("\n","\r\n")
+    assert hashlib.sha256(source.encode()).hexdigest()==hashes["script"]
+    for name,wanted in hashes["files"].items():
+        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==wanted
+    assert (root/"splits.csv").read_bytes()==(root/"pilot/splits.csv").read_bytes()
+    fits = pd.read_csv(root/"fits.csv")
+    assert fits.level.tolist()==["10000","30000","50000","full"]
+    assert fits.train.is_monotonic_increasing and fits.cb_iter.eq(180).all()
+    assert fits.iloc[-1].train==manifest["eligible"] and fits.iloc[-1].positive==manifest["positive"]
+    assert fits.iloc[-1].groups==manifest["groups"]
+
+
+def test_expansion_against_pilot():
+    root = Path("reports/kaggle-071")
+    folds = pd.read_csv(root/"folds.csv")
+    prior = pd.read_csv(root/"pilot/folds.csv")
+    def anchor(f):
+        return f.query("level=='pilot'").reset_index(drop=True)
+    pd.testing.assert_frame_equal(anchor(folds),anchor(prior),check_exact=True)
+    assert folds.groupby(["route","seed","fold"]).threshold.nunique().eq(1).all()
+    metrics = pd.read_csv(root/"metrics.csv").query("subset=='all'")
+    assert len(folds)==400 and len(metrics)==80
+    for _,block in metrics.groupby(["seed","route"]):
+        base = block.query("level=='pilot'").iloc[0]
+        assert (block.tp==base.tp+block.rescued-block.lost).all()
+        assert (block.fp==base.fp+block.added-block.fixed).all()

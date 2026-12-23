@@ -63,7 +63,9 @@ def main():
     kaggle("kernels","output",meta["id"],"-p",str(out),"-q","--file-pattern",".*(csv|json|log)$")
     pulled = root/"ph071-pull"
     kaggle("kernels","pull",meta["id"],"-p",str(pulled),"-m")
-    assert digest(pulled/meta["code_file"])==digest(job/meta["code_file"])
+    remote = json.loads((pulled/"kernel-metadata.json").read_bytes())
+    assert remote["id"]==meta["id"]
+    assert digest(pulled/remote["code_file"])==digest(job/meta["code_file"])
     assert digest(out/"splits.csv")==digest(Path("reports/kaggle-070/splits.csv"))
     import pandas as pd
     metrics = pd.read_csv(out/"metrics.csv").query("subset=='all'")

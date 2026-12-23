@@ -436,9 +436,9 @@
 - [x] F7002 Kiểm nhóm giao, đo tuyến ghép giữ B3 theo fold.
 - [x] F7003 Đường học, kiểm thử và hai nhật ký.
 - [ ] F7004 Hoãn ghép theo độ tin cậy đến khi đánh giá kết quả quy mô.
-- [ ] F7101 Xác minh HTML train và loại giao nhóm, khung DOM.
-- [ ] F7102 Đo đường học B3 và ghép với B1 mở rộng 070.
-- [ ] F7103 Kiểm thử, báo cáo và hai nhật ký.
+- [x] F7101 Xác minh HTML train và loại giao nhóm, khung DOM.
+- [x] F7102 Đo đường học B3 và ghép với B1 mở rộng 070.
+- [x] F7103 Kiểm thử, báo cáo và hai nhật ký.
 - [ ] F7104 Hoãn tối ưu hyperparameter và calibration trong fold nội bộ, chốt pipeline và SHA trước xác nhận.
 - [ ] F7201 Kiểm T019 và xác nhận độc lập một lần khi đủ điều kiện Phase 6.
 
@@ -458,4 +458,4 @@
 
 [Báo cáo 070](../../../../reports/kaggle-070.md) · [Đường học 154391156 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-learning-curve-070/versions/1) và [kiểm tra 022 154391621 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-replay-070/versions/1) COMPLETE. 252 kiểm thử đạt. W50 mốc 77.243 đạt 84,938% / 1,471%. B1 fit lại lệch một TP so artifact ở validation 011. [Bàn giao](../../../next_turn/2026-12-23-070-learning-curve.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-070-learning-curve.md).
 
-- [x] F7100 [Đối chứng pilot 071](../../../../reports/kaggle-071.md) · [Kaggle 154407456 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-pilot-curve-071/versions/1) COMPLETE. 257 kiểm thử đạt. Khớp 070 ở cả 25 fold. W50 84,938% / 1,471%. Đang chuẩn bị HTML mở rộng. [Bàn giao](../../../next_turn/2026-12-23-071-html-scale.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-071-html-scale.md).
+- [x] F7100 [Đối chứng pilot 071](../../../../reports/kaggle-071.md) · [Kaggle 154407456 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-pilot-curve-071/versions/1) COMPLETE. 257 kiểm thử đạt. Khớp 070 ở cả 25 fold. W50 84,938% / 1,471%. [Mở rộng 154442985 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-html-scale-071/versions/1) COMPLETE. 259 kiểm thử đạt. W50 50.003 đạt 85,446% / 1,289%, 4/25 fold FPR ≥ 2%. Giữ test đóng. [Bàn giao](../../../next_turn/2026-12-23-071-html-scale.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-23-071-html-scale.md).

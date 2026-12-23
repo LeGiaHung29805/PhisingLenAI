@@ -1,0 +1,13 @@
+{
+  "script": "02690e79e7038d5fe6c95744d7e6d211efd10c7208550004a745349e15e6319f",
+  "files": {
+    "fits.csv": "631b434c594cf086a277afccf19f83fa669e92fa8eab87cd5713a0563519635f",
+    "folds.csv": "36933ce2b33265ec9aac35dbf3bf999bb4f7ae22c8c66fba7f6e91d2264ca9e6",
+    "history.csv": "e4b24b3089677863f8ae0b4f962afe31c7f321498ebdef4c2f2e3f6c72c95d0c",
+    "html071.json": "dd02fff157cea410600c97fbcaa7b44c5c9432fcbc080f3d68d0640eb7ec921b",
+    "hyperparameters.json": "08ddb7b63810b79eb85fe4d33003b2249ac1617f53bd61bdc616ae97b94e5198",
+    "kaggle-log.json": "763a6f22b0f4251482731595fb015e47eccce98673813c2581130ec638898f3a",
+    "metrics.csv": "22272c1364ab5afe2a6c45528d40bad6baeb04529828db4eda45b028c9954703",
+    "splits.csv": "8413ffbaeedc9d43c6743c0120de8c9519b0e110122d31a7f7aacfa69213db77"
+  }
+}
