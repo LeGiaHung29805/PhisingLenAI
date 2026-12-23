@@ -266,3 +266,7 @@ Theo [bàn giao 065](../../../next_turn/2026-12-23-065-template-audit.md) và [b
 ## SC-067 · Phase 5 · Cân bằng dữ liệu
 
 Theo [bàn giao](../../../next_turn/2026-12-23-066-cross-source.md) và [bài học 066](../../../rut_kinh_nghiem/2026-12-23-066-cross-source.md), đo lợi ích trọng số ngôn ngữ và cấu trúc URL trên cùng hàng, kiểm riêng ảnh hưởng quy mô. Giữ B1 022, chuẩn 020, B3 016, ngưỡng 047 theo seed/fold và B3 riêng 051. Đóng pilot validation, confirmation và test. [Lộ trình mới](plan.md#lộ-trình-063072) chuyển xác nhận từ 069 sang 072, giữ cách ly nguồn, yêu cầu G2 và điều kiện sang 004.
+
+## SC-068 · Phase 5 · Bất đồng thương hiệu
+
+Theo [bàn giao 067](../../../next_turn/2026-12-23-067-language-url.md) và [bài học](../../../rut_kinh_nghiem/2026-12-23-067-language-url.md), kiểm riêng ghép B1 pilot gốc với B3 cân bằng URL và giá trị tăng thêm của hai cờ thương hiệu HTML so với tên miền đăng ký. Không sửa schema sản phẩm, chuẩn 020, B1 022, B3 016, ngưỡng 047 và 051. Chỉ pilot train, không mở validation, xác nhận, nguồn dự phòng 072 hoặc test.

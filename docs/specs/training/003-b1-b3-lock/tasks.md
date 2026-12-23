@@ -426,7 +426,9 @@
 - [x] F6604 Đo riêng dịch chuyển thời gian và ngôn ngữ trong pilot train, giữ ngưỡng 047.
 - [x] F6605 Kiểm thử, ma trận độ phủ, giới hạn, hai nhật ký và bằng chứng.
 - [x] F6701 Cân bằng ngôn ngữ và HTTPS × gốc/ngoài gốc trên learn.
-- [ ] F6801 Kiểm sự bất đồng thương hiệu giữa hostname và HTML.
+- [ ] F6801 Kiểm độ phủ, trùng lặp và tách từng cờ bất đồng thương hiệu.
+- [ ] F6802 Ghép B1 gốc với B3 cân bằng URL và đối chiếu 067.
+- [ ] F6803 Báo kết quả, kiểm thử và cập nhật hai nhật ký.
 - [ ] F6901 Hard example mining bằng dự đoán ngoài nhóm trong learn.
 - [ ] F7001 Kết hợp theo độ tin cậy từ điểm ngoài fold và độ phủ HTML.
 - [ ] F7101 Tối ưu hyperparameter và calibration trong fold nội bộ.

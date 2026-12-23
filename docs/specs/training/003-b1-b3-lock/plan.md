@@ -398,3 +398,10 @@ Trước quyết định khóa pipeline, đối chiếu trên cùng đích và n
 ### Sau 067
 
 068 giữ đối chứng W25 gốc và tách riêng phép ghép B1 pilot gốc với B3 cân bằng URL ở ngưỡng 047. Đo tác động từng feature thương hiệu so với gốc không cân bằng, tránh thay hai yếu tố cùng lúc. Báo riêng HTTPS gốc và ngoài gốc.
+
+## SC-068 · Đăng ký trước khi train
+
+1. Kiểm SHA sáu shard train 059, URL và HTML theo chỉ mục pilot train. Trích hai cờ không nhãn, xóa bản tạm và chỉ chuyển mảng cờ lên Kaggle riêng tư. Dùng BRANDS cố định của extractor. So token nguyên sau chuẩn hóa Unicode và chữ thường với nhãn chính của eTLD+1. Không xem thương hiệu chưa biết là bất đồng. Không suy ra quan hệ sở hữu từ tên.
+2. Cờ heading khi title hoặc h1 nêu thương hiệu khác nhãn chính. Cờ repeated khi cùng thương hiệu khác xuất hiện ở ít nhất hai vùng trong title, h1, logo alt/title và footer. Đếm vùng, không đếm số lần lặp trong một vùng. Kiểm độ phủ, giao với brand_claim_conflict_score, cờ khớp và trùng cột. Loại cột hằng hoặc trùng theo learn trước fit. Báo nhóm bị tác động, không coi nhắc tên là giả mạo.
+3. Kaggle CPU offline 1.800 giây. Năm seed × năm fold theo 067, gộp nhóm DOM 065. Dùng lại điểm B1 gốc mỗi fold, B3 gốc, B3 cân bằng URL riêng theo 067, B3 gốc thêm riêng từng cờ và cả hai. Không ghép cân bằng với feature mới. Platt trên cal, giữ ngưỡng 047 và B3 riêng 051, thiếu HTML dùng B1. Đối chiếu B1, B3, W25, W50 gốc và B3 cân bằng URL với 067.
+4. Hai phép so chính W25 ghép B3 cân bằng URL và W25 thêm cả hai cờ so với W25 gốc. Báo riêng B3, W50, HTTPS gốc/ngoài gốc, TP/FN/FP thay đổi, Recall, FPR và fold ≥2%. Ưu tiên Recall ≥90% và FPR <2%. Chỉ cân nhắc tiếp khi Recall tăng, FPR gộp dưới 2%, số fold vượt/chạm trần không tăng. Kiểm lợi ích trên hàng có cờ và rủi ro trên hàng không có cờ. Không chọn ngưỡng hay xét G2.
