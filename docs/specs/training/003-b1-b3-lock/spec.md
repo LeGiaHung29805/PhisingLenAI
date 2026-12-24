@@ -290,3 +290,7 @@ Theo [bàn giao 071](../../../next_turn/2026-12-23-071-html-scale.md) và [bài 
 - 072 tái lập W50 50.003 hàng, kiểm toán 438,4 FN HTTPS ngoài gốc trung bình mỗi seed. Phân biệt thiếu dữ liệu, thiếu tín hiệu trong 62 biến, bất đồng và lỗi chung. Không thay mô hình hoặc ngưỡng.
 - 073 kiểm độ phủ và giá trị tăng thêm của nội dung, mục đích trang, ngữ cảnh yêu cầu dữ liệu nhạy cảm trên train. So từng tín hiệu với 62 biến và nhóm hợp lệ tương đồng. Kiểm riêng FPR HTTPS gốc, trùng mẫu, ngôn ngữ và sai lệch nguồn. Chưa fit encoder.
 - 074 rà bằng chứng ML, T019, điều kiện xác nhận độc lập, G2 và XAI. Chỉ mở nghiên cứu PhoBERT, XLM-R và B4 theo [004](../004-text-fusion/spec.md) khi đủ điều kiện. Nếu chưa đủ, ghi phần thiếu và tiếp tục cách ly nguồn.
+
+## SC-073 · Ngữ cảnh văn bản và điều hướng
+
+Theo [bàn giao](../../../next_turn/2026-12-24-072-https-misses.md) và [bài học 072](../../../rut_kinh_nghiem/2026-12-24-072-https-misses.md), kiểm tra liệu văn bản, mục đích gợi ý, quan hệ giữa yêu cầu nhạy cảm và lời kêu gọi hành động hoặc điều hướng có bổ sung thông tin cho 62 biến hay không. Chỉ dùng HTML tĩnh train. Giữ B1 022, B3 016, ngưỡng 047, B3 riêng 051, không fit encoder và không mở test, xác nhận hoặc pilot validation. Tín hiệu từ khóa không xác lập ý định thực. Không lấy danh sách lỗi để học.

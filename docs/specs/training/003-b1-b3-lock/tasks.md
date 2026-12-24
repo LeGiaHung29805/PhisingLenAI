@@ -470,3 +470,9 @@
 - [ ] F7401 Rà điều kiện Phase 6, T019, XAI và 004. Chỉ mở khi đạt.
 
 [Báo cáo 072](../../../../reports/kaggle-072.md) · [Kaggle 154495443 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-https-misses-072/versions/1) COMPLETE. 263 kiểm thử đạt. Khớp 25 fold 071, 343 FN liên tục, 209 lỗi chung liên tục. [Bàn giao](../../../next_turn/2026-12-24-072-https-misses.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-24-072-https-misses.md).
+
+## SC-073
+
+- [ ] F7302 Xác minh HTML train, ma trận và độ phủ.
+- [ ] F7303 Replay 072 và đối chứng bốn khối, kết hợp, kiểm tra ngưỡng và nhóm.
+- [ ] F7304 Phân tích nhóm lỗi, nguy cơ báo nhầm, cập nhật hai nhật ký và bằng chứng.
