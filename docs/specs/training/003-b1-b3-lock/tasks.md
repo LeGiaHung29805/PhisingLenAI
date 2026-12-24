@@ -466,13 +466,15 @@
 - [x] F7202 Đếm FN theo seed, giao lỗi và độ nhạy với mốc đầy đủ.
 - [x] F7203 Đối chiếu ba nhóm và kiểm tín hiệu ngoài 62 biến.
 - [x] F7204 Kiểm thử, bằng chứng, nhật ký và giới hạn.
-- [ ] F7301 Đăng ký kiểm nội dung, mục đích trang và hành vi yêu cầu thông tin theo kết quả 072.
+- [x] F7301 Đăng ký kiểm nội dung, mục đích trang và hành vi yêu cầu thông tin theo kết quả 072.
 - [ ] F7401 Rà điều kiện Phase 6, T019, XAI và 004. Chỉ mở khi đạt.
 
 [Báo cáo 072](../../../../reports/kaggle-072.md) · [Kaggle 154495443 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-https-misses-072/versions/1) COMPLETE. 263 kiểm thử đạt. Khớp 25 fold 071, 343 FN liên tục, 209 lỗi chung liên tục. [Bàn giao](../../../next_turn/2026-12-24-072-https-misses.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-24-072-https-misses.md).
 
 ## SC-073
 
-- [ ] F7302 Xác minh HTML train, ma trận và độ phủ.
-- [ ] F7303 Replay 072 và đối chứng bốn khối, kết hợp, kiểm tra ngưỡng và nhóm.
-- [ ] F7304 Phân tích nhóm lỗi, nguy cơ báo nhầm, cập nhật hai nhật ký và bằng chứng.
+- [x] F7302 Xác minh HTML train, ma trận và độ phủ.
+- [x] F7303 Replay 072 và đối chứng bốn khối, kết hợp, kiểm tra ngưỡng và nhóm.
+- [x] F7304 Phân tích nhóm lỗi, nguy cơ báo nhầm, cập nhật hai nhật ký và bằng chứng.
+
+[Báo cáo 073](../../../../reports/kaggle-073.md) · [Kaggle 154576328 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-content-073/versions/1) COMPLETE. 270 kiểm thử đạt. 150 fit đối chứng, W50 pilot ghép 85,492% / 1,374%. FPR ngoài tiếng Anh 2,118%. [Bàn giao](../../../next_turn/2026-12-24-073-content.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-24-073-content.md).

@@ -1,0 +1,21 @@
+{
+  "script": "ee3b81dd876b67fc600cf0312153025a40114687f09cb7b2d46cdbcbd8d23a6f",
+  "files": {
+    "content_fits.csv": "4cd1ce6d076a9bfe1bb14155a999587b42ffcb291ecf7e92758c40dde6bac277",
+    "content_folds.csv": "136f0d6f414b25682f65f44680d310f7ac74221134b02aed60dcd03d2da5ceae",
+    "content_metrics.csv": "a769df56f8741721ecb968e3ed4e93efdd60ba5092e9cb67aaa45f1e1d8f4f84",
+    "context073.json": "99b3a529f1eda3fdb5259541e56c7832116cd679b7d1fcde6d2b51132b2159f8",
+    "coverage.csv": "918e9a8615f195df62dbb375e3f51397f45bfac99f4e588754dc38908d502915",
+    "errors.csv": "f79d641e8495247042f7a2c0e5155d9e202b08358d86d37713259bcd02b4d786",
+    "fits.csv": "e22570a56d253b518475b2bdffe796203dc24290dfc79ae8344e50466727f42a",
+    "folds.csv": "36933ce2b33265ec9aac35dbf3bf999bb4f7ae22c8c66fba7f6e91d2264ca9e6",
+    "frequency.csv": "02746454eccff25d25d2bcc3650678e7e2321637c41d99a930a7d08f6bc18f10",
+    "history.csv": "e4b24b3089677863f8ae0b4f962afe31c7f321498ebdef4c2f2e3f6c72c95d0c",
+    "hyperparameters.json": "9d6948c4ee2905b3741793d04e17cad5164c8aaa46c211c48825fe9240585003",
+    "kaggle-log.json": "dbf6c80929a96d148af60b7c429a65d3b8118e287d1c4e7f73da0605fbcfc66e",
+    "metrics.csv": "8f76958180685357008e069eae3c3392a569a984eba5e1c7e7181f1178135c2f",
+    "signals.csv": "f2632dad9d0e9d0b73228f4f0c90d1e59b1e4b373e1359fa962340bed9651046",
+    "splits.csv": "8413ffbaeedc9d43c6743c0120de8c9519b0e110122d31a7f7aacfa69213db77",
+    "support.csv": "00bee0490e29b9772aa8e84d6a64d542a2f48c814e5c51b282b32bb63b5a14b3"
+  }
+}

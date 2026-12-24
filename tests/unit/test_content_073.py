@@ -64,3 +64,40 @@ def test_empty_batch_keeps_train_offset(tmp_path):
                             content_hash=sha(html.encode()))],index=[123])
     ix,x = process(path,df,sha(path.read_bytes()))
     assert ix.tolist()==[123] and x[0,NAMES.index("info")]==1
+
+
+def test_073_job_evidence(tmp_path):
+    import hashlib
+    root = Path("reports/kaggle-073")
+    info = json.loads((root/"sha256.json").read_bytes())
+    build(tmp_path/"job")
+    source = (tmp_path/"job/content.py").read_text().replace("\n","\r\n")
+    assert hashlib.sha256(source.encode()).hexdigest()==info["script"]
+    for name,sha in info["files"].items():
+        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha
+    for name in ("splits.csv","folds.csv","frequency.csv"):
+        assert (root/name).read_bytes()==(root.parent/"kaggle-072"/name).read_bytes()
+    fits = pd.read_csv(root/"content_fits.csv")
+    assert len(fits)==150 and fits.cb_iter.eq(180).all()
+    assert fits.groupby(["seed","fold"]).arm.nunique().eq(6).all()
+    assert fits.groupby("arm").features.first().to_dict()=={k:62+len(v) for k,v in blocks73(BLOCKS).items()}
+
+
+def test_073_paired():
+    root = Path("reports/kaggle-073")
+    folds = pd.read_csv(root/"content_folds.csv")
+    anchor = pd.read_csv(root/"folds.csv").query("level=='pilot' and route!='B1'")
+    columns = "seed fold route threshold n tp fp tn fn".split()
+    def ordered(df):
+        return df[columns].sort_values(columns[:3]).reset_index(drop=True)
+    pd.testing.assert_frame_equal(ordered(anchor),ordered(folds.query("arm=='pilot'")),check_exact=True)
+    assert len(folds)==450 and folds.groupby(["route","seed","fold"]).threshold.nunique().eq(1).all()
+    m = pd.read_csv(root/"content_metrics.csv")
+    for _,rows in m.groupby(["seed","route","subset"]):
+        assert len(rows)==6
+        base = rows.query("arm=='pilot'").iloc[0]
+        assert (rows.tp==base.tp+rows.rescued-rows.lost).all()
+        assert (rows.fp==base.fp+rows.added-rows.fixed).all()
+    coverage = pd.read_csv(root/"coverage.csv")
+    assert coverage.groupby("subset").n.sum()[["all","persistent","joint","unflagged","missing"]].tolist()==[10889,343,209,99,102]
+    assert coverage.query("subset=='all'")[NAMES].sum().tolist()==json.loads((root/"context073.json").read_bytes())["counts"]
