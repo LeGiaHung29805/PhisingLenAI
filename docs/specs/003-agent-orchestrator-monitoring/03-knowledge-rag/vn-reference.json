@@ -1,0 +1,1027 @@
+{
+  "edition": "VN-REF-1",
+  "scope": "REFERENCE_ONLY",
+  "reviewed_on": "2026-12-24",
+  "items": [
+    {
+      "id": "VN001",
+      "tier": "A",
+      "name": "Chính phủ",
+      "url": "https://chinhphu.vn/",
+      "host": "chinhphu.vn",
+      "family": "chinhphu.vn",
+      "groups": [
+        "PUBLIC"
+      ],
+      "purpose": "Thông tin điều hành",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN002",
+      "tier": "A",
+      "name": "Văn bản Chính phủ",
+      "url": "https://vanban.chinhphu.vn/",
+      "host": "vanban.chinhphu.vn",
+      "family": "chinhphu.vn",
+      "groups": [
+        "PUBLIC"
+      ],
+      "purpose": "Tra cứu văn bản và ngày hiệu lực",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN003",
+      "tier": "A",
+      "name": "Dịch vụ công · Văn phòng Chính phủ",
+      "url": "https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-nganh-doc.html?ma_thu_tuc=1.011410",
+      "host": "vpcp.dichvucong.gov.vn",
+      "family": "vpcp.dichvucong.gov.vn",
+      "groups": [
+        "PUBLIC"
+      ],
+      "purpose": "Thủ tục về tài khoản định danh",
+      "kind": "SERVICE"
+    },
+    {
+      "id": "VN004",
+      "tier": "A",
+      "name": "Bộ Công an",
+      "url": "https://bocongan.gov.vn/",
+      "host": "bocongan.gov.vn",
+      "family": "bocongan.gov.vn",
+      "groups": [
+        "PUBLIC",
+        "RECOVERY"
+      ],
+      "purpose": "Thông báo của cơ quan công an",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN005",
+      "tier": "A",
+      "name": "Bộ Tài chính",
+      "url": "https://mof.gov.vn/",
+      "host": "mof.gov.vn",
+      "family": "mof.gov.vn",
+      "groups": [
+        "PUBLIC",
+        "INVEST"
+      ],
+      "purpose": "Công bố chính sách tài chính",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN006",
+      "tier": "A",
+      "name": "Bộ Công Thương",
+      "url": "https://moit.gov.vn/tin-tuc/thi-truong-nuoc-ngoai/luu-y-khi-tien-hanh-cac-giao-dich-thuong-mai-dien-tu2.html",
+      "host": "moit.gov.vn",
+      "family": "moit.gov.vn",
+      "groups": [
+        "SHOP"
+      ],
+      "purpose": "Lưu ý giao dịch thương mại điện tử",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN007",
+      "tier": "A",
+      "name": "Bộ Khoa học và Công nghệ",
+      "url": "https://mst.gov.vn/",
+      "host": "mst.gov.vn",
+      "family": "mst.gov.vn",
+      "groups": [
+        "PUBLIC",
+        "SOCIAL"
+      ],
+      "purpose": "Thông tin ngành và chính sách",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN008",
+      "tier": "A",
+      "name": "Bộ Ngoại giao",
+      "url": "https://www.mofa.gov.vn/",
+      "host": "www.mofa.gov.vn",
+      "family": "mofa.gov.vn",
+      "groups": [
+        "PUBLIC",
+        "TRAVEL"
+      ],
+      "purpose": "Thông tin lãnh sự",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN009",
+      "tier": "A",
+      "name": "Ngân hàng Nhà nước · dịch vụ công",
+      "url": "https://dichvucong.sbv.gov.vn/",
+      "host": "dichvucong.sbv.gov.vn",
+      "family": "dichvucong.sbv.gov.vn",
+      "groups": [
+        "BANK",
+        "LOAN"
+      ],
+      "purpose": "Thủ tục của cơ quan quản lý ngân hàng",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN010",
+      "tier": "A",
+      "name": "Ủy ban Chứng khoán Nhà nước",
+      "url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620174167",
+      "host": "ssc.gov.vn",
+      "family": "ssc.gov.vn",
+      "groups": [
+        "INVEST"
+      ],
+      "purpose": "Thông báo về mạo danh quỹ đầu tư",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN011",
+      "tier": "A",
+      "name": "Bảo hiểm xã hội Việt Nam",
+      "url": "https://baohiemxahoi.gov.vn/gioithieu/Pages/gioi-thieu-chung.aspx?CateID=0&ItemID=26544",
+      "host": "baohiemxahoi.gov.vn",
+      "family": "baohiemxahoi.gov.vn",
+      "groups": [
+        "PUBLIC"
+      ],
+      "purpose": "Cảnh báo ứng dụng VssID giả",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN012",
+      "tier": "A",
+      "name": "Bộ Giáo dục và Đào tạo · tuyển sinh",
+      "url": "https://tuyensinh.moet.gov.vn/ts/",
+      "host": "tuyensinh.moet.gov.vn",
+      "family": "tuyensinh.moet.gov.vn",
+      "groups": [
+        "EDU"
+      ],
+      "purpose": "Thông tin tuyển sinh",
+      "kind": "SERVICE"
+    },
+    {
+      "id": "VN013",
+      "tier": "A",
+      "name": "Đăng ký doanh nghiệp",
+      "url": "https://dangkykinhdoanh.gov.vn/",
+      "host": "dangkykinhdoanh.gov.vn",
+      "family": "dangkykinhdoanh.gov.vn",
+      "groups": [
+        "JOB",
+        "SHOP",
+        "LOAN"
+      ],
+      "purpose": "Đối chiếu chủ thể đăng ký",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN014",
+      "tier": "A",
+      "name": "Hệ thống quản lý thương mại điện tử",
+      "url": "https://online.gov.vn/",
+      "host": "online.gov.vn",
+      "family": "online.gov.vn",
+      "groups": [
+        "SHOP"
+      ],
+      "purpose": "Thông tin quản lý website thương mại điện tử",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN015",
+      "tier": "A",
+      "name": "Ủy ban Cạnh tranh Quốc gia",
+      "url": "https://vcc.gov.vn/",
+      "host": "vcc.gov.vn",
+      "family": "vcc.gov.vn",
+      "groups": [
+        "SHOP",
+        "REWARD"
+      ],
+      "purpose": "Thông tin bảo vệ người tiêu dùng",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN016",
+      "tier": "A",
+      "name": "Cục Du lịch Quốc gia Việt Nam",
+      "url": "https://vietnamtourism.gov.vn/",
+      "host": "vietnamtourism.gov.vn",
+      "family": "vietnamtourism.gov.vn",
+      "groups": [
+        "TRAVEL"
+      ],
+      "purpose": "Hoạt động ngành du lịch",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN017",
+      "tier": "A",
+      "name": "Trung tâm Internet Việt Nam",
+      "url": "https://vnnic.vn/",
+      "host": "vnnic.vn",
+      "family": "vnnic.vn",
+      "groups": [
+        "PUBLIC",
+        "SOCIAL"
+      ],
+      "purpose": "Thông tin tài nguyên Internet",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN018",
+      "tier": "A",
+      "name": "Công an Thanh Hóa",
+      "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/cong-an-thanh-pho-thanh-hoa-canh-bao-thu-doan-lua-dao-ho-tro-lay-lai-tien-bi-lua-dao-tren-mang-xa-hoi.html",
+      "host": "conganthanhhoa.gov.vn",
+      "family": "conganthanhhoa.gov.vn",
+      "groups": [
+        "RECOVERY"
+      ],
+      "purpose": "Mạo danh dịch vụ lấy lại tiền",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN019",
+      "tier": "A",
+      "name": "Cổng thông tin Đà Nẵng",
+      "url": "https://danang.gov.vn/",
+      "host": "danang.gov.vn",
+      "family": "danang.gov.vn",
+      "groups": [
+        "PUBLIC"
+      ],
+      "purpose": "Thông báo địa phương",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN020",
+      "tier": "A",
+      "name": "Chính sách Chính phủ",
+      "url": "https://xaydungchinhsach.chinhphu.vn/canh-giac-voi-dich-vu-lay-lai-tien-dang-bi-treo-tren-mang-de-khong-bi-lua-dao-lan-2-119231223140919045.htm",
+      "host": "xaydungchinhsach.chinhphu.vn",
+      "family": "chinhphu.vn",
+      "groups": [
+        "RECOVERY"
+      ],
+      "purpose": "Cảnh báo lừa đảo lần hai",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN021",
+      "tier": "B",
+      "name": "Sở Giao dịch Chứng khoán TP.HCM",
+      "url": "https://www.hsx.vn/",
+      "host": "www.hsx.vn",
+      "family": "hsx.vn",
+      "groups": [
+        "INVEST"
+      ],
+      "purpose": "Công bố thị trường",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN022",
+      "tier": "B",
+      "name": "NAPAS",
+      "url": "https://napas.com.vn/",
+      "host": "napas.com.vn",
+      "family": "napas.com.vn",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Thông tin dịch vụ chuyển tiền",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN023",
+      "tier": "B",
+      "name": "Vietcombank",
+      "url": "https://vietcombank.com.vn/vi-VN/KHCN/Danh-sach-nguyen-tac-GDAT/new-khcn-nguyen-tac-giao-dich-an-toan-vcb-digibank",
+      "host": "vietcombank.com.vn",
+      "family": "vietcombank.com.vn",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Hướng dẫn bảo vệ giao dịch",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN024",
+      "tier": "B",
+      "name": "BIDV",
+      "url": "https://bidv.com.vn/",
+      "host": "bidv.com.vn",
+      "family": "bidv.com.vn",
+      "groups": [
+        "BANK",
+        "LOAN"
+      ],
+      "purpose": "Thông tin dịch vụ ngân hàng",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN025",
+      "tier": "B",
+      "name": "VietinBank",
+      "url": "https://www.vietinbank.vn/",
+      "host": "www.vietinbank.vn",
+      "family": "vietinbank.vn",
+      "groups": [
+        "BANK",
+        "LOAN"
+      ],
+      "purpose": "Kênh dịch vụ khách hàng",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN026",
+      "tier": "B",
+      "name": "Agribank",
+      "url": "https://www.agribank.com.vn/",
+      "host": "www.agribank.com.vn",
+      "family": "agribank.com.vn",
+      "groups": [
+        "BANK",
+        "LOAN"
+      ],
+      "purpose": "Thông tin tín dụng",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN027",
+      "tier": "B",
+      "name": "Techcombank",
+      "url": "https://techcombank.com/",
+      "host": "techcombank.com",
+      "family": "techcombank.com",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Dịch vụ số",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN028",
+      "tier": "B",
+      "name": "ACB",
+      "url": "https://acb.com.vn/",
+      "host": "acb.com.vn",
+      "family": "acb.com.vn",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Kênh cá nhân",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN029",
+      "tier": "B",
+      "name": "Sacombank",
+      "url": "https://www.sacombank.com.vn/",
+      "host": "www.sacombank.com.vn",
+      "family": "sacombank.com.vn",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Giao dịch cá nhân",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN030",
+      "tier": "B",
+      "name": "VPBank",
+      "url": "https://www.vpbank.com.vn/",
+      "host": "www.vpbank.com.vn",
+      "family": "vpbank.com.vn",
+      "groups": [
+        "BANK",
+        "LOAN"
+      ],
+      "purpose": "Thẻ và vay cá nhân",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN031",
+      "tier": "B",
+      "name": "TPBank",
+      "url": "https://tpb.vn/",
+      "host": "tpb.vn",
+      "family": "tpb.vn",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Kênh ngân hàng số",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN032",
+      "tier": "B",
+      "name": "OCB",
+      "url": "https://www.ocb.com.vn/",
+      "host": "www.ocb.com.vn",
+      "family": "ocb.com.vn",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Thông tin ngân hàng",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN033",
+      "tier": "B",
+      "name": "SeABank",
+      "url": "https://www.seabank.com.vn/",
+      "host": "www.seabank.com.vn",
+      "family": "seabank.com.vn",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Dịch vụ tài khoản",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN034",
+      "tier": "B",
+      "name": "MoMo",
+      "url": "https://www.momo.vn/",
+      "host": "www.momo.vn",
+      "family": "momo.vn",
+      "groups": [
+        "BANK",
+        "REWARD"
+      ],
+      "purpose": "Ví điện tử và ưu đãi",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN035",
+      "tier": "B",
+      "name": "VNPAY",
+      "url": "https://vnpay.vn/",
+      "host": "vnpay.vn",
+      "family": "vnpay.vn",
+      "groups": [
+        "BANK",
+        "SHOP"
+      ],
+      "purpose": "Dịch vụ thanh toán",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN036",
+      "tier": "B",
+      "name": "Zalopay",
+      "url": "https://zalopay.vn/",
+      "host": "zalopay.vn",
+      "family": "zalopay.vn",
+      "groups": [
+        "BANK",
+        "REWARD"
+      ],
+      "purpose": "Thanh toán và khuyến mại",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN037",
+      "tier": "B",
+      "name": "SSI",
+      "url": "https://www.ssi.com.vn/",
+      "host": "www.ssi.com.vn",
+      "family": "ssi.com.vn",
+      "groups": [
+        "INVEST"
+      ],
+      "purpose": "Thông tin dịch vụ chứng khoán",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN038",
+      "tier": "B",
+      "name": "VNDIRECT",
+      "url": "https://www.vndirect.com.vn/",
+      "host": "www.vndirect.com.vn",
+      "family": "vndirect.com.vn",
+      "groups": [
+        "INVEST"
+      ],
+      "purpose": "Kênh nhà đầu tư",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN039",
+      "tier": "B",
+      "name": "Home Credit",
+      "url": "https://www.homecredit.vn/blog/canh-bao-gia-mao-website-home-credit-and-cach-phong-tranh",
+      "host": "www.homecredit.vn",
+      "family": "homecredit.vn",
+      "groups": [
+        "LOAN"
+      ],
+      "purpose": "Cảnh báo website giả",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN040",
+      "tier": "B",
+      "name": "FE CREDIT",
+      "url": "https://www.fecredit.com.vn/",
+      "host": "www.fecredit.com.vn",
+      "family": "fecredit.com.vn",
+      "groups": [
+        "LOAN"
+      ],
+      "purpose": "Sản phẩm vay",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN041",
+      "tier": "B",
+      "name": "Đại học Quốc gia Hà Nội",
+      "url": "https://vnu.edu.vn/canh-bao-hien-tuong-mao-danh-dhqghn-de-lua-dao-trung-tuyen-chuong-trinh-trao-doi-sinh-vien-post40322.html",
+      "host": "vnu.edu.vn",
+      "family": "vnu.edu.vn",
+      "groups": [
+        "EDU"
+      ],
+      "purpose": "Cảnh báo mạo danh trao đổi sinh viên",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN042",
+      "tier": "B",
+      "name": "Đại học Bách khoa Hà Nội",
+      "url": "https://hust.edu.vn/",
+      "host": "hust.edu.vn",
+      "family": "hust.edu.vn",
+      "groups": [
+        "EDU"
+      ],
+      "purpose": "Thông báo đào tạo",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN043",
+      "tier": "B",
+      "name": "Đại học Kinh tế Quốc dân",
+      "url": "https://neu.edu.vn/",
+      "host": "neu.edu.vn",
+      "family": "neu.edu.vn",
+      "groups": [
+        "EDU"
+      ],
+      "purpose": "Thông tin trường",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN044",
+      "tier": "B",
+      "name": "Khoa CNTT · NEU",
+      "url": "https://fit.neu.edu.vn/post/neu-students-warned-about-scams-related-to-international-exchange-scholarships",
+      "host": "fit.neu.edu.vn",
+      "family": "neu.edu.vn",
+      "groups": [
+        "EDU"
+      ],
+      "purpose": "Thông báo học bổng giả",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN045",
+      "tier": "B",
+      "name": "Đại học Kinh tế TP.HCM",
+      "url": "https://www.ueh.edu.vn/",
+      "host": "www.ueh.edu.vn",
+      "family": "ueh.edu.vn",
+      "groups": [
+        "EDU"
+      ],
+      "purpose": "Chương trình đào tạo",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN046",
+      "tier": "B",
+      "name": "Đại học Cần Thơ",
+      "url": "https://www.ctu.edu.vn/",
+      "host": "www.ctu.edu.vn",
+      "family": "ctu.edu.vn",
+      "groups": [
+        "EDU"
+      ],
+      "purpose": "Thông tin sinh viên",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN047",
+      "tier": "B",
+      "name": "Vietnam Post",
+      "url": "https://vnpost.vn/vi/",
+      "host": "vnpost.vn",
+      "family": "vnpost.vn",
+      "groups": [
+        "DELIVERY"
+      ],
+      "purpose": "Dịch vụ bưu chính",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN048",
+      "tier": "B",
+      "name": "GHN",
+      "url": "https://ghn.vn/blogs/trang-thai-don-hang",
+      "host": "ghn.vn",
+      "family": "ghn.vn",
+      "groups": [
+        "DELIVERY"
+      ],
+      "purpose": "Tra cứu hành trình",
+      "kind": "SERVICE"
+    },
+    {
+      "id": "VN049",
+      "tier": "B",
+      "name": "GHTK",
+      "url": "https://ghtk.vn/",
+      "host": "ghtk.vn",
+      "family": "ghtk.vn",
+      "groups": [
+        "DELIVERY"
+      ],
+      "purpose": "Dịch vụ vận chuyển",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN050",
+      "tier": "B",
+      "name": "Vietnam Airlines",
+      "url": "https://www.vietnamairlines.com/vn/vi/",
+      "host": "www.vietnamairlines.com",
+      "family": "vietnamairlines.com",
+      "groups": [
+        "TRAVEL"
+      ],
+      "purpose": "Đặt vé và quản lý hành trình",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN051",
+      "tier": "B",
+      "name": "Vietnam Airlines · cảnh báo",
+      "url": "https://pages.vietnamairlines.com/canh-bao-trang-web-gia-mao",
+      "host": "pages.vietnamairlines.com",
+      "family": "vietnamairlines.com",
+      "groups": [
+        "TRAVEL"
+      ],
+      "purpose": "Nhận diện trang giả mạo hãng",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN052",
+      "tier": "B",
+      "name": "Vietjet",
+      "url": "https://www.vietjetair.com/",
+      "host": "www.vietjetair.com",
+      "family": "vietjetair.com",
+      "groups": [
+        "TRAVEL"
+      ],
+      "purpose": "Thông tin vé",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN053",
+      "tier": "B",
+      "name": "Đường sắt Việt Nam",
+      "url": "https://dsvn.vn/",
+      "host": "dsvn.vn",
+      "family": "dsvn.vn",
+      "groups": [
+        "TRAVEL"
+      ],
+      "purpose": "Tra cứu vé tàu",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN054",
+      "tier": "B",
+      "name": "Vietravel",
+      "url": "https://www.vietravel.com/",
+      "host": "www.vietravel.com",
+      "family": "vietravel.com",
+      "groups": [
+        "TRAVEL"
+      ],
+      "purpose": "Thông tin tour",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN055",
+      "tier": "B",
+      "name": "Vinpearl",
+      "url": "https://vinpearl.com/",
+      "host": "vinpearl.com",
+      "family": "vinpearl.com",
+      "groups": [
+        "TRAVEL"
+      ],
+      "purpose": "Thông tin lưu trú",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN056",
+      "tier": "B",
+      "name": "EVN",
+      "url": "https://evn.com.vn/d/vi-VN/news/Canh-bao-Tai-dien-van-ban-gia-mao-EVN-de-lua-dao-khach-hang-60-134-502046",
+      "host": "evn.com.vn",
+      "family": "evn.com.vn",
+      "groups": [
+        "CROSS"
+      ],
+      "purpose": "Cảnh báo giả mạo thông báo điện, chỉ kiểm chéo",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN057",
+      "tier": "B",
+      "name": "VNPT",
+      "url": "https://vnpt.com.vn/",
+      "host": "vnpt.com.vn",
+      "family": "vnpt.com.vn",
+      "groups": [
+        "CROSS"
+      ],
+      "purpose": "Kênh viễn thông, chỉ kiểm chéo",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN058",
+      "tier": "B",
+      "name": "Viettel Telecom",
+      "url": "https://www.viettel.vn/",
+      "host": "www.viettel.vn",
+      "family": "viettel.vn",
+      "groups": [
+        "CROSS"
+      ],
+      "purpose": "Dịch vụ di động, chỉ kiểm chéo",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN059",
+      "tier": "B",
+      "name": "MobiFone",
+      "url": "https://www.mobifone.vn/",
+      "host": "www.mobifone.vn",
+      "family": "mobifone.vn",
+      "groups": [
+        "CROSS"
+      ],
+      "purpose": "Thông tin thuê bao, chỉ kiểm chéo",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN060",
+      "tier": "B",
+      "name": "Zalo Help",
+      "url": "https://help.zalo.me/huong-dan/chuyen-muc/bao-mat-va-rieng-tu/an-toan-hon-khi-quet-ma-qr-dang-nhap-tren-zalo/",
+      "host": "help.zalo.me",
+      "family": "help.zalo.me",
+      "groups": [
+        "SOCIAL"
+      ],
+      "purpose": "Hướng dẫn đăng nhập QR",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN061",
+      "tier": "B",
+      "name": "Vietlott",
+      "url": "https://vietlott.vn/en/tin-tuc/tin-hoat-dong/20264-vietlott-khuyen-cao-khach-hang-canh-giac-voi-cac-hanh-vi-gia-mao-lua-dao/",
+      "host": "vietlott.vn",
+      "family": "vietlott.vn",
+      "groups": [
+        "REWARD"
+      ],
+      "purpose": "Cảnh báo giả mạo, bản tiếng Anh",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN062",
+      "tier": "B",
+      "name": "FPT Software Careers",
+      "url": "https://career.fpt-software.com/",
+      "host": "career.fpt-software.com",
+      "family": "career.fpt-software.com",
+      "groups": [
+        "JOB"
+      ],
+      "purpose": "Vị trí tuyển dụng do đơn vị đăng",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN063",
+      "tier": "B",
+      "name": "FPT Shop",
+      "url": "https://fptshop.com.vn/",
+      "host": "fptshop.com.vn",
+      "family": "fptshop.com.vn",
+      "groups": [
+        "SHOP"
+      ],
+      "purpose": "Sản phẩm và kênh hỗ trợ",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN064",
+      "tier": "C",
+      "name": "TopCV · cảnh báo",
+      "url": "https://blog.topcv.vn/canh-bao-mao-danh-topcv-tuyen-dung-cong-tac-vien-lam-viec-thoi-vu/",
+      "host": "blog.topcv.vn",
+      "family": "topcv.vn",
+      "groups": [
+        "JOB"
+      ],
+      "purpose": "Mạo danh tuyển cộng tác viên",
+      "kind": "ARTICLE"
+    },
+    {
+      "id": "VN065",
+      "tier": "C",
+      "name": "TopCV",
+      "url": "https://www.topcv.vn/",
+      "host": "www.topcv.vn",
+      "family": "topcv.vn",
+      "groups": [
+        "JOB"
+      ],
+      "purpose": "Tin tuyển dụng nhiều nhà đăng",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN066",
+      "tier": "C",
+      "name": "Shopee Việt Nam",
+      "url": "https://shopee.vn/",
+      "host": "shopee.vn",
+      "family": "shopee.vn",
+      "groups": [
+        "SHOP"
+      ],
+      "purpose": "Sàn có nhiều người bán",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN067",
+      "tier": "C",
+      "name": "Tiki",
+      "url": "https://tiki.vn/",
+      "host": "tiki.vn",
+      "family": "tiki.vn",
+      "groups": [
+        "SHOP"
+      ],
+      "purpose": "Sàn có nhiều người bán",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN068",
+      "tier": "C",
+      "name": "Lazada Việt Nam",
+      "url": "https://www.lazada.vn/",
+      "host": "www.lazada.vn",
+      "family": "lazada.vn",
+      "groups": [
+        "SHOP"
+      ],
+      "purpose": "Sàn có nhiều người bán",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN069",
+      "tier": "C",
+      "name": "Tín nhiệm mạng",
+      "url": "https://tinnhiemmang.vn/",
+      "host": "tinnhiemmang.vn",
+      "family": "tinnhiemmang.vn",
+      "groups": [
+        "PUBLIC",
+        "SOCIAL"
+      ],
+      "purpose": "Nguồn bổ trợ tra cứu, không thay xác minh",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN070",
+      "tier": "D",
+      "name": "Báo điện tử Chính phủ",
+      "url": "https://baochinhphu.vn/",
+      "host": "baochinhphu.vn",
+      "family": "chinhphu.vn",
+      "groups": [
+        "PUBLIC",
+        "RECOVERY"
+      ],
+      "purpose": "Tin chính sách",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN071",
+      "tier": "D",
+      "name": "Báo Nhân Dân",
+      "url": "https://nhandan.vn/",
+      "host": "nhandan.vn",
+      "family": "nhandan.vn",
+      "groups": [
+        "PUBLIC"
+      ],
+      "purpose": "Tin thời sự",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN072",
+      "tier": "D",
+      "name": "VTV",
+      "url": "https://vtv.vn/",
+      "host": "vtv.vn",
+      "family": "vtv.vn",
+      "groups": [
+        "SOCIAL",
+        "REWARD"
+      ],
+      "purpose": "Bài, video có thể dẫn lại thông báo",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN073",
+      "tier": "D",
+      "name": "VOV",
+      "url": "https://vov.vn/",
+      "host": "vov.vn",
+      "family": "vov.vn",
+      "groups": [
+        "SOCIAL"
+      ],
+      "purpose": "Tin có trích lời",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN074",
+      "tier": "D",
+      "name": "VietNamNet",
+      "url": "https://vietnamnet.vn/",
+      "host": "vietnamnet.vn",
+      "family": "vietnamnet.vn",
+      "groups": [
+        "BANK"
+      ],
+      "purpose": "Bài về dịch vụ số",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN075",
+      "tier": "D",
+      "name": "VnExpress",
+      "url": "https://vnexpress.net/",
+      "host": "vnexpress.net",
+      "family": "vnexpress.net",
+      "groups": [
+        "INVEST"
+      ],
+      "purpose": "Tin tài chính",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN076",
+      "tier": "D",
+      "name": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/",
+      "host": "tuoitre.vn",
+      "family": "tuoitre.vn",
+      "groups": [
+        "JOB"
+      ],
+      "purpose": "Tin việc làm",
+      "kind": "PORTAL"
+    },
+    {
+      "id": "VN077",
+      "tier": "D",
+      "name": "Thanh Niên",
+      "url": "https://thanhnien.vn/",
+      "host": "thanhnien.vn",
+      "family": "thanhnien.vn",
+      "groups": [
+        "EDU"
+      ],
+      "purpose": "Tin giáo dục",
+      "kind": "PORTAL"
+    }
+  ]
+}

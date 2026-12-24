@@ -33,3 +33,7 @@ Vị trí đề xuất `src/phisinglenai/orchestrator/context_service.py`. Chuy�
 ## [Đính chính sau chốt và TTL gốc](spec.md)
 
 Thêm AMEND_CONTEXT vào orchestrator, kiểm tranh chấp và TTL ở cả hai trạng thái. Hai tab cùng sửa chỉ có một biên nhận mới, P1 giữ nguyên.
+
+## SITE-VI-3.1 · [Điều phối](../02-agent-rules-risk/adaptive.md)
+
+Vị trí triển khai dự kiến `src/phisinglenai/orchestrator/service.py`. Kiểm O7 sau bổ sung nhiều ý và RV02, RV06, RV09.

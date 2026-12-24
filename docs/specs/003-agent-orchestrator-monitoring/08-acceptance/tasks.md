@@ -21,3 +21,5 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## [Nghiệm thu SV01–SV07](spec.md)
 
 - [ ] **SITE-VI-3** Ghép ca ngoại tuyến và kiểm tích hợp trên dữ liệu tổng hợp. Chặn phát hành nếu sai ý người dùng, gọi vượt trần hoặc hiện nguồn bị rút.
+
+- [ ] **3.1** [Kết luận rà soát](review.md) · Chạy đủ 10 ca trên bản ghim, ghi rõ phiên bản cũ và mới, đính kèm báo cáo theo E5.

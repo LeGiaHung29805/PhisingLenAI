@@ -34,3 +34,7 @@ Vị trí đề xuất `src/phisinglenai/verification/question_bank.py`. Nạp [
 ## [Chọn câu Q19–42](site-questions.md)
 
 Mở rộng bộ chọn theo gate và loại câu trùng nghĩa, liên kết ý bắt buộc với head. Kiểm cả hai cách hỏi, hai phương án, chưa rõ và bỏ qua cho từng câu.
+
+## SITE-VI-3.1 · [Câu hỏi và ACT](adaptive.md)
+
+Vị trí triển khai dự kiến `src/phisinglenai/verification/rules.py`. Thử mọi đáp án từng câu, bỏ lựa chọn không thay đổi hướng dẫn, kiểm kết quả với và không có HINT.

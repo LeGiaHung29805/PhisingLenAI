@@ -28,3 +28,5 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## [Chọn câu Q19–42](site-questions.md)
 
 - [ ] **SITE-VI-3** Mở rộng bộ chọn theo gate và loại câu trùng nghĩa, liên kết ý bắt buộc với head. Kiểm cả hai cách hỏi, hai phương án, chưa rõ và bỏ qua cho từng câu.
+
+- [ ] **3.1** [Câu hỏi và ACT](adaptive.md) · Thử mọi đáp án từng câu, bỏ lựa chọn không thay đổi hướng dẫn, kiểm kết quả với và không có HINT.

@@ -28,3 +28,5 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## [Thẻ tri thức theo nhóm](site-catalog.md)
 
 - [ ] **SITE-VI-3** Nhập thẻ nháp, ghim phiên bản, time_scope, dependency và dấu chờ sửa trong DB. Thu hồi một thẻ loại cả mẫu ghép và bản cache, không lẫn hai chủ.
+
+- [ ] **3.1** [Nguồn đối chiếu](vn-reference.md) · Kiểm RV07 và RV08, từ chối tái sử dụng cả miền sau một lần duyệt.

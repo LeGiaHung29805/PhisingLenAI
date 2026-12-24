@@ -69,3 +69,9 @@ Nếu nhiều dòng khớp, giữ cả hai chỉ dẫn SECRET và INSTALL, giớ
 Đầu ra riêng `winning_rule, matched_rules, action_id, required_safety, limits, claim_refs, missing_targets, policy_version`. Gắn từng claim với E-ID hoặc revision câu đã xác nhận. Sau sửa, tính lại từ đầu trên cùng B0 và P1, gỡ claim mất nguồn, giữ dữ kiện độc lập, xét lại câu chờ. Nếu thiếu mã policy đã ghim, trả cảnh báo gốc và mẫu giới hạn độc lập, không tự chọn policy mới.
 
 Khi phát hành, rà toàn bộ 256 tổ hợp cờ, mọi luật phải thắng ít nhất một tổ hợp, mặc định cuối, không trùng ID hoặc điều kiện. Chạy thêm ca UNKNOWN, bằng chứng mâu thuẫn, phủ định, lời khai thay thế và sai snapshot ở tầng trước chuẩn hóa. Kiểm 256 tổ hợp chỉ kiểm bảng hành động. Không suy ra chất lượng bộ đọc HTML từ phép kiểm này.
+
+## RB5 · Ranh giới giữa luật và hội thoại
+
+Giữ FIRST cho A01–A11 để kiểm được thứ tự bảo vệ. Không dùng dòng thắng để quyết định câu tiếp duy nhất. Sau ACT, [bộ chọn 3.1](adaptive.md) thử các nhánh theo phạm vi và [mẫu phụ](../04-llm-guardrails/support.md) xử lý việc đã xảy ra. Ví dụ A06 vẫn yêu cầu kiểm khoản thu, nhưng khi Q13_PARTIAL thì dừng phần còn lại và kiểm giao dịch đã thực hiện. Khi Q12_DENY, nêu phủ nhận và dừng, bỏ yêu cầu hỏi lại cùng kênh cho cùng việc. Nếu Q03 và Q06 cùng YES, giữ cả hai chỉ dẫn. Q14_DONE mà không có R03 vẫn áp dụng hỗ trợ sau chia sẻ, không nâng cờ SECRET từ CONTEXT.
+
+Không nhận cờ TRUSTED từ client hoặc danh mục hostname. Có tên trong bảng không vô hiệu SECRET, INSTALL hoặc LIMITED. Chỉ chuyển sang chính sách mới khi có bằng chứng trên cặp đối chứng, không tự điều chỉnh ngưỡng hoặc trọng số theo lượt bấm.

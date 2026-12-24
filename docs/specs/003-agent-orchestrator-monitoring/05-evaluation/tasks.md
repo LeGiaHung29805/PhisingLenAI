@@ -24,3 +24,5 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## [Đánh giá tiếng Việt](site-eval.md)
 
 - [ ] **SITE-VI-3** Tách bộ nạp đầu vào và oracle, chấm theo ý và bản sửa cuối. Báo từng nhóm và số lỗi trái ý. Không coi kiểm schema là điểm NLP.
+
+- [ ] **3.1** [Bộ đối chứng](website-controls.md) · Chạy A/B trên cùng dữ liệu và báo cả số họ độc lập, ca không đủ bằng chứng.

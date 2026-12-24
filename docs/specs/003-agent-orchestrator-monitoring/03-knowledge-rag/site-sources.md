@@ -1,6 +1,6 @@
 # Nguồn biên soạn SITE-VI-3
 
-[Danh mục theo nhóm](site-catalog.md) · [Dữ liệu hướng dẫn](site-cards.json)
+[77 địa chỉ tham chiếu](vn-reference.md) · [Danh mục theo nhóm](site-catalog.md) · [Dữ liệu hướng dẫn](site-cards.json)
 
 | Mã | Tham khảo | Phạm vi sử dụng |
 |---|---|---|

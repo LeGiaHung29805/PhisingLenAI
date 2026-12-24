@@ -27,3 +27,5 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## [Duyệt thẻ và xem lượt gọi](spec.md)
 
 - [ ] **SITE-VI-3** Thêm trace theo revision và kiểm quyền duyệt từng nguồn, không lộ lời khai. Từ chối xuất dữ liệu riêng và kiểm rollback khi mất quyền.
+
+- [ ] **3.1** [Kiểm soát nguồn](../03-knowledge-rag/vn-reference.md) · Thử tách biên tập, duyệt, phát hành và từ chối tự duyệt cùng người dù có nhiều vai.

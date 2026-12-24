@@ -42,11 +42,11 @@ Các trọng số minh họa giữ từ tài liệu 08. R04 và R05 có thể th
 
 ## Q3 · Chọn câu và dừng
 
-1. Kiểm quyền, trạng thái, hạn, lệnh dừng và câu đang chờ. Trả lại câu chờ hợp lệ trước khi xét phát mới. Nếu bất kỳ luật bảo vệ khẩn nào dưới đây đã đủ, hiển thị ngay hướng dẫn bắt buộc.
-2. Xây tập đích từ dấu hiệu đã ghim và dữ kiện xác nhận theo cột điều kiện Q2. Loại mã hết hạn, không tương thích, đã phát, đã có xác nhận hoặc chỉ lặp lại E-ID. Kiểm thử giả định YES và NO trên luật hướng dẫn. Chỉ giữ câu làm thay đổi ít nhất một bước hoặc giải quyết một mục nguồn còn thiếu của hướng dẫn đang xét. UNKNOWN đã trả lời không tự xuất hiện lại.
-3. V2 dùng thứ tự bảng Q2. V3 ưu tiên nhóm bảo vệ bí mật và cài đặt, rồi câu thay đổi hành động chính, rồi câu thay đổi hướng dẫn phụ. Trong cùng nhóm ưu tiên mã do HINT hợp lệ gợi ý, sau đó thứ tự Q2 và mã tăng dần. Giữ tập mã đủ điều kiện trong trạng thái riêng của phiên. Trace chỉ lưu mã thắng và lý do, không ghi suy luận tự do. V3 không dùng LLM để chọn câu.
+1. Kiểm quyền, trạng thái, hạn, lệnh dừng và câu đang chờ. Nếu đã đủ luật bảo vệ khẩn, hiển thị ngay hướng dẫn bắt buộc và đóng câu không còn hữu ích. Nếu không, xét lại hiệu lực câu chờ trước khi phát mới.
+2. Xây tập đích từ dấu hiệu đã ghim và dữ kiện xác nhận theo cột điều kiện Q2. Loại mã hết hạn, không tương thích, đã phát, đã có xác nhận hoặc chỉ lặp lại E-ID. Thử YES và NO đối với FACT. Với CONTEXT, mô phỏng mọi lựa chọn có nghĩa theo [bộ chọn 3.1](adaptive.md). Chỉ giữ câu làm thay đổi ít nhất một bước hoặc giải quyết một mục nguồn còn thiếu của hướng dẫn đang xét. UNKNOWN đã trả lời không tự xuất hiện lại.
+3. Với SITE-VI-3.1 áp dụng thứ tự ở [bộ chọn mới](adaptive.md). Với các bản trước, V2 dùng thứ tự bảng Q2. V3 ưu tiên nhóm bảo vệ bí mật và cài đặt, rồi câu thay đổi hành động chính, rồi câu thay đổi hướng dẫn phụ. Trong cùng nhóm ưu tiên mã do HINT hợp lệ gợi ý, sau đó thứ tự Q2 và mã tăng dần. Giữ tập mã đủ điều kiện trong trạng thái riêng của phiên. Trace chỉ lưu mã thắng và lý do, không ghi suy luận tự do. V3 không dùng LLM để chọn câu.
 4. Dừng theo thứ tự mất quyền hoặc xóa, hết hạn, người dùng dừng, đủ căn cứ, hết lượt, không còn câu hữu ích, lỗi. Đủ khi có ít nhất một căn cứ hợp lệ cho hành động cụ thể và không còn đích bắt buộc chưa giải quyết có thể thay đổi hành động ấy. YES với R03 hoặc R06 ở kênh riêng đủ để dừng bảo vệ ngay. Với yêu cầu thanh toán còn nghi vấn, cần làm rõ yêu cầu bí mật nếu R03 đủ điều kiện. UNKNOWN ở mục bắt buộc để lại giới hạn, hết câu vẫn dùng mẫu. Không có điều kiện “một YES bất kỳ là đủ”.
-5. Trước ghi mỗi câu, cho xem cách hiểu. Mỗi lần xác nhận chỉ ghi một mã và một giá trị. Bản v4.1 yêu cầu chọn lại nếu có nhiều ý. QB-VI-2 có thể tách nhiều đề xuất rồi xác nhận từng ý theo revision, dừng khi phiên đóng. Phủ định kép hoặc mâu thuẫn yêu cầu chọn lại. Lọc bí mật trước xử lý, hủy văn bản ngay sau ánh xạ. Nếu cần xác nhận, người dùng chọn chip hoặc hủy. Khi máy chủ tự chốt sau xác nhận cuối, thông báo trước rằng không thể sửa tiếp.
+5. Trước ghi mỗi câu, cho xem cách hiểu. Mỗi lần xác nhận chỉ ghi một mã và một giá trị. Bản v4.1 yêu cầu chọn lại nếu có nhiều ý. QB-VI-2 có thể tách nhiều đề xuất rồi xác nhận từng ý theo revision, dừng khi phiên đóng. Phủ định kép hoặc mâu thuẫn yêu cầu chọn lại. Lọc bí mật trước xử lý, hủy văn bản ngay sau ánh xạ. Nếu cần xác nhận, người dùng chọn chip hoặc hủy. Khi tự chốt, nêu đúng quyền còn lại. Phiên cũ chỉ đọc sau chốt. SITE-VI-3 và 3.1 cho phép đính chính theo O7 trong hạn.
 
 ## Q4 · Luật chọn hướng dẫn
 
@@ -60,7 +60,7 @@ Luôn giữ cảnh báo P1 và hành động tối thiểu của policy. Lấy d
 | 4 | Thiếu bằng chứng cho hướng dẫn cụ thể hoặc còn mâu thuẫn | LIMITED · “Chưa đủ thông tin để xác nhận yêu cầu. Hãy kiểm tra qua một kênh độc lập.” |
 | 5 | Các trường hợp còn lại | REVIEW · “Đối chiếu địa chỉ và mục đích trước khi tiếp tục. Kết quả này không bảo đảm trang an toàn.” |
 
-Nếu R05=YES, thay bước lặp bằng “Bạn cho biết đã đối chiếu riêng. Nếu thông tin khác nhau, hãy dừng và liên hệ lại.” Không bỏ lệnh dừng nhập mã hoặc cài đặt. Khi nguồn tri thức lỗi, các mẫu cơ bản đã duyệt theo policy vẫn hoạt động. Không gắn citation giả cho mẫu độc lập.
+Nếu R05=YES, ưu tiên kết quả Q12 cụ thể đã xác nhận đúng phạm vi. Khi chưa có kết quả và không mâu thuẫn, thay bước lặp bằng “Bạn cho biết đã đối chiếu riêng. Nếu thông tin khác nhau, hãy dừng và liên hệ lại.” Không bỏ lệnh dừng nhập mã hoặc cài đặt. Khi nguồn tri thức lỗi, các mẫu cơ bản đã duyệt theo policy vẫn hoạt động. Không gắn citation giả cho mẫu độc lập.
 
 ## Q5 · Tính lại và diễn đạt
 
@@ -73,3 +73,7 @@ Ví dụ hồi quy số học từ 03 với P1 0,58, R03 rồi R01 độc lập 
 > Trang có dòng yêu cầu thanh toán phí giao lại [E02]. Bạn cho biết người gửi còn giục làm ngay trong tin riêng. Chưa có căn cứ xác nhận bên thu phí. Tạm dừng thanh toán và tự mở ứng dụng của đơn vị giao hàng để kiểm tra đơn.
 
 Chỉ liên kết [E02] với vùng đã che của đúng snapshot. Sau sửa R01 thành NO bỏ câu về thúc ép nếu nó phụ thuộc lời khai. Nếu bản chụp đã hết hạn, báo không còn xem được vị trí gốc. Không dựng lại bằng cách truy cập trang. Trình đọc màn hình thông báo thay đổi một lần, giữ tiêu điểm tại câu vừa sửa.
+
+## SITE-VI-3.1 · [Câu hỏi và ACT](adaptive.md)
+
+Áp dụng RB5 sau kiểm cờ, không dùng điểm rủi ro để chọn cách hỏi. Đọc bảng hiệu lực 3.1 trước khi triển khai bộ chọn.

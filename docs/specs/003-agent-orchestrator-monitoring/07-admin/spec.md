@@ -108,3 +108,7 @@ Hàng chờ đóng góp hiển thị thống kê đã đạt điều kiện riê
 Trang chi tiết cho người có quyền hiện dòng thời gian theo revision với nhãn “đang chờ xác nhận”, “đã thay thế”, “đã loại câu cũ”, “dùng mẫu” hoặc “bị chặn gửi”. Hiện trần, slot, căn cứ cho phép theo mã, số gửi thực và phần chưa rõ. Không hiện lời người dùng hoặc nội dung đã xóa. Không có nút chạy lại provider. Thiếu audit thì từ chối truy cập đặc quyền.
 
 Màn hình biên tập chỉ lấy thẻ nháp và ví dụ tổng hợp. So sánh hai phương án, ca phủ định, ca sửa và trạng thái nguồn từng ý. Duyệt độc lập, kiểm quyền sử dụng và hạn trước khi phát hành cùng manifest. Khi thu hồi, xem số mẫu đơn/ghép và cache phụ thuộc bị vô hiệu, thử lại bằng ca giả. Không đưa oracle, trao đổi người dùng hoặc nguồn REFERENCE_ONLY vào bản phát hành.
+
+## SITE-VI-3.1 · [Kiểm soát nguồn](../03-knowledge-rag/vn-reference.md)
+
+Trong bàn duyệt, hiện loại trang, chủ quản, phạm vi mệnh đề, ngày rà, hạn và ảnh hưởng khi rút. Từ chối wildcard, duyệt toàn miền, tự duyệt, thiếu bằng chứng, lỗi audit hoặc quyền đã hết. Trace SUPPORT chỉ thấy mã nguyên nhân và bản ghim. Không cung cấp URL người dùng. Màn hình duyệt 3.1 so hai cách hỏi cạnh nhau, cho xem ca sai giai đoạn và ý bắt buộc bị mất trước khi phát hành.

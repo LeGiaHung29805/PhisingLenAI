@@ -34,3 +34,7 @@ Vị trí đề xuất `src/phisinglenai/knowledge/events.py`. Biên dịch [nă
 ## [Thẻ tri thức theo nhóm](site-catalog.md)
 
 Nhập thẻ nháp, ghim phiên bản, time_scope, dependency và dấu chờ sửa trong DB. Thu hồi một thẻ loại cả mẫu ghép và bản cache, không lẫn hai chủ.
+
+## SITE-VI-3.1 · [Nguồn đối chiếu](vn-reference.md)
+
+Vị trí triển khai dự kiến `src/phisinglenai/knowledge/`. Kiểm RV07 và RV08, từ chối tái sử dụng cả miền sau một lần duyệt.

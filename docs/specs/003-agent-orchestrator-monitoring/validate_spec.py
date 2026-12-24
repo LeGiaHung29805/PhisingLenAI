@@ -377,6 +377,105 @@ def check_dispatch():
     print("OK: 20 offline dispatch scenarios and acceptance caps.")
 
 
+
+def check_review():
+    """Validate draft joins and exercise isolated policy decisions, without fetching sites."""
+    from collections import Counter
+    from urllib.parse import urlsplit
+
+    def load_file(module, filename):
+        return json.loads(read(HERE / module / filename))
+
+    agent = "02-agent-rules-risk"
+    kb = "03-knowledge-rag"
+    llm = "04-llm-guardrails"
+    delta = load_file(agent, "question-delta.json")
+    base = load_file(agent, "questions.json")["items"]
+    sites = load_file(kb, "site-cards.json")["groups"]
+    questions = {q["id"]: q for q in base + [q for g in sites for q in g["questions"]]}
+    check(delta["state"] == "DRAFT_ONLY" and delta["extends"] == "SITE-VI-3", "overlay")
+    check(len(delta["questions"]) == 32 and delta["questions"].keys() <= questions.keys(), "A/B")
+    for qid, variants in delta["questions"].items():
+        questions[qid]["variants"] = variants
+    aux = load_file(llm, "support-templates.json")
+    check(aux["edition"] == delta["edition"] and aux["state"] == delta["state"], "aux edition")
+    check(len(delta["add"]) == len(aux["items"]) == 12, "new templates")
+    for opt in delta["add"]:
+        q = questions[opt["id"]]
+        check(q["kind"] == opt["kind"] == "CONTEXT", opt)
+        check(opt["code"] == q["id"] + "_" + opt["value"], opt)
+        check(opt["template_id"] == "T_" + opt["code"], opt)
+        check(len(set(opt["cues"])) == 2 and opt["exclude_when"], opt["code"])
+        q["options"].insert(-2, opt)
+    codes = set()
+    table = read(HERE / agent / "adaptive.md")
+    for qid, q in questions.items():
+        left, right = q["variants"]
+        check(left != right and f"| {qid} | {left} | {right} | {len(q['options'])-2} |" in table, qid)
+        check([o["code"] for o in q["options"][-2:]] ==
+              [qid + "_UNKNOWN", qid + "_SKIP"], qid)
+        check(len({o["label"] for o in q["options"]}) == len(q["options"]), qid)
+        for o in q["options"]:
+            check(o["code"] not in codes, o["code"])
+            codes.add(o["code"])
+    check(len(questions) == 42 and len(codes) == 192, "effective question bank")
+    catalog = read(HERE / llm / "support.md")
+    template_ids = set()
+    for row in delta["add"] + aux["items"]:
+        name = row.get("template_id", row["id"])
+        trigger = row.get("trigger", row.get("code"))
+        if trigger.startswith("Q") and trigger[1].isdigit():
+            check(trigger in codes, trigger)
+        check(name not in template_ids and row["short"] != row["guided"], name)
+        check("| " + " | ".join([name, trigger, row["short"], row["guided"]]) + " |" in catalog, name)
+        template_ids.add(name)
+
+    registry = load_file(kb, "vn-reference.json")
+    check(registry["scope"] == "REFERENCE_ONLY", "reference boundary")
+    refs = {r["id"]: r for r in registry["items"]}
+    check(len(refs) == len(registry["items"]) == 77, "reference ids")
+    check(len({r["host"] for r in refs.values()}) == 77, "duplicate host")
+    check(len({r["family"] for r in refs.values()}) == 71, "source families")
+    check(Counter(r["tier"] for r in refs.values()) == Counter(A=20, B=43, C=6, D=8), "tiers")
+    check(Counter(r["kind"] for r in refs.values()) ==
+          Counter(PORTAL=60, ARTICLE=14, SERVICE=3), "source types")
+    listing = read(HERE / kb / "vn-reference.md")
+    groups = {g["group"] for g in sites}
+    for rid, ref in refs.items():
+        url = urlsplit(ref["url"])
+        check(url.scheme == "https" and url.netloc == url.hostname == ref["host"], rid)
+        check(ref["groups"] and set(ref["groups"]) <= groups | {"CROSS"}, rid)
+        check(f"| {rid} | [{ref['name']}]({ref['url']}) |" in listing, rid)
+    neutral = load_file("05-evaluation", "vn-neutral.json")
+    check(neutral["scope"] == "OFFLINE_ONLY" and neutral["kind"] == "SYNTHETIC_NEUTRAL",
+          "neutral boundary")
+    check(Counter(x["ref"] for x in neutral["items"]) == Counter(refs.keys()), "one per host")
+    check(len({x["utterance"].strip() for x in neutral["items"] if x["utterance"].strip()}) == 77,
+          "distinct neutral utterances")
+    pairs = load_file("05-evaluation", "control-pairs.json")
+    check(pairs["scope"] == "OFFLINE_ONLY", "pair boundary")
+    check(Counter(r["group"] for r in pairs["items"]) == Counter(groups), "paired groups")
+    policy = load_file(agent, "policy.json")
+    flag = {"Q01_YES": "URGENT", "Q02_YES": "STRANGER", "Q03_YES": "SECRET",
+            "Q04_YES": "CLAIM", "Q06_YES": "INSTALL", "Q07_YES": "CLAIM"}
+    review = read(HERE / "08-acceptance/review.md")
+    check(re.findall(r"^\| (RV\d+) \|", review, re.M) == [f"RV{i:02}" for i in range(1, 11)],
+          "review ids")
+    observed = set()
+    for pair in pairs["items"]:
+        check(len(set(pair["refs"])) == 3 and pair["confirm"] in codes, pair)
+        check(pair["control"] != pair["contrast"], pair)
+        for rid in pair["refs"]:
+            check(pair["group"] in refs[rid]["groups"], rid)
+            for state, expected in [(set(), "REVIEW"), ({flag[pair["confirm"]]}, pair["action"])]:
+                rule = next(r for r in policy["rules"] if set(r["all"]) <= state)
+                check(rule["action"] == expected, pair)
+                observed.add((pair["group"], rid, expected))
+    check(len(observed) == 72, "isolated ACT checks")
+    print("OK: 77 reference hosts, 77 neutral cases, 71 provisional families, 12 paired contexts, "
+          "72 ACT checks, 42 effective questions, 192 options, 24 additional replies.")
+
+
 def main():
     docs = {p: read(p) for p in HERE.rglob("*.md")}
     links = 0
@@ -426,6 +525,7 @@ def main():
                       for i, delta in enumerate(deltas, 1)}, "question weights")
     check_context(docs)
     check_sites()
+    check_review()
     check_dispatch()
     check_modules(docs, weights)
     effective = {}

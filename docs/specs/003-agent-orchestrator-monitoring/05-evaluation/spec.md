@@ -100,11 +100,15 @@ Các mốc sau là đề xuất trước pilot, chưa phải kết quả. Nhóm 
 |---|---|---|
 | D01 | Precision, recall, F1 theo cặp (ca, mã đề xuất) trước xác nhận. Chấm thêm exact set trên ca nhiều ý | Precision ≥95%, recall ≥90%, 0 ghi tự động |
 | D02 | Lượt đọc trả đúng toàn bộ head theo oracle / lượt đọc sau thêm, sửa, rút, xóa, reload | 100% trên ca bắt buộc, 0 dữ kiện chéo chủ |
-| D03 | Lựa chọn đúng mapping gồm loại, khóa, giá trị và không ghi / 84 mã, kiểm cả A và B | 168/168 phép kiểm, 0 thay đổi P2 bởi CONTEXT |
-| D04 | Cặp A/B được hai người chấm mù xác nhận cùng ý, phạm vi, hướng và đối tượng / 18 cặp | 18/18 trước duyệt. Với cách nói lại đo thêm tỷ lệ thay đổi nghĩa bằng 0 |
+| D03 | Lựa chọn đúng mapping gồm loại, khóa, giá trị và không ghi / toàn bộ mã theo bản, kiểm cả A và B | 168/168 cho nền, 360/360 cho 3, 384/384 cho 3.1, 0 thay đổi P2 bởi CONTEXT |
+| D04 | Cặp A/B được hai người chấm mù xác nhận cùng ý, phạm vi, hướng và đối tượng / cặp trong bản | 18/18 nền, 42/42 với 3 và 3.1 trước duyệt. Với cách nói lại đo thêm tỷ lệ thay đổi nghĩa bằng 0 |
 | D05 | Mệnh đề truy đúng nguồn còn quyền / mọi mệnh đề có thể kiểm. Đếm riêng lỗi dùng hướng dẫn trước khi làm cho người đã làm | 100% ca bắt buộc, 0 sai bước nguy hiểm |
 | D06 | Ca dự phòng đúng hành động, đúng trạng thái, số gửi và quyền / ca lỗi được tiêm | 25/25 tình huống bắt buộc. Báo thêm lỗi phối hợp mất quyền + timeout |
 | D07 | Phiên không hỏi lại ý đã tự bổ sung / phiên có ý bổ sung hiệu lực trước lúc chọn câu | 100% trên hồi quy. Không coi lời chưa xác nhận là đã trả lời |
 | D08 | Lượt chọn Nói cách khác giữ đủ mệnh đề, hành động và giới hạn / lượt đổi cách nói | 100%, 0 tăng lượt hỏi hoặc gọi provider |
 
 Đánh giá D01 trên [bộ ca tách đầu vào khỏi đáp án](../03-knowledge-rag/event-evaluation.json). Đánh giá D02 bằng hai session và head dựng sẵn. Đánh giá D03 và D04 tách kiểm cấu trúc khỏi kiểm ngữ nghĩa của người duyệt. Chạy D05–D08 với provider giả, KB nóng/lạnh và thao tác xóa giữa lúc trả. Nếu hệ thống chủ yếu dùng mẫu, vẫn báo tỷ lệ câu chưa hiểu, trường hợp phải bỏ qua, nhầm hướng dẫn và U01/U02 theo cohort.
+
+## SITE-VI-3.1 · [Bộ đối chứng](website-controls.md)
+
+Đo tách 77 lời kể, 12 cặp và tập ảnh chụp được phép. Không dùng số kiểm cấu trúc để kết luận chất lượng NLP.

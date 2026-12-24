@@ -2,7 +2,7 @@
 
 [Đặc tả Agent](spec.md) · [Mã, lời dẫn và ánh xạ lựa chọn](questions.json) · [Lưu câu trả lời](../03-knowledge-rag/context-db.md) · [Diễn đạt](../04-llm-guardrails/responses.md)
 
-Bản nháp có 18 ý, 36 cách hỏi và 84 mã lựa chọn. Mỗi dòng còn có “Chưa rõ” và “Bỏ qua ý này”. Nút Dừng là lệnh phiên tách riêng. Mỗi lượt chỉ hiển thị một cách hỏi và lý do trong `why`. Q01–Q07 giữ nghĩa của bảy sự kiện cũ. Q08–Q18 bổ sung chi tiết riêng của ca, không được chuyển thành CTX hoặc cộng điểm. Số thứ tự là định danh, không phải thứ tự hỏi.
+[Xem bản ghép 3.1](adaptive.md). Bản nháp nền có 18 ý, 36 cách hỏi và 84 mã lựa chọn. Mỗi dòng còn có “Chưa rõ” và “Bỏ qua ý này”. Nút Dừng là lệnh phiên tách riêng. Mỗi lượt chỉ hiển thị một cách hỏi và lý do trong `why`. Q01–Q07 giữ nghĩa của bảy sự kiện cũ. Q08–Q18 bổ sung chi tiết riêng của ca, không được chuyển thành CTX hoặc cộng điểm. Số thứ tự là định danh, không phải thứ tự hỏi.
 
 | Mã và khóa | Cách A | Cách B | Lựa chọn ngoài chưa rõ và bỏ qua |
 |---|---|---|---|

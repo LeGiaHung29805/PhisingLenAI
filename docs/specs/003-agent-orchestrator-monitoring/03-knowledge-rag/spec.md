@@ -65,3 +65,7 @@ Thu hồi ghi trạng thái, lý do, audit và tăng epoch trong một giao dị
 ## R5 · Thử nghiệm nâng cấp
 
 So mẫu cố định, đối sánh mã chính xác và Jaccard trên cùng corpus. Chỉ xét tìm kiếm từ vựng hoặc vector như biến thể riêng sau khi có nhãn. Ghim phiên bản bộ tách đoạn, bộ mã hóa, kích thước, cách chuẩn hóa, index và tham số xếp hạng. Cấm trộn hai phiên bản embedding. Tìm kiếm ngữ nghĩa chỉ đề cử, mọi điều kiện MATCH và quyền vẫn giữ nguyên. Đánh giá lại [R01–R05](../05-evaluation/spec.md) và ca thu hồi trước thay bản. Xem thêm [OWASP về bảo vệ kho truy xuất](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) cho kiểm thử cách ly cache và cô lập nguồn lỗi.
+
+## SITE-VI-3.1 · [Nguồn đối chiếu](vn-reference.md)
+
+Tách registry tham khảo khỏi hướng dẫn PUBLISHED và kho riêng. Không nạp file tham khảo vào chỉ mục dịch vụ. Đối chiếu phạm vi từng claim theo mục 7 context-db.

@@ -28,3 +28,5 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## [Hai lượt có điều kiện](two-calls.md)
 
 - [ ] **SITE-VI-3** Tạo migration llm_dispatch và cấp slot nguyên tử, tắt retry ở mọi lớp. Chạy dispatch-cases với fake transport và hai worker.
+
+- [ ] **3.1** [Mẫu phụ](support.md) · Thử cả hai cách nói của 24 mẫu, kết hợp rút head và rút nguồn.

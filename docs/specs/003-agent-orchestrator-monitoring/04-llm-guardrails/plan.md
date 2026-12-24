@@ -34,3 +34,7 @@ Vị trí đề xuất `src/phisinglenai/agents/context_builder.py`. Dựng [gó
 ## [Hai lượt có điều kiện](two-calls.md)
 
 Tạo migration llm_dispatch và cấp slot nguyên tử, tắt retry ở mọi lớp. Chạy dispatch-cases với fake transport và hai worker.
+
+## SITE-VI-3.1 · [Mẫu phụ](support.md)
+
+Vị trí triển khai dự kiến `src/phisinglenai/agents/render.py`. Thử cả hai cách nói của 24 mẫu, kết hợp rút head và rút nguồn.

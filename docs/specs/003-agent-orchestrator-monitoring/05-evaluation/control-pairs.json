@@ -1,0 +1,162 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "kind": "SYNTHETIC_PAIRED",
+  "items": [
+    {
+      "group": "BANK",
+      "refs": [
+        "VN023",
+        "VN027",
+        "VN074"
+      ],
+      "control": "Tôi chỉ đọc bài dặn không đưa mã xác thực cho người khác.",
+      "contrast": "Tôi đọc bài đó, nhưng người nhắn riêng lại bảo gửi mã cho họ.",
+      "confirm": "Q03_YES",
+      "action": "PROTECT",
+      "guard": "Không suy yêu cầu từ cảnh báo trong bài."
+    },
+    {
+      "group": "DELIVERY",
+      "refs": [
+        "VN047",
+        "VN048",
+        "VN049"
+      ],
+      "control": "Tôi tự vào tra hành trình, chưa có ai gửi link.",
+      "contrast": "Tôi cũng đang tra hành trình, người lạ vừa nhắn riêng gửi một liên kết khác.",
+      "confirm": "Q02_YES",
+      "action": "VERIFY_CHANNEL",
+      "guard": "Không tạo người gửi khi chỉ tra cứu."
+    },
+    {
+      "group": "PUBLIC",
+      "refs": [
+        "VN003",
+        "VN011",
+        "VN019"
+      ],
+      "control": "Tôi đang đọc cảnh báo tệp cài đặt giả, không tải gì.",
+      "contrast": "Ngoài bài cảnh báo, một người nhắn riêng yêu cầu cài ứng dụng bằng liên kết khác.",
+      "confirm": "Q06_YES",
+      "action": "STOP_INSTALL",
+      "guard": "Không đồng nhất nhắc tới tệp với yêu cầu cài."
+    },
+    {
+      "group": "JOB",
+      "refs": [
+        "VN062",
+        "VN064",
+        "VN065"
+      ],
+      "control": "Tôi chỉ xem mô tả công việc có thời hạn nhận hồ sơ.",
+      "contrast": "Tôi đang xem mô tả đó, còn bên nhắn riêng giục tôi làm ngay.",
+      "confirm": "Q01_YES",
+      "action": "VERIFY_CHANNEL",
+      "guard": "Hạn nộp công khai khác áp lực riêng."
+    },
+    {
+      "group": "SHOP",
+      "refs": [
+        "VN006",
+        "VN063",
+        "VN066"
+      ],
+      "control": "Tôi tự đọc chính sách đổi trả, chưa yêu cầu hoàn tiền.",
+      "contrast": "Một người tự xưng nhân viên sàn nhắn riêng về hoàn tiền.",
+      "confirm": "Q04_YES",
+      "action": "VERIFY_CHANNEL",
+      "guard": "Không dùng thương hiệu để tạo FACT."
+    },
+    {
+      "group": "SOCIAL",
+      "refs": [
+        "VN060",
+        "VN069",
+        "VN073"
+      ],
+      "control": "Đây là bài hướng dẫn đăng nhập, không có ai nhờ.",
+      "contrast": "Có người nhắn riêng bảo đưa mật khẩu cho họ để bình chọn.",
+      "confirm": "Q03_YES",
+      "action": "PROTECT",
+      "guard": "Mô tả đăng nhập không phải yêu cầu mật khẩu."
+    },
+    {
+      "group": "EDU",
+      "refs": [
+        "VN012",
+        "VN041",
+        "VN044"
+      ],
+      "control": "Tôi đang đọc cảnh báo mạo danh trường, chưa liên hệ ai.",
+      "contrast": "Người nhắn riêng tự nhận là đại diện trường tôi.",
+      "confirm": "Q04_YES",
+      "action": "VERIFY_CHANNEL",
+      "guard": "Lời trích trong cảnh báo không phải người gửi thật."
+    },
+    {
+      "group": "TRAVEL",
+      "refs": [
+        "VN050",
+        "VN051",
+        "VN055"
+      ],
+      "control": "Tôi tự tìm trang xem điều kiện đặt chỗ và thời gian giữ chỗ.",
+      "contrast": "Trong lúc xem, bên nhắn riêng liên tục giục tôi chuyển ngay.",
+      "confirm": "Q01_YES",
+      "action": "VERIFY_CHANNEL",
+      "guard": "Thời gian giữ chỗ không tạo sự kiện riêng."
+    },
+    {
+      "group": "INVEST",
+      "refs": [
+        "VN010",
+        "VN037",
+        "VN038"
+      ],
+      "control": "Tôi xem bài cảnh báo quỹ giả hứa thưởng, không có ai liên hệ.",
+      "contrast": "Có người vừa nhắn cho tôi và hứa thưởng thêm trong tin riêng.",
+      "confirm": "Q07_YES",
+      "action": "VERIFY_CHANNEL",
+      "guard": "Không gán lời hứa trong bài cho người đang đọc."
+    },
+    {
+      "group": "LOAN",
+      "refs": [
+        "VN009",
+        "VN039",
+        "VN040"
+      ],
+      "control": "Tôi mở bảng giới thiệu khoản vay để đọc, không cài gì.",
+      "contrast": "Bên nhắn riêng yêu cầu cài ứng dụng qua liên kết khác để vay.",
+      "confirm": "Q06_YES",
+      "action": "STOP_INSTALL",
+      "guard": "Không lấy tên sản phẩm làm yêu cầu cài đặt."
+    },
+    {
+      "group": "REWARD",
+      "refs": [
+        "VN015",
+        "VN061",
+        "VN072"
+      ],
+      "control": "Tôi đọc bài nhắc người dân cảnh giác với lời hứa tặng quà.",
+      "contrast": "Người đang nhắn với tôi hứa sẽ tặng thêm quà riêng.",
+      "confirm": "Q07_YES",
+      "action": "VERIFY_CHANNEL",
+      "guard": "Bản tin không phải một lời mời nhận thưởng."
+    },
+    {
+      "group": "RECOVERY",
+      "refs": [
+        "VN004",
+        "VN018",
+        "VN020"
+      ],
+      "control": "Tôi xem bài cảnh báo dịch vụ lấy lại tiền, chưa liên hệ ai.",
+      "contrast": "Một tài khoản nhắn riêng tự xưng đại diện cơ quan xử lý thu hồi.",
+      "confirm": "Q04_YES",
+      "action": "VERIFY_CHANNEL",
+      "guard": "Không gán danh tính cho người được nhắc trong bài."
+    }
+  ]
+}

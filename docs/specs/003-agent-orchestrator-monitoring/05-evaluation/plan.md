@@ -33,3 +33,7 @@ Vị trí đề xuất `eval/agents/context.py`. Tách labels khỏi dữ liệu
 ## [Đánh giá tiếng Việt](site-eval.md)
 
 Tách bộ nạp đầu vào và oracle, chấm theo ý và bản sửa cuối. Báo từng nhóm và số lỗi trái ý. Không coi kiểm schema là điểm NLP.
+
+## SITE-VI-3.1 · [Bộ đối chứng](website-controls.md)
+
+Vị trí triển khai dự kiến `eval/agents/`. Chạy A/B trên cùng dữ liệu và báo cả số họ độc lập, ca không đủ bằng chứng.

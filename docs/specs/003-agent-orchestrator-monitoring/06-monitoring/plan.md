@@ -33,3 +33,7 @@ Vị trí đề xuất `src/phisinglenai/observability/context.py`. Ghi sự ki�
 ## [Đối soát sau đính chính](spec.md)
 
 Tách số lần giao vận, slot và số assessment, thêm cảnh báo khi lời cũ xuất hiện. Phát lại telemetry không tăng bộ đếm. Gửi lặp thật vẫn bị phát hiện.
+
+## SITE-VI-3.1 · [Theo dõi chất lượng](../05-evaluation/website-controls.md)
+
+Vị trí triển khai dự kiến `src/phisinglenai/observability/`. Đối soát chỉ số từ sự kiện khử trùng và thử che dữ liệu từng nhóm nhỏ.

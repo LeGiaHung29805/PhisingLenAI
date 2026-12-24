@@ -113,3 +113,7 @@ Dashboard có số đề xuất được xác nhận trên đề xuất còn h�
 Chuỗi quan sát tối thiểu `context_suspended → amendment_committed → advice_invalidated → local_rendered → fidelity_checked`. Phân biệt PATTERN_SINGLE, PATTERN_PAIR, ACK_ONLY, LIMITED, REVOKED, STALE, LOST_ACCESS. Khi xét gửi ghi cap, slot, trigger_kind, gate thất bại đầu tiên, revision, trạng thái giao vận, kiểm đầu ra và disposition. Không ghi mã lựa chọn, chữ ký tổ hợp hiếm, lời gõ hay câu trả lời. Revision và tham chiếu chỉ ở trace có quyền, không làm nhãn metric.
 
 Tách nhóm cục bộ đủ ý, hết ngân sách, lỗi và thiếu ngữ cảnh. Đối soát slot theo assessment và cửa sổ B3. Khi có một lượt 2 không đủ điều kiện, đọc sau rút hoặc trả câu ngược ý xác nhận, khóa ngay đường ảnh hưởng, giữ cảnh báo độc lập. Theo dõi [chỉ số theo nhóm](../05-evaluation/site-eval.md) trên dữ liệu đã đủ ngưỡng riêng tư. Không coi số lần chọn khung là bằng chứng người dùng thấy đúng ý.
+
+## SITE-VI-3.1 · [Theo dõi chất lượng](../05-evaluation/website-controls.md)
+
+Ghi tổng issue đã phát, NO_OPTION, SUPERSEDED, số lần đổi cách nói, số lần loại mẫu sai giai đoạn theo edition. Tỷ lệ không khớp = số issue NO_OPTION / issue đã đóng do người dùng. Lệch ý xác định bằng replay đã gán nhãn, không suy từ việc bấm bỏ qua. Không đưa URL, host, câu tự do, giá trị lựa chọn hoặc event_ref vào nhãn. Một lỗi bỏ cảnh báo vì danh tiếng là sự cố khẩn, cách ly bản và chạy RV01, RV07.

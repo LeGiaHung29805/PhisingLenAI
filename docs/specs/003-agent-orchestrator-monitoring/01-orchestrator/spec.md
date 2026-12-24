@@ -100,3 +100,7 @@ Chỉ ACTIVE được bổ sung, sửa hay rút trong cùng phiên. Tách chọn
 Chỉ với phiên ghim SITE-VI-3 đã COMPLETED, còn quyền và trong hạn 24 giờ tính từ khi mở phiên, nhận AMEND_CONTEXT cho chính chủ muốn bổ sung, sửa hoặc rút một lựa chọn. Không chạy lại start, answer hay FINALIZE cũ. Từ chối phiên kết thúc vì bỏ cuộc, lỗi, hết hạn hoặc xóa. Giữ nguyên P1, snapshot, lịch sử chốt, trạng thái đóng và số câu đã hỏi. Không tự phát thêm câu. Hiện kết quả mới dưới nhãn “Đã cập nhật theo thông tin bạn bổ sung”. Nếu đính chính thay đổi hướng dẫn, nói rõ điều gì vừa đổi.
 
 Yêu cầu gồm khóa lặp an toàn, expected_revision, op, question_id, option_code khi có, previous_id nếu thay hoặc rút, và proposal_id nếu xác nhận. Theo [giao dịch bổ sung](../03-knowledge-rag/context-db.md). Khi chốt bổ sung chỉ đánh giá bản hiện tại. Nếu còn nhiều ý chưa xác nhận thì giữ hướng dẫn có điều kiện. Yêu cầu giải thích lại là lệnh riêng tại revision đã xác nhận, không tự kích hoạt khi ghi. Áp dụng [trần toàn lượt kiểm tra](../04-llm-guardrails/two-calls.md).
+
+## SITE-VI-3.1 · [Điều phối](../02-agent-rules-risk/adaptive.md)
+
+O7 áp dụng cho cả SITE-VI-3.1. Khóa release và mapping trước start. Khi bổ sung làm câu đang chờ hết giá trị, đóng SUPERSEDED cùng giao dịch chuyển head. NO_OPTION đóng như SKIP của QB-VI-2. Không hoàn lượt, không chèn câu mới lúc có cảnh báo khẩn.

@@ -2,7 +2,7 @@
 
 [Điều kiện chọn câu](../02-agent-rules-risk/site-questions.md) · [Nguồn tham khảo](site-sources.md) · [Bản máy đọc](site-cards.json) · [Đánh giá](../05-evaluation/site-eval.md)
 
-Bản DRAFT dùng cho biên tập và kiểm thử. Các ca giả lập minh họa từng cách trả lời sau khi người dùng xác nhận. Mỗi dòng là một nhánh độc lập. Chỉ dẫn an toàn và giới hạn bắt buộc vẫn được ghép trước khi trả. Mã nguồn S1–S6 tra ở [bảng đối chiếu](site-sources.md). Không đưa câu kiểm hoặc đáp án vào chỉ mục sản phẩm.
+[Bản 3.1](../02-agent-rules-risk/adaptive.md) thay một số cách hỏi và nối thêm lựa chọn. Bảng dưới giữ nguyên bản 3. Bản DRAFT dùng cho biên tập và kiểm thử. Các ca giả lập minh họa từng cách trả lời sau khi người dùng xác nhận. Mỗi dòng là một nhánh độc lập. Chỉ dẫn an toàn và giới hạn bắt buộc vẫn được ghép trước khi trả. Mã nguồn S1–S6 tra ở [bảng đối chiếu](site-sources.md). Không đưa câu kiểm hoặc đáp án vào chỉ mục sản phẩm.
 
 | Nhóm | Mã | Ý cần làm rõ | Nguồn |
 |---|---|---|---|

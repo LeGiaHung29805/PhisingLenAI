@@ -4,6 +4,10 @@
 
 **Input** Hoàn thiện phần sau đánh giá ML của ENG02. Người dùng cần biết căn cứ nào đến từ trang, điều gì do mình khai và bước nào nên làm tiếp. Quản trị viên cần giải thích được từng quyết định, kể cả khi hệ thống chưa trả được điểm.
 
+**Đọc bản rà mới nhất** · [Kết quả rà 8 phần](08-acceptance/review.md) · [77 địa chỉ đối chiếu](03-knowledge-rag/vn-reference.md) · [42 câu sau rà](02-agent-rules-risk/adaptive.md) · [24 mẫu bổ sung](04-llm-guardrails/support.md) · [Đối chứng website](05-evaluation/website-controls.md)
+
+SITE-VI-3.1 là đề xuất kế thừa SITE-VI-3, không nâng phiên đang chạy. Các con số của QB-VI-2 và SITE-VI-3 bên dưới giữ nguyên theo bản. Khi triển khai mới theo 3.1, ghim cả question-delta, support-templates và bộ chọn thích ứng. Có 42 câu, 84 cách hỏi, 192 lựa chọn, 126 mẫu. Luôn giữ giới hạn tổng hai lần và cơ chế sửa trong O7. Danh mục URL chỉ dùng đối chiếu.
+
 **Cách làm từng phần**
 
 Mở đúng thư mục theo bảng. Bắt đầu bằng `spec.md` để chốt hành vi, `plan.md` chỉ vị trí code, `tasks.md` có ca nghiệm thu tại chỗ và `cases.json` có đầu vào cùng kết quả mong đợi. Các file code trong kế hoạch là vị trí triển khai đề xuất. Dùng fixture thay các phần chưa có. Không cần mở tập test ML.

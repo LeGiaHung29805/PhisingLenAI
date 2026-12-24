@@ -26,3 +26,5 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## [Đối soát sau đính chính](spec.md)
 
 - [ ] **SITE-VI-3** Tách số lần giao vận, slot và số assessment, thêm cảnh báo khi lời cũ xuất hiện. Phát lại telemetry không tăng bộ đếm. Gửi lặp thật vẫn bị phát hiện.
+
+- [ ] **3.1** [Theo dõi chất lượng](../05-evaluation/website-controls.md) · Đối soát chỉ số từ sự kiện khử trùng và thử che dữ liệu từng nhóm nhỏ.

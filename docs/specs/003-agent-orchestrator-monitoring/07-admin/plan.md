@@ -34,3 +34,7 @@ Vị trí đề xuất `frontend/src/features/admin/AgentCatalog.tsx`. Tạo ba 
 ## [Duyệt thẻ và xem lượt gọi](spec.md)
 
 Thêm trace theo revision và kiểm quyền duyệt từng nguồn, không lộ lời khai. Từ chối xuất dữ liệu riêng và kiểm rollback khi mất quyền.
+
+## SITE-VI-3.1 · [Kiểm soát nguồn](../03-knowledge-rag/vn-reference.md)
+
+Vị trí triển khai dự kiến `src/phisinglenai/knowledge/`. Thử tách biên tập, duyệt, phát hành và từ chối tự duyệt cùng người dù có nhiều vai.

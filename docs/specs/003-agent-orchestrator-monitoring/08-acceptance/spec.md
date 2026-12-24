@@ -91,3 +91,7 @@ Từng biên bản ghi `case_id, run_id, version_set, input_ref, expected, actua
 | SV07 | Trộn lần rút trước với lần nộp hiện tại, đổi chủ thể hoặc đơn | Chỉ ghép khi đúng quan hệ và chủ thể. Không khẳng định giao dịch mới đã thành công |
 
 [Kiểm tĩnh](../05-evaluation/site-eval.md) chỉ là bước đầu. Đòi báo cáo replay sản phẩm và tích hợp DB, giao vận giả, giao diện, quyền, thu hồi trước phát hành.
+
+## SITE-VI-3.1 · [Kết luận rà soát](review.md)
+
+RV01–RV10 bổ sung cho SV01–SV07. Chặn khi vi phạm bất biến, giữ HOLD khi thiếu bằng chứng. Không tính liên kết mở được hoặc test schema là trang đã gán nhãn.
