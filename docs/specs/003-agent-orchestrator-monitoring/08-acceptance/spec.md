@@ -58,3 +58,22 @@ Khi triển khai, chạy lại từng ca dưới đây bằng đồng hồ kiể
 | 4 · Vận hành | M, A, E | Báo cáo tải, 20 phiếu điều tra, diễn tập mất dữ liệu, audit đã che, quyết định HOLD/BLOCK/đề nghị thử |
 
 Từng biên bản ghi `case_id, run_id, version_set, input_ref, expected, actual, trace_ref, audit_ref, result, reviewer, reviewed_at`. Khi chức năng chưa triển khai ghi NOT_RUN. Chỉ liên kết bằng chứng đã khử nhận diện, không đưa dữ liệu thật vào repo.
+
+## Bộ nghiệm thu mở rộng CX
+
+Đây là 12 ca tích hợp bổ sung cho 33 ca nền. Chưa chạy trên sản phẩm. Chuẩn bị hai chủ cùng URL, hai tab, đồng hồ kiểm soát được, DB độc lập, provider giả và release thử chỉ dùng nội bộ. Các fixture có sẵn là [ngân hàng câu hỏi](../02-agent-rules-risk/questions.json), [lịch sử ngữ cảnh](../03-knowledge-rag/context-history.json), [ca nhận diện](../03-knowledge-rag/event-evaluation.json) và [ca lỗi](../04-llm-guardrails/fallback-cases.json).
+
+| Mã | Thao tác kiểm | Bằng chứng đạt |
+|---|---|---|
+| CX01 | Thử nạp từng kho vào môi trường runtime | Từ chối mọi bản DRAFT hoặc OFFLINE_ONLY. Bản thử đã biên dịch không chứa nhãn, câu mẫu, expected hoặc id tiết lộ đáp án |
+| CX02 | Gõ hai ý, xác nhận một ý, từ chối ý còn lại. Nhập lại một câu có chuỗi bí mật giả | Chỉ ghi ý đã xác nhận. Không ghi chuỗi gõ, không tự ghi, không gọi ngoài |
+| CX03 | Ghi xen kẽ H01–H10 của V1/V2, đọc lại sau mỗi bước và sau khi khởi động lại | Head khớp từng expected. RETRACT không phục hồi giá trị cũ. Không xuất hiện dữ liệu chủ còn lại |
+| CX04 | Hai tab thay cùng head, làm hỏng ghi outbox, sau đó retry | Một bên thắng. Giao dịch hỏng không tăng revision, không báo đã lưu. Retry không nhân đôi |
+| CX05 | Chạy từng lựa chọn với A/B, tải lại, chọn cách hỏi khác | 168 phép ánh xạ đúng loại và khóa, không tăng số câu do đổi cách hỏi. Chọn sai câu hoặc phiên bản bị từ chối |
+| CX06 | Xác nhận Q13_PARTIAL, đổi Q13_NOT_DONE và rút. Thử thêm Q15_DOWNLOADED so với DONE | Hướng dẫn theo đúng bước, P1 không đổi, không phát sinh điểm từ CONTEXT. Cache cũ không được trả |
+| CX07 | Tra C01 với hai YES hợp lệ và PAY. Thử rút một YES, thu hồi G06 và thay epoch khi cache nóng | Mất MATCH đúng lúc. Không dẫn hướng dẫn đã rút, không gọi ngoài do lỗi |
+| CX08 | Một chủ góp nhiều lần, một người rút trước chốt kỳ, nhóm dưới năm chủ, nhóm hiếm, nhóm đủ điều kiện | Đếm chủ đúng, không tự publish. Không truy ngược tới lời khai cá nhân từ nhóm tổng hợp |
+| CX09 | Đối chiếu payload vi-1 khi MISS đủ điều kiện so với MATCH và một ý bắt buộc ngoài enum | Chỉ ca MISS hợp lệ được gửi trong thử nghiệm. Không thấy mã thật, hồ sơ, đoạn tài liệu thô hoặc Q08–Q18 |
+| CX10 | Tiêm từng F01–F25 và ghép F21 với F01, F15 với F05 | Đúng nhánh được phép, lỗi quyền thắng, 0 lần gửi mới sau sự cố. Không hạ cảnh báo |
+| CX11 | Chạy 42 mẫu ở hai kiểu với điều kiện dương, thiếu và phủ định | Không thiếu ý bảo vệ, không nhắc sự kiện chưa xảy ra, không gắn E-ID cho lời khai. Nói cách khác dùng 0 LLM |
+| CX12 | Xóa trong khi đang ghi hoặc chờ trả, đọc lại lịch sử, xem audit, phục hồi backup | Không còn nội dung truy cập được, không hoàn quyền gửi, không có giá trị thô trong audit. Khôi phục áp sổ xóa trước phục vụ |

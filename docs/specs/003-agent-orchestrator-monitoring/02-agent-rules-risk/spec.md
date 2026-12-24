@@ -6,6 +6,8 @@
 
 [Đầu vào Agent](agent-input.md) · [Bảng luật](rule-base.md) · [Risk Score](risk-score.md) · [Policy mẫu](policy.json)
 
+[Question Bank mở rộng QB-VI-2](question-bank.md) · [18 câu và 84 lựa chọn](questions.json)
+
 ## Q1 · Đầu vào có nguồn gốc
 
 Một Agent phục vụ một assessment. Trợ giúp giao diện như “Vì sao cần HTML?” dùng văn bản tĩnh, không mở phiên, không tạo dữ kiện. Không chuyển nội dung từ trợ giúp, tab khác hay lịch sử cùng tên miền sang phiên hiện tại.
@@ -20,9 +22,9 @@ Một Agent phục vụ một assessment. Trợ giúp giao diện như “Vì sa
 
 Các công cụ chỉ đọc do backend gọi theo thứ tự. `get_assessment` kiểm chủ và phiên bản, `get_evidence` giới hạn trong snapshot, `get_missing_context` lấy mã còn thiếu, `search_knowledge` trả tối đa năm ứng viên, `get_question` đọc đúng câu đã phát hành. Mỗi bước tối đa một lần trên một revision cho cùng đầu vào, trừ kiểm hiệu lực nguồn. Lỗi quyền dừng. Lỗi tìm mẫu chuyển sang luật cục bộ nếu câu hỏi độc lập vẫn hợp lệ. Lỗi dữ kiện không tự coi là tập rỗng. Không có công cụ ghi, trình duyệt hay lệnh tùy ý trong tay mô hình.
 
-## Q2 · Bảy câu đề xuất cho bản tiếng Việt
+## Q2 · Bảy câu nền v4.1 cho bản tiếng Việt
 
-Mỗi câu chỉ hỏi về **liên hệ riêng ngoài trang**. Luôn cho chọn Có, Không, Chưa rõ, Dừng và Sửa trước khi kết thúc. Không yêu cầu người dùng nhập thông tin đăng nhập hoặc gửi ảnh tin nhắn. Hiển thị lý do bên cạnh câu.
+Bảy câu dưới đây chỉ hỏi về **liên hệ riêng ngoài trang**. Với QB-VI-2 dùng lời hỏi và lựa chọn của [ngân hàng mới](question-bank.md). Chỉ bảy CTX tham gia sổ trọng số. Luôn cho chọn Có, Không, Chưa rõ, Dừng và Sửa trước khi kết thúc. Không yêu cầu người dùng nhập thông tin đăng nhập hoặc gửi ảnh tin nhắn. Hiển thị lý do bên cạnh câu.
 
 | Mã | Câu hỏi | Điều kiện được xét và lý do cho người dùng | Δ shadow |
 |---|---|---|---:|
@@ -42,7 +44,7 @@ Các trọng số minh họa giữ từ tài liệu 08. R04 và R05 có thể th
 2. Xây tập đích từ dấu hiệu đã ghim và dữ kiện xác nhận theo cột điều kiện Q2. Loại mã hết hạn, không tương thích, đã phát, đã có xác nhận hoặc chỉ lặp lại E-ID. Kiểm thử giả định YES và NO trên luật hướng dẫn. Chỉ giữ câu làm thay đổi ít nhất một bước hoặc giải quyết một mục nguồn còn thiếu của hướng dẫn đang xét. UNKNOWN đã trả lời không tự xuất hiện lại.
 3. V2 dùng thứ tự bảng Q2. V3 ưu tiên nhóm bảo vệ bí mật và cài đặt, rồi câu thay đổi hành động chính, rồi câu thay đổi hướng dẫn phụ. Trong cùng nhóm ưu tiên mã do HINT hợp lệ gợi ý, sau đó thứ tự Q2 và mã tăng dần. Giữ tập mã đủ điều kiện trong trạng thái riêng của phiên. Trace chỉ lưu mã thắng và lý do, không ghi suy luận tự do. V3 không dùng LLM để chọn câu.
 4. Dừng theo thứ tự mất quyền hoặc xóa, hết hạn, người dùng dừng, đủ căn cứ, hết lượt, không còn câu hữu ích, lỗi. Đủ khi có ít nhất một căn cứ hợp lệ cho hành động cụ thể và không còn đích bắt buộc chưa giải quyết có thể thay đổi hành động ấy. YES với R03 hoặc R06 ở kênh riêng đủ để dừng bảo vệ ngay. Với yêu cầu thanh toán còn nghi vấn, cần làm rõ yêu cầu bí mật nếu R03 đủ điều kiện. UNKNOWN ở mục bắt buộc để lại giới hạn, hết câu vẫn dùng mẫu. Không có điều kiện “một YES bất kỳ là đủ”.
-5. Trước ghi mỗi câu, cho xem cách hiểu. Văn bản tự do chỉ đề xuất một mã và một giá trị. Phủ định kép, nhiều ý hoặc mâu thuẫn yêu cầu chọn lại. Lọc bí mật trước xử lý, hủy văn bản ngay sau ánh xạ. Nếu cần xác nhận, người dùng chọn chip hoặc hủy. Khi máy chủ tự chốt sau xác nhận cuối, thông báo trước rằng không thể sửa tiếp.
+5. Trước ghi mỗi câu, cho xem cách hiểu. Mỗi lần xác nhận chỉ ghi một mã và một giá trị. Bản v4.1 yêu cầu chọn lại nếu có nhiều ý. QB-VI-2 có thể tách nhiều đề xuất rồi xác nhận từng ý theo revision, dừng khi phiên đóng. Phủ định kép hoặc mâu thuẫn yêu cầu chọn lại. Lọc bí mật trước xử lý, hủy văn bản ngay sau ánh xạ. Nếu cần xác nhận, người dùng chọn chip hoặc hủy. Khi máy chủ tự chốt sau xác nhận cuối, thông báo trước rằng không thể sửa tiếp.
 
 ## Q4 · Luật chọn hướng dẫn
 

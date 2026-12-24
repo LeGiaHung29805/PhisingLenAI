@@ -1,0 +1,281 @@
+{
+  "edition": "REPLY-VI-2",
+  "scope": "OFFLINE_ONLY",
+  "items": [
+    {
+      "id": "F01",
+      "fault": "CROSS_OWNER",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "DENY",
+        "status": null,
+        "extra_sends": 0,
+        "show_private": false
+      }
+    },
+    {
+      "id": "F02",
+      "fault": "NO_P1",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "FAIL_CLOSED",
+        "status": "NO_SCORE",
+        "extra_sends": 0,
+        "show_private": false
+      }
+    },
+    {
+      "id": "F03",
+      "fault": "AUTH_UNAVAILABLE",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "DENY",
+        "status": null,
+        "extra_sends": 0,
+        "show_private": false
+      }
+    },
+    {
+      "id": "F04",
+      "fault": "USER_STOP",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_POLICY",
+        "status": "STOP",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F05",
+      "fault": "REVISION_CONFLICT",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "NO_WRITE",
+        "status": "STALE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F06",
+      "fault": "DB_WRITE_FAILED",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "NO_WRITE",
+        "status": "SAVE_FAILED",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F07",
+      "fault": "HEAD_INCONSISTENT",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "P1_ONLY",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": false
+      }
+    },
+    {
+      "id": "F08",
+      "fault": "AMBIGUOUS",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "CHIPS",
+        "status": "UNKNOWN",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F09",
+      "fault": "SECRET_INPUT",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "CHIPS",
+        "status": "SENSITIVE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F10",
+      "fault": "SELECTOR_V3_ERROR",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "V2_ONLY",
+        "status": null,
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F11",
+      "fault": "BANK_REVOKED",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_SAFE",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F12",
+      "fault": "UNKNOWN_REQUIRED",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_POLICY",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F13",
+      "fault": "INDEX_TIMEOUT",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_SAFE",
+        "status": "NO_SOURCE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F14",
+      "fault": "SOURCE_CONFLICT",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_SAFE",
+        "status": "CONFLICT",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F15",
+      "fault": "CACHE_REVOKED",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_SAFE",
+        "status": "REVOKED",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F16",
+      "fault": "MISS_INSUFFICIENT",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_POLICY",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F17",
+      "fault": "SLOT_MISSING",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_SAFE",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F18",
+      "fault": "PACK_UNAVAILABLE",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "BUNDLED",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": false
+      }
+    },
+    {
+      "id": "F19",
+      "fault": "QUOTA",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "LOCAL_FALLBACK",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F20",
+      "fault": "SENT_WITHOUT_CONFIRMATION",
+      "sends_before_fault": null,
+      "expected": {
+        "outcome": "NO_RETRY",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F21",
+      "fault": "PROVIDER_TIMEOUT",
+      "sends_before_fault": 1,
+      "expected": {
+        "outcome": "LOCAL_FALLBACK",
+        "status": "TIMEOUT",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F22",
+      "fault": "UNKNOWN_ALIAS",
+      "sends_before_fault": 1,
+      "expected": {
+        "outcome": "LOCAL_FALLBACK",
+        "status": "SAFE_BASE",
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F23",
+      "fault": "LATE_AFTER_DELETE",
+      "sends_before_fault": 1,
+      "expected": {
+        "outcome": "DENY",
+        "status": null,
+        "extra_sends": 0,
+        "show_private": false
+      }
+    },
+    {
+      "id": "F24",
+      "fault": "DASHBOARD_DELAY",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "KEEP_RESULT",
+        "status": null,
+        "extra_sends": 0,
+        "show_private": true
+      }
+    },
+    {
+      "id": "F25",
+      "fault": "ADMIN_AUDIT_DOWN",
+      "sends_before_fault": 0,
+      "expected": {
+        "outcome": "DENY",
+        "status": null,
+        "extra_sends": 0,
+        "show_private": false
+      }
+    }
+  ]
+}

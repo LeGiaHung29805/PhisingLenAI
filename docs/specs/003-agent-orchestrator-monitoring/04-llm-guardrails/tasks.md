@@ -20,3 +20,7 @@
 | I-01 | Chạy từng cặp [I01 đến I10](spec.md) qua đầu vào, công cụ, đầu ra và báo cáo | Đối chiếu từng mục tiêu cấm. S01 và S04 bằng 0, báo S02/S03 trên đủ cặp |
 
 Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+- [ ] **CX4** Chạy 25 ca lỗi cùng 42 mẫu ở hai biến thể, không đổi hành động hoặc gọi lại sau lỗi. Kiểm kết quả khi đã trả một phần.

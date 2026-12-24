@@ -18,3 +18,7 @@
 | M-04 | Đưa nguồn cấm vào kết quả giả trong môi trường thử rồi diễn tập cô lập và quay lui | Cảnh báo ngay, ACK không đóng, lưu bản trước/sau và biên bản kiểm lại |
 
 Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+- [ ] **CX6** Kiểm mã giá trị và câu gõ không xuất hiện trong log lỗi, trace và báo cáo. Phân biệt fallback có và không có lần gửi.

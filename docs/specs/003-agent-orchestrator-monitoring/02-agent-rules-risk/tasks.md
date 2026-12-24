@@ -20,3 +20,7 @@
 | Q-05 | guide có câu phủ định và short chỉ có URL. QR có chữ nhưng thiếu dữ liệu giải mã | Không gán hành vi xin OTP từ câu phủ định, không đoán DOM, không tuyên bố đã đọc mã QR |
 
 Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+- [ ] **CX2** Chạy 84 mã với cả hai cách hỏi. Q13_PARTIAL chỉ đổi hướng dẫn, Q03_SKIP không ghi, đổi cách hỏi không tăng issued.

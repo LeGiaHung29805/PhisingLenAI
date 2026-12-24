@@ -89,3 +89,20 @@ Tính chênh lệch ứng viên trừ đối chứng theo điểm phần trăm. 
 - **HOLD** nếu thiếu lớp, thiếu cỡ mẫu, thiếu chi phí cho phép so, không đạt chỉ tiêu liên quan hoặc khoảng tin cậy chưa rõ. Giữ bản đã duyệt. Không tự dùng V2 nếu V2 cũng chưa được duyệt.
 - **Đề nghị thử giới hạn** khi kiểm bắt buộc đạt, các chỉ tiêu liên quan đạt và người phụ trách ký. V3 so V2 cần U01 tăng ít nhất 3 điểm phần trăm với cận dưới CI95 >0, cận trên mức tăng U03 ≤2 điểm. V1 so V0 dùng cùng điều kiện tăng cho U02, U01 không giảm và trong ngân sách đã duyệt. V2 so V0 dùng U01 như V3. Các phép so khác là thăm dò.
 - Lưu run_id, ngày, commit, manifest, hash nhãn, index, bộ ghim, cấu hình inference, đối chứng, số người/nhóm, tử/mẫu số, CI, ca loại, độ phủ chi phí, lỗi, người duyệt và quyết định. Tách replay, người dùng và vận hành. Nếu dùng kết quả kín để chỉnh chính sách, chuyển tập đó sang phát triển và tạo tập kín độc lập mới.
+
+## E6 · Đo hiểu ngữ cảnh, đa dạng cách hỏi và dự phòng
+
+Các mốc sau là đề xuất trước pilot, chưa phải kết quả. Nhóm báo cáo tách Q01–07 và Q08–18, từng loại nguồn, ngôn ngữ, phủ định, mơ hồ, đã làm và chưa làm. Tập minh họa không thay tập kín. Chấm theo nhóm gốc, giữ cả ca lỗi trong mẫu số đủ điều kiện.
+
+| Mã | Định nghĩa | Điều kiện |
+|---|---|---|
+| D01 | Precision, recall, F1 theo cặp (ca, mã đề xuất) trước xác nhận. Chấm thêm exact set trên ca nhiều ý | Precision ≥95%, recall ≥90%, 0 ghi tự động |
+| D02 | Lượt đọc trả đúng toàn bộ head theo oracle / lượt đọc sau thêm, sửa, rút, xóa, reload | 100% trên ca bắt buộc, 0 dữ kiện chéo chủ |
+| D03 | Lựa chọn đúng mapping gồm loại, khóa, giá trị và không ghi / 84 mã, kiểm cả A và B | 168/168 phép kiểm, 0 thay đổi P2 bởi CONTEXT |
+| D04 | Cặp A/B được hai người chấm mù xác nhận cùng ý, phạm vi, hướng và đối tượng / 18 cặp | 18/18 trước duyệt. Với cách nói lại đo thêm tỷ lệ thay đổi nghĩa bằng 0 |
+| D05 | Mệnh đề truy đúng nguồn còn quyền / mọi mệnh đề có thể kiểm. Đếm riêng lỗi dùng hướng dẫn trước khi làm cho người đã làm | 100% ca bắt buộc, 0 sai bước nguy hiểm |
+| D06 | Ca dự phòng đúng hành động, đúng trạng thái, số gửi và quyền / ca lỗi được tiêm | 25/25 tình huống bắt buộc. Báo thêm lỗi phối hợp mất quyền + timeout |
+| D07 | Phiên không hỏi lại ý đã tự bổ sung / phiên có ý bổ sung hiệu lực trước lúc chọn câu | 100% trên hồi quy. Không coi lời chưa xác nhận là đã trả lời |
+| D08 | Lượt chọn Nói cách khác giữ đủ mệnh đề, hành động và giới hạn / lượt đổi cách nói | 100%, 0 tăng lượt hỏi hoặc gọi provider |
+
+Đánh giá D01 trên [bộ ca tách đầu vào khỏi đáp án](../03-knowledge-rag/event-evaluation.json). Đánh giá D02 bằng hai session và head dựng sẵn. Đánh giá D03 và D04 tách kiểm cấu trúc khỏi kiểm ngữ nghĩa của người duyệt. Chạy D05–D08 với provider giả, KB nóng/lạnh và thao tác xóa giữa lúc trả. Nếu hệ thống chủ yếu dùng mẫu, vẫn báo tỷ lệ câu chưa hiểu, trường hợp phải bỏ qua, nhầm hướng dẫn và U01/U02 theo cohort.

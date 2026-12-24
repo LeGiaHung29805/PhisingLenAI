@@ -25,3 +25,7 @@ Bắt đầu trong [src/phisinglenai/observability](../../../../src/phisinglenai
 Dùng [cases.json](cases.json) làm các lát đầu vào độc lập. Mỗi ca chỉ nêu các trường liên quan, điều kiện khác giả định hợp lệ, không dùng trực tiếp làm request thật. Bắt đầu với kiểm thử thất bại tại `tests/unit/test_monitoring.py` hoặc tệp kiểm thử theo lớp đã nêu trên. Giả lập đầu vào ngoài phạm vi module. Đối chiếu từng trường expected và xác nhận không có tác dụng phụ bị cấm.
 
 Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` từ gốc để kiểm tài liệu. Khi có mã, chạy `uv run --locked --group ml pytest` và lưu tên ca, kết quả, lý do lỗi, revision đã thử. Ca nghiệm thu liên quan gồm M-01 đến M-04. Đánh dấu công việc xong sau khi có bằng chứng thực thi.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+Vị trí đề xuất `src/phisinglenai/observability/context.py`. Ghi sự kiện M5 có danh mục, đo thời gian từ sửa/rút đến lần đọc đã đồng bộ. Đối soát event_id với outbox.

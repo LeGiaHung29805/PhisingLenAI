@@ -6,6 +6,8 @@
 
 [Chi tiết đầu vào](inputs.md) · [Schema gói gửi](request.schema.json) · [Ngân sách và giảm lượt gọi](budget.md)
 
+[Gói căn cứ từ DB tới LLM](grounding.md) · [Kho phản hồi](responses.md) · [25 tình huống dự phòng](fallback.md)
+
 ## L1 · Điều kiện cho một lần EXPLAIN
 
 Mặc định tắt. Backend dựng sẵn mẫu cơ bản trước khi xét gửi. Kiểm theo thứ tự, lưu mã đầu tiên bị loại và các cờ kiểm được. Điều kiện chưa biết được coi là chưa đạt.

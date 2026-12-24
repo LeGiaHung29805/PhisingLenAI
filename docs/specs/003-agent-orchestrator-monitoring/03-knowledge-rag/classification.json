@@ -1,0 +1,391 @@
+{
+  "edition": "EVENT-VI-1",
+  "scope": "OFFLINE_ONLY",
+  "kind": "classification",
+  "items": [
+    {
+      "id": "D1-1",
+      "family": "DEV1",
+      "text": "Họ giục tôi làm ngay.",
+      "focus": "EV01",
+      "label": "ASSERTED",
+      "actor": "CONTACT"
+    },
+    {
+      "id": "D1-2",
+      "family": "DEV1",
+      "text": "Thời hạn trên trang ghi hôm nay.",
+      "focus": "EV01",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D1-3",
+      "family": "DEV1",
+      "text": "Có thể họ giục tôi làm ngay, tôi không chắc.",
+      "focus": "EV01",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D1-4",
+      "family": "DEV1",
+      "text": "Bài hướng dẫn nêu ví dụ “Họ giục tôi làm ngay.”",
+      "focus": "EV01",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D2-1",
+      "family": "DEV2",
+      "text": "Một người lạ nhắn cho tôi.",
+      "focus": "EV02",
+      "label": "ASSERTED",
+      "actor": "CONTACT"
+    },
+    {
+      "id": "D2-2",
+      "family": "DEV2",
+      "text": "Bài báo kể về người lạ trong ví dụ.",
+      "focus": "EV02",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D2-3",
+      "family": "DEV2",
+      "text": "Có thể một người lạ nhắn cho tôi, tôi không chắc.",
+      "focus": "EV02",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D2-4",
+      "family": "DEV2",
+      "text": "Bài hướng dẫn nêu ví dụ “Một người lạ nhắn cho tôi.”",
+      "focus": "EV02",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D3-1",
+      "family": "DEV3",
+      "text": "Họ nhắn xin mã xác nhận.",
+      "focus": "EV03",
+      "label": "ASSERTED",
+      "actor": "CONTACT"
+    },
+    {
+      "id": "D3-2",
+      "family": "DEV3",
+      "text": "Họ hỏi mã đơn hàng.",
+      "focus": "EV03",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D3-3",
+      "family": "DEV3",
+      "text": "Có thể họ nhắn xin mã xác nhận, tôi không chắc.",
+      "focus": "EV03",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D3-4",
+      "family": "DEV3",
+      "text": "Bài hướng dẫn nêu ví dụ “Họ nhắn xin mã xác nhận.”",
+      "focus": "EV03",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D4-1",
+      "family": "DEV4",
+      "text": "Bên nhắn tự xưng đại diện hãng.",
+      "focus": "EV04",
+      "label": "ASSERTED",
+      "actor": "CONTACT"
+    },
+    {
+      "id": "D4-2",
+      "family": "DEV4",
+      "text": "Tôi chỉ thấy logo trên trang.",
+      "focus": "EV04",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D4-3",
+      "family": "DEV4",
+      "text": "Có thể bên nhắn tự xưng đại diện hãng, tôi không chắc.",
+      "focus": "EV04",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D4-4",
+      "family": "DEV4",
+      "text": "Bài hướng dẫn nêu ví dụ “Bên nhắn tự xưng đại diện hãng.”",
+      "focus": "EV04",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D5-1",
+      "family": "DEV5",
+      "text": "Tôi tự gọi tổng đài để đối chiếu.",
+      "focus": "EV05",
+      "label": "ASSERTED",
+      "actor": "SELF"
+    },
+    {
+      "id": "D5-2",
+      "family": "DEV5",
+      "text": "Tôi chỉ hỏi lại người gửi.",
+      "focus": "EV05",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D5-3",
+      "family": "DEV5",
+      "text": "Có thể tôi tự gọi tổng đài để đối chiếu, tôi không chắc.",
+      "focus": "EV05",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D5-4",
+      "family": "DEV5",
+      "text": "Bài hướng dẫn nêu ví dụ “Tôi tự gọi tổng đài để đối chiếu.”",
+      "focus": "EV05",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D6-1",
+      "family": "DEV6",
+      "text": "Họ yêu cầu cài từ link khác.",
+      "focus": "EV06",
+      "label": "ASSERTED",
+      "actor": "CONTACT"
+    },
+    {
+      "id": "D6-2",
+      "family": "DEV6",
+      "text": "Tôi đang xem cửa hàng ứng dụng.",
+      "focus": "EV06",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D6-3",
+      "family": "DEV6",
+      "text": "Có thể họ yêu cầu cài từ link khác, tôi không chắc.",
+      "focus": "EV06",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D6-4",
+      "family": "DEV6",
+      "text": "Bài hướng dẫn nêu ví dụ “Họ yêu cầu cài từ link khác.”",
+      "focus": "EV06",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D7-1",
+      "family": "DEV7",
+      "text": "Họ nhắn riêng hứa tặng thêm quà.",
+      "focus": "EV07",
+      "label": "ASSERTED",
+      "actor": "CONTACT"
+    },
+    {
+      "id": "D7-2",
+      "family": "DEV7",
+      "text": "Đó là quảng cáo trên trang.",
+      "focus": "EV07",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D7-3",
+      "family": "DEV7",
+      "text": "Có thể họ nhắn riêng hứa tặng thêm quà, tôi không chắc.",
+      "focus": "EV07",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D7-4",
+      "family": "DEV7",
+      "text": "Bài hướng dẫn nêu ví dụ “Họ nhắn riêng hứa tặng thêm quà.”",
+      "focus": "EV07",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D8-1",
+      "family": "DEV8",
+      "text": "Tôi đã chuyển tiền.",
+      "focus": "EV13",
+      "label": "ASSERTED",
+      "actor": "SELF"
+    },
+    {
+      "id": "D8-2",
+      "family": "DEV8",
+      "text": "Tôi chưa chuyển tiền.",
+      "focus": "EV13",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D8-3",
+      "family": "DEV8",
+      "text": "Có thể tôi đã chuyển tiền, tôi không chắc.",
+      "focus": "EV13",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D8-4",
+      "family": "DEV8",
+      "text": "Bài hướng dẫn nêu ví dụ “Tôi đã chuyển tiền.”",
+      "focus": "EV13",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D9-1",
+      "family": "DEV9",
+      "text": "Tôi đã gửi mã xác nhận cho họ.",
+      "focus": "EV14",
+      "label": "ASSERTED",
+      "actor": "SELF"
+    },
+    {
+      "id": "D9-2",
+      "family": "DEV9",
+      "text": "Tôi chỉ gửi mã đơn hàng.",
+      "focus": "EV14",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D9-3",
+      "family": "DEV9",
+      "text": "Có thể tôi đã gửi mã xác nhận cho họ, tôi không chắc.",
+      "focus": "EV14",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D9-4",
+      "family": "DEV9",
+      "text": "Bài hướng dẫn nêu ví dụ “Tôi đã gửi mã xác nhận cho họ.”",
+      "focus": "EV14",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D10-1",
+      "family": "DEV10",
+      "text": "Tôi đã cài ứng dụng.",
+      "focus": "EV15",
+      "label": "ASSERTED",
+      "actor": "SELF"
+    },
+    {
+      "id": "D10-2",
+      "family": "DEV10",
+      "text": "Tôi chỉ tải về.",
+      "focus": "EV15",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D10-3",
+      "family": "DEV10",
+      "text": "Có thể tôi đã cài ứng dụng, tôi không chắc.",
+      "focus": "EV15",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D10-4",
+      "family": "DEV10",
+      "text": "Bài hướng dẫn nêu ví dụ “Tôi đã cài ứng dụng.”",
+      "focus": "EV15",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D11-1",
+      "family": "DEV11",
+      "text": "Tôi đang chờ đơn.",
+      "focus": "EV17",
+      "label": "ASSERTED",
+      "actor": "SELF"
+    },
+    {
+      "id": "D11-2",
+      "family": "DEV11",
+      "text": "Tôi không có đơn.",
+      "focus": "EV17",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D11-3",
+      "family": "DEV11",
+      "text": "Có thể tôi đang chờ đơn, tôi không chắc.",
+      "focus": "EV17",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D11-4",
+      "family": "DEV11",
+      "text": "Bài hướng dẫn nêu ví dụ “Tôi đang chờ đơn.”",
+      "focus": "EV17",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    },
+    {
+      "id": "D12-1",
+      "family": "DEV12",
+      "text": "Họ đổi tài khoản nhận.",
+      "focus": "EV18",
+      "label": "ASSERTED",
+      "actor": "CONTACT"
+    },
+    {
+      "id": "D12-2",
+      "family": "DEV12",
+      "text": "Họ chỉ đổi tên hiển thị.",
+      "focus": "EV18",
+      "label": "OTHER_OR_NEGATED",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D12-3",
+      "family": "DEV12",
+      "text": "Có thể họ đổi tài khoản nhận, tôi không chắc.",
+      "focus": "EV18",
+      "label": "UNCERTAIN",
+      "actor": "UNRESOLVED"
+    },
+    {
+      "id": "D12-4",
+      "family": "DEV12",
+      "text": "Bài hướng dẫn nêu ví dụ “Họ đổi tài khoản nhận.”",
+      "focus": "EV18",
+      "label": "QUOTED",
+      "actor": "EXAMPLE"
+    }
+  ]
+}

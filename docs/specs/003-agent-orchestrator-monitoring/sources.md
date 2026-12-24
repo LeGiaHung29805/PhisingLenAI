@@ -47,3 +47,14 @@ Thư mục `specs/agent` của VetraDeepfake tại `5d769d0` và bản Vee v4 t�
 | Vee v4 `specs/agent/003-agent-rule-base/data-model.md` | Bảng luật có thứ tự, liên kết mã và bộ quyết định mẫu | Kiểm 256 tổ hợp của tám cờ riêng ENG02, giữ cảnh báo phụ |
 | Vee v4 `specs/agent/005-agent-knowledge-base/data-model.md` | Mệnh đề, thẻ, nguồn, điều kiện loại và bản phát hành | [Tám kho logic](03-knowledge-rag/stores.md), tách truy xuất hướng dẫn biên tập và thẻ theo mã |
 | Vee v4 `specs/agent/006-agent-response-templates/data-model.md` | Slot có kiểm soát, bí danh theo phiên, fallback cùng hành động | [Gói vi-1](04-llm-guardrails/inputs.md) chỉ chuyển mã, ưu tiên ghép cục bộ |
+
+## Đối chiếu bổ sung Vee v4 về ngữ cảnh và hội thoại
+
+Đọc tại `VetraDeepfake-vee-v4/specs/agent`, mốc `a6a22a4`. Các quy mô dưới đây thuộc bộ dự thảo được đọc. ENG02 dùng mã và ngữ nghĩa nghiệp vụ riêng.
+
+| Nguồn | Điều chỉnh cho ENG02 |
+|---|---|
+| `002-agent-data-foundation/data-model.md`, `samples/context.json` | Tách [năm kho sự kiện](03-knowledge-rag/context-retrieval.md) với DB lưu lời khai, revision, rút và quyền sử dụng |
+| `004-agent-question-bank/spec.md` và `data-model.md` | Bản nền Vetra có 18 câu và 88 lựa chọn, khác QB-C.2 có 94 lựa chọn. [QB-VI-2](02-agent-rules-risk/question-bank.md) thiết kế 18 ý và 84 lựa chọn riêng, tách FACT và CONTEXT |
+| `005-agent-knowledge-base/catalog.md` | Tham khảo điều kiện cần, điều kiện chặn và xử lý sau sự cố. Không chuyển lời khai thành thẻ đã duyệt |
+| `006-agent-response-templates/catalog.md` và `001-agent-orchestration/contracts/orchestration.md` | Tham khảo 29 mẫu, ưu tiên, trạng thái hội thoại, kiểm lại nguồn và hành vi sau timeout. [REPLY-VI-2](04-llm-guardrails/responses.md) có 42 mẫu với hai cách trình bày, [25 tình huống dự phòng](04-llm-guardrails/fallback.md) |

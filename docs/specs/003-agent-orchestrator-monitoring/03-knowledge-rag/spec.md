@@ -6,6 +6,8 @@
 
 [Thiết kế các kho và cache](stores.md) · [Danh mục hướng dẫn, thẻ và mẫu](catalog.md)
 
+[Năm kho sự kiện và truy xuất theo Vetra](context-retrieval.md) · [Ghi ngữ cảnh vào PostgreSQL](context-db.md) · [Ví dụ hai phiên](context-history.json)
+
 ## R1 · Ba miền dữ liệu
 
 | Miền | Nội dung | Được đi tiếp khi nào |

@@ -103,6 +103,114 @@ def check_modules(docs, weights):
     print(f"OK: 8 modules, {sum(map(len, cases))} fixture records, 256 flag sets, 11 winners.")
 
 
+def check_context(docs):
+    """Check draft references and replay the private event fixture, without a DB."""
+    agent = HERE / "02-agent-rules-risk"
+    kb = HERE / "03-knowledge-rag"
+    reply = HERE / "04-llm-guardrails"
+
+    def catalog(folder, filename, scope):
+        data = json.loads(read(folder / f"{filename}.json"))
+        check(data.get("scope", data.get("state")) == scope, filename)
+        if "kind" in data:
+            check(data["kind"] == filename and data["edition"] == "EVENT-VI-1", filename)
+        by_id = {row["id"]: row for row in data["items"]}
+        check(len(by_id) == len(data["items"]), f"duplicate ID in {filename}")
+        return by_id
+
+    questions = catalog(agent, "questions", "DRAFT")
+    check(set(questions) == {f"Q{i:02}" for i in range(1, 19)}, "question IDs")
+    check(len({q["key"] for q in questions.values()}) == 18, "duplicate key")
+    options = {}
+    mappings = set()
+    for qid, q in questions.items():
+        is_fact = int(qid[1:]) <= 7
+        check(q["kind"] == ("FACT" if is_fact else "CONTEXT"), qid)
+        if is_fact:
+            check(q["key"] == "CTX_R" + qid[1:], qid)
+        check(len(set(q["variants"])) == 2 and q["gate"] and q["why"], qid)
+        for wording in q["variants"]:
+            check(wording in docs[agent / "question-bank.md"], wording)
+        for opt in q["options"]:
+            code, write = opt["code"], opt["write"]
+            check(code not in options and code.startswith(qid + "_"), code)
+            options[code] = write
+            if code == qid + "_SKIP":
+                check(write is None, code)
+            else:
+                check(write == {"kind": q["kind"], "key": q["key"], "value": code[4:]}, code)
+                mappings.add((write["kind"], write["key"] + "=" + write["value"]))
+        check(all(qid + "_" + end in options for end in ("UNKNOWN", "SKIP")), qid)
+        if is_fact:
+            check({o["code"][4:] for o in q["options"]} == {"YES", "NO", "UNKNOWN", "SKIP"}, qid)
+    check(len(options) == 84, "option count")
+
+    events = catalog(kb, "events", "DRAFT_ONLY")
+    lexicon = catalog(kb, "lexicon", "DRAFT_ONLY")
+    patterns = catalog(kb, "patterns", "DRAFT_ONLY")
+    check(len(events) == len(lexicon) == len(patterns) == 12, "event catalogs")
+    for pattern in patterns.values():
+        lex = lexicon[pattern["lexicon"]]
+        event = events[pattern["event"]]
+        check(lex["event"] == event["id"] and event["mode"] == "CONFIRM_ONLY", event)
+        check(event["propose"][:3] == event["question"] and options[event["propose"]], event)
+        check(any(cue in pattern["positive"].lower() for cue in lex["cues"]), pattern)
+        check(any(cue in pattern["counter"].lower() for cue in lex["exclude"]), pattern)
+    classification = catalog(kb, "classification", "OFFLINE_ONLY")
+    evaluation = catalog(kb, "event-evaluation", "OFFLINE_ONLY")
+    check(len(classification) == 48 and len(evaluation) == 18, "offline counts")
+    for event in events:
+        check({r["label"] for r in classification.values() if r["focus"] == event} ==
+              {"ASSERTED", "UNCERTAIN", "OTHER_OR_NEGATED", "QUOTED"}, event)
+    for row in evaluation.values():
+        target = row["expected"]
+        check(set(row["input"]) == {"text", "origin"}, "label in input")
+        check(set(target["proposals"]) <= {e["propose"] for e in events.values()}, row)
+        check(target["auto_writes"] == target["provider_calls"] == 0, row)
+        check(not any(r["text"] == row["input"]["text"] for r in classification.values()), row)
+
+    history = catalog(kb, "context-history", "OFFLINE_ONLY")
+    sessions = {}
+    for row in history.values():
+        rev, heads = sessions.setdefault(row["session"], (0, {}))
+        check(row["revision"] == rev + 1, row)
+        prev = row["previous"]
+        if row["op"] == "RETRACT":
+            check(row["option"] is None and prev, row)
+            key = options[history[prev]["option"]]["key"]
+            value = None
+        else:
+            write = options[row["option"]]
+            key, value = write["key"], write["value"]
+            check(row["op"] == ("SET" if not prev else "REPLACE"), row)
+        check(heads.get(key, (None, None))[0] == prev, "wrong previous head")
+        heads[key] = (row["id"], value)
+        sessions[row["session"]] = (rev + 1, heads)
+        check({k: v for k, (_, v) in heads.items() if v is not None} == row["expected"], row)
+    check(len(sessions) == 2 and len(history) == 10, "context replay")
+
+    templates = catalog(reply, "templates", "DRAFT")
+    faults = catalog(reply, "fallback-cases", "OFFLINE_ONLY")
+    check(len(templates) == 42, "response catalog")
+    for t in templates.values():
+        if t["kind"] in {"FACT", "CONTEXT"}:
+            check((t["kind"], t["when"]) in mappings, t)
+        check(t["short"] != t["guided"] and t["short"] in docs[reply / "responses.md"], t)
+    check(set(faults) == {f"F{i:02}" for i in range(1, 26)}, "fallback ids")
+    for fid, row in faults.items():
+        expected = row["expected"]
+        check(f"| {fid} |" in docs[reply / "fallback.md"], fid)
+        check(expected["extra_sends"] == 0, fid)
+        if expected["status"]:
+            check(templates[expected["status"]]["kind"] in {"STATUS", "LIMIT"}, fid)
+        if expected["outcome"] == "DENY":
+            check(not expected["show_private"], fid)
+    cx = re.findall(r"^\| (CX\d\d) \|", docs[HERE / "08-acceptance/spec.md"], re.M)
+    check(cx == [f"CX{i:02}" for i in range(1, 13)], "context acceptance ids")
+    print("OK: 18 questions, 84 options, 12 event patterns, 48 development and 18 evaluation "
+          "examples, 10 revisions in 2 sessions, 42 templates, 25 fallback references, 12 CX IDs.")
+
+
 def main():
     docs = {p: read(p) for p in HERE.rglob("*.md")}
     links = 0
@@ -150,6 +258,7 @@ def main():
     deltas = (".12", ".10", ".18", "0", "0", ".15", ".10")
     check(weights == {f"CTX_R{i:02d}": Decimal(delta)
                       for i, delta in enumerate(deltas, 1)}, "question weights")
+    check_context(docs)
     check_modules(docs, weights)
     effective = {}
     for code, answer, new_event, expected in data["shadow"]["history"]:
@@ -194,7 +303,7 @@ def main():
     check(trace["lookup"] in schema["properties"]["lookup"]["enum"], "lookup")
     check(len(trace["llm_calls"]) <= schema["properties"]["llm_calls"]["maxItems"], "calls")
     print(f"OK: {len(docs)} Markdown files, {links} local links, {len(cases)} case IDs, "
-          "10 injection cases, 6 seed boundaries, 7 questions, example metrics "
+          "10 injection cases, 6 seed boundaries, 7 weighted CTX codes, example metrics "
           "and selected OpenAPI fields.")
 
 

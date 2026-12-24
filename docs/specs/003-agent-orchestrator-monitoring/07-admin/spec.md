@@ -94,3 +94,11 @@ Editor nhận một nhóm, gắn nguồn, ý được phép nói, ý buộc gi�
 Mỗi bản ghi có thời điểm UTC, actor nội bộ theo quyền, vai, hành động, mã tài nguyên đã che, môi trường, mục đích, mã phiếu, lý do theo danh mục, kết quả ALLOW/DENY/ERROR, phiên bản trước/sau nếu đổi và tham chiếu trace. Hành động thay đổi ghi audit cùng giao dịch. Khi bị từ chối ghi riêng ngoài giao dịch thất bại. Nếu không ghi được, chặn đọc chi tiết, tải, xuất hoặc thay đổi đặc quyền. Lỗi dashboard không chặn người dùng nhận kết quả đã lưu hợp lệ.
 
 Chỉ xuất JSON tổng hợp với thời điểm, bộ lọc, đơn vị, độ phủ và số liệu theo nhóm. Ẩn ô dưới 5 chủ và ô bù có thể suy ngược. Không đủ dữ liệu xác minh ngưỡng thì chặn xuất. Loại mọi ID phiên, người, trace, chuỗi tự do và dữ liệu nguồn. Đề xuất hạn tải 15 phút, một lần tải, kiểm quyền và ghi audit trước khi trả, thu hồi ngay khi mất quyền. Ghi hash báo cáo và số dòng để đối soát. Tệp tạm bị hủy khi hết hạn hoặc tải xong.
+
+## A6 · Bàn duyệt kho câu hỏi và phản hồi
+
+KB_EDITOR có ba tab Sự kiện, Câu hỏi và Lời đáp. Mỗi bản nháp có mã, edition, ngôn ngữ, chủ đề, điều kiện được dùng và bị chặn, nguồn, diff với bản trước, người soạn và ngày rà. Tab Sự kiện cho thử câu giả cùng phản ví dụ, không cho mở chat người dùng. Tab Câu hỏi hiển thị hai cách hỏi, lý do, mã từng nút và bản xem trước tác động lên fact, context, lượt còn lại và P2. Tab Lời đáp xem trước SHORT/GUIDED, trạng thái chưa làm, đã làm và lỗi nguồn. Chỉ dùng fixture được phép.
+
+KB_REVIEWER kiểm từng mapping và ý nghĩa hai cách hỏi, ca ngược, mệnh đề bắt buộc, ngôn ngữ và quyền. RELEASER chỉ được công bố cùng gói tương thích sau khi kiểm liên kết và có bằng chứng D01–D08 liên quan. Nếu từ điển đổi nghĩa hoặc xóa lựa chọn đã dùng, phải tạo edition mới. Màn thu hồi hiển thị số câu, guide, thẻ và mẫu phụ thuộc sẽ mất hiệu lực, rồi yêu cầu lý do và xác nhận version. Không cho chỉnh trực tiếp nội dung PUBLISHED. AUDITOR chỉ xem lịch sử thay đổi đã che.
+
+Hàng chờ đóng góp hiển thị thống kê đã đạt điều kiện riêng tư, không mở từng câu, không có liên kết đến người góp. Dữ liệu thử phải phân biệt DRAFT_ONLY với OFFLINE_ONLY. Từ chối thao tác đưa classification hoặc event-evaluation vào chỉ mục ngay cả khi người dùng có vai phát hành.

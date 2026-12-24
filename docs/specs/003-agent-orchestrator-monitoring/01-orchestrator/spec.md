@@ -4,6 +4,8 @@
 
 [Phạm vi 003](../spec.md) · [Thiết kế 08](../../v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx) · [Giao dịch và TTL của 002](../../002-hax-postgresql-handover/HANDOVER.md)
 
+[Giao dịch bổ sung, sửa và rút ngữ cảnh](../03-knowledge-rag/context-db.md)
+
 ## O1 · Ranh giới quyết định
 
 ORC-01 bên ngoài chỉ truyền đầu vào và tùy chọn. Orchestrator ENG02 gắn chủ thể, thời hạn, phiên bản, quyền gọi và thứ tự ghi. Dịch vụ đánh giá chịu trách nhiệm P1. Bộ xác minh quyết định câu hỏi và dữ kiện. Agent chỉ dùng dữ liệu được cấp để giúp chọn bước kế tiếp. Màn hình, công cụ tìm kiếm và mô hình sinh đều không được gán điểm, sửa phiên bản hoặc tự xác nhận thay người dùng.
@@ -74,15 +76,21 @@ Dấu nhạy cảm là mã đã duyệt có E-ID hợp lệ về yêu cầu đă
 | answer | Chủ đúng, replay trước so revision, ACTIVE, giờ hiện tại trước hạn, đúng câu chờ, đúng một trong answer hoặc skip | YES/NO/UNKNOWN sau xác nhận tạo revision và turn_id, đóng câu chờ, tính lại dữ kiện. Chọn tiếp hoặc dừng trong cùng lần ghi |
 | edit | ACTIVE, replaces_turn_id là bản hiệu lực của cùng câu, đúng revision | Thêm bản thay thế, bỏ phụ thuộc cũ, tính lại. Giữ câu đang chờ nếu còn phù hợp, nếu mất hiệu lực thì hủy, không hoàn số đã phát |
 | finish | Đủ theo [luật câu hỏi](../02-agent-rules-risk/spec.md), hết ý hoặc hết lượt | COMPLETED, không còn câu chờ. Chỉ xét EXPLAIN nếu thực sự đủ |
-| skip, dừng, lỗi không phục hồi | Bỏ qua câu đang chờ hoặc chủ động dừng phiên | EARLY_STOPPED, giữ xác nhận trước đó, không sinh fact cho câu bỏ qua |
+| skip v4.1, dừng, lỗi không phục hồi | Bỏ qua câu đang chờ hoặc chủ động dừng phiên | EARLY_STOPPED, giữ xác nhận trước đó, không sinh fact cho câu bỏ qua |
 | timeout | Giờ máy chủ ≥ expires_at trước khi nhận ghi mới | EXPIRED, không gọi ngoài, trả mẫu với giới hạn |
 | resume | Kiểm quyền, TTL, xóa, revision và nguồn | Chỉ đọc, không phát câu mới, không chấm lại, không mở phiên đã đóng |
 | delete | Khóa cùng tài nguyên với ghi và trả lời muộn | Xóa nội dung, ghi dấu xóa, chặn khôi phục từ cache. Giữ quyền đã tiêu và audit tối thiểu |
 
 **Quy ước đếm cần duyệt.** Tài liệu 08 tính câu xác nhận, 002 giới hạn cả câu đã phát. 003 giữ hai số riêng. `issued_count` đếm ý mới đã cấp một lần, `confirmed_count` đếm ý đã xác nhận kể cả UNKNOWN. `remaining_turns = limit − issued_count` là số câu **mới** còn được cấp. Câu đang chờ vẫn trả lời được khi số này bằng 0. Không tự đóng trước khi xử lý câu cuối. Giới hạn cả hai số theo route. Sửa không tăng hai số. Cần lưu câu chờ và lịch sử phát bền vững, xem [chênh lệch hợp đồng](../07-admin/spec.md).
 
-Mỗi thao tác thay đổi hợp lệ tăng `session_version` đúng một lần, kể cả khi phát câu kế trong cùng giao dịch. Hai tab khác khóa cùng revision chỉ một bên thắng, bên còn lại 409 đọc lại. Cùng khóa và nội dung đã commit trả cùng biên nhận, không đưa lời khuyên lỗi thời vào UI. Sau xóa phiên giữ dấu chặn start riêng theo assessment. Sau xóa cả lượt không trả nội dung dù còn khóa cũ. Không biến tombstone thành trạng thái phiên mới.
+Mỗi thao tác thay đổi dữ kiện hoặc trạng thái phiên hợp lệ tăng `session_version` đúng một lần, kể cả khi phát câu kế trong cùng giao dịch. Hai tab khác khóa cùng revision chỉ một bên thắng, bên còn lại 409 đọc lại. Cùng khóa và nội dung đã commit trả cùng biên nhận, không đưa lời khuyên lỗi thời vào UI. Sau xóa phiên giữ dấu chặn start riêng theo assessment. Sau xóa cả lượt không trả nội dung dù còn khóa cũ. Không biến tombstone thành trạng thái phiên mới.
 
 ## O5 · Chốt và nhận kết quả muộn
 
 Chốt revision trước khi tìm mẫu cuối. Chụp `(owner, assessment, session, revision, release, epoch, policy, purpose)` cho tác vụ. So lại ngay trước khi gửi và trước khi lưu hoặc trả. Nếu mất quyền thì không trả dữ liệu. Nếu nguồn đổi hiệu lực hoặc kết quả muộn, loại kết quả và chỉ trả mẫu độc lập cho chủ còn quyền. Không để tác vụ cũ ghi đè bản mới. Mọi đường chốt đều dùng [cùng ngân sách](../04-llm-guardrails/spec.md).
+
+## O6 · Lệnh bổ sung khi đã ghim QB-VI-2
+
+Chỉ ACTIVE được bổ sung, sửa hay rút trong cùng phiên. Tách chọn câu Agent phát khỏi tự khai chủ động. Với issue đang chờ, CHOOSE ghi một option theo câu. SKIP của QB-VI-2 chỉ đóng ý đó, giữ lượt đã phát, không tạo fact. Lệnh end mới dừng toàn phiên. Với xác nhận đề xuất, kiểm revision và đúng chủ. Mỗi lệnh thành công tăng revision một lần. Giữ lệnh xóa cho cả phiên đóng.
+
+Đếm issued theo issue, confirmed theo số ý đã phát từng được xác nhận, effective_facts theo head đang hiệu lực. Bổ sung chủ động chỉ tác động effective_facts hoặc context, trừ khi trả đúng câu đang chờ. Rút không hoàn lượt. Nếu đủ căn cứ sau bổ sung thì chốt ngay, bỏ đề xuất còn lại. Thời hạn và giới hạn câu vẫn như O4. Không lập lại assessment để xử lý một bổ sung đang hợp lệ.

@@ -1,0 +1,115 @@
+{
+  "edition": "EVENT-VI-1",
+  "scope": "DRAFT_ONLY",
+  "kind": "patterns",
+  "items": [
+    {
+      "id": "PAT01",
+      "event": "EV01",
+      "lexicon": "LEX01",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Họ giục tôi làm ngay.",
+      "counter": "Thời hạn trên trang ghi hôm nay."
+    },
+    {
+      "id": "PAT02",
+      "event": "EV02",
+      "lexicon": "LEX02",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Một người lạ nhắn cho tôi.",
+      "counter": "Bài báo kể về người lạ trong ví dụ."
+    },
+    {
+      "id": "PAT03",
+      "event": "EV03",
+      "lexicon": "LEX03",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Họ nhắn xin mã xác nhận.",
+      "counter": "Họ hỏi mã đơn hàng."
+    },
+    {
+      "id": "PAT04",
+      "event": "EV04",
+      "lexicon": "LEX04",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Bên nhắn tự xưng đại diện hãng.",
+      "counter": "Tôi chỉ thấy logo trên trang."
+    },
+    {
+      "id": "PAT05",
+      "event": "EV05",
+      "lexicon": "LEX05",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Tôi tự gọi tổng đài để đối chiếu.",
+      "counter": "Tôi chỉ hỏi lại người gửi."
+    },
+    {
+      "id": "PAT06",
+      "event": "EV06",
+      "lexicon": "LEX06",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Họ yêu cầu cài từ link khác.",
+      "counter": "Tôi đang xem cửa hàng ứng dụng."
+    },
+    {
+      "id": "PAT07",
+      "event": "EV07",
+      "lexicon": "LEX07",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Họ nhắn riêng hứa tặng thêm quà.",
+      "counter": "Đó là quảng cáo trên trang."
+    },
+    {
+      "id": "PAT13",
+      "event": "EV13",
+      "lexicon": "LEX13",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Tôi đã chuyển tiền.",
+      "counter": "Tôi chưa chuyển tiền."
+    },
+    {
+      "id": "PAT14",
+      "event": "EV14",
+      "lexicon": "LEX14",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Tôi đã gửi mã xác nhận cho họ.",
+      "counter": "Tôi chỉ gửi mã đơn hàng."
+    },
+    {
+      "id": "PAT15",
+      "event": "EV15",
+      "lexicon": "LEX15",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Tôi đã cài ứng dụng.",
+      "counter": "Tôi chỉ tải về."
+    },
+    {
+      "id": "PAT17",
+      "event": "EV17",
+      "lexicon": "LEX17",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Tôi đang chờ đơn.",
+      "counter": "Tôi không có đơn."
+    },
+    {
+      "id": "PAT18",
+      "event": "EV18",
+      "lexicon": "LEX18",
+      "unit": "CLAUSE",
+      "match": "WHOLE_PHRASE",
+      "positive": "Họ đổi tài khoản nhận.",
+      "counter": "Họ chỉ đổi tên hiển thị."
+    }
+  ]
+}

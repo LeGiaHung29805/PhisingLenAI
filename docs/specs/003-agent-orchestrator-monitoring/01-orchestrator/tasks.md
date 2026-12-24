@@ -22,3 +22,7 @@
 | O-08 | Ghi đúng lúc hết hạn 24 giờ, mở lại phiên đóng, start sau xóa ngữ cảnh | EXPIRED ở biên, không phát thêm, không khôi phục nội dung hay lượt gửi |
 
 Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+- [ ] **CX1** Hai tab khác khóa sửa cùng head chỉ một bên thắng. SKIP của QB-VI-2 không kết thúc phiên, skip v4.1 giữ hành vi cũ.

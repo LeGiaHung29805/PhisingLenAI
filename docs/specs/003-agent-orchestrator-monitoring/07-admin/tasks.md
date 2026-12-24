@@ -19,3 +19,7 @@
 | A-04 | 20 ca điều tra gồm 5 lỗi trước P1, 5 lỗi nguồn, 5 lỗi LLM, 5 lỗi phiên | Đo U04 từ khi nhận mã đến chọn bước lỗi và phiên bản. Với ca chưa ghim, đáp án là chưa có phiên bản |
 
 Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+- [ ] **CX7** Thử đổi nghĩa một lựa chọn sau duyệt. Kiểm cấm phát hành tập đánh giá, không cho mở lời khai từ bảng tổng hợp.

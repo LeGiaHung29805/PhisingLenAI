@@ -10,6 +10,15 @@ Mở đúng thư mục theo bảng. Bắt đầu bằng `spec.md` để chốt h
 
 Nếu đang thiết kế cách ra quyết định, bắt đầu ở [đầu vào Agent](02-agent-rules-risk/agent-input.md), [Rule Base](02-agent-rules-risk/rule-base.md) và [Risk Score](02-agent-rules-risk/risk-score.md). Nếu đang tối ưu chi phí, đọc [kho dùng lại](03-knowledge-rag/stores.md), [đầu vào được phép](04-llm-guardrails/inputs.md) và [hạn mức](04-llm-guardrails/budget.md). Đường mặc định chạy tại chỗ. Một lần gửi là trần, không phải số lượt bắt buộc.
 
+**Đọc theo luồng người dùng bổ sung ngữ cảnh**
+
+1. [Năm kho sự kiện tương ứng Vetra](03-knowledge-rag/context-retrieval.md) nhận diện ý có thể xác nhận. [Question Bank](02-agent-rules-risk/question-bank.md) cung cấp cách hỏi và mã ghi.
+2. [Hợp đồng PostgreSQL](03-knowledge-rag/context-db.md) lưu lựa chọn theo phiên, sửa, rút, xóa và tổng hợp khi được phép.
+3. [Gói căn cứ](04-llm-guardrails/grounding.md) cho thấy dữ liệu nào Agent đọc, dữ liệu nào LLM được nhận và tại sao nhiều ca không gửi gì.
+4. [Kho câu trả lời](04-llm-guardrails/responses.md) và [ma trận fallback](04-llm-guardrails/fallback.md) quy định hiển thị khi dữ liệu thay đổi, lỗi hoặc thiếu nguồn.
+
+QB-VI-2 và REPLY-VI-2 là đề xuất bổ sung cho phiên mới. Phiên v4.1 vẫn dùng hợp đồng cũ. Chỉ thay cách hiểu trường skip và quy tắc ghi thêm ngữ cảnh khi đã ghim hợp đồng mới, không đổi P1, trần câu, quyền gửi hoặc quy tắc đóng phiên.
+
 | Tài liệu đọc cùng | Câu hỏi cần trả lời |
 |---|---|
 | [01 · Orchestrator](01-orchestrator/spec.md) | Ai quyết định, phiên nào được ghi, điều gì xảy ra khi có tranh chấp hoặc mất kết nối? |

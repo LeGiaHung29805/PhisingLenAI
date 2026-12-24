@@ -13,3 +13,7 @@
 Chạy theo bảng 33 ID trong [spec](spec.md). Kết quả kiểm tĩnh không được đổi trạng thái các ca tích hợp.
 
 Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+- [ ] **CX8** Không sử dụng kết quả validate_spec.py để đánh dấu PASS cho runtime.

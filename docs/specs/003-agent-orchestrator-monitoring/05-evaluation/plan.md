@@ -25,3 +25,7 @@ Bắt đầu trong [eval/agents](../../../../eval/agents/). Các đường dẫn
 Dùng [cases.json](cases.json) làm các lát đầu vào độc lập. Mỗi ca chỉ nêu các trường liên quan, điều kiện khác giả định hợp lệ, không dùng trực tiếp làm request thật. Bắt đầu với kiểm thử thất bại tại `tests/unit/test_agent_eval.py` hoặc tệp kiểm thử theo lớp đã nêu trên. Giả lập đầu vào ngoài phạm vi module. Đối chiếu từng trường expected và xác nhận không có tác dụng phụ bị cấm.
 
 Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` từ gốc để kiểm tài liệu. Khi có mã, chạy `uv run --locked --group ml pytest` và lưu tên ca, kết quả, lý do lỗi, revision đã thử. Ca nghiệm thu liên quan gồm E-01, E-02. Đánh dấu công việc xong sau khi có bằng chứng thực thi.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+Vị trí đề xuất `eval/agents/context.py`. Tách labels khỏi dữ liệu đưa cho Agent. Gắn D01–D08 vào phiếu đo với tử số, mẫu số và độ phủ.

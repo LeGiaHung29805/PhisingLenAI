@@ -16,3 +16,7 @@
 | E-02 | Bỏ toàn bộ lớp dương một lát, sau đó đưa một lỗi lộ mã giả vào bản có điểm cao | Lần đầu NA và HOLD, lần sau BLOCK. Không gộp lát để che thiếu mẫu |
 
 Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+- [ ] **CX5** Đánh giá riêng câu phủ định, thông tin do người dùng bổ sung, trộn hai chủ và đổi cách nói. Không dùng fixture công khai để nghiệm thu chất lượng thực.

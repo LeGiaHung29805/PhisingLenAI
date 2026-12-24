@@ -20,3 +20,7 @@
 | R-05 | Cắt dịch vụ tra cứu, lỗi hash, Y rỗng, không có ứng viên hợp lệ | Hai lỗi đầu là ERROR, hai ca cuối MISS nếu tra thành công. Không dùng lỗi để mở LLM |
 
 Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
+
+## Bổ sung cho ngữ cảnh và hội thoại
+
+- [ ] **CX3** Chặn nạp OFFLINE_ONLY. Kiểm quyền từng head, rollback khi hỏng outbox, xóa cache khi rút và không tăng support khi lặp.
