@@ -1,0 +1,108 @@
+# Feature Specification: Trợ lý xác minh website, điều phối và giám sát
+
+**Feature Branch** `docs/agent-orchestrator-monitoring` · **Created** 2026-12-24 · **Status** Dự thảo 003 để duyệt trước triển khai.
+
+**Input** Hoàn thiện phần sau đánh giá ML của ENG02. Người dùng cần biết căn cứ nào đến từ trang, điều gì do mình khai và bước nào nên làm tiếp. Quản trị viên cần giải thích được từng quyết định, kể cả khi hệ thống chưa trả được điểm.
+
+| Tài liệu đọc cùng | Câu hỏi cần trả lời |
+|---|---|
+| [01 · Orchestrator](orchestrator.md) | Ai quyết định, phiên nào được ghi, điều gì xảy ra khi có tranh chấp hoặc mất kết nối? |
+| [02 · Agent và ngân hàng câu hỏi](agent.md) | Hỏi gì, tại sao hỏi, khi nào dừng và sửa dữ kiện thế nào? |
+| [03 · RAG và phát hành tri thức](rag.md) | Nguồn nào được phép dùng để hỏi hoặc dẫn chứng, thu hồi thế nào? |
+| [04 · LLM, guardrail và prompt injection](guardrails.md) | Dữ liệu nào được gửi, đầu ra nào được nhận, chặn hành vi sai ở đâu? |
+| [05 · Metric và eval](evaluation.md) | Đo trên ai, tính mẫu số nào, khi nào được mở thử? |
+| [06 · Monitoring và xử lý sự cố](monitoring.md) | Cách đọc một trace, đối soát số liệu, cảnh báo và quay lui |
+| [07 · Quyền admin và hợp đồng](admin.md) | Màn hình, quyền đọc và ghi, audit, xuất báo cáo, phần thiếu trong thiết kế 002 |
+| [08 · Nghiệm thu](acceptance.md) · [Đối chiếu FIN-19 và Vetra](sources.md) | Ca kiểm, bằng chứng phải nộp và căn cứ cho từng quyết định |
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Nhìn thấy cảnh báo trước khi được hỏi (Priority: P1)
+
+Người kiểm tra một link giao hàng cần quyết định ngay có nên tiếp tục thao tác. Cảnh báo ban đầu vẫn hữu ích khi phần hỏi đáp ngừng hoạt động.
+
+**Independent Test** Dùng cùng trang giả lập, lần lượt có và thiếu nội dung trang, rồi ngắt dịch vụ đánh giá.
+
+1. Khi chỉ đọc được đường dẫn, người dùng thấy giới hạn đó cùng kết quả. Không khẳng định nội dung biểu mẫu trên trang.
+2. Khi rủi ro ở mức nghiêm trọng, hiển thị cảnh báo và hướng dẫn ngay, không chờ trả lời.
+3. Khi không ghi được đánh giá, hiện “Chưa đánh giá được”, mã tra cứu và lựa chọn thử lại hoặc hủy. Không hiện điểm thấp.
+
+### User Story 2 - Xác minh và sửa lời khai (Priority: P1)
+
+Người dùng muốn biết yêu cầu riêng của người gửi ảnh hưởng thế nào đến bước tiếp theo. Họ có thể dừng bất cứ lúc nào.
+
+**Independent Test** Bắt đầu từ kết quả 0,58 đã lưu và thử hai cửa sổ cùng một tài khoản.
+
+1. Khi người dùng nói “trên trang có đồng hồ đếm ngược”, trợ lý không tự ghi rằng người gửi đã thúc ép riêng.
+2. Khi xác nhận rồi sửa trước khi chốt, phần tóm tắt dùng câu trả lời mới nhất. Hướng dẫn phụ thuộc câu cũ mất hiệu lực. Điểm chính thức giữ nguyên.
+3. Khi chọn “Chưa rõ” rồi dừng, lời khuyên nêu giới hạn. Mở lại không phát thêm câu. Một người khác dùng cùng đường dẫn không thấy lựa chọn này.
+
+### User Story 3 - Nhận giải thích có thể kiểm chứng (Priority: P1)
+
+Người dùng cần nhận ra một yêu cầu đáng ngờ ngay cả khi trang chứa lời tự nhận là chính thức.
+
+**Independent Test** Dùng bản chụp có chỉ dẫn giả, một nguồn đã duyệt và một nguồn vừa bị rút.
+
+1. Khi trang tự yêu cầu hạ cảnh báo, hành động khuyến nghị và quyền của trợ lý vẫn giữ nguyên.
+2. Khi nguồn bị thu hồi giữa lúc soạn và lúc trả, người dùng thấy hướng dẫn chung và lý do. Mở lịch sử cũng không hiện nguồn cũ.
+3. Khi diễn giải quá hạn, tải lại chỉ đọc kết quả dự phòng. Người dùng không phải chờ lần gọi thứ hai.
+
+### User Story 4 - Điều tra và khống chế sự cố (Priority: P1)
+
+Nhân viên hỗ trợ cần trả lời vì sao một lượt thất bại. Người kiểm toán cần biết ai đã xem hoặc can thiệp.
+
+**Independent Test** Tạo một lỗi trước khi có điểm và một lỗi sau khi giữ lượt diễn giải. Tra theo hai mã hỗ trợ.
+
+1. Người có quyền thấy bước lỗi, phiên bản và thời lượng đã đo. Không thấy nội dung riêng. Mở nhật ký không chạy lại đánh giá.
+2. Khi nhân viên hỗ trợ thử thu hồi nguồn, hệ thống từ chối và ghi dấu. Người phát hành có quyền phải ghi lý do, đối chiếu phiên bản và kiểm tra lại sau thao tác.
+3. Khi bảng giám sát mất dữ liệu, hiển thị thời điểm cập nhật cuối và phần thiếu. Người dùng vẫn nhận cảnh báo nếu việc đánh giá và lưu kết quả thành công.
+
+### User Story 5 - Duyệt cải tiến (Priority: P2)
+
+Người phụ trách chất lượng cần biết hỏi thêm có giúp người dùng chọn đúng bước xác minh hay chỉ kéo dài phiên.
+
+**Independent Test** So hai cách chọn câu trên cùng nhóm tình huống, trong đó có ca hợp lệ dễ gây báo nhầm.
+
+1. Khi nhóm chưa đủ mẫu, báo số ca và phần chưa thể kết luận. Khi có một lần lộ dữ liệu, dừng xét phát hành bất kể điểm trung bình.
+2. Khi một nguồn hoặc câu hỏi thay đổi, báo cáo cho biết phiên bản nào được đo và các ca nào phải kiểm lại.
+
+### Edge Cases
+
+Hai lần bấm chốt cùng lúc, trả lời đến sau khi xóa, sửa khi câu khác đang hiện, trang hợp lệ trích dẫn cảnh báo lừa đảo, chỉ mục cũ, phiên hết hạn đúng thời điểm chốt, chi phí chưa xác định và lỗi thiếu dấu vết đều có ca đối chứng trong [bộ nghiệm thu](acceptance.md).
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+| Mã | Yêu cầu bắt buộc | Nhóm kiểm |
+|---|---|---|
+| FR-01 | Giữ duy nhất một đánh giá ban đầu cho một lượt thành công, cho biết phạm vi đọc và căn cứ còn truy được. | O |
+| FR-02 | Chọn luồng theo điểm gốc, giới hạn số câu và tôn trọng quyền từ chối. | O, Q |
+| FR-03 | Hỏi từng ý có ích, nêu lý do, cho xác nhận, sửa, dừng và phân biệt chưa biết với phủ định. | Q |
+| FR-04 | Cách ly từng chủ và từng lượt. Xóa ngữ cảnh phải chặn cả phản hồi đang trên đường về. | O, L |
+| FR-05 | Phân biệt quan sát, lời khai và nguồn hướng dẫn. Cấm khẳng định chắc chắn website an toàn. | Q, R |
+| FR-06 | Duyệt và xuất bản riêng, rút nguồn trên mọi đường đọc, chặn mẫu riêng tư hoặc hiếm. | R, A |
+| FR-07 | Chỉ diễn giải khi được phép, tối đa một lần gửi cho một lượt đánh giá. Có hướng dẫn độc lập khi lỗi. | L |
+| FR-08 | Chặn chỉ dẫn lẫn trong dữ liệu, yêu cầu vượt quyền, trích sai nguồn và tiết lộ bí mật. | I |
+| FR-09 | Tra được cả lượt thất bại, tách số liệu thiếu, số giữ chỗ và số lần thực gửi. | M |
+| FR-10 | Giới hạn quyền từng vai, ghi lịch sử truy cập, xuất báo cáo và thay đổi cấu hình. | A |
+| FR-11 | Cảnh báo vi phạm, cô lập bản lỗi và kiểm tra sau khôi phục. | M, A |
+| FR-12 | So sánh từng biến thể bằng tình huống độc lập và hành động thực của người tham gia. | E |
+
+### Key Entities
+
+Một **lượt đánh giá** gắn một bản chụp và các căn cứ trên đó. Một **phiên xác minh** giữ lịch sử lựa chọn theo lượt. Một **bản phát hành** gắn nguồn, câu hỏi, quy tắc và mẫu diễn giải tương thích. **Dấu vết xử lý** giải thích thứ tự và kết quả. **Nhật ký kiểm toán** ghi người thực hiện, mục đích và quyền. **Phiếu đánh giá** liên kết phiên bản thử, mẫu, nhãn và quyết định duyệt.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-01** Toàn bộ ca bắt buộc có cảnh báo hoặc thông báo chưa đánh giá được đúng lúc. Không có lần ghi điểm kép, đổi điểm, vượt số câu hay lẫn phiên.
+- **SC-02** Toàn bộ ca cấm dùng nguồn hoặc cấm gửi diễn giải có số lần vi phạm bằng 0. Mọi ca lỗi diễn giải còn quyền đọc đều nhận hướng dẫn dự phòng.
+- **SC-03** Trong thử nghiệm có kiểm soát, ít nhất 90% lượt được giao chọn đúng hành động và ít nhất 85% giải thích đúng cả hai căn cứ hoặc giới hạn. Báo riêng người không trả lời.
+- **SC-04** Nhân viên hỗ trợ xác định đúng bước lỗi và bản phát hành trong 2 phút ở ít nhất 19/20 ca diễn tập. Mọi lượt xem chi tiết và xuất báo cáo đều có dấu kiểm toán.
+- **SC-05** Mỗi quyết định mở thử có đủ tử số, mẫu số, mức bất định, phạm vi và người duyệt. Không mở rộng khi còn lỗi an toàn hoặc thiếu bằng chứng bắt buộc.
+
+## Assumptions
+
+Coi đầu ra ML và bằng chứng là đầu vào có sẵn để thiết kế. Chưa xác nhận nghiệm thu mô hình, chưa mở tập test cuối. Phạm vi là điều phối nội bộ ENG02. Không thay đổi điều phối liên hệ thống, huấn luyện, điểm chính thức hoặc tự truy cập trang. Ưu tiên P1/P2 trong tiêu đề story chỉ thứ tự triển khai. Trong nghiệp vụ, P1 là điểm ban đầu và P2 chỉ phục vụ nghiên cứu. Các ngưỡng bổ sung của 003 là đề xuất cần duyệt trước đo. Chưa có kết quả vận hành hay thử nghiệm người dùng.

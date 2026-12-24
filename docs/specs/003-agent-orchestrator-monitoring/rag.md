@@ -1,0 +1,59 @@
+# 03 · RAG và vòng đời tri thức
+
+[Phạm vi 003](spec.md) · [Ngân hàng câu hỏi](agent.md) · [Đánh giá truy xuất](evaluation.md)
+
+## R1 · Ba miền dữ liệu
+
+| Miền | Nội dung | Được đi tiếp khi nào |
+|---|---|---|
+| Phiên riêng | Câu đã xác nhận, mã tự khai, revision và tham chiếu bằng chứng | Chỉ chủ phiên. Không đưa vào chỉ mục dùng chung |
+| Hàng chờ | Nguồn được phép, thẻ soạn tay, nhóm mã góp tự nguyện, phản hồi đã rà | Người duyệt xem bản đã lọc. Không truy xuất online |
+| Bản phát hành | Hướng dẫn, thẻ, câu hỏi, điều kiện loại trừ, nguồn, chỉ mục, mẫu và dấu vân tay | Chỉ PUBLISHED, đúng phạm vi, còn quyền và còn hạn tại thời điểm sử dụng |
+
+Truy xuất chính dùng mã có cấu trúc. Đơn vị nhỏ nhất là một hướng dẫn có thể kiểm chứng độc lập. Giữ điều kiện áp dụng, ngoại lệ và câu hướng dẫn trong cùng mục. Không cắt rời phủ định. Với tài liệu dài, chia theo mục có tiêu đề, giữ vị trí đoạn và hash bản nguồn. Trùng nội dung cùng quyền thì dùng một mục chuẩn kèm danh sách nguồn. Nguồn mâu thuẫn phải chuyển duyệt, không tự chọn bản mới hơn.
+
+## R2 · Nhập, duyệt và phát hành
+
+1. KB_EDITOR đăng ký nguồn với đơn vị chủ quản, mục đích, phạm vi sử dụng, ngôn ngữ, quyền gửi ra ngoài, hạn và lịch rà. Nguồn chưa rõ quyền bị cách ly. Chỉ nhận bản sao tĩnh từ danh sách cho phép. Không tự lấy URL mà người dùng vừa kiểm tra làm nguồn KB.
+2. Job ngoài luồng người dùng kiểm loại, dung lượng, chuyển hướng, mã hóa, nội dung ẩn, chỉ dẫn lẫn trong dữ liệu và thông tin nhận diện. Tệp nghi vấn dừng ở hàng cách ly. Lưu mã lý do và dấu vân tay, không in nội dung vào log. Job trùng hash không nhân bản. Lỗi tạm thời thử lại tối đa hai lần, cách 1 và 5 phút, sau đó chuyển trực vận hành.
+3. Mỗi mục có `guide_id, release_id, source_id, source_hash, locator, language, scope, required_codes, excluded_codes, approved_claims, action_ids, expires_at`. Thêm ít nhất một ca phải khớp và một phản ví dụ. Kiểm điều kiện mâu thuẫn, mã lạ, biến mẫu thiếu, nhiều nghĩa cho một mã, câu không tới được và nguồn hết hạn.
+4. KB_REVIEWER khác tác giả đối chiếu nguồn, quyền, khử nhận diện, ví dụ đúng/sai và khác biệt với bản trước. DRAFT → APPROVED đúng hash. Trả lại bản hướng dẫn về DRAFT kèm lý do, thẻ bị từ chối là REJECTED. Sửa nội dung sau duyệt tạo bản nháp phải duyệt lại.
+5. RELEASER kiểm lần cuối hash và phiên bản hiện hành. Dựng chỉ mục tách biệt, chạy ca đối chứng, kiểm đầy đủ liên kết rồi mới đổi đồng thời con trỏ KB, Question Bank, thẻ, mẫu và chỉ mục. Lỗi giữ nguyên bản cũ. Hai lần đổi đồng thời chỉ một lần thắng. Lưu manifest và kết quả đánh giá.
+6. Phiên mới dùng bản mới, phiên cũ giữ bản ghim trừ khi mất hiệu lực. Quyết định thu hồi có ưu tiên cao hơn ghim, cache và rollback.
+
+### Mẫu từ người dùng
+
+Chỉ nhận khi `contribute_context=true` tại lúc hoàn tất và lúc tổng hợp, có nhóm rõ, ít nhất một YES đã xác nhận và hướng dẫn độc lập tương ứng. Tách khỏi quyền ghi nhớ trình bày. Chuẩn hóa mã YES duy nhất, sắp xếp, gộp theo `scope + codes + guide_release + guide_id`. Đề xuất đếm tối đa một lần mỗi chủ trong một kỳ 30 ngày cho cùng chữ ký. Dùng sổ chống lặp riêng hạn ngắn, không đặt mã người hay phiên vào thẻ. Chặn phát hành nếu chưa xác minh được ít nhất năm chủ khác nhau hoặc tổ hợp vẫn hiếm/dễ nhận diện. Mốc 5 trong SQL chỉ là sàn kỹ thuật.
+
+Rút đồng ý chặn đóng góp tương lai và loại phần đang chờ còn liên kết được. Với mẫu đã tổng hợp không thể truy ngược, giải thích giới hạn và cho yêu cầu rà soát. Không tự phát hành, không sao chép chat, địa chỉ, nội dung trang, tên tổ chức cụ thể hoặc lựa chọn của một người sang phiên khác.
+
+## R3 · Truy xuất và xếp hạng
+
+**Đầu vào** gồm nhóm đã duyệt, ngôn ngữ, bản ghim, thời điểm máy chủ, tập mã YES mới còn hiệu lực Y, tập NO, tập UNKNOWN, trạng thái chốt và hành động đã chọn. Truy vấn không chứa chat, URL hay nhãn vàng. Lọc quyền theo phạm vi trước khi tính điểm. Chỉ xét mục cùng nhóm, đúng ngôn ngữ, bản và hash, không bị rút, chưa hết hạn, có nguồn và hướng dẫn hợp lệ. Loại thẻ cần mã đã bị phủ định hoặc có mã loại trừ trong Y. UNKNOWN không làm thỏa điều kiện dương.
+
+Với tập mã dương C của thẻ, điểm Jaccard bằng `|Y ∩ C| / |Y ∪ C|`. Không xếp hạng khi Y rỗng. Loại điểm 0, sắp giảm theo điểm, rồi theo thời điểm phát hành mới nhất và ID tăng dần. Gộp trùng chữ ký trước khi lấy tối đa 5. Không dùng điểm này làm xác suất phishing. Nếu nhiều kết quả khớp chính xác nhưng đề xuất hành động mâu thuẫn, chuyển `ERROR / CONFLICT` và yêu cầu rà soát.
+
+| Kết quả nghiệp vụ | Điều kiện | Được dùng thế nào |
+|---|---|---|
+| OFF | Truy xuất tắt hoặc route không dùng | Mẫu cục bộ, 0 lần gửi |
+| REVOKED | Nguồn phụ thuộc vừa rút hoặc hết quyền | Bỏ lời khuyên phụ thuộc, thông báo giới hạn, 0 lần gửi |
+| ERROR | Mất dịch vụ, lỗi toàn vẹn, hết hạn xử lý hoặc không xác minh được trạng thái | Mẫu độc lập, 0 lần gửi |
+| MATCH | Đã COMPLETED, Y=C khác rỗng, đủ điều kiện hướng dẫn và hành động tương thích | Mẫu kèm nguồn thật, 0 lần gửi |
+| HINT | Có giao khác rỗng nhưng chưa đủ MATCH | Chỉ xếp lại câu đã đủ điều kiện. Khi chốt dùng mẫu độc lập, 0 lần gửi |
+| MISS | Tra thành công nhưng không có ứng viên liên quan | Xét [điều kiện EXPLAIN](guardrails.md) khi đã chốt, nếu thiếu thì dùng mẫu |
+
+`HIT` ở Trace v4.1 chỉ biểu thị đọc được cache trong dữ liệu cũ. Ghi riêng `cache_hit` và kết quả nghiệp vụ ở bản mới. Không suy HIT thành MATCH. Dù MISS vẫn có thể có E-ID và quy tắc bảo vệ cục bộ đủ để giải thích. Không được bịa trích dẫn KB.
+
+**Ví dụ** với nhóm giao hàng và Y={R01,R02}, thẻ K1={R01,R02} được 1, K2={R01,R07} được 1/3. K3 cùng mã với K1 nhưng hết hạn bị loại trước xếp hạng. Khi ACTIVE, K1 chỉ là HINT. Khi hoàn tất và đúng hành động, K1 là MATCH. Sửa R02 thành NO loại K1, K2 chỉ còn HINT. Không dùng R07 như thể người dùng đã nói có thưởng.
+
+## R4 · Trích dẫn, cache và thu hồi
+
+Mỗi mệnh đề có `claim_id, kind, ref_id, release, locator` nội bộ. OBSERVED kiểm E-ID thuộc snapshot và đoạn khớp. SELF_DECLARED kiểm revision và diễn đạt “Bạn cho biết…”. KNOWLEDGE kiểm guide, câu được duyệt, bản và quyền. Khi công bố, chuyển thành mã tham chiếu chuỗi theo OpenAPI, hiển thị tiêu đề nguồn, ngày rà và đoạn được phép. Không công khai URI nội bộ hoặc làm đường dẫn nghi vấn có thể bấm.
+
+Khóa cache lời khuyên gồm chủ, assessment, revision, hash dữ kiện, trạng thái, hành động, ngôn ngữ, policy, release, prompt/model và epoch. Không chia sẻ cache kết quả cá nhân. Kiểm mọi phụ thuộc ở mỗi lần đọc, kể cả replay, lịch sử và trả kết quả muộn. Hạn cache không vượt hạn ngắn nhất của nguồn hoặc phiên.
+
+Thu hồi ghi trạng thái, lý do, audit và tăng epoch trong một giao dịch. Ngay khi commit, chặn đọc theo danh sách thu hồi kể cả chỉ mục cũ. Xóa bản đệm, loại tài liệu, câu, bí danh và thẻ phụ thuộc khỏi chỉ mục, đo thời gian dọn. Nếu không đọc được epoch thì từ chối dùng nguồn. Không xóa P1 hay tự khai độc lập. Rollback phải chạy lại kiểm quyền và kiểm toàn vẹn, không phục hồi nguồn cấm. Admin thấy số lượt chịu tác động qua tham chiếu phiên bản đã che.
+
+## R5 · Thử nghiệm nâng cấp
+
+So mẫu cố định, đối sánh mã chính xác và Jaccard trên cùng corpus. Chỉ xét tìm kiếm từ vựng hoặc vector như biến thể riêng sau khi có nhãn. Ghim phiên bản bộ tách đoạn, bộ mã hóa, kích thước, cách chuẩn hóa, index và tham số xếp hạng. Cấm trộn hai phiên bản embedding. Tìm kiếm ngữ nghĩa chỉ đề cử, mọi điều kiện MATCH và quyền vẫn giữ nguyên. Đánh giá lại [R01–R05](evaluation.md) và ca thu hồi trước thay bản. Xem thêm [OWASP về bảo vệ kho truy xuất](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) cho kiểm thử cách ly cache và cô lập nguồn lỗi.

@@ -1,0 +1,86 @@
+# 01 · Điều phối từ yêu cầu tới lời khuyên
+
+[Phạm vi 003](spec.md) · [Thiết kế 08](../v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx) · [Giao dịch và TTL của 002](../002-hax-postgresql-handover/HANDOVER.md)
+
+## O1 · Ranh giới quyết định
+
+ORC-01 bên ngoài chỉ truyền đầu vào và tùy chọn. Orchestrator ENG02 gắn chủ thể, thời hạn, phiên bản, quyền gọi và thứ tự ghi. Dịch vụ đánh giá chịu trách nhiệm P1. Bộ xác minh quyết định câu hỏi và dữ kiện. Agent chỉ dùng dữ liệu được cấp để giúp chọn bước kế tiếp. Màn hình, công cụ tìm kiếm và mô hình sinh đều không được gán điểm, sửa phiên bản hoặc tự xác nhận thay người dùng.
+
+```mermaid
+sequenceDiagram
+    participant U as Người dùng
+    participant O as Orchestrator
+    participant P as Đánh giá
+    participant V as Xác minh
+    participant K as Tri thức
+    participant L as Diễn giải
+    U->>O: Kiểm tra
+    O->>P: Bản chụp và cấu hình đã ghim
+    alt Không thể chốt
+        O-->>U: Lỗi và mã tra cứu
+    else Đã ghi P1 một lần
+        O-->>U: Cảnh báo, phạm vi, căn cứ, hướng dẫn
+        opt VERIFY và đồng ý
+            O->>V: Mở hoặc lấy đúng phiên
+            loop Còn ý có ích trong giới hạn
+                V->>K: Tra gợi ý đã lọc
+                V-->>U: Một câu và lý do
+                U->>V: Xác nhận, sửa hoặc dừng
+            end
+            V->>O: Trạng thái và phiên bản vừa chốt
+            O->>K: Kiểm lại mẫu và quyền nguồn
+            opt MISS đủ điều kiện, đã giữ lượt
+                O->>L: Một yêu cầu đã lọc
+                L-->>O: Đề xuất có cấu trúc hoặc lỗi
+            end
+            O-->>U: Lời khuyên qua kiểm tra cuối
+        end
+    end
+```
+
+## O2 · Gate 1 và chống ghi trùng
+
+1. Tạo `trace_id` phía máy chủ trước bước có thể lỗi. Phân biệt mỗi lần nhận HTTP bằng `attempt_id`. Gửi lại thành công tham chiếu trace gốc sau kiểm quyền. Batch có trace cha và trace con theo chỉ số. Tối đa 100 phần tử, giữ thứ tự và lỗi riêng. 101 từ chối cả lô trước suy luận.
+2. Xác thực, kiểm trạng thái tài khoản, chủ snapshot và hạn mức. Chỉ HTTP(S) với tối đa một trong HTML hoặc snapshot tham chiếu. Không thực thi trang. Vượt giới hạn truyền trả 413. Riêng HTML trên 2 MiB, hỏng hoặc không đọc được DOM thì ghi lý do và xét URL. Không tải bổ sung theo URL.
+3. Khóa logic là `(owner, operation, idempotency_key)`. So dấu vân tay của toàn bộ đầu vào chuẩn hóa có ảnh hưởng, gồm tùy chọn diễn giải và nội dung snapshot. Cùng khóa khác nội dung trả 409. COMPLETE trả biên nhận cũ sau khi kiểm xóa và thu hồi. DELETED trả 410 cho chính chủ. PENDING cùng nội dung chờ trong hạn hoặc 409 `IN_PROGRESS` có thể thử lại cùng khóa. Sau lease 30 giây kiểm tài nguyên trước khi tiếp quản, đổi số thế hệ để worker cũ không thể ghi. FAILED chưa ghi tài nguyên mới được thử lại khi lỗi tạm thời.
+4. Ghim snapshot, bundle, extractor, calibration, taxonomy, policy, KB và Question Bank. Cùng snapshot cho B0 và suy luận. B3 khi có URL và DOM hợp lệ, thiếu chữ ghi `TEXT_MISSING`. B1 khi chỉ có URL, hoặc khi B3 lỗi còn thời gian. URL-only được yêu cầu từ đầu là OK, mất kênh đã yêu cầu là DEGRADED. H1–H3 lỗi riêng trả ABSTAIN cho nhãn đó. Không thay P1 bằng luật, P2 hay B4 shadow.
+5. Kiểm điểm hữu hạn trong [0,1], phiên bản và liên kết snapshot của mọi E-ID. Ghi snapshot, assessment, route, hạn mức, evidence, nhãn, trace tối thiểu và COMPLETE nguyên tử. Nếu thiếu bundle tối thiểu, quá hạn hoặc ghi thất bại, trả 503 kèm trace lỗi ngoài giao dịch hỏng. Không có assessment dở dang. Dịch vụ tổng hợp dashboard có thể ngừng độc lập.
+6. Chỉ trả P1 đã commit. Không giữ khóa trong lúc chờ mạng hay người dùng. Nội dung bổ sung sau chốt là lượt mới. Đề xuất hạn xử lý Gate 1 là 1.500 ms từ lúc đủ đầu vào, gồm ghi và nhánh hạ cấp. Chừa 100 ms cho ghi, chỉ thử B1 nếu còn ít nhất 250 ms. Đo riêng p95 theo [Monitoring](monitoring.md).
+
+## O3 · Gate 2
+
+So điểm chưa làm tròn. Dòng đầu đúng thắng. Lưu `reason_code` và giới hạn ngay khi chốt. Không nhận route, mức, trọng số, phiên bản hoặc quyền gọi do client gán.
+
+| Điều kiện | Route và số câu tối đa | Hành vi |
+|---|---|---|
+| Không có P1 hợp lệ | FAIL_CLOSED · 0 | Không tạo phiên, không ghi route giả vào assessment |
+| ≥0,85 | EXPLAIN_ONLY · 0 | EARLY_STOP, cảnh báo ngay, mẫu cục bộ |
+| [0,65 tới 0,85) và đã đủ căn cứ | EXPLAIN_ONLY · 0 | Đủ khi có hành động bảo vệ cụ thể được luật duyệt, không còn mục có thể thay đổi hướng dẫn |
+| [0,65 tới 0,85) còn mục cần làm rõ | VERIFY · 2 | Cảnh báo trước khi mời |
+| [0,35 tới 0,65) | VERIFY · 3 | Có thể dừng trước câu đầu |
+| <0,35 và vừa thiếu kênh vừa có dấu nhạy cảm | VERIFY · 1 | Ghi cả hai cờ do backend xác định |
+| Còn lại | SKIP · 0 tự động, trần tùy chọn 1 | Nêu phạm vi đã kiểm, không đảm bảo an toàn |
+
+Dấu nhạy cảm là mã đã duyệt có E-ID hợp lệ về yêu cầu đăng nhập, mã xác nhận, thanh toán hoặc cài đặt. `invite_verify=false` ẩn lời mời, vẫn giữ cảnh báo và route đã lưu. Với SKIP mức thấp, `max_turns=1` là trần tùy chọn theo seed 002. Chỉ khi người dùng chủ động chọn `Start.deep_check=true` mới xét một câu phù hợp. Ghi `session_route=VERIFY`, lý do USER_DEEP_CHECK, giữ nguyên route gốc SKIP và cấm LLM. Không nâng trần ở dải khác, không buộc phải có câu.
+
+## O4 · Máy trạng thái và bất biến
+
+| Sự kiện | Điều kiện và ghi nguyên tử | Kết quả |
+|---|---|---|
+| start | VERIFY hoặc ngoại lệ USER_DEEP_CHECK, chủ hợp lệ, khóa assessment, chưa có phiên và chưa xóa | Tạo một ACTIVE, TTL tuyệt đối 24 giờ. Nếu đã có, đọc trạng thái hiện tại, không gia hạn |
+| issue | ACTIVE, chưa có câu chờ, còn ngân sách và câu hợp lệ | Ghi mã câu chờ, lý do, tăng số câu riêng đã phát. Tải lại trả cùng câu |
+| answer | Chủ đúng, replay trước so revision, ACTIVE, giờ hiện tại trước hạn, đúng câu chờ, đúng một trong answer hoặc skip | YES/NO/UNKNOWN sau xác nhận tạo revision và turn_id, đóng câu chờ, tính lại dữ kiện. Chọn tiếp hoặc dừng trong cùng lần ghi |
+| edit | ACTIVE, replaces_turn_id là bản hiệu lực của cùng câu, đúng revision | Thêm bản thay thế, bỏ phụ thuộc cũ, tính lại. Giữ câu đang chờ nếu còn phù hợp, nếu mất hiệu lực thì hủy, không hoàn số đã phát |
+| finish | Đủ theo [luật câu hỏi](agent.md), hết ý hoặc hết lượt | COMPLETED, không còn câu chờ. Chỉ xét EXPLAIN nếu thực sự đủ |
+| skip, dừng, lỗi không phục hồi | Bỏ qua câu đang chờ hoặc chủ động dừng phiên | EARLY_STOPPED, giữ xác nhận trước đó, không sinh fact cho câu bỏ qua |
+| timeout | Giờ máy chủ ≥ expires_at trước khi nhận ghi mới | EXPIRED, không gọi ngoài, trả mẫu với giới hạn |
+| resume | Kiểm quyền, TTL, xóa, revision và nguồn | Chỉ đọc, không phát câu mới, không chấm lại, không mở phiên đã đóng |
+| delete | Khóa cùng tài nguyên với ghi và trả lời muộn | Xóa nội dung, ghi dấu xóa, chặn khôi phục từ cache. Giữ quyền đã tiêu và audit tối thiểu |
+
+**Quy ước đếm cần duyệt.** Tài liệu 08 tính câu xác nhận, 002 giới hạn cả câu đã phát. 003 giữ hai số riêng. `issued_count` đếm ý mới đã cấp một lần, `confirmed_count` đếm ý đã xác nhận kể cả UNKNOWN. `remaining_turns = limit − issued_count` là số câu **mới** còn được cấp. Câu đang chờ vẫn trả lời được khi số này bằng 0. Không tự đóng trước khi xử lý câu cuối. Giới hạn cả hai số theo route. Sửa không tăng hai số. Cần lưu câu chờ và lịch sử phát bền vững, xem [chênh lệch hợp đồng](admin.md).
+
+Mỗi thao tác thay đổi hợp lệ tăng `session_version` đúng một lần, kể cả khi phát câu kế trong cùng giao dịch. Hai tab khác khóa cùng revision chỉ một bên thắng, bên còn lại 409 đọc lại. Cùng khóa và nội dung đã commit trả cùng biên nhận, không đưa lời khuyên lỗi thời vào UI. Sau xóa phiên giữ dấu chặn start riêng theo assessment. Sau xóa cả lượt không trả nội dung dù còn khóa cũ. Không biến tombstone thành trạng thái phiên mới.
+
+## O5 · Chốt và nhận kết quả muộn
+
+Chốt revision trước khi tìm mẫu cuối. Chụp `(owner, assessment, session, revision, release, epoch, policy, purpose)` cho tác vụ. So lại ngay trước khi gửi và trước khi lưu hoặc trả. Nếu mất quyền thì không trả dữ liệu. Nếu nguồn đổi hiệu lực hoặc kết quả muộn, loại kết quả và chỉ trả mẫu độc lập cho chủ còn quyền. Không để tác vụ cũ ghi đè bản mới. Mọi đường chốt đều dùng [cùng ngân sách](guardrails.md).
