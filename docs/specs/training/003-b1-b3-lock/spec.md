@@ -294,3 +294,7 @@ Theo [bàn giao 071](../../../next_turn/2026-12-23-071-html-scale.md) và [bài 
 ## SC-073 · Ngữ cảnh văn bản và điều hướng
 
 Theo [bàn giao](../../../next_turn/2026-12-24-072-https-misses.md) và [bài học 072](../../../rut_kinh_nghiem/2026-12-24-072-https-misses.md), kiểm tra liệu văn bản, mục đích gợi ý, quan hệ giữa yêu cầu nhạy cảm và lời kêu gọi hành động hoặc điều hướng có bổ sung thông tin cho 62 biến hay không. Chỉ dùng HTML tĩnh train. Giữ B1 022, B3 016, ngưỡng 047, B3 riêng 051, không fit encoder và không mở test, xác nhận hoặc pilot validation. Tín hiệu từ khóa không xác lập ý định thực. Không lấy danh sách lỗi để học.
+
+## SC-074 · Rà soát trước nghiệm thu
+
+Theo [bàn giao 073](../../../next_turn/2026-12-24-073-content.md) và [bài học 073](../../../rut_kinh_nghiem/2026-12-24-073-content.md), rà bằng chứng đã công bố trong repo. Tách ba câu hỏi về giới hạn đặc trưng tĩnh, khả năng nghiệm thu ML và XAI, điều kiện mở [004](../004-text-fusion/spec.md). Không fit, chọn ngưỡng hoặc đọc dữ liệu cách ly. Giữ baseline 022, B3 016 và ngưỡng 047 cùng 051 của các phép đối chứng. Không tự thay tuyến bằng W50.

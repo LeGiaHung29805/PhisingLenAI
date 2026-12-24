@@ -478,3 +478,9 @@
 - [x] F7304 Phân tích nhóm lỗi, nguy cơ báo nhầm, cập nhật hai nhật ký và bằng chứng.
 
 [Báo cáo 073](../../../../reports/kaggle-073.md) · [Kaggle 154576328 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-content-073/versions/1) COMPLETE. 270 kiểm thử đạt. 150 fit đối chứng, W50 pilot ghép 85,492% / 1,374%. FPR ngoài tiếng Anh 2,118%. [Bàn giao](../../../next_turn/2026-12-24-073-content.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-24-073-content.md).
+
+## SC-074
+
+- [ ] F7402 Kiểm bằng chứng 071–073, giới hạn và độ nhạy theo nhóm.
+- [ ] F7403 Rà nguồn, G2, XAI, P1 và Phase 6 theo tuyến.
+- [ ] F7404 Đối chiếu N01–N06 và ghi quyết định, hai nhật ký cùng kiểm thử.
