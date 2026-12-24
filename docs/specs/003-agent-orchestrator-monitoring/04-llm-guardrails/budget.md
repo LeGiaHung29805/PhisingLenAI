@@ -30,7 +30,7 @@ Bản vi-1 cho tối đa ba ý và hai kiểu trình bày. Khi dùng đủ ba ý
 
 ## B2 · Giới hạn chung ngoài giới hạn một assessment
 
-Đề xuất pilot tách theo môi trường, cấu hình minh họa. Không tự kích hoạt. Một assessment tối đa một reservation suốt đời. Mỗi chủ tối đa 2 quyền mới/ngày UTC, toàn môi trường tối đa 100 quyền/ngày UTC, 10 quyền/phút trượt và tối đa 4 yêu cầu đang gửi. Thêm hạn tiền ngày do chủ ngân sách cấu hình. Thiếu cấu hình giá hoặc hạn tiền thì tắt gửi. Giới hạn chỉ tác động phần diễn giải tùy chọn.
+Đề xuất pilot tách theo môi trường, cấu hình minh họa. Không tự kích hoạt. Mỗi hàng B1 tính trên một revision. Suốt đời assessment có [trần 0, 1 hoặc 2](two-calls.md). Mỗi chủ tối đa 2 quyền mới/ngày UTC, toàn môi trường tối đa 100 quyền/ngày UTC, 10 quyền/phút trượt và tối đa 4 yêu cầu đang gửi. Thêm hạn tiền ngày do chủ ngân sách cấu hình. Thiếu cấu hình giá hoặc hạn tiền thì tắt gửi. Giới hạn chỉ tác động phần diễn giải tùy chọn.
 
 - Kiểm điều kiện cục bộ trước rồi thử giữ đồng thời các bộ đếm theo thứ tự môi trường, cửa sổ, chủ, assessment cùng khóa duy nhất và sổ chi phí. Nếu tranh chấp, xử lý như đã hết ngân sách, trả ngay mẫu. Không xếp hàng gửi sau. Dùng đồng hồ máy chủ. Các worker dùng chung nguồn đếm bền vững.
 - Số tiền cần giữ bằng `(input_tokens × input_price_per_million + 192 × output_price_per_million) / 1.000.000` cộng phí cố định nếu có, làm tròn lên đơn vị thanh toán nhỏ nhất. Kiểm `đã_chi + đang_giữ + khoản_mới ≤ trần`. Khóa phiên bản giá, đồng tiền và ngày cấp. Một lệnh qua nửa đêm vẫn tính cho ngày cấp.
@@ -39,7 +39,7 @@ Bản vi-1 cho tối đa ba ý và hai kiểu trình bày. Khi dùng đủ ba ý
 
 ## B3 · Đo giảm lượt thực
 
-Với N assessment online duy nhất đã commit trong kỳ, báo số có bằng chứng gửi S, số chưa rõ U và số chắc chắn không gửi Z. Nếu không vi phạm một lần gửi thì `N = S + U + Z`. Báo `1000 × S / N` lượt gửi xác nhận trên 1.000 assessment và cận bảo thủ `1000 × (S + U) / N`. Báo song song theo người dùng hoạt động duy nhất và nhóm VERIFY đủ điều kiện. Không đưa request tải lại hoặc lỗi trước P1 vào N.
+Với N assessment online duy nhất đã commit trong kỳ, đếm số lần giao vận có bằng chứng S và số slot chưa rõ U. Phân lớp mỗi assessment một lần theo số lần gửi đã biết 0, 1, 2, vượt trần hoặc chưa rõ. Ưu tiên vi phạm đã biết rồi chưa rõ. Với hồ sơ đủ bằng chứng và đúng trần, `N = N0 + N1 + N2` và `S = N1 + 2 × N2`. Gắn lượt sau với cohort assessment ban đầu, ghi mốc chốt số liệu và tách cửa sổ chi phí thực. Báo `1000 × S / N` lượt gửi xác nhận trên 1.000 assessment và cận bảo thủ `1000 × (S + U) / N`. Báo song song theo người dùng hoạt động duy nhất và nhóm VERIFY đủ điều kiện. Không đưa request tải lại hoặc lỗi trước P1 vào N.
 
 Kịch bản giả cùng 10.000 assessment có 1.200 ca có thể xét EXPLAIN trước đối sánh mẫu. Bản đầu có 900 ca khớp hướng dẫn, 220 ghép được cục bộ, 20 bị chặn bởi ngân sách, 60 gửi. Bản cải tiến có 1.040 khớp, 130 ghép cục bộ, 20 bị chặn, 10 gửi. Lượt trên 1.000 giảm từ 6 xuống 1. Giảm 50/60 trên cùng cohort nếu không có lượt chưa rõ. Cần xác minh U01, U02, U03 và độ bám nguồn trước khi coi cải tiến đạt. Không báo đây là số đã tiết kiệm thực tế.
 

@@ -23,3 +23,7 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 - [ ] **CX7** Thử đổi nghĩa một lựa chọn sau duyệt. Kiểm cấm phát hành tập đánh giá, không cho mở lời khai từ bảng tổng hợp.
+
+## [Duyệt thẻ và xem lượt gọi](spec.md)
+
+- [ ] **SITE-VI-3** Thêm trace theo revision và kiểm quyền duyệt từng nguồn, không lộ lời khai. Từ chối xuất dữ liệu riêng và kiểm rollback khi mất quyền.

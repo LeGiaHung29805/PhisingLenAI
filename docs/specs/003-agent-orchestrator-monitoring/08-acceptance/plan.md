@@ -29,3 +29,7 @@ Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` t�
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 Vị trí đề xuất `tests/integration/test_agent_context.py`. Thực thi các ca CX trong [ma trận](spec.md) với DB và provider giả. Ghi số câu, số gửi, trạng thái từng head và mã kết quả đã che.
+
+## [Nghiệm thu SV01–SV07](spec.md)
+
+Ghép ca ngoại tuyến và kiểm tích hợp trên dữ liệu tổng hợp. Chặn phát hành nếu sai ý người dùng, gọi vượt trần hoặc hiện nguồn bị rút.

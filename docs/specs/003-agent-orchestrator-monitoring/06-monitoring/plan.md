@@ -29,3 +29,7 @@ Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` t�
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 Vị trí đề xuất `src/phisinglenai/observability/context.py`. Ghi sự kiện M5 có danh mục, đo thời gian từ sửa/rút đến lần đọc đã đồng bộ. Đối soát event_id với outbox.
+
+## [Đối soát sau đính chính](spec.md)
+
+Tách số lần giao vận, slot và số assessment, thêm cảnh báo khi lời cũ xuất hiện. Phát lại telemetry không tăng bộ đếm. Gửi lặp thật vẫn bị phát hiện.

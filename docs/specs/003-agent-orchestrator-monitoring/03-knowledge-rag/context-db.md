@@ -4,7 +4,7 @@
 
 ## 1. Điều gì được lưu
 
-Một người mở hai website có hai assessment độc lập, kể cả cùng tên miền. Chỉ ghép ngữ cảnh từ cùng chủ, assessment, session và phiên bản. Người dùng có thể quay lại phiên đang mở, xem câu đã xác nhận, bổ sung, sửa, rút hoặc xóa. Sau chốt, lịch sử chỉ đọc. Không cho lời khai mới âm thầm đổi bản đã trả. Muốn kiểm tra lại phải tạo lượt mới và tự xác nhận lại thông tin liên quan.
+Một người mở hai website có hai assessment độc lập, kể cả cùng tên miền. Chỉ ghép ngữ cảnh từ cùng chủ, assessment, session và phiên bản. Người dùng có thể quay lại phiên đang mở, xem câu đã xác nhận, bổ sung, sửa, rút hoặc xóa. Với v4.1 và QB-VI-2, sau chốt lịch sử chỉ đọc. Không cho lời khai mới âm thầm đổi bản đã trả. Muốn kiểm tra lại phải tạo lượt mới và tự xác nhận lại thông tin liên quan.
 
 Phân biệt ba mục đích ở giao diện. **Lưu trong lượt kiểm tra** để người dùng xem lại và Agent tiếp tục đúng bước. **Đóng góp mẫu** mặc định tắt, chỉ tổng hợp mã đủ điều kiện. **Cho phép diễn giải ngoài** mặc định tắt, chỉ chuyển các ý có quyền. Không suy đồng ý mục này từ mục khác. Trước xác nhận hiện “Chỉ lưu lựa chọn đã xác nhận trong lượt này. Bạn có thể rút lại khi phiên còn mở hoặc xóa ngữ cảnh.” Nếu từ chối ghi thì không gửi thao tác confirm và không dùng lời chưa xác nhận làm căn cứ.
 
@@ -31,7 +31,7 @@ Dưới đây là hợp đồng migration đề xuất cho backend. Chưa áp d�
 
 ## 3. Giao dịch ghi và đọc
 
-1. Xác thực ACTIVE, khóa session đúng owner, kiểm xóa, replay khóa theo owner + operation + payload chuẩn, kiểm TTL và revision đối với lệnh mới. Một key mới dùng sai revision trả 409. Trả lại biên nhận đã xử lý không đồng nghĩa trả nội dung đã rút.
+1. Với luồng thường, xác thực ACTIVE, khóa session đúng owner, kiểm xóa, replay khóa theo owner + operation + payload chuẩn, kiểm TTL và revision đối với lệnh mới. Một key mới dùng sai revision trả 409. Trả lại biên nhận đã xử lý không đồng nghĩa trả nội dung đã rút.
 2. Chọn đúng **một** nguồn ghi. CHOOSE cần issue PENDING đúng câu. SUPPLEMENT do người dùng tự mở mục “Bổ sung” và chọn mã. CONFIRM xác nhận một proposal chưa hết hạn. REPLACE hoặc RETRACT cần previous_id đúng head. Với gõ nhiều ý, chỉ cho xác nhận từng đề xuất. Sau mỗi ghi, đề xuất còn lại phải xét lại theo revision mới.
 3. Kiểm release và option. Khi có xung đột giữa hai mã khác nhau, ghi nhận từng lời đã xác nhận và cờ CONFLICT, không tự chọn một phía. Không thay sự kiện quan sát độc lập. Bổ sung cùng ý với câu đang chờ thì đóng issue, không phát lại hoặc trả lượt. Bổ sung ngoài câu chờ không tăng issued.
 4. Trong một transaction, thêm event, chuyển head bằng so sánh revision, tăng session_version đúng một, tính lại delta và hành động, vô hiệu lời khuyên phụ thuộc, đóng câu không còn phù hợp, lưu trạng thái, outbox và biên nhận. Lỗi ở bất kỳ bước nào rollback toàn bộ. Không gọi ngoài trong transaction. Sau commit mới xác nhận “Đã lưu”.
@@ -91,3 +91,13 @@ Chỉ sau khi hoàn tất với đồng ý còn hiệu lực mới đánh giá �
 Đóng kỳ theo giao dịch khóa kỳ, kiểm lại từng quyền và loại tổ hợp dễ nhận diện. Dưới năm chủ không xuất. Từ năm chủ vẫn cần kiểm nguy cơ nhận diện, nguồn độc lập và duyệt thủ công. Trước khi hủy liên kết, xử lý yêu cầu rút quyền đã commit trước mốc khóa. Xóa liên kết sau đóng kỳ. Không tự chuyển phần tổng hợp sang PUBLISHED. Sau khi đã tổng hợp không liên kết, giải thích cho người dùng giới hạn thu hồi riêng lẻ và cách đề nghị rà cả mẫu.
 
 Phiên mở 24 giờ. Lịch sử riêng tối đa 30 ngày theo chính sách kỹ thuật hiện tại, đề xuất sống không quá 10 phút, hàng chờ không quá kỳ 30 ngày. Xóa nội dung phải xử lý cả bản đọc nhanh, job chưa chạy, cache và bản sao phục hồi. Quyền đọc hết ngay, worker dọn mỗi giờ. RETRACT chỉ gỡ hiệu lực, DELETE mới xóa nội dung. Chỉ giữ audit tối thiểu và ngân sách riêng, không để tombstone chứa giá trị lời khai.
+
+## 6. Bổ sung của SITE-VI-3
+
+Phiên mới ghim SITE-VI-3 dùng chung event và head với QB-VI-2, có thêm Q19–42. Không đưa bất kỳ giá trị Q08–42 vào rollup, chỉ mục chung hoặc gói LLM. Điều kiện ACTIVE ở mục 3 vẫn áp dụng lệnh thường. Ngoại lệ duy nhất cho thay đổi lời khai sau chốt là [AMEND_CONTEXT](../01-orchestrator/spec.md) với quyền và TTL gốc. Trước xác nhận hiện người dùng đang sửa thông tin nào, chỉ lưu lựa chọn, có thể rút trong hạn hoặc xóa ngữ cảnh. Thiếu chấp thuận thì không ghi.
+
+- Lưu `final_revision` bất biến tại lần chốt đầu và `context_revision` hiện hành. Mỗi thay đổi có bản ghi amendment gắn session, revision, event_id, created_at và khóa lặp an toàn. FK đúng event trong cùng phiên. UNIQUE(session_id,revision). Giữ head, sự kiện và dấu xóa theo hạn cũ. Khi có chỉnh sửa, không trình bày lời khuyên đã thay thế như kết quả hiện hành.
+- Mỗi event có `time_scope` do chủ xác nhận trong phạm vi CURRENT, PRIOR hoặc UNRESOLVED. Với JOB và INVEST, chỉ dùng mẫu ghép PREVIOUS_PAYOUT_CURRENT_REQUEST nếu khoản thực nhận thuộc PRIOR và yêu cầu ứng/phí thuộc CURRENT của cùng việc. Các cặp khác dùng SAME_CASE. Không trộn hai đơn riêng. Khi còn mơ hồ, tạm bỏ phần phụ thuộc quan hệ. Không cần lưu số giao dịch hay mốc thời gian thật.
+- Khi báo sửa, ghi dấu chờ theo (session,semantic_key,base_event_id), tăng session_version, vô hiệu ngay cache và dependency liên quan, kể cả trên tab khác. Không đổi head cho đến khi xác nhận. Dấu chờ độc lập TTL proposal, chỉ giữ tham chiếu và hết cùng phiên. Hủy proposal hoặc hết 10 phút vẫn không xuất lời cũ. Xác nhận giữ nguyên mới gỡ dấu mà không tạo fact hay cấp lượt gọi. Từ chối ghi khi phiên bản lệch, không cho proposal cũ nối vào head mới.
+- Giao dịch AMEND_CONTEXT khóa session, kiểm biên nhận, phiên bản, quyền, TTL, không xóa, bản ghim và previous_id. Nối event, chuyển head, ghi amendment, gỡ dấu chờ đúng khóa, cập nhật context_revision và session_version, vô hiệu kết quả phụ thuộc, làm mới outbox, biên nhận và hủy đóng góp đang chờ của revision cũ trong cùng commit. Không sửa điểm đã chốt. Dựng bản tóm tắt mới từ head, không tái dùng văn bản cũ. Lỗi rollback, 409 đọc lại bản hiện hành. Đọc qua cache phải so cả session_version lẫn context_revision.
+- Nếu người dùng không muốn lưu, cho đọc hướng dẫn chung theo chủ đề tại chỗ, không tự nhận đã nhớ. Khi xóa chặn đọc ngay cả với phản hồi đến muộn. Tách [sổ gửi](../04-llm-guardrails/two-calls.md) khỏi dữ kiện riêng. Không giữ FK cứng khiến không xóa được dữ liệu cá nhân, xóa tham chiếu đến event sau khi mất quyền đọc.

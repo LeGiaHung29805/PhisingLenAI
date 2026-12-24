@@ -18,6 +18,8 @@ VetraDeepfake Vee v4 tại `a6a22a4` mô tả bộ EE1 trong `specs/agent/002-ag
 
 Mỗi gói trong năm kho có edition, scope, kind và items. DRAFT_ONLY không được nạp vào môi trường thật. OFFLINE_ONLY bị chặn cả ở export, prompt, cache và chỉ mục. Tên, câu ví dụ, nhãn chuẩn, expected, family và id có thể làm lộ đáp án. Khi phát hành chỉ biên dịch quy tắc cho phép, loại cả positive và counter của mẫu thử. Không tự huấn luyện từ dữ liệu này.
 
+Phần mở rộng [SITE-VI-3](site-catalog.md) ghép thêm 24 ý, 96 cụm nhận diện và 24 điều kiện loại vào từ điển theo nhóm. [Kho thẻ](site-cards.json) chỉ được biên dịch sau rà soát. [156 ca và 12 lịch sử sửa](../05-evaluation/site-eval.md) vẫn nằm ở kho ngoại tuyến.
+
 ## 2. Dòng dữ liệu thực sự được sử dụng
 
 ```mermaid
@@ -54,7 +56,7 @@ flowchart TD
 
 | Tầng | Đọc và lọc | Cung cấp cho bước sau |
 |---|---|---|
-| Chính chủ | Kiểm quyền và tình trạng session, đọc head tối đa 18 khóa đúng revision. Sau xóa hoặc sai chủ dừng hẳn | Tập giá trị có nguồn và mã nội bộ, thiếu và xung đột được đánh dấu |
+| Chính chủ | Kiểm quyền và tình trạng session, đọc head tối đa 18 khóa QB-VI-2 hoặc 42 khóa [SITE-VI-3](site-catalog.md) đúng revision. Sau xóa hoặc sai chủ dừng hẳn | Tập giá trị có nguồn và mã nội bộ, thiếu và xung đột được đánh dấu |
 | Kỹ thuật | P1 đã ghi, độ phủ, E-ID hợp lệ, B0 và nhãn có trạng thái. Không có P1 thì không mở Agent | Hành động và các ý bảo vệ bắt buộc |
 | Tra cứu | Dùng mã nhóm, locale, action, mã YES/NO/UNKNOWN và giới hạn đã chuẩn hóa. Lọc quyền, phiên bản, thời gian và ngoại lệ trước khi xếp hạng | Tối đa năm ứng viên. Một hướng dẫn chính và tối đa một bổ trợ khác ý. HINT chỉ đề cử câu |
 | Cục bộ | Kết hợp fact, context, quan sát, trạng thái sau sự cố, hướng dẫn còn quyền và kiểu trình bày | Mẫu hoàn chỉnh có nguồn, thứ tự và giới hạn. Q08–Q18 dùng ở đây |

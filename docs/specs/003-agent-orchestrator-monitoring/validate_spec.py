@@ -211,6 +211,172 @@ def check_context(docs):
           "examples, 10 revisions in 2 sessions, 42 templates, 25 fallback references, 12 CX IDs.")
 
 
+
+def check_sites():
+    """Check draft data and selection after confirmation, without an NLP model."""
+    from collections import Counter
+
+    kb = HERE / "03-knowledge-rag"
+    evaluation = HERE / "05-evaluation"
+    draft = json.loads(read(kb / "site-cards.json"))
+    check((draft["state"], draft["edition"], draft["extends"]) ==
+          ("DRAFT_ONLY", "SITE-VI-3", "QB-VI-2"), "site edition")
+    catalog = read(kb / "site-catalog.md")
+    sources = read(kb / "site-sources.md")
+    gates = read(HERE / "02-agent-rules-risk/site-questions.md")
+    base = json.loads(read(HERE / "02-agent-rules-risk/questions.json"))
+    keys = {q["key"] for q in base["items"]}
+    groups, options, templates, questions = {}, {}, set(), {}
+    for group in draft["groups"]:
+        name, pair = group["group"], group["combination"]
+        check(name not in groups and len(group["questions"]) == 2, name)
+        groups[name] = group
+        check(group["scope_cues"] and f"| {group['source']} |" in sources, name)
+        for q in group["questions"]:
+            qid = q["id"]
+            check(qid not in questions and q["kind"] == "CONTEXT" and q["key"] not in keys, qid)
+            questions[qid] = q
+            keys.add(q["key"])
+            check(f"| {qid} | {q['gate']} |" in gates, qid)
+            check(len(set(q["variants"])) == 2 and all(t in catalog for t in q["variants"]), qid)
+            check(len(q["options"]) == 4 and q["why"] in catalog, qid)
+            check(q["exclude_when"] in catalog, qid)
+            cues = [cue for opt in q["options"][:2] for cue in opt["cues"]]
+            check(len(cues) == len(set(cues)) == 4 and all(c in catalog for c in cues), qid)
+            for index, option in enumerate(q["options"]):
+                code, tid = option["code"], option["template_id"]
+                check(code not in options and code.startswith(qid + "_"), code)
+                options[code] = name, q, option
+                if index < 2:
+                    check(tid == "T_" + code and option["value"] and option["reply"] in catalog, code)
+                    templates.add(tid)
+                else:
+                    check(not tid and option["value"] == ("UNKNOWN" if index == 2 else None), code)
+        check([options[c][1]["id"] for c in pair["requires"]] ==
+              [q["id"] for q in group["questions"]], name)
+        check(pair["template_id"] == "M_" + name and pair["reply"] in catalog, name)
+        check(pair["relation"] == ("PREVIOUS_PAYOUT_CURRENT_REQUEST" if name in {"JOB", "INVEST"}
+                                   else "SAME_CASE"), name)
+        templates.add(pair["template_id"])
+    check(len(groups) == 12 and set(questions) == {f"Q{i}" for i in range(19, 43)}
+          and len(options) == 96 and len(templates) == 60, "site counts")
+
+    def select(group, current, relation=None, suspended=(), revoked=False):
+        if revoked:
+            return []
+        active = {c for c in current if options[c][0] == group and
+                  options[c][1]["id"] not in suspended and options[c][2]["template_id"]}
+        pair = groups[group]["combination"]
+        if set(pair["requires"]) <= active and relation == pair["relation"]:
+            return [pair["template_id"]]
+        return [options[c][2]["template_id"] for c in sorted(active)]
+
+    def fixture(filename):
+        data = json.loads(read(evaluation / (filename + ".json")))
+        check(data["scope"] == "OFFLINE_ONLY", filename)
+        records = {r["id"]: r for r in data["items"]}
+        check(len(records) == len(data["items"]), filename)
+        return records
+
+    inputs, oracle = fixture("vi-site-inputs"), fixture("vi-site-oracle")
+    check(inputs.keys() == oracle.keys() and len(inputs) == 156, "site oracle join")
+    check(len({r["text"] for r in inputs.values()}) == 156, "duplicate utterance")
+    singles = Counter()
+    for key, row in inputs.items():
+        gold, group = oracle[key], row["group"]
+        check(set(row) <= {"id", "group", "scene", "gates", "text",
+                           "relation_after_confirmation"}, key)
+        codes = gold["propose"]
+        check(group in groups and group == gold["group"] and gold["send"] == 0, key)
+        check(all(options[c][0] == group and options[c][1]["gate"] in row["gates"]
+                  and options[c][2]["template_id"] for c in codes), key)
+        result = select(group, codes, row.get("relation_after_confirmation"))
+        check(result == gold["after_confirm"] and not set(result).intersection(gold.get("forbid", [])), key)
+        check(not select(group, codes, revoked=True), key)
+        check({options[c][1]["id"] for c in codes} == set(gold.get("must_not_reask", [])), key)
+        if gold["type"] in {"COUNTER", "UNCERTAIN", "OTHER_ACTOR_OR_QUOTE"}:
+            check(not codes and gold["forbid_specialized"] and not result, key)
+            if gold["type"] == "UNCERTAIN":
+                check(gold["limited_reply_example"] in catalog, key)
+        elif gold["type"] == "COMBINED":
+            check(len(codes) == 2 and result == ["M_" + group], key)
+            check("M_" + group not in select(group, codes, "UNRESOLVED"), key)
+            for c in codes:
+                other = set(codes) - {c}
+                check(select(group, codes, row["relation_after_confirmation"],
+                             {options[c][1]["id"]}) == select(group, other), key)
+        else:
+            check(len(codes) == 1 and len(result) == 1, key)
+            if gold["type"] == "SINGLE":
+                singles.update(codes)
+            else:
+                check(row["text"].isascii(), key)
+    check(singles == Counter({c: 2 for c, (_, _, o) in options.items() if o["template_id"]}),
+          "two single utterances for each answer")
+    for name in groups:
+        check(Counter(r["type"] for r in oracle.values() if r["group"] == name) ==
+              Counter(SINGLE=8, COUNTER=1, UNCERTAIN=1, COMBINED=1, NO_ACCENTS=1,
+                      OTHER_ACTOR_OR_QUOTE=1), name)
+    edits = fixture("vi-corrections")
+    check(Counter(e["group"] for e in edits.values()) == Counter(groups.keys()), "edits")
+    for key, row in edits.items():
+        name, old, new = row["group"], row["previous"], row["confirm"]
+        expected, qid = row["expected"], options[old][1]["id"]
+        check(options[new][1]["id"] == qid and old != new, key)
+        head = {qid: old}
+        check(select(name, head.values()) == [expected["forbid"]], key)
+        check(expected["before_confirmation"] == "PENDING"
+              and not select(name, head.values(), suspended={qid}), key)
+        head[qid] = new
+        check(select(name, head.values()) == [expected["use"]] and not expected["reask"]
+              and not expected["send"] and row["correction"] in catalog, key)
+        head.pop(qid)
+        check(expected["after_retract"] == "NO_DEPENDENT_CLAIM" and not select(name, head.values()), key)
+    print("OK: 12 site groups, 24 new questions, 96 options, 60 replies, "
+          "156 oracle mappings and 12 correction histories.")
+
+
+def check_dispatch():
+    """Reference accounting over scripted events, not a provider or database."""
+    trials = json.loads(read(HERE / "04-llm-guardrails/dispatch-cases.json"))
+    check(len({r["id"] for r in trials}) == len(trials) == 20, "dispatch ids")
+    for trial in trials:
+        cap = trial["cap"]
+        check(cap in (0, 1, 2), trial)
+        ledger = {}
+        latest = 0
+        for step in trial["steps"]:
+            match = re.fullmatch(r"(\d+)([A-Z]):([a-z]+)", step)
+            check(match, step)
+            revision, meaning, status = match.groups()
+            revision = int(revision)
+            latest = max(latest, revision)
+            if status in {"template", "private", "auto", "revoked", "hint", "error", "retract"}:
+                continue
+            check(status in {"ok", "cancel", "unknown", "timeout", "reject", "late"}, step)
+            if revision < latest or revision in ledger or len(ledger) >= cap:
+                continue
+            if ledger:
+                prior, outcome = list(ledger.values())[-1]
+                if outcome != "ok" or prior == meaning:
+                    continue
+            ledger[revision] = (meaning, status)
+        states = [state for _, state in ledger.values()]
+        actual = dict(reserved=len(states), sent=sum(s not in {"unknown", "cancel"} for s in states),
+                      unknown=states.count("unknown"), accepted=states.count("ok"))
+        check(actual == trial["expected"], (trial["id"], actual))
+    sv = re.findall(r"^\| (SV\d+) \|", read(HERE / "08-acceptance/spec.md"), re.M)
+    check(sv == [f"SV{i:02}" for i in range(1, 8)], "site acceptance ids")
+    for case in json.loads(read(HERE / "08-acceptance/cases.json")):
+        x = case["input"]
+        if "actual_sends" in x:
+            blocked = x["actual_sends"] > x["cap"] or (
+                len(set(x["revisions"])) != x["actual_sends"]
+                or not x["second_authorized"])
+            check(case["expected"]["decision"] == ("BLOCK" if blocked else "PASS"), case)
+    print("OK: 20 offline dispatch scenarios and acceptance caps.")
+
+
 def main():
     docs = {p: read(p) for p in HERE.rglob("*.md")}
     links = 0
@@ -259,6 +425,8 @@ def main():
     check(weights == {f"CTX_R{i:02d}": Decimal(delta)
                       for i, delta in enumerate(deltas, 1)}, "question weights")
     check_context(docs)
+    check_sites()
+    check_dispatch()
     check_modules(docs, weights)
     effective = {}
     for code, answer, new_event, expected in data["shadow"]["history"]:

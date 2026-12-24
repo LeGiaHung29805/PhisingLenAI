@@ -1,0 +1,1412 @@
+{
+  "edition": "SITE-VI-3",
+  "state": "DRAFT_ONLY",
+  "locale": "vi",
+  "extends": "QB-VI-2",
+  "groups": [
+    {
+      "group": "BANK",
+      "title": "Ngân hàng và ví điện tử",
+      "source": "S2",
+      "scope_cues": [
+        "xác thực giao dịch",
+        "liên kết ví",
+        "khóa tài khoản"
+      ],
+      "questions": [
+        {
+          "id": "Q19",
+          "key": "TX_START",
+          "kind": "CONTEXT",
+          "gate": "REQUEST_OR_CONFIRM_TX",
+          "variants": [
+            "Giao dịch này có phải do bạn tự tạo không?",
+            "Ai bắt đầu giao dịch đang được nhắc tới?"
+          ],
+          "why": "Để phân biệt thao tác của bạn với yêu cầu đến bất ngờ.",
+          "options": [
+            {
+              "code": "Q19_SELF",
+              "label": "Tôi tự tạo giao dịch",
+              "value": "SELF",
+              "template_id": "T_Q19_SELF",
+              "reply": "Bạn tự tạo giao dịch. Hãy so lại người nhận và số tiền trong ứng dụng chính thức bạn tự mở.",
+              "cues": [
+                "tự lập lệnh",
+                "chính tôi tạo"
+              ]
+            },
+            {
+              "code": "Q19_UNSOLICITED",
+              "label": "Tôi không tạo",
+              "value": "UNSOLICITED",
+              "template_id": "T_Q19_UNSOLICITED",
+              "reply": "Bạn không tạo lệnh này. Đừng phê duyệt. Hãy kiểm tra hoạt động tài khoản qua ứng dụng chính thức.",
+              "cues": [
+                "không lập lệnh",
+                "không phải tôi tạo"
+              ]
+            },
+            {
+              "code": "Q19_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q19_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "người khác tạo giúp, chưa rõ có ủy quyền"
+        },
+        {
+          "id": "Q20",
+          "key": "DEVICE_LINK",
+          "kind": "CONTEXT",
+          "gate": "REQUEST_PAIR_DEVICE",
+          "variants": [
+            "Bạn đã xác nhận liên kết thiết bị chưa?",
+            "Bạn đã bấm đồng ý ghép thiết bị hay mới thấy thông báo?"
+          ],
+          "why": "Để chọn bước trước hoặc sau khi cấp quyền.",
+          "options": [
+            {
+              "code": "Q20_APPROVED",
+              "label": "Đã xác nhận",
+              "value": "APPROVED",
+              "template_id": "T_Q20_APPROVED",
+              "reply": "Bạn đã duyệt liên kết thiết bị. Hãy kiểm tra thiết bị được phép và liên hệ kênh hỗ trợ chính thức của ngân hàng hoặc ví.",
+              "cues": [
+                "đã đồng ý ghép máy",
+                "đã chấp thuận thiết bị"
+              ]
+            },
+            {
+              "code": "Q20_PENDING",
+              "label": "Chưa duyệt",
+              "value": "PENDING",
+              "template_id": "T_Q20_PENDING",
+              "reply": "Bạn chưa duyệt liên kết. Nếu không nhận ra thiết bị, đừng xác nhận.",
+              "cues": [
+                "chưa bấm duyệt",
+                "mới thấy yêu cầu ghép"
+              ]
+            },
+            {
+              "code": "Q20_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q20_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "bấm xem chi tiết"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q19_SELF",
+          "Q20_PENDING"
+        ],
+        "template_id": "M_BANK",
+        "reply": "Bạn tự tạo lệnh chuyển nhưng chưa duyệt ghép máy. Kiểm tra thiết bị riêng, không dùng việc đã tạo lệnh để xác nhận ghép máy.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "DELIVERY",
+      "title": "Giao hàng và bưu kiện",
+      "source": "S3",
+      "scope_cues": [
+        "giao lại",
+        "phí vận chuyển",
+        "cập nhật địa chỉ nhận hàng"
+      ],
+      "questions": [
+        {
+          "id": "Q21",
+          "key": "PARCEL_MATCH",
+          "kind": "CONTEXT",
+          "gate": "PARCEL_REFERENCE",
+          "variants": [
+            "Thông tin bưu gửi có khớp với đơn bạn đang chờ không?",
+            "Khi xem trong ứng dụng mua hàng, bạn có thấy đúng đơn này không?"
+          ],
+          "why": "Có đơn đang chờ chưa đủ để xác nhận một tin nhắn khác.",
+          "options": [
+            {
+              "code": "Q21_MATCH",
+              "label": "Khớp đơn",
+              "value": "MATCH",
+              "template_id": "T_Q21_MATCH",
+              "reply": "Bạn thấy đơn trùng khớp. Nếu có khoản thu thêm, hãy đối chiếu riêng trong chi tiết đơn.",
+              "cues": [
+                "trùng bưu gửi",
+                "khớp đơn đang đợi"
+              ]
+            },
+            {
+              "code": "Q21_DIFFERENT",
+              "label": "Khác đơn",
+              "value": "DIFFERENT",
+              "template_id": "T_Q21_DIFFERENT",
+              "reply": "Bạn đang chờ một đơn khác. Đừng dùng yêu cầu này để cập nhật địa chỉ hay trả phí cho đơn của mình.",
+              "cues": [
+                "mã kiện không khớp",
+                "đang đợi đơn khác"
+              ]
+            },
+            {
+              "code": "Q21_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q21_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "chỉ nói đang chờ hàng"
+        },
+        {
+          "id": "Q22",
+          "key": "PARCEL_FEE",
+          "kind": "CONTEXT",
+          "gate": "ADDED_DELIVERY_FEE",
+          "variants": [
+            "Khoản phí giao lại có hiện trong chi tiết đơn không?",
+            "Bạn thấy phí đó trong ứng dụng mua hàng hay chỉ ở tin nhắn?"
+          ],
+          "why": "Để kiểm tra nguồn thông báo phí.",
+          "options": [
+            {
+              "code": "Q22_IN_APP",
+              "label": "Có trong đơn",
+              "value": "IN_APP",
+              "template_id": "T_Q22_IN_APP",
+              "reply": "Bạn thấy khoản phí trong đơn. Hãy xử lý từ đơn đã tự mở và bỏ qua liên kết gửi riêng.",
+              "cues": [
+                "có trong chi tiết đơn",
+                "đơn có ghi phí"
+              ]
+            },
+            {
+              "code": "Q22_MESSAGE_ONLY",
+              "label": "Chỉ ở tin nhắn",
+              "value": "MESSAGE_ONLY",
+              "template_id": "T_Q22_MESSAGE_ONLY",
+              "reply": "Bạn chỉ thấy phí trong tin nhắn. Hãy hỏi đơn vị giao hàng qua kênh tự tìm trước khi trả thêm.",
+              "cues": [
+                "chỉ tin nhắn mới có",
+                "đơn không ghi phí mà tin nhắn có"
+              ]
+            },
+            {
+              "code": "Q22_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q22_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "phí của đơn khác"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q21_MATCH",
+          "Q22_MESSAGE_ONLY"
+        ],
+        "template_id": "M_DELIVERY",
+        "reply": "Bưu gửi khớp với đơn bạn đang chờ, nhưng khoản thu thêm chỉ xuất hiện trong tin nhắn. Hãy kiểm tra phí trong chi tiết đúng đơn.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "PUBLIC",
+      "title": "Dịch vụ công, thuế và định danh",
+      "source": "S1",
+      "scope_cues": [
+        "hồ sơ dịch vụ công",
+        "hoàn thuế",
+        "định danh điện tử"
+      ],
+      "questions": [
+        {
+          "id": "Q23",
+          "key": "PUBLIC_FILE",
+          "kind": "CONTEXT",
+          "gate": "FILING_NOTICE",
+          "variants": [
+            "Bạn có tự nộp hồ sơ liên quan trước đó không?",
+            "Thủ tục đang được nhắc tới có phải do bạn khởi tạo không?"
+          ],
+          "why": "Để chọn cách kiểm tra hồ sơ.",
+          "options": [
+            {
+              "code": "Q23_OPENED",
+              "label": "Đã nộp",
+              "value": "OPENED",
+              "template_id": "T_Q23_OPENED",
+              "reply": "Bạn đã nộp hồ sơ. Hãy kiểm tra yêu cầu bổ sung qua kênh chính thức của nơi tiếp nhận.",
+              "cues": [
+                "đã gửi hồ sơ",
+                "tôi đã làm thủ tục"
+              ]
+            },
+            {
+              "code": "Q23_NONE",
+              "label": "Không nộp",
+              "value": "NONE",
+              "template_id": "T_Q23_NONE",
+              "reply": "Bạn chưa khởi tạo thủ tục. Đừng cung cấp giấy tờ theo thông báo này. Hãy kiểm tra qua cơ quan phụ trách.",
+              "cues": [
+                "chưa từng nộp",
+                "không làm thủ tục này"
+              ]
+            },
+            {
+              "code": "Q23_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q23_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "điền hộ người khác"
+        },
+        {
+          "id": "Q24",
+          "key": "PUBLIC_APP",
+          "kind": "CONTEXT",
+          "gate": "INSTALL_REQUEST",
+          "variants": [
+            "Họ đề nghị cài ứng dụng từ đâu?",
+            "Bạn được hướng tới kho ứng dụng hay một tệp gửi riêng?"
+          ],
+          "why": "Nguồn tải giúp chọn bước bảo vệ phù hợp.",
+          "options": [
+            {
+              "code": "Q24_FILE",
+              "label": "Tệp gửi riêng",
+              "value": "FILE",
+              "template_id": "T_Q24_FILE",
+              "reply": "Bạn nhận tệp cài đặt riêng. Dừng thao tác với tệp và đối chiếu hướng dẫn trên cổng chính thức.",
+              "cues": [
+                "gửi bộ cài riêng",
+                "tải tệp từ tin nhắn"
+              ]
+            },
+            {
+              "code": "Q24_STORE",
+              "label": "Kho ứng dụng",
+              "value": "STORE",
+              "template_id": "T_Q24_STORE",
+              "reply": "Nguồn cài đặt được nhắc tới là kho ứng dụng. Hãy đối chiếu đúng tên nhà phát hành với hướng dẫn của cơ quan phụ trách.",
+              "cues": [
+                "tìm trên kho ứng dụng",
+                "tự tra trên cửa hàng ứng dụng"
+              ]
+            },
+            {
+              "code": "Q24_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q24_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "chỉ xem ảnh biểu tượng"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q23_OPENED",
+          "Q24_FILE"
+        ],
+        "template_id": "M_PUBLIC",
+        "reply": "Bạn đã nộp hồ sơ, nhưng tệp riêng vẫn cần kiểm tra độc lập. Dừng thao tác với tệp đó.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "JOB",
+      "title": "Tuyển dụng và cộng tác viên",
+      "source": "S1",
+      "scope_cues": [
+        "nạp tiền làm nhiệm vụ",
+        "cộng tác viên",
+        "phí nhận việc"
+      ],
+      "questions": [
+        {
+          "id": "Q25",
+          "key": "JOB_FEE",
+          "kind": "CONTEXT",
+          "gate": "JOB_DEPOSIT",
+          "variants": [
+            "Bên tuyển dụng có yêu cầu ứng tiền để nhận việc không?",
+            "Bạn có phải đóng tiền trước khi được giao việc không?"
+          ],
+          "why": "Để phân biệt hồ sơ ứng tuyển với yêu cầu ứng tiền.",
+          "options": [
+            {
+              "code": "Q25_REQUIRED",
+              "label": "Có yêu cầu",
+              "value": "REQUIRED",
+              "template_id": "T_Q25_REQUIRED",
+              "reply": "Bạn được yêu cầu ứng tiền nhận việc. Dừng nộp thêm và kiểm tra vị trí tuyển dụng trực tiếp với đơn vị tuyển.",
+              "cues": [
+                "đòi đặt cọc nhận việc",
+                "bắt ứng vốn"
+              ]
+            },
+            {
+              "code": "Q25_NO_FEE",
+              "label": "Không yêu cầu",
+              "value": "NO_FEE",
+              "template_id": "T_Q25_NO_FEE",
+              "reply": "Bạn nói chưa có yêu cầu ứng tiền. Hãy kiểm tra người nhận hồ sơ trước khi gửi thêm giấy tờ.",
+              "cues": [
+                "không cần ứng trước",
+                "chưa ai yêu cầu đặt cọc"
+              ]
+            },
+            {
+              "code": "Q25_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q25_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "nộp hồ sơ"
+        },
+        {
+          "id": "Q26",
+          "key": "JOB_PAYOUT",
+          "kind": "CONTEXT",
+          "gate": "WAGE_WITHDRAWAL",
+          "variants": [
+            "Rút tiền công có bị kèm điều kiện nộp thêm không?",
+            "Để nhận tiền công, họ có yêu cầu bạn nạp tiếp không?"
+          ],
+          "why": "Để xác định bước cần dừng.",
+          "options": [
+            {
+              "code": "Q26_LOCKED",
+              "label": "Phải nạp thêm",
+              "value": "LOCKED",
+              "template_id": "T_Q26_LOCKED",
+              "reply": "Bạn đang bị yêu cầu nạp thêm để lấy tiền công. Đừng nạp tiếp. Giữ lại thông báo và biên nhận đã có.",
+              "cues": [
+                "đóng tiền mới lĩnh được",
+                "nạp để mở rút công"
+              ]
+            },
+            {
+              "code": "Q26_RECEIVED",
+              "label": "Đã nhận, không nạp thêm",
+              "value": "RECEIVED",
+              "template_id": "T_Q26_RECEIVED",
+              "reply": "Bạn đã nhận khoản tiền công này. Điều đó chưa xác minh các nhiệm vụ sau. Hãy kiểm tra riêng từng yêu cầu mới.",
+              "cues": [
+                "đã lĩnh mà không cần nạp",
+                "đã nhận công miễn phí rút"
+              ]
+            },
+            {
+              "code": "Q26_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q26_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "mới thấy số công"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q25_REQUIRED",
+          "Q26_RECEIVED"
+        ],
+        "template_id": "M_JOB",
+        "reply": "Khoản công trước đã được trả. Dừng yêu cầu ứng tiền mới và đối chiếu với bên tuyển dụng.",
+        "relation": "PREVIOUS_PAYOUT_CURRENT_REQUEST"
+      }
+    },
+    {
+      "group": "SHOP",
+      "title": "Mua bán và hoàn tiền trên sàn",
+      "source": "S1",
+      "scope_cues": [
+        "hoàn tiền đơn hàng",
+        "đổi trả trên sàn",
+        "xác nhận đơn mua"
+      ],
+      "questions": [
+        {
+          "id": "Q27",
+          "key": "SHOP_PATH",
+          "kind": "CONTEXT",
+          "gate": "ORDER_CHANNEL",
+          "variants": [
+            "Bạn được hướng dẫn xử lý đơn trong sàn hay ở trang gửi riêng?",
+            "Thao tác với đơn hàng nằm ở trang của sàn hay ở đường dẫn bên ngoài?"
+          ],
+          "why": "Để chọn đúng kênh kiểm tra thao tác mua bán.",
+          "options": [
+            {
+              "code": "Q27_ORDER_PAGE",
+              "label": "Từ đơn trên sàn",
+              "value": "ORDER_PAGE",
+              "template_id": "T_Q27_ORDER_PAGE",
+              "reply": "Yêu cầu này liên quan đến trang đơn hàng trên sàn. Hãy theo dõi tiến độ ngay tại đó và kiểm tra nếu có yêu cầu chuyển sang kênh khác.",
+              "cues": [
+                "trong mục đơn mua",
+                "từ lịch sử trên sàn"
+              ]
+            },
+            {
+              "code": "Q27_OUTSIDE",
+              "label": "Trang gửi riêng",
+              "value": "OUTSIDE",
+              "template_id": "T_Q27_OUTSIDE",
+              "reply": "Bạn được hướng dẫn dùng một trang ngoài sàn. Hãy kiểm tra với hỗ trợ của sàn trước khi điền thêm.",
+              "cues": [
+                "trang ngoài của khách",
+                "liên kết ngoài sàn"
+              ]
+            },
+            {
+              "code": "Q27_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q27_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "bài hướng dẫn đổi trả"
+        },
+        {
+          "id": "Q28",
+          "key": "SHOP_ROLE",
+          "kind": "CONTEXT",
+          "gate": "REFUND_OR_RECEIPT",
+          "variants": [
+            "Bạn đang bán hàng hay đang chờ hoàn khoản đã mua?",
+            "Bạn đang nhận tiền bán hàng hay đợi hoàn khoản đã mua?"
+          ],
+          "why": "Hai bên có nơi kiểm tra khác nhau.",
+          "options": [
+            {
+              "code": "Q28_SELLER",
+              "label": "Người bán",
+              "value": "SELLER",
+              "template_id": "T_Q28_SELLER",
+              "reply": "Bạn là người bán. Kiểm tra khoản thực nhận trong tài khoản của mình, đừng dựa vào ảnh biên nhận của khách.",
+              "cues": [
+                "tôi là chủ shop",
+                "mình là người bán"
+              ]
+            },
+            {
+              "code": "Q28_BUYER",
+              "label": "Người mua chờ hoàn tiền",
+              "value": "BUYER",
+              "template_id": "T_Q28_BUYER",
+              "reply": "Bạn là người mua đang chờ hoàn tiền. Hãy xem trạng thái hoàn trong đơn mua gốc.",
+              "cues": [
+                "mua rồi chờ hoàn",
+                "khách mua chờ trả tiền lại"
+              ]
+            },
+            {
+              "code": "Q28_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q28_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "mua và bán hai đơn khác"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q27_OUTSIDE",
+          "Q28_SELLER"
+        ],
+        "template_id": "M_SHOP",
+        "reply": "Bạn là người bán và được gửi trang ngoài sàn. Hãy kiểm tra khoản thực nhận trực tiếp trong tài khoản.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "SOCIAL",
+      "title": "Mạng xã hội và bình chọn",
+      "source": "S4",
+      "scope_cues": [
+        "bình chọn trực tuyến",
+        "đăng nhập để bình chọn",
+        "bỏ phiếu cuộc thi"
+      ],
+      "questions": [
+        {
+          "id": "Q29",
+          "key": "VOTE_AUTH",
+          "kind": "CONTEXT",
+          "gate": "VOTE_LOGIN",
+          "variants": [
+            "Trang bình chọn có đòi đăng nhập tài khoản khác không?",
+            "Để bỏ phiếu, bạn có được yêu cầu đăng nhập mạng xã hội không?"
+          ],
+          "why": "Phân biệt trang xem kết quả với yêu cầu truy cập tài khoản.",
+          "options": [
+            {
+              "code": "Q29_REQUIRED",
+              "label": "Có yêu cầu",
+              "value": "REQUIRED",
+              "template_id": "T_Q29_REQUIRED",
+              "reply": "Bạn thấy yêu cầu đăng nhập tài khoản khác để bình chọn. Đừng nhập thông tin ở trang đó. Hãy kiểm tra thể lệ qua ban tổ chức.",
+              "cues": [
+                "bắt đăng nhập để bỏ phiếu",
+                "đòi tài khoản khác"
+              ]
+            },
+            {
+              "code": "Q29_VIEW_ONLY",
+              "label": "Chỉ xem",
+              "value": "VIEW_ONLY",
+              "template_id": "T_Q29_VIEW_ONLY",
+              "reply": "Bạn cho biết mình mới xem trang bình chọn. Hãy kiểm tra nguồn công bố trước khi chia sẻ trang.",
+              "cues": [
+                "chỉ xem bảng xếp hạng",
+                "chỉ xem điểm"
+              ]
+            },
+            {
+              "code": "Q29_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q29_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "trích lời cảnh báo đăng nhập"
+        },
+        {
+          "id": "Q30",
+          "key": "CONTACT_CHECK",
+          "kind": "CONTEXT",
+          "gate": "CONTACT_REPLIED",
+          "variants": [
+            "Bạn đã liên hệ người nhờ bình chọn qua kênh khác chưa?",
+            "Người quen có xác nhận yêu cầu khi bạn gọi riêng không?"
+          ],
+          "why": "Để tách tài khoản nhắn tin khỏi người thật.",
+          "options": [
+            {
+              "code": "Q30_DENIED",
+              "label": "Đã phủ nhận",
+              "value": "DENIED",
+              "template_id": "T_Q30_DENIED",
+              "reply": "Theo bạn, người quen đã phủ nhận lời nhờ. Dừng thao tác với liên kết và báo cho họ biết về tin nhắn.",
+              "cues": [
+                "bạn bảo không nhờ",
+                "chính chủ phủ nhận"
+              ]
+            },
+            {
+              "code": "Q30_UNREACHED",
+              "label": "Chưa liên hệ được",
+              "value": "UNREACHED",
+              "template_id": "T_Q30_UNREACHED",
+              "reply": "Bạn chưa liên hệ được người nhờ. Tạm hoãn bình chọn và thử một kênh khác đã biết.",
+              "cues": [
+                "gọi không bắt máy",
+                "vẫn chưa liên lạc được"
+              ]
+            },
+            {
+              "code": "Q30_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q30_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "chưa rõ ai nhắn"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q29_REQUIRED",
+          "Q30_DENIED"
+        ],
+        "template_id": "M_SOCIAL",
+        "reply": "Người quen đã phủ nhận lời nhờ, trong khi trang bình chọn vẫn yêu cầu đăng nhập. Đừng đăng nhập vào trang này.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "EDU",
+      "title": "Học bổng và đào tạo",
+      "source": "S5",
+      "scope_cues": [
+        "phí xét học bổng",
+        "bảo lưu học bổng",
+        "hồ sơ trao đổi sinh viên"
+      ],
+      "questions": [
+        {
+          "id": "Q31",
+          "key": "SCHOOL_CHECK",
+          "kind": "CONTEXT",
+          "gate": "SCHOOL_NOTICE",
+          "variants": [
+            "Bạn đã đối chiếu chương trình với trường chưa?",
+            "Kênh chính thức của trường trả lời thế nào về chương trình?"
+          ],
+          "why": "Để tránh yêu cầu kiểm tra lại bước đã hoàn tất.",
+          "options": [
+            {
+              "code": "Q31_DENIED",
+              "label": "Trường phủ nhận",
+              "value": "DENIED",
+              "template_id": "T_Q31_DENIED",
+              "reply": "Bạn cho biết trường đã phủ nhận chương trình. Dừng nộp hồ sơ và chuyển thông báo cho đầu mối của trường.",
+              "cues": [
+                "trường xác nhận không tổ chức",
+                "khoa bác bỏ"
+              ]
+            },
+            {
+              "code": "Q31_PENDING",
+              "label": "Đang chờ phản hồi",
+              "value": "PENDING",
+              "template_id": "T_Q31_PENDING",
+              "reply": "Bạn đã hỏi trường và đang chờ phản hồi. Hãy tạm giữ hồ sơ và chưa nộp thêm phí.",
+              "cues": [
+                "đang đợi trường trả lời",
+                "hỏi rồi chưa có hồi âm"
+              ]
+            },
+            {
+              "code": "Q31_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q31_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "trường chỉ xác nhận một phần"
+        },
+        {
+          "id": "Q32",
+          "key": "DOC_STAGE",
+          "kind": "CONTEXT",
+          "gate": "ID_UPLOAD",
+          "variants": [
+            "Bạn đã gửi bản chụp giấy tờ cho bên nhận hồ sơ chưa?",
+            "Giấy tờ đã được gửi đi hay bạn mới chuẩn bị?"
+          ],
+          "why": "Để chọn hướng dẫn trước hoặc sau khi chia sẻ.",
+          "options": [
+            {
+              "code": "Q32_SENT",
+              "label": "Đã gửi ảnh",
+              "value": "SENT",
+              "template_id": "T_Q32_SENT",
+              "reply": "Bạn đã gửi bản chụp. Đừng gửi thêm. Hãy lưu thông tin nơi đã nhận và liên hệ trường qua kênh tự tìm để được hỗ trợ.",
+              "cues": [
+                "đã tải ảnh giấy tờ lên",
+                "đã nộp bản chụp"
+              ]
+            },
+            {
+              "code": "Q32_LOCAL",
+              "label": "Mới chuẩn bị",
+              "value": "LOCAL",
+              "template_id": "T_Q32_LOCAL",
+              "reply": "Bản chụp vẫn ở phía bạn. Chỉ nộp sau khi xác nhận đúng cổng tiếp nhận của trường.",
+              "cues": [
+                "mới chụp chưa gửi",
+                "ảnh vẫn chỉ ở máy"
+              ]
+            },
+            {
+              "code": "Q32_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q32_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "ảnh do người khác gửi"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q31_DENIED",
+          "Q32_SENT"
+        ],
+        "template_id": "M_EDU",
+        "reply": "Trường đã phủ nhận và bạn đã gửi ảnh. Dừng gửi thêm, lưu nơi nhận và báo với trường qua kênh chính thức.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "TRAVEL",
+      "title": "Đặt phòng và du lịch",
+      "source": "S6",
+      "scope_cues": [
+        "tiền cọc phòng",
+        "giữ phòng",
+        "xác nhận đặt phòng"
+      ],
+      "questions": [
+        {
+          "id": "Q33",
+          "key": "BOOKING_CHECK",
+          "kind": "CONTEXT",
+          "gate": "ROOM_REFERENCE",
+          "variants": [
+            "Cơ sở lưu trú xác nhận mã đặt phòng thế nào?",
+            "Bạn đã kiểm tra với khách sạn qua số tự tìm chưa?"
+          ],
+          "why": "Để phân biệt đặt chỗ đã được xác nhận với thông báo rời.",
+          "options": [
+            {
+              "code": "Q33_FOUND",
+              "label": "Có đặt phòng",
+              "value": "FOUND",
+              "template_id": "T_Q33_FOUND",
+              "reply": "Bạn đã được xác nhận có đặt phòng. Hãy kiểm tra riêng điều kiện và tài khoản nhận cọc trước khi làm theo yêu cầu mới.",
+              "cues": [
+                "lễ tân xác nhận có phòng đã đặt",
+                "cơ sở tìm thấy đơn"
+              ]
+            },
+            {
+              "code": "Q33_ABSENT",
+              "label": "Không tìm thấy",
+              "value": "ABSENT",
+              "template_id": "T_Q33_ABSENT",
+              "reply": "Khách sạn không tìm thấy đặt chỗ theo lời bạn. Tạm dừng chuyển thêm và giữ xác nhận đặt phòng để đối chiếu.",
+              "cues": [
+                "không tra thấy đặt chỗ",
+                "khách sạn bảo không có mã này"
+              ]
+            },
+            {
+              "code": "Q33_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q33_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "mã đặt phòng khác"
+        },
+        {
+          "id": "Q34",
+          "key": "DEPOSIT_AGAIN",
+          "kind": "CONTEXT",
+          "gate": "DEPOSIT_REPEATED",
+          "variants": [
+            "Sau khoản cọc đầu, họ có yêu cầu chuyển lại không?",
+            "Bạn được yêu cầu đặt cọc lần hai hay chỉ nhận thông báo xác nhận?"
+          ],
+          "why": "Để tránh nhầm một biên nhận với yêu cầu chuyển tiếp.",
+          "options": [
+            {
+              "code": "Q34_REPEAT",
+              "label": "Yêu cầu chuyển lại",
+              "value": "REPEAT",
+              "template_id": "T_Q34_REPEAT",
+              "reply": "Bạn đã cọc và được yêu cầu chuyển lại. Đừng trả lần hai. Hãy đối chiếu khoản đầu với cơ sở lưu trú qua kênh độc lập.",
+              "cues": [
+                "đòi đặt cọc lại",
+                "phải chuyển cọc lần nữa"
+              ]
+            },
+            {
+              "code": "Q34_RECEIPT",
+              "label": "Chỉ xác nhận",
+              "value": "RECEIPT",
+              "template_id": "T_Q34_RECEIPT",
+              "reply": "Bạn nhận được xác nhận cọc, chưa có yêu cầu chuyển lại. Giữ biên nhận để đối chiếu khi nhận phòng.",
+              "cues": [
+                "chỉ gửi biên nhận cọc",
+                "xác nhận cọc không đòi thêm"
+              ]
+            },
+            {
+              "code": "Q34_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q34_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "mới hỏi giá phòng"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q33_FOUND",
+          "Q34_REPEAT"
+        ],
+        "template_id": "M_TRAVEL",
+        "reply": "Khách sạn xác nhận có đặt phòng. Yêu cầu chuyển cọc lại vẫn chưa được xác minh. Đừng chuyển lần hai, hãy đối chiếu khoản cọc đầu với khách sạn.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "INVEST",
+      "title": "Đầu tư và rút tiền",
+      "source": "S1",
+      "scope_cues": [
+        "rút tiền đầu tư",
+        "phí mở khóa rút tiền",
+        "sàn báo lãi"
+      ],
+      "questions": [
+        {
+          "id": "Q35",
+          "key": "WITHDRAW_STATUS",
+          "kind": "CONTEXT",
+          "gate": "PAYOUT_SHOWN",
+          "variants": [
+            "Bạn đã thấy tiền rút về tài khoản thật chưa?",
+            "Khoản rút mới hiện trên trang hay đã vào tài khoản bạn tự kiểm tra?"
+          ],
+          "why": "Để tránh coi số trên màn hình là tiền đã nhận.",
+          "options": [
+            {
+              "code": "Q35_DISPLAY",
+              "label": "Chỉ hiện trên trang",
+              "value": "DISPLAY",
+              "template_id": "T_Q35_DISPLAY",
+              "reply": "Bạn mới thấy thông báo trên trang. Chưa có căn cứ xác nhận tiền đã về. Hãy kiểm tra giao dịch ở tài khoản của bạn.",
+              "cues": [
+                "trang ghi có nhưng tiền chưa về",
+                "chỉ hiện số dư web"
+              ]
+            },
+            {
+              "code": "Q35_CREDITED",
+              "label": "Đã nhận khoản rút",
+              "value": "CREDITED",
+              "template_id": "T_Q35_CREDITED",
+              "reply": "Bạn đã nhận khoản rút này. Điều đó chưa xác minh độ tin cậy của những yêu cầu nộp tiền tiếp theo.",
+              "cues": [
+                "đã nhận tiền rút",
+                "tài khoản đã ghi có khoản rút"
+              ]
+            },
+            {
+              "code": "Q35_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q35_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "chỉ có ảnh sao kê của người khác"
+        },
+        {
+          "id": "Q36",
+          "key": "UNLOCK_FEE",
+          "kind": "CONTEXT",
+          "gate": "WITHDRAWAL_FEE",
+          "variants": [
+            "Để rút tiền, họ có yêu cầu nộp riêng một khoản phí không?",
+            "Khoản phí được yêu cầu chuyển thêm hay chỉ được liệt kê trên màn hình?"
+          ],
+          "why": "Để phân biệt yêu cầu trả tiền với thông tin biểu phí.",
+          "options": [
+            {
+              "code": "Q36_TRANSFER",
+              "label": "Bắt chuyển thêm",
+              "value": "TRANSFER",
+              "template_id": "T_Q36_TRANSFER",
+              "reply": "Bạn bị yêu cầu nộp thêm để rút tiền. Tạm dừng chuyển và lưu lại thông báo cùng lịch sử giao dịch.",
+              "cues": [
+                "chuyển riêng mới rút",
+                "đòi đóng phí mở rút"
+              ]
+            },
+            {
+              "code": "Q36_INFO",
+              "label": "Chỉ xem biểu phí",
+              "value": "INFO",
+              "template_id": "T_Q36_INFO",
+              "reply": "Bạn đang xem biểu phí. Chưa có căn cứ nói bạn đã bị yêu cầu chuyển một khoản riêng. Hãy đối chiếu điều kiện rút bằng nguồn độc lập.",
+              "cues": [
+                "chỉ niêm yết biểu phí",
+                "mới xem bảng phí"
+              ]
+            },
+            {
+              "code": "Q36_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q36_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "có phí nhưng chưa rõ cách thu"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q35_CREDITED",
+          "Q36_TRANSFER"
+        ],
+        "template_id": "M_INVEST",
+        "reply": "Khoản rút trước đã về nhưng lần này có yêu cầu nộp riêng. Tạm dừng nộp thêm và lưu thông báo.",
+        "relation": "PREVIOUS_PAYOUT_CURRENT_REQUEST"
+      }
+    },
+    {
+      "group": "LOAN",
+      "title": "Vay trực tuyến và giải ngân",
+      "source": "S1",
+      "scope_cues": [
+        "phí giải ngân",
+        "mở hồ sơ vay",
+        "duyệt khoản vay"
+      ],
+      "questions": [
+        {
+          "id": "Q37",
+          "key": "LOAN_REQUEST",
+          "kind": "CONTEXT",
+          "gate": "LOAN_NOTICE",
+          "variants": [
+            "Bạn có chủ động đăng ký khoản vay này không?",
+            "Hồ sơ vay do bạn mở hay tự xuất hiện trong tin báo?"
+          ],
+          "why": "Để chọn cách xử lý thông báo khoản vay.",
+          "options": [
+            {
+              "code": "Q37_MY_REQUEST",
+              "label": "Tự đăng ký",
+              "value": "MY_REQUEST",
+              "template_id": "T_Q37_MY_REQUEST",
+              "reply": "Bạn có đăng ký vay. Hãy đối chiếu đơn vị tiếp nhận và trạng thái hồ sơ qua kênh chính thức bạn tự mở.",
+              "cues": [
+                "chính tôi nộp đơn vay",
+                "tự làm hồ sơ vay"
+              ]
+            },
+            {
+              "code": "Q37_NOT_MINE",
+              "label": "Không đăng ký",
+              "value": "NOT_MINE",
+              "template_id": "T_Q37_NOT_MINE",
+              "reply": "Bạn chưa đăng ký khoản vay này. Đừng xác nhận hồ sơ trong tin nhắn. Hãy liên hệ đơn vị bị nêu tên qua kênh tự tìm.",
+              "cues": [
+                "tôi không xin vay",
+                "chưa hề đăng ký vay"
+              ]
+            },
+            {
+              "code": "Q37_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q37_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "đang tính thử tiền lãi"
+        },
+        {
+          "id": "Q38",
+          "key": "LOAN_RELEASE",
+          "kind": "CONTEXT",
+          "gate": "DISBURSEMENT_NOTICE",
+          "variants": [
+            "Bạn đã thấy khoản tiền được nhắc tới trong tài khoản của mình chưa?",
+            "Bạn tự thấy tiền vào tài khoản hay mới nhận thông báo từ bên cho vay?"
+          ],
+          "why": "Để tránh nhầm bước duyệt với nhận tiền.",
+          "options": [
+            {
+              "code": "Q38_NOTICE",
+              "label": "Chỉ nhận thông báo, chưa thấy tiền",
+              "value": "NOTICE",
+              "template_id": "T_Q38_NOTICE",
+              "reply": "Bạn mới nhận thông báo, chưa thấy tiền vào tài khoản. Đừng chuyển thêm phí dựa vào thông báo đó.",
+              "cues": [
+                "đã báo duyệt nhưng chưa thấy tiền",
+                "mới có thông báo giải ngân"
+              ]
+            },
+            {
+              "code": "Q38_RECEIVED",
+              "label": "Tiền đã vào",
+              "value": "RECEIVED",
+              "template_id": "T_Q38_RECEIVED",
+              "reply": "Bạn thấy tiền đã vào tài khoản. Nếu khoản này ngoài dự kiến, hãy liên hệ ngân hàng qua kênh chính thức trước khi chuyển đi.",
+              "cues": [
+                "đã nhận tiền giải ngân",
+                "đã kiểm tra thấy tiền vào"
+              ]
+            },
+            {
+              "code": "Q38_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q38_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "phê duyệt trên ảnh của bên khác"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q37_NOT_MINE",
+          "Q38_RECEIVED"
+        ],
+        "template_id": "M_LOAN",
+        "reply": "Bạn không đăng ký vay nhưng đã thấy tiền vào tài khoản. Chưa rõ nguồn tiền. Hãy liên hệ ngân hàng qua kênh tự tìm trước khi chuyển đi.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "REWARD",
+      "title": "Quà tặng và trúng thưởng",
+      "source": "S1",
+      "scope_cues": [
+        "nhận quà trúng thưởng",
+        "phí nhận quà",
+        "thông báo trúng giải"
+      ],
+      "questions": [
+        {
+          "id": "Q39",
+          "key": "ENTRY",
+          "kind": "CONTEXT",
+          "gate": "PRIZE_NOTICE",
+          "variants": [
+            "Bạn có từng tham gia chương trình này không?",
+            "Bạn đã đăng ký dự thưởng trước khi nhận được tin này chưa?"
+          ],
+          "why": "Để biết có chương trình gốc để đối chiếu không.",
+          "options": [
+            {
+              "code": "Q39_ENTERED",
+              "label": "Có tham gia",
+              "value": "ENTERED",
+              "template_id": "T_Q39_ENTERED",
+              "reply": "Bạn đã tham gia dự thưởng. Hãy so kết quả với thông báo của chương trình gốc trước khi nhận quà.",
+              "cues": [
+                "từng đăng ký dự giải",
+                "có tham gia vòng quay"
+              ]
+            },
+            {
+              "code": "Q39_NO_ENTRY",
+              "label": "Không tham gia",
+              "value": "NO_ENTRY",
+              "template_id": "T_Q39_NO_ENTRY",
+              "reply": "Bạn chưa tham gia chương trình. Đừng gửi thông tin hoặc đóng phí theo thông báo trúng thưởng này.",
+              "cues": [
+                "chưa dự lần nào",
+                "không tham gia đợt này"
+              ]
+            },
+            {
+              "code": "Q39_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q39_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "không nhớ chương trình nào"
+        },
+        {
+          "id": "Q40",
+          "key": "GIFT_FEE",
+          "kind": "CONTEXT",
+          "gate": "PRIZE_FEE",
+          "variants": [
+            "Họ yêu cầu bạn trả phí để nhận quà không?",
+            "Bạn có được yêu cầu chuyển tiền trước khi nhận giải không?"
+          ],
+          "why": "Để chọn bước kiểm tra khoản thu.",
+          "options": [
+            {
+              "code": "Q40_PAY_FIRST",
+              "label": "Phải trả trước",
+              "value": "PAY_FIRST",
+              "template_id": "T_Q40_PAY_FIRST",
+              "reply": "Bạn được yêu cầu trả trước để nhận giải. Tạm dừng và đối chiếu điều lệ qua kênh chính thức của đơn vị tổ chức.",
+              "cues": [
+                "chuyển phí mới phát quà",
+                "nộp trước để nhận thưởng"
+              ]
+            },
+            {
+              "code": "Q40_FREE",
+              "label": "Chưa có yêu cầu trả phí",
+              "value": "FREE",
+              "template_id": "T_Q40_FREE",
+              "reply": "Bạn chưa thấy yêu cầu trả phí. Hãy xác minh chương trình trước khi cung cấp thông tin nhận quà.",
+              "cues": [
+                "chưa ai thu phí nhận giải",
+                "không yêu cầu phí nhận quà"
+              ]
+            },
+            {
+              "code": "Q40_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q40_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "phí mua sản phẩm trước đó"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q39_ENTERED",
+          "Q40_PAY_FIRST"
+        ],
+        "template_id": "M_REWARD",
+        "reply": "Bạn có dự thưởng, nhưng yêu cầu trả trước cần đối chiếu riêng với ban tổ chức. Hãy tạm dừng chuyển.",
+        "relation": "SAME_CASE"
+      }
+    },
+    {
+      "group": "RECOVERY",
+      "title": "Dịch vụ hỗ trợ lấy lại tiền",
+      "source": "S1",
+      "scope_cues": [
+        "hỗ trợ thu hồi tiền",
+        "lấy lại tiền đã mất",
+        "phí thu hồi"
+      ],
+      "questions": [
+        {
+          "id": "Q41",
+          "key": "RECOVERY_CONTACT",
+          "kind": "CONTEXT",
+          "gate": "RECOVERY_OFFER",
+          "variants": [
+            "Ai chủ động liên hệ về việc thu hồi tiền?",
+            "Bạn tự tìm kênh hỗ trợ hay có người nhắn tới trước?"
+          ],
+          "why": "Để phân biệt đầu mối tự tìm với lời mời tự phát.",
+          "options": [
+            {
+              "code": "Q41_INBOUND",
+              "label": "Họ nhắn trước",
+              "value": "INBOUND",
+              "template_id": "T_Q41_INBOUND",
+              "reply": "Người hỗ trợ đã tự tìm tới bạn. Đừng gửi thêm hồ sơ cho họ. Hãy dùng đầu mối chính thức mà bạn tự kiểm tra.",
+              "cues": [
+                "bên hỗ trợ tìm tới trước",
+                "họ tự liên hệ trước"
+              ]
+            },
+            {
+              "code": "Q41_SELF",
+              "label": "Tôi tìm trước",
+              "value": "SELF",
+              "template_id": "T_Q41_SELF",
+              "reply": "Bạn chủ động tìm bên hỗ trợ. Điều này chưa xác minh được tư cách của họ. Hãy kiểm tra đầu mối độc lập.",
+              "cues": [
+                "tự nhờ bên đó trước",
+                "tôi tìm họ trước"
+              ]
+            },
+            {
+              "code": "Q41_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q41_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "người quen chỉ kể lại"
+        },
+        {
+          "id": "Q42",
+          "key": "RECOVERY_PREPAY",
+          "kind": "CONTEXT",
+          "gate": "RECOVERY_FEE",
+          "variants": [
+            "Họ có yêu cầu ứng trước tiền để thu hồi khoản đã mất không?",
+            "Bên hỗ trợ có đòi chuyển phí trước khi xử lý không?"
+          ],
+          "why": "Để tách khoản mất ban đầu khỏi khoản phí mới.",
+          "options": [
+            {
+              "code": "Q42_ASKED",
+              "label": "Có yêu cầu phí",
+              "value": "ASKED",
+              "template_id": "T_Q42_ASKED",
+              "reply": "Bạn đang được yêu cầu trả thêm phí thu hồi. Đừng chuyển tiếp. Khi trình báo, tách khoản đã mất khỏi yêu cầu phí mới này.",
+              "cues": [
+                "phải trả phí lấy lại tiền",
+                "đòi ứng phí thu hồi"
+              ]
+            },
+            {
+              "code": "Q42_NOT_ASKED",
+              "label": "Chưa yêu cầu phí",
+              "value": "NOT_ASKED",
+              "template_id": "T_Q42_NOT_ASKED",
+              "reply": "Bạn chưa nhận yêu cầu nộp phí hỗ trợ. Hãy giữ lại hồ sơ sự việc và chỉ chia sẻ qua kênh đã xác minh.",
+              "cues": [
+                "chưa yêu cầu phí lấy lại",
+                "không đòi tiền hỗ trợ trước"
+              ]
+            },
+            {
+              "code": "Q42_UNKNOWN",
+              "label": "Chưa rõ",
+              "value": "UNKNOWN",
+              "template_id": null
+            },
+            {
+              "code": "Q42_SKIP",
+              "label": "Bỏ qua",
+              "value": null,
+              "template_id": null
+            }
+          ],
+          "exclude_when": "nhắc lại khoản mất ban đầu"
+        }
+      ],
+      "combination": {
+        "requires": [
+          "Q41_INBOUND",
+          "Q42_ASKED"
+        ],
+        "template_id": "M_RECOVERY",
+        "reply": "Bên hỗ trợ chủ động liên hệ và yêu cầu ứng trước. Đừng nộp phí. Giữ riêng bằng chứng của cả hai sự việc.",
+        "relation": "SAME_CASE"
+      }
+    }
+  ]
+}

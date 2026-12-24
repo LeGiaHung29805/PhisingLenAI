@@ -56,7 +56,7 @@ Cảnh báo P1 vẫn MEDIUM. Giới hạn chưa xác nhận danh tính của t�
 
 ## Mở rộng cho QB-VI-2
 
-Thêm `question_edition` và `response_edition` vào versions, `effective_context` là danh sách tối đa 11 khóa CONTEXT gồm key, value, event_id, revision và origin. Mỗi khóa chỉ lấy một head còn hiệu lực của session. Danh sách facts vẫn tối đa bảy CTX. Candidate chưa xác nhận, issue bỏ qua và tombstone không vào cả hai danh sách. effective_context chỉ dùng để chọn câu, giới hạn và lời khuyên theo giai đoạn. Không gửi sang provider. Nếu một giá trị bắt buộc cho diễn giải mà hợp đồng ngoài không hỗ trợ thì ghép tại chỗ.
+Thêm `question_edition` và `response_edition` vào versions, `effective_context` là danh sách tối đa 11 khóa CONTEXT cho QB-VI-2 hoặc 35 cho [SITE-VI-3](site-questions.md) gồm key, value, event_id, revision và origin. Mỗi khóa chỉ lấy một head còn hiệu lực của session. Danh sách facts vẫn tối đa bảy CTX. Candidate chưa xác nhận, issue bỏ qua và tombstone không vào cả hai danh sách. effective_context chỉ dùng để chọn câu, giới hạn và lời khuyên theo giai đoạn. Không gửi sang provider. Nếu một giá trị bắt buộc cho diễn giải mà hợp đồng ngoài không hỗ trợ thì ghép tại chỗ.
 
 ## Phản ví dụ tối thiểu
 

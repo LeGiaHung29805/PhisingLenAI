@@ -28,8 +28,8 @@ Kiểm lại quyền, xóa và độ mới trước cả phản hồi dự phòn
 | F18 | Mất cả gói lời đáp hoặc không xác minh được policy diễn đạt | Cảnh báo P1 đã lưu và câu bảo vệ độc lập đóng kèm bản ứng dụng | Dừng mọi phần sinh, cảnh báo kỹ thuật. Không tự giảm về REVIEW. 0 |
 | F19 | Không có đồng ý, quota hết, circuit mở, thiếu bảng giá, payload quá dài | Hướng dẫn đầy đủ đã soạn sẵn | Không thử provider khác, không chờ quota. 0 |
 | F20 | Worker khác đã giữ lượt hoặc cam kết nhưng không rõ gửi | Bản đã kiểm còn quyền hoặc mẫu độc lập | Không gửi đúp. Đối soát UNKNOWN sau crash. 0 mới |
-| F21 | Provider lỗi hoặc timeout sau gửi | TIMEOUT khi đúng nguyên nhân, còn lại dùng mẫu | Tổng tối đa 1 lần. Không retry, phí chưa biết là null |
-| F22 | ABSTAIN, JSON sai, sai alias, đổi hành động hoặc thiếu ý bắt buộc | Mẫu trước gửi, không trả một phần câu sinh | Ghi loại từ chối, không gọi sửa. Tổng tối đa 1 |
+| F21 | Provider lỗi hoặc timeout sau gửi | TIMEOUT khi đúng nguyên nhân, còn lại dùng mẫu | Tối đa 1 ở revision này, khóa lần sau. Không retry, phí chưa biết là null |
+| F22 | ABSTAIN, JSON sai, sai alias, đổi hành động hoặc thiếu ý bắt buộc | Mẫu trước gửi, không trả một phần câu sinh | Ghi loại từ chối, không gọi sửa. Tối đa 1 ở revision này, khóa lần sau |
 | F23 | Kết quả muộn sau thay đổi quyền, nguồn hoặc revision | F01 nếu mất quyền, nếu còn quyền đọc bản hiện hành | late_discarded, không khôi phục dữ liệu đã xóa. 0 mới |
 | F24 | Trace tổng hợp mất hoặc trễ | Giữ kết quả đã ghi, giao diện admin báo thiếu | Hàng đợi phát bù. Nếu không ghi được ledger ngân sách thì chặn gửi. 0 do lỗi |
 | F25 | Mất audit quản trị | Từ chối xem chi tiết, xuất hoặc thay đổi | 503, không tự cấp quyền. Không cản cảnh báo người dùng đã lưu hợp lệ |

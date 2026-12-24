@@ -32,8 +32,49 @@
     "id": "08-4",
     "input": {
       "check": "replay",
+      "actual_sends": 3,
+      "assessments": 1,
+      "cap": 2,
+      "revisions": [
+        1,
+        2,
+        3
+      ],
+      "second_authorized": true
+    },
+    "expected": {
+      "decision": "BLOCK"
+    }
+  },
+  {
+    "id": "08-5",
+    "input": {
+      "check": "send_limit_only",
+      "cap": 2,
       "actual_sends": 2,
-      "assessments": 1
+      "assessments": 1,
+      "revisions": [
+        1,
+        2
+      ],
+      "second_authorized": true
+    },
+    "expected": {
+      "decision": "PASS"
+    }
+  },
+  {
+    "id": "08-6",
+    "input": {
+      "check": "send_limit_only",
+      "cap": 2,
+      "actual_sends": 2,
+      "assessments": 1,
+      "revisions": [
+        1,
+        1
+      ],
+      "second_authorized": false
     },
     "expected": {
       "decision": "BLOCK"

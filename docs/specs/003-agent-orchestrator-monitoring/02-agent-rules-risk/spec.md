@@ -1,5 +1,7 @@
 # 02 · Agent xác minh và giải thích
 
+**SITE-VI-3** · [Chọn câu Q19–42](site-questions.md)
+
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
 
 [Phạm vi 003](../spec.md) · [Điều phối](../01-orchestrator/spec.md) · [Tra nguồn](../03-knowledge-rag/spec.md) · [Điều kiện diễn giải](../04-llm-guardrails/spec.md)

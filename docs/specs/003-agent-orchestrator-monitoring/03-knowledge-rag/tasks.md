@@ -24,3 +24,7 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 - [ ] **CX3** Chặn nạp OFFLINE_ONLY. Kiểm quyền từng head, rollback khi hỏng outbox, xóa cache khi rút và không tăng support khi lặp.
+
+## [Thẻ tri thức theo nhóm](site-catalog.md)
+
+- [ ] **SITE-VI-3** Nhập thẻ nháp, ghim phiên bản, time_scope, dependency và dấu chờ sửa trong DB. Thu hồi một thẻ loại cả mẫu ghép và bản cache, không lẫn hai chủ.

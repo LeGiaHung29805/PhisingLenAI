@@ -14,7 +14,7 @@
 | resolve_guide | release, locale, scope, action, flags, context | Claim có quyền, vị trí đoạn và điều kiện chặn. Bỏ hướng dẫn trước hành động nếu đã hoàn tất |
 | rank_context_cards | release, epoch, scope, Y, NO, UNKNOWN | Tối đa 5 thẻ định danh đã lọc, HINT chỉ dành cho chọn câu. Không trả hồ sơ người từng góp |
 | resolve_response | action, required_safety, limits, style, usage_stage | Mẫu đã duyệt, trạng thái hoàn tất và cảnh báo phải giữ |
-| project_for_explain | Gói vừa kiểm, cờ quyền hiện tại và ngân sách | Chỉ phát sinh ở lần chốt đầu đủ điều kiện. Không có đường dẫn từ LLM tới PostgreSQL |
+| project_for_explain | Gói vừa kiểm, cờ quyền hiện tại và ngân sách | Chỉ phát sinh khi chốt đủ điều kiện theo [trần từng bản](two-calls.md). Không có đường dẫn từ LLM tới PostgreSQL |
 
 Đọc lại ít nhất quyền, revision, deletion và epoch ngay trước phát. Nếu bước chậm làm gói hết hạn thì bỏ bản tạm. Không trả kết quả từ hai revision. Khóa kỹ thuật gói tạm gồm assessment, revision, release và epoch. Không cho controller tự cung cấp danh sách căn cứ chưa được kiểm.
 

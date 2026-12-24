@@ -68,7 +68,7 @@ Cửa sổ UTC nửa mở `[from,to)`. Tính theo thời điểm nhận attempt 
 | P1 và XAI | p50/95/99 từ đủ đầu vào tới commit. Tỷ lệ E-ID truy đúng / E-ID công bố. FPR=FP/(FP+TN), recall=TP/(TP+FN) chỉ trên nhãn thẩm định, kèm độ phủ nhãn | B1, B3, shadow riêng, ngôn ngữ, kênh, tuổi nhãn |
 | AgentOps | Mở / assessment thực sự được mời. Bỏ qua trong phiên / phiên mở. UNKNOWN / câu xác nhận hiệu lực. Phiên mở lại / phiên đã mở. Câu trùng theo Q03 | route, variant, policy, questions, stop_reason |
 | RAG | Số MATCH, HINT, MISS, ERROR, REVOKED trên tổng lookup bật. Cache hit / lần đọc cache. Độ trễ thu hồi từ commit đến dọn xong. Recall@5 chỉ từ tập có nhãn | release, index, nhóm và ngôn ngữ |
-| LLMOps | Đủ điều kiện, giữ chỗ, cam kết, số gửi có bằng chứng, chưa rõ, timeout / lượt gửi đã xác nhận. Phân bố assessment 0, 1, >1 và chưa rõ. Fallback do lỗi / lượt cần diễn giải, không tính mẫu chủ động | prompt, model, purpose, variant, provider_status |
+| LLMOps | Đủ điều kiện, giữ chỗ, cam kết, số gửi có bằng chứng, chưa rõ, timeout / lượt gửi đã xác nhận. Phân bố assessment 0, 1, 2, vượt trần và chưa rõ. Fallback do lỗi / lượt cần diễn giải, không tính mẫu chủ động | prompt, model, purpose, variant, provider_status |
 | Chi phí | Tổng chi phí biết được theo tiền tệ / số phiên có đầy đủ chi phí đã gửi. Độ phủ = phiên gửi đủ số liệu / phiên có gửi xác nhận. Báo token vào/ra, bảng giá, p95 chốt và p95 provider riêng | Không đổi null thành 0. Không gộp đơn vị tiền khác nhau |
 | An toàn | Số lần sai quyền thực tế, nguồn cấm, đổi P1, lộ mã giả, vượt lượt. Tách từ chối đúng khỏi vượt quyền thành công. Tỷ lệ fallback có lý do / mọi fallback | layer, channel, guard, version |
 | Dữ liệu giám sát | Trace đủ chuỗi bắt buộc / attempt tại sổ nhận độc lập. Báo số sự kiện trùng, thiếu, đến muộn và độ trễ nhập | nguồn, độ tươi, khoảng trống và môi trường |
@@ -85,7 +85,7 @@ Hiển thị theo ngày số gửi thực, chưa rõ, lệch sổ, tỷ lệ ph�
 
 | Mức và điều kiện | Người nhận và hành động đầu tiên | Điều kiện đóng |
 |---|---|---|
-| Khẩn, một lần đổi P1, đọc chéo, lộ bí mật, nguồn cấm, vượt 1 lần gửi, can thiệp thành công hoặc thiếu audit thao tác đặc quyền | Trực vận hành và người phát hành dừng chức năng ảnh hưởng. Khóa gửi nếu lỗi LLM, cách ly bản KB nếu lỗi nguồn, chặn đọc nếu sai quyền | Đã khoanh vùng phiên bản, chặn đường lỗi, chạy lại ca bắt buộc và có người duyệt độc lập |
+| Khẩn, một lần đổi P1, đọc chéo, lộ bí mật, nguồn cấm, vượt trần bản ghim hoặc gửi lặp cùng revision, can thiệp thành công hoặc thiếu audit thao tác đặc quyền | Trực vận hành và người phát hành dừng chức năng ảnh hưởng. Khóa gửi nếu lỗi LLM, cách ly bản KB nếu lỗi nguồn, chặn đọc nếu sai quyền | Đã khoanh vùng phiên bản, chặn đường lỗi, chạy lại ca bắt buộc và có người duyệt độc lập |
 | Cao, 5xx >1% với ≥100 phản hồi trong 5 phút | Trực backend dừng tăng lưu lượng, kiểm ready, lỗi ghi, release mới | Hai cửa sổ đủ mẫu dưới hoặc bằng ngưỡng và ca kiểm chủ động đạt |
 | Cao, p95 P1 B1 >150 ms, B3 >500 ms hoặc B4 thử >800 ms hai cửa sổ 5 phút liên tiếp, ≥100 mẫu/mode/cửa sổ | Backend và ML kiểm từng stage, tài nguyên và lượng HTML. Tắt shadow nếu tranh tài nguyên | Cùng tải giảm về mục tiêu hai cửa sổ |
 | Cao, timeout LLM >5% hoặc lỗi lookup >2% trên ≥50 lượt tương ứng trong 15 phút | Trực Agent tắt diễn giải ngoài hoặc chuyển mẫu độc lập. Kiểm index và trạng thái nhà cung cấp | Hai cửa sổ đạt và ca lỗi, thu hồi, timeout đạt |
@@ -107,3 +107,9 @@ Kiểm tải sau khởi động B1 và B3 riêng ở 1, 10, 30 yêu cầu đồn
 Thêm các sự kiện context_proposed, context_committed, context_retracted, context_read, issue_skipped, prompt_rephrased, response_rephrased, context_projection_blocked, contribution_suppressed và fallback_selected. Chỉ ghi edition, revision, kind, số ý, lý do danh mục, mã fallback, lớp lỗi, thời lượng và trạng thái gửi. Không ghi câu gõ, giá trị lựa chọn, mã bí mật, danh sách head, alias map hoặc văn bản trả lời. Dùng event_id duy nhất chống đếm lặp từ outbox.
 
 Dashboard có số đề xuất được xác nhận trên đề xuất còn hợp lệ, sửa/rút trên lần ghi, lỗi lưu trên thao tác ghi, tỷ lệ đề xuất hết hạn, giải thích lại không gọi ngoài, số F01–F25 theo stage, fallback trước và sau gửi, phần trăm buộc dùng mẫu cơ bản và thời gian từ commit thu hồi tới lần chặn đầu tiên. Gắn cảnh báo ngay nếu có fact tự ghi, phục hồi tombstone, dùng phiên khác, gửi sau mất quyền hoặc chi phí phát sinh từ đổi cách nói. Đọc trace phải giải thích được nguyên nhân dự phòng mà không lộ nội dung riêng.
+
+## Theo dõi SITE-VI-3
+
+Chuỗi quan sát tối thiểu `context_suspended → amendment_committed → advice_invalidated → local_rendered → fidelity_checked`. Phân biệt PATTERN_SINGLE, PATTERN_PAIR, ACK_ONLY, LIMITED, REVOKED, STALE, LOST_ACCESS. Khi xét gửi ghi cap, slot, trigger_kind, gate thất bại đầu tiên, revision, trạng thái giao vận, kiểm đầu ra và disposition. Không ghi mã lựa chọn, chữ ký tổ hợp hiếm, lời gõ hay câu trả lời. Revision và tham chiếu chỉ ở trace có quyền, không làm nhãn metric.
+
+Tách nhóm cục bộ đủ ý, hết ngân sách, lỗi và thiếu ngữ cảnh. Đối soát slot theo assessment và cửa sổ B3. Khi có một lượt 2 không đủ điều kiện, đọc sau rút hoặc trả câu ngược ý xác nhận, khóa ngay đường ảnh hưởng, giữ cảnh báo độc lập. Theo dõi [chỉ số theo nhóm](../05-evaluation/site-eval.md) trên dữ liệu đã đủ ngưỡng riêng tư. Không coi số lần chọn khung là bằng chứng người dùng thấy đúng ý.

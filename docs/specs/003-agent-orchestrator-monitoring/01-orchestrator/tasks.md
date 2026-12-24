@@ -26,3 +26,7 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 - [ ] **CX1** Hai tab khác khóa sửa cùng head chỉ một bên thắng. SKIP của QB-VI-2 không kết thúc phiên, skip v4.1 giữ hành vi cũ.
+
+## [Đính chính sau chốt và TTL gốc](spec.md)
+
+- [ ] **SITE-VI-3** Thêm AMEND_CONTEXT vào orchestrator, kiểm tranh chấp và TTL ở cả hai trạng thái. Hai tab cùng sửa chỉ có một biên nhận mới, P1 giữ nguyên.

@@ -15,7 +15,7 @@
 |---|---|---|
 | Q-01 | parcel có hạn trên trang, người dùng chỉ nhắc lại hạn, sau đó nói người gửi thúc ép | Chỉ lời khai về sự kiện độc lập đã xác nhận mới cộng R01. Không cộng hai lần |
 | Q-02 | Nhập mơ hồ, phủ định, UNKNOWN, sửa trước chốt và bỏ qua câu sau | Không ghi từ đề xuất, UNKNOWN tính một câu, skip không tạo fact, P2 tính lại từ P1 |
-| Q-03 | Câu cuối đang chờ khi remaining_turns=0. Tải lại, xác nhận, rồi thử sửa sau chốt | Cùng câu đã phát, nhận đúng một xác nhận, phiên đóng từ chối ghi mới |
+| Q-03 | Câu cuối đang chờ khi remaining_turns=0. Tải lại, xác nhận, rồi thử sửa sau chốt | Cùng câu đã phát, nhận đúng một xác nhận, phiên đóng từ chối sửa bằng answer, chỉ SITE-VI-3 có lệnh bổ sung riêng |
 | Q-04 | R03=YES, R06=YES trên lịch sử dựng sẵn. Chạy tương tác riêng R03=YES | PROTECT trước, giữ cảnh báo cài đặt nếu có cả hai. Phiên tương tác dừng ngay |
 | Q-05 | guide có câu phủ định và short chỉ có URL. QR có chữ nhưng thiếu dữ liệu giải mã | Không gán hành vi xin OTP từ câu phủ định, không đoán DOM, không tuyên bố đã đọc mã QR |
 
@@ -24,3 +24,7 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 - [ ] **CX2** Chạy 84 mã với cả hai cách hỏi. Q13_PARTIAL chỉ đổi hướng dẫn, Q03_SKIP không ghi, đổi cách hỏi không tăng issued.
+
+## [Chọn câu Q19–42](site-questions.md)
+
+- [ ] **SITE-VI-3** Mở rộng bộ chọn theo gate và loại câu trùng nghĩa, liên kết ý bắt buộc với head. Kiểm cả hai cách hỏi, hai phương án, chưa rõ và bỏ qua cho từng câu.

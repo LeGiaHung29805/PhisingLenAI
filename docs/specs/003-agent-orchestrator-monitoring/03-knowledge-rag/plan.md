@@ -30,3 +30,7 @@ Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` t�
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 Vị trí đề xuất `src/phisinglenai/knowledge/events.py`. Biên dịch [năm kho](context-retrieval.md) sau rà nguồn. Viết phần lưu ở `src/phisinglenai/persistence/context.py` theo [hợp đồng DB](context-db.md). Dùng [lịch sử hai chủ](context-history.json) cho test.
+
+## [Thẻ tri thức theo nhóm](site-catalog.md)
+
+Nhập thẻ nháp, ghim phiên bản, time_scope, dependency và dấu chờ sửa trong DB. Thu hồi một thẻ loại cả mẫu ghép và bản cache, không lẫn hai chủ.

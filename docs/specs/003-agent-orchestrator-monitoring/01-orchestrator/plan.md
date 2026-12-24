@@ -29,3 +29,7 @@ Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` t�
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 Vị trí đề xuất `src/phisinglenai/orchestrator/context_service.py`. Chuyển lệnh CHOOSE, SUPPLEMENT, CONFIRM, REPLACE và RETRACT qua cùng ranh giới giao dịch. Kiểm revision và tombstone trước khi trả, giữ ngân sách sau khi xóa.
+
+## [Đính chính sau chốt và TTL gốc](spec.md)
+
+Thêm AMEND_CONTEXT vào orchestrator, kiểm tranh chấp và TTL ở cả hai trạng thái. Hai tab cùng sửa chỉ có một biên nhận mới, P1 giữ nguyên.

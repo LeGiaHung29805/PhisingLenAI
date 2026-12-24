@@ -1,5 +1,7 @@
 # 04 · Hợp đồng diễn giải và phòng chống prompt injection
 
+**SITE-VI-3** · [Hai lượt có điều kiện](two-calls.md)
+
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
 
 [Phạm vi 003](../spec.md) · [Luật hành động](../02-agent-rules-risk/spec.md) · [Kết quả truy xuất](../03-knowledge-rag/spec.md) · [Cách đo](../05-evaluation/spec.md)
@@ -8,7 +10,7 @@
 
 [Gói căn cứ từ DB tới LLM](grounding.md) · [Kho phản hồi](responses.md) · [25 tình huống dự phòng](fallback.md)
 
-## L1 · Điều kiện cho một lần EXPLAIN
+## L1 · Điều kiện cho từng lần EXPLAIN
 
 Mặc định tắt. Backend dựng sẵn mẫu cơ bản trước khi xét gửi. Kiểm theo thứ tự, lưu mã đầu tiên bị loại và các cờ kiểm được. Điều kiện chưa biết được coi là chưa đạt.
 
@@ -20,16 +22,16 @@ Mặc định tắt. Backend dựng sẵn mẫu cơ bản trước khi xét gử
 | 4 | Không có lời khuyên tương ứng còn hiệu lực, truy xuất thành công trả MISS, thiếu mẫu chuyên biệt | CACHE_VALID hoặc LOOKUP_BLOCKED |
 | 5 | Căn cứ được phép gửi ra ngoài, tối thiểu một E-ID hợp lệ, không còn dữ liệu nhạy cảm hoặc chỉ dẫn đáng ngờ | INPUT_BLOCKED |
 | 6 | Prompt, model, giới hạn giá, quota và deadline hợp lệ, không có sự cố đang cô lập | BUDGET_BLOCKED |
-| 7 | Giành được quyền duy nhất theo assessment, không có lượt giữ trước | ALREADY_RESERVED |
+| 7 | Còn slot theo [hợp đồng](two-calls.md), chưa giữ lượt ở revision này, đủ điều kiện cho đúng slot | ALREADY_RESERVED |
 
 Trong đánh giá V0–V3, chỉ V1 có quyền xét gửi. Khi thử tổ hợp phải tạo cấu hình riêng được duyệt và tuân thủ toàn bộ cửa kiểm. Không gọi để dịch, phân loại, tạo câu hỏi, trích fact, tìm kiếm, chữa đầu ra hay tự chấm trong phiên thực. Tắt các lần thử lại tự động ở thư viện, hàng đợi và cổng mạng. Đề xuất mặc định thí điểm một yêu cầu tối đa 1.024 token vào, 192 token ra, 2.500 ms chờ nhà cung cấp, 3.000 ms toàn bước chốt. Nếu thiếu bảng giá hoặc không đủ ngân sách tối đa theo token, dùng mẫu. Khi vượt kích thước không cắt mất điều kiện hay phủ định để gửi.
 
 ### Vòng đời quyền gửi
 
-- Chèn `llm_reservation` duy nhất theo assessment, commit RESERVED. Chỉ worker sở hữu lượt mới tiếp tục. Quyền bị rút trước gửi thì CANCELLED, không hoàn lượt.
+- Chèn `llm_reservation` duy nhất theo assessment cũ hoặc `llm_dispatch` duy nhất theo slot và revision của SITE-VI-3, commit RESERVED. Chỉ worker sở hữu lượt mới tiếp tục. Quyền bị rút trước gửi thì CANCELLED, không hoàn lượt.
 - Kiểm lại điều kiện, đổi có điều kiện RESERVED → SENT và ghi `sent_count=1` trước khi ra mạng theo 002. Đây là **cam kết tiêu lượt**. Ghi `llm_sent` khi có bằng chứng bàn giao yêu cầu cho lớp vận chuyển. Nếu chết giữa hai bước, trạng thái gửi thực là UNKNOWN tới khi đối soát. Không suy số gửi từ hàng SENT và không gửi lại.
 - Thành công nhà cung cấp ghi SUCCESS, lỗi ERROR, quá hạn TIMEOUT. Lưu kết quả kiểm đầu ra riêng với trạng thái gọi. SUCCESS vẫn có thể bị loại. Ghi token/chi phí thiếu là null. Kết quả muộn ghi `late_discarded`, không thay lời khuyên hoặc hồi sinh phiên.
-- Lỗi sau giữ lượt luôn trả mẫu nếu còn quyền. Khi hai tab cùng chốt, tab sau đọc kết quả đã chốt hoặc trạng thái đang xử lý. Không mở quyền mới khi sửa, tải lại, chuyển model, xóa ngữ cảnh hay khởi động lại worker.
+- Lỗi sau giữ lượt luôn trả mẫu nếu còn quyền. Khi hai tab cùng chốt, tab sau đọc kết quả đã chốt hoặc trạng thái đang xử lý. Chỉ [thay đổi đã xác nhận](two-calls.md) mới được xét tiếp theo điều kiện slot 2. Không mở quyền mới khi chỉ đổi câu chữ, tải lại, chuyển model, xóa ngữ cảnh hay khởi động lại worker.
 
 ## L2 · Hợp đồng vào và ra
 

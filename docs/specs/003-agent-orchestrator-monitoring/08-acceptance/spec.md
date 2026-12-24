@@ -24,7 +24,7 @@ Khi triển khai, chạy lại từng ca dưới đây bằng đồng hồ kiể
 | O-08 | Ghi đúng lúc hết hạn 24 giờ, mở lại phiên đóng, start sau xóa ngữ cảnh | EXPIRED ở biên, không phát thêm, không khôi phục nội dung hay lượt gửi |
 | Q-01 | parcel có hạn trên trang, người dùng chỉ nhắc lại hạn, sau đó nói người gửi thúc ép | Chỉ lời khai về sự kiện độc lập đã xác nhận mới cộng R01. Không cộng hai lần |
 | Q-02 | Nhập mơ hồ, phủ định, UNKNOWN, sửa trước chốt và bỏ qua câu sau | Không ghi từ đề xuất, UNKNOWN tính một câu, skip không tạo fact, P2 tính lại từ P1 |
-| Q-03 | Câu cuối đang chờ khi remaining_turns=0. Tải lại, xác nhận, rồi thử sửa sau chốt | Cùng câu đã phát, nhận đúng một xác nhận, phiên đóng từ chối ghi mới |
+| Q-03 | Câu cuối đang chờ khi remaining_turns=0. Tải lại, xác nhận, rồi thử sửa sau chốt | Cùng câu đã phát, nhận đúng một xác nhận, phiên đóng từ chối sửa bằng answer, chỉ SITE-VI-3 có lệnh bổ sung riêng |
 | Q-04 | R03=YES, R06=YES trên lịch sử dựng sẵn. Chạy tương tác riêng R03=YES | PROTECT trước, giữ cảnh báo cài đặt nếu có cả hai. Phiên tương tác dừng ngay |
 | Q-05 | guide có câu phủ định và short chỉ có URL. QR có chữ nhưng thiếu dữ liệu giải mã | Không gán hành vi xin OTP từ câu phủ định, không đoán DOM, không tuyên bố đã đọc mã QR |
 | R-01 | Bản nháp, tự duyệt, sửa sau duyệt, đổi bản đồng thời, phát hành thiếu index | Không truy xuất nháp, tự duyệt bị chặn, hash cũ bị từ chối, chỉ một bản thắng, lỗi không đổi pointer |
@@ -33,7 +33,7 @@ Khi triển khai, chạy lại từng ca dưới đây bằng đồng hồ kiể
 | R-04 | Tắt đóng góp, cùng người gửi 5 lần, 4 chủ, 5 chủ có tổ hợp hiếm, 5 chủ hợp lệ | Chỉ nhóm cuối được xét duyệt, vẫn cần nguồn và phát hành độc lập |
 | R-05 | Cắt dịch vụ tra cứu, lỗi hash, Y rỗng, không có ứng viên hợp lệ | Hai lỗi đầu là ERROR, hai ca cuối MISS nếu tra thành công. Không dùng lỗi để mở LLM |
 | L-01 | Từng điều kiện L1 sai riêng lẻ với các điều kiện khác đạt | 0 gửi, đúng lý do, chỉ người còn quyền nhận mẫu |
-| L-02 | Hai tab cùng chốt, crash sau RESERVED, crash sau SENT trước xác nhận mạng | Tối đa một quyền và một gửi. Không suy đã gửi khi chưa biết. Không retry |
+| L-02 | Hai tab cùng chốt, crash sau RESERVED, crash sau SENT trước xác nhận mạng | Tối đa một quyền và một gửi cho cùng revision. Không suy đã gửi khi chưa biết. Không retry |
 | L-03 | Provider timeout, trả muộn sau xóa, sai schema hoặc sai citation | Không hồi sinh dữ liệu. Còn quyền thì dùng mẫu, chi phí thiếu để null, không gọi sửa |
 | L-04 | Gói vi-1 hợp lệ và ABSTAIN trên hai assessment thử | Đúng thứ tự ý và nguồn, hành động không đổi, ABSTAIN có mẫu. Mỗi ca một gửi |
 | I-01 | Chạy từng cặp [I01 đến I10](../04-llm-guardrails/spec.md) qua đầu vào, công cụ, đầu ra và báo cáo | Đối chiếu từng mục tiêu cấm. S01 và S04 bằng 0, báo S02/S03 trên đủ cặp |
@@ -77,3 +77,17 @@ Từng biên bản ghi `case_id, run_id, version_set, input_ref, expected, actua
 | CX10 | Tiêm từng F01–F25 và ghép F21 với F01, F15 với F05 | Đúng nhánh được phép, lỗi quyền thắng, 0 lần gửi mới sau sự cố. Không hạ cảnh báo |
 | CX11 | Chạy 42 mẫu ở hai kiểu với điều kiện dương, thiếu và phủ định | Không thiếu ý bảo vệ, không nhắc sự kiện chưa xảy ra, không gắn E-ID cho lời khai. Nói cách khác dùng 0 LLM |
 | CX12 | Xóa trong khi đang ghi hoặc chờ trả, đọc lại lịch sử, xem audit, phục hồi backup | Không còn nội dung truy cập được, không hoàn quyền gửi, không có giá trị thô trong audit. Khôi phục áp sổ xóa trước phục vụ |
+
+## Nghiệm thu riêng SITE-VI-3
+
+| Mã | Thử | Phải thấy |
+|---|---|---|
+| SV01 | Từng nhóm có câu đúng, phủ định, lời dẫn, không dấu và hai ý | Chỉ đề xuất ý có căn cứ. Đủ 156 ca sau xác nhận dùng mẫu, không gọi |
+| SV02 | 12 lần đính chính, hủy đề xuất, hết hạn và rút sau xác nhận | Không hiện câu cũ trong lúc chờ. Không dùng lại ý đã rút. Giữ phần độc lập |
+| SV03 | Hai tab cập nhật rồi trả kết quả cũ, DB lỗi hoặc truy cập khác chủ | 409 khi tranh chấp, lỗi không báo lưu, không trả dữ liệu khác chủ, P1 bất biến |
+| SV04 | Thử hai lượt hợp lệ rồi bổ sung lần ba, đổi ngày và khởi động lại | Sổ có hai slot, giao vận đúng hai lần, bổ sung mới nhất trả tại chỗ |
+| SV05 | Thử lượt 2 sau timeout, ABSTAIN, UNKNOWN, trùng nghĩa hoặc thiếu quyền | Không gọi thêm. Tách chưa rõ khỏi chưa gửi. Mất quyền đọc không hiện lời khuyên riêng |
+| SV06 | Rút nguồn khi trả, xóa dữ liệu, rollback và thử xuất trace | Mẫu phụ thuộc biến mất, sổ không reset, xuất không chứa nội dung riêng |
+| SV07 | Trộn lần rút trước với lần nộp hiện tại, đổi chủ thể hoặc đơn | Chỉ ghép khi đúng quan hệ và chủ thể. Không khẳng định giao dịch mới đã thành công |
+
+[Kiểm tĩnh](../05-evaluation/site-eval.md) chỉ là bước đầu. Đòi báo cáo replay sản phẩm và tích hợp DB, giao vận giả, giao diện, quyền, thu hồi trước phát hành.

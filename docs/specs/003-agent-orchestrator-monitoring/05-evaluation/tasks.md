@@ -20,3 +20,7 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 - [ ] **CX5** Đánh giá riêng câu phủ định, thông tin do người dùng bổ sung, trộn hai chủ và đổi cách nói. Không dùng fixture công khai để nghiệm thu chất lượng thực.
+
+## [Đánh giá tiếng Việt](site-eval.md)
+
+- [ ] **SITE-VI-3** Tách bộ nạp đầu vào và oracle, chấm theo ý và bản sửa cuối. Báo từng nhóm và số lỗi trái ý. Không coi kiểm schema là điểm NLP.

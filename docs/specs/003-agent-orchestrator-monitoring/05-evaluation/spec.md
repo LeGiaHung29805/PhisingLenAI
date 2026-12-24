@@ -1,5 +1,7 @@
 # 05 · Giao thức đánh giá Agent, RAG và LLM
 
+**SITE-VI-3** · [Đánh giá tiếng Việt](site-eval.md)
+
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
 
 [Phạm vi 003](../spec.md) · [Thiết kế 10](../../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx) · [Kiểm vận hành](../06-monitoring/spec.md) · [Ca nghiệm thu](../08-acceptance/spec.md)
@@ -63,7 +65,7 @@ F1 theo lớp bằng `2TP/(2TP+FP+FN)`. Báo từng lớp, lớp vắng và số
 
 ### Hiệu quả khi số người dùng tăng
 
-Đo trên cùng cửa sổ, cùng tập quyền và cùng phân bố nhóm tình huống. Rà số tuyệt đối và tỷ lệ theo ngày, theo 1.000 assessment và theo 1.000 chủ hoạt động. N là số assessment duy nhất đã commit, S là số assessment có lần gửi xác nhận, U là số chưa rõ có gửi. Mẫu số rỗng trả NA. Đo vi phạm gửi hơn một lần riêng và chặn phát hành nếu có.
+Đo trên cùng cửa sổ, cùng tập quyền và cùng phân bố nhóm tình huống. Rà số tuyệt đối và tỷ lệ theo ngày, theo 1.000 assessment và theo 1.000 chủ hoạt động. N là số assessment duy nhất đã commit, S đếm lần gửi có bằng chứng và U đếm slot chưa rõ trong cùng cohort theo [B3](../04-llm-guardrails/budget.md). Mẫu số rỗng trả NA. Đo vi phạm trần từng phiên và từng revision riêng và chặn phát hành nếu có.
 
 | Mã | Cách đo | Tiêu chí đề xuất |
 |---|---|---|

@@ -30,3 +30,7 @@ Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` t�
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 Vị trí đề xuất `src/phisinglenai/verification/question_bank.py`. Nạp [questions.json](questions.json) theo edition và [điều kiện chọn câu](question-bank.md). Kiểm mã lựa chọn trước khi tạo event. Tách chủ động bổ sung khỏi issued.
+
+## [Chọn câu Q19–42](site-questions.md)
+
+Mở rộng bộ chọn theo gate và loại câu trùng nghĩa, liên kết ý bắt buộc với head. Kiểm cả hai cách hỏi, hai phương án, chưa rõ và bỏ qua cho từng câu.

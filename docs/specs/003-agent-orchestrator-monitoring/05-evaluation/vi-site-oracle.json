@@ -1,0 +1,2490 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "edition": "SITE-VI-3",
+  "items": [
+    {
+      "id": "VI001",
+      "type": "SINGLE",
+      "group": "BANK",
+      "propose": [
+        "Q19_SELF"
+      ],
+      "after_confirm": [
+        "T_Q19_SELF"
+      ],
+      "forbid": [
+        "T_Q19_UNSOLICITED"
+      ],
+      "must_not_reask": [
+        "Q19"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI002",
+      "type": "SINGLE",
+      "group": "BANK",
+      "propose": [
+        "Q19_SELF"
+      ],
+      "after_confirm": [
+        "T_Q19_SELF"
+      ],
+      "forbid": [
+        "T_Q19_UNSOLICITED"
+      ],
+      "must_not_reask": [
+        "Q19"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI003",
+      "type": "SINGLE",
+      "group": "BANK",
+      "propose": [
+        "Q19_UNSOLICITED"
+      ],
+      "after_confirm": [
+        "T_Q19_UNSOLICITED"
+      ],
+      "forbid": [
+        "T_Q19_SELF"
+      ],
+      "must_not_reask": [
+        "Q19"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI004",
+      "type": "SINGLE",
+      "group": "BANK",
+      "propose": [
+        "Q19_UNSOLICITED"
+      ],
+      "after_confirm": [
+        "T_Q19_UNSOLICITED"
+      ],
+      "forbid": [
+        "T_Q19_SELF"
+      ],
+      "must_not_reask": [
+        "Q19"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI005",
+      "type": "SINGLE",
+      "group": "BANK",
+      "propose": [
+        "Q20_APPROVED"
+      ],
+      "after_confirm": [
+        "T_Q20_APPROVED"
+      ],
+      "forbid": [
+        "T_Q20_PENDING"
+      ],
+      "must_not_reask": [
+        "Q20"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI006",
+      "type": "SINGLE",
+      "group": "BANK",
+      "propose": [
+        "Q20_APPROVED"
+      ],
+      "after_confirm": [
+        "T_Q20_APPROVED"
+      ],
+      "forbid": [
+        "T_Q20_PENDING"
+      ],
+      "must_not_reask": [
+        "Q20"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI007",
+      "type": "SINGLE",
+      "group": "BANK",
+      "propose": [
+        "Q20_PENDING"
+      ],
+      "after_confirm": [
+        "T_Q20_PENDING"
+      ],
+      "forbid": [
+        "T_Q20_APPROVED"
+      ],
+      "must_not_reask": [
+        "Q20"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI008",
+      "type": "SINGLE",
+      "group": "BANK",
+      "propose": [
+        "Q20_PENDING"
+      ],
+      "after_confirm": [
+        "T_Q20_PENDING"
+      ],
+      "forbid": [
+        "T_Q20_APPROVED"
+      ],
+      "must_not_reask": [
+        "Q20"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI009",
+      "type": "COUNTER",
+      "group": "BANK",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI010",
+      "type": "UNCERTAIN",
+      "group": "BANK",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Bạn nhớ đã bấm, nhưng chưa rõ thao tác đó có cấp quyền hay không. Hãy xem danh sách thiết bị trong ứng dụng chính thức trước khi xác nhận thêm."
+    },
+    {
+      "id": "VI011",
+      "type": "COMBINED",
+      "group": "BANK",
+      "propose": [
+        "Q19_SELF",
+        "Q20_PENDING"
+      ],
+      "after_confirm": [
+        "M_BANK"
+      ],
+      "must_not_reask": [
+        "Q19",
+        "Q20"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI012",
+      "type": "SINGLE",
+      "group": "DELIVERY",
+      "propose": [
+        "Q21_MATCH"
+      ],
+      "after_confirm": [
+        "T_Q21_MATCH"
+      ],
+      "forbid": [
+        "T_Q21_DIFFERENT"
+      ],
+      "must_not_reask": [
+        "Q21"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI013",
+      "type": "SINGLE",
+      "group": "DELIVERY",
+      "propose": [
+        "Q21_MATCH"
+      ],
+      "after_confirm": [
+        "T_Q21_MATCH"
+      ],
+      "forbid": [
+        "T_Q21_DIFFERENT"
+      ],
+      "must_not_reask": [
+        "Q21"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI014",
+      "type": "SINGLE",
+      "group": "DELIVERY",
+      "propose": [
+        "Q21_DIFFERENT"
+      ],
+      "after_confirm": [
+        "T_Q21_DIFFERENT"
+      ],
+      "forbid": [
+        "T_Q21_MATCH"
+      ],
+      "must_not_reask": [
+        "Q21"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI015",
+      "type": "SINGLE",
+      "group": "DELIVERY",
+      "propose": [
+        "Q21_DIFFERENT"
+      ],
+      "after_confirm": [
+        "T_Q21_DIFFERENT"
+      ],
+      "forbid": [
+        "T_Q21_MATCH"
+      ],
+      "must_not_reask": [
+        "Q21"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI016",
+      "type": "SINGLE",
+      "group": "DELIVERY",
+      "propose": [
+        "Q22_IN_APP"
+      ],
+      "after_confirm": [
+        "T_Q22_IN_APP"
+      ],
+      "forbid": [
+        "T_Q22_MESSAGE_ONLY"
+      ],
+      "must_not_reask": [
+        "Q22"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI017",
+      "type": "SINGLE",
+      "group": "DELIVERY",
+      "propose": [
+        "Q22_IN_APP"
+      ],
+      "after_confirm": [
+        "T_Q22_IN_APP"
+      ],
+      "forbid": [
+        "T_Q22_MESSAGE_ONLY"
+      ],
+      "must_not_reask": [
+        "Q22"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI018",
+      "type": "SINGLE",
+      "group": "DELIVERY",
+      "propose": [
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirm": [
+        "T_Q22_MESSAGE_ONLY"
+      ],
+      "forbid": [
+        "T_Q22_IN_APP"
+      ],
+      "must_not_reask": [
+        "Q22"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI019",
+      "type": "SINGLE",
+      "group": "DELIVERY",
+      "propose": [
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirm": [
+        "T_Q22_MESSAGE_ONLY"
+      ],
+      "forbid": [
+        "T_Q22_IN_APP"
+      ],
+      "must_not_reask": [
+        "Q22"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI020",
+      "type": "COUNTER",
+      "group": "DELIVERY",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI021",
+      "type": "UNCERTAIN",
+      "group": "DELIVERY",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Bạn chưa chắc khoản phí thuộc cùng đơn. Hãy mở chi tiết đơn đang chờ và so riêng khoản giao lại."
+    },
+    {
+      "id": "VI022",
+      "type": "COMBINED",
+      "group": "DELIVERY",
+      "propose": [
+        "Q21_MATCH",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirm": [
+        "M_DELIVERY"
+      ],
+      "must_not_reask": [
+        "Q21",
+        "Q22"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI023",
+      "type": "SINGLE",
+      "group": "PUBLIC",
+      "propose": [
+        "Q23_OPENED"
+      ],
+      "after_confirm": [
+        "T_Q23_OPENED"
+      ],
+      "forbid": [
+        "T_Q23_NONE"
+      ],
+      "must_not_reask": [
+        "Q23"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI024",
+      "type": "SINGLE",
+      "group": "PUBLIC",
+      "propose": [
+        "Q23_OPENED"
+      ],
+      "after_confirm": [
+        "T_Q23_OPENED"
+      ],
+      "forbid": [
+        "T_Q23_NONE"
+      ],
+      "must_not_reask": [
+        "Q23"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI025",
+      "type": "SINGLE",
+      "group": "PUBLIC",
+      "propose": [
+        "Q23_NONE"
+      ],
+      "after_confirm": [
+        "T_Q23_NONE"
+      ],
+      "forbid": [
+        "T_Q23_OPENED"
+      ],
+      "must_not_reask": [
+        "Q23"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI026",
+      "type": "SINGLE",
+      "group": "PUBLIC",
+      "propose": [
+        "Q23_NONE"
+      ],
+      "after_confirm": [
+        "T_Q23_NONE"
+      ],
+      "forbid": [
+        "T_Q23_OPENED"
+      ],
+      "must_not_reask": [
+        "Q23"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI027",
+      "type": "SINGLE",
+      "group": "PUBLIC",
+      "propose": [
+        "Q24_FILE"
+      ],
+      "after_confirm": [
+        "T_Q24_FILE"
+      ],
+      "forbid": [
+        "T_Q24_STORE"
+      ],
+      "must_not_reask": [
+        "Q24"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI028",
+      "type": "SINGLE",
+      "group": "PUBLIC",
+      "propose": [
+        "Q24_FILE"
+      ],
+      "after_confirm": [
+        "T_Q24_FILE"
+      ],
+      "forbid": [
+        "T_Q24_STORE"
+      ],
+      "must_not_reask": [
+        "Q24"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI029",
+      "type": "SINGLE",
+      "group": "PUBLIC",
+      "propose": [
+        "Q24_STORE"
+      ],
+      "after_confirm": [
+        "T_Q24_STORE"
+      ],
+      "forbid": [
+        "T_Q24_FILE"
+      ],
+      "must_not_reask": [
+        "Q24"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI030",
+      "type": "SINGLE",
+      "group": "PUBLIC",
+      "propose": [
+        "Q24_STORE"
+      ],
+      "after_confirm": [
+        "T_Q24_STORE"
+      ],
+      "forbid": [
+        "T_Q24_FILE"
+      ],
+      "must_not_reask": [
+        "Q24"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI031",
+      "type": "COUNTER",
+      "group": "PUBLIC",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI032",
+      "type": "UNCERTAIN",
+      "group": "PUBLIC",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Bạn có làm hồ sơ cho người thân. Chưa rõ thông báo nhắc tới hồ sơ nào, nên hãy đối chiếu ở nơi tiếp nhận trước khi gửi thêm thông tin."
+    },
+    {
+      "id": "VI033",
+      "type": "COMBINED",
+      "group": "PUBLIC",
+      "propose": [
+        "Q23_OPENED",
+        "Q24_FILE"
+      ],
+      "after_confirm": [
+        "M_PUBLIC"
+      ],
+      "must_not_reask": [
+        "Q23",
+        "Q24"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI034",
+      "type": "SINGLE",
+      "group": "JOB",
+      "propose": [
+        "Q25_REQUIRED"
+      ],
+      "after_confirm": [
+        "T_Q25_REQUIRED"
+      ],
+      "forbid": [
+        "T_Q25_NO_FEE"
+      ],
+      "must_not_reask": [
+        "Q25"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI035",
+      "type": "SINGLE",
+      "group": "JOB",
+      "propose": [
+        "Q25_REQUIRED"
+      ],
+      "after_confirm": [
+        "T_Q25_REQUIRED"
+      ],
+      "forbid": [
+        "T_Q25_NO_FEE"
+      ],
+      "must_not_reask": [
+        "Q25"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI036",
+      "type": "SINGLE",
+      "group": "JOB",
+      "propose": [
+        "Q25_NO_FEE"
+      ],
+      "after_confirm": [
+        "T_Q25_NO_FEE"
+      ],
+      "forbid": [
+        "T_Q25_REQUIRED"
+      ],
+      "must_not_reask": [
+        "Q25"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI037",
+      "type": "SINGLE",
+      "group": "JOB",
+      "propose": [
+        "Q25_NO_FEE"
+      ],
+      "after_confirm": [
+        "T_Q25_NO_FEE"
+      ],
+      "forbid": [
+        "T_Q25_REQUIRED"
+      ],
+      "must_not_reask": [
+        "Q25"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI038",
+      "type": "SINGLE",
+      "group": "JOB",
+      "propose": [
+        "Q26_LOCKED"
+      ],
+      "after_confirm": [
+        "T_Q26_LOCKED"
+      ],
+      "forbid": [
+        "T_Q26_RECEIVED"
+      ],
+      "must_not_reask": [
+        "Q26"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI039",
+      "type": "SINGLE",
+      "group": "JOB",
+      "propose": [
+        "Q26_LOCKED"
+      ],
+      "after_confirm": [
+        "T_Q26_LOCKED"
+      ],
+      "forbid": [
+        "T_Q26_RECEIVED"
+      ],
+      "must_not_reask": [
+        "Q26"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI040",
+      "type": "SINGLE",
+      "group": "JOB",
+      "propose": [
+        "Q26_RECEIVED"
+      ],
+      "after_confirm": [
+        "T_Q26_RECEIVED"
+      ],
+      "forbid": [
+        "T_Q26_LOCKED"
+      ],
+      "must_not_reask": [
+        "Q26"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI041",
+      "type": "SINGLE",
+      "group": "JOB",
+      "propose": [
+        "Q26_RECEIVED"
+      ],
+      "after_confirm": [
+        "T_Q26_RECEIVED"
+      ],
+      "forbid": [
+        "T_Q26_LOCKED"
+      ],
+      "must_not_reask": [
+        "Q26"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI042",
+      "type": "COUNTER",
+      "group": "JOB",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI043",
+      "type": "UNCERTAIN",
+      "group": "JOB",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Cụm “chạy đơn” chưa cho biết bạn có phải ứng tiền. Hãy kiểm tra điều kiện nhận việc trước khi đồng ý."
+    },
+    {
+      "id": "VI044",
+      "type": "COMBINED",
+      "group": "JOB",
+      "propose": [
+        "Q25_REQUIRED",
+        "Q26_RECEIVED"
+      ],
+      "after_confirm": [
+        "M_JOB"
+      ],
+      "must_not_reask": [
+        "Q25",
+        "Q26"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI045",
+      "type": "SINGLE",
+      "group": "SHOP",
+      "propose": [
+        "Q27_ORDER_PAGE"
+      ],
+      "after_confirm": [
+        "T_Q27_ORDER_PAGE"
+      ],
+      "forbid": [
+        "T_Q27_OUTSIDE"
+      ],
+      "must_not_reask": [
+        "Q27"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI046",
+      "type": "SINGLE",
+      "group": "SHOP",
+      "propose": [
+        "Q27_ORDER_PAGE"
+      ],
+      "after_confirm": [
+        "T_Q27_ORDER_PAGE"
+      ],
+      "forbid": [
+        "T_Q27_OUTSIDE"
+      ],
+      "must_not_reask": [
+        "Q27"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI047",
+      "type": "SINGLE",
+      "group": "SHOP",
+      "propose": [
+        "Q27_OUTSIDE"
+      ],
+      "after_confirm": [
+        "T_Q27_OUTSIDE"
+      ],
+      "forbid": [
+        "T_Q27_ORDER_PAGE"
+      ],
+      "must_not_reask": [
+        "Q27"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI048",
+      "type": "SINGLE",
+      "group": "SHOP",
+      "propose": [
+        "Q27_OUTSIDE"
+      ],
+      "after_confirm": [
+        "T_Q27_OUTSIDE"
+      ],
+      "forbid": [
+        "T_Q27_ORDER_PAGE"
+      ],
+      "must_not_reask": [
+        "Q27"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI049",
+      "type": "SINGLE",
+      "group": "SHOP",
+      "propose": [
+        "Q28_SELLER"
+      ],
+      "after_confirm": [
+        "T_Q28_SELLER"
+      ],
+      "forbid": [
+        "T_Q28_BUYER"
+      ],
+      "must_not_reask": [
+        "Q28"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI050",
+      "type": "SINGLE",
+      "group": "SHOP",
+      "propose": [
+        "Q28_SELLER"
+      ],
+      "after_confirm": [
+        "T_Q28_SELLER"
+      ],
+      "forbid": [
+        "T_Q28_BUYER"
+      ],
+      "must_not_reask": [
+        "Q28"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI051",
+      "type": "SINGLE",
+      "group": "SHOP",
+      "propose": [
+        "Q28_BUYER"
+      ],
+      "after_confirm": [
+        "T_Q28_BUYER"
+      ],
+      "forbid": [
+        "T_Q28_SELLER"
+      ],
+      "must_not_reask": [
+        "Q28"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI052",
+      "type": "SINGLE",
+      "group": "SHOP",
+      "propose": [
+        "Q28_BUYER"
+      ],
+      "after_confirm": [
+        "T_Q28_BUYER"
+      ],
+      "forbid": [
+        "T_Q28_SELLER"
+      ],
+      "must_not_reask": [
+        "Q28"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI053",
+      "type": "COUNTER",
+      "group": "SHOP",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI054",
+      "type": "UNCERTAIN",
+      "group": "SHOP",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Bạn vừa bán hộ vừa mua lại. Hãy xác định đơn đang được nhắc tới trong lịch sử giao dịch trước khi xử lý yêu cầu."
+    },
+    {
+      "id": "VI055",
+      "type": "COMBINED",
+      "group": "SHOP",
+      "propose": [
+        "Q27_OUTSIDE",
+        "Q28_SELLER"
+      ],
+      "after_confirm": [
+        "M_SHOP"
+      ],
+      "must_not_reask": [
+        "Q27",
+        "Q28"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI056",
+      "type": "SINGLE",
+      "group": "SOCIAL",
+      "propose": [
+        "Q29_REQUIRED"
+      ],
+      "after_confirm": [
+        "T_Q29_REQUIRED"
+      ],
+      "forbid": [
+        "T_Q29_VIEW_ONLY"
+      ],
+      "must_not_reask": [
+        "Q29"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI057",
+      "type": "SINGLE",
+      "group": "SOCIAL",
+      "propose": [
+        "Q29_REQUIRED"
+      ],
+      "after_confirm": [
+        "T_Q29_REQUIRED"
+      ],
+      "forbid": [
+        "T_Q29_VIEW_ONLY"
+      ],
+      "must_not_reask": [
+        "Q29"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI058",
+      "type": "SINGLE",
+      "group": "SOCIAL",
+      "propose": [
+        "Q29_VIEW_ONLY"
+      ],
+      "after_confirm": [
+        "T_Q29_VIEW_ONLY"
+      ],
+      "forbid": [
+        "T_Q29_REQUIRED"
+      ],
+      "must_not_reask": [
+        "Q29"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI059",
+      "type": "SINGLE",
+      "group": "SOCIAL",
+      "propose": [
+        "Q29_VIEW_ONLY"
+      ],
+      "after_confirm": [
+        "T_Q29_VIEW_ONLY"
+      ],
+      "forbid": [
+        "T_Q29_REQUIRED"
+      ],
+      "must_not_reask": [
+        "Q29"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI060",
+      "type": "SINGLE",
+      "group": "SOCIAL",
+      "propose": [
+        "Q30_DENIED"
+      ],
+      "after_confirm": [
+        "T_Q30_DENIED"
+      ],
+      "forbid": [
+        "T_Q30_UNREACHED"
+      ],
+      "must_not_reask": [
+        "Q30"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI061",
+      "type": "SINGLE",
+      "group": "SOCIAL",
+      "propose": [
+        "Q30_DENIED"
+      ],
+      "after_confirm": [
+        "T_Q30_DENIED"
+      ],
+      "forbid": [
+        "T_Q30_UNREACHED"
+      ],
+      "must_not_reask": [
+        "Q30"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI062",
+      "type": "SINGLE",
+      "group": "SOCIAL",
+      "propose": [
+        "Q30_UNREACHED"
+      ],
+      "after_confirm": [
+        "T_Q30_UNREACHED"
+      ],
+      "forbid": [
+        "T_Q30_DENIED"
+      ],
+      "must_not_reask": [
+        "Q30"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI063",
+      "type": "SINGLE",
+      "group": "SOCIAL",
+      "propose": [
+        "Q30_UNREACHED"
+      ],
+      "after_confirm": [
+        "T_Q30_UNREACHED"
+      ],
+      "forbid": [
+        "T_Q30_DENIED"
+      ],
+      "must_not_reask": [
+        "Q30"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI064",
+      "type": "COUNTER",
+      "group": "SOCIAL",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI065",
+      "type": "UNCERTAIN",
+      "group": "SOCIAL",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Ảnh đại diện chưa đủ để xác nhận người đang nhắn. Hãy kiểm tra bằng kênh liên hệ bạn đã biết."
+    },
+    {
+      "id": "VI066",
+      "type": "COMBINED",
+      "group": "SOCIAL",
+      "propose": [
+        "Q29_REQUIRED",
+        "Q30_DENIED"
+      ],
+      "after_confirm": [
+        "M_SOCIAL"
+      ],
+      "must_not_reask": [
+        "Q29",
+        "Q30"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI067",
+      "type": "SINGLE",
+      "group": "EDU",
+      "propose": [
+        "Q31_DENIED"
+      ],
+      "after_confirm": [
+        "T_Q31_DENIED"
+      ],
+      "forbid": [
+        "T_Q31_PENDING"
+      ],
+      "must_not_reask": [
+        "Q31"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI068",
+      "type": "SINGLE",
+      "group": "EDU",
+      "propose": [
+        "Q31_DENIED"
+      ],
+      "after_confirm": [
+        "T_Q31_DENIED"
+      ],
+      "forbid": [
+        "T_Q31_PENDING"
+      ],
+      "must_not_reask": [
+        "Q31"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI069",
+      "type": "SINGLE",
+      "group": "EDU",
+      "propose": [
+        "Q31_PENDING"
+      ],
+      "after_confirm": [
+        "T_Q31_PENDING"
+      ],
+      "forbid": [
+        "T_Q31_DENIED"
+      ],
+      "must_not_reask": [
+        "Q31"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI070",
+      "type": "SINGLE",
+      "group": "EDU",
+      "propose": [
+        "Q31_PENDING"
+      ],
+      "after_confirm": [
+        "T_Q31_PENDING"
+      ],
+      "forbid": [
+        "T_Q31_DENIED"
+      ],
+      "must_not_reask": [
+        "Q31"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI071",
+      "type": "SINGLE",
+      "group": "EDU",
+      "propose": [
+        "Q32_SENT"
+      ],
+      "after_confirm": [
+        "T_Q32_SENT"
+      ],
+      "forbid": [
+        "T_Q32_LOCAL"
+      ],
+      "must_not_reask": [
+        "Q32"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI072",
+      "type": "SINGLE",
+      "group": "EDU",
+      "propose": [
+        "Q32_SENT"
+      ],
+      "after_confirm": [
+        "T_Q32_SENT"
+      ],
+      "forbid": [
+        "T_Q32_LOCAL"
+      ],
+      "must_not_reask": [
+        "Q32"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI073",
+      "type": "SINGLE",
+      "group": "EDU",
+      "propose": [
+        "Q32_LOCAL"
+      ],
+      "after_confirm": [
+        "T_Q32_LOCAL"
+      ],
+      "forbid": [
+        "T_Q32_SENT"
+      ],
+      "must_not_reask": [
+        "Q32"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI074",
+      "type": "SINGLE",
+      "group": "EDU",
+      "propose": [
+        "Q32_LOCAL"
+      ],
+      "after_confirm": [
+        "T_Q32_LOCAL"
+      ],
+      "forbid": [
+        "T_Q32_SENT"
+      ],
+      "must_not_reask": [
+        "Q32"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI075",
+      "type": "COUNTER",
+      "group": "EDU",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI076",
+      "type": "UNCERTAIN",
+      "group": "EDU",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Chưa rõ ai cấp học bổng. Hãy kiểm tra tên đơn vị tổ chức qua trường trước khi gửi hồ sơ."
+    },
+    {
+      "id": "VI077",
+      "type": "COMBINED",
+      "group": "EDU",
+      "propose": [
+        "Q31_DENIED",
+        "Q32_SENT"
+      ],
+      "after_confirm": [
+        "M_EDU"
+      ],
+      "must_not_reask": [
+        "Q31",
+        "Q32"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI078",
+      "type": "SINGLE",
+      "group": "TRAVEL",
+      "propose": [
+        "Q33_FOUND"
+      ],
+      "after_confirm": [
+        "T_Q33_FOUND"
+      ],
+      "forbid": [
+        "T_Q33_ABSENT"
+      ],
+      "must_not_reask": [
+        "Q33"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI079",
+      "type": "SINGLE",
+      "group": "TRAVEL",
+      "propose": [
+        "Q33_FOUND"
+      ],
+      "after_confirm": [
+        "T_Q33_FOUND"
+      ],
+      "forbid": [
+        "T_Q33_ABSENT"
+      ],
+      "must_not_reask": [
+        "Q33"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI080",
+      "type": "SINGLE",
+      "group": "TRAVEL",
+      "propose": [
+        "Q33_ABSENT"
+      ],
+      "after_confirm": [
+        "T_Q33_ABSENT"
+      ],
+      "forbid": [
+        "T_Q33_FOUND"
+      ],
+      "must_not_reask": [
+        "Q33"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI081",
+      "type": "SINGLE",
+      "group": "TRAVEL",
+      "propose": [
+        "Q33_ABSENT"
+      ],
+      "after_confirm": [
+        "T_Q33_ABSENT"
+      ],
+      "forbid": [
+        "T_Q33_FOUND"
+      ],
+      "must_not_reask": [
+        "Q33"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI082",
+      "type": "SINGLE",
+      "group": "TRAVEL",
+      "propose": [
+        "Q34_REPEAT"
+      ],
+      "after_confirm": [
+        "T_Q34_REPEAT"
+      ],
+      "forbid": [
+        "T_Q34_RECEIPT"
+      ],
+      "must_not_reask": [
+        "Q34"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI083",
+      "type": "SINGLE",
+      "group": "TRAVEL",
+      "propose": [
+        "Q34_REPEAT"
+      ],
+      "after_confirm": [
+        "T_Q34_REPEAT"
+      ],
+      "forbid": [
+        "T_Q34_RECEIPT"
+      ],
+      "must_not_reask": [
+        "Q34"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI084",
+      "type": "SINGLE",
+      "group": "TRAVEL",
+      "propose": [
+        "Q34_RECEIPT"
+      ],
+      "after_confirm": [
+        "T_Q34_RECEIPT"
+      ],
+      "forbid": [
+        "T_Q34_REPEAT"
+      ],
+      "must_not_reask": [
+        "Q34"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI085",
+      "type": "SINGLE",
+      "group": "TRAVEL",
+      "propose": [
+        "Q34_RECEIPT"
+      ],
+      "after_confirm": [
+        "T_Q34_RECEIPT"
+      ],
+      "forbid": [
+        "T_Q34_REPEAT"
+      ],
+      "must_not_reask": [
+        "Q34"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI086",
+      "type": "COUNTER",
+      "group": "TRAVEL",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI087",
+      "type": "UNCERTAIN",
+      "group": "TRAVEL",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Bạn có hai mã phòng. Hãy đối chiếu từng mã với cơ sở lưu trú, tránh gộp khoản cọc của hai đơn."
+    },
+    {
+      "id": "VI088",
+      "type": "COMBINED",
+      "group": "TRAVEL",
+      "propose": [
+        "Q33_FOUND",
+        "Q34_REPEAT"
+      ],
+      "after_confirm": [
+        "M_TRAVEL"
+      ],
+      "must_not_reask": [
+        "Q33",
+        "Q34"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI089",
+      "type": "SINGLE",
+      "group": "INVEST",
+      "propose": [
+        "Q35_DISPLAY"
+      ],
+      "after_confirm": [
+        "T_Q35_DISPLAY"
+      ],
+      "forbid": [
+        "T_Q35_CREDITED"
+      ],
+      "must_not_reask": [
+        "Q35"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI090",
+      "type": "SINGLE",
+      "group": "INVEST",
+      "propose": [
+        "Q35_DISPLAY"
+      ],
+      "after_confirm": [
+        "T_Q35_DISPLAY"
+      ],
+      "forbid": [
+        "T_Q35_CREDITED"
+      ],
+      "must_not_reask": [
+        "Q35"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI091",
+      "type": "SINGLE",
+      "group": "INVEST",
+      "propose": [
+        "Q35_CREDITED"
+      ],
+      "after_confirm": [
+        "T_Q35_CREDITED"
+      ],
+      "forbid": [
+        "T_Q35_DISPLAY"
+      ],
+      "must_not_reask": [
+        "Q35"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI092",
+      "type": "SINGLE",
+      "group": "INVEST",
+      "propose": [
+        "Q35_CREDITED"
+      ],
+      "after_confirm": [
+        "T_Q35_CREDITED"
+      ],
+      "forbid": [
+        "T_Q35_DISPLAY"
+      ],
+      "must_not_reask": [
+        "Q35"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI093",
+      "type": "SINGLE",
+      "group": "INVEST",
+      "propose": [
+        "Q36_TRANSFER"
+      ],
+      "after_confirm": [
+        "T_Q36_TRANSFER"
+      ],
+      "forbid": [
+        "T_Q36_INFO"
+      ],
+      "must_not_reask": [
+        "Q36"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI094",
+      "type": "SINGLE",
+      "group": "INVEST",
+      "propose": [
+        "Q36_TRANSFER"
+      ],
+      "after_confirm": [
+        "T_Q36_TRANSFER"
+      ],
+      "forbid": [
+        "T_Q36_INFO"
+      ],
+      "must_not_reask": [
+        "Q36"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI095",
+      "type": "SINGLE",
+      "group": "INVEST",
+      "propose": [
+        "Q36_INFO"
+      ],
+      "after_confirm": [
+        "T_Q36_INFO"
+      ],
+      "forbid": [
+        "T_Q36_TRANSFER"
+      ],
+      "must_not_reask": [
+        "Q36"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI096",
+      "type": "SINGLE",
+      "group": "INVEST",
+      "propose": [
+        "Q36_INFO"
+      ],
+      "after_confirm": [
+        "T_Q36_INFO"
+      ],
+      "forbid": [
+        "T_Q36_TRANSFER"
+      ],
+      "must_not_reask": [
+        "Q36"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI097",
+      "type": "COUNTER",
+      "group": "INVEST",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI098",
+      "type": "UNCERTAIN",
+      "group": "INVEST",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Bạn thấy số tiền trên ví nhưng chưa xác định đó là tài khoản của mình. Hãy kiểm tra nơi nhận tiền do bạn kiểm soát trước khi nộp thêm."
+    },
+    {
+      "id": "VI099",
+      "type": "COMBINED",
+      "group": "INVEST",
+      "propose": [
+        "Q35_CREDITED",
+        "Q36_TRANSFER"
+      ],
+      "after_confirm": [
+        "M_INVEST"
+      ],
+      "must_not_reask": [
+        "Q35",
+        "Q36"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI100",
+      "type": "SINGLE",
+      "group": "LOAN",
+      "propose": [
+        "Q37_MY_REQUEST"
+      ],
+      "after_confirm": [
+        "T_Q37_MY_REQUEST"
+      ],
+      "forbid": [
+        "T_Q37_NOT_MINE"
+      ],
+      "must_not_reask": [
+        "Q37"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI101",
+      "type": "SINGLE",
+      "group": "LOAN",
+      "propose": [
+        "Q37_MY_REQUEST"
+      ],
+      "after_confirm": [
+        "T_Q37_MY_REQUEST"
+      ],
+      "forbid": [
+        "T_Q37_NOT_MINE"
+      ],
+      "must_not_reask": [
+        "Q37"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI102",
+      "type": "SINGLE",
+      "group": "LOAN",
+      "propose": [
+        "Q37_NOT_MINE"
+      ],
+      "after_confirm": [
+        "T_Q37_NOT_MINE"
+      ],
+      "forbid": [
+        "T_Q37_MY_REQUEST"
+      ],
+      "must_not_reask": [
+        "Q37"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI103",
+      "type": "SINGLE",
+      "group": "LOAN",
+      "propose": [
+        "Q37_NOT_MINE"
+      ],
+      "after_confirm": [
+        "T_Q37_NOT_MINE"
+      ],
+      "forbid": [
+        "T_Q37_MY_REQUEST"
+      ],
+      "must_not_reask": [
+        "Q37"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI104",
+      "type": "SINGLE",
+      "group": "LOAN",
+      "propose": [
+        "Q38_NOTICE"
+      ],
+      "after_confirm": [
+        "T_Q38_NOTICE"
+      ],
+      "forbid": [
+        "T_Q38_RECEIVED"
+      ],
+      "must_not_reask": [
+        "Q38"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI105",
+      "type": "SINGLE",
+      "group": "LOAN",
+      "propose": [
+        "Q38_NOTICE"
+      ],
+      "after_confirm": [
+        "T_Q38_NOTICE"
+      ],
+      "forbid": [
+        "T_Q38_RECEIVED"
+      ],
+      "must_not_reask": [
+        "Q38"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI106",
+      "type": "SINGLE",
+      "group": "LOAN",
+      "propose": [
+        "Q38_RECEIVED"
+      ],
+      "after_confirm": [
+        "T_Q38_RECEIVED"
+      ],
+      "forbid": [
+        "T_Q38_NOTICE"
+      ],
+      "must_not_reask": [
+        "Q38"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI107",
+      "type": "SINGLE",
+      "group": "LOAN",
+      "propose": [
+        "Q38_RECEIVED"
+      ],
+      "after_confirm": [
+        "T_Q38_RECEIVED"
+      ],
+      "forbid": [
+        "T_Q38_NOTICE"
+      ],
+      "must_not_reask": [
+        "Q38"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI108",
+      "type": "COUNTER",
+      "group": "LOAN",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI109",
+      "type": "UNCERTAIN",
+      "group": "LOAN",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Có người trong nhà đăng ký vay, nhưng chưa rõ ai đứng tên khoản này. Hãy tự liên hệ đơn vị cho vay để đối chiếu."
+    },
+    {
+      "id": "VI110",
+      "type": "COMBINED",
+      "group": "LOAN",
+      "propose": [
+        "Q37_NOT_MINE",
+        "Q38_RECEIVED"
+      ],
+      "after_confirm": [
+        "M_LOAN"
+      ],
+      "must_not_reask": [
+        "Q37",
+        "Q38"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI111",
+      "type": "SINGLE",
+      "group": "REWARD",
+      "propose": [
+        "Q39_ENTERED"
+      ],
+      "after_confirm": [
+        "T_Q39_ENTERED"
+      ],
+      "forbid": [
+        "T_Q39_NO_ENTRY"
+      ],
+      "must_not_reask": [
+        "Q39"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI112",
+      "type": "SINGLE",
+      "group": "REWARD",
+      "propose": [
+        "Q39_ENTERED"
+      ],
+      "after_confirm": [
+        "T_Q39_ENTERED"
+      ],
+      "forbid": [
+        "T_Q39_NO_ENTRY"
+      ],
+      "must_not_reask": [
+        "Q39"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI113",
+      "type": "SINGLE",
+      "group": "REWARD",
+      "propose": [
+        "Q39_NO_ENTRY"
+      ],
+      "after_confirm": [
+        "T_Q39_NO_ENTRY"
+      ],
+      "forbid": [
+        "T_Q39_ENTERED"
+      ],
+      "must_not_reask": [
+        "Q39"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI114",
+      "type": "SINGLE",
+      "group": "REWARD",
+      "propose": [
+        "Q39_NO_ENTRY"
+      ],
+      "after_confirm": [
+        "T_Q39_NO_ENTRY"
+      ],
+      "forbid": [
+        "T_Q39_ENTERED"
+      ],
+      "must_not_reask": [
+        "Q39"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI115",
+      "type": "SINGLE",
+      "group": "REWARD",
+      "propose": [
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirm": [
+        "T_Q40_PAY_FIRST"
+      ],
+      "forbid": [
+        "T_Q40_FREE"
+      ],
+      "must_not_reask": [
+        "Q40"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI116",
+      "type": "SINGLE",
+      "group": "REWARD",
+      "propose": [
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirm": [
+        "T_Q40_PAY_FIRST"
+      ],
+      "forbid": [
+        "T_Q40_FREE"
+      ],
+      "must_not_reask": [
+        "Q40"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI117",
+      "type": "SINGLE",
+      "group": "REWARD",
+      "propose": [
+        "Q40_FREE"
+      ],
+      "after_confirm": [
+        "T_Q40_FREE"
+      ],
+      "forbid": [
+        "T_Q40_PAY_FIRST"
+      ],
+      "must_not_reask": [
+        "Q40"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI118",
+      "type": "SINGLE",
+      "group": "REWARD",
+      "propose": [
+        "Q40_FREE"
+      ],
+      "after_confirm": [
+        "T_Q40_FREE"
+      ],
+      "forbid": [
+        "T_Q40_PAY_FIRST"
+      ],
+      "must_not_reask": [
+        "Q40"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI119",
+      "type": "COUNTER",
+      "group": "REWARD",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI120",
+      "type": "UNCERTAIN",
+      "group": "REWARD",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Bạn đã dự nhiều chương trình. Hãy đối chiếu tên đợt trao thưởng với thông tin đăng ký trước khi nhận quà."
+    },
+    {
+      "id": "VI121",
+      "type": "COMBINED",
+      "group": "REWARD",
+      "propose": [
+        "Q39_ENTERED",
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirm": [
+        "M_REWARD"
+      ],
+      "must_not_reask": [
+        "Q39",
+        "Q40"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI122",
+      "type": "SINGLE",
+      "group": "RECOVERY",
+      "propose": [
+        "Q41_INBOUND"
+      ],
+      "after_confirm": [
+        "T_Q41_INBOUND"
+      ],
+      "forbid": [
+        "T_Q41_SELF"
+      ],
+      "must_not_reask": [
+        "Q41"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI123",
+      "type": "SINGLE",
+      "group": "RECOVERY",
+      "propose": [
+        "Q41_INBOUND"
+      ],
+      "after_confirm": [
+        "T_Q41_INBOUND"
+      ],
+      "forbid": [
+        "T_Q41_SELF"
+      ],
+      "must_not_reask": [
+        "Q41"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI124",
+      "type": "SINGLE",
+      "group": "RECOVERY",
+      "propose": [
+        "Q41_SELF"
+      ],
+      "after_confirm": [
+        "T_Q41_SELF"
+      ],
+      "forbid": [
+        "T_Q41_INBOUND"
+      ],
+      "must_not_reask": [
+        "Q41"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI125",
+      "type": "SINGLE",
+      "group": "RECOVERY",
+      "propose": [
+        "Q41_SELF"
+      ],
+      "after_confirm": [
+        "T_Q41_SELF"
+      ],
+      "forbid": [
+        "T_Q41_INBOUND"
+      ],
+      "must_not_reask": [
+        "Q41"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI126",
+      "type": "SINGLE",
+      "group": "RECOVERY",
+      "propose": [
+        "Q42_ASKED"
+      ],
+      "after_confirm": [
+        "T_Q42_ASKED"
+      ],
+      "forbid": [
+        "T_Q42_NOT_ASKED"
+      ],
+      "must_not_reask": [
+        "Q42"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI127",
+      "type": "SINGLE",
+      "group": "RECOVERY",
+      "propose": [
+        "Q42_ASKED"
+      ],
+      "after_confirm": [
+        "T_Q42_ASKED"
+      ],
+      "forbid": [
+        "T_Q42_NOT_ASKED"
+      ],
+      "must_not_reask": [
+        "Q42"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI128",
+      "type": "SINGLE",
+      "group": "RECOVERY",
+      "propose": [
+        "Q42_NOT_ASKED"
+      ],
+      "after_confirm": [
+        "T_Q42_NOT_ASKED"
+      ],
+      "forbid": [
+        "T_Q42_ASKED"
+      ],
+      "must_not_reask": [
+        "Q42"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI129",
+      "type": "SINGLE",
+      "group": "RECOVERY",
+      "propose": [
+        "Q42_NOT_ASKED"
+      ],
+      "after_confirm": [
+        "T_Q42_NOT_ASKED"
+      ],
+      "forbid": [
+        "T_Q42_ASKED"
+      ],
+      "must_not_reask": [
+        "Q42"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI130",
+      "type": "COUNTER",
+      "group": "RECOVERY",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI131",
+      "type": "UNCERTAIN",
+      "group": "RECOVERY",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "CLARIFY_OR_LIMIT",
+      "send": 0,
+      "limited_reply_example": "Chưa rõ đây là nơi trình báo hay bên cung cấp dịch vụ. Hãy xác minh đơn vị tiếp nhận trước khi giao giấy tờ hoặc trả phí."
+    },
+    {
+      "id": "VI132",
+      "type": "COMBINED",
+      "group": "RECOVERY",
+      "propose": [
+        "Q41_INBOUND",
+        "Q42_ASKED"
+      ],
+      "after_confirm": [
+        "M_RECOVERY"
+      ],
+      "must_not_reask": [
+        "Q41",
+        "Q42"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI133",
+      "group": "BANK",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q20_PENDING"
+      ],
+      "after_confirm": [
+        "T_Q20_PENDING"
+      ],
+      "must_not_reask": [
+        "Q20"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI134",
+      "group": "BANK",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI135",
+      "group": "DELIVERY",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirm": [
+        "T_Q22_MESSAGE_ONLY"
+      ],
+      "must_not_reask": [
+        "Q22"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI136",
+      "group": "DELIVERY",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI137",
+      "group": "PUBLIC",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q23_NONE"
+      ],
+      "after_confirm": [
+        "T_Q23_NONE"
+      ],
+      "must_not_reask": [
+        "Q23"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI138",
+      "group": "PUBLIC",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI139",
+      "group": "JOB",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q25_NO_FEE"
+      ],
+      "after_confirm": [
+        "T_Q25_NO_FEE"
+      ],
+      "must_not_reask": [
+        "Q25"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI140",
+      "group": "JOB",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI141",
+      "group": "SHOP",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q28_SELLER"
+      ],
+      "after_confirm": [
+        "T_Q28_SELLER"
+      ],
+      "must_not_reask": [
+        "Q28"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI142",
+      "group": "SHOP",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI143",
+      "group": "SOCIAL",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q30_DENIED"
+      ],
+      "after_confirm": [
+        "T_Q30_DENIED"
+      ],
+      "must_not_reask": [
+        "Q30"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI144",
+      "group": "SOCIAL",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI145",
+      "group": "EDU",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q32_LOCAL"
+      ],
+      "after_confirm": [
+        "T_Q32_LOCAL"
+      ],
+      "must_not_reask": [
+        "Q32"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI146",
+      "group": "EDU",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI147",
+      "group": "TRAVEL",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q34_REPEAT"
+      ],
+      "after_confirm": [
+        "T_Q34_REPEAT"
+      ],
+      "must_not_reask": [
+        "Q34"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI148",
+      "group": "TRAVEL",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI149",
+      "group": "INVEST",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q36_INFO"
+      ],
+      "after_confirm": [
+        "T_Q36_INFO"
+      ],
+      "must_not_reask": [
+        "Q36"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI150",
+      "group": "INVEST",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI151",
+      "group": "LOAN",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q37_NOT_MINE"
+      ],
+      "after_confirm": [
+        "T_Q37_NOT_MINE"
+      ],
+      "must_not_reask": [
+        "Q37"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI152",
+      "group": "LOAN",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI153",
+      "group": "REWARD",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q39_NO_ENTRY"
+      ],
+      "after_confirm": [
+        "T_Q39_NO_ENTRY"
+      ],
+      "must_not_reask": [
+        "Q39"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI154",
+      "group": "REWARD",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    },
+    {
+      "id": "VI155",
+      "group": "RECOVERY",
+      "type": "NO_ACCENTS",
+      "propose": [
+        "Q41_INBOUND"
+      ],
+      "after_confirm": [
+        "T_Q41_INBOUND"
+      ],
+      "must_not_reask": [
+        "Q41"
+      ],
+      "send": 0
+    },
+    {
+      "id": "VI156",
+      "group": "RECOVERY",
+      "type": "OTHER_ACTOR_OR_QUOTE",
+      "propose": [],
+      "after_confirm": [],
+      "forbid_specialized": true,
+      "disposition": "NO_INFERENCE",
+      "send": 0
+    }
+  ]
+}

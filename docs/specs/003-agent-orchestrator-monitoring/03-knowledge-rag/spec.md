@@ -1,5 +1,7 @@
 # 03 · RAG và vòng đời tri thức
 
+**SITE-VI-3** · [Thẻ tri thức theo nhóm](site-catalog.md)
+
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
 
 [Phạm vi 003](../spec.md) · [Ngân hàng câu hỏi](../02-agent-rules-risk/spec.md) · [Đánh giá truy xuất](../05-evaluation/spec.md)

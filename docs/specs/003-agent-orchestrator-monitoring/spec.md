@@ -8,7 +8,11 @@
 
 Mở đúng thư mục theo bảng. Bắt đầu bằng `spec.md` để chốt hành vi, `plan.md` chỉ vị trí code, `tasks.md` có ca nghiệm thu tại chỗ và `cases.json` có đầu vào cùng kết quả mong đợi. Các file code trong kế hoạch là vị trí triển khai đề xuất. Dùng fixture thay các phần chưa có. Không cần mở tập test ML.
 
-Nếu đang thiết kế cách ra quyết định, bắt đầu ở [đầu vào Agent](02-agent-rules-risk/agent-input.md), [Rule Base](02-agent-rules-risk/rule-base.md) và [Risk Score](02-agent-rules-risk/risk-score.md). Nếu đang tối ưu chi phí, đọc [kho dùng lại](03-knowledge-rag/stores.md), [đầu vào được phép](04-llm-guardrails/inputs.md) và [hạn mức](04-llm-guardrails/budget.md). Đường mặc định chạy tại chỗ. Một lần gửi là trần, không phải số lượt bắt buộc.
+Nếu đang thiết kế cách ra quyết định, bắt đầu ở [đầu vào Agent](02-agent-rules-risk/agent-input.md), [Rule Base](02-agent-rules-risk/rule-base.md) và [Risk Score](02-agent-rules-risk/risk-score.md). Nếu đang tối ưu chi phí, đọc [kho dùng lại](03-knowledge-rag/stores.md), [đầu vào được phép](04-llm-guardrails/inputs.md) và [hạn mức](04-llm-guardrails/budget.md). Đường mặc định chạy tại chỗ. Mỗi lượt kiểm tra có trần theo phiên bản, cao nhất hai lần gọi LLM.
+
+**SITE-VI-3 · Tra theo nhóm website**
+
+Mở [12 nhóm và tình huống tiếng Việt](03-knowledge-rag/site-catalog.md) để xem câu hỏi, lựa chọn và phần trả lời sau xác nhận. [Quy tắc chọn câu](02-agent-rules-risk/site-questions.md) xử lý phủ định, đính chính và hành động đã xảy ra. [Cách tính tối đa hai lần](04-llm-guardrails/two-calls.md) áp dụng trên cùng assessment. [Bộ kiểm ngoại tuyến](05-evaluation/site-eval.md) tách đầu vào và đáp án. Đây là đặc tả và dữ liệu nháp, chưa bật trong sản phẩm.
 
 **Đọc theo luồng người dùng bổ sung ngữ cảnh**
 
@@ -97,7 +101,7 @@ Hai lần bấm chốt cùng lúc, trả lời đến sau khi xóa, sửa khi c�
 | FR-04 | Cách ly từng chủ và từng lượt. Xóa ngữ cảnh phải chặn cả phản hồi đang trên đường về. | O, L |
 | FR-05 | Phân biệt quan sát, lời khai và nguồn hướng dẫn. Cấm khẳng định chắc chắn website an toàn. | Q, R |
 | FR-06 | Duyệt và xuất bản riêng, rút nguồn trên mọi đường đọc, chặn mẫu riêng tư hoặc hiếm. | R, A |
-| FR-07 | Chỉ diễn giải khi được phép, tối đa một lần gửi cho một lượt đánh giá. Có hướng dẫn độc lập khi lỗi. | L |
+| FR-07 | Chỉ diễn giải khi được phép, tối đa hai lần gửi suốt một lượt đánh giá SITE-VI-3, tối đa một lần cho mỗi revision và cho toàn phiên cũ. Có hướng dẫn độc lập khi lỗi. | L |
 | FR-08 | Chặn chỉ dẫn lẫn trong dữ liệu, yêu cầu vượt quyền, trích sai nguồn và tiết lộ bí mật. | I |
 | FR-09 | Tra được cả lượt thất bại, tách số liệu thiếu, số giữ chỗ và số lần thực gửi. | M |
 | FR-10 | Giới hạn quyền từng vai, ghi lịch sử truy cập, xuất báo cáo và thay đổi cấu hình. | A |

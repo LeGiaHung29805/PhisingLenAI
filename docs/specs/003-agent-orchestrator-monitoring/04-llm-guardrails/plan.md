@@ -30,3 +30,7 @@ Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` t�
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 Vị trí đề xuất `src/phisinglenai/agents/context_builder.py`. Dựng [gói căn cứ](grounding.md), chọn [mẫu](responses.md) và kiểm [dự phòng](fallback.md) tại `src/phisinglenai/agents/render.py`.
+
+## [Hai lượt có điều kiện](two-calls.md)
+
+Tạo migration llm_dispatch và cấp slot nguyên tử, tắt retry ở mọi lớp. Chạy dispatch-cases với fake transport và hai worker.

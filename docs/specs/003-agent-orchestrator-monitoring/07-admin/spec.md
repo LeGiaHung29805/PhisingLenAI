@@ -75,7 +75,7 @@ Lỗi dùng Error v4.1 gồm `code, message_vi, trace_id, retryable`. Thiếu đ
 
 | Hiện có | Bổ sung đề xuất và test tương thích |
 |---|---|
-| Trace.stages yêu cầu duration_ms, llm_calls tối đa một phần tử | Giữ stages cho bước đã kết thúc có thời lượng. Bổ sung events cho STARTED, thời lượng null, quan hệ cha/con, attempts, coverage, partial và send_evidence. llm_calls là quyền logic. Vi phạm gửi lặp hiện bằng bộ đếm và cảnh báo, không cắt mất sự kiện |
+| Trace.stages yêu cầu duration_ms, llm_calls tối đa một phần tử | Giữ stages cho bước đã kết thúc có thời lượng. Bổ sung events cho STARTED, thời lượng null, quan hệ cha/con, attempts, coverage, partial và send_evidence. Trace phiên bản mới có llm_calls tối đa hai quyền logic, kèm slot, revision, cap và trạng thái. Không ép bản mới vào v4.1. Vi phạm gửi lặp hiện bằng bộ đếm và cảnh báo, không cắt mất sự kiện |
 | Start có deep_check và resume_session_id. Answer đã có replaces_turn_id dù bảng 002 ghi còn thiếu | Tái sử dụng, kiểm phiên thuộc assessment và lượt thay thế còn hiệu lực. Bổ sung issued_count, confirmed_count, pending_question_id, session_route và mã từ chối. Thêm POST `/api/v1/phishing/verify/end` để dừng khi không có câu chờ, cùng quy tắc revision và khóa |
 | Assessment và Session yêu cầu p2_shadow, cho phép null. Citations dạng chuỗi | Trả null cho người dùng, tách điểm nghiên cứu sang báo cáo được phép. Dùng mã chuỗi ánh xạ đến nguồn nội bộ, không đưa nguyên bản ghi SQL ra ngoài |
 | DELETE phiên chưa mô tả khóa. Publish thiếu reason. Decision của context chưa có version/key | Bổ sung Idempotency-Key cho DELETE, reason cho publish, current_version và idempotency_key cho quyết định. Kiểm schema mới và client trước khi bắt buộc trường |
@@ -102,3 +102,9 @@ KB_EDITOR có ba tab Sự kiện, Câu hỏi và Lời đáp. Mỗi bản nháp 
 KB_REVIEWER kiểm từng mapping và ý nghĩa hai cách hỏi, ca ngược, mệnh đề bắt buộc, ngôn ngữ và quyền. RELEASER chỉ được công bố cùng gói tương thích sau khi kiểm liên kết và có bằng chứng D01–D08 liên quan. Nếu từ điển đổi nghĩa hoặc xóa lựa chọn đã dùng, phải tạo edition mới. Màn thu hồi hiển thị số câu, guide, thẻ và mẫu phụ thuộc sẽ mất hiệu lực, rồi yêu cầu lý do và xác nhận version. Không cho chỉnh trực tiếp nội dung PUBLISHED. AUDITOR chỉ xem lịch sử thay đổi đã che.
 
 Hàng chờ đóng góp hiển thị thống kê đã đạt điều kiện riêng tư, không mở từng câu, không có liên kết đến người góp. Dữ liệu thử phải phân biệt DRAFT_ONLY với OFFLINE_ONLY. Từ chối thao tác đưa classification hoặc event-evaluation vào chỉ mục ngay cả khi người dùng có vai phát hành.
+
+## Kiểm duyệt SITE-VI-3
+
+Trang chi tiết cho người có quyền hiện dòng thời gian theo revision với nhãn “đang chờ xác nhận”, “đã thay thế”, “đã loại câu cũ”, “dùng mẫu” hoặc “bị chặn gửi”. Hiện trần, slot, căn cứ cho phép theo mã, số gửi thực và phần chưa rõ. Không hiện lời người dùng hoặc nội dung đã xóa. Không có nút chạy lại provider. Thiếu audit thì từ chối truy cập đặc quyền.
+
+Màn hình biên tập chỉ lấy thẻ nháp và ví dụ tổng hợp. So sánh hai phương án, ca phủ định, ca sửa và trạng thái nguồn từng ý. Duyệt độc lập, kiểm quyền sử dụng và hạn trước khi phát hành cùng manifest. Khi thu hồi, xem số mẫu đơn/ghép và cache phụ thuộc bị vô hiệu, thử lại bằng ca giả. Không đưa oracle, trao đổi người dùng hoặc nguồn REFERENCE_ONLY vào bản phát hành.

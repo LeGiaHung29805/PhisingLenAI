@@ -30,3 +30,7 @@ Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` t�
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 Vị trí đề xuất `frontend/src/features/admin/AgentCatalog.tsx`. Tạo ba tab A6, xem diff câu, mapping, mẫu và preview fixture. Chặn duyệt sai vai ở backend.
+
+## [Duyệt thẻ và xem lượt gọi](spec.md)
+
+Thêm trace theo revision và kiểm quyền duyệt từng nguồn, không lộ lời khai. Từ chối xuất dữ liệu riêng và kiểm rollback khi mất quyền.

@@ -22,3 +22,7 @@ Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref,
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 - [ ] **CX6** Kiểm mã giá trị và câu gõ không xuất hiện trong log lỗi, trace và báo cáo. Phân biệt fallback có và không có lần gửi.
+
+## [Đối soát sau đính chính](spec.md)
+
+- [ ] **SITE-VI-3** Tách số lần giao vận, slot và số assessment, thêm cảnh báo khi lời cũ xuất hiện. Phát lại telemetry không tăng bộ đếm. Gửi lặp thật vẫn bị phát hiện.

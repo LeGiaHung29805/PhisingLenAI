@@ -29,3 +29,7 @@ Chạy `python docs/specs/003-agent-orchestrator-monitoring/validate_spec.py` t�
 ## Bổ sung cho ngữ cảnh và hội thoại
 
 Vị trí đề xuất `eval/agents/context.py`. Tách labels khỏi dữ liệu đưa cho Agent. Gắn D01–D08 vào phiếu đo với tử số, mẫu số và độ phủ.
+
+## [Đánh giá tiếng Việt](site-eval.md)
+
+Tách bộ nạp đầu vào và oracle, chấm theo ý và bản sửa cuối. Báo từng nhóm và số lỗi trái ý. Không coi kiểm schema là điểm NLP.
