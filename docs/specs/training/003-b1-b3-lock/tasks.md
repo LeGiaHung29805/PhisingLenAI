@@ -467,7 +467,7 @@
 - [x] F7203 Đối chiếu ba nhóm và kiểm tín hiệu ngoài 62 biến.
 - [x] F7204 Kiểm thử, bằng chứng, nhật ký và giới hạn.
 - [x] F7301 Đăng ký kiểm nội dung, mục đích trang và hành vi yêu cầu thông tin theo kết quả 072.
-- [ ] F7401 Rà điều kiện Phase 6, T019, XAI và 004. Chỉ mở khi đạt.
+- [x] F7401 Đã rà Phase 6, T019, XAI và 004. Chưa đủ điều kiện mở.
 
 [Báo cáo 072](../../../../reports/kaggle-072.md) · [Kaggle 154495443 v1](https://www.kaggle.com/code/thomastedison/phisinglenai-https-misses-072/versions/1) COMPLETE. 263 kiểm thử đạt. Khớp 25 fold 071, 343 FN liên tục, 209 lỗi chung liên tục. [Bàn giao](../../../next_turn/2026-12-24-072-https-misses.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-24-072-https-misses.md).
 
@@ -481,6 +481,8 @@
 
 ## SC-074
 
-- [ ] F7402 Kiểm bằng chứng 071–073, giới hạn và độ nhạy theo nhóm.
-- [ ] F7403 Rà nguồn, G2, XAI, P1 và Phase 6 theo tuyến.
-- [ ] F7404 Đối chiếu N01–N06 và ghi quyết định, hai nhật ký cùng kiểm thử.
+- [x] F7402 Kiểm bằng chứng 071–073, giới hạn và độ nhạy theo nhóm.
+- [x] F7403 Rà nguồn, G2, XAI, P1 và Phase 6 theo tuyến.
+- [x] F7404 Đối chiếu N01–N06 và ghi quyết định, hai nhật ký cùng kiểm thử.
+
+[Rà soát 074](../../../../reports/ml-readiness-074.md) · [CSV](../../../../reports/ml-readiness-074.csv) · [Bàn giao](../../../next_turn/2026-12-24-074-readiness.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-24-074-readiness.md). Kiểm 35 tệp và 270 kiểm thử đạt. Hoàn thành rà soát. T019, L07e, V05, F6603, F7104, L08 và G2 vẫn mở. Không chuyển Phase 6 hoặc 004. Không train hoặc mở test.
