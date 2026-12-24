@@ -1,0 +1,16 @@
+{
+  "script": "ef908b5af033bfc16546cddccea8a3ca5d488475ca383fea9d6a722c73bc8da7",
+  "files": {
+    "errors.csv": "f45cdd65956cebfff878663ceed9f56550ab932e255dc277e61f8907b303550d",
+    "fits.csv": "7c120dfe1443e5c41b3238a9ed80c0b54c760a25bf568ffb05db6d36a81845ff",
+    "folds.csv": "36933ce2b33265ec9aac35dbf3bf999bb4f7ae22c8c66fba7f6e91d2264ca9e6",
+    "frequency.csv": "02746454eccff25d25d2bcc3650678e7e2321637c41d99a930a7d08f6bc18f10",
+    "history.csv": "e4b24b3089677863f8ae0b4f962afe31c7f321498ebdef4c2f2e3f6c72c95d0c",
+    "hyperparameters.json": "77a73900f860d9d1a9304dff485add18a91edbf8505babd3e570504a08363502",
+    "kaggle-log.json": "36eb4aaa119508ec1b57e928720a95f464b02533807f462adb072c3430f5e74f",
+    "metrics.csv": "b8fe68c5eb8d593d2cbd3c2fc10715ca1974e88b8195b4c4a69789ac206169b3",
+    "signals.csv": "f2632dad9d0e9d0b73228f4f0c90d1e59b1e4b373e1359fa962340bed9651046",
+    "splits.csv": "8413ffbaeedc9d43c6743c0120de8c9519b0e110122d31a7f7aacfa69213db77",
+    "support.csv": "00bee0490e29b9772aa8e84d6a64d542a2f48c814e5c51b282b32bb63b5a14b3"
+  }
+}
