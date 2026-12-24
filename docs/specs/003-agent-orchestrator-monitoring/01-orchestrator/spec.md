@@ -1,6 +1,8 @@
 # 01 · Điều phối từ yêu cầu tới lời khuyên
 
-[Phạm vi 003](spec.md) · [Thiết kế 08](../v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx) · [Giao dịch và TTL của 002](../002-hax-postgresql-handover/HANDOVER.md)
+[Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
+
+[Phạm vi 003](../spec.md) · [Thiết kế 08](../../v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx) · [Giao dịch và TTL của 002](../../002-hax-postgresql-handover/HANDOVER.md)
 
 ## O1 · Ranh giới quyết định
 
@@ -20,7 +22,7 @@ sequenceDiagram
         O-->>U: Lỗi và mã tra cứu
     else Đã ghi P1 một lần
         O-->>U: Cảnh báo, phạm vi, căn cứ, hướng dẫn
-        opt VERIFY và đồng ý
+        opt VERIFY hoặc người dùng chủ động kiểm tra sâu
             O->>V: Mở hoặc lấy đúng phiên
             loop Còn ý có ích trong giới hạn
                 V->>K: Tra gợi ý đã lọc
@@ -45,7 +47,7 @@ sequenceDiagram
 3. Khóa logic là `(owner, operation, idempotency_key)`. So dấu vân tay của toàn bộ đầu vào chuẩn hóa có ảnh hưởng, gồm tùy chọn diễn giải và nội dung snapshot. Cùng khóa khác nội dung trả 409. COMPLETE trả biên nhận cũ sau khi kiểm xóa và thu hồi. DELETED trả 410 cho chính chủ. PENDING cùng nội dung chờ trong hạn hoặc 409 `IN_PROGRESS` có thể thử lại cùng khóa. Sau lease 30 giây kiểm tài nguyên trước khi tiếp quản, đổi số thế hệ để worker cũ không thể ghi. FAILED chưa ghi tài nguyên mới được thử lại khi lỗi tạm thời.
 4. Ghim snapshot, bundle, extractor, calibration, taxonomy, policy, KB và Question Bank. Cùng snapshot cho B0 và suy luận. B3 khi có URL và DOM hợp lệ, thiếu chữ ghi `TEXT_MISSING`. B1 khi chỉ có URL, hoặc khi B3 lỗi còn thời gian. URL-only được yêu cầu từ đầu là OK, mất kênh đã yêu cầu là DEGRADED. H1–H3 lỗi riêng trả ABSTAIN cho nhãn đó. Không thay P1 bằng luật, P2 hay B4 shadow.
 5. Kiểm điểm hữu hạn trong [0,1], phiên bản và liên kết snapshot của mọi E-ID. Ghi snapshot, assessment, route, hạn mức, evidence, nhãn, trace tối thiểu và COMPLETE nguyên tử. Nếu thiếu bundle tối thiểu, quá hạn hoặc ghi thất bại, trả 503 kèm trace lỗi ngoài giao dịch hỏng. Không có assessment dở dang. Dịch vụ tổng hợp dashboard có thể ngừng độc lập.
-6. Chỉ trả P1 đã commit. Không giữ khóa trong lúc chờ mạng hay người dùng. Nội dung bổ sung sau chốt là lượt mới. Đề xuất hạn xử lý Gate 1 là 1.500 ms từ lúc đủ đầu vào, gồm ghi và nhánh hạ cấp. Chừa 100 ms cho ghi, chỉ thử B1 nếu còn ít nhất 250 ms. Đo riêng p95 theo [Monitoring](monitoring.md).
+6. Chỉ trả P1 đã commit. Không giữ khóa trong lúc chờ mạng hay người dùng. Nội dung bổ sung sau chốt là lượt mới. Đề xuất hạn xử lý Gate 1 là 1.500 ms từ lúc đủ đầu vào, gồm ghi và nhánh hạ cấp. Chừa 100 ms cho ghi, chỉ thử B1 nếu còn ít nhất 250 ms. Đo riêng p95 theo [Monitoring](../06-monitoring/spec.md).
 
 ## O3 · Gate 2
 
@@ -71,16 +73,16 @@ Dấu nhạy cảm là mã đã duyệt có E-ID hợp lệ về yêu cầu đă
 | issue | ACTIVE, chưa có câu chờ, còn ngân sách và câu hợp lệ | Ghi mã câu chờ, lý do, tăng số câu riêng đã phát. Tải lại trả cùng câu |
 | answer | Chủ đúng, replay trước so revision, ACTIVE, giờ hiện tại trước hạn, đúng câu chờ, đúng một trong answer hoặc skip | YES/NO/UNKNOWN sau xác nhận tạo revision và turn_id, đóng câu chờ, tính lại dữ kiện. Chọn tiếp hoặc dừng trong cùng lần ghi |
 | edit | ACTIVE, replaces_turn_id là bản hiệu lực của cùng câu, đúng revision | Thêm bản thay thế, bỏ phụ thuộc cũ, tính lại. Giữ câu đang chờ nếu còn phù hợp, nếu mất hiệu lực thì hủy, không hoàn số đã phát |
-| finish | Đủ theo [luật câu hỏi](agent.md), hết ý hoặc hết lượt | COMPLETED, không còn câu chờ. Chỉ xét EXPLAIN nếu thực sự đủ |
+| finish | Đủ theo [luật câu hỏi](../02-agent-rules-risk/spec.md), hết ý hoặc hết lượt | COMPLETED, không còn câu chờ. Chỉ xét EXPLAIN nếu thực sự đủ |
 | skip, dừng, lỗi không phục hồi | Bỏ qua câu đang chờ hoặc chủ động dừng phiên | EARLY_STOPPED, giữ xác nhận trước đó, không sinh fact cho câu bỏ qua |
 | timeout | Giờ máy chủ ≥ expires_at trước khi nhận ghi mới | EXPIRED, không gọi ngoài, trả mẫu với giới hạn |
 | resume | Kiểm quyền, TTL, xóa, revision và nguồn | Chỉ đọc, không phát câu mới, không chấm lại, không mở phiên đã đóng |
 | delete | Khóa cùng tài nguyên với ghi và trả lời muộn | Xóa nội dung, ghi dấu xóa, chặn khôi phục từ cache. Giữ quyền đã tiêu và audit tối thiểu |
 
-**Quy ước đếm cần duyệt.** Tài liệu 08 tính câu xác nhận, 002 giới hạn cả câu đã phát. 003 giữ hai số riêng. `issued_count` đếm ý mới đã cấp một lần, `confirmed_count` đếm ý đã xác nhận kể cả UNKNOWN. `remaining_turns = limit − issued_count` là số câu **mới** còn được cấp. Câu đang chờ vẫn trả lời được khi số này bằng 0. Không tự đóng trước khi xử lý câu cuối. Giới hạn cả hai số theo route. Sửa không tăng hai số. Cần lưu câu chờ và lịch sử phát bền vững, xem [chênh lệch hợp đồng](admin.md).
+**Quy ước đếm cần duyệt.** Tài liệu 08 tính câu xác nhận, 002 giới hạn cả câu đã phát. 003 giữ hai số riêng. `issued_count` đếm ý mới đã cấp một lần, `confirmed_count` đếm ý đã xác nhận kể cả UNKNOWN. `remaining_turns = limit − issued_count` là số câu **mới** còn được cấp. Câu đang chờ vẫn trả lời được khi số này bằng 0. Không tự đóng trước khi xử lý câu cuối. Giới hạn cả hai số theo route. Sửa không tăng hai số. Cần lưu câu chờ và lịch sử phát bền vững, xem [chênh lệch hợp đồng](../07-admin/spec.md).
 
 Mỗi thao tác thay đổi hợp lệ tăng `session_version` đúng một lần, kể cả khi phát câu kế trong cùng giao dịch. Hai tab khác khóa cùng revision chỉ một bên thắng, bên còn lại 409 đọc lại. Cùng khóa và nội dung đã commit trả cùng biên nhận, không đưa lời khuyên lỗi thời vào UI. Sau xóa phiên giữ dấu chặn start riêng theo assessment. Sau xóa cả lượt không trả nội dung dù còn khóa cũ. Không biến tombstone thành trạng thái phiên mới.
 
 ## O5 · Chốt và nhận kết quả muộn
 
-Chốt revision trước khi tìm mẫu cuối. Chụp `(owner, assessment, session, revision, release, epoch, policy, purpose)` cho tác vụ. So lại ngay trước khi gửi và trước khi lưu hoặc trả. Nếu mất quyền thì không trả dữ liệu. Nếu nguồn đổi hiệu lực hoặc kết quả muộn, loại kết quả và chỉ trả mẫu độc lập cho chủ còn quyền. Không để tác vụ cũ ghi đè bản mới. Mọi đường chốt đều dùng [cùng ngân sách](guardrails.md).
+Chốt revision trước khi tìm mẫu cuối. Chụp `(owner, assessment, session, revision, release, epoch, policy, purpose)` cho tác vụ. So lại ngay trước khi gửi và trước khi lưu hoặc trả. Nếu mất quyền thì không trả dữ liệu. Nếu nguồn đổi hiệu lực hoặc kết quả muộn, loại kết quả và chỉ trả mẫu độc lập cho chủ còn quyền. Không để tác vụ cũ ghi đè bản mới. Mọi đường chốt đều dùng [cùng ngân sách](../04-llm-guardrails/spec.md).

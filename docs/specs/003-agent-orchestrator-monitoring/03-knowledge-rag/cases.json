@@ -1,0 +1,95 @@
+[
+  {
+    "id": "03-1",
+    "input": {
+      "yes": [
+        "R01",
+        "R02"
+      ],
+      "card": [
+        "R01",
+        "R02"
+      ],
+      "state": "ACTIVE"
+    },
+    "expected": {
+      "lookup": "HINT"
+    }
+  },
+  {
+    "id": "03-2",
+    "input": {
+      "yes": [
+        "R01",
+        "R02"
+      ],
+      "card": [
+        "R01",
+        "R02"
+      ],
+      "state": "COMPLETED"
+    },
+    "expected": {
+      "lookup": "MATCH"
+    }
+  },
+  {
+    "id": "03-3",
+    "input": {
+      "yes": [
+        "R01"
+      ],
+      "no": [
+        "R02"
+      ],
+      "card": [
+        "R01",
+        "R02"
+      ],
+      "state": "COMPLETED"
+    },
+    "expected": {
+      "lookup": "MISS"
+    }
+  },
+  {
+    "id": "03-4",
+    "input": {
+      "yes": [
+        "R01"
+      ],
+      "card": [
+        "R01",
+        "R07"
+      ],
+      "state": "COMPLETED"
+    },
+    "expected": {
+      "lookup": "HINT"
+    }
+  },
+  {
+    "id": "03-5",
+    "input": {
+      "yes": [],
+      "card": [
+        "R01"
+      ],
+      "state": "COMPLETED"
+    },
+    "expected": {
+      "lookup": "MISS"
+    }
+  },
+  {
+    "id": "03-6",
+    "input": {
+      "dependency_revoked": true,
+      "cache_hit": true
+    },
+    "expected": {
+      "lookup": "REVOKED",
+      "send": 0
+    }
+  }
+]

@@ -6,7 +6,7 @@
 |---|---|---|
 | [001-phishing-assessment](001-phishing-assessment/spec.md) | Yêu cầu ban đầu, kế hoạch và công việc nền tảng | Khi cần hiểu phạm vi ban đầu và các quyết định cốt lõi |
 | [002-hax-postgresql-handover](002-hax-postgresql-handover/HANDOVER.md) | Rà 18 HAX, chức năng user/admin, hướng dẫn backend, PostgreSQL và công việc triển khai | Khi tiếp nhận phần prototype và xây ứng dụng thật |
-| [003-agent-orchestrator-monitoring](003-agent-orchestrator-monitoring/spec.md) | Điều phối sau ML, Agent, RAG, LLM, guardrail, prompt injection và phân quyền quản trị | Khi thiết kế xác minh, [đánh giá chất lượng](003-agent-orchestrator-monitoring/evaluation.md), [điều tra trace](003-agent-orchestrator-monitoring/monitoring.md) hoặc [nghiệm thu](003-agent-orchestrator-monitoring/acceptance.md) |
+| [003-agent-orchestrator-monitoring](003-agent-orchestrator-monitoring/spec.md) | Điều phối sau ML, Agent, RAG, LLM, guardrail, prompt injection và phân quyền quản trị | Khi thiết kế xác minh, [đánh giá chất lượng](003-agent-orchestrator-monitoring/05-evaluation/spec.md), [điều tra trace](003-agent-orchestrator-monitoring/06-monitoring/spec.md) hoặc [nghiệm thu](003-agent-orchestrator-monitoring/08-acceptance/spec.md) |
 | [v4.1](v4.1/README.md) | Bộ thiết kế gốc, kiến trúc, prototype, dữ liệu và quy trình nghiệm thu | Khi muốn xem bản thử hoặc tra tài liệu thiết kế chi tiết |
 | [Training](training/README.md) | Đặc tả theo mốc huấn luyện và các báo cáo thực nghiệm | Khi tiếp tục train, kiểm tra bằng chứng hoặc đánh giá ứng viên |
 

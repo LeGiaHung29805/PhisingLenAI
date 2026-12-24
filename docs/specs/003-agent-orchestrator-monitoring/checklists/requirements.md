@@ -22,7 +22,7 @@
 
 ## Feature Readiness
 
-- [x] Mọi yêu cầu có tiêu chí nghiệm thu trong [ma trận ca](../acceptance.md).
+- [x] Mọi yêu cầu có tiêu chí nghiệm thu trong [ma trận ca](../08-acceptance/spec.md).
 - [x] Có kịch bản độc lập cho người dùng, hỗ trợ, người duyệt và kiểm toán.
 - [x] Đã định nghĩa cách thu bằng chứng cho từng tiêu chí thành công.
 - [x] Các quyết định kỹ thuật được trình bày trong tài liệu đi kèm.

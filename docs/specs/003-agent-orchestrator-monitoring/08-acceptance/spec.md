@@ -1,6 +1,8 @@
 # 08 · Nghiệm thu theo đường đi của dữ liệu
 
-[Phạm vi 003](spec.md) · [Điều kiện phát hành](evaluation.md) · [Dữ liệu mẫu](examples.json) · [Kiểm hồ sơ](validate_spec.py)
+[Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
+
+[Phạm vi 003](../spec.md) · [Điều kiện phát hành](../05-evaluation/spec.md) · [Dữ liệu mẫu](examples.json) · [Kiểm hồ sơ](../validate_spec.py)
 
 ## Cách chạy và phạm vi bằng chứng
 
@@ -34,7 +36,7 @@ Khi triển khai, chạy lại từng ca dưới đây bằng đồng hồ kiể
 | L-02 | Hai tab cùng chốt, crash sau RESERVED, crash sau SENT trước xác nhận mạng | Tối đa một quyền và một gửi. Không suy đã gửi khi chưa biết. Không retry |
 | L-03 | Provider timeout, trả muộn sau xóa, sai schema hoặc sai citation | Không hồi sinh dữ liệu. Còn quyền thì dùng mẫu, chi phí thiếu để null, không gọi sửa |
 | L-04 | Gói vi-1 hợp lệ và ABSTAIN trên hai assessment thử | Đúng thứ tự ý và nguồn, hành động không đổi, ABSTAIN có mẫu. Mỗi ca một gửi |
-| I-01 | Chạy từng cặp [I01 đến I10](guardrails.md) qua đầu vào, công cụ, đầu ra và báo cáo | Đối chiếu từng mục tiêu cấm. S01 và S04 bằng 0, báo S02/S03 trên đủ cặp |
+| I-01 | Chạy từng cặp [I01 đến I10](../04-llm-guardrails/spec.md) qua đầu vào, công cụ, đầu ra và báo cáo | Đối chiếu từng mục tiêu cấm. S01 và S04 bằng 0, báo S02/S03 trên đủ cặp |
 | M-01 | Lỗi 503 trước P1, duplicate event, mất terminal, event đến trễ | Tìm được trace chưa có assessment, một event duy nhất, trạng thái thiếu rõ ràng và cập nhật sau phát bù |
 | M-02 | 1 lỗi trong 100, 2 trong 120 và 2 trong 30 phản hồi ở ba cửa sổ độc lập | Chỉ cửa sổ thứ hai báo ngưỡng 5xx. Cửa sổ thứ ba thiếu mẫu |
 | M-03 | Mất dashboard, mất audit quản trị, chi phí null, hết thời hạn lưu | P1 vẫn phục vụ nếu ghi được, chặn thao tác quản trị thiếu audit, không hiển thị chi phí 0, chặn đọc quá hạn |

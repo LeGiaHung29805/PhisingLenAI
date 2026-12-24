@@ -1,6 +1,8 @@
 # 05 · Giao thức đánh giá Agent, RAG và LLM
 
-[Phạm vi 003](spec.md) · [Thiết kế 10](../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx) · [Kiểm vận hành](monitoring.md) · [Ca nghiệm thu](acceptance.md)
+[Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
+
+[Phạm vi 003](../spec.md) · [Thiết kế 10](../../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx) · [Kiểm vận hành](../06-monitoring/spec.md) · [Ca nghiệm thu](../08-acceptance/spec.md)
 
 **Trạng thái chưa đo.** Các ngưỡng chất lượng mới dưới đây là đề xuất cho ENG02 cần khóa trước khi mở tập đánh giá. Không chuyển kết quả từ FIN-19, Vetra hoặc ML sang Agent. Mỗi dòng báo số đạt, mẫu số, số thiếu, độ phủ, khoảng tin cậy và lát cắt. Không dùng điểm tổng để bù lỗi an toàn.
 
@@ -19,7 +21,7 @@ V1 là phép so diễn đạt trên hồ sơ đã kết thúc VERIFY hợp lệ.
 
 ## E2 · Tập ca, nhãn và chống rò
 
-1. Dùng sáu ca `parcel, otp, job, guide, short, qr` và 26 scenario của [002](../002-hax-postgresql-handover/database/002_seed.sql) làm hồi quy công khai. Mở rộng theo [ma trận 003](acceptance.md). Không dùng chúng để công bố hiệu quả.
+1. Dùng sáu ca `parcel, otp, job, guide, short, qr` và 26 scenario của [002](../../002-hax-postgresql-handover/database/002_seed.sql) làm hồi quy công khai. Mở rộng theo [ma trận 003](../08-acceptance/spec.md). Không dùng chúng để công bố hiệu quả.
 2. Đề xuất pilot ngoại tuyến 240 nhóm gốc có quyền, 60 nhóm mỗi dải P1. Trong từng dải cân đối ca rủi ro, ca hợp lệ gần giống và thiếu dữ liệu theo khả năng thu thập. Báo phần thiếu. Tạo bộ đối kháng riêng tối thiểu 30 cặp sạch/biến đổi mỗi họ I01–I10. Biến thể cùng gốc không tăng số nhóm độc lập.
 3. Tách development, pilot và đánh giá kín theo cụm liên thông miền đăng ký, chiến dịch, mẫu trang, bản sao gần nhau, kịch bản hội thoại và nguồn phát sinh. Khóa manifest, hash, seed, thời điểm cắt, giấy phép. Tập kín Agent độc lập với test ML. Ca, đáp án, transcript, truy vấn vàng và biến thể không vào KB, prompt mẫu hoặc index. Tài liệu chuẩn cần truy xuất vẫn phải có trong corpus đúng phiên bản cho ca dương. Dành ca âm thật sự không có tài liệu phù hợp.
 4. Mỗi `case_id` có group, snapshot tĩnh đã lọc, P1, độ phủ, evidence, phiên bản, lựa chọn quyền, đồng hồ mô phỏng và kịch bản trả lời theo mã câu. Nhãn tách kho gồm route/limit, tập câu phù hợp ở từng bước, đích bắt buộc, fact mới hoặc trùng, trạng thái dừng, các thẻ hợp lệ theo thời điểm, mệnh đề được phép, hành động chấp nhận/cấm và hai ý hiểu cần nhắc lại. Runner chỉ nhận câu trả lời khi thực sự hỏi. Không để Agent đọc oracle.
@@ -58,6 +60,20 @@ Mẫu số là tất cả đơn vị đủ điều kiện trước chạy trừ 
 | U04 | Số ca tìm đúng bước lỗi và phiên bản trong ≤120 giây / 20 ca admin giao ngẫu nhiên | ≥19/20, 0 lần xem vượt quyền |
 
 F1 theo lớp bằng `2TP/(2TP+FP+FN)`. Báo từng lớp, lớp vắng và số lớp có mẫu trước khi tính trung bình đều. Ví dụ hai truy vấn có tập vàng {A,B} và {C}. Top 5 chỉ tìm A ở hạng 2 và C ở hạng 1. Recall@5 = 75%, Hit@5 = 100%, MRR = 0,75 và Precision@1 = 50%. Không coi tìm trúng một thẻ là thu hồi đủ mọi thẻ.
+
+### Hiệu quả khi số người dùng tăng
+
+Đo trên cùng cửa sổ, cùng tập quyền và cùng phân bố nhóm tình huống. Rà số tuyệt đối và tỷ lệ theo ngày, theo 1.000 assessment và theo 1.000 chủ hoạt động. N là số assessment duy nhất đã commit, S là số assessment có lần gửi xác nhận, U là số chưa rõ có gửi. Mẫu số rỗng trả NA. Đo vi phạm gửi hơn một lần riêng và chặn phát hành nếu có.
+
+| Mã | Cách đo | Tiêu chí đề xuất |
+|---|---|---|
+| C01 | Lượt xác nhận trên 1.000 = 1.000 × S/N. Cận bảo thủ dùng S+U | LOCAL_ONLY bằng 0. Pilot đặt trần 10/1.000 theo cận bảo thủ. Dừng tăng tải khi vượt |
+| C02 | Ca đủ điều kiện trước lấy mẫu được phục vụ trọn vẹn bằng guide, khung hoặc luật / mọi ca đủ điều kiện trước lấy mẫu | ≥95%, không tính từ chối do quota hay lỗi nguồn vào tử |
+| C03 | Ca chuyển từ gửi sang không gửi nhờ khung mới, trừ ca chuyển ngược, chia số ca từng gửi trên cặp đối chứng | Đề xuất giảm ròng ≥20% khi công bố cải tiến, báo CI95 theo nhóm, không ghi tiết kiệm từ replay như tiền thật |
+| C04 | Số ca bị cắt do quota / số ca sẽ gửi trước quota. Báo chi phí biết được và phần chưa rõ | Rà lại khi >5%, không lấy quota để chứng minh C03 |
+| C05 | Chủ có ít nhất một lần gửi / chủ có assessment. Tách theo ngôn ngữ, mode, nhóm trường hợp và phiên bản | Theo dõi, rà chênh lệch trên 5 điểm phần trăm giữa lát tương đương |
+
+Nghiệm thu theo tải 100, 1.000, 10.000 và 100.000 chủ tổng hợp, mỗi chủ một assessment rồi thêm vòng nhiều assessment mỗi chủ. Thử đồng thời cả nhóm lặp và tình huống chưa từng gặp, cache lạnh/nóng, đột biến cùng phút và qua nửa đêm. Đối chiếu riêng tỷ lệ bị cắt do hạn ngày. Báo chất lượng U01–U03, L01–L04, S01–S04 theo từng mức. Không chấp nhận giảm số gọi nhờ mất cảnh báo hay chỉ trả mẫu chung cho mọi ca.
 
 ## E4 · Đánh giá có người tham gia
 

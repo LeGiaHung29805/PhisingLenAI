@@ -1,6 +1,10 @@
 # 03 · RAG và vòng đời tri thức
 
-[Phạm vi 003](spec.md) · [Ngân hàng câu hỏi](agent.md) · [Đánh giá truy xuất](evaluation.md)
+[Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
+
+[Phạm vi 003](../spec.md) · [Ngân hàng câu hỏi](../02-agent-rules-risk/spec.md) · [Đánh giá truy xuất](../05-evaluation/spec.md)
+
+[Thiết kế các kho và cache](stores.md) · [Danh mục hướng dẫn, thẻ và mẫu](catalog.md)
 
 ## R1 · Ba miền dữ liệu
 
@@ -31,7 +35,7 @@ Rút đồng ý chặn đóng góp tương lai và loại phần đang chờ cò
 
 **Đầu vào** gồm nhóm đã duyệt, ngôn ngữ, bản ghim, thời điểm máy chủ, tập mã YES mới còn hiệu lực Y, tập NO, tập UNKNOWN, trạng thái chốt và hành động đã chọn. Truy vấn không chứa chat, URL hay nhãn vàng. Lọc quyền theo phạm vi trước khi tính điểm. Chỉ xét mục cùng nhóm, đúng ngôn ngữ, bản và hash, không bị rút, chưa hết hạn, có nguồn và hướng dẫn hợp lệ. Loại thẻ cần mã đã bị phủ định hoặc có mã loại trừ trong Y. UNKNOWN không làm thỏa điều kiện dương.
 
-Với tập mã dương C của thẻ, điểm Jaccard bằng `|Y ∩ C| / |Y ∪ C|`. Không xếp hạng khi Y rỗng. Loại điểm 0, sắp giảm theo điểm, rồi theo thời điểm phát hành mới nhất và ID tăng dần. Gộp trùng chữ ký trước khi lấy tối đa 5. Không dùng điểm này làm xác suất phishing. Nếu nhiều kết quả khớp chính xác nhưng đề xuất hành động mâu thuẫn, chuyển `ERROR / CONFLICT` và yêu cầu rà soát.
+Với tập mã dương C của thẻ, điểm Jaccard bằng `|Y ∩ C| / |Y ∪ C|`. Không xếp hạng thẻ ngữ cảnh khi Y rỗng. Hướng dẫn biên tập theo E-ID được xét riêng, nếu đủ ý thì không gọi LLM. Loại điểm 0, sắp giảm theo điểm, rồi theo thời điểm phát hành mới nhất và ID tăng dần. Gộp trùng chữ ký trước khi lấy tối đa 5. Không dùng điểm này làm xác suất phishing. Nếu nhiều kết quả khớp chính xác nhưng đề xuất hành động mâu thuẫn, chuyển `ERROR / CONFLICT` và yêu cầu rà soát.
 
 | Kết quả nghiệp vụ | Điều kiện | Được dùng thế nào |
 |---|---|---|
@@ -40,7 +44,7 @@ Với tập mã dương C của thẻ, điểm Jaccard bằng `|Y ∩ C| / |Y �
 | ERROR | Mất dịch vụ, lỗi toàn vẹn, hết hạn xử lý hoặc không xác minh được trạng thái | Mẫu độc lập, 0 lần gửi |
 | MATCH | Đã COMPLETED, Y=C khác rỗng, đủ điều kiện hướng dẫn và hành động tương thích | Mẫu kèm nguồn thật, 0 lần gửi |
 | HINT | Có giao khác rỗng nhưng chưa đủ MATCH | Chỉ xếp lại câu đã đủ điều kiện. Khi chốt dùng mẫu độc lập, 0 lần gửi |
-| MISS | Tra thành công nhưng không có ứng viên liên quan | Xét [điều kiện EXPLAIN](guardrails.md) khi đã chốt, nếu thiếu thì dùng mẫu |
+| MISS | Tra thành công nhưng không có ứng viên liên quan | Xét [điều kiện EXPLAIN](../04-llm-guardrails/spec.md) khi đã chốt, nếu thiếu thì dùng mẫu |
 
 `HIT` ở Trace v4.1 chỉ biểu thị đọc được cache trong dữ liệu cũ. Ghi riêng `cache_hit` và kết quả nghiệp vụ ở bản mới. Không suy HIT thành MATCH. Dù MISS vẫn có thể có E-ID và quy tắc bảo vệ cục bộ đủ để giải thích. Không được bịa trích dẫn KB.
 
@@ -56,4 +60,4 @@ Thu hồi ghi trạng thái, lý do, audit và tăng epoch trong một giao dị
 
 ## R5 · Thử nghiệm nâng cấp
 
-So mẫu cố định, đối sánh mã chính xác và Jaccard trên cùng corpus. Chỉ xét tìm kiếm từ vựng hoặc vector như biến thể riêng sau khi có nhãn. Ghim phiên bản bộ tách đoạn, bộ mã hóa, kích thước, cách chuẩn hóa, index và tham số xếp hạng. Cấm trộn hai phiên bản embedding. Tìm kiếm ngữ nghĩa chỉ đề cử, mọi điều kiện MATCH và quyền vẫn giữ nguyên. Đánh giá lại [R01–R05](evaluation.md) và ca thu hồi trước thay bản. Xem thêm [OWASP về bảo vệ kho truy xuất](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) cho kiểm thử cách ly cache và cô lập nguồn lỗi.
+So mẫu cố định, đối sánh mã chính xác và Jaccard trên cùng corpus. Chỉ xét tìm kiếm từ vựng hoặc vector như biến thể riêng sau khi có nhãn. Ghim phiên bản bộ tách đoạn, bộ mã hóa, kích thước, cách chuẩn hóa, index và tham số xếp hạng. Cấm trộn hai phiên bản embedding. Tìm kiếm ngữ nghĩa chỉ đề cử, mọi điều kiện MATCH và quyền vẫn giữ nguyên. Đánh giá lại [R01–R05](../05-evaluation/spec.md) và ca thu hồi trước thay bản. Xem thêm [OWASP về bảo vệ kho truy xuất](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) cho kiểm thử cách ly cache và cô lập nguồn lỗi.

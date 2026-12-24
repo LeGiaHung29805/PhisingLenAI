@@ -4,16 +4,22 @@
 
 **Input** Hoàn thiện phần sau đánh giá ML của ENG02. Người dùng cần biết căn cứ nào đến từ trang, điều gì do mình khai và bước nào nên làm tiếp. Quản trị viên cần giải thích được từng quyết định, kể cả khi hệ thống chưa trả được điểm.
 
+**Cách làm từng phần**
+
+Mở đúng thư mục theo bảng. Bắt đầu bằng `spec.md` để chốt hành vi, `plan.md` chỉ vị trí code, `tasks.md` có ca nghiệm thu tại chỗ và `cases.json` có đầu vào cùng kết quả mong đợi. Các file code trong kế hoạch là vị trí triển khai đề xuất. Dùng fixture thay các phần chưa có. Không cần mở tập test ML.
+
+Nếu đang thiết kế cách ra quyết định, bắt đầu ở [đầu vào Agent](02-agent-rules-risk/agent-input.md), [Rule Base](02-agent-rules-risk/rule-base.md) và [Risk Score](02-agent-rules-risk/risk-score.md). Nếu đang tối ưu chi phí, đọc [kho dùng lại](03-knowledge-rag/stores.md), [đầu vào được phép](04-llm-guardrails/inputs.md) và [hạn mức](04-llm-guardrails/budget.md). Đường mặc định chạy tại chỗ. Một lần gửi là trần, không phải số lượt bắt buộc.
+
 | Tài liệu đọc cùng | Câu hỏi cần trả lời |
 |---|---|
-| [01 · Orchestrator](orchestrator.md) | Ai quyết định, phiên nào được ghi, điều gì xảy ra khi có tranh chấp hoặc mất kết nối? |
-| [02 · Agent và ngân hàng câu hỏi](agent.md) | Hỏi gì, tại sao hỏi, khi nào dừng và sửa dữ kiện thế nào? |
-| [03 · RAG và phát hành tri thức](rag.md) | Nguồn nào được phép dùng để hỏi hoặc dẫn chứng, thu hồi thế nào? |
-| [04 · LLM, guardrail và prompt injection](guardrails.md) | Dữ liệu nào được gửi, đầu ra nào được nhận, chặn hành vi sai ở đâu? |
-| [05 · Metric và eval](evaluation.md) | Đo trên ai, tính mẫu số nào, khi nào được mở thử? |
-| [06 · Monitoring và xử lý sự cố](monitoring.md) | Cách đọc một trace, đối soát số liệu, cảnh báo và quay lui |
-| [07 · Quyền admin và hợp đồng](admin.md) | Màn hình, quyền đọc và ghi, audit, xuất báo cáo, phần thiếu trong thiết kế 002 |
-| [08 · Nghiệm thu](acceptance.md) · [Đối chiếu FIN-19 và Vetra](sources.md) | Ca kiểm, bằng chứng phải nộp và căn cứ cho từng quyết định |
+| [01 · Orchestrator](01-orchestrator/spec.md) | Ai quyết định, phiên nào được ghi, điều gì xảy ra khi có tranh chấp hoặc mất kết nối? |
+| [02 · Agent và ngân hàng câu hỏi](02-agent-rules-risk/spec.md) | Hỏi gì, tại sao hỏi, khi nào dừng và sửa dữ kiện thế nào? |
+| [03 · RAG và phát hành tri thức](03-knowledge-rag/spec.md) | Nguồn nào được phép dùng để hỏi hoặc dẫn chứng, thu hồi thế nào? |
+| [04 · LLM, guardrail và prompt injection](04-llm-guardrails/spec.md) | Dữ liệu nào được gửi, đầu ra nào được nhận, chặn hành vi sai ở đâu? |
+| [05 · Metric và eval](05-evaluation/spec.md) | Đo trên ai, tính mẫu số nào, khi nào được mở thử? |
+| [06 · Monitoring và xử lý sự cố](06-monitoring/spec.md) | Cách đọc một trace, đối soát số liệu, cảnh báo và quay lui |
+| [07 · Quyền admin và hợp đồng](07-admin/spec.md) | Màn hình, quyền đọc và ghi, audit, xuất báo cáo, phần thiếu trong thiết kế 002 |
+| [08 · Nghiệm thu](08-acceptance/spec.md) · [Đối chiếu FIN-19 và Vetra](sources.md) | Ca kiểm, bằng chứng phải nộp và căn cứ cho từng quyết định |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -68,7 +74,7 @@ Người phụ trách chất lượng cần biết hỏi thêm có giúp ngườ
 
 ### Edge Cases
 
-Hai lần bấm chốt cùng lúc, trả lời đến sau khi xóa, sửa khi câu khác đang hiện, trang hợp lệ trích dẫn cảnh báo lừa đảo, chỉ mục cũ, phiên hết hạn đúng thời điểm chốt, chi phí chưa xác định và lỗi thiếu dấu vết đều có ca đối chứng trong [bộ nghiệm thu](acceptance.md).
+Hai lần bấm chốt cùng lúc, trả lời đến sau khi xóa, sửa khi câu khác đang hiện, trang hợp lệ trích dẫn cảnh báo lừa đảo, chỉ mục cũ, phiên hết hạn đúng thời điểm chốt, chi phí chưa xác định và lỗi thiếu dấu vết đều có ca đối chứng trong [bộ nghiệm thu](08-acceptance/spec.md).
 
 ## Requirements *(mandatory)*
 

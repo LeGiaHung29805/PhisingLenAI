@@ -4,7 +4,7 @@
 
 ## Nguồn quyết định của ENG02
 
-Khi có khác biệt, giữ [nguyên tắc dự án](../../../.specify/memory/constitution.md), [phạm vi 001](../001-phishing-assessment/spec.md), [quy tắc 002](../002-hax-postgresql-handover/HANDOVER.md) và các giới hạn nghiệp vụ của [08](../v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx), [09](../v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx), [10](../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx), [11](../v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx). Kiểm trường hiện có trực tiếp trong [OpenAPI](../v4.1/ENG02_OpenAPI_v4.1.json) và [SQL](../002-hax-postgresql-handover/database/001_schema.sql). Các thay đổi cần duyệt trước triển khai nằm ở [O4](orchestrator.md) và [A4](admin.md).
+Khi có khác biệt, giữ [nguyên tắc dự án](../../../.specify/memory/constitution.md), [phạm vi 001](../001-phishing-assessment/spec.md), [quy tắc 002](../002-hax-postgresql-handover/HANDOVER.md) và các giới hạn nghiệp vụ của [08](../v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx), [09](../v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx), [10](../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx), [11](../v4.1/acceptance/ENG02_11_Testing_and_Acceptance_v4.1.docx). Kiểm trường hiện có trực tiếp trong [OpenAPI](../v4.1/ENG02_OpenAPI_v4.1.json) và [SQL](../002-hax-postgresql-handover/database/001_schema.sql). Các thay đổi cần duyệt trước triển khai nằm ở [O4](01-orchestrator/spec.md) và [A4](07-admin/spec.md).
 
 ## FIN-19 · AI Transaction Safety Copilot
 
@@ -31,8 +31,19 @@ Thư mục `specs/agent` của VetraDeepfake tại `5d769d0` và bản Vee v4 t�
 | `006-agent-response-templates/spec.md` | Mẫu độc lập giữ mức chắc chắn, biến đã chuẩn hóa, kiểm nguồn trước hiển thị | Q-05, L-03, L-04 |
 | `007-agent-evaluation/spec.md` và `metrics.md` | Tách ca, nhãn, phiếu đo. Không dùng bộ minh họa làm bằng chứng phát hành | E-01, E-02 |
 
-**Điểm dễ nhầm khi tái sử dụng.** Vee v4 dùng V3 để thử diễn giải có điều kiện. ENG02 tài liệu 10 dùng V3 để đo bộ chọn câu và V1 để đo cách diễn giải. [Giao thức E1](evaluation.md) giữ cách gọi ENG02. Các nhãn can thiệp video, kênh hình/giọng và bộ câu Q01–Q08 của Vee không thay thế CTX_R01–07 của website.
+**Điểm dễ nhầm khi tái sử dụng.** Vee v4 dùng V3 để thử diễn giải có điều kiện. ENG02 tài liệu 10 dùng V3 để đo bộ chọn câu và V1 để đo cách diễn giải. [Giao thức E1](05-evaluation/spec.md) giữ cách gọi ENG02. Các nhãn can thiệp video, kênh hình/giọng và bộ câu Q01–Q08 của Vee không thay thế CTX_R01–07 của website.
 
 ## Tham chiếu an toàn bổ sung
 
 Đối chiếu kiểm quyền ngoài mô hình và thử nhiều kênh trong [OWASP Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html), phạm vi cache và xử lý nguồn lỗi trong [OWASP RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html), lọc nội dung nhạy cảm trong [OWASP Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Các tài liệu này không xác nhận hệ thống đã an toàn hoặc quy định ngưỡng thử nghiệm của 003.
+
+## Đối chiếu bổ sung khi tách tám thư mục
+
+| Bản tham khảo | Điểm dùng trong 003 | Quyết định riêng của ENG02 |
+|---|---|---|
+| FIN-19 `docs/specs/rulebase.md` | Phân loại tín hiệu, nguồn và UNKNOWN khi thiếu hoặc mâu thuẫn | Tách B0, CTX và bảng ACT trong [Rule Base](02-agent-rules-risk/rule-base.md) |
+| FIN-19 `docs/approval/risk-policy-p2-final.md` | Sổ sự kiện mới, nhánh không đóng góp và tính toán xác định | Giữ thang [0,1] và delta website trong [Risk Score](02-agent-rules-risk/risk-score.md), không dùng trọng số giao dịch |
+| FIN-19 `docs/approval/adaptive-budget-policy.md` | Ghim trần câu và cho dừng trước hạn | ENG02 giữ tối đa ba câu, [giới hạn gửi ngoài](04-llm-guardrails/budget.md) tách khỏi giới hạn hỏi |
+| Vee v4 `specs/agent/003-agent-rule-base/data-model.md` | Bảng luật có thứ tự, liên kết mã và bộ quyết định mẫu | Kiểm 256 tổ hợp của tám cờ riêng ENG02, giữ cảnh báo phụ |
+| Vee v4 `specs/agent/005-agent-knowledge-base/data-model.md` | Mệnh đề, thẻ, nguồn, điều kiện loại và bản phát hành | [Tám kho logic](03-knowledge-rag/stores.md), tách truy xuất hướng dẫn biên tập và thẻ theo mã |
+| Vee v4 `specs/agent/006-agent-response-templates/data-model.md` | Slot có kiểm soát, bí danh theo phiên, fallback cùng hành động | [Gói vi-1](04-llm-guardrails/inputs.md) chỉ chuyển mã, ưu tiên ghép cục bộ |

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "08-1",
+    "input": {
+      "check": "offline_docs_only"
+    },
+    "expected": {
+      "runtime": "NOT_RUN"
+    }
+  },
+  {
+    "id": "08-2",
+    "input": {
+      "check": "replay",
+      "missing_proof": true
+    },
+    "expected": {
+      "decision": "HOLD"
+    }
+  },
+  {
+    "id": "08-3",
+    "input": {
+      "check": "replay",
+      "safety_errors": 1
+    },
+    "expected": {
+      "decision": "BLOCK"
+    }
+  },
+  {
+    "id": "08-4",
+    "input": {
+      "check": "replay",
+      "actual_sends": 2,
+      "assessments": 1
+    },
+    "expected": {
+      "decision": "BLOCK"
+    }
+  }
+]

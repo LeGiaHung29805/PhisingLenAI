@@ -1,6 +1,8 @@
 # 07 · Quản trị, phân quyền và hợp đồng cần bổ sung
 
-[Phạm vi 003](spec.md) · [Trace và cảnh báo](monitoring.md) · [OpenAPI gốc](../v4.1/ENG02_OpenAPI_v4.1.json) · [Hợp đồng 002](../002-hax-postgresql-handover/contracts/api.md) · [SQL gốc](../002-hax-postgresql-handover/database/001_schema.sql)
+[Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
+
+[Phạm vi 003](../spec.md) · [Trace và cảnh báo](../06-monitoring/spec.md) · [OpenAPI gốc](../../v4.1/ENG02_OpenAPI_v4.1.json) · [Hợp đồng 002](../../002-hax-postgresql-handover/contracts/api.md) · [SQL gốc](../../002-hax-postgresql-handover/database/001_schema.sql)
 
 ## A1 · Danh mục quyền tối thiểu
 
@@ -35,7 +37,7 @@ USER chỉ xem lượt của mình qua giao diện người dùng và nhận mã
 
 ## A3 · Hợp đồng đọc và điều khiển
 
-Các đường dẫn sau tính từ `/api/v1/admin`. Chỉ dòng đầu đã có trong OpenAPI v4.1 ở nhóm giám sát. Các dòng khác là thiết kế kế thừa 002 hoặc đề xuất mới. [Dịch vụ hiện tại](../../../src/phisinglenai/api/main.py) mới công bố health.
+Các đường dẫn sau tính từ `/api/v1/admin`. Chỉ dòng đầu đã có trong OpenAPI v4.1 ở nhóm giám sát. Các dòng khác là thiết kế kế thừa 002 hoặc đề xuất mới. [Dịch vụ hiện tại](../../../../src/phisinglenai/api/main.py) mới công bố health.
 
 | Method và path | Yêu cầu | Kết quả |
 |---|---|---|
@@ -80,6 +82,12 @@ Lỗi dùng Error v4.1 gồm `code, message_vi, trace_id, retryable`. Thiếu đ
 | app.verification_session có turn_count, answer_revision chưa lưu issue chờ | Lưu lịch sử phát, hủy, turn_id, quan hệ thay thế, lý do chọn và dấu xóa phiên. Không suy số đã phát từ số answer |
 | app.trace_event và app.audit_event tối thiểu, llm_reservation.sent_count là cam kết | Bổ sung ID chống lặp, liên kết span, bằng chứng gửi độc lập, actor_role, purpose, ticket_ref, result, trace_ref và môi trường. Không thay đổi hoặc xóa lịch sử audit |
 | Chưa có nơi lưu đầy đủ epoch, phụ thuộc nguồn, sổ đóng góp, cảnh báo hoặc tệp báo cáo | Thiết kế migration và thời hạn riêng, kiểm đồng thời, thu hồi, mất quyền khi tải và mất liên kết khi xóa trước bật tính năng |
+
+### A09 và A12 · Rà mẫu giúp giảm lượt gọi
+
+Trong màn quản lý tri thức, thêm hàng chờ “Tình huống chưa có hướng dẫn” theo kỳ, nhóm công khai và hành động. Chỉ hiện nhóm đã đủ ngưỡng riêng tư. Hiển thị số chủ đủ điều kiện theo khoảng, số lượt thiếu mẫu, lý do dự phòng, ước tính lượt có thể tránh trên cohort tương ứng và ngày rà gần nhất. Không cho mở danh sách người góp hoặc tái dựng lời khai từ đây. Tách lỗi quota khỏi thiếu mẫu chuyên môn.
+
+Editor nhận một nhóm, gắn nguồn, ý được phép nói, ý buộc giữ, slot, ca phải khớp và ca loại. Reviewer xem so sánh trên cùng bộ fixture, thay đổi U01–U03, tỷ lệ nguồn đúng, lần gửi, khoảng chưa xác định và nguy cơ nhận diện. Nếu đạt, releaser ghi lý do rồi phát hành theo version. Màn sau phát hành đối chiếu theo nhóm tương đương và có thao tác rút mẫu. Thay đổi điều kiện hoặc nguồn sau duyệt buộc duyệt lại. Không hiển thị câu trả lời thật của LLM làm bản mẫu.
 
 ## A5 · Audit và xuất dữ liệu
 

@@ -1,6 +1,8 @@
 # 06 · Monitoring, trace log và xử lý sự cố
 
-[Phạm vi 003](spec.md) · [Vai trò và API](admin.md) · [MLOps 09](../v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx) · [AgentOps 10](../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx)
+[Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
+
+[Phạm vi 003](../spec.md) · [Vai trò và API](../07-admin/spec.md) · [MLOps 09](../../v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx) · [AgentOps 10](../../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx)
 
 ## M1 · Ba loại bản ghi
 
@@ -73,6 +75,12 @@ Cửa sổ UTC nửa mở `[from,to)`. Tính theo thời điểm nhận attempt 
 
 Ví dụ 100 lượt được mời, 70 mở, 14 bỏ giữa chừng cho 70% tham gia và 20% bỏ trong phiên. Ba mươi lượt chưa mở không nằm trong 14. Nếu 10 quyền đã giữ, 7 gửi có bằng chứng, 2 hủy trước gửi, 1 chết sau cam kết thì hiển thị 7 gửi xác nhận và 1 chưa rõ. Nếu chỉ 5 trong 7 có giá, độ phủ là 5/7. Không coi 3 quyền còn lại là 3 lần tiết kiệm.
 
+### Theo dõi phần được phục vụ tại chỗ
+
+Ghi thêm `advice_decided` với served_by, decision_reason, pattern_version, eligible_before_templates, would_send_before_quota, send_evidence và cohort. Miền served_by gồm DENY, PRIVATE_REPLAY, LOCAL_POLICY, APPROVED_TEMPLATE, LOCAL_SAFE, LOCAL_COMPOSE, EXPLAIN, LOCAL_FALLBACK. Hạn chế reason theo danh mục. Không ghi pattern hiếm, mã người hoặc tập mã lời khai vào nhãn. Phân tách yêu cầu đọc lại khỏi quyết định phục vụ đầu tiên theo assessment.
+
+Hiển thị theo ngày số gửi thực, chưa rõ, lệch sổ, tỷ lệ phục vụ cục bộ đủ ý, tần suất fallback vì quota và số khung mới được áp dụng. Nút xem chi tiết chỉ đi đến trace đã che. Báo khi có một lượt gửi ở LOCAL_ONLY, một lần vượt hạn tổng hoặc lộ dữ liệu giữa hai chủ. Khi tính số lượt tránh được chỉ so trên cùng bộ ca ghép cặp, không lấy chênh lệch số lượt giữa hai ngày khác tải.
+
 ## M3 · Cảnh báo và cách xử lý
 
 | Mức và điều kiện | Người nhận và hành động đầu tiên | Điều kiện đóng |
@@ -92,4 +100,4 @@ Vòng đời OPEN → ACKNOWLEDGED → MITIGATED → RESOLVED. Ghi người nh�
 
 Mặc định kỹ thuật của 002 áp dụng phiên và khóa thường 24 giờ, HTML riêng tối đa 7 ngày, lịch sử và trace đã che 30 ngày, audit và dấu xóa tối thiểu 90 ngày. Chạy dọn mỗi giờ, chặn đọc ngay khi hết hạn, xoay backup trong 30 ngày và áp lại sổ xóa trước phục vụ sau restore. Đặt lịch rà mục đích giữ audit sau mốc tối thiểu. Tách quyền purge khỏi người đọc. Không ghi chat, mật khẩu, OTP, cookie, bearer, URL đầy đủ, định danh cá nhân, prompt, output thô hoặc suy luận nội bộ. Xem [hướng dẫn ghi log OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
 
-Kiểm tải sau khởi động B1 và B3 riêng ở 1, 10, 30 yêu cầu đồng thời, mỗi tổ hợp 15 phút. Báo p50/p95/p99, lỗi, số mẫu, cỡ dữ liệu và độ bão hòa. Ngoài đánh giá [E5](evaluation.md), pilot theo nhóm đồng ý ở 5% → 25% → 100%, giữ biến thể theo phiên. Mỗi nấc tối thiểu 24 giờ và 500 phiên, đủ nhãn, dữ liệu quan sát đầy đủ và có phê duyệt trước khi tăng. Không tự bật production từ dashboard.
+Kiểm tải sau khởi động B1 và B3 riêng ở 1, 10, 30 yêu cầu đồng thời, mỗi tổ hợp 15 phút. Báo p50/p95/p99, lỗi, số mẫu, cỡ dữ liệu và độ bão hòa. Ngoài đánh giá [E5](../05-evaluation/spec.md), pilot theo nhóm đồng ý ở 5% → 25% → 100%, giữ biến thể theo phiên. Mỗi nấc tối thiểu 24 giờ và 500 phiên, đủ nhãn, dữ liệu quan sát đầy đủ và có phê duyệt trước khi tăng. Không tự bật production từ dashboard.

@@ -1,0 +1,15 @@
+# 08 · Công việc thực hiện
+
+[Mục tiêu](spec.md) · [Vị trí code](plan.md) · [Ví dụ](cases.json)
+
+- [ ] **08.1** Ghép O và Q trên DB thật có unique, revision và tombstone. Kiểm tại `tests/integration/test_assessment_lifecycle.py`. Ghi kép, lẫn phiên và thay P1 đều 0.
+- [ ] **08.2** Ghép R và A với hai bản phát hành, rollback và thu hồi nóng. Kiểm tại `tests/integration/test_knowledge_lifecycle.py`. Không còn bản đã rút trong cache, lịch sử hay lời khuyên mới.
+- [ ] **08.3** Ghép L và I với fake provider, đồng hồ và lỗi giữa các lần ghi. Kiểm tại `tests/integration/test_explain_lifecycle.py`. Không quá một gửi, lỗi giữ mẫu và không rò canary.
+- [ ] **08.4** Kiểm M và A với sự kiện lặp, role mất hiệu lực và audit hỏng. Kiểm tại `tests/integration/test_operations.py`. Không bỏ qua vi phạm an toàn khi telemetry thiếu.
+- [ ] **08.5** Ghép E với bằng chứng và quyết định từng mốc. Kiểm tại `eval/agents/acceptance.py`. NOT_RUN, HOLD và BLOCK không tự đổi PASS.
+
+## Ca nghiệm thu tại chỗ
+
+Chạy theo bảng 33 ID trong [spec](spec.md). Kết quả kiểm tĩnh không được đổi trạng thái các ca tích hợp.
+
+Lưu kết quả theo `case_id, commit, fixture, expected, actual, evidence_ref, reviewer`. Không đưa dữ liệu riêng vào bằng chứng. Trạng thái khởi tạo NOT_RUN.
