@@ -549,6 +549,8 @@
 
 ## SC-081
 
-- [ ] F8101 Kiểm rò rỉ trực tiếp, preprocessing và nguồn gốc ngưỡng.
-- [ ] F8102 Đo thiên lệch, học tắt và nguy cơ quá khớp validation.
-- [ ] F8103 Ghi bằng chứng Kaggle, giới hạn, kiểm thử, hai nhật ký và quyết định G2.
+- [x] F8101 Kiểm rò rỉ trực tiếp, preprocessing và nguồn gốc ngưỡng.
+- [x] F8102 Đo thiên lệch, học tắt và nguy cơ quá khớp validation.
+- [x] F8103 Ghi bằng chứng Kaggle, giới hạn, kiểm thử, hai nhật ký và quyết định G2.
+
+[081 · Báo cáo](../../../../reports/kaggle-081.md) · [Giao mẫu](../../../../reports/kaggle-081/splits.csv) · [Bàn giao](../../../next_turn/2026-12-26-081-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-081-audit.md). Kaggle 155213635 v1 COMPLETE. 299 kiểm thử đạt. Xác nhận giao tune lịch sử ở 25/25 fold, chỉ dùng kết quả ROOT hiện tại cho nghiên cứu. G2 và 081B mở.

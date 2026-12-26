@@ -1,0 +1,14 @@
+{
+  "script_lf": "3b7570e05cb734921b7025a340ff6ba8525b1e02a1b3c1bf0c8236aa8cb94256",
+  "pull_windows": "ef376901e7f2878040b296182c3f0a8d266bad415f395bd02243a6600abe0df1",
+  "files": {
+    "bias.csv": "1af980ee4cff68f28eda57837c988a8fbfab013c7b2450d0d4c8c855115eaabf",
+    "config081.json": "4841d555e1f05803d681ee1d4533a8a09e337e4e183fd738c438931bc88e15d6",
+    "exposure.csv": "79e480a10d5762bf11d0fc30b755a3d218c9bd842fbac055b6e23aea0c174593",
+    "historical.csv": "23faabfe69d6f72ffd655a336f40fa9bc0b9f07570f81e6698525405fea5fde9",
+    "kaggle-log.json": "17a514a230094842e1ac76e2251419ba8cd5f7f03029c54a5f4cd7036d94adc2",
+    "ranking.csv": "0f08e04ec2fd6dc9d668cbd534f482575e1512bfd8ee33a49022c39d882314f9",
+    "sensitivity.csv": "dae20c6b99222b3e47148f97e9bea6f7d76a8e4fd24030b31119f001e29edd20",
+    "splits.csv": "cf25ec5de2c531b425508dabe749e0e0847e6cc83c9fd0863567e6f83b28d761"
+  }
+}

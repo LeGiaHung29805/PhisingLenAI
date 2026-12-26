@@ -27,3 +27,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 5. **Bàn giao**. Gửi bảng so sánh với lượt trước và CSV theo run, model, tuyến và split. Ghi revision, split_hash, ngưỡng, số mẫu từng lớp, TP/FP/TN/FN, recall, FPR, precision, Macro-F1, PR-AUC, ROC-AUC, Brier, ECE, thời gian và chi phí. Nêu rõ khác biệt tập đo. Xét recall ≥ 80% và FPR < 2% trên số đếm chưa làm tròn. Cập nhật tasks, next_turn và rut_kinh_nghiem. Hai chỉ số này chưa đủ để kết luận đạt G2.
 
 [Lộ trình 078–081](003-b1-b3-lock/plan.md#lộ-trình-078081) · [Checklist 078–081](003-b1-b3-lock/tasks.md#lộ-trình-078081) · ROOT, độ nhạy HTTPS, nhóm feature, chuyển nguồn và xác nhận độc lập.
+
+[081 · Kiểm toán](../../../reports/kaggle-081.md) · [Kế hoạch](003-b1-b3-lock/plan.md#sc-081--kế-hoạch-đăng-ký-trước). Cảnh báo giao mẫu tune 047 với held ROOT khi thay nhóm. Không dùng điểm này để nghiệm thu. Xác nhận độc lập chuyển sang 081B.
