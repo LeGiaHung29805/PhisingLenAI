@@ -462,16 +462,22 @@ Sau job chính, kiểm riêng sai lệch 801 TP so 802 TP. Nạp artifact 022 đ
 2. Lập bảng nguồn và phiên bản, phạm vi Việt Nam, định nghĩa nhãn và hai lớp, giao thức HTTP(S) gốc, quyền truy cập và xử lý, thời gian, khả năng nhóm và trùng với dữ liệu phát triển. Với B3 cần snapshot đủ 62 biến cùng thời điểm. Phân biệt phishing với scam, Việt Nam với ngoài tiếng Anh và miền phổ biến với âm đã xác minh.
 3. Rà riêng B1 Việt Nam, quốc tế, B3 và tuyến có dự phòng. Chỉ công nhận nguồn khi đủ bằng chứng về quyền, tính mới, đầu vào và độc lập. Thiếu bằng chứng thì giữ mở T019, V05 và F6603. Ghi cách kiểm tiếp trước khi mở xác nhận, gồm manifest, loại giao xuyên nguồn và khóa quyết định.
 
-### SC-076
+### SC-076B
 
 Dùng fixture phát triển đủ TP, FP, TN, FN, trang hợp lệ yêu cầu OTP, thiếu HTML và lỗi đầu vào. Kiểm train/inference, P1 lưu một lần, replay qua lịch sử khác nhau, dấu và vị trí E-ID trên URL hoặc DOM, che dữ liệu nhạy cảm. Đăng ký phần cứng, batch, warm-up, số lần đo và ngân sách trước đo p95 toàn dịch vụ. Tách phần chưa triển khai khỏi phần đo được.
 
 ### SC-077
 
-Đối chiếu 075–076 với L07e, L08, P05.6 và N01. Rà ECE, Brier, Macro-F1, ROC-AUC, độ phủ, ngưỡng, SHA và khả năng replay. Nếu cần hiệu chuẩn lại, đăng ký trên phần phát triển trước, giữ nguyên đối chứng. Tách mục tiêu 90%, điều kiện Recall ≥80% và FPR <2%, chỉ tiêu v4.1. Chỉ đề xuất xác nhận một lần khi đủ điều kiện, không mở test.
+Đối chiếu 075–076B với L07e, L08, P05.6 và N01. Rà ECE, Brier, Macro-F1, ROC-AUC, độ phủ, ngưỡng, SHA và khả năng replay. Nếu cần hiệu chuẩn lại, đăng ký trên phần phát triển trước, giữ nguyên đối chứng. Tách mục tiêu 90%, điều kiện Recall ≥80% và FPR <2%, chỉ tiêu v4.1. Chỉ đề xuất xác nhận một lần khi đủ điều kiện, không mở test.
 
 ## SC-075B
 
 1. Kiểm DOI 10.17632/fmbs4kp9wz.5, manifest v5 và SHA từng tệp. Đối chiếu mã số, nhãn 1 phishing, 0 hợp lệ, thời gian và giao thức gốc. Xử lý ngoại tuyến, không chạy mã tác giả hay truy cập URL mẫu. Chỉ chuyển đặc trưng số lên Kaggle riêng tư. Ghi số bị loại và giới hạn quyền.
 2. Loại URL thiếu giao thức hoặc sai, nhóm giao dữ liệu dự án bằng miền đăng ký, URL chuẩn kể cả root 020, hash HTML, cụm ẩn văn bản theo extractor và khung DOM 065 khi đủ cơ sở. Gộp liên thông, loại bản lặp và nhãn xung đột. Báo phạm vi chưa xác minh. Không đọc test. Khóa manifest trước chấm.
 3. So cặp trên cùng tập đủ HTML, báo thêm B1 và B3 dự phòng B1 trên toàn bộ hàng đủ URL. W50 pilot 62 biến và 073 combined 83 biến dùng đúng từng model, calibrator và ngưỡng của 25 fold. Nếu phải dựng lại, kiểm số đếm held khớp 073. Trung bình 25 phép đo ngoài nguồn, không cộng thành 25 tập. Báo TP/FP/TN/FN, Recall, FPR, Precision, F1 lớp dương, Macro-F1, ROC-AUC. Lưu nguồn, cấu hình và số đo. Không dùng kết quả để điều chỉnh trong lượt. Nếu dùng cho phát triển sau này thì không tái dùng làm xác nhận.
+
+### SC-076
+
+1. Khóa đầu vào bằng SHA. Chạy Kaggle CPU ngoại tuyến. So B1 022 validation PhreshPhish với UCI 017 đã dùng ở 066. Kiểm lại TP/FP 022 và 066, chuẩn hóa 020. Đảo duy nhất cờ số HTTPS, giữ nguyên đặc trưng khác, đo thay đổi FP và TP trên cùng trang. Chỉ là phép thử độ nhạy.
+2. Trên pilot train 073, dùng trọng số của job tái tạo train cũ. Xác minh 25 tập held theo SHA và số đếm 073. Mỗi seed chấm một lần mỗi hàng ngoài fold. Tách B1 fold, B3 pilot, W50 và W50 + 073 trên cùng hàng đủ HTML. So trước/sau 01/06/2025 và tiếng Anh/khác đã biết theo 066. Đây là lát cắt trong nguồn, chưa có nguồn HTML thứ hai đủ điều kiện. Đếm báo nhầm chung và riêng, chuyển sai/đúng của 073, độ lặp qua seed, độ vượt ngưỡng đến 0,10 và xa hơn. Không thử ngưỡng thay thế.
+3. Chia theo HTTPS × ngoài gốc, bổ sung query × miền con khi đủ mẫu. Tách chênh lệch FPR do tỷ trọng nhóm và do tỷ lệ lỗi trong nhóm bằng công thức đối xứng trên phần giao có ít nhất 20 âm mỗi bên mỗi ô. Báo độ phủ và bỏ kết luận toàn tập nếu dưới 80% ở một bên. Báo FPR theo hàng và trung bình đều theo nhóm, Recall, số đếm và giới hạn. Chọn hướng kiểm chứng tiếp theo từ phát triển, không thay mô hình.

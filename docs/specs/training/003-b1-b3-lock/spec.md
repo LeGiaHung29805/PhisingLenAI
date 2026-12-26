@@ -304,9 +304,13 @@ Theo [bàn giao 073](../../../next_turn/2026-12-24-073-content.md) và [bài h�
 Theo [bàn giao 074](../../../next_turn/2026-12-24-074-readiness.md) và [bài học](../../../rut_kinh_nghiem/2026-12-24-074-readiness.md), tiếp tục Phase 5. Giữ B1 022, B3 016, ngưỡng nghiên cứu 047 và B3 riêng 051. Chưa mở xác nhận, test hoặc 004.
 
 - 075 rà nguồn độc lập, ưu tiên Việt Nam hai lớp theo T019. Tách nguồn có nhãn hai lớp khỏi nguồn có đủ đầu vào và quyền xác nhận.
-- 076 kiểm P1, E-ID, XAI và p95 trên fixture phát triển theo điều kiện đã đăng ký.
-- 077 rà hiệu chuẩn, bằng chứng từng tuyến, khả năng khóa bundle và G2. Không tự động mở Phase 6. Đăng ký chi tiết 076 và 077 theo nhật ký ngay trước từng lượt.
+- 076B kiểm P1, E-ID, XAI và p95 trên fixture phát triển theo điều kiện đã đăng ký.
+- 077 rà hiệu chuẩn, bằng chứng từng tuyến, khả năng khóa bundle và G2. Không tự động mở Phase 6. Đăng ký chi tiết 076B và 077 theo nhật ký ngay trước từng lượt.
 
 ## SC-075B · CompPhish v5
 
 Theo [bàn giao 075](../../../next_turn/2026-12-26-075-sources.md) và [bài học](../../../rut_kinh_nghiem/2026-12-26-075-sources.md), kiểm chuyển nguồn quốc tế một lần theo yêu cầu mới. Chỉ mở CompPhish v5. Test dự án, nguồn khác cách ly và xác nhận 072 cũ tiếp tục đóng. B1 022 và B3 016 dùng artifact khóa. W50 đối chứng pilot 071 và W50 ghép 21 biến 073 giữ ngưỡng 047 theo seed/fold. Không học, hiệu chuẩn, chỉnh ngưỡng hoặc chọn ứng viên trên CompPhish. Nếu thiếu trọng số, chỉ tái tạo trên train cũ khi được duyệt, kiểm replay trước khi suy luận. Không coi là xác nhận Việt Nam hoặc tự duyệt G2.
+
+## SC-076 · Báo nhầm khi chuyển nguồn
+
+Theo [bàn giao 075B](../../../next_turn/2026-12-26-075b-compphish.md) và [bài học](../../../rut_kinh_nghiem/2026-12-26-075b-compphish.md), ưu tiên chẩn đoán Phase 5 trước kiểm vận hành 076B. Giữ 022, 016, 047 và test đóng. Không gắn dữ liệu hay đầu ra chấm CompPhish, không fit, chọn ngưỡng hoặc tối ưu theo nguồn đó. Chỉ dùng trọng số replay train cũ. Phân biệt bằng chứng trên dữ liệu phát triển với giả thuyết về 075B. Không nghiệm thu G2.
