@@ -326,7 +326,8 @@ Theo [bàn giao 077](../../../next_turn/2026-12-26-077-root-https.md) và [bài 
 - 078 giảm một phần ảnh hưởng trực tiếp của cờ HTTPS trong B1, đánh giá B1 và W50 với B3 pilot cố định.
 - 079 đo đóng góp từng nhóm feature URL và HTML, kiểm tra dấu hiệu phụ thuộc nguồn.
 - 080 kiểm độ ổn định trên nguồn phát triển, thời gian và ngôn ngữ, tách khác biệt độ phủ khỏi khác biệt mô hình.
-- 081 chỉ xác nhận một lần khi có nguồn độc lập mới đủ điều kiện và bundle khóa. Không dùng test thay thế. Không tự mở Phase 6.
+- 081 kiểm toán rò rỉ, thiên lệch, học tắt và tái sử dụng validation.
+- 081B chỉ xác nhận một lần khi có nguồn độc lập mới đủ điều kiện và bundle khóa. Không dùng test thay thế. Không tự mở Phase 6.
 
 ## SC-079 · Báo nhầm trên HTTPS gốc
 
@@ -335,3 +336,7 @@ Theo [bàn giao 078](../../../next_turn/2026-12-26-078-partial-https.md) và [b�
 ## SC-080 · Đối chiếu từ bộ nhớ đệm
 
 Theo [bàn giao](../../../next_turn/2026-12-26-079-https-root.md) và [bài học 079](../../../rut_kinh_nghiem/2026-12-26-079-https-root.md), giữ ROOT, B3 pilot và ngưỡng 047. Kiểm khác biệt miền, query và path ở HTTPS gốc. Dùng artifact và đầu vào phát triển đã lưu trên Kaggle, không fit. Không thay 022, 016, 051. CompPhish, test và xác nhận đóng.
+
+## SC-081 · Kiểm toán tính độc lập
+
+Theo [bàn giao](../../../next_turn/2026-12-26-080-source-cache.md) và [bài học 080](../../../rut_kinh_nghiem/2026-12-26-080-source-cache.md), ưu tiên kiểm toán Phase 5. Khóa ROOT, 022, 016, 047, 051. Không fit, tối ưu, chọn ứng viên, thay ngưỡng hay thay nhãn. Không gắn CompPhish hoặc kết quả chấm nguồn đó. Test và xác nhận đóng. Phần nguồn mới chuyển sang 081B. Tách lỗi trực tiếp, tái sử dụng lịch sử và rủi ro chưa đo được.

@@ -528,7 +528,7 @@
 - [x] F7803 Lưu bằng chứng, kiểm thử và hai nhật ký.
 - [x] F7901 Đăng ký và đo giá trị từng nhóm feature theo lát cắt.
 - [x] F8001 Kiểm chuyển nguồn và báo giới hạn độ phủ.
-- [ ] F8101 Rà điều kiện và nguồn độc lập mới trước khi chấm một lần.
+- [ ] F81B1 Rà điều kiện và nguồn độc lập mới trước khi chấm một lần.
 
 [078 · Báo cáo](../../../../reports/kaggle-078.md) · [CSV](../../../../reports/kaggle-078/summary.csv) · [Bàn giao](../../../next_turn/2026-12-26-078-partial-https.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-078-partial-https.md). Kaggle 155207181 v1 COMPLETE, 288 kiểm thử đạt. P05 và P15 giảm độ nhạy nhưng tăng FPR HTTPS gốc. Giữ ROOT. G2, 076B và 077B còn mở.
 
@@ -546,3 +546,9 @@
 - [x] F8003 Ghi bằng chứng, giới hạn, hai nhật ký và kiểm thử.
 
 [080 · Báo cáo](../../../../reports/kaggle-080.md) · [CSV](../../../../reports/kaggle-080/profiles.csv) · [Bàn giao](../../../next_turn/2026-12-26-080-source-cache.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-080-source-cache.md). Kaggle 155211862 v1 COMPLETE. 295 kiểm thử đạt. Thiếu âm HTTPS gốc có query, chưa có xác nhận W50 ngoài nguồn hoặc FPR Việt Nam cho B1 đầy đủ.
+
+## SC-081
+
+- [ ] F8101 Kiểm rò rỉ trực tiếp, preprocessing và nguồn gốc ngưỡng.
+- [ ] F8102 Đo thiên lệch, học tắt và nguy cơ quá khớp validation.
+- [ ] F8103 Ghi bằng chứng Kaggle, giới hạn, kiểm thử, hai nhật ký và quyết định G2.

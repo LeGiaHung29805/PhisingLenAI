@@ -504,7 +504,7 @@ Khóa đối chứng theo hồ sơ phát triển 078 trước khi chạy. Tách 
 
 Khóa cấu hình trước đối chiếu. Rà giao nhóm và schema từng nguồn phát triển, phân tầng kiểu URL, thời gian và ngôn ngữ. Tách B1 URL đầy đủ, đối chứng hostname, B1 Việt Nam và W50 đủ HTML. Chỉ so FPR khi có âm thật, ghi mẫu số và khoảng tin cậy theo nhóm. Nếu thiếu nguồn HTML thứ hai, ghi thiếu bằng chứng chuyển nguồn.
 
-### SC-081
+### SC-081B
 
 Rà quyền, nhãn hai lớp, giao thức gốc, cùng lần thu HTML, loại trùng liên thông và nguồn Việt Nam mới. Đăng ký nguồn, điều kiện dừng, SHA bundle và ngưỡng trước khi chấm. Nếu thiếu thì chỉ lập biên bản thiếu hụt. Nếu đủ, đánh giá độc lập một lần, báo riêng từng tuyến, khoảng tin cậy và G2. Không quay lại tối ưu trên nguồn xác nhận.
 
@@ -519,3 +519,10 @@ Rà quyền, nhãn hai lớp, giao thức gốc, cùng lần thu HTML, loại tr
 1. Phát lại B1 022 trên validation 011 và PhiUSIIL 017, kiểm TP/FP 076. Dùng bằng chứng RMIT và đối chứng hostname loại giao nhóm của 066 theo SHA. Không suy FPR B1 Việt Nam từ dữ liệu chỉ dương hoặc tuyến hostname.
 2. Phát lại ROOT 079 ngoài fold trên pilot đủ HTML bằng URL ROOT và B3 pilot replay, kiểm SHA và số đếm từng seed. Đếm chênh lệch path, query, miền con, giao thức giữa hai đầu vào. So path rỗng được B1 chuẩn hóa và dấu / có sẵn. Chỉ mô tả liên hệ vì các nhóm không ngẫu nhiên.
 3. Chia HTTPS gốc theo query × miền con. Báo số dương và âm, Recall, FPR và khoảng 95% bằng bootstrap 1.000 lần theo nhóm seed 80, giữ cố định mô hình, trung bình quyết định 5 seed trên cùng trang. Chỉ so nguồn ở ô có ≥20 mẫu mỗi bên cho lớp tương ứng, báo độ phủ. Giữ lát thời gian, ngôn ngữ trên pilot. Không có HTML nguồn thứ hai thì không kết luận chuyển nguồn W50.
+
+### SC-081 · Kế hoạch đăng ký trước
+
+1. Kaggle CPU riêng tư ngoại tuyến, dùng cache 079 và trọng số B3 pilot từ job replay train cũ. Xác minh SHA 100 phần chia 047 và 100 phần chia ROOT, ngưỡng B1 và W50 ngân sách 15‰ từng fold. Đối chiếu group gốc, bridge, DOM, HTML, cụm văn bản giữa learn/cal/tune/held, pool B1 và pilot. Kiểm dấu vân tay ma trận URL chuẩn giữa pool và pilot, kiểm các thống kê TF-IDF và scaler độc lập trên pool. Không suy ra đồng nhất URL thô từ feature.
+2. Đếm giao hàng và nhóm của held ROOT với learn/cal/tune/held lịch sử 047 cùng seed/fold. Nếu giao với tune, coi tỷ lệ tại ngưỡng là bằng chứng phát triển có phụ thuộc lịch sử. Báo riêng giao held–held để chẩn đoán, không coi là tập độc lập. Không sửa 047.
+3. Đo thiên lệch bằng số lượng hai lớp, nhóm, tỷ lệ phishing và lỗi theo 4 kiểu URL, query, miền con, thời gian và ngôn ngữ. Kiểm học tắt qua độ nhạy dự đoán khi đảo riêng cờ HTTPS và trạng thái có miền con ở B1, B3 và W50. Chỉ thay bản sao tại chấm, không ghi đè feature hay học từ phép thử. Các tổ hợp giả định có thể không tồn tại trong thực tế.
+4. Kiểm quá khớp validation qua lịch sử dùng lại pilot 077–080, chênh lệch tune/held gốc 047 và độ ổn định thứ tự 18 cấu hình W50 079 khi lần lượt bỏ một seed. Đo chênh FPR HTTPS gốc giữa 4 seed và seed còn lại cho cấu hình đứng đầu theo FPR (hòa thì tên tăng dần). Không chọn mô hình. Các seed lặp trang, không định lượng được độ lạc quan trên nguồn mới. Không dùng pilot để duyệt G2.
