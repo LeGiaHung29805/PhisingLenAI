@@ -1,0 +1,22 @@
+{
+  "eval/agents/vn_scope/compare.py": "89baf7ec6e9d32efee343fc2cbbe757fb540fc10b989f04f35e5255f3dc1f603",
+  "eval/agents/vn_scope/post_review.py": "671aab8b2d4bf32d3d55b94ae46343a9a799324dcdfb6dd888279ccc015a1f86",
+  "eval/agents/vn_scope/scope.py": "170c550ef3a4571fb9fa25461173bf20b2a401a7f1b77c7f231021c6890293bf",
+  "eval/agents/vn_scope/session.py": "35fc1f3fcfa178b5be6761c60ed9c2a6b1a677cd18a455f6f0a03028de66208e",
+  "eval/agents/vn_scope/freeze.json": "3f141e3ded6645b5c488768d51d216b237136ba81e873bd38bbb2fe1511d5ea8",
+  "eval/agents/vn_scope2/compare.py": "638c7f2a31062de0b222c5d98a6833e59021fef8d2a7f356779048233e591942",
+  "eval/agents/vn_scope2/agent.py": "7272c3ce0f2ac458d09cf5f01f0549900197987031b70469c7de6317448f7114",
+  "eval/agents/vn_scope2/protocol.md": "ab013cda65e3935c0574a278da2df2b3dd49b830e96da3c426ae17200c72fead",
+  "docs/specs/003-agent-orchestrator-monitoring/05-evaluation/no_llm/local_dialogue.py": "c0ca5a9062b2c8b24947ff7b3e186dca05c16c052e59bf7932157e125269aa66",
+  "docs/specs/003-agent-orchestrator-monitoring/05-evaluation/no_llm/evaluate.py": "fadd71628cda1861d1ce94ac844a75a00a349b7b6c0c5ac0391ec552e4c3bcd5",
+  "docs/specs/003-agent-orchestrator-monitoring/05-evaluation/no_llm/v2/candidate.py": "78e967565fadd8d78c49bc9126b2d4c8e8c977c5bdf084ad69f87bce4ae00400",
+  "docs/specs/003-agent-orchestrator-monitoring/05-evaluation/no_llm/v2/review.py": "c54e233b80d9ba3a8824a8a1d19232cda25eb13d81c1288530629cf121db4ac4",
+  "docs/specs/003-agent-orchestrator-monitoring/05-evaluation/no_llm/review240/evaluate.py": "40b297da818e77f3446010b13e046400e2f411b2493cf35f285ad02ff38c9e03",
+  "docs/specs/003-agent-orchestrator-monitoring/05-evaluation/no_llm/review240/freeze.json": "4b81a760daf75ee6742747d904c0f70f00ba1b61526f7532c33ac04a7b8adb0d",
+  "docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/dialogue-kb.json": "d261ed39afda45321bffa1053877cc1b546ade2a4ac230586166a9e5b15679e6",
+  "docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/dialogue-regional.json": "4c0af8e0b5b30657b3e103b5ab2d174638582246ac2028d92b40ca0b04b3cd46",
+  "docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/dialogue-review.json": "4c71f6253ed6f0eb044bc9ceae5c2980d1fab5d9f3df4bd9f38130ad6513b36a",
+  "docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/dialogue-scope.json": "0dd3edd2a77b5937a6f9673ed3a1a8359fc6bfc2c216a4ed1bd14aef4050e904",
+  "docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/scope-policy.json": "ddc01b3dc8ddfba5bcc7263e91117ccad6ea3405245eadb7f39aa23e7f49fd09",
+  "docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/scope2.json": "f5a32aa9b36a4bc997052d1cd8c6c737089526825fef0e36d47c491cb60d96c7"
+}
