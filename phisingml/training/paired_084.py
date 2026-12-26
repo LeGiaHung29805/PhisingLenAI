@@ -136,6 +136,32 @@ def counts84(y, d, key):
              "count mismatch "+str(key))
 
 
+def check_tune84(y, full, scores, cuts, expected):
+    replay, _, _ = tune83(y, full, scores)
+    decision = decisions83(scores, full, cuts)
+    rows = []
+    for key in ROUTES83:
+        t, tp, fp, n = expected[key]
+        valid = full if key == "B3" else np.ones(len(y), bool)
+        pos = (y == 1) & valid
+        v = decision[key]
+        actual = int(v[pos].sum())
+        false = int(v[y == 0].sum())
+        threshold = np.where(full, t, cuts["B1"])
+        gap = threshold[pos]-scores[key][pos]
+        near = gap[(gap > 0) & (gap <= 1e-12)]
+        diff = abs(t-replay[key])
+        row = dict(route=key, original_tp=tp, replay_tp=actual, original_fp=fp, replay_fp=false,
+                   cut_gap=diff, just_below=len(near), max_gap=float(near.max(initial=0)))
+        if actual != tp or false != fp or diff > 1e-12:
+            print("TUNE BOUNDARY", row, flush=True)
+        _require(cuts[key] == t and valid.sum() == n and fp == false and diff <= 1e-12 and
+                 (tp == actual or (tp-actual == len(near) and replay[key] < t)),
+                 "unexpected tune replay drift")
+        rows.append(row)
+    return rows
+
+
 def frozen84(seed, k, proof, root_sha, pins, seals):
     rec = pins[f"{seed}-{k}"]
     paths = {tag: verified(f"{seed}-{k}-{tag}.joblib", rec["files"][tag])
@@ -240,7 +266,7 @@ def run84():
     print("CONFIG", json.dumps(cfg), flush=True)
     paths = {name: verified(name, value) for name, value in FILES84.items()}
     out = {name: [] for name in ("splits", "changes", "metrics", "paired", "diagnosis",
-                                 "strata", "sensitivity", "tail", "unique")}
+                                 "strata", "sensitivity", "tail", "unique", "boundary")}
     y, orig, full, text, a, x = inputs()
     keys = np.load(verified("intl-keys.npz", PILOT["intl-keys.npz"]), allow_pickle=False)
     ids = [CFG["pilot_split"]+"/"+str(i) for i in np.flatnonzero(keys["splits"] == "train")]
@@ -283,13 +309,13 @@ def run84():
             d0 = decisions83(s0, full[held], c0)
             d1 = decisions83(s1, full[held], c1)
             replay = decisions83(h, full[held], c1)
-            dt = decisions83(st, full[tune], c1)
+            refs = {r: EXPECT84[seed, k, r, "tune"] for r in ROUTES83}
+            for item in check_tune84(y[tune], full[tune], st, c1, refs):
+                out["boundary"].append(dict(seed=seed, fold=k, **item))
             for route, row in transitions84(y[held], full[held], s0, s1, c0, c1):
                 mask = full[held] if route == "B3" else np.ones(len(held), bool)
-                tm = full[tune] if route == "B3" else np.ones(len(tune), bool)
                 counts84(y[held][mask], d0[route][mask], (seed, k, route, "077"))
                 counts84(y[held][mask], d1[route][mask], (seed, k, route, "held"))
-                counts84(y[tune][tm], dt[route][tm], (seed, k, route, "tune"))
                 delta = np.max(np.abs(s1[route][mask]-h[route][mask]))
                 _require(delta <= 1e-10 and np.array_equal(replay[route], d1[route])
                          and np.array_equal(d1[route], bank[f"d_{seed}_{route}"][held]), "held replay")

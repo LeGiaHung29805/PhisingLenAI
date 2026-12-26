@@ -81,3 +81,23 @@ def test_resampling_locked_decisions():
     a = sensitivity84(47, 1, (y, g, f, s), (y, g, f, s, d), 50)
     b = sensitivity84(47, 1, (y, g, f, s), (y, g, f, s, d), 50)
     assert a == b and [r["reps"] for r in a] == [50, 50]
+
+
+def test_tune_boundary_cannot_change_fp_or_move_cut():
+    from phisingml.training.paired_084 import check_tune84
+
+    y = np.array([0, 0, 1, 1])
+    f = np.ones(4, bool)
+    cut = .75
+    p = np.array([.3, .1, np.nextafter(cut, 0), .9])
+    scores = routes83(p, p, f)
+    cuts = dict.fromkeys(scores, cut)
+    refs = dict.fromkeys(scores, (cut, 2, 0, 4))
+    rows = check_tune84(y, f, scores, cuts, refs)
+    assert rows[0]["replay_tp"] == 1 and rows[0]["just_below"] == 1
+    assert cuts["B1"] == cut and p[2] < cut
+    with pytest.raises(LeakageError):
+        check_tune84(y, f, scores, cuts, dict(refs, B1=(cut, 2, 1, 4)))
+    p[2] = .749999
+    with pytest.raises(LeakageError):
+        check_tune84(y, f, routes83(p, p, f), cuts, refs)
