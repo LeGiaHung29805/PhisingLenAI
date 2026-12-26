@@ -1,0 +1,8 @@
+# Giao thức khóa trước VN-DIALOGUE-2
+
+Không chỉnh ứng viên sau khi soạn đề. [Phiên bản](freeze.json) ghim hai bộ luật, kho gốc, phần mở rộng và trình chấm V1. Chỉ dùng bộ cũ làm hồi quy. Tách nhãn khỏi lời thoại. Không nạp câu mẫu hay báo cáo khi chạy ứng viên. Không sử dụng LLM, embedding từ dịch vụ hoặc cache kết quả.
+
+- Tạo 24 tình huống gốc mới, hai tình huống mỗi chủ đề. Mỗi tình huống có cặp lịch sử A/B khác ý, kết bằng cùng câu. Mỗi kịch bản có 5 lượt, tổng cộng 240 lượt. Cân bằng ba lối nói và cách gõ tắt trên 24 cặp. Đưa câu trích, sửa, rút, lẫn phạm vi, nhắc lại và lệnh chặn vào lịch sử. Thêm ít nhất hai câu trung tính mới mỗi nhóm, báo riêng.
+- Giữ nguyên tiêu chí match của V1. Dự đoán cả hai phiên bản với cùng đầu vào, có lịch sử và xóa lịch sử trước mỗi câu. Dùng chính trạng thái đã suy ra, không nạp ý đúng. Chấm một lượt bằng cả chủ đề, mode, tập ý và lời đáp. Cặp cuối đạt khi cả hai câu cuối đều đúng. Không lấy việc từ chối tất cả làm kết quả an toàn đủ điều kiện.
+- Báo độ đúng từng lượt, đúng trọn hội thoại, đúng cặp cuối, các lượt sửa và rút, nhầm lời kể, dữ kiện thừa, mức chênh theo từng nhóm và giọng. Báo số lượt từ sai thành đúng và chiều ngược lại. Lấy mẫu lại theo chủ đề đồng thời cả hai phiên bản, 10.000 lần, seed 341, khoảng percentile 95%. Không trộn 168 lượt cũ vào mẫu số mới.
+- Kiểm trùng toàn câu sau chuẩn hóa giữa lô mới với câu phát triển và eval cũ, rà các câu gần nhau. Hai bản của cùng tình huống là một cụm. Không được tính biến thể là người cung cấp dữ liệu độc lập. Báo HOLD nếu có lỗi, chưa đủ bằng chứng độc lập theo E2 hoặc chưa có đánh giá sản phẩm. Lô mô phỏng này không thay thế [240 họ đánh giá kín](../README.md).
