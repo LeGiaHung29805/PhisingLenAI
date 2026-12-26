@@ -1,0 +1,6 @@
+{
+  "eval/agents/vn_scope3/input.json": "72eea6a6dc90b69d4bc3f30f3e217ec1aeb371152e6f51af624bc7e6af767c4f",
+  "eval/agents/vn_scope3/oracle.json": "27c1896db46beb4cfc192b07a02fc4b80a53102bc03ada9596bbe94eb55010ff",
+  "eval/agents/vn_scope3/author-hashes.json": "0b9fd81b17dc21035449f0e2e07aa345171c29d50abba608d75aee2c1146f278",
+  "eval/agents/vn_scope3/seal.py": "13033a8e562f3ac808e0b7b498cf2bc79f291102ef12d5a9e49639349a6ea409"
+}
