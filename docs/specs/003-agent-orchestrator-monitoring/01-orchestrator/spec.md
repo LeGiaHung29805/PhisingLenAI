@@ -1,5 +1,7 @@
 # 01 · Điều phối từ yêu cầu tới lời khuyên
 
+**VN-SCOPE-4 · HOLD** · Đã thử xác nhận hai thuộc tính và rút riêng một ý trên PostgreSQL. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
+
 **VN-SCOPE-3 · HOLD** · Tách trạng thái đã xác nhận với ý đang nghi ngờ, kiểm hạn trước ghi. [Đánh giá từng lượt](../../../../eval/agents/vn_scope3/README.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)
 
 Đã thử xác nhận qua HTTP, khóa theo revision và chống ghi trùng trên nhánh riêng. [P0 và hạ tầng sau đối chiếu VinUni](../06-monitoring/p0-vinuni.md)

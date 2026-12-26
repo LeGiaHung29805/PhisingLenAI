@@ -1,5 +1,7 @@
 # 06 · Monitoring, trace log và xử lý sự cố
 
+**VN-SCOPE-4 · HOLD** · Tách lỗi gán nhầm khi cần dừng khỏi thành công HTTP. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
+
 **VN-SCOPE-3 · HOLD** · Tách lỗi tư vấn, hỏi lại quá mức và thiếu nguồn khỏi số liệu HTTP. [Mẫu số và kết quả](../../../../eval/agents/vn_scope3/README.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)
 
 [Phase1, Phase2 và P0 sau khi thử HTTP, PostgreSQL và trace](p0-vinuni.md) · [Đánh giá 96 cặp](../../../../eval/agents/vn_scope2/README.md)

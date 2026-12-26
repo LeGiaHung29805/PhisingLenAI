@@ -1,5 +1,7 @@
 # 02 · Agent xác minh và giải thích
 
+**VN-SCOPE-4 · HOLD** · INVEST, JOB và RECOVERY đạt cùng lúc ngữ cảnh và hành động ở 206/380 lượt cần tư vấn. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
+
 **VN-SCOPE-3 · HOLD** · Chỉ 259/1.500 lượt cần tư vấn có đủ hành động. [Tiêu chí tư vấn](../../../../eval/agents/vn_scope3/actions.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)
 
 [VN-SCOPE-2 đã khóa](../../../../eval/agents/vn_scope2/agent.py) · [Đánh giá 96 cặp](../../../../eval/agents/vn_scope2/README.md) · [Sửa sau đo, chỉ hồi quy](../../../../eval/agents/vn_scope2/next_candidate.py)

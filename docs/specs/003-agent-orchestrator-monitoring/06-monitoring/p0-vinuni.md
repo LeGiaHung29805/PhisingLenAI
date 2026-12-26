@@ -1,5 +1,7 @@
 # P0 sau VN-SCOPE-2 · Việc đã làm và phần còn thiếu theo VinUni
 
+**VN-SCOPE-4 · HOLD** · Tách lỗi gán nhầm khi cần dừng khỏi thành công HTTP. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
+
 [Bản đồ 26 bài và trang PDF](vinuni-infra.md) · [Chỉ mục nguồn](vinuni-pdf-index.json) · [Kết quả VN-SCOPE-2](../../../../eval/agents/vn_scope2/README.md) · [Điều kiện E2](../05-evaluation/spec.md) · [Thiết kế dữ liệu đích](../03-knowledge-rag/context-db.md)
 
 **Quyết định hiện tại là HOLD phát hành.** Có thể thử trên máy phát triển bằng dữ liệu giả. Hai nhánh độc lập, chưa merge. Bản thử có API sử dụng PostgreSQL nhưng chưa phải dịch vụ đã bật cho người dùng. Các mức ưu tiên và phép thử dưới đây là đề xuất cho PhisingLenAI dựa trên bài học. Không coi con số minh họa của lớp học là SLA của dự án.

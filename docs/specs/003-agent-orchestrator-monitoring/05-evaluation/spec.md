@@ -1,5 +1,7 @@
 # 05 · Giao thức đánh giá Agent, RAG và LLM
 
+**VN-SCOPE-4 · HOLD** · Tách 240 cặp mới khỏi hồi quy. [Chấm nghĩa vụ](../../../../eval/agents/vn_scope4/obligations.md). [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
+
 **VN-SCOPE-3 · HOLD** · Tách phép so độc lập với hồi quy sau khi mở đề. [Kết quả và lỗi 240 cặp](../../../../eval/agents/vn_scope3/README.md) · [Chấm tư vấn](../../../../eval/agents/vn_scope3/actions.md) · [Việc P0 còn mở](scope3-p0.md)
 
 [Đánh giá 96 cặp](../../../../eval/agents/vn_scope2/README.md) · [Giao thức VN-SCOPE-2](../../../../eval/agents/vn_scope2/protocol.md) · [Xuất phiếu chấm tách nhãn](../../../../eval/agents/vn_scope2/annotations.py)
