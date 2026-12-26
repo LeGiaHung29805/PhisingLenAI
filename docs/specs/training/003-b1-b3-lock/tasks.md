@@ -486,3 +486,11 @@
 - [x] F7404 Đối chiếu N01–N06 và ghi quyết định, hai nhật ký cùng kiểm thử.
 
 [Rà soát 074](../../../../reports/ml-readiness-074.md) · [CSV](../../../../reports/ml-readiness-074.csv) · [Bàn giao](../../../next_turn/2026-12-24-074-readiness.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-24-074-readiness.md). Kiểm 35 tệp và 270 kiểm thử đạt. Hoàn thành rà soát. T019, L07e, V05, F6603, F7104, L08 và G2 vẫn mở. Không chuyển Phase 6 hoặc 004. Không train hoặc mở test.
+
+## Lộ trình 075–077
+
+- [ ] F7501 Rà nguồn cũ, tìm nguồn Việt Nam hai lớp và kiểm bằng chứng công khai.
+- [ ] F7502 Phân loại khả năng dùng cho từng tuyến, lập bảng thiếu hụt và kết luận T019.
+- [ ] F7503 Kiểm tra tài liệu, ghi bằng chứng và hai nhật ký.
+- [ ] F7601 Đăng ký và kiểm fixture P1, E-ID, XAI, dự phòng và p95.
+- [ ] F7701 Rà hiệu chuẩn, khóa bundle và lập quyết định G2 theo bằng chứng.

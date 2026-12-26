@@ -453,3 +453,19 @@ Sau job chính, kiểm riêng sai lệch 801 TP so 802 TP. Nạp artifact 022 đ
 1. Chỉ đọc báo cáo phát triển và CSV tổng hợp. Kiểm SHA, đối chiếu split và số đếm 071–073. Tách so quy mô, lỗi lặp và ablation cùng pilot. Đo mức thay đổi theo seed, FPR theo nhóm, độ phủ từ khóa. Phân biệt dấu hiệu bão hòa cục bộ với giới hạn của cả họ mô hình.
 2. Rà B1 quốc tế, B1 Việt Nam, B3 và toàn tuyến riêng. Đối chiếu T019, L07e, V05, F6603, F7104, L08, P05.6, Phase 6. Ghi loại dữ liệu, giới hạn độc lập, điều kiện chưa có bằng chứng, gồm P1, XAI, độ trễ, hiệu chuẩn và tái lập. Tách mục tiêu 90%, điều kiện 80% / dưới 2% và các chỉ tiêu v4.1.
 3. Kiểm từng mục N01–N06 của 004. Ghi điều kiện mở nghiên cứu và điều kiện đề xuất B4 riêng. Đề xuất phép thử tiếp theo dựa trên khoảng trống có thể đo. Không mở xác nhận hoặc test, không dùng số liệu pilot để duyệt tích hợp.
+
+## Lộ trình 075–077
+
+### SC-075
+
+1. Chỉ dùng hồ sơ nguồn, tài liệu tác giả, metadata công khai và báo cáo có sẵn. Không tải mẫu, duyệt URL trong corpus, gắn nguồn dự phòng, xem nhãn từng hàng hay chấm mô hình. Tìm cả nguồn mới và phiên bản mới, ưu tiên công bố gốc. Không gửi liên hệ ra ngoài.
+2. Lập bảng nguồn và phiên bản, phạm vi Việt Nam, định nghĩa nhãn và hai lớp, giao thức HTTP(S) gốc, quyền truy cập và xử lý, thời gian, khả năng nhóm và trùng với dữ liệu phát triển. Với B3 cần snapshot đủ 62 biến cùng thời điểm. Phân biệt phishing với scam, Việt Nam với ngoài tiếng Anh và miền phổ biến với âm đã xác minh.
+3. Rà riêng B1 Việt Nam, quốc tế, B3 và tuyến có dự phòng. Chỉ công nhận nguồn khi đủ bằng chứng về quyền, tính mới, đầu vào và độc lập. Thiếu bằng chứng thì giữ mở T019, V05 và F6603. Ghi cách kiểm tiếp trước khi mở xác nhận, gồm manifest, loại giao xuyên nguồn và khóa quyết định.
+
+### SC-076
+
+Dùng fixture phát triển đủ TP, FP, TN, FN, trang hợp lệ yêu cầu OTP, thiếu HTML và lỗi đầu vào. Kiểm train/inference, P1 lưu một lần, replay qua lịch sử khác nhau, dấu và vị trí E-ID trên URL hoặc DOM, che dữ liệu nhạy cảm. Đăng ký phần cứng, batch, warm-up, số lần đo và ngân sách trước đo p95 toàn dịch vụ. Tách phần chưa triển khai khỏi phần đo được.
+
+### SC-077
+
+Đối chiếu 075–076 với L07e, L08, P05.6 và N01. Rà ECE, Brier, Macro-F1, ROC-AUC, độ phủ, ngưỡng, SHA và khả năng replay. Nếu cần hiệu chuẩn lại, đăng ký trên phần phát triển trước, giữ nguyên đối chứng. Tách mục tiêu 90%, điều kiện Recall ≥80% và FPR <2%, chỉ tiêu v4.1. Chỉ đề xuất xác nhận một lần khi đủ điều kiện, không mở test.

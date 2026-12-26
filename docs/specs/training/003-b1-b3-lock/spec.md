@@ -298,3 +298,11 @@ Theo [bàn giao](../../../next_turn/2026-12-24-072-https-misses.md) và [bài h�
 ## SC-074 · Rà soát trước nghiệm thu
 
 Theo [bàn giao 073](../../../next_turn/2026-12-24-073-content.md) và [bài học 073](../../../rut_kinh_nghiem/2026-12-24-073-content.md), rà bằng chứng đã công bố trong repo. Tách ba câu hỏi về giới hạn đặc trưng tĩnh, khả năng nghiệm thu ML và XAI, điều kiện mở [004](../004-text-fusion/spec.md). Không fit, chọn ngưỡng hoặc đọc dữ liệu cách ly. Giữ baseline 022, B3 016 và ngưỡng 047 cùng 051 của các phép đối chứng. Không tự thay tuyến bằng W50.
+
+## SC-075 · Lộ trình 075–077
+
+Theo [bàn giao 074](../../../next_turn/2026-12-24-074-readiness.md) và [bài học](../../../rut_kinh_nghiem/2026-12-24-074-readiness.md), tiếp tục Phase 5. Giữ B1 022, B3 016, ngưỡng nghiên cứu 047 và B3 riêng 051. Chưa mở xác nhận, test hoặc 004.
+
+- 075 rà nguồn độc lập, ưu tiên Việt Nam hai lớp theo T019. Tách nguồn có nhãn hai lớp khỏi nguồn có đủ đầu vào và quyền xác nhận.
+- 076 kiểm P1, E-ID, XAI và p95 trên fixture phát triển theo điều kiện đã đăng ký.
+- 077 rà hiệu chuẩn, bằng chứng từng tuyến, khả năng khóa bundle và G2. Không tự động mở Phase 6. Đăng ký chi tiết 076 và 077 theo nhật ký ngay trước từng lượt.
