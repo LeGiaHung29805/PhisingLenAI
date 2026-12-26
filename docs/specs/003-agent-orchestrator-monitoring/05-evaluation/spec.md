@@ -127,3 +127,8 @@ Các mốc sau là đề xuất trước pilot, chưa phải kết quả. Nhóm 
 ## VN-DIALOGUE-2 · Đối chiếu luật tiếng Việt
 
 [Đối chiếu có lịch sử, xóa lịch sử và câu trung tính](no_llm/v2/README.md). Đọc riêng [bảng 26 lỗi cũ](no_llm/v2/regression.md) và [48 hội thoại mới](no_llm/v2/replay.md).
+
+
+## REVIEW-240 · Phân biệt lời kể và hành động
+
+[240 cặp đối chiếu mới](no_llm/review240/README.md) dùng 480 hội thoại mô phỏng tách dữ liệu và khóa hai ứng viên. Chưa đủ bằng chứng độc lập theo E2.

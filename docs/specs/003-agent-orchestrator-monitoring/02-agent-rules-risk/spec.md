@@ -92,3 +92,8 @@ Chỉ liên kết [E02] với vùng đã che của đúng snapshot. Sau sửa R0
 ## VN-DIALOGUE-2 · Đối chiếu luật tiếng Việt
 
 Đọc [quy tắc phân biệt dấu, chủ và ý định](../03-knowledge-rag/dialogue-v2.md). Sau lớp bảo vệ, phân giải lệnh rút trước đổi nhóm. Không dùng kết quả khớp từ khóa để tự xác nhận hành động.
+
+
+## REVIEW-240 · Phân biệt lời kể và hành động
+
+Đọc [VN-SCOPE-1](../03-knowledge-rag/dialogue-scope.md). Tách vế và kiểm đối tượng trước khi gán. Tránh lọc cả câu chỉ vì một vế là ví dụ.

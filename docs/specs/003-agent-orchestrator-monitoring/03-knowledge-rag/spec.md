@@ -92,3 +92,8 @@ Tách registry tham khảo khỏi hướng dẫn PUBLISHED và kho riêng. Khôn
 ## VN-DIALOGUE-2 · Đối chiếu luật tiếng Việt
 
 [Kho ngôn ngữ](dialogue-v2.md) mở rộng 48 mã cũ. Phân biệt luật đã khóa và nhánh thử sau khi xem lỗi. Tất cả là bản nháp ngoại tuyến.
+
+
+## REVIEW-240 · Phân biệt lời kể và hành động
+
+[VN-SCOPE-1](dialogue-scope.md) là kho nháp sau đo, có 12 thẻ, 58 cụm gợi ý và 12 câu hỏi phân giải. Không gộp bản này vào kết quả REVIEW.
