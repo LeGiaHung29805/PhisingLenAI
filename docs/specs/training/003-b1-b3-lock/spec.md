@@ -340,3 +340,12 @@ Theo [bàn giao](../../../next_turn/2026-12-26-079-https-root.md) và [bài họ
 ## SC-081 · Kiểm toán tính độc lập
 
 Theo [bàn giao](../../../next_turn/2026-12-26-080-source-cache.md) và [bài học 080](../../../rut_kinh_nghiem/2026-12-26-080-source-cache.md), ưu tiên kiểm toán Phase 5. Khóa ROOT, 022, 016, 047, 051. Không fit, tối ưu, chọn ứng viên, thay ngưỡng hay thay nhãn. Không gắn CompPhish hoặc kết quả chấm nguồn đó. Test và xác nhận đóng. Phần nguồn mới chuyển sang 081B. Tách lỗi trực tiếp, tái sử dụng lịch sử và rủi ro chưa đo được.
+
+## Lộ trình 082–085 · Phase 5
+
+Theo [bàn giao 081](../../../next_turn/2026-12-26-081-audit.md), [bài học 081](../../../rut_kinh_nghiem/2026-12-26-081-audit.md) và [cảnh báo 065](../../../../reports/kaggle-065.md), tái lập tính độc lập của đánh giá trước khi tối ưu. Giữ ROOT, 022, 016, 051 và 047 làm đối chứng lịch sử. Không gắn CompPhish, không đọc test hay nguồn xác nhận. Không tự mở 081B, Phase 6, 004 hoặc duyệt G2.
+
+- 082 kiểm toán 001–081 và 075B, khôi phục nhật ký thiếu từ Git, ghi sổ rủi ro và bắt buộc kiểm vai trò mẫu, nhóm, nguồn gốc ngưỡng.
+- 083 đánh giá ROOT theo nhóm lồng nhau, tách learn, calibration, tune và held trong mỗi lần chia. Không dùng ngưỡng cũ cho số đo độc lập.
+- 084 so cặp với đối chứng lịch sử và phân tích độ ổn định. Không gán mọi chênh lệch cho leakage.
+- 085 kiểm thiên lệch và học tắt theo nguồn và cấu trúc URL. Chỉ đề xuất xác nhận mới sau khi khóa quy trình.

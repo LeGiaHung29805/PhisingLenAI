@@ -554,3 +554,12 @@
 - [x] F8103 Ghi bằng chứng Kaggle, giới hạn, kiểm thử, hai nhật ký và quyết định G2.
 
 [081 · Báo cáo](../../../../reports/kaggle-081.md) · [Giao mẫu](../../../../reports/kaggle-081/splits.csv) · [Bàn giao](../../../next_turn/2026-12-26-081-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-081-audit.md). Kaggle 155213635 v1 COMPLETE. 299 kiểm thử đạt. Xác nhận giao tune lịch sử ở 25/25 fold, chỉ dùng kết quả ROOT hiện tại cho nghiên cứu. G2 và 081B mở.
+
+## Lộ trình 082–085
+
+- [ ] F8201 Kiểm kê lịch sử và SHA, ghi rủi ro cùng giới hạn.
+- [ ] F8202 Đối chiếu 047, 065 và 070–073 trên Kaggle, đối soát 081.
+- [ ] F8203 Bổ sung kiểm tra chống leakage, tài liệu, CI và hai nhật ký.
+- [ ] F8301 ROOT đánh giá lồng nhau với nguồn gốc ngưỡng từng fold.
+- [ ] F8401 So sánh cặp và bất định với đối chứng lịch sử.
+- [ ] F8501 Rà thiên lệch, học tắt và điều kiện xác nhận mới.

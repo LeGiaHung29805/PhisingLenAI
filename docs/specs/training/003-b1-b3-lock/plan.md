@@ -526,3 +526,23 @@ Rà quyền, nhãn hai lớp, giao thức gốc, cùng lần thu HTML, loại tr
 2. Đếm giao hàng và nhóm của held ROOT với learn/cal/tune/held lịch sử 047 cùng seed/fold. Nếu giao với tune, coi tỷ lệ tại ngưỡng là bằng chứng phát triển có phụ thuộc lịch sử. Báo riêng giao held–held để chẩn đoán, không coi là tập độc lập. Không sửa 047.
 3. Đo thiên lệch bằng số lượng hai lớp, nhóm, tỷ lệ phishing và lỗi theo 4 kiểu URL, query, miền con, thời gian và ngôn ngữ. Kiểm học tắt qua độ nhạy dự đoán khi đảo riêng cờ HTTPS và trạng thái có miền con ở B1, B3 và W50. Chỉ thay bản sao tại chấm, không ghi đè feature hay học từ phép thử. Các tổ hợp giả định có thể không tồn tại trong thực tế.
 4. Kiểm quá khớp validation qua lịch sử dùng lại pilot 077–080, chênh lệch tune/held gốc 047 và độ ổn định thứ tự 18 cấu hình W50 079 khi lần lượt bỏ một seed. Đo chênh FPR HTTPS gốc giữa 4 seed và seed còn lại cho cấu hình đứng đầu theo FPR (hòa thì tên tăng dần). Không chọn mô hình. Các seed lặp trang, không định lượng được độ lạc quan trên nguồn mới. Không dùng pilot để duyệt G2.
+
+## Lộ trình 082–085
+
+### SC-082
+
+1. Kiểm kê từng cặp nhật ký 001–081 kể cả 075B, hai chỉ mục, Git cho lượt thiếu và báo cáo sẵn có. Lưu dấu vết từng lượt, tách rõ kiểm tài liệu, xác minh SHA và đo trực tiếp. Kiểm tệp trong manifest báo cáo, phân biệt chuyển CRLF sang LF với sai nội dung. Không đọc dữ liệu thô test hoặc dùng chỉ số CompPhish cho lựa chọn.
+2. Trên Kaggle CPU ngoại tuyến dựng lại 25 fold của 047, 065 gộp DOM và 070–073 gộp thêm bridge bằng train cũ. Kiểm SHA bốn phần, giao trong fold trước khi fit, đếm held từng thuộc tune 047 hoặc liên kết theo nhóm mới. Đối chiếu 081. Sai hash hoặc giao trực tiếp hiện tại phải dừng. Đây là kiểm toán lịch sử không cấp quyền tái dùng ngưỡng.
+3. Tạo kiểm tra tự động chống thiếu vai trò, trùng hàng, giao nhóm, thiếu nguồn gốc, sai split hoặc sai bundle/ngưỡng. Chứng minh 047 không qua kiểm tra với cách chia mới dù seed/fold trùng. Thêm kiểm thử CI và ghi các hạn chế chưa khắc phục. Không train hay mở test.
+
+### SC-083
+
+Đăng ký chi tiết sau 082. Khóa ID, revision, thuật toán gộp nhóm, seed 47/147/247/347/447, 5 fold ngoài. Kiểm pool B1 tách nhóm khỏi pilot, kiểm vai trò trước mọi fit. Trong phần ngoài held, tách learn, cal và tune theo nhóm. Chỉ learn học biến đổi và mô hình, cal học hiệu chuẩn, tune chọn ngưỡng với ngân sách 1,5% kể cả dự phòng. Lưu SHA model, calibrator, phân nhóm, mẫu từng vai trò và quyết định ngưỡng trước khi chấm held đúng một lần mỗi seed. Dừng nếu sai nguồn gốc hoặc thiếu lớp. Không dùng held cho bất cứ lựa chọn nào.
+
+### SC-084
+
+Khóa các cấu hình và mã đối chiếu trước khi đọc kết quả. Đối chiếu theo từng hàng và nhóm trên cùng seed, cùng mẫu, tách hiệu ứng đổi ngưỡng khỏi đổi điểm. Bảng 047 chỉ mang nhãn lịch sử. Báo TP/FP/TN/FN, Recall, FPR, Precision, Macro-F1, PR-AUC, ROC-AUC, Brier, ECE, khoảng theo nhóm, độ phủ và vi phạm theo fold. Không trộn seed thành mẫu mới hoặc chọn cấu hình từ held.
+
+### SC-085
+
+Đăng ký trước đối chứng ROOT, phân tầng nguồn, ngôn ngữ, thời gian, giao thức, trang gốc, query và miền con. Đo độ nhạy riêng B1, B3 và W50. Báo độ phủ nhóm và số lớp, không suy FPR từ nguồn chỉ dương hoặc lấy hostname thay URL. Kiểm lại thay đổi qua chia nhóm lồng nhau, ưu tiên FPR HTTPS gốc và Recall HTTPS ngoài gốc. Chưa có xác nhận mới thì để G2 mở. 081B cần phê duyệt riêng trước khi chấm.
