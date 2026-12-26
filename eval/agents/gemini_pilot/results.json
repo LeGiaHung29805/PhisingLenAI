@@ -1,0 +1,330 @@
+{
+  "status": "HOLD",
+  "experiment": "SYNTHETIC_ONLY",
+  "chat": {
+    "model_requested": "gemini-3.5-flash",
+    "attempts": 6,
+    "status": {
+      "200": 1,
+      "TimeoutError": 3,
+      "503": 2
+    },
+    "versions_returned": {
+      "gemini-3.6-flash": 1
+    },
+    "count_ms": {
+      "n": 6,
+      "p50": 187.5,
+      "p95": 260.1
+    },
+    "generation_attempt_ms": {
+      "n": 6,
+      "p50": 13093.4,
+      "p95": 15104.5
+    },
+    "generation_success_ms": {
+      "n": 1,
+      "p50": 13093.4,
+      "p95": 13093.4
+    },
+    "count_plus_attempt_ms": {
+      "n": 6,
+      "p50": 13299.5,
+      "p95": 15294.6
+    },
+    "successful_preflights": 6,
+    "preflight_tokens": 1873,
+    "validation": {
+      "OK": 1,
+      "TRANSPORT": 5
+    },
+    "late_received": 1,
+    "simulated_route": {
+      "LOCAL_FALLBACK": 6
+    },
+    "observed_cost": {
+      "known_calls": 1,
+      "input_tokens": 311,
+      "output_including_thinking": 33,
+      "estimated_usd": 0.000357
+    },
+    "total_cost_usd": null
+  },
+  "embedding": {
+    "requested": "gemini-embedding-2",
+    "dimensions": 768,
+    "batch": {
+      "kind": "embed",
+      "time": "2026-12-26T19:43:07+00:00",
+      "status": 200,
+      "error": null,
+      "latency_ms": 2336.6,
+      "expected": 48,
+      "received": 48,
+      "valid": true
+    },
+    "smoke": {
+      "kind": "embed",
+      "time": "2026-12-26T19:41:33+00:00",
+      "status": 200,
+      "error": null,
+      "latency_ms": 851.2,
+      "expected": 2,
+      "received": 2,
+      "valid": true
+    },
+    "threshold": 0.55,
+    "metrics": {
+      "bm25": {
+        "hit5": [
+          18,
+          24
+        ],
+        "recall5": 0.75,
+        "top1": [
+          3,
+          24
+        ],
+        "precision1": [
+          3,
+          35
+        ],
+        "mrr5": 0.3354,
+        "negative_hits": [
+          11,
+          12
+        ],
+        "by_topic": {
+          "INVEST": [
+            2,
+            8
+          ],
+          "JOB": [
+            1,
+            8
+          ],
+          "RECOVERY": [
+            0,
+            8
+          ]
+        },
+        "accents": [
+          0,
+          12
+        ],
+        "chat": [
+          3,
+          12
+        ]
+      },
+      "cosine": {
+        "hit5": [
+          23,
+          24
+        ],
+        "recall5": 0.9583,
+        "top1": [
+          15,
+          24
+        ],
+        "precision1": [
+          15,
+          36
+        ],
+        "mrr5": 0.7583,
+        "negative_hits": [
+          12,
+          12
+        ],
+        "by_topic": {
+          "INVEST": [
+            7,
+            8
+          ],
+          "JOB": [
+            4,
+            8
+          ],
+          "RECOVERY": [
+            4,
+            8
+          ]
+        },
+        "accents": [
+          6,
+          12
+        ],
+        "chat": [
+          9,
+          12
+        ]
+      },
+      "threshold": {
+        "hit5": [
+          23,
+          24
+        ],
+        "recall5": 0.9583,
+        "top1": [
+          15,
+          24
+        ],
+        "precision1": [
+          15,
+          36
+        ],
+        "mrr5": 0.7583,
+        "negative_hits": [
+          12,
+          12
+        ],
+        "by_topic": {
+          "INVEST": [
+            7,
+            8
+          ],
+          "JOB": [
+            4,
+            8
+          ],
+          "RECOVERY": [
+            4,
+            8
+          ]
+        },
+        "accents": [
+          6,
+          12
+        ],
+        "chat": [
+          9,
+          12
+        ]
+      }
+    },
+    "mistakes": [
+      {
+        "index": 4,
+        "expected": "CREDITED",
+        "predicted": "DISPLAY"
+      },
+      {
+        "index": 9,
+        "expected": "UNPAID",
+        "predicted": "PART_PAID"
+      },
+      {
+        "index": 13,
+        "expected": "CHANGED",
+        "predicted": "SAME"
+      },
+      {
+        "index": 14,
+        "expected": "CHANGED",
+        "predicted": "UNPAID"
+      },
+      {
+        "index": 15,
+        "expected": "SAME",
+        "predicted": "PART_PAID"
+      },
+      {
+        "index": 17,
+        "expected": "FEE_UNPAID",
+        "predicted": "FEE_SENT"
+      },
+      {
+        "index": 18,
+        "expected": "FEE_UNPAID",
+        "predicted": "FEE_SENT"
+      },
+      {
+        "index": 19,
+        "expected": "FEE_SENT",
+        "predicted": "FEE_UNPAID"
+      },
+      {
+        "index": 21,
+        "expected": "ACCESS_DENIED",
+        "predicted": "ACCESS_GIVEN"
+      }
+    ],
+    "exploratory_top1_only": [
+      {
+        "cutoff": 0.7,
+        "top1": [
+          15,
+          24
+        ],
+        "precision1": [
+          15,
+          27
+        ],
+        "negative_hits": [
+          3,
+          12
+        ]
+      },
+      {
+        "cutoff": 0.75,
+        "top1": [
+          11,
+          24
+        ],
+        "precision1": [
+          11,
+          20
+        ],
+        "negative_hits": [
+          1,
+          12
+        ]
+      },
+      {
+        "cutoff": 0.78,
+        "top1": [
+          10,
+          24
+        ],
+        "precision1": [
+          10,
+          15
+        ],
+        "negative_hits": [
+          0,
+          12
+        ]
+      },
+      {
+        "cutoff": 0.8,
+        "top1": [
+          4,
+          24
+        ],
+        "precision1": [
+          4,
+          9
+        ],
+        "negative_hits": [
+          0,
+          12
+        ]
+      },
+      {
+        "cutoff": 0.85,
+        "top1": [
+          1,
+          24
+        ],
+        "precision1": [
+          1,
+          1
+        ],
+        "negative_hits": [
+          0,
+          12
+        ]
+      }
+    ]
+  }
+}

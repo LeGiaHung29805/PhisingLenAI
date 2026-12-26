@@ -1,5 +1,7 @@
 # 04 · Hợp đồng diễn giải và phòng chống prompt injection
 
+**Thử API Gemini · HOLD** · Yêu cầu 3.5 Flash, một phản hồi 3.6 Flash quá hạn, ba timeout và hai HTTP 503. Đã dựng lại sáu mẫu dự phòng ở máy phát triển. [Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../../eval/agents/gemini_pilot/evidence.json)
+
 **VN-SCOPE-4 · HOLD** · Không gọi LLM trong eval, các kênh ngoài văn bản còn thiếu kiểm thử. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
 
 **VN-SCOPE-3 · HOLD** · 0 lần gọi LLM khi suy luận. Chưa kiểm chứng mọi kiểu chèn lệnh. [Ràng buộc và phép thử](../../../../eval/agents/vn_scope3/protocol.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)

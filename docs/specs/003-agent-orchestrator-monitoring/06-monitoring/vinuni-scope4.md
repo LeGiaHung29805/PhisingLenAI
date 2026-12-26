@@ -9,7 +9,7 @@
 | Bài và trang PDF | Thay đổi trong dự án | Cách biết có hoạt động và giới hạn |
 |---|---|---|
 | Phase1 B2 tr. 2,14 và B13 tr. 1,12 | Tách sai người, sai việc, hỏi lại thừa, bỏ sót và hành động sai. Đo riêng lời khuyên phải có khi người dùng đã mất tiền hoặc để lộ quyền truy cập | [Bộ chấm bổ sung](../../../../eval/agents/vn_scope4/obligations.md) đọc câu trả lời thật, 24 điều kiện cho 12 mã. Không thay kết quả người dùng thực sự chọn hành động nào |
-| Phase1 B3 tr. 2–4, B4 tr. 2,14 | [Agent cục bộ](../../../../eval/agents/vn_scope4/agent.py) nhận văn bản, phân giải chủ thể và vật được nói tới rồi cập nhật từng thuộc tính. Không cần gửi transcript đến dịch vụ mô hình | Chạy riêng tiến trình không gọi LLM, reset từng phiên, có đối chứng bỏ lịch sử và giới hạn thời gian tiến trình. Chưa thử EXPLAIN hoặc tường lửa môi trường thật |
+| Phase1 B3 tr. 2–4, B4 tr. 2,14 | [Agent cục bộ](../../../../eval/agents/vn_scope4/agent.py) nhận văn bản, phân giải chủ thể và vật được nói tới rồi cập nhật từng thuộc tính. Không cần gửi transcript đến dịch vụ mô hình | Chạy riêng tiến trình không gọi LLM, reset từng phiên, có đối chứng bỏ lịch sử và giới hạn thời gian tiến trình. Lô 240 cặp không dùng EXPLAIN. Đã thử riêng API bên dưới, chưa kiểm tường lửa môi trường thật |
 | Phase1 B5 tr. 3–4,14, B11 tr. 9,14 và Phase2 B13 tr. 5,9,13,20–22 | API đề xuất cho chủ phiên, xem trước, xác nhận, sửa, rút, xóa. Hạn đề xuất tối đa mười phút, không vượt hạn phiên. Lưu mã sự kiện thay vì nhét toàn hội thoại vào kho chung | [Kiểm thử nối Agent và PostgreSQL](../../../../eval/agents/vn_scope4/test_api_bridge.py) kiểm tra chưa xác nhận thì chưa đổi head, rút riêng một mã vẫn còn mã kia. Đăng nhập giả lập, chưa có giao diện xác nhận hoàn chỉnh hoặc đồng ý sử dụng dữ kiện qua phiên khác |
 | Phase1 B6 tr. 1–2,16, B7 tr. 9,22 và Phase2 B6 tr. 1,6,8 | Ghim phiên bản tài liệu, URL, hash, vị trí đoạn và câu tư vấn. Phân biệt tài liệu đối chứng, tài liệu nền và hỗ trợ hành động. Bổ sung [tìm kiếm từ vựng](../../../../eval/agents/vn_scope3/search.md) trước khi quyết định có cần vector | [89 HTML đã kiểm tra](../../../../eval/agents/vn_scope3/rag.md) cùng snapshot bổ sung ngoài lô khóa, kiểm tra lại quyền trước hiển thị, 42/42 ca thu hồi muộn bị loại. Tất cả mã hiện từ chối xuất bản |
 | Phase1 B8 tr. 6–9,14–16 và Phase2 B3 tr. 3,6,9 | Một giao dịch gồm sự kiện, trạng thái hiện hành, biên nhận, outbox và trace. Kiểm revision và khóa chống ghi lặp. Kiểm cả nguồn cũ sắp bị thay lẫn nguồn mới ngay trước khi commit | Nếu không đủ điều kiện thì rollback. Khi nhiều writer cùng ghi chỉ một thay đổi được chấp nhận ở thử nghiệm đã ghi trong [P0 PostgreSQL](p0-vinuni.md). Consumer nhiều worker chưa hoạt động |
@@ -23,7 +23,20 @@
 
 Trên nhánh backend, `src/phisinglenai/api/context.md` ghi hợp đồng thử. Chạy từ gốc worktree đó bằng `python -m pytest -q -s "../PhisingLenAI/eval/agents/vn_scope4/test_api_bridge.py"` với `CONTEXT_TEST_DSN` chỉ đến cụm PostgreSQL thử được phép tạo database. Nếu thiếu DSN thì bài tích hợp bị bỏ qua.
 
-## 2. Những phần mới dừng ở thiết kế
+## 2. Đo API Gemini trên dữ liệu mô phỏng riêng
+
+[Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Từng lượt gọi và xếp hạng](../../../../eval/agents/gemini_pilot/evidence.json) · [Chạy lại Agent](../../../../eval/agents/gemini_pilot/context.json) · [Mẫu dự phòng](../../../../eval/agents/gemini_pilot/fallback.json)
+
+| Bài và trang PDF | Đã kiểm bằng chương trình | Điều còn phải kiểm |
+|---|---|---|
+| Phase1 B3 tr. 2–4, B4 tr. 2,14 và B11 tr. 2,9,14 | Chỉ gửi gói mã đóng. Mỗi phiên giả có một lần sinh, không tự gọi lại. Loại đề xuất đổi action, thiếu ý, sai phiên bản hoặc quá hạn | Quyền thật, ledger bền vững, giới hạn hai lần, kênh gián tiếp và deadline liên dịch vụ |
+| Phase1 B6 tr. 1–2,16, B7 tr. 9,22 và Phase2 B6 tr. 1,6,8 | So BM25 với Gemini Embedding 2 cùng 12 đoạn và 36 truy vấn. Vector đưa đáp án vào top 5 ở 23/24 câu nhưng đảo nghĩa phủ định và khớp cả 12 câu âm | Lọc nguồn hợp lệ trước xếp hạng, đo sự kiện sai, kiểm thu hồi trước trích dẫn, tải và bộ nhớ của chỉ mục thật |
+| Phase1 B9 tr. 6,10–11,20,24–25 và B13 tr. 1,12 | Chấm lại VN4 cùng 36 câu. Yêu cầu trùng top 5 vẫn chỉ đúng mã và hành động 10/24. Khớp hạng đầu giảm còn 6/24 | Đề kín nhiều lượt và hai người chấm. Không dùng lô đã xem để duyệt ngưỡng |
+| Phase1 B14 tr. 2–3,24,45 và Phase2 B10 tr. 3,6–11, B11 tr. 2,8,12–13,17–20, B12 tr. 3,5,11–12 | Tách HTTP thành công, quá hạn, sai model, token và quyết định fallback. Một phản hồi quá hạn, ba timeout và hai 503. Dựng lại 6/6 mẫu cục bộ trên dữ kiện giả | Phiên bản phục vụ thực tế, đối soát hóa đơn, dashboard phân quyền, cắt kết nối thật và chi phí trên mỗi vụ xử lý đúng |
+
+Các ngưỡng và quyết định HOLD do dự án đặt. Slide định hướng cách đo. Không gửi slide hoặc dữ liệu người dùng tới Gemini.
+
+## 3. Những phần mới dừng ở thiết kế
 
 | Bài | Hạng mục chưa có bằng chứng triển khai | Bài kiểm tiếp theo |
 |---|---|---|

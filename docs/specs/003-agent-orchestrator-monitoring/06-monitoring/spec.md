@@ -1,5 +1,7 @@
 # 06 · Monitoring, trace log và xử lý sự cố
 
+**Thử API Gemini · HOLD** · Tách trễ do chờ, lỗi 503, lệch phiên bản và chi phí thiếu dữ liệu. Chưa triển khai dashboard thật. [Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../../eval/agents/gemini_pilot/evidence.json)
+
 **VN-SCOPE-4 · HOLD** · Tách lỗi gán nhầm khi cần dừng khỏi thành công HTTP. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
 
 **VN-SCOPE-3 · HOLD** · Tách lỗi tư vấn, hỏi lại quá mức và thiếu nguồn khỏi số liệu HTTP. [Mẫu số và kết quả](../../../../eval/agents/vn_scope3/README.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)
