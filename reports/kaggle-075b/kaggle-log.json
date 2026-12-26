@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":23.660229764,"data":"                            n      tp      fp       tn      fn    recall       fpr  precision        f1  macro_f1   roc_auc        ap  groups  draws  recall_low  recall_high   fpr_low  fpr_high\n"}
+,{"stream_name":"stdout","time":23.660299107,"data":"subset route                                                                                                                                                                                     \n"}
+,{"stream_name":"stdout","time":23.66031129,"data":"all    B1_022          4117.0  513.00  750.00  2653.00  201.00  0.718487  0.220394   0.406176  0.518968  0.683489  0.824285  0.520349    3768   2000    0.640950     0.788180  0.206328  0.234219\n"}
+,{"stream_name":"stdout","time":23.660316661,"data":"       B3_fallback_B1  4117.0  463.00  561.00  2842.00  251.00  0.648459  0.164855   0.452148  0.532796  0.703898  0.827972  0.522415    3768   2000    0.575027     0.720114  0.151650  0.178942\n"}
+,{"stream_name":"stdout","time":23.660321031,"data":"       W50             4117.0  532.92  546.20  2856.80  181.08  0.746387  0.160505   0.505699  0.596785  0.741516  0.856677  0.605018    3768   2000    0.672140     0.810091  0.149088  0.172022\n"}
+,{"stream_name":"stdout","time":23.660325742,"data":"       W50_073         4117.0  532.60  588.76  2814.24  181.40  0.745938  0.173012   0.486434  0.583219  0.730977  0.850805  0.602335    3768   2000    0.670212     0.809770  0.161250  0.184475\n"}
+,{"stream_name":"stdout","time":23.660330258,"data":"html   B1_022          4110.0  513.00  750.00  2646.00  201.00  0.718487  0.220848   0.406176  0.518968  0.683319  0.824048  0.520381    3761   2000    0.643851     0.784299  0.206480  0.235710\n"}
+,{"stream_name":"stdout","time":23.660340127,"data":"       B3_016          4110.0  463.00  561.00  2835.00  251.00  0.648459  0.165194   0.452148  0.532796  0.703763  0.827673  0.522427    3761   2000    0.573216     0.719846  0.151719  0.179989\n"}
+,{"stream_name":"stdout","time":23.660344811999998,"data":"       W50             4110.0  532.92  546.20  2849.80  181.08  0.746387  0.160836   0.505699  0.596785  0.741391  0.856481  0.605048    3761   2000    0.670761     0.808318  0.149114  0.172802\n"}
+,{"stream_name":"stdout","time":23.660349272,"data":"       W50_073         4110.0  532.60  588.76  2807.24  181.40  0.745938  0.173369   0.486434  0.583219  0.730843  0.850599  0.602364    3761   2000    0.669799     0.809792  0.161809  0.185341\n"}
+,{"stream_name":"stdout","time":23.660398776,"data":"DONE 16.896404338000025\n"}
+,{"stream_name":"stderr","time":26.855905385,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":26.855955669,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27.138153257,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27.138197564,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":28.929582525,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":29.631773826,"data":"[NbConvertApp] Writing 336635 bytes to __results__.html\n"}
+]

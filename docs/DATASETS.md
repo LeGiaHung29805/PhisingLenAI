@@ -64,3 +64,7 @@ Tách riêng nguồn ứng viên. Để lặp lại kiểm kê, dùng commit và
 ## Tương thích 038
 
 [Kiểm toán ba nguồn](../reports/kaggle-038.md) · [Ma trận từng biến](../reports/kaggle-038/compatibility.csv). API Zenodo 1.1.0 và 1.6.0 đều hạn chế truy cập khi kiểm ngày 22/12/2026. Không dùng pages.csv.xz khi chưa được cấp quyền. PhishVN 005 là gói trung hòa giao thức. Chưa nhập vào B1 022 hay B3. Ưu tiên kiểm hostname và trùng nhóm trước khi kết hợp.
+
+### CompPhish v5 sau 075B
+
+[Đã đánh giá ngoài nguồn một lần](../reports/kaggle-075b.md) ngày 26/12/2026. Cách ly khỏi train, hiệu chuẩn và lựa chọn mô hình. Không tính là nguồn xác nhận mới cho lần sau hoặc xác nhận riêng Việt Nam. Test dự án vẫn đóng.

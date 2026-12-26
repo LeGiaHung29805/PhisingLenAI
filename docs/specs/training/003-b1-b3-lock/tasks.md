@@ -499,6 +499,8 @@
 
 ## SC-075B
 
-- [ ] F75B1 Kiểm nguồn, SHA, ghép ID, giao thức, nhãn và giao nhóm.
-- [ ] F75B2 Kiểm artifact, replay và so sánh inference trên Kaggle.
-- [ ] F75B3 Báo bằng chứng, giới hạn, kiểm thử và hai nhật ký.
+- [x] F75B1 Kiểm nguồn, SHA, ghép ID, giao thức, nhãn và giao nhóm.
+- [x] F75B2 Kiểm artifact, replay và so sánh inference trên Kaggle.
+- [x] F75B3 Báo bằng chứng, giới hạn, kiểm thử và hai nhật ký.
+
+[Bằng chứng 075B](../../../../reports/kaggle-075b.md) · Kaggle replay và inference v1 hoàn tất, 274 kiểm thử đạt. W50 74,64% Recall và 16,08% FPR trên 4.110 trang. Không đạt G2. [Tiếp nối](../../../next_turn/2026-12-26-075b-compphish.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-075b-compphish.md).
