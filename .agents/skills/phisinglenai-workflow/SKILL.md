@@ -9,7 +9,12 @@ Chỉ áp dụng trong PhisingLenAI. Đường dẫn tính từ gốc repo. Vớ
 
 ## 1. Công bố nhánh trước khi sửa
 
-Với ML, đọc `docs/next_turn/README.md` và bản ghi liên quan, bài học cùng tên trong `docs/rut_kinh_nghiem/`, rồi đối chiếu `docs/specs/training/README.md`, spec, plan, tasks và kế hoạch sáu phase. Sau mỗi lượt train, ghi run ID, trạng thái, kết quả, giới hạn và bước tiếp theo vào hai nhật ký có liên kết qua lại. Cập nhật checklist theo bằng chứng.
+Với ML, kể cả lượt chỉ phân tích, thực hiện đủ các bước sau.
+
+1. Đọc cả hai README và toàn bộ bản ghi trong `docs/next_turn/`, `docs/rut_kinh_nghiem/`, gồm TONG_HOP.md và các lượt phụ. Đối chiếu theo mã lượt, tra Git khi thiếu. Đọc kế hoạch sáu phase, DATASETS, hướng dẫn training và spec, plan, tasks hiện hành. Ghi trong plan các bài học liên quan, quyết định giữ hoặc thay đổi và cách phát hiện lỗi cũ.
+2. Chạy `python -m phisingml.training.history_082 --check` từ gốc repo trước và sau lượt. Khóa revision, tập mẫu, cách gộp nhóm, vai trò, ngân sách và tiêu chí trước chạy. Cách ly test, xác nhận và CompPhish. Không dùng danh sách lỗi held để học.
+3. Theo `phisingml/training/README.md`, chạy check_split trước fit. Chỉ học trên learn, hiệu chuẩn trên cal, chọn ngưỡng trên tune, kiểm verify_cut trước khi chấm held. Nếu đổi mẫu, nhóm, model hay calibration thì tính lại phần phụ thuộc trong fold. Trùng seed và fold chưa chứng minh cùng split. Dừng nếu thiếu chứng cứ hoặc giao nhóm. 047 chỉ dùng đối chiếu lịch sử.
+4. Cập nhật hai nhật ký liên kết qua lại, chỉ mục, sổ rủi ro và tasks. Ghi ID/version, bằng chứng, kết quả, giới hạn, lỗi còn mở và bước sau. Phân biệt thí nghiệm, kiểm toán và xác nhận độc lập. Không dùng số liệu bị giao hay lựa chọn trên validation để duyệt G2.
 
 - Kiểm tra `git status --short --branch`, `git branch -avv`, `git worktree list` và diff đã/chưa stage. Bảo toàn thay đổi của người dùng. Xác minh ref từ xa nếu có origin, cập nhật ref cần dùng trước khi phân nhánh. Tránh tự reset nhánh có commit riêng.
 - Dùng `develop` làm gốc. Nếu chỉ có `origin/develop`, tạo nhánh theo dõi. Nếu chưa có cả hai, xác minh tình trạng `main` rồi tạo `develop` cục bộ từ bản main đã xác minh, báo rõ nguồn. Không suy ra nhánh chưa tồn tại khi không truy cập được remote.

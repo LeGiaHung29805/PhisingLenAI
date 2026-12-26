@@ -12,4 +12,6 @@ Khi thay đổi frontend, backend, train model, agent, RAG, tài liệu hoặc x
 
 Khi làm ML, theo [kế hoạch sáu phase](phisingml/KE_HOACH_TRAIN.md), [thiết kế tập thực nghiệm](docs/DATASETS.md) và [hướng dẫn huấn luyện](phisingml/training/README.md).
 
-Trước khi train tiếp, đọc [nhật ký lượt trước](docs/next_turn/README.md), [bài học](docs/rut_kinh_nghiem/README.md) và spec, plan, tasks của mốc trong [Training](docs/specs/training/README.md). Sau mỗi lượt, cập nhật hai nhật ký và bằng chứng trong task tương ứng.
+Trước mỗi lượt ML kể cả kiểm toán, đọc toàn bộ [nhật ký](docs/next_turn/README.md) và [bài học](docs/rut_kinh_nghiem/README.md), gồm các tệp từng lượt và [sổ rủi ro](docs/rut_kinh_nghiem/TONG_HOP.md). Đối chiếu với spec, plan, tasks trong [Training](docs/specs/training/README.md). Ghi vào plan bài học áp dụng, cảnh báo còn mở và cách kiểm chứng. Thiếu bản ghi thì tra Git và nêu phần chưa xác minh.
+
+Chạy `python -m phisingml.training.history_082 --check` trước và sau lượt. Với mô hình, áp dụng [kiểm tra chống leakage](phisingml/training/README.md#kiểm-tra-chống-leakage) trước fit và trước chấm held. Dừng khi giao hàng, giao nhóm hoặc thiếu bằng chứng ngưỡng. Đổi nhóm phải chia lại và chọn lại ngưỡng trong fold. Không dùng số đo lịch sử bị giao để nghiệm thu hay tự merge. Giữ test đóng. Sau mỗi lượt cập nhật cả hai nhật ký, sổ rủi ro khi có thay đổi và bằng chứng trong tasks.

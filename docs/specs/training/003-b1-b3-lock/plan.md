@@ -545,4 +545,4 @@ Khóa các cấu hình và mã đối chiếu trước khi đọc kết quả. �
 
 ### SC-085
 
-Đăng ký trước đối chứng ROOT, phân tầng nguồn, ngôn ngữ, thời gian, giao thức, trang gốc, query và miền con. Đo độ nhạy riêng B1, B3 và W50. Báo độ phủ nhóm và số lớp, không suy FPR từ nguồn chỉ dương hoặc lấy hostname thay URL. Kiểm lại thay đổi qua chia nhóm lồng nhau, ưu tiên FPR HTTPS gốc và Recall HTTPS ngoài gốc. Chưa có xác nhận mới thì để G2 mở. 081B cần phê duyệt riêng trước khi chấm.
+Đăng ký trước đối chứng ROOT, phân tầng nguồn, ngôn ngữ, thời gian, giao thức, trang gốc, query và miền con. Đo độ nhạy riêng B1, B3 và W50. Báo độ phủ nhóm và số lớp, không suy FPR từ nguồn chỉ dương hoặc lấy hostname thay URL. Kiểm lại thay đổi qua chia nhóm lồng nhau, ưu tiên FPR HTTPS gốc và Recall HTTPS ngoài gốc. Chưa có xác nhận mới thì để G2 mở. 081B chỉ chấm khi đủ điều kiện đã đăng ký.
