@@ -5,6 +5,16 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-disposable
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,6 +29,8 @@ jobs:
       - run: python scripts/setup_env.py
       - run: uv sync --locked --group ml
       - run: uv run --locked --group ml pytest
+        env:
+          CONTEXT_TEST_DSN: postgresql://postgres:ci-disposable@127.0.0.1:5432/postgres
       - run: npm ci
         working-directory: frontend
       - run: npm run build
