@@ -1,5 +1,7 @@
 # 03 · RAG và vòng đời tri thức
 
+[VN-SCOPE-1 · hợp đồng P0 và cách mở rộng](../02-agent-rules-risk/scope-p0.md) · [Từ vựng và chuyển trạng thái](scope-policy.json) · [Kết quả](../../../../eval/agents/vn_scope/README.md)
+
 **SITE-VI-3** · [Thẻ tri thức theo nhóm](site-catalog.md)
 
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)

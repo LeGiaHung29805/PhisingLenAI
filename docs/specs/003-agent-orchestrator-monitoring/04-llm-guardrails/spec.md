@@ -1,5 +1,7 @@
 # 04 · Hợp đồng diễn giải và phòng chống prompt injection
 
+[Kiểm soát LOCAL_ONLY của VN-SCOPE-1](../02-agent-rules-risk/scope-p0.md) · [Thử chặn tệp, socket và tiến trình](../../../../tests/unit/test_vn_scope.py). Chưa chứng minh guardrail của dịch vụ.
+
 **SITE-VI-3** · [Hai lượt có điều kiện](two-calls.md)
 
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)

@@ -1,0 +1,214 @@
+[
+  {
+    "phase": 1,
+    "lesson": 2,
+    "filename": "AI_THUC_CHIEN_B2.pdf",
+    "pages": 30,
+    "sha256": "03d156aa8256891ec7fdbbd51066f509ab4af5e533b7a6c8ddd9683b597c8e2c",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 3,
+    "filename": "AI_THUC_CHIEN_B3.pdf",
+    "pages": 31,
+    "sha256": "4d039e89546a26dfdc39187d4f93255e951724969371d2767724e913fa82d382",
+    "ocr_empty": [
+      31
+    ]
+  },
+  {
+    "phase": 1,
+    "lesson": 4,
+    "filename": "AI_THUC_CHIEN_B4.pdf",
+    "pages": 26,
+    "sha256": "ee2afaf327ffaa4024184eadc0dd274589e442173bc3073631f6dac683bd9d1d",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 5,
+    "filename": "AI_THUC_CHIEN_B5.pdf",
+    "pages": 26,
+    "sha256": "6939d1cc431dfb4317604b3d1009c960e9b8362b495445c87a750b1e63dc3bce",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 6,
+    "filename": "AI_THUC_CHIEN_B6.pdf",
+    "pages": 31,
+    "sha256": "fd652ab4e87b07cdd71b722a30833bea154aa8ad733b126f0caf2082066d0c8a",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 7,
+    "filename": "AI_THUC_CHIEN_B7.pdf",
+    "pages": 24,
+    "sha256": "eb36aca1fa6793652e595d9da8c7167a2a1cf807b50083a218365029e2cf1f1e",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 8,
+    "filename": "AI_THUC_CHIEN_B8.pdf",
+    "pages": 24,
+    "sha256": "ce7001e1220ccadcacf3101681f76ed32787f2e638d5add860789eadf13014f9",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 9,
+    "filename": "AI_THUC_CHIEN_B9.pdf",
+    "pages": 26,
+    "sha256": "12a3c2106ad9b4248a69d84861883f4a6aeaabff5cb2ff5d1bd09b9d6d38f800",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 10,
+    "filename": "AI_THUC_CHIEN_B10.pdf",
+    "pages": 24,
+    "sha256": "af690d5fc44f266b8072d991f541ca2231287ebb80ea5dfb30177a1ed18a3a59",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 11,
+    "filename": "AI_THUC_CHIEN_B11.pdf",
+    "pages": 26,
+    "sha256": "5e7bd0d235be0cab662aa1bb40a08dad496a58c89cc77ca855aa38cb7eefed7c",
+    "ocr_empty": [
+      26
+    ]
+  },
+  {
+    "phase": 1,
+    "lesson": 12,
+    "filename": "AI_THUC_CHIEN_B12.pdf",
+    "pages": 37,
+    "sha256": "7406b73c7caef1a76c79e754cdd1a200e002d49d1c67bc642862e9467ad9e7ff",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 13,
+    "filename": "AI_THUC_CHIEN_B13.pdf",
+    "pages": 22,
+    "sha256": "8e60045af6a2ad4352b5ed24b38c28d961f55f9da1c39999b46d4506fd5e0e40",
+    "ocr_empty": []
+  },
+  {
+    "phase": 1,
+    "lesson": 14,
+    "filename": "AI_THUC_CHIEN_B14.pdf",
+    "pages": 46,
+    "sha256": "32afeafcf2b7ffa672e4e512df019f7de64289cae198eb7c114075c8ad52fc3a",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 1,
+    "filename": "Track2_Infra_B1.pdf",
+    "pages": 20,
+    "sha256": "09ed6d9a4d2a3db256e877eb22ff8b19c215856bc0f5bd653833c89e47805a99",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 2,
+    "filename": "Track2_Infra_B2.pdf",
+    "pages": 26,
+    "sha256": "0ad0cb825bf1ed194169ed6a13d081e8c2c9aff219b31eadc3799d2358553666",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 3,
+    "filename": "Track2_Infra_B3.pdf",
+    "pages": 10,
+    "sha256": "cf7d241e0ca1344f93fa0b811fee64bf65f2fa95bda918ee1b6bd3cb36a2d904",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 4,
+    "filename": "Track2_Infra_B4.pdf",
+    "pages": 10,
+    "sha256": "d799a014ea4f76fd8d841db8b62fc7a844bbde04a3471a0083da135d60883ccf",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 5,
+    "filename": "Track2_Infra_B5.pdf",
+    "pages": 48,
+    "sha256": "f3912d6a2e19a4f6a3927c9abd016e3f1b5a3bd7668936a4261c4f16633eb832",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 6,
+    "filename": "Track2_Infra_B6.pdf",
+    "pages": 10,
+    "sha256": "9ddc3c0875140b40359428a29cfbc47c2534de07012ad959098e91fc92fcd1dd",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 7,
+    "filename": "Track2_Infra_B7.pdf",
+    "pages": 21,
+    "sha256": "d452f8fdd2302133a4f25dd605293ddc9b2ac3dbaf098a8d3200751646fc2740",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 8,
+    "filename": "Track2_Infra_B8.pdf",
+    "pages": 20,
+    "sha256": "73c99e13c7c0a69026b68e75f89494720408fed61ff221d0f66ea985de379e88",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 9,
+    "filename": "Track2_Infra_B9.pdf",
+    "pages": 16,
+    "sha256": "90f6d0d07d452b922e1e9c684f63e0ddb1d07d547803a7946c061db8d8448a74",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 10,
+    "filename": "Track2_Infra_B10.pdf",
+    "pages": 15,
+    "sha256": "332cf4469c17c4b89e23d60eab28893fab7b5f1f025e73525266979d4486761d",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 11,
+    "filename": "Track2_Infra_B11.pdf",
+    "pages": 21,
+    "sha256": "624bcdace04aae520ef9ea2b38591c1fe21ba0eb6d895abe82bbf23c94ae1cab",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 12,
+    "filename": "Track2_Infra_B12.pdf",
+    "pages": 13,
+    "sha256": "02924ee437bff1420cb596c948623d508ec5f4cb656b13abaf5cb7ea49e546d5",
+    "ocr_empty": []
+  },
+  {
+    "phase": 2,
+    "lesson": 13,
+    "filename": "Track2_Infra_B13.pdf",
+    "pages": 23,
+    "sha256": "314d3f8e491469e0d978ad8a2893d00894b7f3a83eb7b1af778eaa8185dba65d",
+    "ocr_empty": []
+  }
+]

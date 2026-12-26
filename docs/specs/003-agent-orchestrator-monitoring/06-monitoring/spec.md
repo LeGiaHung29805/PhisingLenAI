@@ -1,5 +1,7 @@
 # 06 · Monitoring, trace log và xử lý sự cố
 
+[VinUni Phase1 và Phase2 · bằng chứng thử, thiết kế hạ tầng và phần thiếu](vinuni-infra.md) · [Danh mục 26 tài liệu](vinuni-pdf-index.json)
+
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
 
 [Phạm vi 003](../spec.md) · [Vai trò và API](../07-admin/spec.md) · [MLOps 09](../../v4.1/operations/ENG02_09_MLOps_and_Monitoring_v4.1.docx) · [AgentOps 10](../../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx)

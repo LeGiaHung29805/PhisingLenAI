@@ -2,7 +2,7 @@
 
 [Kho máy đọc](dialogue-scope.json) · [Kết quả REVIEW so với V2](../05-evaluation/no_llm/review240/README.md) · [Luật trước thử](dialogue-v2.md) · [Hợp đồng lưu ngữ cảnh](context-db.md)
 
-**DRAFT_AFTER_REVIEW240** · Kho bổ sung sau khi chấm, chưa có trong hai ứng viên. Mỗi thẻ có ba phát ngôn phát triển, một câu phân giải và một mẫu kết hợp. Chỉ dùng trong thiết kế. Các mẫu là lời soạn theo nghiệp vụ đã có, cần rà nguồn và quyền trước khi đưa vào sử dụng. Không đưa câu đề, nhãn hoặc lời tư vấn trong báo cáo vào index.
+**DRAFT_AFTER_REVIEW240** · Kho bổ sung sau khi chấm, chưa có trong hai ứng viên. Mỗi thẻ có ba phát ngôn phát triển, một câu phân giải và một mẫu kết hợp. Sau REVIEW, bản thử ngoại tuyến [VN-SCOPE-1](../02-agent-rules-risk/scope-p0.md) đã nạp thẻ này cùng [luật bổ sung](scope-policy.json). Xem [kết quả mới](../../../../eval/agents/vn_scope/README.md). Các mẫu là lời soạn theo nghiệp vụ đã có, cần rà nguồn và quyền trước khi đưa vào sử dụng. Không đưa câu đề, nhãn hoặc lời tư vấn trong báo cáo vào index.
 
 ## 1. Lỗi cần xử lý
 

@@ -1,5 +1,7 @@
 # 05 · Giao thức đánh giá Agent, RAG và LLM
 
+[Kết quả VN-SCOPE-1 so với REVIEW](../../../../eval/agents/vn_scope/README.md) · [Giao thức khóa](../../../../eval/agents/vn_scope/protocol.md) · [Đối chiếu từng lượt](../../../../eval/agents/vn_scope/replay.md)
+
 **SITE-VI-3** · [Đánh giá tiếng Việt](site-eval.md)
 
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)

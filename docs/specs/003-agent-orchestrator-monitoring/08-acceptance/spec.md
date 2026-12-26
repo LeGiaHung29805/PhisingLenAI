@@ -1,5 +1,7 @@
 # 08 · Nghiệm thu theo đường đi của dữ liệu
 
+[Bằng chứng P0 ngoại tuyến](../../../../eval/agents/vn_scope/README.md) · [Các khoảng trống trước pilot](../06-monitoring/vinuni-infra.md) · HOLD phát hành.
+
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
 
 [Phạm vi 003](../spec.md) · [Điều kiện phát hành](../05-evaluation/spec.md) · [Dữ liệu mẫu](examples.json) · [Kiểm hồ sơ](../validate_spec.py)

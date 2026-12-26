@@ -1,5 +1,7 @@
 # 02 · Agent xác minh và giải thích
 
+[Xử lý P0 theo từng vế và từng sự kiện](scope-p0.md) · [Đọc 648 lượt thực nghiệm](../../../../eval/agents/vn_scope/replay.md)
+
 **SITE-VI-3** · [Chọn câu Q19–42](site-questions.md)
 
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)

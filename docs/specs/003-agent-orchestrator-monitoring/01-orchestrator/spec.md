@@ -1,5 +1,7 @@
 # 01 · Điều phối từ yêu cầu tới lời khuyên
 
+[Phiên xác nhận VN-SCOPE-1](../../../../eval/agents/vn_scope/session.py) · [Thứ tự xử lý, timeout và rút lời](../02-agent-rules-risk/scope-p0.md) · [Thiết kế lưu bền](../06-monitoring/vinuni-infra.md)
+
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
 
 [Phạm vi 003](../spec.md) · [Thiết kế 08](../../v4.1/agents/ENG02_08_Agent_and_Orchestrator_v4.1.docx) · [Giao dịch và TTL của 002](../../002-hax-postgresql-handover/HANDOVER.md)

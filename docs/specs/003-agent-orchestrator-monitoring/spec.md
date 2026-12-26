@@ -1,5 +1,7 @@
 # Feature Specification: Trợ lý xác minh website, điều phối và giám sát
 
+**VN-SCOPE-1 · thử nghiệm ngoại tuyến, HOLD phát hành** · [Luật P0](02-agent-rules-risk/scope-p0.md) · [72 cặp mới so với REVIEW](../../../eval/agents/vn_scope/README.md) · [Đối chiếu VinUni Phase1 và Phase2](06-monitoring/vinuni-infra.md)
+
 **Feature Branch** `docs/agent-orchestrator-monitoring` · **Created** 2026-12-24 · **Status** Dự thảo 003 để duyệt trước triển khai.
 
 **Input** Hoàn thiện phần sau đánh giá ML của ENG02. Người dùng cần biết căn cứ nào đến từ trang, điều gì do mình khai và bước nào nên làm tiếp. Quản trị viên cần giải thích được từng quyết định, kể cả khi hệ thống chưa trả được điểm.

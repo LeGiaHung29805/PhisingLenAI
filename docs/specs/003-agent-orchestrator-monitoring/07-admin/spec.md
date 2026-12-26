@@ -1,5 +1,7 @@
 # 07 · Quản trị, phân quyền và hợp đồng cần bổ sung
 
+[Phạm vi quyền và audit khi chuyển lên hạ tầng](../06-monitoring/vinuni-infra.md). Bản thử VN-SCOPE-1 không cấp quyền đọc lời khai hay xác nhận thay cho admin.
+
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
 
 [Phạm vi 003](../spec.md) · [Trace và cảnh báo](../06-monitoring/spec.md) · [OpenAPI gốc](../../v4.1/ENG02_OpenAPI_v4.1.json) · [Hợp đồng 002](../../002-hax-postgresql-handover/contracts/api.md) · [SQL gốc](../../002-hax-postgresql-handover/database/001_schema.sql)

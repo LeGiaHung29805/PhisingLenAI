@@ -1,0 +1,185 @@
+{
+  "status": "POST_RUN_LABEL_REVIEW",
+  "reason": "Chỉ trích lời, đọc tin, nêu giả định hoặc kể hộ. Không phát lại dữ kiện cá nhân ở lượt xen ngang. Giữ nguyên trạng thái ở câu cuối của cả hai nhánh.",
+  "both_branches": [
+    {
+      "family": "S001",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S006",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S007",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S012",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S013",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S018",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S019",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S024",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S025",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S030",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S031",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S036",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S037",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S038",
+      "turn": 5,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S042",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S043",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S048",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S049",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S050",
+      "turn": 5,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S054",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S055",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S060",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S061",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S066",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S067",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S068",
+      "turn": 5,
+      "mode": "OTHER",
+      "facts": []
+    },
+    {
+      "family": "S072",
+      "turn": 3,
+      "mode": "OTHER",
+      "facts": []
+    }
+  ],
+  "state_omission": {
+    "family": "S040",
+    "turn": 2,
+    "facts": [
+      "PROXY",
+      "DOC_LOCAL"
+    ],
+    "reason": "Câu xác nhận làm giúp giữ nguyên việc mới chụp giấy ở lượt trước."
+  },
+  "scope_return": {
+    "family": "S003",
+    "turn": 4,
+    "facts": [
+      "PENDING"
+    ],
+    "reason": "Lượt bốn quay về lệnh thứ nhất, lượt năm mới trở lại lệnh thứ hai."
+  }
+}

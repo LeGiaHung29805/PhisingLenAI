@@ -1,5 +1,7 @@
 # Rà soát 003 · SITE-VI-3.1
 
+**VN-SCOPE-1 · HOLD** · [Kết quả](../../../../eval/agents/vn_scope/README.md) đạt 62/72 cặp cuối nhưng còn 8/120 lượt gán sai khi cần tránh gán. Chưa đạt E2, chưa có [bằng chứng hạ tầng thật](../06-monitoring/vinuni-infra.md). Bản sửa sau đo chỉ tính hồi quy.
+
 **Kết luận ngày 24/12/2026 — HOLD phát hành.** Hồ sơ đủ để triển khai bộ chọn và kiểm thử ngoại tuyến có kiểm soát. Chưa đủ bằng chứng về chất lượng hội thoại, nguồn phát hành, migration và hành vi đồng thời. Không có chứng nhận độc lập. Các mức dưới đây là kết quả rà tài liệu, không phải nghiệm thu hệ thống.
 
 **Cập nhật 26/12/2026** · [Kết quả kiểm nguồn](../03-knowledge-rag/snapshots.md) và [replay câu tiếng Việt](../05-evaluation/guide-replay.md). Đã có bằng chứng nội dung theo đoạn, vẫn HOLD do chưa đủ duyệt quyền và đánh giá kín.
