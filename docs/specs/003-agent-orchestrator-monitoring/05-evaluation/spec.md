@@ -1,5 +1,7 @@
 # 05 · Giao thức đánh giá Agent, RAG và LLM
 
+[Đánh giá 96 cặp](../../../../eval/agents/vn_scope2/README.md) · [Giao thức VN-SCOPE-2](../../../../eval/agents/vn_scope2/protocol.md) · [Xuất phiếu chấm tách nhãn](../../../../eval/agents/vn_scope2/annotations.py)
+
 [Kết quả VN-SCOPE-1 so với REVIEW](../../../../eval/agents/vn_scope/README.md) · [Giao thức khóa](../../../../eval/agents/vn_scope/protocol.md) · [Đối chiếu từng lượt](../../../../eval/agents/vn_scope/replay.md)
 
 **SITE-VI-3** · [Đánh giá tiếng Việt](site-eval.md)

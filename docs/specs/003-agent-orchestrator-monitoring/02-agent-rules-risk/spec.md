@@ -1,5 +1,7 @@
 # 02 · Agent xác minh và giải thích
 
+[VN-SCOPE-2 đã khóa](../../../../eval/agents/vn_scope2/agent.py) · [Đánh giá 96 cặp](../../../../eval/agents/vn_scope2/README.md) · [Sửa sau đo, chỉ hồi quy](../../../../eval/agents/vn_scope2/next_candidate.py)
+
 [Xử lý P0 theo từng vế và từng sự kiện](scope-p0.md) · [Đọc 648 lượt thực nghiệm](../../../../eval/agents/vn_scope/replay.md)
 
 **SITE-VI-3** · [Chọn câu Q19–42](site-questions.md)

@@ -1,5 +1,7 @@
 # 07 · Quản trị, phân quyền và hợp đồng cần bổ sung
 
+Đã kiểm tra từ chối vai trò AUDITOR khi không sở hữu phiên trên API thử. [P0 và hạ tầng sau đối chiếu VinUni](../06-monitoring/p0-vinuni.md)
+
 [Phạm vi quyền và audit khi chuyển lên hạ tầng](../06-monitoring/vinuni-infra.md). Bản thử VN-SCOPE-1 không cấp quyền đọc lời khai hay xác nhận thay cho admin.
 
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)

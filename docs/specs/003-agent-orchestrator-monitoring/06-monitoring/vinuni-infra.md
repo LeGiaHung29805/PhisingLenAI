@@ -1,5 +1,7 @@
 # Từ tài liệu VinUni đến kế hoạch hạ tầng ENG02
 
+Bản đối chiếu ban đầu theo VN-SCOPE-1. Đọc [bản cập nhật sau VN-SCOPE-2 và thử PostgreSQL](p0-vinuni.md) trước khi dùng các nhận định về phần còn thiếu.
+
 [Chỉ mục nguồn PDF, trang, SHA-256](vinuni-pdf-index.json) · [Thử tải nhỏ](../../../../eval/agents/vn_scope/infra_smoke.py) · [Kết quả hội thoại](../../../../eval/agents/vn_scope/README.md) · [Trace và giám sát](spec.md)
 
 ## Phạm vi đối chiếu

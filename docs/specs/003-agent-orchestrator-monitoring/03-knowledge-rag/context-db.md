@@ -1,5 +1,7 @@
 # Ngữ cảnh người dùng trong PostgreSQL
 
+[Phạm vi thử PostgreSQL sau VN-SCOPE-2](../06-monitoring/p0-vinuni.md) chỉ thực hiện một phần hợp đồng dưới đây ở nhánh backend riêng.
+
 [Kho nghiệp vụ](stores.md) · [Đường nạp ngữ cảnh](context-retrieval.md) · [Question Bank](../02-agent-rules-risk/question-bank.md) · [SQL nền](../../002-hax-postgresql-handover/database/001_schema.sql)
 
 ## 1. Điều gì được lưu

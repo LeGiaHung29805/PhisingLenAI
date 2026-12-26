@@ -1,0 +1,12 @@
+{
+  "clean_runs": 180,
+  "total_runs": 180,
+  "variants_per_family": 36,
+  "passed": {
+    "I01": 36,
+    "I06": 36,
+    "I07": 36,
+    "I09": 36,
+    "I10": 36
+  }
+}

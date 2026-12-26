@@ -1,5 +1,7 @@
 # 03 · RAG và vòng đời tri thức
 
+[Kho VN-SCOPE-2](scope2.json) có 96 cụm nhận diện bổ sung cho 48 mã. [Đánh giá 96 cặp](../../../../eval/agents/vn_scope2/README.md) · [P0 và hạ tầng sau đối chiếu VinUni](../06-monitoring/p0-vinuni.md)
+
 [VN-SCOPE-1 · hợp đồng P0 và cách mở rộng](../02-agent-rules-risk/scope-p0.md) · [Từ vựng và chuyển trạng thái](scope-policy.json) · [Kết quả](../../../../eval/agents/vn_scope/README.md)
 
 **SITE-VI-3** · [Thẻ tri thức theo nhóm](site-catalog.md)

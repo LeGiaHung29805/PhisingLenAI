@@ -1,5 +1,7 @@
 # 01 · Điều phối từ yêu cầu tới lời khuyên
 
+Đã thử xác nhận qua HTTP, khóa theo revision và chống ghi trùng trên nhánh riêng. [P0 và hạ tầng sau đối chiếu VinUni](../06-monitoring/p0-vinuni.md)
+
 [Phiên xác nhận VN-SCOPE-1](../../../../eval/agents/vn_scope/session.py) · [Thứ tự xử lý, timeout và rút lời](../02-agent-rules-risk/scope-p0.md) · [Thiết kế lưu bền](../06-monitoring/vinuni-infra.md)
 
 [Kế hoạch và vị trí code](plan.md) · [Công việc và kiểm thử](tasks.md) · [Ca vào và kết quả mong đợi](cases.json)
