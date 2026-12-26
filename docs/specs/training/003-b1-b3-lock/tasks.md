@@ -526,7 +526,7 @@
 - [x] F7801 Kiểm replay ROOT, pool, cô lập và ngưỡng.
 - [x] F7802 Train ba cấu hình, đo độ nhạy và lỗi ngoài fold.
 - [x] F7803 Lưu bằng chứng, kiểm thử và hai nhật ký.
-- [ ] F7901 Đăng ký và đo giá trị từng nhóm feature theo lát cắt.
+- [x] F7901 Đăng ký và đo giá trị từng nhóm feature theo lát cắt.
 - [ ] F8001 Kiểm chuyển nguồn và báo giới hạn độ phủ.
 - [ ] F8101 Rà điều kiện và nguồn độc lập mới trước khi chấm một lần.
 
@@ -534,6 +534,8 @@
 
 ## SC-079
 
-- [ ] F7902 Tái lập ROOT và xác minh cách ly, trọng số, ngưỡng.
-- [ ] F7903 Train đối chứng bỏ từng nhóm đặc trưng, đo thay đổi lỗi theo cặp.
-- [ ] F7904 Báo cáo giới hạn, lưu bằng chứng, kiểm thử và hai nhật ký.
+- [x] F7902 Tái lập ROOT và xác minh cách ly, trọng số, ngưỡng.
+- [x] F7903 Train đối chứng bỏ từng nhóm đặc trưng, đo thay đổi lỗi theo cặp.
+- [x] F7904 Báo cáo giới hạn, lưu bằng chứng, kiểm thử và hai nhật ký.
+
+[079 · Báo cáo](../../../../reports/kaggle-079.md) · [CSV](../../../../reports/kaggle-079/summary.csv) · [Bàn giao](../../../next_turn/2026-12-26-079-https-root.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-079-https-root.md). Kaggle 155209346 v1 COMPLETE. 292 kiểm thử đạt. Bốn phương án giảm FP HTTPS gốc nhất quán nhưng giảm Recall. Giữ ROOT. Chưa đạt G2.
