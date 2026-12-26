@@ -77,3 +77,8 @@ Chỉ liên kết [E02] với vùng đã che của đúng snapshot. Sau sửa R0
 ## SITE-VI-3.1 · [Câu hỏi và ACT](adaptive.md)
 
 Áp dụng RB5 sau kiểm cờ, không dùng điểm rủi ro để chọn cách hỏi. Đọc bảng hiệu lực 3.1 trước khi triển khai bộ chọn.
+
+
+## VN-GUIDE-1 · Gán đúng lời bổ sung
+
+[Kho thẻ](../03-knowledge-rag/grounded-guides.md) · Khi gõ không dấu, khong nho có thể là không nhớ hoặc không nhờ. Chặn suy diễn khi chưa phân giải. Tách đính chính khỏi SET mới, giữ khóa không bị sửa và không hỏi lại phần đã biết.

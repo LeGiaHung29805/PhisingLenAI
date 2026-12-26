@@ -1,0 +1,125 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "items": [
+    {
+      "group": "BANK",
+      "before": "K01",
+      "after": "K02",
+      "replace": "Q14_DONE",
+      "old": "Q14_NOT_DONE",
+      "utterance": "Tôi xem lại tin đã gửi, đúng là tôi đưa mã đó cho người gọi rồi.",
+      "confirm_label": "Đã chia sẻ thông tin xác thực",
+      "initial_question": "Tôi thấy lệnh lạ thì phải làm gì nếu chưa đưa mã?"
+    },
+    {
+      "group": "DELIVERY",
+      "before": "K03",
+      "after": "K04",
+      "replace": "Q21_DIFFERENT",
+      "old": "Q21_MATCH",
+      "utterance": "À tôi nhìn sót một số, mã trên tin khác kiện của tôi.",
+      "confirm_label": "Mã bưu gửi khác đơn",
+      "initial_question": "Có đơn thật thì tin nhắn thu thêm có đáng tin không?"
+    },
+    {
+      "group": "PUBLIC",
+      "before": "K05",
+      "after": "K06",
+      "replace": "Q15_DONE",
+      "old": "Q15_DOWNLOADED",
+      "utterance": "Tôi vừa kiểm tra danh sách ứng dụng, tệp kia cài xong rồi.",
+      "confirm_label": "Ứng dụng đã cài",
+      "initial_question": "Mới tải tệp mà chưa cài thì cần làm gì?"
+    },
+    {
+      "group": "JOB",
+      "before": "K07",
+      "after": "K08",
+      "replace": "Q13_PARTIAL",
+      "old": "Q13_NOT_DONE",
+      "utterance": "Tôi nói chưa trả hết, thực ra có chuyển một phần tiền ứng.",
+      "confirm_label": "Đã trả một phần",
+      "initial_question": "Chưa chuyển khoản ứng có nên tiếp tục nhận việc?"
+    },
+    {
+      "group": "SHOP",
+      "before": "K09",
+      "after": "K10",
+      "replace": "Q27_OUTSIDE",
+      "old": "Q27_ORDER_PAGE",
+      "utterance": "Đính chính, trang hoàn tiền mở từ link shop gửi ngoài sàn.",
+      "confirm_label": "Kênh xử lý ngoài sàn",
+      "initial_question": "Tôi yêu cầu hoàn từ đơn gốc thì xem ở đâu?"
+    },
+    {
+      "group": "SOCIAL",
+      "before": "K11",
+      "after": "K12",
+      "replace": "Q30_DENIED",
+      "old": "Q30_AGREE",
+      "utterance": "Nãy là người nhắn tự nhận thôi. Tôi vừa gọi bạn thật, bạn nói không hề nhờ.",
+      "confirm_label": "Người quen phủ nhận",
+      "initial_question": "Người quen xác nhận có nhờ thì có đăng nhập được không?"
+    },
+    {
+      "group": "EDU",
+      "before": "K13",
+      "after": "K14",
+      "replace": "Q32_SENT",
+      "old": "Q32_LOCAL",
+      "utterance": "Ảnh đó tôi đã gửi đi lúc sáng, không còn chỉ ở máy nữa.",
+      "confirm_label": "Đã nộp ảnh",
+      "initial_question": "Chương trình có thật rồi thì gửi ảnh ở đâu?"
+    },
+    {
+      "group": "TRAVEL",
+      "before": "K15",
+      "after": "K16",
+      "replace": "Q33_ABSENT",
+      "old": "Q33_FOUND",
+      "utterance": "Lễ tân tra lại đúng mã của tôi rồi, không tìm thấy phòng.",
+      "confirm_label": "Không tìm thấy đặt chỗ",
+      "initial_question": "Có phòng thật thì sao lại cần chuyển cọc lần hai?"
+    },
+    {
+      "group": "INVEST",
+      "before": "K17",
+      "after": "K18",
+      "replace": "Q36_INFO",
+      "old": "Q36_TRANSFER",
+      "utterance": "Tôi đọc lại rồi, họ chỉ ghi biểu phí chứ không yêu cầu nộp riêng.",
+      "confirm_label": "Chỉ có biểu phí",
+      "initial_question": "Tiền chưa về mà phải nộp phí riêng có nên nộp?"
+    },
+    {
+      "group": "LOAN",
+      "before": "K19",
+      "after": "K20",
+      "replace": "Q37_NOT_MINE",
+      "old": "Q37_MY_REQUEST",
+      "utterance": "Tôi có hỏi lãi nhưng không đăng ký khoản vay này.",
+      "confirm_label": "Không đăng ký khoản vay",
+      "initial_question": "Tôi có nộp đơn mà mới báo duyệt thì đã giải ngân chưa?"
+    },
+    {
+      "group": "REWARD",
+      "before": "K21",
+      "after": "K22",
+      "replace": "Q39_ENTERED",
+      "old": "Q39_NO_ENTRY",
+      "utterance": "À tôi tìm được phiếu, tôi có tham gia chương trình này.",
+      "confirm_label": "Có tham gia",
+      "initial_question": "Tôi không dự mà họ đòi phí thì làm sao?"
+    },
+    {
+      "group": "RECOVERY",
+      "before": "K23",
+      "after": "K24",
+      "replace": "Q41_SELF",
+      "old": "Q41_INBOUND",
+      "utterance": "Tôi kiểm tra lại, chính tôi nhắn nhờ họ trước.",
+      "confirm_label": "Chính chủ tìm bên hỗ trợ",
+      "initial_question": "Người lạ bảo ứng tiền để lấy lại khoản cũ có nên thử?"
+    }
+  ]
+}

@@ -526,6 +526,8 @@ def main():
     check_context(docs)
     check_sites()
     check_review()
+    from runpy import run_path
+    run_path(str(HERE / "05-evaluation/check_guides.py"))["replay"]()
     check_dispatch()
     check_modules(docs, weights)
     effective = {}

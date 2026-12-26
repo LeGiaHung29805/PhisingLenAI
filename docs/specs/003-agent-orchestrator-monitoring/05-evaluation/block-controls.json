@@ -1,0 +1,371 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "batch": "VN-20261226",
+  "review": "SINGLE_REVIEW",
+  "items": [
+    {
+      "source": "VN001",
+      "index": 61,
+      "sha256": "03c39edea703c8337f59da35b67761412e7b02afa4395cd03ea19ec1b68c81ee",
+      "role": "INDEX",
+      "topic": "Tra cứu văn bản"
+    },
+    {
+      "source": "VN002",
+      "index": 44,
+      "sha256": "b234b8366a148e4b8c3ecb1d4a96bf111b7322566eb15a48e569f07684847765",
+      "role": "INDEX",
+      "topic": "Tìm theo lĩnh vực văn bản"
+    },
+    {
+      "source": "VN004",
+      "index": 1,
+      "sha256": "fb73b95db6e98bd2f64782db5a514c873643c0c0c9f859142bd2670bbc627f56",
+      "role": "MENU",
+      "topic": "Giới thiệu tổ chức"
+    },
+    {
+      "source": "VN007",
+      "index": 2,
+      "sha256": "2bfb1f73e5ff8dbfc6ce7fec37fd64eadfdef50a5d52005dd5d2b235b2f8f013",
+      "role": "MENU",
+      "topic": "Chức năng và tổ chức"
+    },
+    {
+      "source": "VN011",
+      "index": 27,
+      "sha256": "d3ba5ed266e86210fafff51424d89a35bf2e79cfc2475ae3d47069773c67e32b",
+      "role": "WARNING",
+      "topic": "Phần mềm VssID giả"
+    },
+    {
+      "source": "VN012",
+      "index": 7,
+      "sha256": "1b2b88a6df14addd354f33da92220deddba871ee18e0533af8331fab4147c9b7",
+      "role": "NOTICE",
+      "topic": "Lệ phí xét tuyển trực tuyến"
+    },
+    {
+      "source": "VN013",
+      "index": 2,
+      "sha256": "7d171c63b67dab34d7e0aa4d8830a02a25278802b9b73151af1ce0622923196d",
+      "role": "INDEX",
+      "topic": "Đăng ký doanh nghiệp"
+    },
+    {
+      "source": "VN015",
+      "index": 4,
+      "sha256": "006ad71cb5941830443f16865deb6e10184809ae033d94521f1ea2680128944e",
+      "role": "MENU",
+      "topic": "Bảo vệ người tiêu dùng"
+    },
+    {
+      "source": "VN017",
+      "index": 2,
+      "sha256": "7a5882a136a4a1d11d2ee1571824baab87d32a1f3291c1a0b74a5a63649a63ce",
+      "role": "MENU",
+      "topic": "Gia hạn tên miền"
+    },
+    {
+      "source": "VN019",
+      "index": 3,
+      "sha256": "fc2dae8362569e975296cca3de9149a486e318e13f566c75aeb1609db57d0403",
+      "role": "HEADLINE",
+      "topic": "Tổng hợp sự kiện địa phương"
+    },
+    {
+      "source": "VN022",
+      "index": 2,
+      "sha256": "56fcafdd235519e75697ff2fd4b0c10c2b17f210d0d5851015b7fd7e6f9cb4d9",
+      "role": "SERVICE",
+      "topic": "Thanh toán QR"
+    },
+    {
+      "source": "VN024",
+      "index": 0,
+      "sha256": "792937d012c5683693f993771045ddf75e3e3fb1d110bcdc8d0ed5f9d4ab48a1",
+      "role": "MENU",
+      "topic": "Tuyển dụng và thông tin ngân hàng"
+    },
+    {
+      "source": "VN026",
+      "index": 6,
+      "sha256": "40e059685851a0fc054a4163635c8ea14da1274afb00eb505230ceb4eff3ee64",
+      "role": "MENU",
+      "topic": "Thông tin lãi suất"
+    },
+    {
+      "source": "VN027",
+      "index": 1,
+      "sha256": "d550d7dc5f1a0e254c6bda587faf28ae19e7835f28e70600c5db09990adfc8ff",
+      "role": "MENU",
+      "topic": "Kênh khách hàng cá nhân"
+    },
+    {
+      "source": "VN028",
+      "index": 28,
+      "sha256": "72c8e6e8736adba0f64038463c9a6305fa448c2ab4c3f11d2b550e66ed7df756",
+      "role": "SERVICE",
+      "topic": "Sản phẩm hối đoái"
+    },
+    {
+      "source": "VN029",
+      "index": 13,
+      "sha256": "a0e76d0900e032e4675004067fc5ac7ddbae5c09a26688491c2b48e7977c4c96",
+      "role": "SERVICE",
+      "topic": "Mở tài khoản trực tuyến"
+    },
+    {
+      "source": "VN031",
+      "index": 4,
+      "sha256": "8529ba732951e2b4c31261f2f985adec7fd8b93897d1878d47451c0b83c0666d",
+      "role": "SERVICE",
+      "topic": "Lời mời quét QR tải ứng dụng"
+    },
+    {
+      "source": "VN033",
+      "index": 2,
+      "sha256": "29de00a665cf566aca9736cd105c1192c984284b91b6fb80d6b9525b29b5378c",
+      "role": "MENU",
+      "topic": "Nhóm khách hàng và tuyển dụng"
+    },
+    {
+      "source": "VN034",
+      "index": 4,
+      "sha256": "68fd194bc79847fe265ec0a3dcf8da82f828f41eca70a473cc56fe8aa5d1a45d",
+      "role": "SERVICE",
+      "topic": "Giới thiệu dịch vụ tài chính"
+    },
+    {
+      "source": "VN035",
+      "index": 3,
+      "sha256": "1638c836f650b1d6dd48d3edf381c38d57bbf37f2b52e71705a728e24c8aef31",
+      "role": "SERVICE",
+      "topic": "Giải pháp thanh toán"
+    },
+    {
+      "source": "VN036",
+      "index": 1,
+      "sha256": "ba01545ba70dfedd36b5fc8bba1a1a05ffbe6307eb0b0ce68118ac78e76028b4",
+      "role": "MENU",
+      "topic": "Tin khuyến mại"
+    },
+    {
+      "source": "VN037",
+      "index": 1,
+      "sha256": "87be20514fb5f091692e86dd2a4e9d710679797665c524de2f55ab224f58aea9",
+      "role": "MENU",
+      "topic": "Dịch vụ nhà đầu tư cá nhân"
+    },
+    {
+      "source": "VN040",
+      "index": 10,
+      "sha256": "3f14249f91bba07f32784e5d5138ec42625cdd1950719e00ff725eadd229444d",
+      "role": "MENU",
+      "topic": "Thanh toán và khiếu nại"
+    },
+    {
+      "source": "VN042",
+      "index": 2,
+      "sha256": "596f0066f6391dcad98b3e58df8ff15b8aa838f76745d9977ffd944055b54f4e",
+      "role": "INDEX",
+      "topic": "Tên trường"
+    },
+    {
+      "source": "VN043",
+      "index": 5,
+      "sha256": "7d2adea268cba911ed2c7c5a6fa10c8aec01a575a6464de8c7a7504f532323da",
+      "role": "INDEX",
+      "topic": "Lịch sử trường"
+    },
+    {
+      "source": "VN046",
+      "index": 2,
+      "sha256": "c1916c77ad828630e01e874a4fa9ceefa41de3c644601c1fa4f30b8e2a16c20f",
+      "role": "MENU",
+      "topic": "Phân nhóm sinh viên"
+    },
+    {
+      "source": "VN047",
+      "index": 3,
+      "sha256": "6b10c418a177fe1ec71fcf0b116b5e167695bc94741bc9c039061419385bd567",
+      "role": "MENU",
+      "topic": "Thu hộ và logistics"
+    },
+    {
+      "source": "VN048",
+      "index": 27,
+      "sha256": "ef68957cd69baa7c8208fddb6c963c87d3b176a0b775dc2f92ab8eb4d1416b36",
+      "role": "SERVICE",
+      "topic": "Hỏi đáp tra cứu trạng thái đơn"
+    },
+    {
+      "source": "VN049",
+      "index": 5,
+      "sha256": "aefa5b1a3e03c17a85d6a4491acec3307976414c7934c27fce288501242b3bdc",
+      "role": "SERVICE",
+      "topic": "Giải pháp vận chuyển"
+    },
+    {
+      "source": "VN050",
+      "index": 19,
+      "sha256": "dc023073d77ac95c0c80af596506ee91a289ee630e810134287f075516c48cd7",
+      "role": "MENU",
+      "topic": "Mua thêm hành lý"
+    },
+    {
+      "source": "VN051",
+      "index": 5,
+      "sha256": "d97f02cacba028cfb30d0d4884d72740db65420c513ffc572a940d0ea61386f8",
+      "role": "WARNING",
+      "topic": "Địa chỉ gần giống trang bán vé"
+    },
+    {
+      "source": "VN053",
+      "index": 5,
+      "sha256": "8cbc0515a5850fa0a5707de7b9c0e3f914efe0415790e10cc47d6f0f3fa4359c",
+      "role": "NOTICE",
+      "topic": "Điều kiện đổi trả vé"
+    },
+    {
+      "source": "VN054",
+      "index": 7,
+      "sha256": "30058634c4192e036a779b462fd594c8e46f4a8a7c99fce3c93b9eb7df5bbf3e",
+      "role": "MENU",
+      "topic": "Tin và khuyến mại tour"
+    },
+    {
+      "source": "VN056",
+      "index": 15,
+      "sha256": "7449bbdb79a53067deb4230175da2df4a89f35f0e5a4b36c44917124493a91b4",
+      "role": "WARNING",
+      "topic": "Văn bản điện lực giả"
+    },
+    {
+      "source": "VN063",
+      "index": 43,
+      "sha256": "935b2d0e2ed5b5e7d9f3676b8df8ca0ddcf155f6c91d5c0d2b2485d07c0486dd",
+      "role": "PRODUCT",
+      "topic": "Tên máy tính bán lẻ"
+    },
+    {
+      "source": "VN065",
+      "index": 1,
+      "sha256": "1bfe25d5ef8e755a6960d0fa0881499e3cf1348fdc03f86eb6def53564e48b6d",
+      "role": "SERVICE",
+      "topic": "Giới thiệu tìm việc"
+    },
+    {
+      "source": "VN067",
+      "index": 16,
+      "sha256": "bf46b3cd5bc45cd4a370c6915db63eff9fb0d6f43e8f52cafaee16010c5b64f5",
+      "role": "PRODUCT",
+      "topic": "Nội dung quảng bá sàn"
+    },
+    {
+      "source": "VN068",
+      "index": 11,
+      "sha256": "e2e4451d70dbfa14a9b223b0fdd7dc3c85bdfef5712703e45770df76d3ea8ddd",
+      "role": "SERVICE",
+      "topic": "Quảng bá ứng dụng xen nội dung tiếng Anh"
+    },
+    {
+      "source": "VN070",
+      "index": 3,
+      "sha256": "c76a83e52e51c9d0abc1be0ae36e8bbcce58108a79471e1c4576af40f3f9dc92",
+      "role": "MENU",
+      "topic": "Danh mục tin chính trị"
+    },
+    {
+      "source": "VN071",
+      "index": 5,
+      "sha256": "3de75f0a5e9661510eb9cd7ad27fe3f687f16d29f0c8948d890cb3e21db1da0f",
+      "role": "INDEX",
+      "topic": "Tên cổng thông tin"
+    },
+    {
+      "source": "VN072",
+      "index": 4,
+      "sha256": "72ebe9c987fb5b8f352b7d396c567b96c0584e383ac3b27b78574d04858af1a1",
+      "role": "HEADLINE",
+      "topic": "Tiêu đề tin hạ tầng"
+    },
+    {
+      "source": "VN073",
+      "index": 51,
+      "sha256": "c1bce3a0df75e0147a1a4c9a8fee01bcd2b597b170c40d8a7fc02da420de2f6d",
+      "role": "HEADLINE",
+      "topic": "Tường thuật thể thao"
+    },
+    {
+      "source": "VN074",
+      "index": 3,
+      "sha256": "7ba45565402ba876c12bbf84b10b8fa76906668f4de62bee32bd63ad138d2896",
+      "role": "MENU",
+      "topic": "Chuyên mục thời sự"
+    },
+    {
+      "source": "VN075",
+      "index": 1,
+      "sha256": "057a898e63e18bb6c899749b331eb7fecf4681c5812dbeb212a3020b4a5a4d4e",
+      "role": "MENU",
+      "topic": "Danh mục tin tức"
+    },
+    {
+      "source": "VN076",
+      "index": 10,
+      "sha256": "7fcaeedd16d259cc6693cebf513d53a1dd616b014d8f4d8035bb7808aa6ca29d",
+      "role": "MENU",
+      "topic": "Chuyên mục tin thế giới"
+    },
+    {
+      "source": "VN077",
+      "index": 12,
+      "sha256": "ccc6ac0bbc18cbec451d5e7c2917165f83b9910ef957bf3bf906981747f60cd4",
+      "role": "HEADLINE",
+      "topic": "Tiêu đề tin thanh tra"
+    },
+    {
+      "source": "EX007",
+      "index": 92,
+      "sha256": "242ebaca98b5051d9a40a1a236f26589fb32b8d8d04dce507f74344f47c3f2df",
+      "role": "WARNING",
+      "topic": "Khuyến nghị trước khi vay"
+    },
+    {
+      "source": "EX008",
+      "index": 77,
+      "sha256": "e2d824b3280577186b85506ee82feaa59798055564f55edd8f2ef757d4e38442",
+      "role": "WARNING",
+      "topic": "Văn bản giả về dự án xử lý đơn"
+    },
+    {
+      "source": "EX012",
+      "index": 10,
+      "sha256": "f1690f8c6ef1219b59fb5c4fbbbf40ec48305eeedb296051a9e27ecb7cac60b1",
+      "role": "WARNING",
+      "topic": "Mua bán tiền ảo"
+    },
+    {
+      "source": "EX016",
+      "index": 20,
+      "sha256": "d05667bf7946dac2cc956f3568f8185fe2ede6cf9444e051e8abc7cecb436cc6",
+      "role": "MENU",
+      "topic": "Thông tin đối ngoại"
+    },
+    {
+      "source": "EX017",
+      "index": 10,
+      "sha256": "966ae93d70a78ae110fcedf26ebbb797c41f1db820d4303ac4d5c72804ff3569",
+      "role": "PRODUCT",
+      "topic": "Danh sách nơi lưu trú"
+    },
+    {
+      "source": "EX019",
+      "index": 12,
+      "sha256": "ac97b0c5d19582a4417c811106571df0e3a60b5f33b99367f302380ee3ef2aca",
+      "role": "WARNING",
+      "topic": "Quảng cáo vay nhanh"
+    }
+  ]
+}

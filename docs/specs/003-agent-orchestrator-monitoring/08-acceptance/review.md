@@ -2,6 +2,8 @@
 
 **Kết luận ngày 24/12/2026 — HOLD phát hành.** Hồ sơ đủ để triển khai bộ chọn và kiểm thử ngoại tuyến có kiểm soát. Chưa đủ bằng chứng về chất lượng hội thoại, nguồn phát hành, migration và hành vi đồng thời. Không có chứng nhận độc lập. Các mức dưới đây là kết quả rà tài liệu, không phải nghiệm thu hệ thống.
 
+**Cập nhật 26/12/2026** · [Kết quả kiểm nguồn](../03-knowledge-rag/snapshots.md) và [replay câu tiếng Việt](../05-evaluation/guide-replay.md). Đã có bằng chứng nội dung theo đoạn, vẫn HOLD do chưa đủ duyệt quyền và đánh giá kín.
+
 ## Đọc lần lượt
 
 1. [Nguồn Việt Nam](../03-knowledge-rag/vn-reference.md) và [ca đối chứng](../05-evaluation/website-controls.md). Tách 77 hostname khỏi số website thực đã xác nhận.

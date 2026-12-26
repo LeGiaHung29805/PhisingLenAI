@@ -95,3 +95,8 @@ Từng biên bản ghi `case_id, run_id, version_set, input_ref, expected, actua
 ## SITE-VI-3.1 · [Kết luận rà soát](review.md)
 
 RV01–RV10 bổ sung cho SV01–SV07. Chặn khi vi phạm bất biến, giữ HOLD khi thiếu bằng chứng. Không tính liên kết mở được hoặc test schema là trang đã gán nhãn.
+
+
+## VN-GUIDE-1 · Bằng chứng nguồn
+
+[Kho thẻ](../03-knowledge-rag/grounded-guides.md) · Kiểm đủ 89 hash và 45 locator với lô cục bộ. Thử thay byte, rút nguồn, sai event_ref, pending và rút một head. Đòi bằng chứng truy nguyên và quyền từng thẻ trước phát hành.

@@ -104,3 +104,8 @@ Phân biệt phát hiện, chặn trước gửi, loại sau gửi và vi phạm
 ## SITE-VI-3.1 · [Mẫu phụ](support.md)
 
 Áp dụng thứ tự ghép 3.1 trước khi kiểm L1. Bảo toàn chỉ dẫn khẩn, trạng thái đã làm và đính chính. Không gọi LLM khi thiếu phương án hoặc chỉ đổi giọng.
+
+
+## VN-GUIDE-1 · Giữ đúng giai đoạn
+
+[Kho thẻ](../03-knowledge-rag/grounded-guides.md) · Đối chiếu ack, step và LIMIT với cùng hai head và dấu chờ trước khi trả. Nguồn chỉ áp dụng cho context_note. Không gửi model để phân loại hoặc điền khoảng trống.

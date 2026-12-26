@@ -2,6 +2,8 @@
 
 [77 địa chỉ](../03-knowledge-rag/vn-reference.md) · [Cặp đối chứng](control-pairs.json) · [Đánh giá tiếng Việt](site-eval.md)
 
+[Lô chụp mới](../03-knowledge-rag/snapshots.md) có 89 HTML, 23 trang được chọn đoạn để biên soạn. Chưa có trang đối chứng được hai người gán nhãn độc lập.
+
 ## Phân biệt ba đơn vị
 
 - **Địa chỉ nguồn** là nơi tìm căn cứ hoặc chọn mẫu. Có 77 hostname, chưa phải 77 trang được chứng nhận an toàn. Kiểm tra tĩnh duyệt từng hàng và định danh nhóm. Không báo độ chính xác từ số host.

@@ -2,6 +2,8 @@
 
 [Bản dữ liệu](vn-reference.json) · [Thiết kế đối chứng](../05-evaluation/website-controls.md) · [Nguồn theo tình huống](site-sources.md) · [Báo cáo rà soát](../08-acceptance/review.md)
 
+[Kết quả xác minh và thu HTML](snapshots.md) cập nhật tình trạng của từng địa chỉ. Các số bên dưới mô tả danh mục trước khi thu.
+
 Rà ngày 24/12/2026 bằng trang công khai hoặc kết quả trên chính miền xuất bản. Có 77 hostname trong 71 nhóm nguồn sơ bộ, gồm 60 cổng, 3 trang dịch vụ và 14 bài chuyên đề. Một số trang chỉ có thông tin từ chỉ mục tìm kiếm. Danh mục là đầu mối cho người duyệt, chưa xác thực độc lập quyền sở hữu và tình trạng hiện tại của từng URL. Chưa thu snapshot gán nhãn. Không đưa vào tập test cuối ML.
 
 ## Thứ tự tra cứu

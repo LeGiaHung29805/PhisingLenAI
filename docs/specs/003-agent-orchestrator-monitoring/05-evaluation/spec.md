@@ -112,3 +112,8 @@ Các mốc sau là đề xuất trước pilot, chưa phải kết quả. Nhóm 
 ## SITE-VI-3.1 · [Bộ đối chứng](website-controls.md)
 
 Đo tách 77 lời kể, 12 cặp và tập ảnh chụp được phép. Không dùng số kiểm cấu trúc để kết luận chất lượng NLP.
+
+
+## VN-GUIDE-1 · Dữ liệu mở rộng
+
+[Kho thẻ](../03-knowledge-rag/grounded-guides.md) · 156 câu và 12 diễn biến sửa là tập phát triển. Xem [kết quả và cách chạy](guide-replay.md). Không tính kiểm thẻ là đánh giá NLP độc lập.
