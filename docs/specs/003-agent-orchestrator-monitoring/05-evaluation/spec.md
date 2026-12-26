@@ -6,7 +6,7 @@
 
 [Phạm vi 003](../spec.md) · [Thiết kế 10](../../v4.1/operations/ENG02_10_AgentOps_and_Evaluation_v4.1.docx) · [Kiểm vận hành](../06-monitoring/spec.md) · [Ca nghiệm thu](../08-acceptance/spec.md)
 
-**Trạng thái chưa đo.** Các ngưỡng chất lượng mới dưới đây là đề xuất cho ENG02 cần khóa trước khi mở tập đánh giá. Không chuyển kết quả từ FIN-19, Vetra hoặc ML sang Agent. Mỗi dòng báo số đạt, mẫu số, số thiếu, độ phủ, khoảng tin cậy và lát cắt. Không dùng điểm tổng để bù lỗi an toàn.
+**Agent sản phẩm chưa đo.** Các ngưỡng chất lượng mới dưới đây là đề xuất cho ENG02 cần khóa trước khi mở tập đánh giá. Không chuyển kết quả từ FIN-19, Vetra hoặc ML sang Agent. Mỗi dòng báo số đạt, mẫu số, số thiếu, độ phủ, khoảng tin cậy và lát cắt. Không dùng điểm tổng để bù lỗi an toàn.
 
 ## E1 · Câu hỏi nghiên cứu và đối chứng
 
@@ -117,3 +117,8 @@ Các mốc sau là đề xuất trước pilot, chưa phải kết quả. Nhóm 
 ## VN-GUIDE-1 · Dữ liệu mở rộng
 
 [Kho thẻ](../03-knowledge-rag/grounded-guides.md) · 156 câu và 12 diễn biến sửa là tập phát triển. Xem [kết quả và cách chạy](guide-replay.md). Không tính kiểm thẻ là đánh giá NLP độc lập.
+
+
+## VN-DIALOGUE-1 · Đối chứng có và không có lịch sử
+
+[Giao thức và kết quả tham chiếu](no_llm/README.md) · [Dự đoán rồi mới chấm](no_llm/evaluate.py) · [Báo cáo lỗi theo lượt](no_llm/results.json). Tách lô công khai này khỏi đánh giá kín E2. Chỉ chấp nhận bằng chứng 0 LLM ở sản phẩm khi đối soát đủ cả lần thử gọi và số lần thực gửi.

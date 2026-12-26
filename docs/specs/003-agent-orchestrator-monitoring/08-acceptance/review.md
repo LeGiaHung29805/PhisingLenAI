@@ -51,3 +51,8 @@
 | RV10 | Câu trước thuộc 3, con trỏ mới 3.1 | Pin bản cũ, từ chối mã lựa chọn chỉ có ở 3.1. Không tính thêm P2 |
 
 Đề xuất chỉ chuyển sang pilot sau khi hoàn thành các điều kiện của E5 và từng mốc 08, có báo cáo độc lập về độ phủ nguồn cùng lỗi còn mở. Khi rollback ngừng phát hành bản mới, giữ bản ghim của phiên cũ, quyền thu hồi và sổ lượt. Không tự nhập nội dung nháp vào production.
+
+
+## Bổ sung VN-DIALOGUE-1 · HOLD
+
+[Thử nghiệm tham chiếu](../05-evaluation/no_llm/README.md) phát hiện gán ảnh sai hồ sơ, nhầm lệnh rút ý thành đổi chủ đề, bỏ sót cấp quyền và gán hành động cho người chỉ đọc tin. Giữ cờ tắt. Để xét lại phải đạt hồi quy theo từng lỗi, có kết quả lô độc lập, nguồn đã duyệt và số lần thử gọi model bằng 0 trên tuyến cục bộ. Không dùng kết quả kiểm cấu trúc thay quyết định an toàn.

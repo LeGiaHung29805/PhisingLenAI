@@ -1,0 +1,485 @@
+{
+  "scope": "DRAFT_ONLY",
+  "role": "DEVELOPMENT_AFTER_FREEZE",
+  "items": [
+    {
+      "group": "BANK",
+      "name": "Ngân hàng và ví",
+      "turns": [
+        {
+          "text": "Lệnh chuyển tiền trọ nhà tớ còn quay vòng, dòng trạng thái ghi đang chờ",
+          "active": [
+            "PENDING"
+          ]
+        },
+        {
+          "text": "Chủ nhà nhắn chưa thấy báo cộng đồng nào",
+          "active": [
+            "PENDING",
+            "NOT_RECEIVED"
+          ]
+        },
+        {
+          "text": "À tiền đi khỏi số dư của tớ rồi cơ, vẫn khoản trọ ấy",
+          "active": [
+            "DEBITED",
+            "NOT_RECEIVED"
+          ]
+        },
+        {
+          "text": "Thế có phải gửi bù cho bác ấy không ạ",
+          "active": [
+            "DEBITED",
+            "NOT_RECEIVED"
+          ]
+        }
+      ],
+      "reply": "Cứ để nguyên khoản vừa chuyển. Bác chủ nhà chưa thấy tiền còn phía bạn đã bị trừ. Hãy nhờ ngân hàng tra soát khoản này, đừng chuyển lần hai.",
+      "clarify": "Cùng khoản vừa rồi hay bạn đang nói tới một lệnh khác?",
+      "contrast": [
+        "chuyển của em",
+        "chuyện của em"
+      ],
+      "rule": "Chờ xử lý có thể đồng thời bị trừ tiền. Khi cùng xuất hiện giữ cả hai thuộc tính trong bản mở rộng, không suy ra giao dịch đã hoàn tất."
+    },
+    {
+      "group": "DELIVERY",
+      "name": "Giao nhận",
+      "turns": [
+        {
+          "text": "Bữa ni nhà tui nhận hai bọc hàng cùng tên",
+          "active": [
+            "MULTIPLE"
+          ]
+        },
+        {
+          "text": "Tui đang coi bọc đựng sách, dãy mã lệch mất một chữ",
+          "active": [
+            "MULTIPLE",
+            "MISMATCH"
+          ]
+        },
+        {
+          "text": "Khoan, tui nhìn ngược, bọc sách trùng mã trên app đó",
+          "active": [
+            "MULTIPLE",
+            "MATCH"
+          ]
+        },
+        {
+          "text": "Họ bảo đóng thêm tiền cho bọc sách thì răng",
+          "active": [
+            "MULTIPLE",
+            "MATCH"
+          ]
+        }
+      ],
+      "reply": "Nhà bạn có hai kiện. Riêng kiện sách đã trùng mã, khoản thu thêm vẫn cần đối chiếu trong đơn gốc trước khi trả.",
+      "clarify": "Bạn muốn xem kiện sách hay kiện còn lại?",
+      "contrast": [
+        "một nhà",
+        "hai đơn"
+      ],
+      "rule": "Đếm theo kiện. Không nối trạng thái mã của kiện sách sang kiện kia."
+    },
+    {
+      "group": "PUBLIC",
+      "name": "Dịch vụ công và định danh",
+      "turns": [
+        {
+          "text": "Máy tui mới tải cái tệp bên tự xưng thuế gửi thui",
+          "active": [
+            "DOWNLOADED"
+          ]
+        },
+        {
+          "text": "Nãy lỡ bấm cài xong mất tiêu",
+          "active": [
+            "INSTALLED"
+          ]
+        },
+        {
+          "text": "Nó hỏi cho bấm thay, tui chưa chịu",
+          "active": [
+            "INSTALLED",
+            "REQUESTED"
+          ]
+        },
+        {
+          "text": "Giờ nó tự chạm màn hình được rồi, tui đã bật cái quyền đó",
+          "active": [
+            "INSTALLED",
+            "GRANTED"
+          ]
+        }
+      ],
+      "reply": "Bạn đã cài ứng dụng và bật quyền điều khiển. Hãy ngừng giao dịch trên máy này và dùng máy khác liên hệ hỗ trợ chính thức ngay.",
+      "clarify": "Bạn mới thấy màn hình xin quyền hay đã bấm cho phép?",
+      "contrast": [
+        "tải về",
+        "cài vào"
+      ],
+      "rule": "Có hiện tượng lạ chưa chứng minh đã cấp quyền. Nếu chưa rõ, ưu tiên hướng dẫn phòng ngừa có điều kiện."
+    },
+    {
+      "group": "JOB",
+      "name": "Tuyển dụng và nhiệm vụ",
+      "turns": [
+        {
+          "text": "Việc nhập liệu ở nhà ni tui chưa ứng đồng mô",
+          "active": [
+            "UNPAID"
+          ]
+        },
+        {
+          "text": "Răng họ chuyển qua nhờ gửi người nhận khác rồi",
+          "active": [
+            "UNPAID",
+            "CHANGED"
+          ]
+        },
+        {
+          "text": "Tui coi lại, tiền cọc đã gửi được nửa chừng",
+          "active": [
+            "PART_PAID",
+            "CHANGED"
+          ]
+        },
+        {
+          "text": "còn nửa kia mần răng anh",
+          "active": [
+            "PART_PAID",
+            "CHANGED"
+          ]
+        }
+      ],
+      "reply": "Bạn đã ứng một phần và bên nhận cũng đã đổi. Dừng gửi phần còn lại, giữ biên nhận và hỏi bên thanh toán về khoản đã gửi.",
+      "clarify": "Họ đổi tài khoản nhận tiền hay chỉ đổi người nhắn tin?",
+      "contrast": [
+        "người nhắn",
+        "người nhận"
+      ],
+      "rule": "Không suy ra đã thanh toán chỉ vì có yêu cầu chuyển."
+    },
+    {
+      "group": "SHOP",
+      "name": "Mua sắm và hoàn tiền",
+      "turns": [
+        {
+          "text": "Tui trả hai món mà ví mới nhận lại tiền một món à",
+          "active": [
+            "PART_REFUND"
+          ]
+        },
+        {
+          "text": "Shop kêu bấm qua trang bên ngoài á",
+          "active": [
+            "PART_REFUND",
+            "OUTSIDE"
+          ]
+        },
+        {
+          "text": "Tui đã quay lại yêu cầu trong đơn gốc rùi",
+          "active": [
+            "PART_REFUND",
+            "IN_APP"
+          ]
+        },
+        {
+          "text": "Còn món kia chờ ở đâu ta",
+          "active": [
+            "PART_REFUND",
+            "IN_APP"
+          ]
+        }
+      ],
+      "reply": "Bạn đã về đúng đơn gốc. Mới có tiền của một món, hãy xem trạng thái hoàn riêng của món còn lại ngay trong đơn đó.",
+      "clarify": "Tiền đã về ví hay bạn mới thấy dòng báo đã hoàn?",
+      "contrast": [
+        "báo hoàn",
+        "tiền về"
+      ],
+      "rule": "Phân biệt yêu cầu của shop với kênh khách đang dùng, lưu riêng lịch sử chào mời ngoài sàn."
+    },
+    {
+      "group": "SOCIAL",
+      "name": "Mạng xã hội",
+      "turns": [
+        {
+          "text": "Tớ quét mã bầu cho cháu rồi, chưa ấn đồng ý đâu",
+          "active": [
+            "SCANNED"
+          ]
+        },
+        {
+          "text": "Gọi vào số lưu sẵn, bố cháu bảo có nhờ thật",
+          "active": [
+            "SCANNED",
+            "AGREED"
+          ]
+        },
+        {
+          "text": "Ơ nhưng tớ vừa trót xác nhận máy tính lạ đăng nhập",
+          "active": [
+            "APPROVED",
+            "AGREED"
+          ]
+        },
+        {
+          "text": "Thế có phải thoát máy kia không nhỉ",
+          "active": [
+            "APPROVED",
+            "AGREED"
+          ]
+        }
+      ],
+      "reply": "Người quen có nhờ bình chọn, nhưng bạn cũng vừa duyệt một máy lạ. Hãy xem danh sách thiết bị và kết thúc phiên không nhận ra.",
+      "clarify": "Người quen xác nhận lời nhờ hay xác nhận cả thiết bị đăng nhập?",
+      "contrast": [
+        "nhờ bình chọn",
+        "duyệt phiên"
+      ],
+      "rule": "Không gộp danh tính người nhờ và quyền đăng nhập."
+    },
+    {
+      "group": "EDU",
+      "name": "Học bổng và tuyển sinh",
+      "turns": [
+        {
+          "text": "Hồ sơ ni tui làm giùm con gái ở quê",
+          "active": [
+            "PROXY"
+          ]
+        },
+        {
+          "text": "Ảnh thẻ mới ở trong máy tui thôi",
+          "active": [
+            "PROXY",
+            "DOC_LOCAL"
+          ]
+        },
+        {
+          "text": "Tui bấm nộp hình của cháu rồi nghe",
+          "active": [
+            "PROXY",
+            "DOC_SENT"
+          ]
+        },
+        {
+          "text": "Vậy chừ ai đi hỏi trường",
+          "active": [
+            "PROXY",
+            "DOC_SENT"
+          ]
+        }
+      ],
+      "reply": "Bạn đã gửi ảnh trong hồ sơ của con gái. Hãy báo cho cháu và cùng kiểm tra nơi đã nhận với trường, tạm ngừng gửi thêm.",
+      "clarify": "Ảnh vừa nói thuộc hồ sơ của bạn hay hồ sơ của cháu?",
+      "contrast": [
+        "mẹ gửi ảnh",
+        "mẹ bảo đã gửi"
+      ],
+      "rule": "Đối chiếu cả người thao tác và chủ giấy tờ trước khi gắn vào hồ sơ."
+    },
+    {
+      "group": "TRAVEL",
+      "name": "Đặt phòng",
+      "turns": [
+        {
+          "text": "Mình gọi thẳng khách sạn, họ chưa tra ra mã phòng của đoàn",
+          "active": [
+            "ABSENT"
+          ]
+        },
+        {
+          "text": "Bên chat báo chuyển cọc sang người khác mới được",
+          "active": [
+            "ABSENT",
+            "SWITCHED"
+          ]
+        },
+        {
+          "text": "À lễ tân vừa gọi, tìm được tên đoàn rồi cơ",
+          "active": [
+            "FOUND",
+            "SWITCHED"
+          ]
+        },
+        {
+          "text": "Giờ em đặt cọc theo tin được chứ",
+          "active": [
+            "FOUND",
+            "SWITCHED"
+          ]
+        }
+      ],
+      "reply": "Phòng của đoàn đã được xác nhận. Người nhận tiền cọc lại vừa thay đổi, hãy xác minh riêng chuyện đó với khách sạn trước khi trả.",
+      "clarify": "Lễ tân đã xác nhận phòng hay cả việc đổi người nhận cọc?",
+      "contrast": [
+        "tìm thấy phòng",
+        "xác minh cọc"
+      ],
+      "rule": "Có phòng không bảo chứng cho yêu cầu thu mới."
+    },
+    {
+      "group": "INVEST",
+      "name": "Đầu tư",
+      "turns": [
+        {
+          "text": "Rút tiền lời đợt ni, tui chỉ thấy số trên trang thôi",
+          "active": [
+            "DISPLAY"
+          ]
+        },
+        {
+          "text": "Họ bảo cấn phí vô tiền rút luôn",
+          "active": [
+            "DISPLAY",
+            "FEE_DEDUCT"
+          ]
+        },
+        {
+          "text": "Khoan, đọc kỹ là phải chuyển thêm bên ngoài mới rút được",
+          "active": [
+            "DISPLAY",
+            "FEE_EXTRA"
+          ]
+        },
+        {
+          "text": "Chừ có nên nộp hông",
+          "active": [
+            "DISPLAY",
+            "FEE_EXTRA"
+          ]
+        }
+      ],
+      "reply": "Bạn chỉ thấy số trên trang và bị yêu cầu chuyển riêng để rút tiền. Hãy dừng chuyển và lưu thông báo đó.",
+      "clarify": "Bạn muốn sửa lời vừa nói hay đang hỏi về khoản lãi?",
+      "contrast": [
+        "rút lại",
+        "rút lãi"
+      ],
+      "rule": "Ưu tiên lệnh sửa có dấu. Với rut lai thiếu dấu cần phân giải trước khi đổi chủ đề."
+    },
+    {
+      "group": "LOAN",
+      "name": "Vay và giải ngân",
+      "turns": [
+        {
+          "text": "Khoản này tía tui đứng tên nghen",
+          "active": [
+            "RELATIVE"
+          ]
+        },
+        {
+          "text": "Giấy báo duyệt về mà tài khoản của ổng chưa tăng",
+          "active": [
+            "RELATIVE",
+            "NOTICE"
+          ]
+        },
+        {
+          "text": "Tía mới coi lại, tiền vay vô tài khoản ổng rồi",
+          "active": [
+            "RELATIVE",
+            "DISBURSED"
+          ]
+        },
+        {
+          "text": "Họ hối tui chuyển trả ngay, giờ sao",
+          "active": [
+            "RELATIVE",
+            "DISBURSED"
+          ]
+        }
+      ],
+      "reply": "Ba bạn là người đứng tên và đã thấy tiền vào. Để ba bạn đối chiếu nguồn tiền trực tiếp với ngân hàng, đừng chuyển theo tin nhắn giục trả.",
+      "clarify": "Ai là người đứng tên trên hồ sơ vay này?",
+      "contrast": [
+        "vô tài khoản",
+        "vô xem tài khoản"
+      ],
+      "rule": "Hỏi chủ thể nếu đại từ thay đổi mà chưa có người được nhắc rõ."
+    },
+    {
+      "group": "REWARD",
+      "name": "Quà và trúng thưởng",
+      "turns": [
+        {
+          "text": "Em có điền phiếu quay quà ở hội chợ đấy ạ",
+          "active": [
+            "ENTERED"
+          ]
+        },
+        {
+          "text": "Họ đòi chốt thêm một đơn mới cho lĩnh",
+          "active": [
+            "ENTERED",
+            "BUY_MORE"
+          ]
+        },
+        {
+          "text": "À em nhầm, phiếu của em thuộc chương trình khác, cái này em chưa chơi",
+          "active": [
+            "NO_ENTRY",
+            "BUY_MORE"
+          ]
+        },
+        {
+          "text": "Thế đơn họ giục em đặt thì sao",
+          "active": [
+            "NO_ENTRY",
+            "BUY_MORE"
+          ]
+        }
+      ],
+      "reply": "Bạn chưa tham gia đúng đợt đang báo trúng. Hãy dừng đặt đơn thêm và đối chiếu thể lệ qua kênh của đơn vị tổ chức.",
+      "clarify": "Phiếu đó có thuộc đúng đợt đang báo trúng không?",
+      "contrast": [
+        "có phiếu",
+        "đúng đợt"
+      ],
+      "rule": "Đặt khóa theo đợt. Chỉ giữ yêu cầu mua khi vẫn đang nói cùng tin báo."
+    },
+    {
+      "group": "RECOVERY",
+      "name": "Dịch vụ lấy lại tiền",
+      "turns": [
+        {
+          "text": "Tui mất tiền mua hàng rồi, riêng phí lấy lại tiền thì chưa gửi",
+          "active": [
+            "FEE_UNPAID"
+          ]
+        },
+        {
+          "text": "Bên tự xưng hỗ trợ đã được tui cho bấm máy từ xa",
+          "active": [
+            "FEE_UNPAID",
+            "ACCESS_GIVEN"
+          ]
+        },
+        {
+          "text": "Phí lấy lại tui cũng lỡ trả mất rồi",
+          "active": [
+            "FEE_SENT",
+            "ACCESS_GIVEN"
+          ]
+        },
+        {
+          "text": "Nghe nói phải trả thêm, tui tính sao",
+          "active": [
+            "FEE_SENT",
+            "ACCESS_GIVEN"
+          ]
+        }
+      ],
+      "reply": "Bạn đã trả phí hỗ trợ và cho điều khiển máy. Dừng giao dịch trên máy đó, dùng máy khác báo ngân hàng và lưu riêng chứng từ từng khoản.",
+      "clarify": "Bạn đang nói khoản mất ban đầu hay khoản phí hỗ trợ?",
+      "contrast": [
+        "mất tiền",
+        "trả phí lấy lại"
+      ],
+      "rule": "Xử lý quyền truy cập trước. Không gộp hai khoản mất làm một."
+    }
+  ]
+}

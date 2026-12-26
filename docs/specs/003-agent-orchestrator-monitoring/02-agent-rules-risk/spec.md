@@ -82,3 +82,8 @@ Chỉ liên kết [E02] với vùng đã che của đúng snapshot. Sau sửa R0
 ## VN-GUIDE-1 · Gán đúng lời bổ sung
 
 [Kho thẻ](../03-knowledge-rag/grounded-guides.md) · Khi gõ không dấu, khong nho có thể là không nhớ hoặc không nhờ. Chặn suy diễn khi chưa phân giải. Tách đính chính khỏi SET mới, giữ khóa không bị sửa và không hỏi lại phần đã biết.
+
+
+## VN-DIALOGUE-1 · Câu hỏi phân giải
+
+Áp dụng [luật theo vai và đối tượng](../03-knowledge-rag/dialogue.md) trước chọn câu. Giữ nguyên ngân sách QB và cờ phát hành. Các câu hỏi nháp chưa có mã nghiệp vụ không được ghi vào head. Khi hai ý xung đột ưu tiên hỏi phạm vi rồi mới hỏi trạng thái, không trừ lượt LLM. Bắt buộc chạy lại [các ca nhầm chủ và rút ý](../05-evaluation/no_llm/README.md) trước khi bật.
