@@ -507,6 +507,8 @@
 
 ## SC-076
 
-- [ ] F7601 Xác minh tách nguồn, ngưỡng, replay 022, 066 và 073.
-- [ ] F7602 Đo cấu trúc URL, độ nhạy HTTPS, chuyển nguồn và phân rã lỗi ngoài fold.
-- [ ] F7603 Ghi giới hạn, bằng chứng Kaggle, kiểm thử và hai nhật ký. Giữ F76B1 mở.
+- [x] F7601 Xác minh tách nguồn, ngưỡng, replay 022, 066 và 073.
+- [x] F7602 Đo cấu trúc URL, độ nhạy HTTPS, chuyển nguồn và phân rã lỗi ngoài fold.
+- [x] F7603 Ghi giới hạn, bằng chứng Kaggle, kiểm thử và hai nhật ký. Giữ F76B1 mở.
+
+[076 · Báo cáo](../../../../reports/kaggle-076.md) · [CSV](../../../../reports/kaggle-076/metrics.csv) · [Bàn giao](../../../next_turn/2026-12-26-076-source-fpr.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-076-source-fpr.md). 278 kiểm thử đạt. Kaggle v1 hoàn tất. 25 fold khớp, 39 trang hợp lệ bị W50 báo nhầm cả 5 seed. Chưa xác lập nguyên nhân duy nhất, G2 mở.

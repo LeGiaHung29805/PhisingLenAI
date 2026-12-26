@@ -1,0 +1,21 @@
+[{"stream_name":"stdout","time":7.904780227,"data":"CONFIG {\"spec\": \"9fee6c6\", \"device\": \"CPU\", \"fits\": 0, \"epochs\": 0, \"sklearn\": \"1.6.1\", \"catboost\": \"1.2.10\", \"baseline\": {\"baseline\": \"022\", \"artifact\": \"research022.joblib\", \"kernel\": \"thomastedison/phisinglenai-b1-fusion-022\", \"version\": 1, \"sha256\": \"6960452cdfcb9ae49810242f346eea799c6e56f202983638da1d83091c98a5f3\", \"threshold\": 0.534131775186149, \"fusion\": \"interaction\", \"policy\": \"b1-root-slash-020\", \"policy_sha\": \"28ea23d37a088f93d4beb35e7cdea38d831240c6f57dd73c9bf2a4ae7487ac46\", \"revision\": \"eca603e0ecd4f698f8d4d226c088659e72681239\", \"split_sha\": \"dc543caa2412db6f1f97874caf3aed44f29763d9a70b8a136250bd3a3c8cc2a9\", \"status\": \"RESEARCH_ONLY\"}, \"pins\": {\"base075.joblib\": \"374f24de4cf428ef7173af7ff705486e0b44db52794de62cd8e393b7dd3348c4\", \"folds075.joblib\": \"ee6a0e1b6de10477e6772af624b44970e32f7026c179abc60a5f3bff8602764a\"}, \"held_count\": 25, \"seeds\": [47, 147, 247, 347, 447], \"minimum\": 20, \"margin\": 0.1}\n"}
+,{"stream_name":"stdout","time":16.992424816,"data":"PATCH 3206 missing 0\n"}
+,{"stream_name":"stdout","time":17.108420198,"data":"INVENTORY 89827 77243 64643\n"}
+,{"stream_name":"stdout","time":17.534859651,"data":"validation {'route': 'B1_022', 'source': 'validation', 'n': 4000, 'tp': 802, 'fp': 60, 'tn': 3030, 'fn': 108, 'recall': np.float64(0.8813186813186813), 'fpr': np.float64(0.019417475728155338), 'group_fpr': np.float64(0.02063832553302132), 'far': 44}\n"}
+,{"stream_name":"stdout","time":23.804377738,"data":"PATCH 156667 missing 0\n"}
+,{"stream_name":"stdout","time":31.873446013,"data":"uci {'route': 'B1_022', 'source': 'uci', 'n': 179171, 'tp': 48145, 'fp': 2152, 'tn': 117742, 'fn': 11132, 'recall': np.float64(0.8122037215108727), 'fpr': np.float64(0.017949188449797322), 'group_fpr': np.float64(0.017950253506655946), 'far': 1515}\n"}
+,{"stream_name":"stdout","time":39.219022336,"data":"TRAIN 10889 9169 4297 10787\n"}
+,{"stream_name":"stdout","time":39.388536376,"data":"PATCH 386 missing 0\n"}
+,{"stream_name":"stdout","time":44.730458813,"data":"REPLAY 47 OK\n"}
+,{"stream_name":"stdout","time":45.130115501,"data":"REPLAY 147 OK\n"}
+,{"stream_name":"stdout","time":45.534749736,"data":"REPLAY 247 OK\n"}
+,{"stream_name":"stdout","time":45.936150767,"data":"REPLAY 347 OK\n"}
+,{"stream_name":"stdout","time":46.340594313,"data":"REPLAY 447 OK\n"}
+,{"stream_name":"stdout","time":46.40280876,"data":"DONE 38.498002297\n"}
+,{"stream_name":"stderr","time":49.685695812,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":49.685739971,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":49.993655616,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":49.993699791,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":51.97654533,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":52.83854945,"data":"[NbConvertApp] Writing 461971 bytes to __results__.html\n"}
+]

@@ -1,0 +1,37 @@
+{
+  "spec": "9fee6c6",
+  "device": "CPU",
+  "fits": 0,
+  "epochs": 0,
+  "sklearn": "1.6.1",
+  "catboost": "1.2.10",
+  "baseline": {
+    "baseline": "022",
+    "artifact": "research022.joblib",
+    "kernel": "thomastedison/phisinglenai-b1-fusion-022",
+    "version": 1,
+    "sha256": "6960452cdfcb9ae49810242f346eea799c6e56f202983638da1d83091c98a5f3",
+    "threshold": 0.534131775186149,
+    "fusion": "interaction",
+    "policy": "b1-root-slash-020",
+    "policy_sha": "28ea23d37a088f93d4beb35e7cdea38d831240c6f57dd73c9bf2a4ae7487ac46",
+    "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+    "split_sha": "dc543caa2412db6f1f97874caf3aed44f29763d9a70b8a136250bd3a3c8cc2a9",
+    "status": "RESEARCH_ONLY"
+  },
+  "pins": {
+    "base075.joblib": "374f24de4cf428ef7173af7ff705486e0b44db52794de62cd8e393b7dd3348c4",
+    "folds075.joblib": "ee6a0e1b6de10477e6772af624b44970e32f7026c179abc60a5f3bff8602764a"
+  },
+  "held_count": 25,
+  "seeds": [
+    47,
+    147,
+    247,
+    347,
+    447
+  ],
+  "minimum": 20,
+  "margin": 0.1,
+  "seconds": 38.498002297
+}
