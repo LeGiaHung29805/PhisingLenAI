@@ -572,3 +572,10 @@
 - [x] F8305 Xuất CSV, log, giới hạn, nhật ký, kiểm thử và trạng thái G2.
 
 [083 · Kết quả](../../../../reports/kaggle-083.md) · [Kaggle v1](https://www.kaggle.com/code/thomastedison/phisinglenai-root-nested-083/versions/1) · [100 vai trò](../../../../reports/kaggle-083/splits.csv) · [75 ngưỡng](../../../../reports/kaggle-083/cuts.json) · [Chi tiết fold](../../../../reports/kaggle-083/folds.csv) · [Bàn giao](../../../next_turn/2026-12-27-083-root-nested.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-083-root-nested.md). 327 kiểm thử đạt, W50 86,27% / 1,40% có dự phòng, 16/25 fold đạt cả hai mốc. G2 còn mở.
+
+### SC-084 · Đối chiếu từng mẫu
+
+- [ ] F8402 Khóa phạm vi, bằng chứng, 5 fold và phương pháp phân tích trước khi chạy.
+- [ ] F8403 Kiểm thứ tự, SHA, model, vai trò, điểm và quyết định bằng Kaggle CPU.
+- [ ] F8404 Ghép cặp 077–083, tách điểm/ngưỡng, bootstrap và phân tích FP từng fold.
+- [ ] F8405 Kiểm CSV, log, SHA, ghi giới hạn, kiểm thử và hai nhật ký.
