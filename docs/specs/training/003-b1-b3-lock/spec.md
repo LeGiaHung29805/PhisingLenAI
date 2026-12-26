@@ -327,3 +327,7 @@ Theo [bàn giao 077](../../../next_turn/2026-12-26-077-root-https.md) và [bài 
 - 079 đo đóng góp từng nhóm feature URL và HTML, kiểm tra dấu hiệu phụ thuộc nguồn.
 - 080 kiểm độ ổn định trên nguồn phát triển, thời gian và ngôn ngữ, tách khác biệt độ phủ khỏi khác biệt mô hình.
 - 081 chỉ xác nhận một lần khi có nguồn độc lập mới đủ điều kiện và bundle khóa. Không dùng test thay thế. Không tự mở Phase 6.
+
+## SC-079 · Báo nhầm trên HTTPS gốc
+
+Theo [bàn giao 078](../../../next_turn/2026-12-26-078-partial-https.md) và [bài học](../../../rut_kinh_nghiem/2026-12-26-078-partial-https.md), giữ ROOT không nhiễu. Mục tiêu chính là tìm nhóm đặc trưng mà khi bỏ và học lại thì W50 báo nhầm ít hơn trên 967 trang hợp lệ HTTPS có path /, kể cả có query. Đo cả lỗi mới và phishing bị mất. Phase 5, thí nghiệm phát triển, không thay 022, 016, 047, 051. Cách ly CompPhish, test và xác nhận. Không dùng danh sách lỗi làm dữ liệu học.

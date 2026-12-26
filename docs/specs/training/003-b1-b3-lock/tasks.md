@@ -531,3 +531,9 @@
 - [ ] F8101 Rà điều kiện và nguồn độc lập mới trước khi chấm một lần.
 
 [078 · Báo cáo](../../../../reports/kaggle-078.md) · [CSV](../../../../reports/kaggle-078/summary.csv) · [Bàn giao](../../../next_turn/2026-12-26-078-partial-https.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-078-partial-https.md). Kaggle 155207181 v1 COMPLETE, 288 kiểm thử đạt. P05 và P15 giảm độ nhạy nhưng tăng FPR HTTPS gốc. Giữ ROOT. G2, 076B và 077B còn mở.
+
+## SC-079
+
+- [ ] F7902 Tái lập ROOT và xác minh cách ly, trọng số, ngưỡng.
+- [ ] F7903 Train đối chứng bỏ từng nhóm đặc trưng, đo thay đổi lỗi theo cặp.
+- [ ] F7904 Báo cáo giới hạn, lưu bằng chứng, kiểm thử và hai nhật ký.
