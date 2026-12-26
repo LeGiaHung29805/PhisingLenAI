@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":17.785200634,"data":"PATCH 3206 missing 0\n"}
+,{"stream_name":"stdout","time":17.910024603,"data":"INVENTORY 89827 77243 64643\n"}
+,{"stream_name":"stdout","time":18.369531367,"data":"PROFILE validation B1_022 4000\n"}
+,{"stream_name":"stdout","time":24.326505638,"data":"PATCH 156667 missing 0\n"}
+,{"stream_name":"stdout","time":32.954275959,"data":"PROFILE uci B1_022 179171\n"}
+,{"stream_name":"stdout","time":33.692151641,"data":"TRAIN 10889 9169 4297 10787\n"}
+,{"stream_name":"stdout","time":33.867673339,"data":"PATCH 386 missing 0\n"}
+,{"stream_name":"stdout","time":39.480613058,"data":"PROFILE pilot B1 10787\n"}
+,{"stream_name":"stdout","time":39.594481646,"data":"PROFILE pilot B3 10787\n"}
+,{"stream_name":"stdout","time":39.706079283,"data":"PROFILE pilot W50 10787\n"}
+,{"stream_name":"stdout","time":39.730361282,"data":"DONE {'spec': '95ea44e', 'changed': {'0': 383, '1': 0, '2': 0, '3': 383, '4': 0, '5': 383, '6': 0, '7': 0, '8': 0, '9': 0, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 62, '16': 0, '17': 383, '18': 0, '19': 0, '20': 0, '21': 0, '22': 0, '23': 0, '24': 0, '25': 0, '26': 0, '27': 0}, 'seed': 80, 'draws': 1000, 'fits': 0, 'root_sha': 'eb3d532e97e52d51b9d070d77cfa9305a3c576a23b5fbad054297cb236164aab', 'b1_sha': '6960452cdfcb9ae49810242f346eea799c6e56f202983638da1d83091c98a5f3', 'b3_sha': 'ee6a0e1b6de10477e6772af624b44970e32f7026c179abc60a5f3bff8602764a', 'seconds': 30.833968750999986}\n"}
+,{"stream_name":"stderr","time":43.016351173,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":43.016429848,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":43.324349644,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":43.32443387,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":45.393622757,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":46.150633967,"data":"[NbConvertApp] Writing 449957 bytes to __results__.html\n"}
+]
