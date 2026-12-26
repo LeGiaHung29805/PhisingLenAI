@@ -1,0 +1,324 @@
+{
+  "edition": "VN-SCOPE-4",
+  "status": "DRAFT_LOCAL",
+  "aliases": {
+    "chx": "chưa",
+    "chwa": "chưa",
+    "chua he": "chưa hề",
+    "hông": "không",
+    "hổng": "không",
+    "k0": "không",
+    "hok": "không",
+    "ko": "không",
+    "khum": "không",
+    "tk": "tài khoản",
+    "stk": "số tài khoản",
+    "t/k": "tài khoản",
+    "đt": "điện thoại",
+    "dt": "điện thoại",
+    "dc": "được",
+    "đc": "được",
+    "ctv": "cộng tác viên",
+    "ks": "khách sạn",
+    "hs": "hồ sơ",
+    "zồi": "rồi",
+    "rùi": "rồi",
+    "gòi": "rồi",
+    "ròi": "rồi",
+    "r": "rồi",
+    "vs": "với",
+    "mk": "mình",
+    "bth": "bình thường",
+    "bn": "bạn",
+    "e": "em",
+    "bik": "biết",
+    "bt": "biết",
+    "ktra": "kiểm tra",
+    "ntn": "như thế nào",
+    "sao h": "sao giờ",
+    "giùm": "giúp",
+    "dùm": "giúp",
+    "mần răng": "làm sao",
+    "bi chừ": "bây giờ",
+    "lộn": "nhầm"
+  },
+  "domains": {
+    "INVEST": [
+      "đầu tư",
+      "rút lãi",
+      "phí rút",
+      "khoản rút",
+      "tiền rút",
+      "rút lời",
+      "lệnh rút",
+      "lợi nhuận",
+      "rút vốn",
+      "rút trên sàn",
+      "sàn giao dịch",
+      "lãi trên sàn",
+      "cổ tức",
+      "cổ phiếu",
+      "trái phiếu",
+      "chứng khoán",
+      "góp vốn",
+      "môi giới",
+      "quỹ mở",
+      "sàn tiền ảo",
+      "tiền ảo",
+      "nhóm tín hiệu",
+      "ngoại hối",
+      "phí mở rút",
+      "phí mở khóa lệnh",
+      "rút về ví",
+      "rút tiền từ app",
+      "sàn forex",
+      "nền tảng giao dịch"
+    ],
+    "JOB": [
+      "tuyển dụng",
+      "bên tuyển",
+      "nhà tuyển",
+      "nhận việc",
+      "nhận nhiệm vụ",
+      "việc trực tuyến",
+      "trực ca",
+      "việc tại nhà",
+      "việc online",
+      "làm online",
+      "việc trên mạng",
+      "làm nhiệm vụ",
+      "tiền ứng",
+      "ứng việc",
+      "ứng trước",
+      "giữ ca",
+      "giữ việc",
+      "giữ suất làm",
+      "tuyển người",
+      "tiền giữ chỗ làm",
+      "phí nhận việc",
+      "bên thuê",
+      "nơi tuyển",
+      "cộng tác viên",
+      "xin việc",
+      "việc làm thêm",
+      "phỏng vấn",
+      "ctv",
+      "job",
+      "việc bán thời gian",
+      "bên giao việc",
+      "người thuê",
+      "làm thêm",
+      "đơn việc"
+    ],
+    "RECOVERY": [
+      "lấy lại tiền",
+      "lấy tiền lại",
+      "lấy lại khoản",
+      "kéo lại tiền",
+      "lấy lại số tiền",
+      "đòi lại tiền",
+      "đòi lại khoản",
+      "đòi tiền",
+      "thu hồi",
+      "thu lại tiền",
+      "gỡ tiền",
+      "tiền bị lừa",
+      "tiền bị gạt",
+      "tìm lại tiền",
+      "lấy lại vốn",
+      "thu tiền về hộ",
+      "giúp lấy lại",
+      "nhận cứu tiền",
+      "lấy tiền bị mất",
+      "truy thu tiền",
+      "dịch vụ cứu tiền",
+      "cứu tiền bị treo",
+      "lấy lại được tiền",
+      "dịch vụ hoàn vốn",
+      "giúp truy vết",
+      "gỡ lại vốn",
+      "đòi khoản tiền"
+    ]
+  },
+  "attributes": {
+    "INVEST": [
+      [
+        "tiền về",
+        "tiền rút",
+        "tiền đã về",
+        "báo có",
+        "vào ngân hàng",
+        "đã nhận",
+        "số dư",
+        "hiển thị",
+        "hiện trên",
+        "ghi có",
+        "nhận tiền",
+        "thực nhận",
+        "đã về",
+        "tiền vào"
+      ],
+      [
+        "thu phí",
+        "tiền phí",
+        "khấu trừ",
+        "trừ phí",
+        "phí",
+        "tiền thuế",
+        "nộp thêm",
+        "đóng thêm"
+      ]
+    ],
+    "JOB": [
+      [
+        "ứng tiền",
+        "trả tiền",
+        "đã ứng",
+        "đặt cọc",
+        "đã chuyển",
+        "nộp tiền",
+        "ứng trước",
+        "đóng tiền"
+      ],
+      [
+        "tài khoản",
+        "nơi nhận",
+        "người nhận",
+        "chủ tài khoản",
+        "thụ hưởng",
+        "chỗ nhận",
+        "đổi số"
+      ]
+    ],
+    "RECOVERY": [
+      [
+        "phí",
+        "tiền công",
+        "đã chuyển",
+        "trả tiền",
+        "tiền dịch vụ"
+      ],
+      [
+        "quyền",
+        "điều khiển",
+        "truy cập",
+        "điện thoại",
+        "thiết bị",
+        "máy tính"
+      ]
+    ],
+    "BANK": [
+      [
+        "lệnh",
+        "ghi nợ",
+        "trừ tiền",
+        "số dư",
+        "xử lý"
+      ],
+      [
+        "người nhận",
+        "bên nhận",
+        "bên kia",
+        "người hưởng"
+      ]
+    ],
+    "DELIVERY": [
+      [
+        "số kiện",
+        "số gói",
+        "một kiện",
+        "nhiều kiện"
+      ],
+      [
+        "mã",
+        "khớp",
+        "trùng"
+      ]
+    ],
+    "PUBLIC": [
+      [
+        "quyền",
+        "trợ năng",
+        "truy cập"
+      ],
+      [
+        "cài",
+        "tải",
+        "tệp"
+      ]
+    ],
+    "SHOP": [
+      [
+        "tiền hoàn",
+        "hoàn tiền",
+        "hoàn đủ",
+        "hoàn một phần"
+      ],
+      [
+        "trên sàn",
+        "kênh",
+        "đường dẫn",
+        "ngoài sàn"
+      ]
+    ],
+    "EDU": [
+      [
+        "đứng tên",
+        "nộp hộ",
+        "làm thay"
+      ],
+      [
+        "ảnh",
+        "giấy tờ",
+        "đã gửi"
+      ]
+    ],
+    "TRAVEL": [
+      [
+        "đặt chỗ",
+        "có phòng",
+        "mã phòng"
+      ],
+      [
+        "tài khoản",
+        "nhận cọc",
+        "tiền cọc"
+      ]
+    ],
+    "LOAN": [
+      [
+        "duyệt",
+        "giải ngân",
+        "tiền về"
+      ],
+      [
+        "đứng tên",
+        "người vay"
+      ]
+    ],
+    "SOCIAL": [
+      [
+        "duyệt",
+        "đăng nhập",
+        "quét"
+      ],
+      [
+        "nhờ",
+        "xác minh",
+        "người quen"
+      ]
+    ],
+    "REWARD": [
+      [
+        "tham gia",
+        "dự thi",
+        "đăng ký"
+      ],
+      [
+        "phí",
+        "mua thêm",
+        "trả tiền"
+      ]
+    ]
+  }
+}
