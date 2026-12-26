@@ -1,0 +1,64 @@
+[{"stream_name":"stdout","time":9.033246172,"data":"CONFIG {\"spec\": \"e61f467\", \"device\": \"CPU\", \"epochs\": null, \"svm\": {\"C\": 4, \"class_weight\": null, \"dual\": true, \"fit_intercept\": true, \"intercept_scaling\": 1, \"loss\": \"squared_hinge\", \"max_iter\": 5000, \"multi_class\": \"ovr\", \"penalty\": \"l2\", \"random_state\": 42, \"tol\": 0.0001, \"verbose\": 0}, \"forest\": {\"bootstrap\": false, \"ccp_alpha\": 0.0, \"class_weight\": null, \"criterion\": \"gini\", \"max_depth\": null, \"max_features\": \"sqrt\", \"max_leaf_nodes\": null, \"max_samples\": null, \"min_impurity_decrease\": 0.0, \"min_samples_leaf\": 2, \"min_samples_split\": 2, \"min_weight_fraction_leaf\": 0.0, \"monotonic_cst\": null, \"n_estimators\": 400, \"n_jobs\": 2, \"oob_score\": false, \"random_state\": 42, \"verbose\": 0, \"warm_start\": true}, \"sklearn\": \"1.6.1\", \"catboost\": \"1.2.10\", \"pool_sha\": \"3c6de1624dadf3b8294fe91f9d373d3e42f4b4a16cbba21275aeef06a3c2d954\", \"arms\": {\"BASE\": [1, false], \"ROOT\": [2, false], \"MASK\": [1, true], \"BOTH\": [2, true]}, \"seeds\": [47, 147, 247, 347, 447], \"calibrator\": \"Pipeline(steps=[('featureunion',\\n                 FeatureUnion(transformer_list=[('splinetransformer',\\n                                                 SplineTransformer(degree=2,\\n                                                                   include_bias=False)),\\n                                                ('polynomialfeatures',\\n                                                 PolynomialFeatures(include_bias=False,\\n                                                                    interaction_only=True))])),\\n                ('logisticregression',\\n                 LogisticRegression(C=10, max_iter=2000, random_state=42))])\", \"b3\": \"ee6a0e1b6de10477e6772af624b44970e32f7026c179abc60a5f3bff8602764a\", \"positive_nonroot\": 3, \"cut_policy\": \"047\", \"axes\": {\"revision\": \"eca603e0ecd4f698f8d4d226c088659e72681239\", \"split\": \"080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44\", \"signature\": \"89e16de23d943cd9269adda5d019c29c9ab33fe65cd9a988e9099c4e278d6c15\", \"sha256\": \"1b9c8fb18f99e31452fe6086e3158585e2113996b404967e06a2666fbe2f941f\", \"counts\": [3730, 2662, 228], \"source\": \"thomastedison/phisinglenai-axes-066\"}}\n"}
+,{"stream_name":"stdout","time":11.822104121,"data":"TRAIN 10889 9169 4297 10787\n"}
+,{"stream_name":"stdout","time":12.733052147,"data":"PATCH 386 missing 0\n"}
+,{"stream_name":"stdout","time":14.975963381,"data":"PATCH 3206 missing 0\n"}
+,{"stream_name":"stdout","time":15.096940738,"data":"INVENTORY 89827 77243 64643\n"}
+,{"stream_name":"stdout","time":15.990722508,"data":"Verified 25 splits and B3 77243 10253\n"}
+,{"stream_name":"stdout","time":15.993925919,"data":"FIT BASE root 1 mask False\n"}
+,{"stream_name":"stdout","time":48.196101522,"data":"FITTED {'arm': 'BASE', 'svm_iter': 338, 'trees': 400, 'fit_seconds': 32.20509119999997, 'weight_min': np.float64(0.8647217526615693), 'weight_max': np.float64(2.5941652579847077)}\n"}
+,{"stream_name":"stdout","time":48.353185994,"data":"OOF BASE B1 47 TP 3466 FP 79 recall 0.8117096018735362 fpr 0.012122142089918674\n"}
+,{"stream_name":"stdout","time":48.423158751,"data":"OOF BASE W50 47 TP 3644 FP 82 recall 0.8533957845433255 fpr 0.01258247659966242\n"}
+,{"stream_name":"stdout","time":48.608093002,"data":"OOF BASE B1 147 TP 3368 FP 78 recall 0.7887587822014052 fpr 0.011968697253337426\n"}
+,{"stream_name":"stdout","time":48.694451909,"data":"OOF BASE W50 147 TP 3589 FP 99 recall 0.8405152224824356 fpr 0.015191038821543655\n"}
+,{"stream_name":"stdout","time":48.90225087,"data":"OOF BASE B1 247 TP 3545 FP 108 recall 0.8302107728337237 fpr 0.016572042350774897\n"}
+,{"stream_name":"stdout","time":48.980025314,"data":"OOF BASE W50 247 TP 3716 FP 124 recall 0.8702576112412178 fpr 0.01902715973607488\n"}
+,{"stream_name":"stdout","time":49.176602105,"data":"OOF BASE B1 347 TP 3489 FP 110 recall 0.817096018735363 fpr 0.016878932023937393\n"}
+,{"stream_name":"stdout","time":49.247621156,"data":"OOF BASE W50 347 TP 3562 FP 89 recall 0.834192037470726 fpr 0.013656590455731164\n"}
+,{"stream_name":"stdout","time":49.437914993,"data":"OOF BASE B1 447 TP 3324 FP 60 recall 0.7784543325526933 fpr 0.009206690194874943\n"}
+,{"stream_name":"stdout","time":49.507945049,"data":"OOF BASE W50 447 TP 3628 FP 86 recall 0.8496487119437939 fpr 0.013196255945987417\n"}
+,{"stream_name":"stdout","time":54.131050746,"data":"FIT ROOT root 2 mask False\n"}
+,{"stream_name":"stdout","time":84.051830544,"data":"FITTED {'arm': 'ROOT', 'svm_iter': 314, 'trees': 400, 'fit_seconds': 29.924851584999942, 'weight_min': np.float64(0.7756878891343643), 'weight_max': np.float64(2.3270636674030927)}\n"}
+,{"stream_name":"stdout","time":84.176606735,"data":"OOF ROOT B1 47 TP 3449 FP 77 recall 0.8077283372365339 fpr 0.011815252416756176\n"}
+,{"stream_name":"stdout","time":84.246907163,"data":"OOF ROOT W50 47 TP 3645 FP 82 recall 0.8536299765807962 fpr 0.01258247659966242\n"}
+,{"stream_name":"stdout","time":84.446957682,"data":"OOF ROOT B1 147 TP 3359 FP 73 recall 0.7866510538641687 fpr 0.01120147307043118\n"}
+,{"stream_name":"stdout","time":84.513318374,"data":"OOF ROOT W50 147 TP 3591 FP 99 recall 0.840983606557377 fpr 0.015191038821543655\n"}
+,{"stream_name":"stdout","time":84.716763537,"data":"OOF ROOT B1 247 TP 3540 FP 101 recall 0.8290398126463701 fpr 0.015497928494706154\n"}
+,{"stream_name":"stdout","time":84.788887301,"data":"OOF ROOT W50 247 TP 3711 FP 117 recall 0.8690866510538642 fpr 0.017953045880006138\n"}
+,{"stream_name":"stdout","time":84.971376488,"data":"OOF ROOT B1 347 TP 3474 FP 100 recall 0.8135831381733021 fpr 0.015344483658124904\n"}
+,{"stream_name":"stdout","time":85.040245649,"data":"OOF ROOT W50 347 TP 3562 FP 86 recall 0.834192037470726 fpr 0.013196255945987417\n"}
+,{"stream_name":"stdout","time":85.215541389,"data":"OOF ROOT B1 447 TP 3317 FP 59 recall 0.7768149882903981 fpr 0.009053245358293693\n"}
+,{"stream_name":"stdout","time":85.287260213,"data":"OOF ROOT W50 447 TP 3621 FP 83 recall 0.8480093676814988 fpr 0.01273592143624367\n"}
+,{"stream_name":"stdout","time":89.858983724,"data":"FIT MASK root 1 mask True\n"}
+,{"stream_name":"stdout","time":117.28641748,"data":"MASK max score drift 3.3306690738754696e-16\n"}
+,{"stream_name":"stdout","time":117.287262112,"data":"FITTED {'arm': 'MASK', 'svm_iter': 304, 'trees': 400, 'fit_seconds': 27.43236638999997, 'weight_min': np.float64(0.8647217526615693), 'weight_max': np.float64(2.5941652579847077)}\n"}
+,{"stream_name":"stdout","time":117.420271761,"data":"OOF MASK B1 47 TP 3341 FP 87 recall 0.7824355971896956 fpr 0.013349700782568667\n"}
+,{"stream_name":"stdout","time":117.493678359,"data":"OOF MASK W50 47 TP 3634 FP 81 recall 0.8510538641686183 fpr 0.012429031763081173\n"}
+,{"stream_name":"stdout","time":117.666973164,"data":"OOF MASK B1 147 TP 3311 FP 92 recall 0.7754098360655738 fpr 0.014116924965474911\n"}
+,{"stream_name":"stdout","time":117.7386793,"data":"OOF MASK W50 147 TP 3558 FP 91 recall 0.833255269320843 fpr 0.013963480128893663\n"}
+,{"stream_name":"stdout","time":117.914102395,"data":"OOF MASK B1 247 TP 3374 FP 117 recall 0.7901639344262295 fpr 0.017953045880006138\n"}
+,{"stream_name":"stdout","time":117.979639737,"data":"OOF MASK W50 247 TP 3704 FP 139 recall 0.8674473067915691 fpr 0.021328832284793618\n"}
+,{"stream_name":"stdout","time":118.14723179,"data":"OOF MASK B1 347 TP 3412 FP 120 recall 0.7990632318501171 fpr 0.018413380389749885\n"}
+,{"stream_name":"stdout","time":118.213592995,"data":"OOF MASK W50 347 TP 3542 FP 83 recall 0.8295081967213115 fpr 0.01273592143624367\n"}
+,{"stream_name":"stdout","time":118.402945585,"data":"OOF MASK B1 447 TP 3232 FP 76 recall 0.7569086651053865 fpr 0.011661807580174927\n"}
+,{"stream_name":"stdout","time":118.47069632,"data":"OOF MASK W50 447 TP 3562 FP 86 recall 0.834192037470726 fpr 0.013196255945987417\n"}
+,{"stream_name":"stdout","time":123.078336344,"data":"FIT BOTH root 2 mask True\n"}
+,{"stream_name":"stdout","time":150.648639716,"data":"MASK max score drift 3.3306690738754696e-16\n"}
+,{"stream_name":"stdout","time":150.649415192,"data":"FITTED {'arm': 'BOTH', 'svm_iter': 250, 'trees': 400, 'fit_seconds': 27.57572637399994, 'weight_min': np.float64(0.7756878891343643), 'weight_max': np.float64(2.3270636674030927)}\n"}
+,{"stream_name":"stdout","time":150.782733123,"data":"OOF BOTH B1 47 TP 3350 FP 85 recall 0.7845433255269321 fpr 0.013042811109406168\n"}
+,{"stream_name":"stdout","time":150.852031534,"data":"OOF BOTH W50 47 TP 3629 FP 77 recall 0.8498829039812646 fpr 0.011815252416756176\n"}
+,{"stream_name":"stdout","time":151.029060624,"data":"OOF BOTH B1 147 TP 3311 FP 90 recall 0.7754098360655738 fpr 0.013810035292312414\n"}
+,{"stream_name":"stdout","time":151.093487595,"data":"OOF BOTH W50 147 TP 3556 FP 90 recall 0.8327868852459016 fpr 0.013810035292312414\n"}
+,{"stream_name":"stdout","time":151.262368564,"data":"OOF BOTH B1 247 TP 3372 FP 110 recall 0.789695550351288 fpr 0.016878932023937393\n"}
+,{"stream_name":"stdout","time":151.330828169,"data":"OOF BOTH W50 247 TP 3706 FP 129 recall 0.8679156908665105 fpr 0.019794383918981126\n"}
+,{"stream_name":"stdout","time":151.497045727,"data":"OOF BOTH B1 347 TP 3391 FP 116 recall 0.7941451990632319 fpr 0.01779960104342489\n"}
+,{"stream_name":"stdout","time":151.560413098,"data":"OOF BOTH W50 347 TP 3550 FP 82 recall 0.8313817330210773 fpr 0.01258247659966242\n"}
+,{"stream_name":"stdout","time":151.728460904,"data":"OOF BOTH B1 447 TP 3239 FP 85 recall 0.7585480093676815 fpr 0.013042811109406168\n"}
+,{"stream_name":"stdout","time":151.793422316,"data":"OOF BOTH W50 447 TP 3582 FP 83 recall 0.8388758782201405 fpr 0.01273592143624367\n"}
+,{"stream_name":"stdout","time":156.413681389,"data":"DONE 147.390500794\n"}
+,{"stream_name":"stderr","time":159.40791734,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":159.407961559,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":159.755862866,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":159.755902764,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":161.737240543,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":162.496537294,"data":"[NbConvertApp] Writing 490219 bytes to __results__.html\n"}
+]

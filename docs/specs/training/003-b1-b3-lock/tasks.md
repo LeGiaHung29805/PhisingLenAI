@@ -515,6 +515,8 @@
 
 ## SC-077
 
-- [ ] F7701 Xác minh pool, replay ngoài fold và ngưỡng.
-- [ ] F7702 Train bốn cấu hình trên Kaggle và đối chiếu lỗi theo nhóm.
-- [ ] F7703 Lưu bằng chứng, kiểm thử, cập nhật hai nhật ký và quyết định.
+- [x] F7701 Xác minh pool, replay ngoài fold và ngưỡng.
+- [x] F7702 Train bốn cấu hình trên Kaggle và đối chiếu lỗi theo nhóm.
+- [x] F7703 Lưu bằng chứng, kiểm thử, cập nhật hai nhật ký và quyết định.
+
+[077 · Báo cáo](../../../../reports/kaggle-077.md) · [CSV](../../../../reports/kaggle-077/summary.csv) · [Bàn giao](../../../next_turn/2026-12-26-077-root-https.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-077-root-https.md). Kaggle 155196884 v2 hoàn tất, 284 kiểm thử đạt. ROOT giảm FPR gốc, cả ba phương án giảm Recall chung. Không thay baseline. F76B1, F77B1 và G2 còn mở.

@@ -1,0 +1,14 @@
+{
+  "script_lf": "07b68e7b156543be9ac3ac64ebe6830047d98938a02247155844a5577521cb7a",
+  "pull_windows": "952e1d84237427363cae37cb9f1ee6c37043cb99bd1fceba89006677ae5f6e4e",
+  "failed_v1_lf": "6389255a009d2b43efef499e0c6497a950c2cbc11ea71b871f5b1802a5ddd678",
+  "files": {
+    "calibration.csv": "245b3744b7633c8ae3bc30ae29f9ca99e239baf687f1fcc40e0afba214343d73",
+    "config077.json": "c78dbeaacf1260b07415b577688f2c48aca024a4eadfd822419d0a1bf4f7e4d8",
+    "folds.csv": "c73911c7d43bd9436481a6c3c3a457e5f94966c638ca18cc9a3a7689c714449b",
+    "history.csv": "452b983b954e4568f878c8d43fdadb0f7109a013ed63d1dd3447b7ef66ac7984",
+    "kaggle-log.json": "997b4e3ed2f8b4d61b74152526bf7c3d26ff35845d408c2e8f380276e26f2214",
+    "metrics.csv": "4624605a1e10cca6d6b162ab47bb7d319ac1da08135bbf9ceed7b10f798ec36e",
+    "summary.csv": "a406779ebf2afae639304fa5b3d55fce79b3bbabdeb42e3ca80708706f29ac78"
+  }
+}
