@@ -523,9 +523,11 @@
 
 ## Lộ trình 078–081
 
-- [ ] F7801 Kiểm replay ROOT, pool, cô lập và ngưỡng.
-- [ ] F7802 Train ba cấu hình, đo độ nhạy và lỗi ngoài fold.
-- [ ] F7803 Lưu bằng chứng, kiểm thử và hai nhật ký.
+- [x] F7801 Kiểm replay ROOT, pool, cô lập và ngưỡng.
+- [x] F7802 Train ba cấu hình, đo độ nhạy và lỗi ngoài fold.
+- [x] F7803 Lưu bằng chứng, kiểm thử và hai nhật ký.
 - [ ] F7901 Đăng ký và đo giá trị từng nhóm feature theo lát cắt.
 - [ ] F8001 Kiểm chuyển nguồn và báo giới hạn độ phủ.
 - [ ] F8101 Rà điều kiện và nguồn độc lập mới trước khi chấm một lần.
+
+[078 · Báo cáo](../../../../reports/kaggle-078.md) · [CSV](../../../../reports/kaggle-078/summary.csv) · [Bàn giao](../../../next_turn/2026-12-26-078-partial-https.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-078-partial-https.md). Kaggle 155207181 v1 COMPLETE, 288 kiểm thử đạt. P05 và P15 giảm độ nhạy nhưng tăng FPR HTTPS gốc. Giữ ROOT. G2, 076B và 077B còn mở.
