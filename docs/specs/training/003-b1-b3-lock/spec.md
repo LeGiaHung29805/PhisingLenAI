@@ -318,3 +318,12 @@ Theo [bàn giao 075B](../../../next_turn/2026-12-26-075b-compphish.md) và [bài
 ## SC-077 · Trọng số trang gốc và cờ HTTPS
 
 Theo [bàn giao](../../../next_turn/2026-12-26-076-source-fpr.md) và [bài học 076](../../../rut_kinh_nghiem/2026-12-26-076-source-fpr.md), thử giảm báo nhầm trang gốc mà không mất Recall HTTPS ngoài gốc. Phase 5, đối chứng B1 pilot và W50, giữ B3 pilot theo fold. Không thay artifact 022, 016 hoặc ngưỡng 047. Không gắn CompPhish hay đầu ra chấm của nó, không lấy danh sách lỗi làm train. Test và xác nhận đóng. 076B và rà G2 ở 077B còn mở.
+
+## Lộ trình 078–081
+
+Theo [bàn giao 077](../../../next_turn/2026-12-26-077-root-https.md) và [bài học 077](../../../rut_kinh_nghiem/2026-12-26-077-root-https.md), giữ ROOT làm đối chứng nghiên cứu. Phase 5, giữ 022, 016, 047 và tách nhóm. Không học, chỉnh ngưỡng hoặc chọn mô hình từ CompPhish. Test và xác nhận cũ đóng. 076B và 077B vẫn mở.
+
+- 078 giảm một phần ảnh hưởng trực tiếp của cờ HTTPS trong B1, đánh giá B1 và W50 với B3 pilot cố định.
+- 079 đo đóng góp từng nhóm feature URL và HTML, kiểm tra dấu hiệu phụ thuộc nguồn.
+- 080 kiểm độ ổn định trên nguồn phát triển, thời gian và ngôn ngữ, tách khác biệt độ phủ khỏi khác biệt mô hình.
+- 081 chỉ xác nhận một lần khi có nguồn độc lập mới đủ điều kiện và bundle khóa. Không dùng test thay thế. Không tự mở Phase 6.

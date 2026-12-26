@@ -487,3 +487,23 @@ Dùng fixture phát triển đủ TP, FP, TN, FN, trang hợp lệ yêu cầu OT
 1. Kaggle CPU ngoại tuyến. Dùng đúng 77.243 hàng học B1 tách nhóm khỏi pilot theo 070–073. Kiểm SHA pool, trọng số B3 pilot của replay train cũ, bốn phần chia của 25 fold và số đếm đối chứng. Giữ chuẩn hóa 020, LinearSVC, ExtraTrees, interaction logistic chỉ fit trên cal, không dùng tune/held để điều chỉnh. Chỉ đọc đầu vào phát triển.
 2. Đối chứng 2 × 2. BASE giữ x3 cho phishing ngoài gốc theo 032. ROOT thêm x2 cho hợp lệ path / kể cả có query, chuẩn hóa trọng số trung bình 1. MASK đặt cờ số HTTPS cột 21 về 0 cho cả hai bộ học B1 và lúc dự đoán, khác 034 chỉ ẩn ở SVM. BOTH kết hợp hai thay đổi. Không đổi n-gram, HTML, ngưỡng hoặc trọng số phối hợp. Thử độ nhạy khi đảo riêng cờ B1 trước bước mask. Không suy ra loại bỏ hoàn toàn tín hiệu giao thức.
 3. Báo theo seed và fold, ghép ngoài fold trên 10.787 trang đủ HTML, bổ sung toàn pilot với fallback B1. Chia bốn kiểu URL, ngôn ngữ và mốc 01/06/2025. Đếm FP sửa được và phát sinh, TP mất và tăng, tỷ lệ đổi quyết định khi đảo cờ. So W50 với BASE theo trung bình 5 seed. Chỉ coi là tiến bộ nếu giảm FPR gốc, không giảm Recall chung và HTTPS ngoài gốc, FPR chung dưới 2% và không tăng, Recall ít nhất 80%. Mục tiêu 90%. Không dùng pilot để nghiệm thu. Lưu SHA, model, calibrator, siêu tham số và số vòng thực tế.
+
+## Lộ trình 078–081
+
+### SC-078
+
+1. Kaggle CPU riêng tư tắt mạng. Dựng lại ROOT 077 trên pool B1 77.243 mẫu tách nhóm khỏi pilot. Giữ x2 hợp lệ gốc và x3 phishing ngoài gốc, chuẩn hóa trung bình 1. Kiểm SHA pool, bốn phần chia của 25 fold, trọng số B3 pilot từ replay train cũ, số đếm và ngưỡng đối chứng 077. Không gắn CompPhish hay notebook chấm độc lập.
+2. ROOT, P05 và P15 cùng LinearSVC và ExtraTrees, seed mô hình 42. Dùng một hoán vị NumPy default_rng(78) độc lập nhãn, lấy lần lượt 0%, 5%, 15% đầu làm tròn gần nhất. Chỉ đảo cột 21 trong bản sao ma trận học B1 trước chuẩn hóa. Hai tập nhiễu lồng nhau. Giữ nguyên URL 020, n-gram, nhãn và trọng số. Dùng cờ thật ở cal và held, interaction logistic chỉ học trên cal. Không chỉnh ngưỡng 047. Đảo riêng cờ B1 lúc đo độ nhạy trên held, không dùng điểm đảo cho dự đoán chính.
+3. Báo theo 5 seed × 5 fold, ghép held từng seed. So W50 trên 10.787 trang đủ HTML với ROOT, báo B1 riêng và dự phòng toàn pilot. Ghi Recall, FPR, tỷ lệ đổi quyết định khi đảo cờ, thay đổi xác suất tuyệt đối trung bình, TP/FP thêm và mất, bốn kiểu URL, thời gian và ngôn ngữ. Lưu số vòng, hash, calibrator và mô hình. Chỉ coi là tiến bộ nếu cả hai chỉ số nhạy giảm, Recall chung và HTTPS ngoài gốc không giảm, FPR chung và HTTPS gốc không tăng, Recall ≥80% và FPR <2%. Mục tiêu 90%. Không nghiệm thu từ pilot.
+
+### SC-079
+
+Khóa đối chứng theo hồ sơ phát triển 078 trước khi chạy. Tách nhóm tín hiệu giao thức, hình dạng URL, n-gram hostname/path, cấu trúc HTML và điều hướng. Bỏ từng nhóm khi học và suy luận, giữ các nhóm khác và ngưỡng cố định. Báo lỗi chuyển giữa HTTP và HTTPS, trang gốc và ngoài gốc, độ phủ và độ ổn định theo seed. Không kết luận nhân quả từ tương quan.
+
+### SC-080
+
+Khóa cấu hình trước đối chiếu. Rà giao nhóm và schema từng nguồn phát triển, phân tầng kiểu URL, thời gian và ngôn ngữ. Tách B1 URL đầy đủ, đối chứng hostname, B1 Việt Nam và W50 đủ HTML. Chỉ so FPR khi có âm thật, ghi mẫu số và khoảng tin cậy theo nhóm. Nếu thiếu nguồn HTML thứ hai, ghi thiếu bằng chứng chuyển nguồn.
+
+### SC-081
+
+Rà quyền, nhãn hai lớp, giao thức gốc, cùng lần thu HTML, loại trùng liên thông và nguồn Việt Nam mới. Đăng ký nguồn, điều kiện dừng, SHA bundle và ngưỡng trước khi chấm. Nếu thiếu thì chỉ lập biên bản thiếu hụt. Nếu đủ, đánh giá độc lập một lần, báo riêng từng tuyến, khoảng tin cậy và G2. Không quay lại tối ưu trên nguồn xác nhận.
