@@ -496,3 +496,9 @@
 - [ ] F7701 Rà hiệu chuẩn, khóa bundle và lập quyết định G2 theo bằng chứng.
 
 [075 · Rà soát nguồn](../../../../reports/independent-sources-075.md) · [CSV](../../../../reports/sources-075.csv) · [Metadata](../../../../reports/metadata-075.json) · [Bàn giao](../../../next_turn/2026-12-26-075-sources.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-075-sources.md). 270 kiểm thử đạt. Chưa duyệt nguồn nào trong 14 nguồn. T019, V05 và F6603 vẫn mở. Không train hoặc mở test.
+
+## SC-075B
+
+- [ ] F75B1 Kiểm nguồn, SHA, ghép ID, giao thức, nhãn và giao nhóm.
+- [ ] F75B2 Kiểm artifact, replay và so sánh inference trên Kaggle.
+- [ ] F75B3 Báo bằng chứng, giới hạn, kiểm thử và hai nhật ký.

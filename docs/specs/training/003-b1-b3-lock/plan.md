@@ -469,3 +469,9 @@ Dùng fixture phát triển đủ TP, FP, TN, FN, trang hợp lệ yêu cầu OT
 ### SC-077
 
 Đối chiếu 075–076 với L07e, L08, P05.6 và N01. Rà ECE, Brier, Macro-F1, ROC-AUC, độ phủ, ngưỡng, SHA và khả năng replay. Nếu cần hiệu chuẩn lại, đăng ký trên phần phát triển trước, giữ nguyên đối chứng. Tách mục tiêu 90%, điều kiện Recall ≥80% và FPR <2%, chỉ tiêu v4.1. Chỉ đề xuất xác nhận một lần khi đủ điều kiện, không mở test.
+
+## SC-075B
+
+1. Kiểm DOI 10.17632/fmbs4kp9wz.5, manifest v5 và SHA từng tệp. Đối chiếu mã số, nhãn 1 phishing, 0 hợp lệ, thời gian và giao thức gốc. Xử lý ngoại tuyến, không chạy mã tác giả hay truy cập URL mẫu. Chỉ chuyển đặc trưng số lên Kaggle riêng tư. Ghi số bị loại và giới hạn quyền.
+2. Loại URL thiếu giao thức hoặc sai, nhóm giao dữ liệu dự án bằng miền đăng ký, URL chuẩn kể cả root 020, hash HTML, cụm ẩn văn bản theo extractor và khung DOM 065 khi đủ cơ sở. Gộp liên thông, loại bản lặp và nhãn xung đột. Báo phạm vi chưa xác minh. Không đọc test. Khóa manifest trước chấm.
+3. So cặp trên cùng tập đủ HTML, báo thêm B1 và B3 dự phòng B1 trên toàn bộ hàng đủ URL. W50 pilot 62 biến và 073 combined 83 biến dùng đúng từng model, calibrator và ngưỡng của 25 fold. Nếu phải dựng lại, kiểm số đếm held khớp 073. Trung bình 25 phép đo ngoài nguồn, không cộng thành 25 tập. Báo TP/FP/TN/FN, Recall, FPR, Precision, F1 lớp dương, Macro-F1, ROC-AUC. Lưu nguồn, cấu hình và số đo. Không dùng kết quả để điều chỉnh trong lượt. Nếu dùng cho phát triển sau này thì không tái dùng làm xác nhận.
