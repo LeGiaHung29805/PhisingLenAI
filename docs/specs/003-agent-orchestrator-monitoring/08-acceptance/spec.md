@@ -1,5 +1,7 @@
 # 08 · Nghiệm thu theo đường đi của dữ liệu
 
+**VN-SCOPE-3 · HOLD** · 14/240 cặp đạt. Chưa đạt E2 và U01. [Kết quả khóa](../../../../eval/agents/vn_scope3/README.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)
+
 [Đánh giá 96 cặp](../../../../eval/agents/vn_scope2/README.md) · [P0 và hạ tầng sau đối chiếu VinUni](../06-monitoring/p0-vinuni.md) · HOLD phát hành.
 
 [Bằng chứng P0 ngoại tuyến](../../../../eval/agents/vn_scope/README.md) · [Các khoảng trống trước pilot](../06-monitoring/vinuni-infra.md) · HOLD phát hành.

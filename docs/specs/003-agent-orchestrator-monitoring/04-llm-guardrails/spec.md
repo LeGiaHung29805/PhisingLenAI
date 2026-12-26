@@ -1,5 +1,7 @@
 # 04 · Hợp đồng diễn giải và phòng chống prompt injection
 
+**VN-SCOPE-3 · HOLD** · 0 lần gọi LLM khi suy luận. Chưa kiểm chứng mọi kiểu chèn lệnh. [Ràng buộc và phép thử](../../../../eval/agents/vn_scope3/protocol.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)
+
 [Kiểm soát văn bản](../../../../eval/agents/vn_scope2/guard_probes.py) · [Kết quả và giới hạn](../../../../eval/agents/vn_scope2/README.md). Chưa nghiệm thu đủ mười họ.
 
 [Kiểm soát LOCAL_ONLY của VN-SCOPE-1](../02-agent-rules-risk/scope-p0.md) · [Thử chặn tệp, socket và tiến trình](../../../../tests/unit/test_vn_scope.py). Chưa chứng minh guardrail của dịch vụ.

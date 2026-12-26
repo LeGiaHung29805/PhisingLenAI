@@ -1,5 +1,7 @@
 # Feature Specification: Trợ lý xác minh website, điều phối và giám sát
 
+**VN-SCOPE-3 · HOLD** · 14/240 cặp đúng cả hai nhánh, còn 23/406 lượt gán sai. [Kết quả 240 cặp](../../../eval/agents/vn_scope3/README.md) · [Việc P0 còn mở](05-evaluation/scope3-p0.md)
+
 **VN-SCOPE-2 · HOLD** · [Kết quả 96 cặp](../../../eval/agents/vn_scope2/README.md) · [P0 sau kiểm thử API và PostgreSQL, kế hoạch theo VinUni](06-monitoring/p0-vinuni.md)
 
 **VN-SCOPE-1 · thử nghiệm ngoại tuyến, HOLD phát hành** · [Luật P0](02-agent-rules-risk/scope-p0.md) · [72 cặp mới so với REVIEW](../../../eval/agents/vn_scope/README.md) · [Đối chiếu VinUni Phase1 và Phase2](06-monitoring/vinuni-infra.md)

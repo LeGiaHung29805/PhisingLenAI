@@ -1,0 +1,465 @@
+{
+  "topics": {
+    "BANK": [
+      "(?:lenh|ma) (?:ck|chuyen khoan|chuyen tien|giao dich)",
+      "(?:app|ung dung|tai khoan|tk) (?:ngan hang|nh|bank)",
+      "(?:internet|mobile|smart) banking",
+      "(?:lich su|trang thai|tra soat) giao dich",
+      "(?:bien dong|tru vao) so du",
+      "(?:bao no|ghi no) (?:tk|tai khoan)",
+      "(?:chuyen tien|chuyen khoan|ck) (?:lien ngan hang|nhanh|nham|qua ngan hang)",
+      "(?:lenh chuyen|giao dich) (?:bi treo|dang cho|dang xu ly)",
+      "(?:ngan hang|bank) (?:tru tien|bao tru|gui tin|thong bao)"
+    ],
+    "DELIVERY": [
+      "(?:buu kienn?|buu gui|buu pham|kien hang)",
+      "(?:ma|so|tra) (?:van don|vd|don giao)",
+      "(?:shipper|nhan vien giao hang|buu ta)",
+      "(?:don vi|ben|hang) (?:van chuyen|giao nhan|giao hangg?)",
+      "(?:giao hangg?|phat hang|giao lai) (?:thu tien|that bai|tan noi|khong thanh cong)",
+      "(?:don|hang|tien|thu ho) cod",
+      "(?:don hang|goi hang|don ship) (?:sap giao|dang giao|cho giao|bi giu)",
+      "(?:phi ship|cuoc van chuyen|buu cuc)"
+    ],
+    "PUBLIC": [
+      "(?:dich vu|dv) cong",
+      "(?:vneid|vne id|vssid|etax mobile|bhxh)",
+      "(?:ma|tai khoan|app|cap nhat|xac thuc) dinh danh",
+      "(?:dinh danh|can cuoc|thue) dien tu",
+      "(?:bao hiem xa hoi|bao hiem y te)",
+      "(?:can bo|chi cuc|co quan|cuc) thue",
+      "(?:cong an|uy ban|can bo) (?:phuong|xa|quan|huyen)",
+      "(?:cap doi|lam lai|cap nhat|tich hop) (?:can cuoc|cccd)",
+      "(?:cong|app|ung dung) (?:dvc|thue|bao hiem|chinh phu)"
+    ],
+    "JOB": [
+      "(?:ctv|cong tac vien|tuyen dung)",
+      "(?:viec lam|lam viec|viec nhe|viec them|viec) (?:online|tai nha|luong cao|qua mang)",
+      "(?:lam|nhan|chay|thuc hien) (?:nhiem vu|nv|don ao)",
+      "(?:tuyen|nhan) (?:viec|nhan su|nhan vien|nguoi lam)",
+      "(?:thu viec|phi xin viec|ho so xin viec)",
+      "(?:chot don|tang tuong tac|danh gia san pham|giat don) (?:kiem tien|lay hoa hong|nhan hoa hong|thue)",
+      "(?:coc|ung tien|dong phi) (?:de )?(?:lam viec|nhan viec|nhan don|nhan nhiem vu)",
+      "(?:nguoi|ben|nha) tuyen"
+    ],
+    "SHOP": [
+      "(?:hoan|tra) (?:lai )?tien (?:don|hang|mua|tu shop)",
+      "(?:yeu cau|xin|doi|cho|duoc) hoan tien",
+      "(?:tra hang|doi tra|hoan hang|tra don)",
+      "(?:san thuong mai|san tmdt|san mua sam|san ban hang)",
+      "(?:don mua|don da mua|lich su mua hang)",
+      "(?:shopee|lazada|tiki|tiktok shop)",
+      "(?:shop|nguoi ban|gian hang|cua hang) (?:bao|hen|doi|gui|hoan|tra)",
+      "(?:khoan hoan|tien hoan|hoan mot phan|hoan du tien)"
+    ],
+    "SOCIAL": [
+      "(?:binh chon|bau chon|binh bau)",
+      "(?:vote|vot) (?:giup|gium|dum|ho|cho)",
+      "(?:facebook|fb|zalo|za lo|messenger|mang xa hoi|mxh)",
+      "(?:dang nhap|login) (?:bang |qua )?(?:ma )?qr",
+      "(?:ma )?qr (?:de )?(?:dang nhap|login)",
+      "(?:duyet|xac nhan|phe duyet) (?:phien |yeu cau )?dang nhap",
+      "(?:nho|nhan tin nho) (?:quet ma|quet qr|vote|dang nhap)",
+      "(?:tai khoan|nick) (?:ban be|nguoi quen|ban than|bi hack)"
+    ],
+    "EDU": [
+      "(?:hoc bongg?|hoc bogn|du hoc|nhap hoc|tuyen sinh)",
+      "(?:truong|khoa) (?:dai hoc|dh|cao dang)",
+      "(?:phong dao tao|phong cong tac sinh vien|van phong truong)",
+      "(?:ho so|thu|giay) (?:xet tuyen|trung tuyen|nhan hoc|bao nhap hoc)",
+      "(?:dang ky|nop don|nop ho so) (?:di hoc|vao truong|xet hoc ba|thi dai hoc)",
+      "(?:hoc phi|mien giam hoc phi|ho tro hoc tap)",
+      "(?:the sinh vien|ma sinh vien|cong sinh vien|ho so sinh vien)"
+    ],
+    "TRAVEL": [
+      "(?:dat|coc|giu|thue|book|booking) phong",
+      "(?:khach sanh?|homestay|home stay|nha nghi|resort)",
+      "(?:co so|noi|dich vu) luu tru",
+      "(?:le tan|chu nha nghi|chu homestay|quay tiep tan)",
+      "(?:ma|xac nhan|phieu) (?:dat cho|booking|giu cho)",
+      "(?:tien coc|dat coc|chuyen coc) (?:giu cho|giu phong|thue phong|dat phong)",
+      "(?:agoda|airbnb|booking com)",
+      "(?:phong nghi|phong don|phong doi|villa) (?:da dat|da book|con trong)"
+    ],
+    "INVEST": [
+      "(?:dau tu|chung khoan|co phieu|trai phieu|forex)",
+      "(?:san|kenh|nhom) (?:giao dich|tien ao|tien so|crypto|tai chinh)",
+      "(?:rut|chot|nhan) (?:tien )?(?:lai|loi nhuan|lai suat)",
+      "(?:lenh|yeu cau|phi) rut (?:von|tien|lai)",
+      "(?:tai khoan|tk|so du|vi) (?:tren san|giao dich chung khoan)",
+      "(?:nap von|gop von|goi sinh loi|lai khung)",
+      "(?:san|quy) (?:bao lai|cam ket lai|khoa rut|giu tien)",
+      "(?:rut tien|rut von) (?:tren|tu|khoi) san"
+    ],
+    "LOAN": [
+      "(?:khoan vay|tien vay|vay von|vay tien|giaii? ngan)",
+      "(?:app|ung dung|hop dong|ho so|don|ben cho) vay",
+      "vay (?:nhanh|nong|gap|online|qua mang|tieu dung|tin chap|the chap|tra gop)",
+      "(?:dang ky|lam thu tuc|xin|duyet|de nghi) vay",
+      "(?:han muc|hop dong|ho so) tin dung",
+      "(?:cong ty tai chinh|phi bao hiem khoan vay)",
+      "(?:no vay|lai vay|nguoi di vay|ben di vay)"
+    ],
+    "REWARD": [
+      "(?:trung|tug|du|linh|nhan) thuong",
+      "(?:trung|nhan|linh|doi) (?:qua|giai)",
+      "(?:quay so|boc tham|rut tham|vong quay) (?:may man|trung thuong|nhan qua)",
+      "(?:mini game|minigame|giveaway)",
+      "(?:chuong trinh|su kien) (?:khuyen mai|tang qua|tri an)",
+      "(?:ma|phieu|ve) (?:quay so|du thi|du thuong|nhan qua)",
+      "(?:giai dac biet|giai nhat|qua tang mien phi)",
+      "(?:tin|thong bao|cuoc goi) bao trung"
+    ],
+    "RECOVERY": [
+      "(?:lay|doi|tim|kiem|go) lai (?:so |khoan )?tien",
+      "(?:thu hoi|giai cuu|truy thu) (?:khoan )?(?:tien|von|tai san)",
+      "(?:go|mo khoa|cuu) (?:khoan )?tien (?:bi )?(?:treo|dong bang|lua|mat)",
+      "doi (?:lai )?tien (?:ho|giup|gium|dum|thue)",
+      "(?:dich vu|ho tro|nhan|giup) (?:doi no|thu hoi|go tien|hoan lai tien bi lua)",
+      "(?:luat su|chuyen gia|doi nhom) (?:ho tro |giup )?(?:doi tien|go von|thu hoi|lay lai)",
+      "(?:tien|so tien|khoan tien) (?:da |tung )?bi (?:lua mat|chiem doat|lua truoc do)"
+    ]
+  },
+  "facts": {
+    "PENDING": [
+      "(?:lenh|lenh chuyen|lenh ck|giao dich|khoan chuyen|tien chuyen) (?:van |con )?(?:dang |bi )?(?:treo|pending|cho|xu ly)",
+      "(?:app|ngan hang|he thong|lich su) (?:dang |van )?(?:hien|bao|ghi) (?:dang )?(?:cho|xu ly|treo|pending)",
+      "(?:dang|van|con) (?:cho |doi )?xu ly",
+      "(?:cho|doi) (?:ngan hang )?(?:xu ly|duyet lenh)",
+      "(?:trang thai|tinh trang) (?:la |van la )?(?:pending|dang cho|treo|dang xu ly)"
+    ],
+    "DEBITED": [
+      "(?:da|bi|vua|moi) (?:bi )?(?:tru|cat) (?:tien|so du|vao tai khoan|vao tk)",
+      "(?:tru tien|tru so du|ghi no|bao no|tru vao tk) (?:roi|rui|roy|ui|r|xong)",
+      "(?:tien|so du|tk|tai khoan) (?:da |vua )?(?:bi tru|bi rut|da giam|da tru|da bi ghi no)",
+      "(?:app|ngan hang|bank|nh) (?:da |moi )?(?:bao tru|tru tien|tru so du|bao no|ghi no)",
+      "(?:da|vua) (?:ghi no|tru khoi tk|tru khoi tai khoan|tru roi)"
+    ],
+    "NOT_RECEIVED": [
+      "(?:ben kia|phia kia|dau kia|ben nhan|nguoi nhan|nguoi thu huong|nguoi ta|ben do|ben te|ho) (?:bao |noi |keu |bao la |van |thi ){0,2}(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:nhan|thay|co tien|bao co|duoc cong)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:thay )?tien (?:vao|ve|toi|den) (?:ben kia|ben nhan|dau kia|tai khoan ho)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:nhan duoc tien|thay tien vao|thay tien ve|thay bao co|duoc ghi co)",
+      "(?:tk|tai khoan) (?:ben nhan|ben kia|nguoi nhan|cua ho) (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:duoc cong|tang|bao co|co tien)",
+      "(?:tien|khoan ck) (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:toi|den|qua) (?:tay )?(?:ben kia|phia kia|dau kia|ben nhan|nguoi nhan|nguoi thu huong|nguoi ta|ben do|ben te|ho)"
+    ],
+    "RECEIVED": [
+      "(?:ben kia|phia kia|dau kia|ben nhan|nguoi nhan|nguoi thu huong|nguoi ta|ben do|ben te|ho) (?:bao |noi |keu |xac nhan |bao la ){0,2}(?:da|vua|moi) (?:nhan|thay tien|co tien|duoc cong)",
+      "(?:ben kia|phia kia|dau kia|ben nhan|nguoi nhan|nguoi thu huong|nguoi ta|ben do|ben te|ho) (?:bao |noi |keu )?(?:nhan|nhan duoc|nhan tien|co tien|thay tien|thay tien vao|thay tien ve) (?:roi|rui|roy|ui|r|xong)",
+      "(?:ben kia|phia kia|dau kia|ben nhan|nguoi nhan|nguoi thu huong|nguoi ta|ben do|ben te|ho) (?:bao co|xac nhan da nhan|bao nhan duoc|bao tien ve|bao tien vao)",
+      "(?:tien|khoan ck) (?:da |vua )(?:toi|den|qua|vao tk|vao tai khoan) (?:tay )?(?:ben kia|phia kia|dau kia|ben nhan|nguoi nhan|nguoi thu huong|nguoi ta|ben do|ben te|ho)",
+      "(?:da|vua) (?:thay tien vao|thay bao co|duoc ghi co)"
+    ],
+    "MULTIPLE": [
+      "(?:hai|2|ba|3|nhieu|may|vai|ca chuc) (?:don|kien|goi hang|buu pham|buu kien|ma van don)",
+      "(?:don|kien|goi hang) (?:bi )?(?:trung ten|giong nhau|de lan|de nham|trung nguoi nhan)",
+      "(?:trung|cung|giong) ten (?:nguoi nhan|nguoi dat|tren don)",
+      "(?:hon|tren) (?:mot|1) (?:don|kien|buu gui)",
+      "(?:nham|lan|roi) (?:giua |may |cac )?(?:cac don|cac kien|don voi don|kien voi kien|don nay voi don)"
+    ],
+    "ONE": [
+      "(?:chi|dung|co moi|duy nhat|chi dung|chi co) (?:mot|1) (?:kien|don|goi hang|buu kien|buu pham|ma van don)",
+      "(?:mot|1) (?:don|kien|buu pham|goi hang|buu kien)(?: hang| nay| ni)? (?:thoi|duy nhat|thui|a thoi)",
+      "(?:don|kien|buu gui) (?:nay|ni) (?:thoi|duy nhat)",
+      "(?:co|nhan|dat|cho) (?:dung |moi )?(?:mot|1) (?:don|kien|goi hang) (?:le|doc nhat|thoi|duy nhat)",
+      "(?:don hang|kien hang|don|kien) (?:thi )?(?:chi|co moi|chi co|dung) (?:mot|1)"
+    ],
+    "MISMATCH": [
+      "(?:ma(?: van don| vd| don| kien| buu gui| tren tin| trong tin| tren app| tren kien| nay| ni)?|so van don) (?:lai |bi )?(?:sai|lech|khac|nham)",
+      "(?:ma(?: van don| vd| don| kien| buu gui| tren tin| trong tin| tren app| tren kien| nay| ni)?|so van don) (?:lai )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:trung|khop|giong|dung|an khop)",
+      "(?:sai|lech|khac|nham) (?:ma(?: van don| vd| don| kien| buu gui| tren tin| trong tin| tren app| tren kien| nay| ni)?|so van don)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:trung|khop|giong|dung) (?:voi )?(?:ma(?: van don| vd| don| kien| buu gui| tren tin| trong tin| tren app| tren kien| nay| ni)?|so van don)",
+      "(?:hai|2) ma (?:lai )?(?:khac nhau|lech nhau|mot dang mot neo)"
+    ],
+    "MATCH": [
+      "(?:ma(?: van don| vd| don| kien| buu gui| tren tin| trong tin| tren app| tren kien| nay| ni)?|so van don) (?:lai |hoan toan )?(?:khop|trung|dung|y chang|giong nhau|giong het|giong voi)",
+      "(?:khop|trung|dung|y chang|giong het) (?:voi )?(?:ma(?: van don| vd| don| kien| buu gui| tren tin| trong tin| tren app| tren kien| nay| ni)?|so van don)",
+      "(?:hai|2) ma (?:y nhau|giong nhau|nhu nhau|trung nhau)",
+      "(?:so|doi chieu) (?:ma(?: van don| vd| don| kien| buu gui| tren tin| trong tin| tren app| tren kien| nay| ni)?|so van don) (?:thay |thi )?(?:trung|khop|dung)",
+      "(?:cung mot|cung 1) (?:ma van don|ma kien|ma don)"
+    ],
+    "REQUESTED": [
+      "(?:doi|hoi|xin|yeu cau|keu) (?:bat |mo |cap |cho phep )?(?:quyen(?: (?:dieu khien|truy cap|kiem soat))?|(?:quyen )?tro nang|accessibility)(?: tro nang| truy cap| dieu khien)?",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:cap|bat|mo|cho|dong y cap) (?:quyen(?: (?:dieu khien|truy cap|kiem soat))?|(?:quyen )?tro nang|accessibility)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:cho|cho phep|de) (?:app |ung dung |ho )?(?:dieu khien|truy cap|kiem soat)",
+      "(?:quyen|tro nang|quyen tro nang) (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:duoc )?(?:bat|mo|cap|cho phep)",
+      "(?:tu choi|bo qua) (?:cap |bat |cho )?(?:quyen(?: (?:dieu khien|truy cap|kiem soat))?|(?:quyen )?tro nang|accessibility)"
+    ],
+    "GRANTED": [
+      "(?:da|vua|lo|moi) (?:cap|bat|mo|cho) (?:quyen(?: (?:dieu khien|truy cap|kiem soat))?|(?:quyen )?tro nang|accessibility)",
+      "(?:bat|mo|cap|cho) (?:quyen(?: (?:dieu khien|truy cap|kiem soat))?|(?:quyen )?tro nang|accessibility)(?: cho app| tro nang| may)? (?:roi|rui|roy|ui|r|xong)",
+      "(?:da|lo|vua) (?:cho|cho phep|de) (?:app |ung dung |ho )?(?:dieu khien|truy cap|kiem soat)",
+      "(?:tro nang|quyen tro nang|quyen dieu khien) (?:da |dang )?(?:duoc bat|duoc cap|dang bat|bat roi|mo roi)",
+      "(?:cho|cho phep) (?:app |ung dung )?(?:dieu khien|truy cap|kiem soat)(?: may| thiet bi| dien thoai)? (?:roi|rui|roy|ui|r|xong)"
+    ],
+    "DOWNLOADED": [
+      "(?:moi|chi|chi moi|vua moi) (?:tai|download|down) (?:tep|file|app|apk|ung dung|ve|xuong)",
+      "(?:tai|download|down) (?:tep |app |file |apk )?(?:ve|xuong|xong) (?:thoi|thui|ma chua cai)",
+      "(?:tep|file|apk|app|ung dung) (?:chi |moi |chi moi )(?:duoc )?tai",
+      "(?:tai|download) (?:ve |xong |file |app ){1,2}(?:nhung |ma )?(?:chua|chx|ch|chwa)(?: co| he)? cai",
+      "(?:moi|chi) (?:luu|co) (?:tep|file|apk) (?:ve|tren|trong) may"
+    ],
+    "INSTALLED": [
+      "(?:da|lo|vua|moi) cai(?: dat)? (?:app|tep|file|apk|ung dung|vao may|xong|roi)",
+      "cai(?: dat)? (?:app |ung dung |file |apk |vao may )?(?:roi|rui|roy|ui|r|xong)",
+      "(?:app|ung dung|apk|tep) (?:da |vua )?(?:duoc cai|cai xong|cai roi|da cai)",
+      "(?:da|vua) (?:hoan tat|hoan thanh) (?:buoc )?cai dat",
+      "(?:da|lo) cai(?: dat)? (?:no|cai do|len may|tren may)"
+    ],
+    "UNPAID": [
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:tien|coc|khoan ung|phi|dong nao|gi)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:ung|tam ung|dat coc|coc|nap tien|chuyen khoan|ck)",
+      "(?:khoan ung|tien coc|tien ung|tien lam viec) (?:thi |van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:cho|sang|qua) (?:ho|ben tuyen|ben do|nguoi tuyen)",
+      "(?:van|con|(?:toi|minh|em|tui|to|tau|t|e|con|chau)) (?:chua|chx|ch|chwa)(?: co| he)? (?:chuyen|dong|nop|tra|gui)"
+    ],
+    "PART_PAID": [
+      "(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:duoc |co |moi |truoc )?(?:mot phan|1 phan|(?:mot |1 |phan |co )?nua|50 phan tram)",
+      "(?:ung|tam ung|nap|coc|dat coc) (?:duoc |truoc )?(?:mot phan|1 phan|(?:mot |1 |phan |co )?nua|50 phan tram)",
+      "(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:tien|tien coc|tien ung|phi|khoan ung) (?:duoc |co )?(?:mot phan|1 phan|(?:mot |1 |phan |co )?nua|50 phan tram)",
+      "(?:tien ung|tien coc|khoan ung) (?:moi |da )?(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:mot phan|1 phan|(?:mot |1 |phan |co )?nua|50 phan tram)",
+      "(?:da|vua|moi) (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:mot it|chut it|it tien|vai phan)"
+    ],
+    "CHANGED": [
+      "(?:doi|thay doi|thay) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)",
+      "(?:doi|chuyen|chuyen qua|chuyen sang|doi sang|doi qua) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong) (?:khac|moi)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan tien| nhan coc| nhan)? (?:da |bi |lai )?(?:doi|thay doi|thay moi)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan tien| nhan coc)? (?:da )?(?:khac|khong con nhu|khong trung|khong giong) (?:voi )?(?:ban dau|lan dau|truoc|cu|luc dau)",
+      "(?:gui|dua|bao|cho|cung cap) (?:lai )?(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong) (?:moi|khac)",
+      "(?:yeu cau|bat|keu|bao|doi) (?:ck|chuyen|chuyen tien|chuyen khoan) (?:qua|sang|cho|vao) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong) (?:moi|khac)"
+    ],
+    "SAME": [
+      "(?:van|van la|van dung|van giu|van giu nguyen|y) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan coc| nhan tien)? (?:cu|do|ay|ban dau|nhu cu)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:doi|thay doi|thay) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan coc| nhan tien)? (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:bi )?(?:doi|thay doi|thay|khac)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan coc| nhan tien)? (?:van )?(?:y cu|nhu cu|nhu truoc|giu nguyen|y chang|nhu ban dau|la so cu|la nguoi cu)",
+      "(?:giu nguyen|giu y|van dung) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong) (?:van )?(?:trung|giong) (?:voi )?(?:luc dau|truoc|ban dau|lan dau|so cu)"
+    ],
+    "PART_REFUND": [
+      "(?:hoan|tra|gui lai) (?:lai |duoc |co |tien ){0,2}(?:mot phan|1 phan|(?:mot |1 |phan |co )?nua|50 phan tram)",
+      "(?:nhan lai|lay lai|nhan ve|duoc tra lai) (?:duoc |co )?(?:mot phan|1 phan|(?:mot |1 |phan |co )?nua|50 phan tram)",
+      "(?:tien hoan|khoan hoan|tien tra lai) (?:moi |chi |ve |duoc ){1,3}(?:mot phan|1 phan|(?:mot |1 |phan |co )?nua|50 phan tram)",
+      "(?:moi|chi) (?:ve|duoc tra|nhan duoc) (?:co )?(?:mot phan|1 phan|(?:mot |1 |phan |co )?nua|50 phan tram)",
+      "(?:hoan|tra lai|nhan lai) (?:van |con )?(?:thieu|chua du|khong du)"
+    ],
+    "FULL_REFUND": [
+      "(?:hoan|tra lai) (?:lai |tien |duoc ){0,2}(?:du|het|tron|toan bo|day du|100 phan tram)",
+      "(?:nhan lai|lay lai|nhan ve) (?:duoc )?(?:du|het|toan bo|tron)",
+      "(?:tien hoan|khoan hoan|tien tra lai) (?:da |ve |ve lai ){1,2}(?:du|het|toan bo)",
+      "(?:da|vua) (?:ve du|duoc hoan het|nhan du tien hoan)",
+      "(?:du|het|toan bo) (?:tien hoan|so tien hoan) (?:da ve|ve roi|da nhan)"
+    ],
+    "OUTSIDE": [
+      "(?:qua|theo|vao|tren|gui|dung|bam|mo) (?:link|duong dan|trang|web|website) (?:rieng|ngoai|khac|ho gui|shop gui)",
+      "(?:lam|gui|hoan|xu ly|yeu cau|trao doi|chat|lien he) (?:tien |yeu cau )?(?:o |ra )?ngoai (?:san|app|ung dung|don)",
+      "(?:link|trang|web|duong dan) (?:gui rieng|ngoai san|ngoai app|gui qua tin nhan)",
+      "(?:keu|bao|dan|dua|chuyen) (?:ra|sang|qua) (?:ngoai san|trang khac|web khac|link khac|zalo)",
+      "(?:qua|tren) (?:trang|duong dan|link) (?:ma )?(?:ben ban|shop|ho) (?:gui|nhan)"
+    ],
+    "IN_APP": [
+      "(?:gui|bam|lam|tao|nhan|chon|yeu cau|xin) (?:yeu cau |hoan |hoan tien |ngay ){0,3}(?:trong|tren|tai) (?:don|app|san|ung dung)",
+      "(?:ngay|truc tiep) (?:tren|trong|tai) (?:don|app|san|ung dung)",
+      "(?:trong|tren|tai) (?:don goc|don mua|don hang|app cua san|ung dung cua san)",
+      "(?:nut|muc|chuc nang) (?:yeu cau )?(?:hoan tien|tra hang|doi tra) (?:trong|tren|cua) (?:don|san|app)",
+      "(?:vao|tu|mo) (?:don goc|don hang|don mua) (?:de |roi )?(?:bam|yeu cau|xin|chon)"
+    ],
+    "SCANNED": [
+      "(?:moi|chi|chi moi) (?:quet|scan)(?: ma)?(?: qr)?",
+      "(?:quet|scan)(?: ma)?(?: qr)? (?:thoi|thui|xong thoi|roi thoi)",
+      "(?:quet|scan)(?: ma)?(?: qr)? (?:roi |xong )?(?:nhung |ma )?(?:chua|chx|ch|chwa)(?: co| he)? (?:duyet|dong y|bam|xac nhan|dang nhap)",
+      "(?:qr|ma qr|ma dang nhap) (?:thi )?(?:chi|moi) (?:duoc )?quet",
+      "(?:dung|dung lai) (?:o |tai )?buoc (?:quet|scan)"
+    ],
+    "APPROVED": [
+      "(?:da|lo|vua) (?:bam |an |nhan )?(?:duyet|dong y|chap nhan|cho phep|cho|xac nhan) (?:phien |yeu cau )?(?:dang nhap|login)",
+      "(?:duyet|cho|xac nhan|dong y) (?:phien |yeu cau )?(?:dang nhap|login) (?:roi|rui|roy|ui|r|xong)",
+      "(?:an|bam|nhan) (?:nut )?(?:duyet|dang nhap|cho phep|dong y) (?:roi|rui|roy|ui|r|xong)",
+      "(?:da|lo|vua) (?:an|bam|nhan) (?:nut )?(?:dang nhap|duyet)",
+      "(?:phien|yeu cau) dang nhap (?:da duoc duyet|da duyet|duyet roi)"
+    ],
+    "DENIED": [
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:tung )?nho (?:gi|ai|toi|minh|em|tui|binh chon|vote|giup|quet)",
+      "(?:noi|bao|keu|tra loi|khang dinh) (?:la )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? nho",
+      "(?:phu nhan|bac bo) (?:loi nho|viec nho|tin nhan|da nho|co nho)",
+      "(?:nguoi quen|ban ay|ban do|no|ho|ban) (?:da )?(?:phu nhan|(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? nho)",
+      "(?:dau co|co bao gio|co he) nho"
+    ],
+    "AGREED": [
+      "(?:xac nhan|bao|noi|tra loi|keu) (?:dung |la |dung la )?(?:co|da) nho",
+      "(?:dung|dung la|dung co|qua that co) nho",
+      "(?:ban ay|nguoi quen|no|ho|ban do|ban) (?:dung la )?(?:co|da) nho",
+      "(?:loi nho|viec nho) (?:la )?(?:co that|that|dung)",
+      "(?:co|da) nho (?:that|thiet|minh|toi|tui|em|binh chon|vote|quet)"
+    ],
+    "PROXY": [
+      "(?:nop|lam|man|dien|gui|dang ky) (?:ho|gium|dum|giup|thay)",
+      "(?:lam|nop|dien|man|gui) (?:don|ho so|hs|giay to) (?:giup|gium|dum|ho|thay|cho (?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))?)",
+      "(?:ho so|don) (?:la )?(?:cua|cho) (?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))?",
+      "(?:dung ten|mang ten) (?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))?",
+      "(?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))? (?:la nguoi )?(?:dung ten|nho nop|nho lam)"
+    ],
+    "SELF": [
+      "(?:ho so|don|hs) (?:nay |ni )?(?:la )?(?:cua|cho) (?:chinh )?(?:toi|minh|em|tui|to|tau|t|e|con|chau)",
+      "(?:dung ten|mang ten|ghi ten) (?:chinh )?(?:toi|minh|em|tui|to|tau|t|e|con|chau)",
+      "(?:toi|minh|em|tui|to|tau|t|e|con|chau) (?:tu |la nguoi )?dung ten",
+      "(?:lam|dang ky|nop|man) (?:ho so )?cho (?:chinh )?(?:toi|minh|em|tui|to|tau|t|e|con|chau)",
+      "(?:chinh )?(?:toi|minh|em|tui|to|tau|t|e|con|chau) tu (?:lam|nop|dang ky) (?:ho so|don)"
+    ],
+    "DOC_SENT": [
+      "(?:da|lo|vua|moi) (?:gui|nop|up|tai len|chuyen) (?:ban |file )?(?:anh|hinh|scan|chup)",
+      "(?:gui|nop|up|chuyen) (?:anh|hinh|ban chup)(?: giay to| cccd| can cuoc| ho so)? (?:roi|rui|roy|ui|r|xong)",
+      "(?:da|vua|lo) tai (?:anh|hinh|ban chup)(?: giay to| cccd)? len",
+      "(?:anh|hinh|ban chup)(?: giay to| cccd)? (?:da |vua )(?:duoc )?(?:gui|nop|up|tai len)",
+      "(?:gui|nop|up) (?:anh|hinh) (?:len|di|qua) (?:roi|rui|roy|ui|r|xong)"
+    ],
+    "DOC_LOCAL": [
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:gui|nop|up|tai|chuyen) (?:ban |file )?(?:anh|hinh|chup|scan)",
+      "(?:moi|chi) (?:chup|scan) (?:anh|hinh|giay to|cccd|can cuoc|xong|thoi)",
+      "(?:anh|hinh|ban chup)(?: giay to| cccd)? (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:duoc )?(?:gui|nop|tai|up)",
+      "(?:anh|hinh|ban chup) (?:van |con |chi ){1,2}(?:nam |luu )?(?:trong|tren) (?:may|dien thoai|dt)",
+      "(?:chi|moi) (?:luu|giu) (?:anh|hinh|ban chup)"
+    ],
+    "FOUND": [
+      "(?:xac nhan|bao|noi|kiem tra thay) (?:la )?(?:co|da) (?:dat|giu|book|phong|ten|ma|booking)",
+      "(?:tim thay|tra thay|tra ra|tim ra|co luu) (?:ma|don dat|ten|booking|thong tin dat)",
+      "(?:co ten|co ma|co don) (?:trong|tren) (?:he thong|so|danh sach|may)",
+      "(?:le tan|khach san|ben do|chu nha) (?:da )?(?:xac nhan dat|thay ma|thay ten|co booking|co don dat)",
+      "(?:ma dat|booking|don dat phong|cho dat) (?:da )?(?:duoc xac nhan|co tren he thong|co that|hop le)"
+    ],
+    "ABSENT": [
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:co |thay |co thay )?(?:dat phong|dat cho|booking|phong da dat|don dat phong)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:tim |tra |kiem )?(?:thay|ra|co) (?:ma|ten|thong tin dat|don dat|phieu dat)",
+      "(?:ma|ten|booking|don dat phong) (?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:co|nam|thay) (?:trong|tren) (?:so|danh sach|he thong)",
+      "(?:le tan|khach san|chu nha) (?:bao |noi )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:ghi nhan|nhan duoc) (?:don|ma|dat cho|booking)",
+      "(?:tra|tim|kiem) (?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:ra|thay) (?:ten|ma|booking|don dat)"
+    ],
+    "SWITCHED": [
+      "(?:doi|thay doi|thay) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)",
+      "(?:doi|chuyen|chuyen qua|chuyen sang|doi sang|doi qua) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong) (?:khac|moi)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan tien| nhan coc| nhan)? (?:da |bi |lai )?(?:doi|thay doi|thay moi)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan tien| nhan coc)? (?:da )?(?:khac|khong con nhu|khong trung|khong giong) (?:voi )?(?:ban dau|lan dau|truoc|cu|luc dau)",
+      "(?:gui|dua|bao|cho|cung cap) (?:lai )?(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong) (?:moi|khac)",
+      "(?:yeu cau|bat|keu|bao|doi) (?:ck|chuyen|chuyen tien|chuyen khoan) (?:qua|sang|cho|vao) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong) (?:moi|khac)"
+    ],
+    "UNCHANGED": [
+      "(?:van|van la|van dung|van giu|van giu nguyen|y) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan coc| nhan tien)? (?:cu|do|ay|ban dau|nhu cu)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:doi|thay doi|thay) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan coc| nhan tien)? (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:bi )?(?:doi|thay doi|thay|khac)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)(?: nhan coc| nhan tien)? (?:van )?(?:y cu|nhu cu|nhu truoc|giu nguyen|y chang|nhu ban dau|la so cu|la nguoi cu)",
+      "(?:giu nguyen|giu y|van dung) (?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong)",
+      "(?:(?:so )?(?:tai khoan|tk)|stk|st k|nguoi nhan|ben nhan|noi nhan|nguoi thu huong) (?:van )?(?:trung|giong) (?:voi )?(?:luc dau|truoc|ban dau|lan dau|so cu)"
+    ],
+    "DISPLAY": [
+      "(?:chi|moi|van chi) (?:hien|thay|co|nam|bao|hien thi) (?:o |tren |trong )?(?:app|web|san|ung dung|nen tang|vi san)",
+      "(?:tien|khoan rut|tien rut|tien lai) (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:thay )?(?:ve|vao|toi|duoc cong)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:thay )?(?:ve|vao) (?:tai khoan|tk|ngan hang|bank)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:nhan|thay) (?:duoc )?(?:tien rut|khoan rut|tien ve|tien vao)",
+      "(?:ngan hang|bank|tk|tai khoan) (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:bao co|thay tien|co tien|nhan tien)"
+    ],
+    "CREDITED": [
+      "(?:tien|khoan rut|tien rut|tien lai) (?:da |vua )(?:ve|vao|toi|duoc cong)",
+      "(?:da|vua|moi) (?:ve|vao) (?:tai khoan|tk|ngan hang|bank)",
+      "(?:da|vua|moi) nhan (?:duoc )?(?:tien rut|khoan rut|tien lai)",
+      "(?:tien|khoan rut|tien rut|tien lai) (?:ve|vao)(?: tk| tai khoan| ngan hang)? (?:roi|rui|roy|ui|r|xong)",
+      "(?:tk|tai khoan|ngan hang|bank) (?:da |vua )(?:bao co|duoc cong tien|nhan tien)"
+    ],
+    "FEE_EXTRA": [
+      "(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:them |rieng |truoc )?(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:rieng|truoc|them|moi rut|de rut|ngoai)",
+      "(?:bat|doi|yeu cau|phai|keu) (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:them |rieng |truoc )?(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?",
+      "(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:them|rieng) (?:mot khoan |khoan )?(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?",
+      "(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:thi )?(?:phai |bat )?(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:rieng|ngoai|truoc|them)",
+      "(?:bat|yeu cau|phai) (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:them|truoc) (?:moi|de) (?:duoc )?rut"
+    ],
+    "FEE_DEDUCT": [
+      "(?:tru|cat|khau tru) (?:thang |truc tiep |luon )?(?:vao|tu|trong) (?:khoan rut|tien rut|tien lai|so tien|tien ve|tien goc)",
+      "(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:se |duoc |bi |da |tu dong ){0,2}(?:khau tru|tru thang|tru luon|tru truc tiep|tru vao|tru tu)",
+      "(?:khau tru|tru|cat) (?:luon |thang |truc tiep )?(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:tu|vao|khi|trong|luc)",
+      "(?:khau tru|tru thang|tru truc tiep) (?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?",
+      "(?:khoan rut|tien rut) (?:da |bi |duoc )?(?:khau tru|tru) (?:tien )?phi"
+    ],
+    "NOTICE": [
+      "(?:chi|moi|vua moi) (?:co |nhan |nhan duoc )?(?:tin |thong bao |bao |tin nhan ){1,2}(?:da |duoc |da duoc )?(?:duyet|giai ngan|cho vay)",
+      "(?:tien|khoan vay|tien vay) (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:thay )?(?:ve|vao|toi|duoc cong)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:duoc )?(?:giai ngan|nhan tien vay|nhan khoan vay|nhan duoc tien vay)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:thay|co) tien (?:vao|ve)",
+      "(?:chi|moi) (?:co|thay|nhan duoc) (?:tin nhan|thong bao) (?:duyet|giai ngan|cho vay|vay)"
+    ],
+    "DISBURSED": [
+      "(?:tien|khoan vay|tien vay) (?:da |vua )(?:vao|ve|toi|duoc cong)",
+      "(?:da|vua|moi) (?:ve|vao) (?:tai khoan|tk|ngan hang|bank)",
+      "(?:da|vua|moi) nhan (?:duoc )?(?:tien vay|khoan vay|tien giai ngan|khoan giai ngan)",
+      "(?:tien|khoan vay|tien vay) (?:ve|vao)(?: tk| tai khoan| ngan hang)? (?:roi|rui|roy|ui|r|xong)",
+      "(?:tk|tai khoan|ngan hang|bank) (?:da |vua )(?:bao co|duoc cong tien|nhan tien)"
+    ],
+    "OWN": [
+      "(?:toi|minh|em|tui|to|tau|t|e|con|chau) (?:tu |la nguoi )?dung ten",
+      "(?:ho so|hop dong|khoan vay|don vay)(?: vay| nay| ni)? (?:la )?cua (?:chinh )?(?:toi|minh|em|tui|to|tau|t|e|con|chau)",
+      "(?:dung ten|mang ten|ghi ten) (?:chinh )?(?:toi|minh|em|tui|to|tau|t|e|con|chau)",
+      "(?:toi|minh|em|tui|to|tau|t|e|con|chau) tu (?:vay|dang ky|lam ho so|di vay)",
+      "chinh (?:toi|minh|em|tui|to|tau|t|e|con|chau) (?:dang ky|vay|di vay|lam ho so)"
+    ],
+    "RELATIVE": [
+      "(?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))? (?:la nguoi )?(?:dung ten|di vay|dang ky vay)",
+      "(?:dung ten|mang ten|ghi ten) (?:cua )?(?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))?",
+      "(?:ho so|hop dong|khoan vay|don vay)(?: vay| nay| ni)? (?:la )?cua (?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))?",
+      "(?:nguoi vay|nguoi dung ten|nguoi dang ky) (?:la )?(?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))?",
+      "(?:vay|dang ky vay) (?:bang|duoi) ten (?:nguoi nha|nguoi than|ba|me|ma|bo|cha|u|vo|chong|anh trai|chi gai|em trai|em gai|con trai|con gai|co ruot|di|cau|chu|anh|chi)(?: (?:toi|minh|em|tui|to|tau|t|e|con|chau))?"
+    ],
+    "ENTERED": [
+      "(?:da|co|tung) (?:tham gia|du thuong|du thi|quay so|boc tham|gui ma|dang ky du)",
+      "(?:tham gia|du thuong|dang ky|gui ma|quay so|boc tham) (?:chuong trinh |dot nay )?(?:roi|rui|roy|ui|r|xong)",
+      "(?:toi|minh|em|tui|to|tau|t|e|con|chau) (?:co |da )?(?:dang ky|du|tham gia) (?:dot|chuong trinh|su kien|minigame)",
+      "(?:da|co) dang ky (?:trung thuong|nhan qua|quay so|chuong trinh)",
+      "(?:da|co) (?:gui|nhap|dien) (?:ma|phieu) (?:du thuong|quay so)"
+    ],
+    "NO_ENTRY": [
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:tung )?(?:tham gia|du thuong|du thi|quay so|boc tham|dang ky)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:gui|nhap|dien) (?:ma|phieu) (?:du thuong|quay so)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? du (?:chuong trinh|dot|su kien)",
+      "(?:dau co|co bao gio|co he) (?:tham gia|dang ky|du thuong)",
+      "(?:chua|khong|hong) (?:lan nao|bao gio) (?:tham gia|dang ky|du thuong)"
+    ],
+    "BUY_MORE": [
+      "(?:phai|bat|doi|keu|yeu cau|bao) (?:mua|dat|chot) them",
+      "(?:mua|dat|chot) them (?:don|hang|do|san pham|mot don|1 don)",
+      "(?:mua|dat|chot) (?:hang|don|san pham) (?:them|moi|de) (?:duoc )?(?:nhan|lay|linh)",
+      "(?:phai|bat|yeu cau) (?:mua hang|dat don|chot don|mua san pham)",
+      "(?:len don|dat don|mua hang) (?:them|nua|bo sung)"
+    ],
+    "PAY_FEE": [
+      "(?:phai|bat|doi|keu|yeu cau|bao) (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:truoc |them )?(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?",
+      "(?:doi|thu|yeu cau) (?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?",
+      "(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:truoc|ship|nhan|gui|van chuyen|giao hang|de nhan|moi nhan)",
+      "(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:ship |nhan qua |van chuyen )?(?:thi )?phai (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan)",
+      "(?:phai|bat|doi|keu|yeu cau) (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:tien ship|cuoc|tien van chuyen|tien gui qua)"
+    ],
+    "FEE_UNPAID": [
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:khoan |dong )?(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?",
+      "(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:thi |van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:ung|dat coc|nop truoc|tra truoc|chuyen truoc) (?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:tien )?(?:cho )?(?:ben ho tro|ben thu hoi|luat su|dich vu)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:dong nao|tien gi|bat ky khoan phi nao)"
+    ],
+    "FEE_SENT": [
+      "(?:da|lo|vua|moi) (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:khoan |truoc )?(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?",
+      "(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:roi|rui|roy|ui|r|xong)",
+      "(?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)? (?:thi )?(?:da |vua )(?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan)",
+      "(?:da|lo|vua) (?:chuyen(?: khoan)?|ck|gui|nop|dong|tra|thanh toan) (?:tien )?(?:cho )?(?:ben ho tro|ben thu hoi|luat su|dich vu)",
+      "(?:da|lo|vua) (?:ung|dat coc|nop truoc|tra truoc|chuyen truoc) (?:tien )?(?:phi|phsi)(?: ho tro| dich vu| thu hoi| xu ly)?"
+    ],
+    "ACCESS_DENIED": [
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:cho|cho phep|de) (?:ho |ben do |ben ho tro |nguoi ta )?(?:dieu khien|truy cap|kiem soat)",
+      "(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:cap|bat|mo|cho|dong y cap) quyen",
+      "(?:tu choi|khong dong y) (?:cho |cap |cho phep )?(?:ho |ben do )?(?:quyen )?(?:dieu khien|truy cap|kiem soat)",
+      "(?:quyen dieu khien|quyen truy cap) (?:van )?(?:khong|hong|ko|k|kh|khg|khum|chua|chx|ch|chwa|chang|cha)(?: co| he)? (?:duoc )?(?:bat|mo|cap)",
+      "(?:tu choi|bo qua) (?:yeu cau )?(?:cap quyen|chia se quyen)"
+    ],
+    "ACCESS_GIVEN": [
+      "(?:da|lo|vua) (?:cho|cho phep|de) (?:ho |ben do |ben ho tro |nguoi ta )?(?:dieu khien|truy cap|kiem soat)",
+      "(?:da|lo|vua) (?:cap|bat|mo|cho) quyen",
+      "(?:cho|cho phep|de) (?:ho |ben do )?(?:dieu khien|truy cap|kiem soat)(?: may| dt| dien thoai| thiet bi)? (?:roi|rui|roy|ui|r|xong)",
+      "(?:cap|bat|mo|cho) quyen(?: dieu khien| truy cap)? (?:roi|rui|roy|ui|r|xong)",
+      "(?:ho|ben ho tro|ben do) (?:da|dang) (?:dieu khien|truy cap|kiem soat) (?:may|dien thoai|thiet bi|dt)"
+    ]
+  }
+}

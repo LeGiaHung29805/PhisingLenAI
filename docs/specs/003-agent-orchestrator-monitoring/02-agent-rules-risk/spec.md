@@ -1,5 +1,7 @@
 # 02 · Agent xác minh và giải thích
 
+**VN-SCOPE-3 · HOLD** · Chỉ 259/1.500 lượt cần tư vấn có đủ hành động. [Tiêu chí tư vấn](../../../../eval/agents/vn_scope3/actions.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)
+
 [VN-SCOPE-2 đã khóa](../../../../eval/agents/vn_scope2/agent.py) · [Đánh giá 96 cặp](../../../../eval/agents/vn_scope2/README.md) · [Sửa sau đo, chỉ hồi quy](../../../../eval/agents/vn_scope2/next_candidate.py)
 
 [Xử lý P0 theo từng vế và từng sự kiện](scope-p0.md) · [Đọc 648 lượt thực nghiệm](../../../../eval/agents/vn_scope/replay.md)

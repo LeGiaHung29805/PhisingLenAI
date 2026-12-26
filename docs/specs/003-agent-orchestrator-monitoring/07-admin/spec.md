@@ -1,5 +1,7 @@
 # 07 · Quản trị, phân quyền và hợp đồng cần bổ sung
 
+**VN-SCOPE-3 · HOLD** · Không cấp quyền xuất bản theo điểm tương đồng. [Trạng thái nguồn](../../../../eval/agents/vn_scope3/rag.md) · [Chấm độc lập](../../../../eval/agents/vn_scope3/blind.py) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)
+
 Đã kiểm tra từ chối vai trò AUDITOR khi không sở hữu phiên trên API thử. [P0 và hạ tầng sau đối chiếu VinUni](../06-monitoring/p0-vinuni.md)
 
 [Phạm vi quyền và audit khi chuyển lên hạ tầng](../06-monitoring/vinuni-infra.md). Bản thử VN-SCOPE-1 không cấp quyền đọc lời khai hay xác nhận thay cho admin.
