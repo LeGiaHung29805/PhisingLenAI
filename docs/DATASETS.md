@@ -6,6 +6,8 @@ Ngày rà soát 16/12/2026. Số lượng do tác giả công bố, trước khi
 
 ## Ưu tiên Việt Nam
 
+[Rà soát 075](../reports/independent-sources-075.md) cập nhật tình trạng sử dụng. Giữ v4 đã khóa. PhishVN v5 dùng lại dữ liệu v4. Content Study 1.6.0 bị hạn chế, chưa được nhập. CompPhish v5 chỉ là ứng viên quốc tế cách ly. Chưa xác nhận T019.
+
 | Nguồn | Hai lớp | Cách dùng và giới hạn |
 |---|---:|---|
 | [PhishVN v4](https://doi.org/10.17632/b97hxbxtpd.4) | 16.410 / 2.587 | Lõi 18.997 URL phục vụ đánh giá B1 tại Việt Nam. Có nhóm thời gian, kịch bản mạo danh và tầng tin cậy. 34.119 mẫu bronze thuộc phần mở rộng. Nhãn dương gồm cả lừa đảo khác. [Kiểm toán nhãn](https://github.com/vuthainguyen1602/phishvn/tree/dib-113195) |

@@ -1,0 +1,15 @@
+id,scope,version,positive,negative,unit,scheme,html,rights,decision,approved,evidence
+PhishVN,VN-targeted,5,2587,16410,core_records,collection_artifact,gated,CC-BY-4.0_public_only,development_overlap,0,https://data.mendeley.com/datasets/b97hxbxtpd/5
+Content,VN-text,1.6.0,207,1712,pages,unverified,absent,restricted_research_only,text_only_pending_permission,0,https://zenodo.org/records/24149594
+Infra,VN-targeted,bb80d49,NA,NA,domains,absent,absent,CC-BY-4.0_declared,domain_only,0,https://github.com/vuthainguyen1602/phishvn-infra/tree/bb80d49ffd590cec3e4f66be56e06a74d857a9f6
+RMIT,VN-targeted,1,178,0,eligible_urls_017,present,unverified,CC-BY-4.0,development_positive_only,0,https://doi.org/10.25439/rmt.32644527.v1
+ScamShieldVN,VN-unverified,037,15648,0,urls_with_scheme_037,present,unverified,review_required,development_no_matched_negatives,0,https://www.kaggle.com/datasets/pak3k8/scamshield-vn-vietnamese-scam-and-phishing-detection
+TrancoVN,VN-domain,037,NA,NA,domains,absent,absent,review_required,sampling_only,0,https://www.kaggle.com/datasets/ltngphqu/tranco-list-top-websites-in-vietnam
+VNPhish,VN-text,README,NA,NA,messages,not_applicable,absent,CC-BY-NC-4.0,wrong_modality,0,https://huggingface.co/datasets/wikiepeidia/vnphish-dataset/blob/main/README.md
+PhiUSIIL,international,066,59277,119894,eligible_urls_066,present,absent,CC-BY-4.0,development_overlap,0,https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
+Transfer,international,1.6.0,27947,27947,subsample_rows,host_only,absent,CC-BY-4.0_check_upstream,derived_overlap,0,https://zenodo.org/records/24301295
+CompPhish,international,5,7204,8154,url_html_pairs,unverified,reported,CC-BY-4.0,quarantine_pending_audit,0,https://data.mendeley.com/datasets/fmbs4kp9wz/5
+Websites,international,23477065,31641,28359,urls,unverified,not_documented,CC-BY-4.0,screen_only_pending_audit,0,https://zenodo.org/records/23477065
+Mallory,international,2,NA,NA,metadata,unverified,join_unverified,Apache-2.0_declared,keep_reserve_037,0,https://www.kaggle.com/datasets/rmdhirr/look-for-mallory
+HTMLMetadata,international,2,NA,NA,metadata,unverified,unverified,CC0-1.0_declared,keep_reserve_037,0,https://www.kaggle.com/datasets/niklaslange/html-url-metadata-for-phishing-sites
+Roberts,international,1,NA,NA,metadata,unverified,unverified,CC-BY-4.0_declared,keep_reserve_037,0,https://www.kaggle.com/datasets/shadowgibbon6/phishing-and-benign-pre-training-dataset

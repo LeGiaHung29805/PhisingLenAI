@@ -489,8 +489,10 @@
 
 ## Lộ trình 075–077
 
-- [ ] F7501 Rà nguồn cũ, tìm nguồn Việt Nam hai lớp và kiểm bằng chứng công khai.
-- [ ] F7502 Phân loại khả năng dùng cho từng tuyến, lập bảng thiếu hụt và kết luận T019.
-- [ ] F7503 Kiểm tra tài liệu, ghi bằng chứng và hai nhật ký.
+- [x] F7501 Rà nguồn cũ, tìm nguồn Việt Nam hai lớp và kiểm bằng chứng công khai.
+- [x] F7502 Phân loại khả năng dùng cho từng tuyến, lập bảng thiếu hụt và kết luận T019.
+- [x] F7503 Kiểm tra tài liệu, ghi bằng chứng và hai nhật ký.
 - [ ] F7601 Đăng ký và kiểm fixture P1, E-ID, XAI, dự phòng và p95.
 - [ ] F7701 Rà hiệu chuẩn, khóa bundle và lập quyết định G2 theo bằng chứng.
+
+[075 · Rà soát nguồn](../../../../reports/independent-sources-075.md) · [CSV](../../../../reports/sources-075.csv) · [Metadata](../../../../reports/metadata-075.json) · [Bàn giao](../../../next_turn/2026-12-26-075-sources.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-075-sources.md). 270 kiểm thử đạt. Chưa duyệt nguồn nào trong 14 nguồn. T019, V05 và F6603 vẫn mở. Không train hoặc mở test.

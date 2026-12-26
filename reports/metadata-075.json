@@ -1,0 +1,58 @@
+[
+  {
+    "endpoint": "https://api.datacite.org/dois/10.17632/b97hxbxtpd.5",
+    "checked_utc": "2026-12-26T13:04:32.242123+00:00",
+    "title": "PhishVN: A Time-Stamped Vietnamese URL Phishing Dataset with Impersonation-Scenario Labels and Confidence Tiers",
+    "rights": "cc-by-4.0",
+    "version_or_id": "10.17632/b97hxbxtpd.5",
+    "metadata_response_sha256": "1a2a80050fa296b19f08e373f4fdd3a13ddc36403c754d76d1a4fc60ae40a832"
+  },
+  {
+    "endpoint": "https://zenodo.org/api/records/24149594",
+    "checked_utc": "2026-12-26T13:04:32.118141+00:00",
+    "title": "PhishVN content study: page-content fusion and paraphrase-evasion data",
+    "rights": "restricted",
+    "version_or_id": "1.6.0",
+    "metadata_response_sha256": "ce0de307095bfce50af440d66360ef2db7b68827a80e4553db5fce90636faceb"
+  },
+  {
+    "endpoint": "https://zenodo.org/api/records/24301295",
+    "checked_utc": "2026-12-26T13:04:32.160144+00:00",
+    "title": "PhishVN URL benchmark: the external transfer corpora and the study's result logs",
+    "rights": "cc-by-4.0",
+    "version_or_id": "1.6.0",
+    "metadata_response_sha256": "60fd1eb19bd2083dd482a66208fb062ac6cc00530c054fd59a94283a87b4d628"
+  },
+  {
+    "endpoint": "https://api.github.com/repos/vuthainguyen1602/phishvn-infra/contents/README.md?ref=bb80d49ffd590cec3e4f66be56e06a74d857a9f6",
+    "checked_utc": "2026-12-26T13:04:31.564145+00:00",
+    "title": "PhishVN-Infra README",
+    "rights": "see README",
+    "version_or_id": "62a8622c9e50450f9775b07b8eeab31684dd9ae0",
+    "metadata_response_sha256": "22095aa3ca4367d2cdf730a8ef5751321080e066378041025cad3f55bb6e5bbc"
+  },
+  {
+    "endpoint": "https://api.figshare.com/v2/articles/32644527",
+    "checked_utc": "2026-12-26T13:04:32.338118+00:00",
+    "title": "Vietnam E-Commerce Phishing Websites (2022-2024) Data and Analysis",
+    "rights": "CC BY 4.0",
+    "version_or_id": 1,
+    "metadata_response_sha256": "2dac8faf9d7d691f9e72d48dec3393e1fe8227d1c125ae025b78ae24e6b1edcf"
+  },
+  {
+    "endpoint": "https://api.datacite.org/dois/10.17632/fmbs4kp9wz.5",
+    "checked_utc": "2026-12-26T13:04:32.267117+00:00",
+    "title": "CompPhish",
+    "rights": "cc-by-4.0",
+    "version_or_id": "10.17632/fmbs4kp9wz.5",
+    "metadata_response_sha256": "22743b005dbebfcddfbe1241b4ab8ae939788dc9c976e54c7394b79d29d0e310"
+  },
+  {
+    "endpoint": "https://zenodo.org/api/records/23477065",
+    "checked_utc": "2026-12-26T13:04:32.234118+00:00",
+    "title": "Phishing and Legitimate Websites Dataset",
+    "rights": "cc-by-4.0",
+    "version_or_id": 23477065,
+    "metadata_response_sha256": "80ecb30de862db742ea42375b07e295c9ff45c343f3be3947e7be33801dd68b6"
+  }
+]
