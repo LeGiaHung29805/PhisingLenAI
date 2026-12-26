@@ -349,3 +349,9 @@ Theo [bàn giao 081](../../../next_turn/2026-12-26-081-audit.md), [bài học 08
 - 083 đánh giá ROOT theo nhóm lồng nhau, tách learn, calibration, tune và held trong mỗi lần chia. Không dùng ngưỡng cũ cho số đo độc lập.
 - 084 so cặp với đối chứng lịch sử và phân tích độ ổn định. Không gán mọi chênh lệch cho leakage.
 - 085 kiểm thiên lệch và học tắt theo nguồn và cấu trúc URL. Chỉ đề xuất xác nhận mới sau khi khóa quy trình.
+
+### SC-083 · ROOT với ngưỡng lồng nhau
+
+Theo [082](../../../next_turn/2026-12-27-082-leakage-guard.md), [bài học](../../../rut_kinh_nghiem/2026-12-27-082-leakage-guard.md) và [sổ rủi ro](../../../rut_kinh_nghiem/TONG_HOP.md), đo lại ROOT nghiên cứu 077 trong Phase 5. Mục tiêu là đánh giá khi bộ chọn ngưỡng chỉ thấy tune thuộc đúng fold hiện tại. Không chọn lại mô hình, tỷ lệ ghép hoặc ngân sách. Cố định B1 022, B3 016, chuẩn 020 và các mốc 047/051 trong lịch sử. Dựng mới bản nghiên cứu theo cấu hình cũ, không ghi đè artifact. Không gắn nguồn chấm CompPhish, test, confirmation hay dùng validation cũ để fit, chọn hoặc chấm.
+
+Chỉ báo số đo khi vượt đủ kiểm tra độc lập nội bộ trên 25 fold và truy vết được cả 75 ngưỡng. Chỉ tiêu phát triển Recall ≥80%, FPR <2%, kỳ vọng Recall ≥90%. Báo cả mức vi phạm từng fold và seed. Dù đạt, pilot đã dùng trong khám phá nhiều vòng nên không thay thế xác nhận độc lập, không xét G2, không thay bằng chứng B1 Việt Nam và không mở Phase 6.

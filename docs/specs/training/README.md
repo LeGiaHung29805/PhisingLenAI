@@ -31,3 +31,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [081 · Kiểm toán](../../../reports/kaggle-081.md) · [Kế hoạch](003-b1-b3-lock/plan.md#sc-081--kế-hoạch-đăng-ký-trước). Cảnh báo giao mẫu tune 047 với held ROOT khi thay nhóm. Không dùng điểm này để nghiệm thu. Xác nhận độc lập chuyển sang 081B.
 
 [082 · Tổng kiểm toán](../../../reports/kaggle-082.md) · [Kế hoạch 082–085](003-b1-b3-lock/plan.md#sc-082) · [Sổ rủi ro](../../rut_kinh_nghiem/TONG_HOP.md). Tiếp theo 083 đánh giá ROOT lồng nhau. G2 còn mở.
+
+[083 · ROOT lồng nhau](003-b1-b3-lock/plan.md#sc-083) · [Nhiệm vụ](003-b1-b3-lock/tasks.md#sc-083--root-lồng-nhau) · [Đặc tả](003-b1-b3-lock/spec.md#sc-083--root-với-ngưỡng-lồng-nhau).

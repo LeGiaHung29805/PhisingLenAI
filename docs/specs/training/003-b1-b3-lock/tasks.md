@@ -563,3 +563,10 @@
 - [ ] F8301 ROOT đánh giá lồng nhau với nguồn gốc ngưỡng từng fold.
 - [ ] F8401 So sánh cặp và bất định với đối chứng lịch sử.
 - [ ] F8501 Rà thiên lệch, học tắt và điều kiện xác nhận mới.
+
+### SC-083 · ROOT lồng nhau
+
+- [ ] F8302 Rà toàn bộ lịch sử, khóa phân vai, thuật toán, ngân sách và đầu ra trước khi chạy.
+- [ ] F8303 Kiểm fixture, tập B1 ngoài, nhóm, 100 SHA, 25 proof và độ phủ held.
+- [ ] F8304 Train ROOT trên Kaggle, kiểm pin và ngân sách từng fold, đối soát 75 ngưỡng.
+- [ ] F8305 Xuất CSV, log, giới hạn, nhật ký, kiểm thử và trạng thái G2.
