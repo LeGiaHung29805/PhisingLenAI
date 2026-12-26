@@ -560,13 +560,15 @@
 - [x] [F8201](../../../../reports/kaggle-082.md) Kiểm kê lịch sử và SHA, ghi rủi ro cùng giới hạn.
 - [x] [F8202](../../../../reports/kaggle-082.md) Đối chiếu 047, 065 và 070–073 trên Kaggle, đối soát 081.
 - [x] [F8203](../../../../reports/kaggle-082.md) Bổ sung kiểm tra chống leakage, tài liệu, CI và hai nhật ký.
-- [ ] F8301 ROOT đánh giá lồng nhau với nguồn gốc ngưỡng từng fold.
+- [x] F8301 ROOT đánh giá lồng nhau với nguồn gốc ngưỡng từng fold.
 - [ ] F8401 So sánh cặp và bất định với đối chứng lịch sử.
 - [ ] F8501 Rà thiên lệch, học tắt và điều kiện xác nhận mới.
 
 ### SC-083 · ROOT lồng nhau
 
-- [ ] F8302 Rà toàn bộ lịch sử, khóa phân vai, thuật toán, ngân sách và đầu ra trước khi chạy.
-- [ ] F8303 Kiểm fixture, tập B1 ngoài, nhóm, 100 SHA, 25 proof và độ phủ held.
-- [ ] F8304 Train ROOT trên Kaggle, kiểm pin và ngân sách từng fold, đối soát 75 ngưỡng.
-- [ ] F8305 Xuất CSV, log, giới hạn, nhật ký, kiểm thử và trạng thái G2.
+- [x] F8302 Rà toàn bộ lịch sử, khóa phân vai, thuật toán, ngân sách và đầu ra trước khi chạy.
+- [x] F8303 Kiểm fixture, tập B1 ngoài, nhóm, 100 SHA, 25 proof và độ phủ held.
+- [x] F8304 Train ROOT trên Kaggle, kiểm pin và ngân sách từng fold, đối soát 75 ngưỡng.
+- [x] F8305 Xuất CSV, log, giới hạn, nhật ký, kiểm thử và trạng thái G2.
+
+[083 · Kết quả](../../../../reports/kaggle-083.md) · [Kaggle v1](https://www.kaggle.com/code/thomastedison/phisinglenai-root-nested-083/versions/1) · [100 vai trò](../../../../reports/kaggle-083/splits.csv) · [75 ngưỡng](../../../../reports/kaggle-083/cuts.json) · [Chi tiết fold](../../../../reports/kaggle-083/folds.csv) · [Bàn giao](../../../next_turn/2026-12-27-083-root-nested.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-083-root-nested.md). 327 kiểm thử đạt, W50 86,27% / 1,40% có dự phòng, 16/25 fold đạt cả hai mốc. G2 còn mở.

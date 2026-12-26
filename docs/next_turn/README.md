@@ -1,5 +1,7 @@
 # Tiếp tục huấn luyện
 
+**Sau 083** · [Lượt 083](2026-12-27-083-root-nested.md) · [Báo cáo](../../reports/kaggle-083.md)
+
 **Sau 082** · [Lượt 082](2026-12-27-082-leakage-guard.md) · [Sổ rủi ro](../rut_kinh_nghiem/TONG_HOP.md) · [Kiểm kê](../../reports/kaggle-082/history.csv)
 
 Khôi phục từ Git · [003](2026-12-20-003-g2-development-checks.md) · [012](2026-12-20-012-vn-transfer.md) · [013](2026-12-20-013-vn-tuning.md) · [014](2026-12-20-014-vn-stability.md) · [015](2026-12-20-015-b1-tuning.md)

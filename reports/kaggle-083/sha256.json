@@ -1,0 +1,19 @@
+{
+  "kernel": 155269808,
+  "version": 1,
+  "script_lf": "cc23bc5abc97e0879ae8657e1034e74a33286339aa2044945026f802c30a6856",
+  "pull_windows": "3ca0c5b59b26526f8a3437779ac2141aa7cfbe6bf1beae040c6549967cd856f2",
+  "files": {
+    "config083.json": "c94ce53de5423fead3731bc95bc5e30df18ed19edc2e0ac9e87018839b537687",
+    "cuts.json": "aaf5ef9764d217fd6c5b9da6f6632f32a94509b4ad26fa88725fbecc34e929c2",
+    "diagnostics.png": "cd3fa24088b65086771291656fd9a4a636b673b6110225e3f17ef36fb850a1e6",
+    "folds.csv": "18ac18998978417c74e5a0352bc2924ccf66a0d1820a0f066765ecaf89971195",
+    "history.csv": "81508a392b5142db85120498dfb584aaa2afd9ba2241782c2c4ce302f4b65e84",
+    "kaggle-log.json": "2dff8a50b170f3cb8dac39dec97762fcbd3a6bd51177636d0a53714ad8069efa",
+    "loss.csv": "1da23b7b67663b3ca2cb5f00d87159436d2b3e75f99a2f3f7989e3f1a903daf7",
+    "metrics.csv": "557c702cc478fab0ac0fcd27ee23bb4d8f282b40be9d3804bdfcc2f8b55469d3",
+    "pins.jsonl": "f2c64fb2c287c4e936c0416f6e7ea73b98febd66fc2aee82f9452fda5a7ddfbf",
+    "splits.csv": "86cb9f413bd44890538c18b2d30a347b2b99cbb146e68c13177fbd44479bedf5",
+    "summary.csv": "0967254ec174961f9e4139fd17611b18d0fb46eb9a0bfc7e3889ea23247d74b8"
+  }
+}

@@ -84,3 +84,10 @@ def test_random_scores_respect_strict_cap(seed):
         valid = f if key == "B3" else np.ones(len(y), bool)
         assert 1000*d[y == 0].sum() < 15*((y == 0) & valid).sum()
     np.testing.assert_array_equal(ds["B1"][~f], ds["W50"][~f])
+
+
+def test_kaggle_083_evidence(monkeypatch):
+    from phisingml.training import report_083
+
+    monkeypatch.setattr(report_083.sys, "argv", ["report_083", "--check"])
+    report_083.main()

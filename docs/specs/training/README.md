@@ -33,3 +33,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [082 · Tổng kiểm toán](../../../reports/kaggle-082.md) · [Kế hoạch 082–085](003-b1-b3-lock/plan.md#sc-082) · [Sổ rủi ro](../../rut_kinh_nghiem/TONG_HOP.md). Tiếp theo 083 đánh giá ROOT lồng nhau. G2 còn mở.
 
 [083 · ROOT lồng nhau](003-b1-b3-lock/plan.md#sc-083) · [Nhiệm vụ](003-b1-b3-lock/tasks.md#sc-083--root-lồng-nhau) · [Đặc tả](003-b1-b3-lock/spec.md#sc-083--root-với-ngưỡng-lồng-nhau).
+
+[083 · Kết quả](../../../reports/kaggle-083.md) · W50 có dự phòng đạt 86,27% Recall và 1,40% FPR. Đã chọn lại 75 ngưỡng theo tune. Tiếp theo 084 so cặp. G2 còn mở, test đóng.

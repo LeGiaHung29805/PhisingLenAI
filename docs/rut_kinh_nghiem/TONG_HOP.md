@@ -1,4 +1,4 @@
-# Sổ rủi ro ML sau 082
+# Sổ rủi ro ML sau 083
 
 Đọc cùng [kiểm kê từng lượt](../../reports/kaggle-082/history.csv), [bàn giao](../next_turn/README.md) và [báo cáo 082](../../reports/kaggle-082.md). Mỗi khi thay đổi bằng chứng, cập nhật trạng thái và lượt kiểm tiếp.
 
@@ -12,8 +12,9 @@
 | 037–044 | Phần giao feature giữa PhishVN và PhreshPhish chỉ mô tả hostname. Cân bằng nguồn và calibration đổi đánh đổi. | Không coi .vn là nhãn hay nguồn độc lập. Kiểm chuyển nguồn riêng. |
 | 045–051 | B1 và B3 bổ sung nhau nhưng ngưỡng nhạy fold. Bootstrap không loại hết FP. 57 nhóm FP và 327 FN đã được quan sát. | Giữ ngân sách 1,5% của 047 và danh sách 051 để chẩn đoán. Không dùng danh sách để huấn luyện. |
 | 052–064 | Thiếu liên kết có thể do thu thập. Số liên kết và query liên quan độ phủ, chưa chứng minh quan hệ nhân quả. | Phân biệt thiếu HTML, thiếu đích và giá trị 0. Báo riêng coverage. |
-| 065–070 | 065 cảnh báo đổi nhóm DOM phá độc lập với ngưỡng cũ. 070 nối thêm nhóm. Hard mining chỉ được dùng trong learn. | Đã xác nhận giao ở 082. Chưa sửa số đo. 083 phải chọn lại ngưỡng theo nhóm mới. |
+| 065–070 | 065 cảnh báo đổi nhóm DOM phá độc lập với ngưỡng cũ. 070 nối thêm nhóm. Hard mining chỉ được dùng trong learn. | Đã xác nhận giao ở 082. 083 đo lại ROOT, số cũ chỉ để tham khảo. |
 | 071–074 | Thêm HTML và tín hiệu văn bản chưa giải quyết hết FN HTTPS. Pilot đã được dùng để chọn hướng. | Không suy G2 từ pilot. Chưa mở giai đoạn mô hình ngôn ngữ. |
 | 075, 075B, 076 | Dịch chuyển nguồn làm lộ rủi ro FPR. Nguồn đã chẩn đoán mất tính mới cho vòng chọn sau. | Cách ly CompPhish. Vẫn thiếu xác nhận VN độc lập đủ hai lớp đúng đầu vào. |
 | 077–081 | ROOT, giảm ảnh hưởng HTTPS và ablation so trên cùng pilot. Có cả rủi ro chọn thích nghi lẫn giao tune cũ. | Giữ ROOT để nghiên cứu. Không gán mức chênh FPR cho một nguyên nhân. 084 so cặp, 085 kiểm bias. |
-| 082 | 300 dấu vết vai trò khớp lịch sử. Cùng số fold vẫn có thể đổi thành viên. | Đã thêm kiểm tra mã và CI. 083 phải gọi trực tiếp trong job. Còn mở sai lệch do chọn cấu hình và thiếu nguồn mới. |
+| 082 | 300 dấu vết vai trò khớp lịch sử. Cùng số fold vẫn có thể đổi thành viên. | Đã thêm kiểm tra mã và CI. 083 đã gọi trực tiếp trong job. Còn mở sai lệch do chọn cấu hình và thiếu nguồn mới. |
+| [083](2026-12-27-083-root-nested.md) | 75 ngưỡng chọn lại. W50 đạt 5/5 seed nhưng chỉ 16/25 fold đạt cả hai mốc. FPR HTTPS gốc 3,62%, Recall HTTPS ngoài gốc 74,20%. | Không dùng ngưỡng trung bình hay học từ held. 084 so cặp theo nhóm, 085 kiểm bias. G2 còn mở. |
