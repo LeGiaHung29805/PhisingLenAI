@@ -181,3 +181,25 @@ def test_revoked_item_cannot_be_served(database, scenario):
         reply = c.get(path)
         assert reply.status_code == 422 and "PENDING" not in reply.text
         assert c.request("DELETE",path,json={"revision":1}).status_code == 200
+
+
+
+def test_only_live_objects_consume_capacity(database, scenario):
+    client,path,sid,aid,owner,release = scenario
+    with database() as db:
+        for name in "ABCDEFGHI":
+            db.execute("INSERT INTO app.context_code VALUES (%s,%s,'ONE',0,'sample')",(release,"TEST"+name))
+    with client() as c:
+        def request(name, rev, retract=False):
+            payload = dict(topic="TEST"+name,object_key="A",code="ONE",revision=rev,retract=retract)
+            response = c.post(path+"/proposals",json=payload)
+            if response.status_code != 201:
+                return response.status_code
+            return c.post(path+"/confirm",json=dict(proposal_id=response.json()["proposal_id"],
+                          revision=rev,request_id=str(uuid4()))).status_code
+        for rev, name in enumerate("ABCDEFGH"):
+            assert request(name,rev)==200
+        assert request("I",8)==409
+        assert request("B",8,True)==200
+        assert request("I",9)==200
+        assert request("B",10)==409

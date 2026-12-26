@@ -61,7 +61,9 @@ def apply(cur, op, sid, state, body):
         unchanged = existing and existing["code"] == body.code
         require(unchanged if body.retract else not unchanged)
         objects = cur.execute("""
-            SELECT DISTINCT topic,object_key FROM app.context_head WHERE session_id=%s
+            SELECT DISTINCT h.topic,h.object_key FROM app.context_head h
+            JOIN app.context_event e USING(event_id)
+            WHERE h.session_id=%s AND e.code IS NOT NULL
             """, (sid,)).fetchall()
         require(len(objects) < 8 or any(x["topic"] == body.topic and x["object_key"] == body.object_key
                                         for x in objects))
