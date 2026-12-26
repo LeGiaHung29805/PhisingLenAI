@@ -203,3 +203,90 @@ def test_only_live_objects_consume_capacity(database, scenario):
         assert request("B",8,True)==200
         assert request("I",9)==200
         assert request("B",10)==409
+
+
+@pytest.mark.parametrize("stage", ["propose", "confirm"])
+def test_replacement_rechecks_the_prior_source(database, scenario, stage):
+    client, path, sid, _, _, release = scenario
+    with database() as db:
+        db.execute("""INSERT INTO app.knowledge_item VALUES (%s,'new','local',repeat('d',64),now(),
+                      now()+interval '1 day','fixture',NULL)""", (release,))
+        db.execute("""UPDATE app.context_code SET item_id='new' WHERE release_id=%s AND code='DEBITED'""",
+                   (release,))
+    with client() as c:
+        assert c.post(path+"/confirm", json=propose(c, path)).status_code == 200
+        if stage == "confirm":
+            confirmation = propose(c, path, 1, "DEBITED")
+    with database() as db:
+        db.execute("UPDATE app.knowledge_item SET revoked_at=now() WHERE release_id=%s AND id='sample'",
+                   (release,))
+    # Reopen an app instance. DEBITED still has a valid reference, PENDING no longer does.
+    with client() as c:
+        if stage == "propose":
+            reply = c.post(path+"/proposals", json=dict(revision=1, topic="BANK", object_key="A", code="DEBITED"))
+        else:
+            reply = c.post(path+"/confirm", json=confirmation)
+        assert reply.status_code == 422 and "PENDING" not in reply.text
+        with database() as db:
+            assert db.execute("SELECT revision FROM app.verification_session WHERE id=%s", (sid,)).fetchone()==(1,)
+        assert c.request("DELETE", path, json={"revision":1}).status_code == 200
+
+
+@pytest.mark.parametrize("target,expected", [("release",404), ("item",422), ("session",404), ("proposal",409)])
+def test_deadline_during_trace_rolls_back_confirmation(database, scenario, monkeypatch, target, expected):
+    client, path, sid, _, _, release = scenario
+    with client() as c:
+        body = propose(c, path)
+        # Make the clock cross the expiry only after recording the proposed success trace.
+        sql, key = {
+            "release": ("UPDATE app.knowledge_release SET valid_until=clock_timestamp()+interval '1 second' WHERE id=%s", release),
+            "item": ("UPDATE app.knowledge_item SET expires_at=clock_timestamp()+interval '1 second' WHERE release_id=%s", release),
+            "session": ("UPDATE app.verification_session SET expires_at=clock_timestamp()+interval '1 second' WHERE id=%s", sid),
+            "proposal": ("UPDATE app.context_proposal SET expires_at=clock_timestamp()+interval '1 second' WHERE session_id=%s", sid)
+        }[target]
+        original = psycopg.Cursor.execute
+        traces = []
+
+        def stall_trace(cur, query, *args, **kwargs):
+            result = original(cur, query, *args, **kwargs)
+            if "INSERT INTO app.context_trace" in str(query):
+                traces.append(args[0][0])
+                original(cur, "SELECT pg_sleep(1.05)")
+            return result
+
+        with database() as db:
+            db.execute(sql, (key,))
+        with monkeypatch.context() as patch:
+            patch.setattr(psycopg.Cursor, "execute", stall_trace)
+            reply = c.post(path+"/confirm", json=body)
+        assert len(traces)==1
+        assert reply.status_code == expected
+        with database() as db:
+            assert not db.execute("SELECT 1 FROM app.context_trace WHERE trace_id=%s",(traces[0],)).fetchone()
+            assert db.execute("SELECT revision FROM app.verification_session WHERE id=%s", (sid,)).fetchone()==(0,)
+            for name in ("event", "head", "receipt", "outbox"):
+                assert not db.execute(f"SELECT 1 FROM app.context_{name} WHERE session_id=%s", (sid,)).fetchone()
+        assert c.request("DELETE", path, json={"revision":0}).status_code == 200
+
+
+def test_local_only_detects_new_unsent_reservation(database, scenario, monkeypatch):
+    from phisinglenai.orchestrator import context
+
+    client, path, sid, aid, *_ = scenario
+    original = context.apply
+
+    def simulate_unexpected_reservation(cur, *args):
+        result = original(cur, *args)
+        cur.execute("""INSERT INTO app.llm_reservation(assessment_id,owner_hash,status,prompt_version,model_version)
+                       VALUES (%s,repeat('b',64),'RESERVED','test','test')""", (aid,))
+        return result
+
+    with client() as c:
+        body = propose(c, path)
+        with monkeypatch.context() as patch:
+            patch.setattr(context, "apply", simulate_unexpected_reservation)
+            assert c.post(path+"/confirm", json=body).status_code == 409
+        with database() as db:
+            assert not db.execute("SELECT 1 FROM app.llm_reservation WHERE assessment_id=%s",(aid,)).fetchone()
+            assert db.execute("SELECT revision FROM app.verification_session WHERE id=%s", (sid,)).fetchone()==(0,)
+        assert c.post(path+"/confirm", json=body).status_code == 200
