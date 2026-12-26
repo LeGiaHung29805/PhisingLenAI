@@ -87,3 +87,8 @@ Chỉ liên kết [E02] với vùng đã che của đúng snapshot. Sau sửa R0
 ## VN-DIALOGUE-1 · Câu hỏi phân giải
 
 Áp dụng [luật theo vai và đối tượng](../03-knowledge-rag/dialogue.md) trước chọn câu. Giữ nguyên ngân sách QB và cờ phát hành. Các câu hỏi nháp chưa có mã nghiệp vụ không được ghi vào head. Khi hai ý xung đột ưu tiên hỏi phạm vi rồi mới hỏi trạng thái, không trừ lượt LLM. Bắt buộc chạy lại [các ca nhầm chủ và rút ý](../05-evaluation/no_llm/README.md) trước khi bật.
+
+
+## VN-DIALOGUE-2 · Đối chiếu luật tiếng Việt
+
+Đọc [quy tắc phân biệt dấu, chủ và ý định](../03-knowledge-rag/dialogue-v2.md). Sau lớp bảo vệ, phân giải lệnh rút trước đổi nhóm. Không dùng kết quả khớp từ khóa để tự xác nhận hành động.

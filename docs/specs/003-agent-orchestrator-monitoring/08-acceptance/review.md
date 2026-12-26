@@ -56,3 +56,8 @@
 ## Bổ sung VN-DIALOGUE-1 · HOLD
 
 [Thử nghiệm tham chiếu](../05-evaluation/no_llm/README.md) phát hiện gán ảnh sai hồ sơ, nhầm lệnh rút ý thành đổi chủ đề, bỏ sót cấp quyền và gán hành động cho người chỉ đọc tin. Giữ cờ tắt. Để xét lại phải đạt hồi quy theo từng lỗi, có kết quả lô độc lập, nguồn đã duyệt và số lần thử gọi model bằng 0 trên tuyến cục bộ. Không dùng kết quả kiểm cấu trúc thay quyết định an toàn.
+
+
+## VN-DIALOGUE-2 · Đối chiếu luật tiếng Việt
+
+[Kết quả và những điểm lùi](../05-evaluation/no_llm/v2/README.md) · HOLD. Đã sửa đủ 26 lượt trước. V2 còn gán nhầm 8/24 câu trung tính mới. Bản REVIEW đã xem các ca này nên chỉ dùng làm hồi quy. Chưa có lô kín hoặc nghiệm thu sản phẩm.

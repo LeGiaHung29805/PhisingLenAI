@@ -122,3 +122,8 @@ Các mốc sau là đề xuất trước pilot, chưa phải kết quả. Nhóm 
 ## VN-DIALOGUE-1 · Đối chứng có và không có lịch sử
 
 [Giao thức và kết quả tham chiếu](no_llm/README.md) · [Dự đoán rồi mới chấm](no_llm/evaluate.py) · [Báo cáo lỗi theo lượt](no_llm/results.json). Tách lô công khai này khỏi đánh giá kín E2. Chỉ chấp nhận bằng chứng 0 LLM ở sản phẩm khi đối soát đủ cả lần thử gọi và số lần thực gửi.
+
+
+## VN-DIALOGUE-2 · Đối chiếu luật tiếng Việt
+
+[Đối chiếu có lịch sử, xóa lịch sử và câu trung tính](no_llm/v2/README.md). Đọc riêng [bảng 26 lỗi cũ](no_llm/v2/regression.md) và [48 hội thoại mới](no_llm/v2/replay.md).

@@ -87,3 +87,8 @@ Tách registry tham khảo khỏi hướng dẫn PUBLISHED và kho riêng. Khôn
 ## VN-DIALOGUE-1 · Ngữ cảnh qua nhiều lượt
 
 [Đọc từng nhóm](dialogue.md) · [48 trạng thái nháp](dialogue-kb.json) · [12 ví dụ bốn lượt](dialogue-dev.json). Chỉ dẫn cho những tình huống còn thiếu ở mục 7. Không nhập dữ liệu đánh giá từ thư mục 05 vào index. Nguồn có nhãn cách ly giữ nguyên trạng thái.
+
+
+## VN-DIALOGUE-2 · Đối chiếu luật tiếng Việt
+
+[Kho ngôn ngữ](dialogue-v2.md) mở rộng 48 mã cũ. Phân biệt luật đã khóa và nhánh thử sau khi xem lỗi. Tất cả là bản nháp ngoại tuyến.

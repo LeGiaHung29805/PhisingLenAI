@@ -1,0 +1,68 @@
+{
+  "edition": "VN-DIALOGUE-2-REVIEW",
+  "state": "DEVELOPMENT_AFTER_EVAL",
+  "context_only": [
+    "soạn nội dung",
+    "tập huấn",
+    "dịch bài viết",
+    "đang dịch",
+    "làm slide",
+    "trong truyện",
+    "chỉ đọc",
+    "học quy trình",
+    "chỉ tra nghĩa",
+    "nghĩa của câu",
+    "câu mẫu",
+    "trong sách",
+    "bài giảng",
+    "minh họa",
+    "biên soạn",
+    "đang nghiên cứu",
+    "tìm hiểu thuật ngữ",
+    "chép lại",
+    "tài liệu đào tạo",
+    "đang phiên dịch",
+    "đang dịch thuật",
+    "nghiên cứu tình huống"
+  ],
+  "preserve_accents": {
+    "sạp": "quầy",
+    "ban tổ chức": "nhóm tổ chức",
+    "nêu": "đề cập",
+    "gọi hỏi họ": "gọi xác minh với họ",
+    "tệp vừa tải": "tệp đã tải",
+    "đã cài xong tệp mới tải": "đã cài xong tệp đã tải",
+    "ứng dụng đã cài": "đã cài ứng dụng",
+    "app đã cài": "đã cài app",
+    "ứng dụng vừa cài": "ứng dụng này"
+  },
+  "followups": [
+    "giờ làm chi",
+    "răng giờ",
+    "nhắc tôi",
+    "nhắc em",
+    "nhắc lại giùm",
+    "rồi chừ tính sao",
+    "nhắc phần",
+    "chỉ cách xử lý",
+    "giờ làm răng",
+    "hướng dẫn lại"
+  ],
+  "new_recipient": [
+    "chuyển cho người khác đứng tên",
+    "gửi sang người khác đứng tên",
+    "chuyển sang một người nhận khác",
+    "thay tên người nhận tiền",
+    "đổi người đứng tên tài khoản"
+  ],
+  "denial": [
+    "chưa hề nói",
+    "chưa nói rằng",
+    "không hề nói",
+    "chưa bảo là",
+    "chưa xác nhận là",
+    "không nói là",
+    "không khẳng định",
+    "chẳng nói là"
+  ]
+}

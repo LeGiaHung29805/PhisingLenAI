@@ -4,6 +4,8 @@
 
 **Input** Hoàn thiện phần sau đánh giá ML của ENG02. Người dùng cần biết căn cứ nào đến từ trang, điều gì do mình khai và bước nào nên làm tiếp. Quản trị viên cần giải thích được từng quyết định, kể cả khi hệ thống chưa trả được điểm.
 
+**VN-DIALOGUE-2** · [Luật bổ sung và tiếng địa phương](03-knowledge-rag/dialogue-v2.md) · [Đo V1 và V2](05-evaluation/no_llm/v2/README.md) · [26 lượt đã sửa](05-evaluation/no_llm/v2/regression.md) · [Đọc hội thoại mới](05-evaluation/no_llm/v2/replay.md)
+
 **VN-DIALOGUE-1** · [Kho hội thoại 12 nhóm](03-knowledge-rag/dialogue.md) · [Thử 48 hội thoại không LLM, quyết định HOLD](05-evaluation/no_llm/README.md)
 
 **Lô VN-20261226** · [89 bản chụp HTML](03-knowledge-rag/snapshots.md) · [24 thẻ và 12 tình huống sửa](03-knowledge-rag/grounded-guides.md) · [Dữ liệu tiếng Việt và kiểm thử](05-evaluation/guide-replay.md)
