@@ -331,3 +331,7 @@ Theo [bàn giao 077](../../../next_turn/2026-12-26-077-root-https.md) và [bài 
 ## SC-079 · Báo nhầm trên HTTPS gốc
 
 Theo [bàn giao 078](../../../next_turn/2026-12-26-078-partial-https.md) và [bài học](../../../rut_kinh_nghiem/2026-12-26-078-partial-https.md), giữ ROOT không nhiễu. Mục tiêu chính là tìm nhóm đặc trưng mà khi bỏ và học lại thì W50 báo nhầm ít hơn trên 967 trang hợp lệ HTTPS có path /, kể cả có query. Đo cả lỗi mới và phishing bị mất. Phase 5, thí nghiệm phát triển, không thay 022, 016, 047, 051. Cách ly CompPhish, test và xác nhận. Không dùng danh sách lỗi làm dữ liệu học.
+
+## SC-080 · Đối chiếu từ bộ nhớ đệm
+
+Theo [bàn giao](../../../next_turn/2026-12-26-079-https-root.md) và [bài học 079](../../../rut_kinh_nghiem/2026-12-26-079-https-root.md), giữ ROOT, B3 pilot và ngưỡng 047. Kiểm khác biệt miền, query và path ở HTTPS gốc. Dùng artifact và đầu vào phát triển đã lưu trên Kaggle, không fit. Không thay 022, 016, 051. CompPhish, test và xác nhận đóng.

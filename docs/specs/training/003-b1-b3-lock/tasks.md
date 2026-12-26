@@ -539,3 +539,8 @@
 - [x] F7904 Báo cáo giới hạn, lưu bằng chứng, kiểm thử và hai nhật ký.
 
 [079 · Báo cáo](../../../../reports/kaggle-079.md) · [CSV](../../../../reports/kaggle-079/summary.csv) · [Bàn giao](../../../next_turn/2026-12-26-079-https-root.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-079-https-root.md). Kaggle 155209346 v1 COMPLETE. 292 kiểm thử đạt. Bốn phương án giảm FP HTTPS gốc nhất quán nhưng giảm Recall. Giữ ROOT. Chưa đạt G2.
+
+## SC-080
+
+- [ ] F8002 Kiểm cache, số đếm và tương thích cột.
+- [ ] F8003 Ghi bằng chứng, giới hạn, hai nhật ký và kiểm thử.
