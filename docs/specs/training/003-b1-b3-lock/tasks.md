@@ -493,7 +493,7 @@
 - [x] F7502 Phân loại khả năng dùng cho từng tuyến, lập bảng thiếu hụt và kết luận T019.
 - [x] F7503 Kiểm tra tài liệu, ghi bằng chứng và hai nhật ký.
 - [ ] F76B1 Đăng ký và kiểm fixture P1, E-ID, XAI, dự phòng và p95.
-- [ ] F7701 Rà hiệu chuẩn, khóa bundle và lập quyết định G2 theo bằng chứng.
+- [ ] F77B1 Rà hiệu chuẩn, khóa bundle và lập quyết định G2 theo bằng chứng.
 
 [075 · Rà soát nguồn](../../../../reports/independent-sources-075.md) · [CSV](../../../../reports/sources-075.csv) · [Metadata](../../../../reports/metadata-075.json) · [Bàn giao](../../../next_turn/2026-12-26-075-sources.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-075-sources.md). 270 kiểm thử đạt. Chưa duyệt nguồn nào trong 14 nguồn. T019, V05 và F6603 vẫn mở. Không train hoặc mở test.
 
@@ -512,3 +512,9 @@
 - [x] F7603 Ghi giới hạn, bằng chứng Kaggle, kiểm thử và hai nhật ký. Giữ F76B1 mở.
 
 [076 · Báo cáo](../../../../reports/kaggle-076.md) · [CSV](../../../../reports/kaggle-076/metrics.csv) · [Bàn giao](../../../next_turn/2026-12-26-076-source-fpr.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-26-076-source-fpr.md). 278 kiểm thử đạt. Kaggle v1 hoàn tất. 25 fold khớp, 39 trang hợp lệ bị W50 báo nhầm cả 5 seed. Chưa xác lập nguyên nhân duy nhất, G2 mở.
+
+## SC-077
+
+- [ ] F7701 Xác minh pool, replay ngoài fold và ngưỡng.
+- [ ] F7702 Train bốn cấu hình trên Kaggle và đối chiếu lỗi theo nhóm.
+- [ ] F7703 Lưu bằng chứng, kiểm thử, cập nhật hai nhật ký và quyết định.

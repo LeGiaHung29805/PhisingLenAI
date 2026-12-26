@@ -466,9 +466,9 @@ Sau job chính, kiểm riêng sai lệch 801 TP so 802 TP. Nạp artifact 022 đ
 
 Dùng fixture phát triển đủ TP, FP, TN, FN, trang hợp lệ yêu cầu OTP, thiếu HTML và lỗi đầu vào. Kiểm train/inference, P1 lưu một lần, replay qua lịch sử khác nhau, dấu và vị trí E-ID trên URL hoặc DOM, che dữ liệu nhạy cảm. Đăng ký phần cứng, batch, warm-up, số lần đo và ngân sách trước đo p95 toàn dịch vụ. Tách phần chưa triển khai khỏi phần đo được.
 
-### SC-077
+### SC-077B
 
-Đối chiếu 075–076B với L07e, L08, P05.6 và N01. Rà ECE, Brier, Macro-F1, ROC-AUC, độ phủ, ngưỡng, SHA và khả năng replay. Nếu cần hiệu chuẩn lại, đăng ký trên phần phát triển trước, giữ nguyên đối chứng. Tách mục tiêu 90%, điều kiện Recall ≥80% và FPR <2%, chỉ tiêu v4.1. Chỉ đề xuất xác nhận một lần khi đủ điều kiện, không mở test.
+Đối chiếu 075–077 với L07e, L08, P05.6 và N01. Rà ECE, Brier, Macro-F1, ROC-AUC, độ phủ, ngưỡng, SHA và khả năng replay. Nếu cần hiệu chuẩn lại, đăng ký trên phần phát triển trước, giữ nguyên đối chứng. Tách mục tiêu 90%, điều kiện Recall ≥80% và FPR <2%, chỉ tiêu v4.1. Chỉ đề xuất xác nhận một lần khi đủ điều kiện, không mở test.
 
 ## SC-075B
 
@@ -481,3 +481,9 @@ Dùng fixture phát triển đủ TP, FP, TN, FN, trang hợp lệ yêu cầu OT
 1. Khóa đầu vào bằng SHA. Chạy Kaggle CPU ngoại tuyến. So B1 022 validation PhreshPhish với UCI 017 đã dùng ở 066. Kiểm lại TP/FP 022 và 066, chuẩn hóa 020. Đảo duy nhất cờ số HTTPS, giữ nguyên đặc trưng khác, đo thay đổi FP và TP trên cùng trang. Chỉ là phép thử độ nhạy.
 2. Trên pilot train 073, dùng trọng số của job tái tạo train cũ. Xác minh 25 tập held theo SHA và số đếm 073. Mỗi seed chấm một lần mỗi hàng ngoài fold. Tách B1 fold, B3 pilot, W50 và W50 + 073 trên cùng hàng đủ HTML. So trước/sau 01/06/2025 và tiếng Anh/khác đã biết theo 066. Đây là lát cắt trong nguồn, chưa có nguồn HTML thứ hai đủ điều kiện. Đếm báo nhầm chung và riêng, chuyển sai/đúng của 073, độ lặp qua seed, độ vượt ngưỡng đến 0,10 và xa hơn. Không thử ngưỡng thay thế.
 3. Chia theo HTTPS × ngoài gốc, bổ sung query × miền con khi đủ mẫu. Tách chênh lệch FPR do tỷ trọng nhóm và do tỷ lệ lỗi trong nhóm bằng công thức đối xứng trên phần giao có ít nhất 20 âm mỗi bên mỗi ô. Báo độ phủ và bỏ kết luận toàn tập nếu dưới 80% ở một bên. Báo FPR theo hàng và trung bình đều theo nhóm, Recall, số đếm và giới hạn. Chọn hướng kiểm chứng tiếp theo từ phát triển, không thay mô hình.
+
+### SC-077
+
+1. Kaggle CPU ngoại tuyến. Dùng đúng 77.243 hàng học B1 tách nhóm khỏi pilot theo 070–073. Kiểm SHA pool, trọng số B3 pilot của replay train cũ, bốn phần chia của 25 fold và số đếm đối chứng. Giữ chuẩn hóa 020, LinearSVC, ExtraTrees, interaction logistic chỉ fit trên cal, không dùng tune/held để điều chỉnh. Chỉ đọc đầu vào phát triển.
+2. Đối chứng 2 × 2. BASE giữ x3 cho phishing ngoài gốc theo 032. ROOT thêm x2 cho hợp lệ path / kể cả có query, chuẩn hóa trọng số trung bình 1. MASK đặt cờ số HTTPS cột 21 về 0 cho cả hai bộ học B1 và lúc dự đoán, khác 034 chỉ ẩn ở SVM. BOTH kết hợp hai thay đổi. Không đổi n-gram, HTML, ngưỡng hoặc trọng số phối hợp. Thử độ nhạy khi đảo riêng cờ B1 trước bước mask. Không suy ra loại bỏ hoàn toàn tín hiệu giao thức.
+3. Báo theo seed và fold, ghép ngoài fold trên 10.787 trang đủ HTML, bổ sung toàn pilot với fallback B1. Chia bốn kiểu URL, ngôn ngữ và mốc 01/06/2025. Đếm FP sửa được và phát sinh, TP mất và tăng, tỷ lệ đổi quyết định khi đảo cờ. So W50 với BASE theo trung bình 5 seed. Chỉ coi là tiến bộ nếu giảm FPR gốc, không giảm Recall chung và HTTPS ngoài gốc, FPR chung dưới 2% và không tăng, Recall ít nhất 80%. Mục tiêu 90%. Không dùng pilot để nghiệm thu. Lưu SHA, model, calibrator, siêu tham số và số vòng thực tế.
