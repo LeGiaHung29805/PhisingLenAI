@@ -37,3 +37,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [083 · Kết quả](../../../reports/kaggle-083.md) · W50 có dự phòng đạt 86,27% Recall và 1,40% FPR. Đã chọn lại 75 ngưỡng theo tune. Tiếp theo 084 so cặp. G2 còn mở, test đóng.
 
 [084 · Kế hoạch đối chiếu ROOT](003-b1-b3-lock/plan.md#sc-084) · [Checklist](003-b1-b3-lock/tasks.md#sc-084--đối-chiếu-từng-mẫu).
+
+[084 · Đối chiếu 077 và 083](../../../reports/kaggle-084.md) · 1.228 quyết định W50 đổi do ngưỡng. 085 kiểm thiên lệch và học tắt. G2 còn mở, test đóng.

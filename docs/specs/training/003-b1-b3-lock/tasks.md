@@ -561,7 +561,7 @@
 - [x] [F8202](../../../../reports/kaggle-082.md) Đối chiếu 047, 065 và 070–073 trên Kaggle, đối soát 081.
 - [x] [F8203](../../../../reports/kaggle-082.md) Bổ sung kiểm tra chống leakage, tài liệu, CI và hai nhật ký.
 - [x] F8301 ROOT đánh giá lồng nhau với nguồn gốc ngưỡng từng fold.
-- [ ] F8401 So sánh cặp và bất định với đối chứng lịch sử.
+- [x] F8401 So sánh cặp và bất định với đối chứng lịch sử.
 - [ ] F8501 Rà thiên lệch, học tắt và điều kiện xác nhận mới.
 
 ### SC-083 · ROOT lồng nhau
@@ -575,7 +575,9 @@
 
 ### SC-084 · Đối chiếu từng mẫu
 
-- [ ] F8402 Khóa phạm vi, bằng chứng, 5 fold và phương pháp phân tích trước khi chạy.
-- [ ] F8403 Kiểm thứ tự, SHA, model, vai trò, điểm và quyết định bằng Kaggle CPU.
-- [ ] F8404 Ghép cặp 077–083, tách điểm/ngưỡng, bootstrap và phân tích FP từng fold.
-- [ ] F8405 Kiểm CSV, log, SHA, ghi giới hạn, kiểm thử và hai nhật ký.
+- [x] F8402 Khóa phạm vi, bằng chứng, 5 fold và phương pháp phân tích trước khi chạy.
+- [x] F8403 Kiểm thứ tự, SHA, model, vai trò, điểm và quyết định bằng Kaggle CPU.
+- [x] F8404 Ghép cặp 077–083, tách điểm/ngưỡng, bootstrap và phân tích FP từng fold.
+- [x] F8405 Kiểm CSV, log, SHA, ghi giới hạn, kiểm thử và hai nhật ký.
+
+[084 · Kết quả](../../../../reports/kaggle-084.md) · [Kaggle v2](https://www.kaggle.com/code/thomastedison/phisinglenai-root-paired-084/versions/2) · [Đối chiếu](../../../../reports/kaggle-084/changes.csv) · [5 fold](../../../../reports/kaggle-084/diagnosis.csv) · [Sai số tune](../../../../reports/kaggle-084/boundary.csv) · [Bàn giao](../../../next_turn/2026-12-27-084-root-paired.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-084-root-paired.md). 335 kiểm thử đạt. Đủ 54.445 lượt W50, 75 FP tune khớp và quyết định held 083 khớp. V1 dừng. V2 có 1 TP tune sát biên khác số gốc. Không fit hoặc sửa ngưỡng. G2 còn mở.

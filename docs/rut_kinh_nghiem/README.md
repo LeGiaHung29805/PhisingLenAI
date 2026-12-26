@@ -1,5 +1,7 @@
 # Bài học từ các lần train
 
+**Sau 084** · [Lượt 084](2026-12-27-084-root-paired.md) · [Báo cáo](../../reports/kaggle-084.md)
+
 **Sau 083** · [Lượt 083](2026-12-27-083-root-nested.md) · [Báo cáo](../../reports/kaggle-083.md)
 
 **Sau 082** · [Lượt 082](2026-12-27-082-leakage-guard.md) · [Sổ rủi ro](../rut_kinh_nghiem/TONG_HOP.md) · [Kiểm kê](../../reports/kaggle-082/history.csv)

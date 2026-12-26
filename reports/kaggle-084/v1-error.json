@@ -1,0 +1,6 @@
+{
+  "status": "ERROR",
+  "version": 1,
+  "commit": "4694cb1",
+  "trace": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 639, in <module>\n    run84()\n    ~~~~~^^\n  File \"/kaggle/src/script.py\", line 611, in run84\n    counts84(y[tune][tm], dt[route][tm], (seed, k, route, \"tune\"))\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/src/script.py\", line 454, in counts84\n    _require((len(y), int(d[y == 1].sum()), int(d[y == 0].sum())) == (n, tp, fp),\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             \"count mismatch \"+str(key))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/src/script.py\", line 178, in _require\n    raise LeakageError(message)\nLeakageError: count mismatch (147, 5, 'B1', 'tune')"
+}

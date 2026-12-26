@@ -1,4 +1,4 @@
-# Sổ rủi ro ML sau 083
+# Sổ rủi ro ML sau 084
 
 Đọc cùng [kiểm kê từng lượt](../../reports/kaggle-082/history.csv), [bàn giao](../next_turn/README.md) và [báo cáo 082](../../reports/kaggle-082.md). Mỗi khi thay đổi bằng chứng, cập nhật trạng thái và lượt kiểm tiếp.
 
@@ -18,3 +18,4 @@
 | 077–081 | ROOT, giảm ảnh hưởng HTTPS và ablation so trên cùng pilot. Có cả rủi ro chọn thích nghi lẫn giao tune cũ. | Giữ ROOT để nghiên cứu. Không gán mức chênh FPR cho một nguyên nhân. 084 so cặp, 085 kiểm bias. |
 | 082 | 300 dấu vết vai trò khớp lịch sử. Cùng số fold vẫn có thể đổi thành viên. | Đã thêm kiểm tra mã và CI. 083 đã gọi trực tiếp trong job. Còn mở sai lệch do chọn cấu hình và thiếu nguồn mới. |
 | [083](2026-12-27-083-root-nested.md) | 75 ngưỡng chọn lại. W50 đạt 5/5 seed nhưng chỉ 16/25 fold đạt cả hai mốc. FPR HTTPS gốc 3,62%, Recall HTTPS ngoài gốc 74,20%. | Không dùng ngưỡng trung bình hay học từ held. 084 so cặp theo nhóm, 085 kiểm bias. G2 còn mở. |
+| [084](2026-12-27-084-root-paired.md) | Đổi ngưỡng tái hiện cả 1.228 thay đổi W50. 5 fold vượt trần thêm 80 FP, trong đó 43 HTTPS gốc. Khoảng chênh FPR chứa 0. | 085 tách sai lệch thành phần URL, tỷ lệ lỗi trong nhóm và lỗi lặp. Không học từ held. Lưu cả quyết định tune ở lần fit tiếp. |

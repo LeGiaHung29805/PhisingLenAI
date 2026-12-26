@@ -1,0 +1,33 @@
+{
+  "spec": "26f2f12",
+  "code": "acc6140fd8c2fc65e0c561479a6f660a400a0085",
+  "code083": "23ca18fb0849c294b09bf50982eac9ae71bfedaa",
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "split_hash": "080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44",
+  "seeds": [
+    47,
+    147,
+    247,
+    347,
+    447
+  ],
+  "fits": 0,
+  "epochs": null,
+  "files": {
+    "ROOT077.joblib": "bb623942a4ee55aa363d33d6a2c16870af2fe7053546ff96db3052e85921bc13",
+    "folds075.joblib": "ee6a0e1b6de10477e6772af624b44970e32f7026c179abc60a5f3bff8602764a",
+    "root083.joblib": "4ce99774c9e866c95ff29ddce6389656b73e44b24ffdd5427bd1618dba651964",
+    "paired083.npz": "8db9f9840b3738fe0ca019586441e52126e22df771cd4a9b8ee68a59378886f5",
+    "cuts.json": "aaf5ef9764d217fd6c5b9da6f6632f32a94509b4ad26fa88725fbecc34e929c2",
+    "pins.jsonl": "f2c64fb2c287c4e936c0416f6e7ea73b98febd66fc2aee82f9452fda5a7ddfbf"
+  },
+  "device": "CPU",
+  "sklearn": "1.6.1",
+  "catboost": "1.2.10",
+  "numpy": "2.1.3",
+  "ci_reps": 2000,
+  "diagnostic_reps": 1000,
+  "seconds": 56.89770985200005,
+  "paired_rows": 54445,
+  "verified_pins": 75
+}

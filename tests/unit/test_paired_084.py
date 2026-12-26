@@ -101,3 +101,11 @@ def test_tune_boundary_cannot_change_fp_or_move_cut():
     p[2] = .749999
     with pytest.raises(LeakageError):
         check_tune84(y, f, routes83(p, p, f), cuts, refs)
+
+
+def test_paired_evidence():
+    from phisingml.training.report_084 import DIR84, records, summary, validate_files
+
+    assert validate_files(DIR84) == 16
+    rows = list(summary(DIR84))
+    assert records(DIR84 / "summary.csv") == [{k: str(v) for k, v in row.items()} for row in rows]
