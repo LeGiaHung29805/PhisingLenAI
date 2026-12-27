@@ -1,0 +1,39 @@
+{
+  "Input": {"url": "https://demo.example/path", "idempotency_key": "example-01", "include_explanation": false},
+  "Assessment": {
+    "assessment_id": "1296d471-e7da-4aca-befd-2e8e62866e34",
+    "trace_id": "2c8f2983-2421-4a3d-8808-8a20a0b932ce",
+    "status": "OK",
+    "mode": "B1",
+    "coverage": {"url": true, "dom": false, "text": false, "reason": "URL_ONLY"},
+    "p1": {"score": 0.58, "level": "MEDIUM"},
+    "labels": [{"id": "T01", "state": "ABSTAIN", "model": "unavailable", "score": null, "threshold": null, "evidence_ids": []}],
+    "evidence": [{"id": "E01", "snapshot_id": "56423d8d-aee1-4696-a3d9-48d2d8458c50", "source": "URL", "locator": "url.path", "excerpt": "/path"}],
+    "versions": {
+      "bundle": "fixture-b1", "schema": "fixture-schema", "kb": "fixture-kb", "questions": "fixture-q",
+      "extractor": "fixture-extractor", "calibration": "fixture-cal", "taxonomy": "fixture-tax", "policy": "fixture-policy"
+    },
+    "route": "VERIFY",
+    "max_turns": 3,
+    "p2_shadow": null
+  },
+  "Session": {
+    "session_id": "58383a58-389c-430e-98a7-f52ff033360a", "session_version": 2, "state": "ACTIVE",
+    "next_question": "Bạn đã cung cấp thông tin chưa?", "pending_question_id": "Q1", "turn_id": "turn-01",
+    "remaining_turns": 2, "p2_shadow": null
+  },
+  "Answer": {
+    "session_id": "58383a58-389c-430e-98a7-f52ff033360a", "session_version": 2, "question_id": "Q1",
+    "answer": "UNKNOWN", "idempotency_key": "answer-01"
+  },
+  "ContextProposal": {"topic": "BANK", "object_key": "A", "code": "PENDING", "revision": 3, "idempotency_key": "proposal-01"},
+  "ContextConfirm": {"revision": 3, "proposal_id": "071fbbb0-b856-4f0d-8acc-09a81842a8f7", "request_id": "bb291d17-33a3-4b7c-a2d4-905b9420cb9f"},
+  "ContextReceipt": {"revision": 4, "replayed": false},
+  "PreferencePatch": {"allow_explain": false, "expected_revision": 0, "idempotency_key": "prefs-01"},
+  "Feedback": {"assessment_id": "1296d471-e7da-4aca-befd-2e8e62866e34", "kind": "UNCLEAR", "target": "E01", "idempotency_key": "fb-01"},
+  "Error": {"code": "NOT_READY", "message_vi": "Chưa thể phục vụ.", "trace_id": "3177d437-c480-480e-943c-9416034ec34c", "retryable": true},
+  "Trace": {
+    "trace_id": "3177d437-c480-480e-943c-9416034ec34c", "root_trace_id": null,
+    "stages": [{"stage": "ready", "status": "ERROR", "duration_ms": 7, "reason": "NOT_READY"}], "llm_calls": []
+  }
+}

@@ -33,5 +33,7 @@ jobs:
           CONTEXT_TEST_DSN: postgresql://postgres:ci-disposable@127.0.0.1:5432/postgres
       - run: npm ci
         working-directory: frontend
+      - run: npm run test:api
+        working-directory: frontend
       - run: npm run build
         working-directory: frontend

@@ -10,8 +10,8 @@ Mọi checkbox dưới đây là **công việc implementation còn lại**. Pro
 
 Chuẩn bị repository và hợp đồng trước khi thêm route.
 
-- [ ] T001 Khóa dependency SQLAlchemy/psycopg/Alembic theo plan trong `pyproject.toml`, `uv.lock`; thêm DATABASE_URL/OIDC/retention env vào `.env.example`.
-- [ ] T002 Cập nhật OpenAPI v4.1 trong `docs/specs/v4.1/ENG02_OpenAPI_v4.1.json` theo `contracts/api.md`: prefs/history/delete/target/admin; giữ Error.message_vi và p1.score.
+- [x] T001 Khóa dependency SQLAlchemy/psycopg/Alembic theo plan trong `pyproject.toml`, `uv.lock`; thêm DATABASE_URL/OIDC/retention env vào `.env.example`.
+- [x] T002 [Hợp đồng M0](contracts/api.md) gồm 47 thao tác trên 41 đường dẫn trong [OpenAPI v4.1.1](../v4.1/ENG02_OpenAPI_v4.1.json). Đối chiếu [ví dụ](contracts/examples.json) với [test hợp đồng](../../../tests/api/test_integration_contract.py), kiểm client và kiểu TypeScript trong typecheck/build. Tại M0 chỉ health được gắn vào ứng dụng chính.
 
 ## Phase 2: Foundation
 

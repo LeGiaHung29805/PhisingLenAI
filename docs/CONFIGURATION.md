@@ -12,3 +12,22 @@ Chạy `python scripts/setup_env.py` ở gốc repo sau khi clone. Script sao ch
 Khi đổi port backend, cập nhật cả URL đích của Vite rồi khởi động lại hai tiến trình. Khi triển khai bản build, cấu hình web server chuyển `/api` về backend cùng origin. Frontend chỉ gửi đường dẫn tương đối. Biến có tiền tố `VITE_` có thể xuất hiện trong bundle trình duyệt.
 
 Chia sẻ giá trị mẫu qua `.env.example`. Git bỏ qua hai file local, biến thể `.env.*`, cache công cụ, môi trường Python, node_modules, dữ liệu nghiên cứu và bundle huấn luyện.
+
+## M0 · Cấu hình cho luồng tích hợp
+
+Từ gốc repo dùng `uv sync --locked --group ml`. SQLAlchemy 2, psycopg 3, Alembic và PyJWT có backend mật mã được khóa trong `uv.lock`. Bộ kiểm OpenAPI và JSON Schema thuộc nhóm phát triển. M0 chỉ chuẩn bị hợp đồng cấu hình, việc đọc các giá trị được triển khai ở M1–M2 và các worker sau đó.
+
+| Biến | Giá trị mẫu và phạm vi |
+|---|---|
+| `APP_ENV` | `local`, `test`, `demo`, `replay`, `staging` hoặc `production`. Không trộn chỉ số giữa các môi trường |
+| `DATABASE_URL` | Chuỗi kết nối PostgreSQL cho tài khoản runtime. Để trống khi chỉ chạy health. Tuyệt đối không đưa vào biến `VITE_` |
+| `MIGRATION_DATABASE_URL` | Chỉ cấp cho bước Alembic, không cho tiến trình API. CI dùng DB riêng và `CONTEXT_TEST_DSN` chỉ cho cụm tạm được phép tạo database |
+| `DB_POOL_SIZE`, `DB_POOL_TIMEOUT`, `DB_CONNECT_TIMEOUT` | 5 kết nối mỗi pool, chờ mượn 2 giây, kết nối 3 giây. Tính tổng theo số worker khi phân bổ tài nguyên |
+| `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_FILE` | Issuer HTTPS, audience của API và đường dẫn cục bộ tới JWKS khóa công khai do bên vận hành tin cậy cung cấp. Không tải khóa từ token. Thiếu cấu hình thì không cấp quyền nghiệp vụ |
+| `UVICORN_ACCESS_LOG` | `false`. Dùng thêm `--no-access-log` khi chạy Uvicorn và lọc log proxy để tránh ghi URL đầy đủ |
+| `MAX_REQUEST_BYTES`, `REQUESTS_PER_MINUTE` | Mặc định 4 MiB cho toàn request và 60 yêu cầu mỗi phút mỗi chủ. Ngưỡng HTML 2 MiB thuộc bước phân tích riêng |
+| `IDEMPOTENCY_LEASE_SECONDS`, `IDEMPOTENCY_TTL_HOURS` | 30 giây giữ chỗ, 24 giờ cho khóa lặp thông thường |
+| `SESSION_TTL_HOURS`, `HTML_RETENTION_DAYS`, `HISTORY_RETENTION_DAYS` | Đề xuất 24 giờ, 7 ngày, 30 ngày. Worker dọn dữ liệu thuộc mốc sau |
+| `TRACE_RETENTION_DAYS`, `AUDIT_RETENTION_DAYS` | Đề xuất 30 và 90 ngày. Chốt với chủ dữ liệu trước pilot. Biến mẫu không tự xóa dữ liệu |
+
+Nếu đã có `.env` cũ, so với `.env.example` và bổ sung biến thiếu trong môi trường triển khai. Không thay tệp của người khác khi chạy setup. Chỉ dùng tài khoản và khóa giả ở môi trường thử.
