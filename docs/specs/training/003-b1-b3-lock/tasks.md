@@ -608,7 +608,7 @@
 - [x] F8703 Đóng gói bảng không nhãn theo bản chụp, kiểm ghép và độ phủ trên Kaggle.
 - [x] F8704 Rà nguồn, kiểm rủi ro học theo nhóm, kiểm thử, ghi báo cáo và bàn giao.
 - [x] F8801 Đối chứng riêng quan hệ trường nhập, form, đích và đăng nhập hợp lệ.
-- [ ] F8901 Đối chứng vùng thương hiệu và khả năng tổng quát hóa ngoài miền quen.
+- [x] F8901 Đối chứng vùng thương hiệu và khả năng tổng quát hóa ngoài miền quen.
 - [ ] F9001 Kiểm độ phủ và thử riêng tín hiệu tải tệp, liên kết, nội dung ẩn.
 - [ ] F9101 Ablation, độ bền theo thời gian, nhóm và nguồn.
 - [ ] F9201 Kiểm điều kiện và xác nhận mới từng tuyến khi đủ căn cứ. Giữ test đóng.
@@ -628,5 +628,9 @@ Kaggle 155431951 v2 COMPLETE. 365 kiểm thử đạt. Đối soát 525 pin và 
 
 ### SC-089 · brand-regions
 
-- [ ] F8902 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
-- [ ] F8903 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.
+- [x] F8902 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
+- [x] F8903 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.
+
+### Bằng chứng 089 · Thương hiệu theo vùng URL và HTML
+
+Kaggle 155435170 v1 COMPLETE. 366 kiểm thử đạt. Kiểm 525 pin và 31.500 vòng CatBoost đạt. Chỉ heading của 068 qua tiêu chí thăm dò. W50 đạt Recall 86,43% và FPR 1,39%, tăng trung bình 6,8 TP, giảm 1 FP và còn 4/25 fold vi phạm. Không cột mới nào của 087 qua sàng lọc ở lượt này. [Báo cáo](../../../../reports/kaggle-089.md) · [Bàn giao](../../../next_turn/2026-12-27-089-brand-regions.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-089-brand-regions.md). 090 kiểm đích và nội dung tĩnh. Giữ nguyên tám tổ hợp 091 đã đăng ký ở aca54f7, không thay bằng cột đứng đầu.

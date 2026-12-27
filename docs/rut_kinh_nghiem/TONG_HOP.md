@@ -1,4 +1,4 @@
-# Sổ rủi ro ML sau 088
+# Sổ rủi ro ML sau 089
 
 Đọc cùng [kiểm kê từng lượt](../../reports/kaggle-082/history.csv), [bàn giao](../next_turn/README.md) và [báo cáo 082](../../reports/kaggle-082.md). Mỗi khi thay đổi bằng chứng, cập nhật trạng thái và lượt kiểm tiếp.
 
@@ -23,3 +23,4 @@
 | [086](2026-12-27-086-root-misses.md) | 179 trang thuộc 80 nhóm. 10.889 nhãn khớp nguồn. 55 trang có trường nhạy cảm không gắn được form nhưng chỉ thuộc 7 nhóm. 79 trang chưa thấy đích gửi rõ. | Không đổi nhãn từ cụm văn bản. Cách ly target và lỗi held. Kiểm riêng trạng thái đích trên nhóm mới, chú ý đăng nhập hợp lệ. Chưa có bằng chứng hành vi sau khi chạy trang. G2 mở. |
 | [087](2026-12-27-087-feature-audit.md) | Chỉ 7 cột cùng công thức, 5 cột gần nghĩa trùng thực nghiệm và 5 cột hằng. F70 lệch B35 trên 162 trang. F40, F59, F61 thay đổi theo đợt. Không quy cờ khác miền là phishing hoặc coi bản sao số đo là thêm bằng chứng. | 088 tách trạng thái đích của đúng form và đo FP đăng nhập hợp lệ. Giữ Phish360 riêng đến khi rõ quyền, thời điểm và trùng nhóm. |
 | [088](2026-12-27-088-form-destination.md) | Tín hiệu hostname rộng hơn cờ form nhạy cảm. Lợi ích F70 giảm từ 4 TP còn 1 khi không tính nhóm lớn nhất, tăng 5,2 TP ở đợt sớm và giảm 1,2 ở đợt muộn. Khoảng bootstrap chênh Recall đi qua 0. Không thể khẳng định hiệu quả bền. | 089 kiểm riêng vùng thương hiệu trên cùng nhóm, không ghép các cờ form vào mô hình gốc. |
+| [089](2026-12-27-089-brand-regions.md) | Dấu hiệu thương hiệu khác trong title hoặc H1 tăng TP W50 ở 4/5 seed, trong khi B3 riêng giảm Recall còn 79,22%. Khoảng 95% chênh Recall W50 từ −0,047 đến +0,343 điểm phần trăm. Hiệu quả khác theo tuyến, chưa chứng minh lợi ích độc lập. | 090 kiểm đích và nội dung tĩnh. Giữ nguyên tám tổ hợp 091 đã đăng ký ở aca54f7, không thay bằng cột đứng đầu. |

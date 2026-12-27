@@ -53,3 +53,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [087 · Bảng đối chiếu CompPhish và B3](../../../reports/kaggle-087.md) · [Bàn giao](../../next_turn/2026-12-27-087-feature-audit.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-087-feature-audit.md).
 
 [088 · Quan hệ trường nhập, form và đích nhận](../../../reports/kaggle-088.md) · [Bàn giao](../../next_turn/2026-12-27-088-form-destination.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-088-form-destination.md).
+
+[089 · Thương hiệu theo vùng URL và HTML](../../../reports/kaggle-089.md) · [Bàn giao](../../next_turn/2026-12-27-089-brand-regions.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-089-brand-regions.md).

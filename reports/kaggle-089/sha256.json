@@ -1,0 +1,19 @@
+{
+  "kernel": 155435170,
+  "version": 1,
+  "private": true,
+  "slug": "thomastedison/phisinglenai-brand-regions-089",
+  "commit": "658d726edae98d247323f3f8853da4c041fcd4da",
+  "script_lf": "e5319f9475dee361d86d77cfe63897fec8ef5342150a8797fca42e8ea258ac79",
+  "pull_windows": "d062785caf72ad7cb88b43d90453258f1539f914f0f4bc5c53ce48a841c02024",
+  "files": {
+    "bootstrap.csv": "ae5a608cdcb94ca4cfdd2b51a3ef3e076951446157c17d79631c2954d07fccd9",
+    "changes.csv": "cedc31e790d874d8121e944ba642902c73c45e580ac5d0dcb2b11d6fece13ffb",
+    "config.json": "46d10dbe063546cfaddd1d0c087e7f305f6ffc228c90439b8cb995a178c5e15a",
+    "coverage.csv": "d28a6cd580899b79fa4e96bd15e4e470ce1f5df3b09191728ca054594cdadb8a",
+    "kaggle-log.json": "52ab18273a3d33c0b5ac516599c2682993e90520a4986352a0da8c8750fca411",
+    "slices.csv": "30f130860357bb9d4f330cecb424fc3f061740e1377537d979d6c13723c2f6cb",
+    "splits.csv": "86cb9f413bd44890538c18b2d30a347b2b99cbb146e68c13177fbd44479bedf5",
+    "summary.csv": "46be73a653c17b35c92ffa33195242fff6c152f2818347047f54f95d749abe7b"
+  }
+}

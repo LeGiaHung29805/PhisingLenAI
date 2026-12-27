@@ -1,5 +1,7 @@
 # Bài học từ các lần train
 
+**Sau 089** · [Lượt 089](2026-12-27-089-brand-regions.md) · [Báo cáo](../../reports/kaggle-089.md)
+
 **Sau 088** · [Lượt 088](2026-12-27-088-form-destination.md) · [Báo cáo](../../reports/kaggle-088.md)
 
 **Sau 087** · [Lượt 087](2026-12-27-087-feature-audit.md) · [Báo cáo](../../reports/kaggle-087.md)

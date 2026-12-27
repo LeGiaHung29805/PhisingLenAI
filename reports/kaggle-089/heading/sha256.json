@@ -1,0 +1,10 @@
+{
+  "files": {
+    "cuts.json": "5157cf0b043e13773cb58c0b693722a0918b141557dfeb62179562553d7f2868",
+    "folds.csv": "3a73dac6df62da21b94fd58e3f366f2d5423cf558c3df7769f31f327f9360fa9",
+    "history.csv": "fce9cdd34d047bf487bd72eb77ea9264cedad78203d2a758a42ad07d1049edf7",
+    "loss.csv": "42202ffc802b02b8be97540c1a4ce6ca27f0fed2229e9e288983ddaee6d3e289",
+    "metrics.csv": "24807300ae323f6c0126aec59c3905c90ddfe36d0aacda60e25e28d06ad59765",
+    "pins.jsonl": "ab57e4cc1130b4152f1d177dd865f8fc811a2fae90ef5662c0daf227b0bc0d69"
+  }
+}
