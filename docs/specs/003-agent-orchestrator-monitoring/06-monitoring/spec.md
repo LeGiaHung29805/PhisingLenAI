@@ -1,5 +1,7 @@
 # 06 · Monitoring, trace log và xử lý sự cố
 
+**VN-SCOPE-5 · HOLD** · Trace ngoại tuyến tách BM25, Gemini, thứ hạng kết hợp, thẻ cùng nhóm, thẻ khớp dữ kiện và thẻ được dùng. Tách kết quả này khỏi kiểm chứng trích dẫn. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
+
 **Thử API Gemini · HOLD** · Tách trễ do chờ, lỗi 503, lệch phiên bản và chi phí thiếu dữ liệu. Chưa triển khai dashboard thật. [Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../../eval/agents/gemini_pilot/evidence.json)
 
 **VN-SCOPE-4 · HOLD** · Tách lỗi gán nhầm khi cần dừng khỏi thành công HTTP. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)

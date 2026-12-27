@@ -1,5 +1,7 @@
 # 07 · Quản trị, phân quyền và hợp đồng cần bổ sung
 
+**VN-SCOPE-5 · HOLD** · Đã dựng trang tra cứu theo cặp và hai phiếu chấm ẩn tên phiên bản cho 662 mẫu. Phiếu mới tạo còn trống, chưa có quyền duyệt tự động. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
+
 **VN-SCOPE-4 · HOLD** · Phiếu mù và trace kỹ thuật có phạm vi quyền riêng. Chưa nối dashboard. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
 
 **VN-SCOPE-3 · HOLD** · Không cấp quyền xuất bản theo điểm tương đồng. [Trạng thái nguồn](../../../../eval/agents/vn_scope3/rag.md) · [Chấm độc lập](../../../../eval/agents/vn_scope3/blind.py) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)

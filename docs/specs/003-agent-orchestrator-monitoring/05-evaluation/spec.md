@@ -1,5 +1,7 @@
 # 05 · Giao thức đánh giá Agent, RAG và LLM
 
+**VN-SCOPE-5 · HOLD** · Đã khóa mã và đề ở hai commit riêng. 61 cặp tăng, 12 cặp giảm. Cần hai giám khảo độc lập và dữ liệu thật có quyền sử dụng. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
+
 **Thử API Gemini · HOLD** · Sáu lượt EXPLAIN và 36 truy vấn mô phỏng mới. Tách khỏi lô khóa VN-SCOPE-4, không cộng điểm. [Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../../eval/agents/gemini_pilot/evidence.json)
 
 **VN-SCOPE-4 · HOLD** · Tách 240 cặp mới khỏi hồi quy. [Chấm nghĩa vụ](../../../../eval/agents/vn_scope4/obligations.md). [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)

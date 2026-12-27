@@ -1,5 +1,7 @@
 # 08 · Nghiệm thu theo đường đi của dữ liệu
 
+**VN-SCOPE-5 · HOLD** · Độ chính xác tăng 20,42 điểm phần trăm, số lượt gán nhầm tăng từ 12 lên 14. Chưa đủ bằng chứng nghiệm thu hoặc xuất bản. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
+
 **VN-SCOPE-4 · HOLD** · Chưa đủ E2, U01 hoặc quyền nguồn. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
 
 **VN-SCOPE-3 · HOLD** · 14/240 cặp đạt. Chưa đạt E2 và U01. [Kết quả khóa](../../../../eval/agents/vn_scope3/README.md) · [Việc P0 còn mở](../05-evaluation/scope3-p0.md)

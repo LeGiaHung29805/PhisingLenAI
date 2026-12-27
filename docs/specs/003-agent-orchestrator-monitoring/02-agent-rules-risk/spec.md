@@ -1,5 +1,7 @@
 # 02 · Agent xác minh và giải thích
 
+**VN-SCOPE-5 · HOLD** · INVEST, JOB và RECOVERY đạt 21/60 cặp, 246/372 lượt vừa đúng ngữ cảnh vừa đủ hành động. Còn lỗi nhận lời người khác là của người dùng. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
+
 **Thử API Gemini · HOLD** · Khi kiểm thêm top 5, số câu đúng mã và đủ hành động vẫn là 10/24 trên lô mô phỏng mới. [Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../../eval/agents/gemini_pilot/evidence.json)
 
 **VN-SCOPE-4 · HOLD** · INVEST, JOB và RECOVERY đạt cùng lúc ngữ cảnh và hành động ở 206/380 lượt cần tư vấn. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)

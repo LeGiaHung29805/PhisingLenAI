@@ -1,5 +1,7 @@
 # 04 · Hợp đồng diễn giải và phòng chống prompt injection
 
+**VN-SCOPE-5 · HOLD** · Đã mã hóa trước 57 văn bản mô phỏng bằng Gemini Embedding 2. Toàn bộ 1.660 lượt đánh giá mỗi cấu hình dùng 0 lần gọi sinh văn bản và 0 yêu cầu API. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
+
 **Thử API Gemini · HOLD** · Yêu cầu 3.5 Flash, một phản hồi 3.6 Flash quá hạn, ba timeout và hai HTTP 503. Đã dựng lại sáu mẫu dự phòng ở máy phát triển. [Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../../eval/agents/gemini_pilot/evidence.json)
 
 **VN-SCOPE-4 · HOLD** · Không gọi LLM trong eval, các kênh ngoài văn bản còn thiếu kiểm thử. [Kết quả khóa](../../../../eval/agents/vn_scope4/README.md) · [Ngữ cảnh và tư vấn](../02-agent-rules-risk/scope4.md) · [Đối chiếu slide VinUni](../06-monitoring/vinuni-scope4.md)
