@@ -76,7 +76,7 @@ for(let index=0;index<samples.length;index++){
 // Explain simulation mode is pinned at assessment creation, not changed by admin later.
 mode5=1;loadSample(4);await Promise.resolve();let pinned=current;mode5=2;
 await move(4);await commit(1);await commit(0);await commit(0);finish('Đã hoàn tất câu hỏi');await Promise.resolve();
-assert.equal(pinned.status5,'Timeout · dùng mẫu');assert.equal(pinned.calls.length,1);
+assert.equal(pinned.status5,'Quá thời gian · dùng mẫu');assert.equal(pinned.calls.length,1);
 mode5=0;
 // Separate remembering presentation from contributing aggregated cards.
 userSettings.remember=true;userSettings.contribute=false;userSettings.simple=false;
