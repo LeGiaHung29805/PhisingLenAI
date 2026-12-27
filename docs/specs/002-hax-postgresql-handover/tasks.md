@@ -11,14 +11,14 @@ Mọi checkbox dưới đây là **công việc implementation còn lại**. Pro
 Chuẩn bị repository và hợp đồng trước khi thêm route.
 
 - [x] T001 Khóa dependency SQLAlchemy/psycopg/Alembic theo plan trong `pyproject.toml`, `uv.lock`; thêm DATABASE_URL/OIDC/retention env vào `.env.example`.
-- [ ] T002 Cập nhật OpenAPI v4.1 trong `docs/specs/v4.1/ENG02_OpenAPI_v4.1.json` theo `contracts/api.md`: prefs/history/delete/target/admin; giữ Error.message_vi và p1.score.
+- [x] T002 [Hợp đồng M0](contracts/api.md) gồm 47 thao tác trên 41 đường dẫn trong [OpenAPI v4.1.1](../v4.1/ENG02_OpenAPI_v4.1.json). Đối chiếu [ví dụ](contracts/examples.json) với [test hợp đồng](../../../tests/api/test_integration_contract.py), kiểm client và kiểu TypeScript trong typecheck/build. Tại M0 chỉ health được gắn vào ứng dụng chính.
 
 ## Phase 2: Foundation
 
 Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 - [ ] T003 Tạo engine/session và Alembic config tại `src/phisinglenai/persistence/session.py`, `migrations/env.py`; health/ready phân biệt DB và model.
-- [ ] T004 Chuyển baseline `database/001_schema.sql` thành `migrations/versions/0001_handover.py` và ORM tại `src/phisinglenai/persistence/models.py`; giữ đầy đủ PK/FK/check/index/trigger và JSON DTO.
+- [x] T004 Chuyển baseline `database/001_schema.sql` thành `migrations/versions/0001_handover.py` và ORM tại `src/phisinglenai/persistence/models.py`; giữ đầy đủ PK/FK/check/index/trigger và JSON DTO.
 - [ ] T005 [P] Xác minh token/state/role/owner trong `src/phisinglenai/api/dependencies.py`; thêm principal CAS và role changes audit; không nhận owner từ body.
 - [ ] T006 [P] Viết error envelope, request cap/quota, redaction và trace allowlist trong `src/phisinglenai/api/middleware.py`, `src/phisinglenai/observability/service.py`.
 - [ ] T007 Claim/replay/lease/tombstone idempotency trong `src/phisinglenai/persistence/idempotency.py`; kiểm key/hash/principal trước replay.
