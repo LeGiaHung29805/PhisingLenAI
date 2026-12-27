@@ -1,0 +1,5 @@
+route,role,eligible_sources,independent_recall,independent_fpr,g2,promote,test_open,pilot_recall,pilot_fpr,pilot_violations,pilot_pass90
+B1,pilot_oof,0,,,open,no,no,0.8275075634163369,0.014775485436893204,4,0
+B1-VN,not_rerun,0,,,open,no,no,,,,
+B3,pilot_oof,0,,,open,no,no,0.7986885245901639,0.014945527083013657,4,0
+W50,pilot_oof,0,,,open,no,no,0.8627414475215266,0.014016990291262136,5,2

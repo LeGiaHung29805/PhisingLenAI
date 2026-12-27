@@ -612,7 +612,8 @@
 - [x] F9001 Kiểm độ phủ và thử riêng tín hiệu tải tệp, liên kết, nội dung ẩn.
 - [x] F9101 Đo từng biến, tổ hợp, kiểm độ bền theo nhóm, ngôn ngữ và thời gian B3.
 - [ ] F9104 Để lại hẳn một nguồn và đo khả năng đoán nguồn theo từng lớp khi có ít nhất hai nguồn phát triển cùng đầu vào và đủ quyền.
-- [ ] F9201 Kiểm điều kiện và xác nhận mới từng tuyến khi đủ căn cứ. Giữ test đóng.
+- [x] F9201 Đã kiểm điều kiện từng tuyến. Giữ test đóng.
+- [ ] F9204 Chấm một lần nguồn độc lập mới khi chứng minh được quyền, nhãn và tách nhóm, khóa ứng viên và được duyệt.
 
 ### Bằng chứng 087 · Bảng đối chiếu CompPhish và B3
 
@@ -656,5 +657,9 @@ Kaggle 155467369 v1 COMPLETE. 369 kiểm thử đạt. Đã kiểm 600 pin theo 
 
 ### SC-092 · Điều kiện xác nhận
 
-- [ ] F9202 Lập bảng nguồn, xác nhận bằng chứng chia nhóm và các chỉ số thăm dò.
-- [ ] F9203 Ghi giới hạn và quyết định từng tuyến, không dùng nguồn không đủ điều kiện.
+- [x] F9202 Lập bảng nguồn, xác nhận bằng chứng chia nhóm và các chỉ số thăm dò.
+- [x] F9203 Ghi giới hạn và quyết định từng tuyến, không dùng nguồn không đủ điều kiện.
+
+### Bằng chứng 092 · Kiểm tra điều kiện xác nhận
+
+Rà cục bộ, không có job huấn luyện 092. 370 kiểm thử đạt. Đã đối chiếu 2.070 ngưỡng và tái lập số đếm 3 cột qua các lượt. Giữ ROOT 083 và baseline 022. Mô hình chưa qua G2. W50 tham chiếu đạt Recall 86,27% và FPR 1,40% trên pilot, 5/25 fold vẫn chạm hoặc vượt trần 2%. Chưa có nguồn mới đủ điều kiện để nghiệm thu. [Báo cáo](../../../../reports/kaggle-092.md) · [Bàn giao](../../../next_turn/2026-12-27-092-readiness.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-092-readiness.md). Lượt tiếp nên so hai tập learn có cùng số nhóm, số trang và cơ cấu lớp, cùng tập đích thời gian, một tập chỉ dùng các nhóm cũ, một tập có thêm các nhóm cùng đợt nhưng không giao đích. Kiểm riêng ảnh hưởng thay đổi cal và tune. Giữ các mẫu dùng chẩn đoán tách khỏi nguồn xác nhận. Song song kiểm phạm vi quyền và thời điểm LNU-Phish, tìm nguồn Việt Nam mới hai lớp theo T019. Không chấm lại CompPhish.

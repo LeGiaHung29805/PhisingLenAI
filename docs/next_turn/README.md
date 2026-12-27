@@ -1,5 +1,7 @@
 # Tiếp tục huấn luyện
 
+**Sau 092** · [Lượt 092](2026-12-27-092-readiness.md) · [Báo cáo](../../reports/kaggle-092.md)
+
 **Sau 091** · [Lượt 091](2026-12-27-091-feature-stability.md) · [Báo cáo](../../reports/kaggle-091.md)
 
 **Sau 090** · [Lượt 090](2026-12-27-090-static-links.md) · [Báo cáo](../../reports/kaggle-090.md)

@@ -59,3 +59,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [090 · Đích tải tệp, rút gọn và dấu hiệu tĩnh](../../../reports/kaggle-090.md) · [Bàn giao](../../next_turn/2026-12-27-090-static-links.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-090-static-links.md).
 
 [091 · Độ bền của từng nhóm tín hiệu](../../../reports/kaggle-091.md) · [Bàn giao](../../next_turn/2026-12-27-091-feature-stability.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-091-feature-stability.md).
+
+[092 · Kiểm tra điều kiện xác nhận](../../../reports/kaggle-092.md) · [Bàn giao](../../next_turn/2026-12-27-092-readiness.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-092-readiness.md).

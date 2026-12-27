@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1082" viewBox="0 0 1180 1082">
+<title>Thay đổi Recall và FPR W50 trên pilot</title>
+<style>text{font-family:Arial,sans-serif;fill:#172941;font-size:15px}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" text-anchor="start" style="font-size:26px;font-weight:700;fill:#172941">W50   /   Mức thay đổi so với ROOT 083</text>
+<text x="30" y="71" text-anchor="start" style="font-size:16px;font-weight:400;fill:#172941">Đơn vị điểm phần trăm. Chấm là trung bình 5 seed. Đoạn ngang là khoảng bootstrap 95% theo nhóm.</text>
+<text x="30" y="118" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">Lượt</text>
+<text x="108" y="118" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">Cấu hình</text>
+<rect x="20" y="134" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="157" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">088</text>
+<text x="108" y="157" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">orphan</text>
+<text x="30" y="195" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">088</text>
+<text x="108" y="195" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">absent</text>
+<rect x="20" y="210" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="233" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">088</text>
+<text x="108" y="233" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">empty</text>
+<text x="30" y="271" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">088</text>
+<text x="108" y="271" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">unknown</text>
+<rect x="20" y="286" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="309" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">088</text>
+<text x="108" y="309" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">external</text>
+<text x="30" y="347" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">088</text>
+<text x="108" y="347" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">hostname</text>
+<rect x="20" y="362" width="1140" height="37" fill="#f4f7fa"/>
+<line x1="20.00" y1="361" x2="1160.00" y2="361" stroke="#8fa8be" stroke-width="1.5"/>
+<text x="30" y="385" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">089</text>
+<text x="108" y="385" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">heading</text>
+<text x="30" y="423" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">089</text>
+<text x="108" y="423" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">path brand</text>
+<rect x="20" y="438" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="461" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">089</text>
+<text x="108" y="461" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">footer</text>
+<text x="30" y="499" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">089</text>
+<text x="108" y="499" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">header</text>
+<rect x="20" y="514" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="537" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">089</text>
+<text x="108" y="537" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">copyright</text>
+<text x="30" y="575" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">089</text>
+<text x="108" y="575" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">social</text>
+<rect x="20" y="590" width="1140" height="37" fill="#f4f7fa"/>
+<line x1="20.00" y1="589" x2="1160.00" y2="589" stroke="#8fa8be" stroke-width="1.5"/>
+<text x="30" y="613" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">090</text>
+<text x="108" y="613" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">download</text>
+<text x="30" y="651" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">090</text>
+<text x="108" y="651" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">short</text>
+<rect x="20" y="666" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="689" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">090</text>
+<text x="108" y="689" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">hidden</text>
+<text x="30" y="727" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">090</text>
+<text x="108" y="727" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">script</text>
+<rect x="20" y="742" width="1140" height="37" fill="#f4f7fa"/>
+<line x1="20.00" y1="741" x2="1160.00" y2="741" stroke="#8fa8be" stroke-width="1.5"/>
+<text x="30" y="765" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">091</text>
+<text x="108" y="765" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">hostname</text>
+<text x="30" y="803" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">091</text>
+<text x="108" y="803" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">social</text>
+<rect x="20" y="818" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="841" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">091</text>
+<text x="108" y="841" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">download</text>
+<text x="30" y="879" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">091</text>
+<text x="108" y="879" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">without form</text>
+<rect x="20" y="894" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="917" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">091</text>
+<text x="108" y="917" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">without social</text>
+<text x="30" y="955" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">091</text>
+<text x="108" y="955" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">without download</text>
+<rect x="20" y="970" width="1140" height="37" fill="#f4f7fa"/>
+<text x="30" y="993" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">091</text>
+<text x="108" y="993" text-anchor="start" style="font-size:15px;font-weight:700;fill:#172941">all three</text>
+<text x="451" y="100" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#172941">Recall  ·  tăng là tốt</text>
+<text x="305.0" y="123" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#172941">-1,000</text>
+<line x1="305.00" y1="132" x2="305.00" y2="1021" stroke="#e0e6ed" stroke-width="1"/>
+<text x="451.0" y="123" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#172941">0</text>
+<line x1="451.00" y1="132" x2="451.00" y2="1021" stroke="#8396a9" stroke-width="1"/>
+<text x="597.0" y="123" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#172941">+1,000</text>
+<line x1="597.00" y1="132" x2="597.00" y2="1021" stroke="#e0e6ed" stroke-width="1"/>
+<line x1="413.64" y1="152" x2="473.66" y2="152" stroke="#ae4622" stroke-width="2"/>
+<circle cx="446.24" cy="152" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="157" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,033</text>
+<line x1="393.66" y1="190" x2="462.61" y2="190" stroke="#ae4622" stroke-width="2"/>
+<circle cx="427.22" cy="190" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="195" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,163</text>
+<line x1="401.12" y1="228" x2="467.61" y2="228" stroke="#ae4622" stroke-width="2"/>
+<circle cx="438.77" cy="228" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="233" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,084</text>
+<line x1="307.86" y1="266" x2="417.53" y2="266" stroke="#ae4622" stroke-width="2"/>
+<circle cx="364.70" cy="266" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="271" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,591</text>
+<line x1="334.50" y1="304" x2="420.78" y2="304" stroke="#ae4622" stroke-width="2"/>
+<circle cx="376.93" cy="304" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="309" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,507</text>
+<line x1="430.85" y1="342" x2="493.00" y2="342" stroke="#087761" stroke-width="2"/>
+<circle cx="464.59" cy="342" r="5.4" fill="#087761" stroke="white"/>
+<text x="682" y="347" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">+0,093</text>
+<line x1="444.11" y1="380" x2="501.05" y2="380" stroke="#087761" stroke-width="2"/>
+<circle cx="474.10" cy="380" r="5.4" fill="#087761" stroke="white"/>
+<text x="682" y="385" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">+0,158</text>
+<line x1="382.92" y1="418" x2="442.18" y2="418" stroke="#ae4622" stroke-width="2"/>
+<circle cx="415.66" cy="418" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="423" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,242</text>
+<line x1="376.10" y1="456" x2="474.70" y2="456" stroke="#ae4622" stroke-width="2"/>
+<circle cx="422.46" cy="456" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="461" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,195</text>
+<line x1="372.65" y1="494" x2="456.68" y2="494" stroke="#ae4622" stroke-width="2"/>
+<circle cx="414.30" cy="494" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="499" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,251</text>
+<line x1="432.13" y1="532" x2="488.21" y2="532" stroke="#087761" stroke-width="2"/>
+<circle cx="460.51" cy="532" r="5.4" fill="#087761" stroke="white"/>
+<text x="682" y="537" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">+0,065</text>
+<line x1="426.22" y1="570" x2="487.02" y2="570" stroke="#087761" stroke-width="2"/>
+<circle cx="457.12" cy="570" r="5.4" fill="#087761" stroke="white"/>
+<text x="682" y="575" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">+0,042</text>
+<line x1="449.09" y1="608" x2="503.06" y2="608" stroke="#087761" stroke-width="2"/>
+<circle cx="475.46" cy="608" r="5.4" fill="#087761" stroke="white"/>
+<text x="682" y="613" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">+0,168</text>
+<line x1="409.04" y1="646" x2="466.81" y2="646" stroke="#ae4622" stroke-width="2"/>
+<circle cx="439.45" cy="646" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="651" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,079</text>
+<line x1="398.19" y1="684" x2="466.81" y2="684" stroke="#ae4622" stroke-width="2"/>
+<circle cx="430.61" cy="684" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="689" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,140</text>
+<line x1="367.89" y1="722" x2="442.44" y2="722" stroke="#ae4622" stroke-width="2"/>
+<circle cx="404.79" cy="722" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="727" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,316</text>
+<line x1="430.85" y1="760" x2="493.00" y2="760" stroke="#087761" stroke-width="2"/>
+<circle cx="464.59" cy="760" r="5.4" fill="#087761" stroke="white"/>
+<text x="682" y="765" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">+0,093</text>
+<line x1="426.22" y1="798" x2="487.02" y2="798" stroke="#087761" stroke-width="2"/>
+<circle cx="457.12" cy="798" r="5.4" fill="#087761" stroke="white"/>
+<text x="682" y="803" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">+0,042</text>
+<line x1="449.09" y1="836" x2="503.06" y2="836" stroke="#087761" stroke-width="2"/>
+<circle cx="475.46" cy="836" r="5.4" fill="#087761" stroke="white"/>
+<text x="682" y="841" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">+0,168</text>
+<line x1="426.02" y1="874" x2="481.17" y2="874" stroke="#ae4622" stroke-width="2"/>
+<circle cx="450.32" cy="874" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="879" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,005</text>
+<line x1="394.98" y1="912" x2="442.57" y2="912" stroke="#ae4622" stroke-width="2"/>
+<circle cx="419.74" cy="912" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="917" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,214</text>
+<line x1="401.21" y1="950" x2="469.09" y2="950" stroke="#ae4622" stroke-width="2"/>
+<circle cx="433.33" cy="950" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="955" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,121</text>
+<line x1="343.83" y1="988" x2="412.07" y2="988" stroke="#ae4622" stroke-width="2"/>
+<circle cx="377.61" cy="988" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="682" y="993" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">-0,503</text>
+<text x="883" y="100" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#172941">FPR  ·  giảm là tốt</text>
+<text x="737.0" y="123" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#172941">-0,200</text>
+<line x1="737.00" y1="132" x2="737.00" y2="1021" stroke="#e0e6ed" stroke-width="1"/>
+<text x="883.0" y="123" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#172941">0</text>
+<line x1="883.00" y1="132" x2="883.00" y2="1021" stroke="#8396a9" stroke-width="1"/>
+<text x="1029.0" y="123" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#172941">+0,200</text>
+<line x1="1029.00" y1="132" x2="1029.00" y2="1021" stroke="#e0e6ed" stroke-width="1"/>
+<line x1="847.45" y1="152" x2="947.80" y2="152" stroke="#ae4622" stroke-width="2"/>
+<circle cx="898.50" cy="152" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="157" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,021</text>
+<line x1="874.16" y1="190" x2="960.53" y2="190" stroke="#ae4622" stroke-width="2"/>
+<circle cx="916.22" cy="190" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="195" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,046</text>
+<line x1="872.01" y1="228" x2="974.00" y2="228" stroke="#ae4622" stroke-width="2"/>
+<circle cx="922.87" cy="228" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="233" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,055</text>
+<line x1="803.39" y1="266" x2="898.41" y2="266" stroke="#087761" stroke-width="2"/>
+<circle cx="849.78" cy="266" r="5.4" fill="#087761" stroke="white"/>
+<text x="1114" y="271" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">-0,046</text>
+<line x1="811.88" y1="304" x2="909.70" y2="304" stroke="#087761" stroke-width="2"/>
+<circle cx="863.07" cy="304" r="5.4" fill="#087761" stroke="white"/>
+<text x="1114" y="309" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">-0,027</text>
+<line x1="878.60" y1="342" x2="978.48" y2="342" stroke="#ae4622" stroke-width="2"/>
+<circle cx="927.30" cy="342" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="347" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,061</text>
+<line x1="821.54" y1="380" x2="923.21" y2="380" stroke="#087761" stroke-width="2"/>
+<circle cx="871.93" cy="380" r="5.4" fill="#087761" stroke="white"/>
+<text x="1114" y="385" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">-0,015</text>
+<line x1="839.12" y1="418" x2="938.57" y2="418" stroke="#ae4622" stroke-width="2"/>
+<circle cx="889.64" cy="418" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="423" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,009</text>
+<line x1="825.70" y1="456" x2="925.07" y2="456" stroke="#087761" stroke-width="2"/>
+<circle cx="876.36" cy="456" r="5.4" fill="#087761" stroke="white"/>
+<text x="1114" y="461" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">-0,009</text>
+<line x1="804.72" y1="494" x2="894.14" y2="494" stroke="#087761" stroke-width="2"/>
+<circle cx="849.78" cy="494" r="5.4" fill="#087761" stroke="white"/>
+<text x="1114" y="499" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">-0,046</text>
+<line x1="852.07" y1="532" x2="945.71" y2="532" stroke="#ae4622" stroke-width="2"/>
+<circle cx="898.50" cy="532" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="537" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,021</text>
+<line x1="861.17" y1="570" x2="964.70" y2="570" stroke="#ae4622" stroke-width="2"/>
+<circle cx="914.01" cy="570" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="575" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,042</text>
+<line x1="902.88" y1="608" x2="991.33" y2="608" stroke="#ae4622" stroke-width="2"/>
+<circle cx="945.01" cy="608" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="613" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,085</text>
+<line x1="856.43" y1="646" x2="951.23" y2="646" stroke="#ae4622" stroke-width="2"/>
+<circle cx="902.93" cy="646" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="651" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,027</text>
+<line x1="827.67" y1="684" x2="925.00" y2="684" stroke="#087761" stroke-width="2"/>
+<circle cx="876.36" cy="684" r="5.4" fill="#087761" stroke="white"/>
+<text x="1114" y="689" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">-0,009</text>
+<line x1="842.57" y1="722" x2="939.75" y2="722" stroke="#ae4622" stroke-width="2"/>
+<circle cx="889.64" cy="722" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="727" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,009</text>
+<line x1="878.60" y1="760" x2="978.48" y2="760" stroke="#ae4622" stroke-width="2"/>
+<circle cx="927.30" cy="760" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="765" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,061</text>
+<line x1="861.17" y1="798" x2="964.70" y2="798" stroke="#ae4622" stroke-width="2"/>
+<circle cx="914.01" cy="798" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="803" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,042</text>
+<line x1="902.88" y1="836" x2="991.33" y2="836" stroke="#ae4622" stroke-width="2"/>
+<circle cx="945.01" cy="836" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="841" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,085</text>
+<line x1="847.74" y1="874" x2="938.45" y2="874" stroke="#ae4622" stroke-width="2"/>
+<circle cx="891.86" cy="874" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="879" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,012</text>
+<line x1="827.77" y1="912" x2="911.69" y2="912" stroke="#087761" stroke-width="2"/>
+<circle cx="869.71" cy="912" r="5.4" fill="#087761" stroke="white"/>
+<text x="1114" y="917" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">-0,018</text>
+<line x1="850.03" y1="950" x2="940.31" y2="950" stroke="#ae4622" stroke-width="2"/>
+<circle cx="894.07" cy="950" r="5.4" fill="#ae4622" stroke="white"/>
+<text x="1114" y="955" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ae4622">+0,015</text>
+<line x1="826.47" y1="988" x2="916.55" y2="988" stroke="#087761" stroke-width="2"/>
+<circle cx="871.93" cy="988" r="5.4" fill="#087761" stroke="white"/>
+<text x="1114" y="993" text-anchor="end" style="font-size:14px;font-weight:700;fill:#087761">-0,015</text>
+<text x="30" y="1060" text-anchor="start" style="font-size:14px;font-weight:400;fill:#172941">Đo ngoài fold trên tập train PhreshPhish. Hai trục có thang đo riêng. Chưa xác nhận độc lập.</text>
+</svg>
