@@ -166,3 +166,10 @@ def test_086_offline_package_uses_only_verified_dependencies(tmp_path):
     assert not any(any(s in name for s in ("compphish", "test", "confirm", "scale-011"))
                    for name in meta["dataset_sources"])
     assert meta["kernel_sources"] == ["thomastedison/phisinglenai-root-nested-083"]
+
+
+def test_kaggle_086_aggregate_evidence(monkeypatch):
+    from phisingml.training import report_086
+
+    monkeypatch.setattr(report_086.sys, "argv", ["report_086", "--check"])
+    report_086.main()

@@ -1,0 +1,16 @@
+arm,category,n,groups,login,script,frame,redirect,external,identity_only,sensitive,no_explicit,target_visible
+miss,wall,3,3,0,3,0,0,0,0,0,0,0.0
+miss,short,5,4,0,5,2,0,0,0,0,0,0.0
+miss,sensitive,106,35,43,106,28,11,1,0,106,69,73.0
+miss,identity,21,12,1,21,14,2,0,21,0,10,5.0
+miss,other,44,30,2,42,22,12,0,0,0,0,12.0
+caught,wall,8,7,1,7,0,0,0,0,0,0,0.0
+caught,short,116,84,11,105,41,14,0,3,11,7,19.0
+caught,sensitive,142,110,84,135,39,44,3,0,142,73,71.0
+caught,identity,32,21,1,31,17,7,2,32,0,14,15.0
+caught,other,264,155,2,253,73,50,0,0,0,0,129.0
+benign,wall,15,15,0,13,7,2,0,0,0,0,
+benign,short,123,119,25,117,28,10,0,3,10,6,
+benign,sensitive,1019,944,740,1019,507,240,30,0,1019,369,
+benign,identity,1408,1363,93,1408,1247,350,227,1408,0,503,
+benign,other,2896,2766,176,2881,2189,462,0,0,0,0,

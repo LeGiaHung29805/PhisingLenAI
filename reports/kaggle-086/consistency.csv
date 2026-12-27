@@ -1,0 +1,7 @@
+key,n,unique,mixed,mixed_rows,target,target_repeated,target_conflicts
+snapshot_id,10889,10889,0,0,179,0,0
+url_hash,10889,10889,0,0,179,0,0
+content_hash,10889,10889,0,0,179,0,0
+visible,10787,10228,2,5,179,9,1
+dom_all,10787,9421,3,13,179,21,0
+final_group,10889,8321,5,661,179,129,12

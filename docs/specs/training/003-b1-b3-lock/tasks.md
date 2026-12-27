@@ -593,8 +593,10 @@
 
 ## SC-086 · Kiểm toán 179 ca bỏ sót
 
-- [ ] F8601 Rà toàn bộ hai nhật ký, đăng ký tập đích và đối chứng, chạy kiểm tra 082–085.
-- [ ] F8602 Kiểm nhãn nguồn, định danh bản chụp và HTML train. Khóa bảng kiểm riêng tư.
-- [ ] F8603 Tái hiện 75 ngưỡng và 179 hàng trên Kaggle. Dừng khi sai bằng chứng.
-- [ ] F8604 Phân tích xung đột nhãn, độ đầy đủ HTML, tín hiệu bổ sung và đối chứng có phân tầng.
-- [ ] F8605 Đối chiếu số đếm và SHA, kiểm thử, ghi giới hạn, cập nhật nhật ký và sổ rủi ro.
+- [x] F8601 Rà toàn bộ hai nhật ký, đăng ký tập đích và đối chứng, chạy kiểm tra 082–085.
+- [x] F8602 Kiểm nhãn nguồn, định danh bản chụp và HTML train. Khóa bảng kiểm riêng tư.
+- [x] F8603 Tái hiện 75 ngưỡng và 179 hàng trên Kaggle. Dừng khi sai bằng chứng.
+- [x] F8604 Phân tích xung đột nhãn, độ đầy đủ HTML, tín hiệu bổ sung và đối chứng có phân tầng.
+- [x] F8605 Đối chiếu số đếm và SHA, kiểm thử, ghi giới hạn, cập nhật nhật ký và sổ rủi ro.
+
+[086 · Kết quả](../../../../reports/kaggle-086.md) · [Kaggle v1](https://www.kaggle.com/code/thomastedison/phisinglenai-root-misses-086/versions/1) · [Nhãn](../../../../reports/kaggle-086/consistency.csv) · [HTML](../../../../reports/kaggle-086/categories.csv) · [Đối chứng](../../../../reports/kaggle-086/comparison.csv) · [Bàn giao](../../../next_turn/2026-12-27-086-root-misses.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-086-root-misses.md). 10.889 nhãn khớp nguồn, 179 hàng thuộc 80 nhóm. Phân tầng đủ 170/179. 79 trang có yêu cầu nhưng đích không rõ, 55 trang có trường nhạy cảm không gắn được với form thuộc 7 nhóm. Chưa xác nhận hành vi hay giá trị sau khi fit. 354 kiểm thử đạt. Giữ ROOT, B1 022 và B3. 0 fit, test đóng, G2 mở.

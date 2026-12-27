@@ -1,0 +1,29 @@
+{
+  "kernel": 155370019,
+  "version": 1,
+  "dataset": 14876517,
+  "dataset_version": 1,
+  "private": true,
+  "script_lf": "e6de8f32e472e9d075239d1b5d1b501796613543cf1c6a81fd0e38fd4b39505e",
+  "pull_windows": "1e0700ec4f84c6b5a464635d09ec426016fb2f58b878775686ee13cbf861e0d3",
+  "files": {
+    "categories.csv": "a9f9f682f4cd0121d96f0a5d99c389f16db15bcc3a8b0d22df232830797ea599",
+    "comparison.csv": "0844a9b1d7a9d8799a07cbd11a2307c2bbcc7eddb3eef64d57c68c138135d287",
+    "config086.json": "7503d2c2b247a4df686fbeceee618d0f42d7f2e3b24dbd7bd2af87e6314f86fc",
+    "consistency.csv": "782ebaf01c93ae6d4b99f6ce82ee8d3cd94cf933e352a667d019d3619291e322",
+    "diagnostics.png": "28eda1329980e14d4239606b800004ce20a95fa73f0c317fa5bd1cd8a7295afb",
+    "distributions.csv": "736abb125957e7bada28d3a78216939b1235af85e7cc60609248400240cdec3a",
+    "evidence.csv": "1ea9430d32f35681d4eeee8b8e10171f0ead04fa4890ddce106a28e6c5023a45",
+    "flow.csv": "682fcb22eee8f2b7366f41797106c5efc73482d95692f3dc9e2f25fb0bf85f43",
+    "frequency.csv": "b911087d1d4f99020ca8f9ec576fc43a37c32eba308c3562347ea9ede6a1a5fb",
+    "groups.csv": "d55af2a82a6cabf2c3a90e06a7e84535a04712bf8d271b3ef44fc4ee73c20ef5",
+    "kaggle-log.json": "f6531d2ce6059a3047964e45976bb80394ca5ad66ac250a2557b4251d26a9867",
+    "metrics.csv": "1ab3d4304e2c2a7bca8776f5e8c258781cc1c41012415eea67c694e11105e9d5",
+    "persistent.csv": "c580aa6bafc0ae5b57b34aefcb171ee74e6afa4859a27a66399b7560f92a2052",
+    "replay.csv": "c5f1b483eca1df813800231b4514607358f6386dda41373847065d30fd7f2e6c",
+    "snapshot086.json": "43b7b64d35b7e1c1c25ee482a91eaeae2a3a4d7fcc1826ec90762967b8219b65",
+    "splits.csv": "86cb9f413bd44890538c18b2d30a347b2b99cbb146e68c13177fbd44479bedf5",
+    "strata.csv": "31720def2863ba6c65effaa8b3c68967984982eadf06728a722df9eca0573e0f",
+    "summary.csv": "01a80a992c8dac8252b93911d849d20eee61be45d240c5b5e7b7df47beba84e6"
+  }
+}

@@ -1,0 +1,17 @@
+arm,evidence,n,known,hits
+miss,target_known,179,141,141
+miss,target_heading,179,141,50
+miss,target_text,179,141,89
+miss,target_alt,179,141,9
+miss,target_host,179,141,3
+miss,target_on_page,179,141,90
+miss,target_only_page,179,141,87
+miss,target_not_on_page,179,141,51
+caught,target_known,562,392,392
+caught,target_heading,562,392,139
+caught,target_text,562,392,198
+caught,target_alt,562,392,49
+caught,target_host,562,392,37
+caught,target_on_page,562,392,234
+caught,target_only_page,562,392,199
+caught,target_not_on_page,562,392,158
