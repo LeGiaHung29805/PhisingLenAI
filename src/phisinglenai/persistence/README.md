@@ -18,8 +18,10 @@ uv run --locked alembic current
 |---|---|---|
 | [0001](../../../migrations/versions/0001_handover.py) | [DDL bàn giao](../../../docs/specs/002-hax-postgresql-handover/database/001_schema.sql) | 24 bảng `app`, 8 bảng `research`, khóa ngoại ghép và trigger giữ nguyên P1 và audit |
 | [0002](../../../migrations/versions/0002_context.py) | [DDL P0](../orchestrator/context.sql) | 7 bảng ngữ cảnh, bảo vệ bản ghi sự kiện và các cột dùng để khóa hàng |
+| [0003](../../../migrations/versions/0003_access_tracing.py) | Quyền và quan sát | Lease, quota, trace, audit và thay đổi quyền có CAS |
+| [0004](../../../migrations/versions/0004_assessment.py) | [Orchestrator](../orchestrator/README.md) | Manifest bất biến, liên kết nhãn với E-ID, bảo vệ snapshot và các phiên bản ghim |
 
-Mỗi phiên bản kiểm SHA-256 trên SQL chuẩn hóa LF. Đóng gói cả hai tệp SQL với mã migration. Khi đổi schema, tạo revision mới. Alembic quản lý giao dịch chứa cả DDL và bản ghi phiên bản. Chạy lại `upgrade head` không tạo lại bảng hoặc nạp mẫu.
+Hai phiên bản đầu kiểm SHA-256 trên SQL chuẩn hóa LF. Đóng gói cả hai tệp SQL với mã migration. Khi đổi schema, tạo revision mới. Alembic quản lý giao dịch chứa cả DDL và bản ghi phiên bản. Chạy lại `upgrade head` không tạo lại bảng hoặc nạp mẫu.
 
 Với DB đã ở 0001, sao lưu rồi nâng cấp bình thường. Nếu đã chạy SQL thủ công, dừng để đối chiếu schema, trigger, index và quyền với một DB sạch. Không tự gắn mốc cho DB chưa đối chiếu. Không đưa dữ liệu mẫu vào môi trường dịch vụ. [Seed](../../../docs/specs/002-hax-postgresql-handover/database/002_seed.sql) và [assertions](../../../docs/specs/002-hax-postgresql-handover/database/003_assertions.sql) chỉ được nạp riêng trên DB thử dùng một lần.
 
@@ -35,6 +37,8 @@ uv run --locked python scripts/grant_runtime.py --role phising_runtime
 - PostgreSQL cần quyền cập nhật ít nhất một cột để khóa hàng bằng `FOR SHARE`. Trên các bảng tham chiếu bất biến dùng trong P0, cấp quyền trên một cột khóa đã có trigger chặn mọi cập nhật vào cột đó. Ví dụ, có thể khóa hàng `role_grant` nhưng sửa `principal_id` bị trigger chặn, sửa `role` bị từ chối quyền.
 - Khởi tạo một [Database](session.py) trên mỗi tiến trình sau khi khởi động. Dùng `with db.session() as session` cho ORM, `with db.connect() as conn` cho psycopg và truyền `db.connect` cho factory P0. Cả hai tự commit khi thành công, rollback khi phát sinh ngoại lệ và trả lại kết nối. Gọi `db.close()` khi dừng.
 - Mặc định mỗi tiến trình có tối đa 5 kết nối, chờ pool 2 giây, chờ kết nối máy chủ 3 giây. Đặt tổng số kết nối của tất cả worker dưới giới hạn máy chủ sau khi trừ dự phòng cho vận hành. Cấu hình bằng `pool_size`, `pool_timeout`, `connect_timeout`. [load_models](models.py) ánh xạ ORM từ DDL đã migrate. Gọi một lần khi cần và giữ bảng ánh xạ theo tên SQL. Dùng kết nối nghiên cứu riêng cho `research=True`.
+
+Sau 0004, chạy lại script cấp quyền. API có thể tạo và đọc bản chụp, P1, bộ bằng chứng, nhãn và manifest. Các cột khóa phục vụ kiểm phiên bản bị chặn sửa bằng trigger. Chỉ cấp quyền dọn tệp theo [hướng dẫn snapshot](../snapshots/README.md) cho role riêng.
 
 ## Kiểm thử và khôi phục
 

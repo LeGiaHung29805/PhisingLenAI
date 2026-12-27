@@ -1,6 +1,6 @@
 # Hợp đồng HTTP cho giao diện và backend
 
-[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Toàn bộ thao tác khác trong bảng dưới đều chờ triển khai hoặc gắn vào ứng dụng. M2 bổ sung `GET /api/v1/phishing/ready`. P0 có [ứng dụng con riêng](../../../../src/phisinglenai/api/context.md), chưa nhận lưu lượng từ app chính.
+[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Toàn bộ thao tác khác trong bảng dưới đều chờ triển khai hoặc gắn vào ứng dụng. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. Đã kiểm chứng chấm điểm bằng adapter thử, [chưa triển khai model thật](../../../../src/phisinglenai/orchestrator/README.md). P0 có [ứng dụng con riêng](../../../../src/phisinglenai/api/context.md), chưa nhận lưu lượng từ app chính.
 
 ## Quy ước
 
