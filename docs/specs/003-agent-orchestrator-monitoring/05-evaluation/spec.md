@@ -1,5 +1,7 @@
 # 05 · Giao thức đánh giá Agent, RAG và LLM
 
+**VN-SCOPE-7 · HOLD** · Tăng 32,92 điểm phần trăm so với 5.1 trên cùng đề. Kiểm riêng 108 cặp dài và 48 cặp sửa hoặc rút. Đề mô phỏng chưa có giám khảo độc lập. [Giao thức khóa](../../../../eval/agents/vn_scope7/protocol.md) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
+
 **VN-SCOPE-5.1 · HOLD** · Đã khóa mã và đề riêng. Tăng 23,33 điểm phần trăm so với VN4. Luật và BM25 khớp đầu ra của hybrid ở đủ 1.752 lượt. Chưa thấy lợi ích tăng thêm từ kênh Gemini trên lô này. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)
 
 **VN-SCOPE-5 · HOLD** · Đã khóa mã và đề ở hai commit riêng. 61 cặp tăng, 12 cặp giảm. Cần hai giám khảo độc lập và dữ liệu thật có quyền sử dụng. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)

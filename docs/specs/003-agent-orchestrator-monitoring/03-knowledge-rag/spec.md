@@ -1,5 +1,7 @@
 # 03 · RAG và vòng đời tri thức
 
+**VN-SCOPE-7 · HOLD** · Bổ sung 177 dấu hiệu miền, 274 dấu hiệu ngôn ngữ và 30 câu hỏi xem trước. Còn một thẻ JOB lạc sang TRAVEL sau lọc. [Kho tiếng Việt và cách đổi bộ mã hóa](scope7/README.md) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
+
 **VN-SCOPE-5.1 · HOLD** · Thêm 96 cụm gợi ý, 12 câu hỏi và 12 câu xác nhận khi xem trước. Bổ sung 5 bản chụp, 19 đoạn cùng 12 câu hỏi dành riêng cho người duyệt sau khóa. Chưa cấp quyền phát hành. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)
 
 [Bằng chứng bổ sung sau khóa · 16 bài, 35 vị trí, 24 bước](scope5/evidence.md)

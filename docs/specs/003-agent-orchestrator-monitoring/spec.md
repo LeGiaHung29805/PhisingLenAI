@@ -1,5 +1,9 @@
 # Feature Specification: Trợ lý xác minh website, điều phối và giám sát
 
+**VN-SCOPE-7 · HOLD** · Trên cùng lô 240 cặp mới, 5.1 đạt 83, 6.1 đạt 101 và 7 đạt 162. Ba nhóm ưu tiên đạt 34/60 cặp, đúng ngữ cảnh và hành động ở 359/448 lượt. Còn ba nhánh tư vấn theo dữ kiện cũ. [Luật và P0](02-agent-rules-risk/scope7.md) · [KB và provider](03-knowledge-rag/scope7/README.md) · [Đọc theo tám phần](08-acceptance/spec.md) · [Báo cáo 240 cặp](../../../eval/agents/vn_scope7/README.md)
+
+Các lô trước có đề riêng. [VN6](../../../eval/agents/vn_scope6/README.md) · [VN6.1](../../../eval/agents/vn_scope6_1/README.md) · [88 cặp cần xem lại ở VN7](../../../eval/agents/vn_scope7/review-queue.md)
+
 **VN-SCOPE-5.1 · HOLD** · Trên cùng lô 240 cặp mới, VN4 đạt 51, VN5 đạt 84, VN5.1 đạt 107. Ba nhóm ưu tiên đạt 30/60. Tư vấn đúng ngữ cảnh và hành động đạt 273/372, còn 19 lượt gán nhầm. [Báo cáo 240 cặp mới](../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](03-knowledge-rag/scope5_1/README.md)
 
 **VN-SCOPE-5 · HOLD** · Đã chạy BM25, Gemini Embedding và luật trên 240 cặp mới. Hai câu chốt đúng ở 126 cặp so với 77 của VN4. Còn 14/172 lượt gán nhầm. [Báo cáo 240 cặp](../../../eval/agents/vn_scope5/README.md) · [Agent và luật](02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](03-knowledge-rag/scope5/README.md)

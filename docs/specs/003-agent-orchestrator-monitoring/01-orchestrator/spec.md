@@ -1,5 +1,7 @@
 # 01 · Điều phối từ yêu cầu tới lời khuyên
 
+**VN-SCOPE-7 · HOLD** · Bản thử kiểm từng đề xuất trên trạng thái tách theo vụ. Đúng cả nhánh sửa và rút ở 34/48 cặp, còn 11/48 lượt rút mất phần cần giữ. [Giao dịch cập nhật](../02-agent-rules-risk/scope6.md) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
+
 **VN-SCOPE-5.1 · HOLD** · Giữ trường chờ theo sự kiện, kiểm lời sửa trên bản sao trước khi nhận thay đổi. Xóa lịch sử khiến cả ba phiên bản đạt 0/240 cặp. Chưa nối lưu phiên thật. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)
 
 **VN-SCOPE-5 · HOLD** · Thử nghiệm giữ lịch sử theo sự kiện và chỉ dùng gợi ý đúng nhóm. Hai phiên bản đều đạt 0/240 cặp khi xóa lịch sử sau từng lượt. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
