@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Điều tra trace · 20 phiếu U04</title>
+<style>
+:root{--ink:#162e39;--dark:#122d38;--green:#076657;--mint:#d8f4e7;--line:#d7e3e1;--muted:#496168;--paper:#f2f6f4;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,.bar{max-width:1120px;margin:auto;padding:0 28px}
+nav{background:var(--dark);color:white}.bar,.flex{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.bar{min-height:64px}.brand{display:flex;align-items:center;gap:11px;font-weight:680}
+.tag,.step,.pill{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;letter-spacing:.03em;font-weight:650}
+.tag{color:#a5eed5;background:#234651}.step{background:var(--mint);color:var(--green);text-transform:uppercase}
+main{padding-block:32px 42px}.card{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 2px 3px #123c3506}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.035em;line-height:1.16}
+h2{font-size:19px;letter-spacing:-.02em}h3{font-size:16px}
+p{color:var(--muted)}code,time,.mono{font:14px/1.45 Consolas,monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hero{padding:clamp(24px,5vw,58px);max-width:900px;margin:5vh auto}.hero h1{margin:19px 0 12px}
+.hero p{max-width:660px}.hero .rules{margin:30px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rule{padding:14px 0;border-top:2px solid var(--green)}.rule h3{margin-bottom:6px}.rule p,.note{font-size:14px}
+button,select{font:inherit;min-height:46px;border-radius:9px;padding:10px 16px;max-width:100%}
+button{border:1px solid transparent;background:var(--green);color:white;cursor:pointer;font-weight:650}
+button:hover{background:#064d43}button:disabled{cursor:default;background:#e8efed;color:#63747b}
+button.ghost{border-color:var(--line);background:white;color:var(--green)}
+button.ghost:hover,.event:hover{background:#edf9f6}
+:focus-visible{outline:3px solid #008c9c;outline-offset:3px}
+footer{font-size:13px;color:var(--muted);margin-top:26px;text-align:center}
+[hidden]{display:none!important}.progress{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:8px 0 22px}
+.progress i{height:5px;border-radius:4px;background:#d5e3df}.progress i.done{background:#0b7965}.progress i.skipped{background:#c57b42}.progress i.live{background:#67bd9e}
+#meter{font-size:15px;font-weight:650}#clock{font-size:19px;font-weight:650;color:var(--green);min-width:72px;text-align:right}
+#clock.late{color:#9d3a1d}.issue{padding:22px 24px;margin-bottom:18px}.issue p{padding-top:9px;color:var(--ink)}
+.issue h1{font-size:23px}.context{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{color:#395660;background:#edf3f4}.pill.warn{background:#feeadf;color:#953c1b}
+.body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:20px;align-items:start}
+.stack{display:grid;gap:16px;min-width:0}.panel{min-width:0;padding:20px 22px}
+.muted{font-size:13px;color:var(--muted);margin-top:4px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:15px}
+.pin{display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pin strong{color:var(--ink);text-align:right;font-size:13px}
+.event{display:grid;grid-template-columns:58px 14px minmax(0,1fr) auto;align-items:center;gap:10px;border-radius:8px;width:100%;background:transparent;text-align:left;border:1px solid transparent;color:var(--ink);padding:7px 6px;min-height:39px;font-weight:500}
+.event .dot{width:9px;height:9px;border-radius:50%;background:#228776}.event .dot.warn{background:#cb642a}
+.event .status{color:var(--green);font-size:12px;font-weight:650}.event .status.warn{color:#9b3f17}
+.event[aria-pressed="true"]{background:#e1f7ed;border-color:#5eb99d}
+.event time{font-size:12px;color:var(--muted);text-align:right}
+.event .detail{display:grid;gap:2px;min-width:0}.detail small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#timeline{margin-top:15px}label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+select{margin-top:5px;border:1px solid #b6c8c6;background:#fff;color:var(--ink);width:100%;padding:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.actions button{flex-grow:1;font-size:15px}
+#line{margin-top:14px}#end p{margin-bottom:20px}#remaining{margin:9px 0 17px}
+@media(max-width:800px){main,.bar{padding-inline:16px}.body{grid-template-columns:1fr}.hero{margin-top:12px}.hero .rules{grid-template-columns:1fr;gap:0}.issue,.panel{padding:16px}.progress{gap:3px}.bar{gap:5px;padding-block:12px}.panel select{font-size:15px}}
+@media(max-width:490px){.event{grid-template-columns:44px minmax(0,1fr) auto;gap:7px;padding-inline:1px}.event .dot{display:none}.event code{font-size:12px}.event .status{font-size:10px}.pin{flex-direction:column;align-items:start;gap:2px}.stack{gap:12px}main{padding-top:16px}.tag{font-size:11px}.brand{font-size:15px}h2{font-size:17px}.hero{padding:20px}.rule{padding-block:12px}.bar{justify-content:center;gap:10px}.issue h1{font-size:21px}}
+</style>
+</head>
+<body>
+<nav><div class="bar">
+<div class="brand"><svg aria-hidden="true" width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="#7ce3bd" stroke-width="2"><path d="M2 4 12 1l10 3v9Q21 22 12 26 3 22 2 13Z"/><path d="m7 13 3.5 3.5L17 10"/></svg>PhisingLenAI</div>
+<span class="tag">Mô phỏng · U04</span>
+</div></nav>
+<main>
+<section class="card hero" id="intro">
+<span class="step">Tập huấn điều tra sự cố</span>
+<h1>Đọc trace, tìm nguyên nhân</h1>
+<p>Bạn sẽ xem 20 phiếu mô phỏng. Với mỗi phiếu, hãy xác định bước đầu tiên gây ra sự cố và phiên bản của thành phần ở bước đó.</p>
+<div class="rules">
+<div class="rule"><h3>01 · Đọc dòng thời gian</h3><p>Chọn sự kiện gốc. Phản hồi HTTP cuối cùng có thể đã dùng mẫu dự phòng.</p></div>
+<div class="rule"><h3>02 · Đối chiếu phiên bản</h3><p>Tra thành phần tương ứng. Chọn “Chưa ghim” nếu lúc xảy ra lỗi chưa có phiên bản.</p></div>
+<div class="rule"><h3>03 · Ghi câu trả lời</h3><p>Mỗi phiếu có 120 giây. Hết giờ vẫn trả lời được. Phiếu đã ghi không sửa lại.</p></div>
+</div>
+<div class="flex"><button type="button" id="begin">Bắt đầu 20 phiếu →</button><p class="note">Kết quả chỉ tải về máy khi bạn chọn lưu.</p></div>
+<p class="note" id="line">Hãy giữ trang này mở. Tải lại trang sẽ xóa phần đang làm.</p>
+</section>
+<section id="work" hidden>
+<div class="flex"><span id="meter" aria-live="polite"></span><time id="clock" role="timer">02:00</time></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<article class="card issue">
+<div class="flex"><h1 tabindex="-1" id="reference"></h1><div class="context"><span class="pill" id="assessment"></span><span class="pill" id="http"></span></div></div>
+<p id="symptom"></p>
+</article>
+<div class="body">
+<section class="card panel"><h2>Dòng thời gian</h2><p class="muted">Chọn một bước để điền vào phiếu. Thời gian tính từ lúc nhận yêu cầu.</p><div id="timeline"></div></section>
+<div class="stack">
+<section class="card panel"><h2>Phiên bản tại thời điểm xử lý</h2><div class="cols" id="pins"></div></section>
+<section class="card panel"><h2>Nhận định của bạn</h2>
+<label for="stage">Bước gây lỗi</label><select id="stage"></select>
+<label for="version">Phiên bản liên quan</label><select id="version"></select>
+<div class="actions"><button id="skip" type="button" class="ghost">Bỏ qua</button><button id="submit" type="button" disabled>Ghi và tiếp tục →</button></div>
+<p class="muted" id="late" hidden>Đã quá 120 giây. Lựa chọn vẫn được lưu để rà soát.</p>
+</section></div>
+</div>
+</section>
+<section id="end" class="hero card" hidden><span class="step">Đã hết phiếu</span><h1 id="complete" tabindex="-1">Hoàn tất lượt điều tra</h1><p id="remaining"></p>
+<button type="button" id="download">Lưu phiếu trả lời (.json)</button>
+<p class="muted" style="margin-top:14px">Tệp chỉ gồm mã phiếu mô phỏng, lựa chọn và thời gian. Kết quả được chấm riêng.</p></section>
+<footer>Chỉ dùng dữ liệu mô phỏng · Ngoại tuyến · Không truy cập hệ thống thật</footer>
+</main>
+<script>
+"use strict";
+const drill=__DRILL_DATA__;
+const $=id=>document.getElementById(id);
+const answers=[];
+const components={policy:"Chính sách",questions:"Bộ câu hỏi",release:"Bộ tri thức",index:"Chỉ mục",bundle:"Gói suy luận",model:"Mô hình",guard:"Bộ kiểm"};
+let start=0, timer=null, saving=false;
+function add(parent, tag, value, cls=""){
+ const el=document.createElement(tag);el.className=cls;el.textContent=value;parent.append(el);return el;
+}
+function options(id, prompt, list){
+ const el=$(id);el.replaceChildren(new Option(prompt,""));el.options[0].disabled=true;
+ for(const value of new Set(list)) el.add(new Option(value,value));
+ el.selectedIndex=0;
+}
+function ready(){
+ $("submit").disabled=!$("stage").value||!$("version").value||saving;
+ for(const entry of $("timeline").children) entry.setAttribute("aria-pressed",String(entry.dataset.stage===$("stage").value));
+}
+function tick(){
+ const left=120000-(performance.now()-start);
+ const seconds=Math.max(0,Math.ceil(left/1000));
+ $("clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+ $("clock").classList.toggle("late",left<0);
+ $("late").hidden=left>=0;
+}
+function openNext(){
+ clearInterval(timer);
+ const n=answers.length, trace=drill.traces[n];
+ if(!trace){
+   $("work").hidden=true;$("end").hidden=false;
+   const skipped=answers.filter(x=>x.stage===null).length;
+   $("remaining").textContent="Đã trả lời "+(n-skipped)+" trong "+n+" phiếu. Đã bỏ qua "+skipped+" phiếu.";
+   $("complete").focus();return;
+ }
+ $("work").hidden=false;
+ $("progress").replaceChildren();
+ for(let i=0;i<drill.traces.length;i++) add($("progress"),"i","",i===n?"live":i<n?(answers[i].stage===null?"skipped":"done"):"");
+ $("meter").textContent="Phiếu "+(n+1)+" / "+drill.traces.length;
+ $("reference").textContent=trace.ref;$("symptom").textContent=trace.summary;
+ $("assessment").textContent=trace.has_assessment?"Đã có đánh giá":"Chưa có đánh giá";
+ $("http").textContent="HTTP "+trace.status;
+ $("http").classList.toggle("warn",trace.status>=400);
+ $("pins").replaceChildren();
+ for(const [name,version] of Object.entries(trace.versions)){
+    const row=add($("pins"),"div","","pin");add(row,"span",components[name]);add(row,"strong",version||"Chưa ghim","mono");
+ }
+ $("timeline").replaceChildren();
+ for(const [ms,stage,part,status,reason] of trace.events){
+    const issue=status!=="OK",row=add($("timeline"),"button","","event");
+    row.type="button";row.dataset.stage=stage;add(row,"time",ms+" ms");
+    add(row,"span","","dot"+(issue?" warn":""));
+    const detail=add(row,"span","","detail");add(detail,"code",stage);
+    const fields=[];if(part)fields.push(components[part]);if(reason!=="OK")fields.push(reason);
+    if(fields.length)add(detail,"small",fields.join(" · "));
+    add(row,"span",status,"status"+(issue?" warn":""));
+    row.addEventListener("click",()=>{$("stage").value=stage;ready();$("version").focus();});
+ }
+ options("stage","Chọn bước",trace.events.map(row=>row[1]));
+ options("version","Chọn phiên bản",["Chưa ghim",...Object.values(trace.versions).filter(Boolean)]);
+ $("submit").textContent=n===19?"Ghi và kết thúc":"Ghi và tiếp tục →";
+ $("reference").focus({preventScroll:true});window.scrollTo(0,0);saving=false;ready();start=performance.now();tick();timer=setInterval(tick,200);
+}
+function record(skip){
+ if(saving||$("work").hidden||(!skip&&$("submit").disabled))return;
+ saving=true;
+ const current=drill.traces[answers.length];
+ answers.push({ref:current.ref,stage:skip?null:$("stage").value,version:skip?null:$("version").value,elapsed_ms:Math.ceil(performance.now()-start)});
+ openNext();
+}
+$("stage").addEventListener("change",ready);$("version").addEventListener("change",ready);
+$("begin").addEventListener("click",()=>{$("intro").hidden=true;openNext();},{once:true});
+$("skip").addEventListener("click",e=>{if(e.detail<2)record(true)});
+$("submit").addEventListener("click",()=>record(false));
+$("download").addEventListener("click",()=>{
+ const data=new Blob([JSON.stringify({edition:drill.edition,attempts:answers},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(data),a=document.createElement("a");
+ a.href=url;a.download="u04-answers.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+</script>
+</body>
+</html>

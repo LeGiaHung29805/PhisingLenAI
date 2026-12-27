@@ -1,5 +1,7 @@
 # 05 · Giao thức đánh giá Agent, RAG và LLM
 
+**VN-SCOPE-7.1 · HOLD** · Khóa ứng viên `051f8965b348`, sau đó khóa 240 cặp, 480 hội thoại và 2.310 lượt ở `f5207dad5ba7`. Đạt 161/240 cặp khi xét bốn phản hồi chính, tăng 43,75 điểm phần trăm so với 5.1 cùng đề. Dữ liệu mô phỏng, chưa có chấm độc lập bằng người. [Thiết kế trước khi chấm](../../../../eval/agents/vn_scope7_1/protocol.md) · [Báo cáo sửa và rút](../../../../eval/agents/vn_scope7_1/README.md) · [D01 và ánh xạ D03](../03-knowledge-rag/scope7_1/event-lab.md) · [Đề xuất từng mã VI-A](../03-knowledge-rag/scope7_1/site-review.md) · [C01–C05 và I01–I10](../06-monitoring/vn71-operations.md) · [Duyệt độc lập bằng phiếu ngoại tuyến](vn71-human-review.md)
+
 **VN-SCOPE-7 · HOLD** · Tăng 32,92 điểm phần trăm so với 5.1 trên cùng đề. Kiểm riêng 108 cặp dài và 48 cặp sửa hoặc rút. Đề mô phỏng chưa có giám khảo độc lập. [Giao thức khóa](../../../../eval/agents/vn_scope7/protocol.md) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
 
 **VN-SCOPE-5.1 · HOLD** · Đã khóa mã và đề riêng. Tăng 23,33 điểm phần trăm so với VN4. Luật và BM25 khớp đầu ra của hybrid ở đủ 1.752 lượt. Chưa thấy lợi ích tăng thêm từ kênh Gemini trên lô này. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)

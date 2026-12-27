@@ -1,5 +1,7 @@
 # 07 · Quản trị, phân quyền và hợp đồng cần bổ sung
 
+**VN-SCOPE-7.1 · HOLD** · Đã lập [hàng đợi 94 cặp](../../../../eval/agents/vn_scope7_1/review-queue.md) với 79 cặp trượt và 15 cặp chỉ sai ở lượt đầu hoặc giữa. Báo cáo ngoại tuyến chỉ chứa hội thoại tổng hợp. Xem lại nguồn phải kiểm quyền tại thời điểm chốt và epoch. [Thử thu hồi](../../../../eval/agents/vn_scope7_1/revocation.json) · [Báo cáo sửa và rút](../../../../eval/agents/vn_scope7_1/README.md) · [Diễn tập U04 với 20 trace](vn71-u04.md) · [Kiểm ranh giới quyền và phân trang](../06-monitoring/vn71-operations.md)
+
 **VN-SCOPE-7 · HOLD** · Hai trang so sánh ngoại tuyến, 88 cặp cần rà và hai phiếu chấm mù, mỗi phiếu 708 mẫu. Chỉ dùng dữ liệu mô phỏng. [Công cụ xem lại](../../../../eval/agents/vn_scope7/inspect_cases.py) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
 
 **VN-SCOPE-5.1 · HOLD** · Hai trang so sánh cục bộ và 719 mẫu chấm mù cho mỗi người. Chưa có nhãn người chấm. Quyền rà căn cứ tách khỏi quyền xuất bản, chưa nối giao diện quản trị thật. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)

@@ -1,0 +1,214 @@
+{
+  "scope": "DEVELOPMENT_ONLY",
+  "independent": false,
+  "regression": {
+    "scope": "DRAFT_CHIPS_ONLY",
+    "auto_writes": 0,
+    "provider_calls": 0,
+    "patterns": {
+      "n": 24,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 24,
+      "multi": [
+        0,
+        0
+      ],
+      "misses": []
+    },
+    "asserted_vs_other": {
+      "n": 48,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 48,
+      "multi": [
+        0,
+        0
+      ],
+      "misses": []
+    },
+    "D01": {
+      "n": 18,
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 18,
+      "multi": [
+        1,
+        1
+      ],
+      "misses": []
+    },
+    "extra_48": {
+      "n": 48,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 48,
+      "multi": [
+        0,
+        0
+      ],
+      "misses": []
+    }
+  },
+  "synthetic": {
+    "first": {
+      "n": 900,
+      "tp": 0,
+      "fp": 225,
+      "fn": 225,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "exact": 675,
+      "multi": [
+        0,
+        0
+      ],
+      "first_misses": [
+        {
+          "id": "C1",
+          "missing": [
+            "Q13_DONE"
+          ],
+          "extra": [
+            "Q03_YES"
+          ]
+        },
+        {
+          "id": "C5",
+          "missing": [
+            "Q14_DONE"
+          ],
+          "extra": [
+            "Q03_YES"
+          ]
+        },
+        {
+          "id": "C9",
+          "missing": [
+            "Q15_DONE"
+          ],
+          "extra": [
+            "Q03_YES"
+          ]
+        },
+        {
+          "id": "C13",
+          "missing": [
+            "Q17_PENDING"
+          ],
+          "extra": [
+            "Q03_YES"
+          ]
+        },
+        {
+          "id": "C17",
+          "missing": [
+            "Q05_YES"
+          ],
+          "extra": [
+            "Q03_YES"
+          ]
+        },
+        {
+          "id": "C21",
+          "missing": [
+            "Q13_DONE"
+          ],
+          "extra": [
+            "Q03_YES"
+          ]
+        }
+      ]
+    },
+    "review": {
+      "n": 900,
+      "tp": 70,
+      "fp": 140,
+      "fn": 155,
+      "precision": 0.333333,
+      "recall": 0.311111,
+      "f1": 0.321839,
+      "exact": 605,
+      "multi": [
+        0,
+        0
+      ],
+      "first_misses": [
+        {
+          "id": "C2",
+          "missing": [],
+          "extra": [
+            "Q13_DONE"
+          ]
+        },
+        {
+          "id": "C4",
+          "missing": [],
+          "extra": [
+            "Q13_DONE"
+          ]
+        },
+        {
+          "id": "C6",
+          "missing": [],
+          "extra": [
+            "Q14_DONE"
+          ]
+        },
+        {
+          "id": "C8",
+          "missing": [],
+          "extra": [
+            "Q14_DONE"
+          ]
+        },
+        {
+          "id": "C10",
+          "missing": [],
+          "extra": [
+            "Q15_DONE"
+          ]
+        },
+        {
+          "id": "C12",
+          "missing": [],
+          "extra": [
+            "Q15_DONE"
+          ]
+        }
+      ]
+    },
+    "development": {
+      "n": 900,
+      "tp": 225,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact": 900,
+      "multi": [
+        0,
+        0
+      ],
+      "first_misses": []
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "scope": "POST_HOC_RAW_OPENINGS_ONLY",
+  "development": [
+    "vn_scope4",
+    "vn_scope5",
+    "vn_scope5_1"
+  ],
+  "older_replay": [
+    "vn_scope6",
+    "vn_scope6_1",
+    "vn_scope7"
+  ],
+  "focused_replay": [
+    "vn_scope7_1"
+  ],
+  "distinct_openings": 1680,
+  "providers": {
+    "google": {
+      "development": {
+        "stock": {
+          "floor": 0.68,
+          "positives": 180,
+          "controls": 540,
+          "top1": 110,
+          "hit5": 178,
+          "controls_with_priority": 279,
+          "with_result": 500,
+          "balanced": 0.736111
+        },
+        "exploratory": {
+          "floor": 0.75,
+          "positives": 180,
+          "controls": 540,
+          "top1": 107,
+          "hit5": 167,
+          "controls_with_priority": 138,
+          "with_result": 467,
+          "balanced": 0.836111
+        }
+      },
+      "older_replay": {
+        "stock": {
+          "floor": 0.68,
+          "positives": 180,
+          "controls": 540,
+          "top1": 107,
+          "hit5": 175,
+          "controls_with_priority": 277,
+          "with_result": 489,
+          "balanced": 0.72963
+        },
+        "exploratory": {
+          "floor": 0.75,
+          "positives": 180,
+          "controls": 540,
+          "top1": 106,
+          "hit5": 166,
+          "controls_with_priority": 145,
+          "with_result": 456,
+          "balanced": 0.826852
+        }
+      },
+      "focused_replay": {
+        "stock": {
+          "floor": 0.68,
+          "positives": 240,
+          "controls": 0,
+          "top1": 139,
+          "hit5": 236,
+          "controls_with_priority": 0,
+          "with_result": 240,
+          "balanced": null
+        },
+        "exploratory": {
+          "floor": 0.75,
+          "positives": 240,
+          "controls": 0,
+          "top1": 136,
+          "hit5": 218,
+          "controls_with_priority": 0,
+          "with_result": 235,
+          "balanced": null
+        }
+      }
+    },
+    "local": {
+      "development": {
+        "stock": {
+          "floor": 0.68,
+          "positives": 180,
+          "controls": 540,
+          "top1": 0,
+          "hit5": 0,
+          "controls_with_priority": 0,
+          "with_result": 0,
+          "balanced": 0.5
+        },
+        "exploratory": {
+          "floor": 0.25,
+          "positives": 180,
+          "controls": 540,
+          "top1": 104,
+          "hit5": 166,
+          "controls_with_priority": 231,
+          "with_result": 493,
+          "balanced": 0.747222
+        }
+      },
+      "older_replay": {
+        "stock": {
+          "floor": 0.68,
+          "positives": 180,
+          "controls": 540,
+          "top1": 0,
+          "hit5": 0,
+          "controls_with_priority": 0,
+          "with_result": 0,
+          "balanced": 0.5
+        },
+        "exploratory": {
+          "floor": 0.25,
+          "positives": 180,
+          "controls": 540,
+          "top1": 100,
+          "hit5": 160,
+          "controls_with_priority": 228,
+          "with_result": 477,
+          "balanced": 0.733333
+        }
+      },
+      "focused_replay": {
+        "stock": {
+          "floor": 0.68,
+          "positives": 240,
+          "controls": 0,
+          "top1": 0,
+          "hit5": 0,
+          "controls_with_priority": 0,
+          "with_result": 0,
+          "balanced": null
+        },
+        "exploratory": {
+          "floor": 0.25,
+          "positives": 240,
+          "controls": 0,
+          "top1": 132,
+          "hit5": 206,
+          "controls_with_priority": 0,
+          "with_result": 235,
+          "balanced": null
+        }
+      }
+    }
+  }
+}

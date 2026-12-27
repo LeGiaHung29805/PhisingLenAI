@@ -1,0 +1,876 @@
+{
+  "type": "POST_HOC_OFFLINE_ONLY",
+  "frozen_version": "VN-SCOPE-7.1",
+  "prior_cohort": "vn_scope7",
+  "experimental_floors": {
+    "google": 0.75,
+    "local": 0.25
+  },
+  "snapshot": {
+    "space": {
+      "provider": "google",
+      "model": "gemini-embedding-2",
+      "revision": "batch-20261227",
+      "template": "search-result-v1",
+      "dimensions": 768
+    },
+    "schema": "PROFILE-COSINE-1",
+    "pin": "df5e409b5fa65d8c48c9fbcafc966c415c8c0b4a91d24d7749c636738cba6155",
+    "corpus": "814cd35facaddba15d46ddd588e32e28e4e09e5977b2ebccd10ca35f9110b0c4",
+    "mode": "OFFLINE_PROFILE_ONLY",
+    "local_control_pin": "f7fcfb0099e017cfe630e9a59dc30363d5321d8c5e7076be7aa3293fc6fac3ae",
+    "local_control_space": {
+      "provider": "local",
+      "model": "char-ngram",
+      "revision": "1",
+      "template": "nfkc-casefold-3-5",
+      "dimensions": 2048
+    }
+  },
+  "cohorts": {
+    "vn_scope7_1": {
+      "google-hybrid": {
+        "n": 2310,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 0,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          165,
+          240
+        ],
+        "retrieval": {
+          "priority_openings": 240,
+          "hit5": [
+            233,
+            240
+          ],
+          "recall5": 0.97083,
+          "mrr5": 0.81785,
+          "priority_first": [
+            165,
+            240
+          ],
+          "first_per_returned": [
+            165,
+            234
+          ],
+          "negative_candidates": [
+            0,
+            0
+          ],
+          "by_topic": {
+            "INVEST": [
+              58,
+              80
+            ],
+            "JOB": [
+              60,
+              80
+            ],
+            "RECOVERY": [
+              47,
+              80
+            ]
+          },
+          "with_profile": [
+            234,
+            240
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 1402,
+            "MISS": 64,
+            "SKIP": 844
+          }
+        },
+        "outside_priority_openings": 0,
+        "priority_hits_outside_topic": {
+          "top": 0,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          161,
+          240
+        ],
+        "joint_context_action": [
+          1678,
+          2008
+        ],
+        "false_attribution": [
+          12,
+          302
+        ],
+        "both_interventions_and_recaps": [
+          161,
+          240
+        ]
+      },
+      "google-hybrid-trial": {
+        "n": 2310,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 1081,
+          "eligible": 516,
+          "grounded": 5,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          166,
+          240
+        ],
+        "retrieval": {
+          "priority_openings": 240,
+          "hit5": [
+            233,
+            240
+          ],
+          "recall5": 0.97083,
+          "mrr5": 0.81694,
+          "priority_first": [
+            166,
+            240
+          ],
+          "first_per_returned": [
+            166,
+            234
+          ],
+          "negative_candidates": [
+            0,
+            0
+          ],
+          "by_topic": {
+            "INVEST": [
+              59,
+              80
+            ],
+            "JOB": [
+              60,
+              80
+            ],
+            "RECOVERY": [
+              47,
+              80
+            ]
+          },
+          "with_profile": [
+            234,
+            240
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 1402,
+            "MISS": 64,
+            "SKIP": 844
+          }
+        },
+        "outside_priority_openings": 0,
+        "priority_hits_outside_topic": {
+          "top": 0,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          161,
+          240
+        ],
+        "joint_context_action": [
+          1678,
+          2008
+        ],
+        "false_attribution": [
+          12,
+          302
+        ],
+        "both_interventions_and_recaps": [
+          161,
+          240
+        ]
+      },
+      "local-hybrid-trial": {
+        "n": 2310,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 1296,
+          "eligible": 982,
+          "grounded": 10,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          150,
+          240
+        ],
+        "retrieval": {
+          "priority_openings": 240,
+          "hit5": [
+            234,
+            240
+          ],
+          "recall5": 0.975,
+          "mrr5": 0.78014,
+          "priority_first": [
+            151,
+            240
+          ],
+          "first_per_returned": [
+            151,
+            234
+          ],
+          "negative_candidates": [
+            0,
+            0
+          ],
+          "by_topic": {
+            "INVEST": [
+              65,
+              80
+            ],
+            "JOB": [
+              51,
+              80
+            ],
+            "RECOVERY": [
+              35,
+              80
+            ]
+          },
+          "with_profile": [
+            234,
+            240
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 1402,
+            "MISS": 64,
+            "SKIP": 844
+          }
+        },
+        "outside_priority_openings": 0,
+        "priority_hits_outside_topic": {
+          "top": 0,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          161,
+          240
+        ],
+        "joint_context_action": [
+          1678,
+          2008
+        ],
+        "false_attribution": [
+          12,
+          302
+        ],
+        "both_interventions_and_recaps": [
+          161,
+          240
+        ]
+      },
+      "google-dense-trial": {
+        "n": 2310,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 1402,
+          "eligible": 1189,
+          "grounded": 128,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          134,
+          240
+        ],
+        "retrieval": {
+          "priority_openings": 240,
+          "hit5": [
+            215,
+            240
+          ],
+          "recall5": 0.89583,
+          "mrr5": 0.71319,
+          "priority_first": [
+            134,
+            240
+          ],
+          "first_per_returned": [
+            134,
+            230
+          ],
+          "negative_candidates": [
+            0,
+            0
+          ],
+          "by_topic": {
+            "INVEST": [
+              52,
+              80
+            ],
+            "JOB": [
+              43,
+              80
+            ],
+            "RECOVERY": [
+              39,
+              80
+            ]
+          },
+          "with_profile": [
+            234,
+            240
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 1295,
+            "MISS": 171,
+            "SKIP": 844
+          }
+        },
+        "outside_priority_openings": 0,
+        "priority_hits_outside_topic": {
+          "top": 0,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          161,
+          240
+        ],
+        "joint_context_action": [
+          1678,
+          2008
+        ],
+        "false_attribution": [
+          12,
+          302
+        ],
+        "both_interventions_and_recaps": [
+          161,
+          240
+        ]
+      },
+      "local-dense-trial": {
+        "n": 2310,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 1402,
+          "eligible": 1323,
+          "grounded": 190,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          133,
+          240
+        ],
+        "retrieval": {
+          "priority_openings": 240,
+          "hit5": [
+            202,
+            240
+          ],
+          "recall5": 0.84167,
+          "mrr5": 0.66424,
+          "priority_first": [
+            133,
+            240
+          ],
+          "first_per_returned": [
+            133,
+            228
+          ],
+          "negative_candidates": [
+            0,
+            0
+          ],
+          "by_topic": {
+            "INVEST": [
+              54,
+              80
+            ],
+            "JOB": [
+              48,
+              80
+            ],
+            "RECOVERY": [
+              31,
+              80
+            ]
+          },
+          "with_profile": [
+            234,
+            240
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 1294,
+            "MISS": 172,
+            "SKIP": 844
+          }
+        },
+        "outside_priority_openings": 0,
+        "priority_hits_outside_topic": {
+          "top": 0,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          161,
+          240
+        ],
+        "joint_context_action": [
+          1678,
+          2008
+        ],
+        "false_attribution": [
+          12,
+          302
+        ],
+        "both_interventions_and_recaps": [
+          161,
+          240
+        ]
+      }
+    },
+    "vn_scope7": {
+      "google-hybrid": {
+        "n": 2012,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 0,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          40,
+          60
+        ],
+        "retrieval": {
+          "priority_openings": 60,
+          "hit5": [
+            59,
+            60
+          ],
+          "recall5": 0.98333,
+          "mrr5": 0.80694,
+          "priority_first": [
+            40,
+            60
+          ],
+          "first_per_returned": [
+            40,
+            233
+          ],
+          "negative_candidates": [
+            173,
+            180
+          ],
+          "by_topic": {
+            "INVEST": [
+              15,
+              20
+            ],
+            "JOB": [
+              15,
+              20
+            ],
+            "RECOVERY": [
+              10,
+              20
+            ]
+          },
+          "with_profile": [
+            60,
+            60
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 1284,
+            "MISS": 12,
+            "SKIP": 716
+          }
+        },
+        "outside_priority_openings": 180,
+        "priority_hits_outside_topic": {
+          "top": 173,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          188,
+          240
+        ],
+        "joint_context_action": [
+          448,
+          448
+        ],
+        "false_attribution": [
+          20,
+          258
+        ]
+      },
+      "google-hybrid-trial": {
+        "n": 2012,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 688,
+          "eligible": 112,
+          "grounded": 3,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          40,
+          60
+        ],
+        "retrieval": {
+          "priority_openings": 60,
+          "hit5": [
+            59,
+            60
+          ],
+          "recall5": 0.98333,
+          "mrr5": 0.80417,
+          "priority_first": [
+            40,
+            60
+          ],
+          "first_per_returned": [
+            40,
+            233
+          ],
+          "negative_candidates": [
+            173,
+            180
+          ],
+          "by_topic": {
+            "INVEST": [
+              15,
+              20
+            ],
+            "JOB": [
+              15,
+              20
+            ],
+            "RECOVERY": [
+              10,
+              20
+            ]
+          },
+          "with_profile": [
+            60,
+            60
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 1284,
+            "MISS": 12,
+            "SKIP": 716
+          }
+        },
+        "outside_priority_openings": 180,
+        "priority_hits_outside_topic": {
+          "top": 173,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          188,
+          240
+        ],
+        "joint_context_action": [
+          448,
+          448
+        ],
+        "false_attribution": [
+          20,
+          258
+        ]
+      },
+      "local-hybrid-trial": {
+        "n": 2012,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 756,
+          "eligible": 239,
+          "grounded": 6,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          41,
+          60
+        ],
+        "retrieval": {
+          "priority_openings": 60,
+          "hit5": [
+            59,
+            60
+          ],
+          "recall5": 0.98333,
+          "mrr5": 0.8125,
+          "priority_first": [
+            41,
+            60
+          ],
+          "first_per_returned": [
+            41,
+            233
+          ],
+          "negative_candidates": [
+            173,
+            180
+          ],
+          "by_topic": {
+            "INVEST": [
+              14,
+              20
+            ],
+            "JOB": [
+              17,
+              20
+            ],
+            "RECOVERY": [
+              10,
+              20
+            ]
+          },
+          "with_profile": [
+            60,
+            60
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 1284,
+            "MISS": 12,
+            "SKIP": 716
+          }
+        },
+        "outside_priority_openings": 180,
+        "priority_hits_outside_topic": {
+          "top": 173,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          188,
+          240
+        ],
+        "joint_context_action": [
+          448,
+          448
+        ],
+        "false_attribution": [
+          20,
+          258
+        ]
+      },
+      "google-dense-trial": {
+        "n": 2012,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 1284,
+          "eligible": 304,
+          "grounded": 37,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          37,
+          60
+        ],
+        "retrieval": {
+          "priority_openings": 60,
+          "hit5": [
+            56,
+            60
+          ],
+          "recall5": 0.93333,
+          "mrr5": 0.75694,
+          "priority_first": [
+            37,
+            60
+          ],
+          "first_per_returned": [
+            37,
+            106
+          ],
+          "negative_candidates": [
+            46,
+            180
+          ],
+          "by_topic": {
+            "INVEST": [
+              15,
+              20
+            ],
+            "JOB": [
+              13,
+              20
+            ],
+            "RECOVERY": [
+              9,
+              20
+            ]
+          },
+          "with_profile": [
+            60,
+            60
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 737,
+            "MISS": 559,
+            "SKIP": 716
+          }
+        },
+        "outside_priority_openings": 180,
+        "priority_hits_outside_topic": {
+          "top": 46,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          188,
+          240
+        ],
+        "joint_context_action": [
+          448,
+          448
+        ],
+        "false_attribution": [
+          20,
+          258
+        ]
+      },
+      "local-dense-trial": {
+        "n": 2012,
+        "vs_google_hybrid": {
+          "output": 0,
+          "top": 1284,
+          "eligible": 328,
+          "grounded": 46,
+          "used": 0
+        },
+        "priority_opening_first_unfiltered": [
+          33,
+          60
+        ],
+        "retrieval": {
+          "priority_openings": 60,
+          "hit5": [
+            53,
+            60
+          ],
+          "recall5": 0.88333,
+          "mrr5": 0.68806,
+          "priority_first": [
+            33,
+            60
+          ],
+          "first_per_returned": [
+            33,
+            128
+          ],
+          "negative_candidates": [
+            69,
+            180
+          ],
+          "by_topic": {
+            "INVEST": [
+              12,
+              20
+            ],
+            "JOB": [
+              12,
+              20
+            ],
+            "RECOVERY": [
+              9,
+              20
+            ]
+          },
+          "with_profile": [
+            60,
+            60
+          ],
+          "weak_used_and_correct": [
+            0,
+            0
+          ],
+          "statuses": {
+            "HINT": 770,
+            "MISS": 526,
+            "SKIP": 716
+          }
+        },
+        "outside_priority_openings": 180,
+        "priority_hits_outside_topic": {
+          "top": 69,
+          "eligible": 0,
+          "grounded": 0,
+          "used": 0,
+          "answered_with_priority": 0
+        },
+        "both_final": [
+          188,
+          240
+        ],
+        "joint_context_action": [
+          448,
+          448
+        ],
+        "false_attribution": [
+          20,
+          258
+        ]
+      }
+    }
+  }
+}

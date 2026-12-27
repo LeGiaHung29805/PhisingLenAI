@@ -1,5 +1,7 @@
 # 03 · RAG và vòng đời tri thức
 
+**VN-SCOPE-7.1 · HOLD** · Thêm 404 mục ở 18 vai trò. Kiểm thu hồi 16 nguồn riêng lẻ và cùng lúc. Trong 1.678 lượt tư vấn đúng chỉ có 353 lượt được hỗ trợ trực tiếp đủ bước dưới dạng nháp. [Kho và quyền nguồn](scope7_1/README.md) · [Báo cáo sửa và rút](../../../../eval/agents/vn_scope7_1/README.md) · [Đề xuất mã và lời trích](scope7_1/event-lab.md) · [Sửa một trường](../02-agent-rules-risk/vn71-owner.md) · [Đối chiếu 156, 48 và 36 câu theo trang](scope7_1/site-review.md)
+
 **VN-SCOPE-7 · HOLD** · Bổ sung 177 dấu hiệu miền, 274 dấu hiệu ngôn ngữ và 30 câu hỏi xem trước. Còn một thẻ JOB lạc sang TRAVEL sau lọc. [Kho tiếng Việt và cách đổi bộ mã hóa](scope7/README.md) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
 
 **VN-SCOPE-5.1 · HOLD** · Thêm 96 cụm gợi ý, 12 câu hỏi và 12 câu xác nhận khi xem trước. Bổ sung 5 bản chụp, 19 đoạn cùng 12 câu hỏi dành riêng cho người duyệt sau khóa. Chưa cấp quyền phát hành. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)

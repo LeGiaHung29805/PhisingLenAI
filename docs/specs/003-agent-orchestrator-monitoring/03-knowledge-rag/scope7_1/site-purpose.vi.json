@@ -1,0 +1,32 @@
+{
+  "edition": "VN71-SITE-LAB-3",
+  "status": "REVIEW_ONLY",
+  "offers": [
+    "dịch vụ", "bên hỗ trợ", "đội hỗ trợ", "tổ tư vấn", "đơn vị tư vấn",
+    "quảng bá", "chào mời", "mời dùng dịch vụ", "nhận giúp", "nhận xử lý",
+    "hỗ trợ", "mời thuê", "cam kết giúp", "bên nhận", "dịch vụ tư vấn"
+  ],
+  "purpose": [
+    "lấy lại tiền", "đòi lại tiền", "lấy lại khoản tiền", "đòi tiền đã mất",
+    "thu hồi tiền", "thu hồi khoản tiền", "đòi lại khoản tiền", "lấy lại số tiền",
+    "truy tìm tiền đã mất", "thu hồi số tiền", "lấy lại khoản đã mất",
+    "đòi lại số tiền", "thu hồi khoản đã mất", "đòi lại khoản đã mất"
+  ],
+  "past": [
+    "bị mất", "đã mất", "mất khi", "trót chuyển", "đã lỡ chuyển", "bị lừa",
+    "đã chuyển nhầm", "từng chuyển", "chuyển nhầm", "mất do", "vụ cũ",
+    "đã nộp", "mất từ", "bị chiếm đoạt", "trước đây", "từng mất"
+  ],
+  "competing": [
+    "đang tuyển", "tuyển thêm", "mời làm", "mời nhận việc", "mời đầu tư",
+    "đăng ký đầu tư", "kêu gọi đầu tư", "đăng ký nhận việc", "mở tài khoản đầu tư",
+    "lệnh rút vốn", "đề nghị rút lãi", "đăng ký vay", "đầu tư mới", "đợt tuyển mới",
+    "nhiệm vụ mới", "làm nhiệm vụ mới", "việc làm mới", "vay mới"
+  ],
+  "uncertain": [
+    "quên mất", "không nhớ", "chẳng nhớ", "chả nhớ", "hổng nhớ",
+    "chưa nhớ", "không rõ", "không chắc", "ko nhớ", "chưa dám chắc",
+    "không dám chắc", "chưa thể nói", "không thể khẳng định", "còn phân vân",
+    "mang máng", "chưa xác nhận được", "chưa kiểm tra được", "không biết chắc"
+  ]
+}

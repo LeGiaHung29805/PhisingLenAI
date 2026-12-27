@@ -1,5 +1,7 @@
 # 02 · Agent xác minh và giải thích
 
+**VN-SCOPE-7.1 · HOLD** · Nhánh sửa đạt 181/240, nhánh rút 182/240 khi chấm cả phản hồi ngay và lời nhắc lại. Còn 17 nhánh có lời khuyên cũ. [Hợp đồng hai trường và P0](scope7_1.md) · [Báo cáo sửa và rút](../../../../eval/agents/vn_scope7_1/README.md) · [Đề xuất, từ chối và quyền sửa](vn71-owner.md) · [Trang, lời kể và điều kiện gợi ý](../03-knowledge-rag/scope7_1/site-review.md)
+
 **VN-SCOPE-7 · HOLD** · Đã thử tách người, vụ và thông tin đính chính. INVEST đạt 18/20, JOB 7/20, RECOVERY 9/20 cặp. [Quy tắc, ba nhánh còn lời khuyên cũ và điều kiện sửa](scope7.md) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
 
 **VN-SCOPE-5.1 · HOLD** · Kiểm chủ thể, thời điểm và hướng khoản tiền. INVEST đạt 9/20, JOB 10/20 và RECOVERY 11/20 cặp. Còn 61 lượt dừng thừa trong 99 lượt tư vấn ưu tiên trượt. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)

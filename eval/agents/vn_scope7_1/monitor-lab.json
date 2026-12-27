@@ -1,0 +1,29 @@
+{
+  "scope": "IN_MEMORY_DEMO",
+  "unique_events": 176,
+  "duplicate_events": 20,
+  "before_backfill": {
+    "attempts": 20,
+    "missing_terminal": 1,
+    "replied": 19,
+    "server_error": 4,
+    "http_rate": 0.21052631578947367,
+    "p95_ms": 2461,
+    "complete": 19,
+    "before_p1": 5,
+    "alert": "LOW_VOLUME"
+  },
+  "after_backfill": {
+    "attempts": 20,
+    "missing_terminal": 0,
+    "replied": 20,
+    "server_error": 5,
+    "http_rate": 0.25,
+    "p95_ms": 2419,
+    "complete": 20,
+    "before_p1": 5,
+    "alert": "LOW_VOLUME"
+  },
+  "product_monitoring": "NOT_RUN",
+  "admin_authorization": "NOT_RUN"
+}

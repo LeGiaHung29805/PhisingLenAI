@@ -1,5 +1,7 @@
 # 04 · Hợp đồng diễn giải và phòng chống prompt injection
 
+**VN-SCOPE-7.1 · HOLD** · Không gọi model sinh hoặc API embedding trong lô này. Ô chưa rõ cần xác nhận lại, không gửi nội dung phiên để tự điền. Chưa có bằng chứng thực thi trần hai lượt ở dịch vụ. [Đối chiếu thử Gemini trước đó](../../../../eval/agents/gemini_pilot/README.md) · [Báo cáo sửa và rút](../../../../eval/agents/vn_scope7_1/README.md) · [Ngân sách và thử I01–I10](../06-monitoring/vn71-operations.md)
+
 **VN-SCOPE-7 · HOLD** · Mười cấu hình chạy cục bộ, không gọi mô hình sinh, không lấy embedding mới. Câu hỏi xem trước bị giới hạn theo quyền và trạng thái phiên. [Điều kiện áp dụng](../03-knowledge-rag/scope7/README.md) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
 
 **VN-SCOPE-5.1 · HOLD** · Chín cấu hình chạy ngoại tuyến, không gọi LLM hoặc gửi câu người dùng cho Gemini. Bộ xem trước chỉ ghép câu có sẵn và trường đã xác nhận ở cùng sự kiện. Chưa nghiệm thu cách ly và quyền thật. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)

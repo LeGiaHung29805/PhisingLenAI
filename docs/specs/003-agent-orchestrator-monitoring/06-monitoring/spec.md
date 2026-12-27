@@ -1,5 +1,7 @@
 # 06 · Monitoring, trace log và xử lý sự cố
 
+**VN-SCOPE-7.1 · HOLD** · Đo tuần tự 9.240 lượt mỗi cấu hình, p95 của Agent cục bộ là 7,64 ms với luật và 10,10 ms khi kết hợp. Đo riêng [333.300 phiên xen kẽ](../../../../eval/agents/vn_scope7_1/load-protocol.md), đối chiếu 1.513.746 lượt và không thấy lệch đầu ra. Chưa gồm mạng, DB hay số người thật đồng thời. Theo dõi riêng 12 lượt gán nhầm và 17 nhánh dùng tư vấn cũ. [Số đo](../../../../eval/agents/vn_scope7_1/latency.json) · [Hạ tầng và giới hạn](../08-acceptance/vn71-checks.md) · [Báo cáo sửa và rút](../../../../eval/agents/vn_scope7_1/README.md) · [Ngân sách, độ đầy đủ trace và quyền xuất](vn71-operations.md)
+
 **VN-SCOPE-7 · HOLD** · Ba nhánh còn tư vấn cũ, 20/258 lượt gán nhầm, 10 cặp đạt chốt nhưng còn sai giữa hội thoại. Theo dõi riêng từng bước tư vấn. [Danh sách duyệt](../../../../eval/agents/vn_scope7/review-queue.md) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
 
 **VN-SCOPE-5.1 · HOLD** · Replay tách cảnh báo sai chủ thể, sai bước và thiếu căn cứ. 19/264 lượt gán nhầm, gồm 15 lượt lời dẫn và 4 lượt chưa chắc. Dữ liệu mô phỏng không thay thế giám sát vận hành. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md) [Đo p50, p95 và p99 cục bộ](../../../../eval/agents/vn_scope5_1/latency.json)

@@ -1,0 +1,360 @@
+{
+  "scope": "OFFLINE_INTERLEAVED_AGENT_ONLY",
+  "probes": [
+    {
+      "probe": 1,
+      "topic": "INVEST",
+      "misses": []
+    },
+    {
+      "probe": 2,
+      "topic": "INVEST",
+      "misses": []
+    },
+    {
+      "probe": 3,
+      "topic": "INVEST",
+      "misses": []
+    },
+    {
+      "probe": 4,
+      "topic": "INVEST",
+      "misses": [
+        {
+          "turn": 4,
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "probe": 5,
+      "topic": "JOB",
+      "misses": []
+    },
+    {
+      "probe": 6,
+      "topic": "JOB",
+      "misses": []
+    },
+    {
+      "probe": 7,
+      "topic": "JOB",
+      "misses": []
+    },
+    {
+      "probe": 8,
+      "topic": "JOB",
+      "misses": []
+    },
+    {
+      "probe": 9,
+      "topic": "RECOVERY",
+      "misses": []
+    },
+    {
+      "probe": 10,
+      "topic": "RECOVERY",
+      "misses": []
+    },
+    {
+      "probe": 11,
+      "topic": "RECOVERY",
+      "misses": []
+    },
+    {
+      "probe": 12,
+      "topic": "RECOVERY",
+      "misses": []
+    }
+  ],
+  "workers": 3,
+  "window_per_worker": 16,
+  "wave_owners": 5000,
+  "run_signature": "41cd2f078b48505dd6219cdcb14df090ebaf7992db7e7ca13c1d4c345819b8e0",
+  "python": "3.12.10",
+  "platform": "win32",
+  "rounds": [
+    {
+      "owners": 100,
+      "sessions": 100,
+      "additional_probe_sessions": 0,
+      "turns": 481,
+      "changed_dialogues": 0,
+      "changed_indices": {},
+      "step": {
+        "n": 481,
+        "p50_ms": 9.517,
+        "p95_ms": 20.723,
+        "p99_ms": 81.971
+      },
+      "first_window": {
+        "n": 231,
+        "p50_ms": 9.578,
+        "p95_ms": 32.666,
+        "p99_ms": 181.772
+      },
+      "subsequent": {
+        "n": 250,
+        "p50_ms": 9.3,
+        "p95_ms": 16.717,
+        "p99_ms": 20.982
+      },
+      "worker_boot": {
+        "n": 3,
+        "p50_ms": 1208.714,
+        "p95_ms": 1220.518,
+        "p99_ms": 1220.518
+      },
+      "waves": 1,
+      "elapsed_s": 3.666,
+      "turns_per_second_including_setup": 131.21
+    },
+    {
+      "owners": 100,
+      "sessions": 200,
+      "additional_probe_sessions": 100,
+      "turns": 881,
+      "changed_dialogues": 0,
+      "changed_indices": {},
+      "step": {
+        "n": 881,
+        "p50_ms": 13.837,
+        "p95_ms": 33.293,
+        "p99_ms": 108.92
+      },
+      "first_window": {
+        "n": 423,
+        "p50_ms": 15.129,
+        "p95_ms": 47.343,
+        "p99_ms": 158.6
+      },
+      "subsequent": {
+        "n": 458,
+        "p50_ms": 12.996,
+        "p95_ms": 23.083,
+        "p99_ms": 31.562
+      },
+      "worker_boot": {
+        "n": 3,
+        "p50_ms": 2381.321,
+        "p95_ms": 2382.743,
+        "p99_ms": 2382.743
+      },
+      "waves": 1,
+      "elapsed_s": 8.51,
+      "turns_per_second_including_setup": 103.53
+    },
+    {
+      "owners": 1000,
+      "sessions": 1000,
+      "additional_probe_sessions": 0,
+      "turns": 4816,
+      "changed_dialogues": 0,
+      "changed_indices": {},
+      "step": {
+        "n": 4816,
+        "p50_ms": 9.382,
+        "p95_ms": 20.444,
+        "p99_ms": 53.764
+      },
+      "first_window": {
+        "n": 234,
+        "p50_ms": 21.917,
+        "p95_ms": 165.46,
+        "p99_ms": 507.941
+      },
+      "subsequent": {
+        "n": 4582,
+        "p50_ms": 9.214,
+        "p95_ms": 17.15,
+        "p99_ms": 28.648
+      },
+      "worker_boot": {
+        "n": 3,
+        "p50_ms": 1965.571,
+        "p95_ms": 1988.622,
+        "p99_ms": 1988.622
+      },
+      "waves": 1,
+      "elapsed_s": 21.766,
+      "turns_per_second_including_setup": 221.26
+    },
+    {
+      "owners": 1000,
+      "sessions": 2000,
+      "additional_probe_sessions": 1000,
+      "turns": 8816,
+      "changed_dialogues": 0,
+      "changed_indices": {},
+      "step": {
+        "n": 8816,
+        "p50_ms": 8.542,
+        "p95_ms": 16.805,
+        "p99_ms": 28.115
+      },
+      "first_window": {
+        "n": 426,
+        "p50_ms": 11.527,
+        "p95_ms": 59.43,
+        "p99_ms": 246.537
+      },
+      "subsequent": {
+        "n": 8390,
+        "p50_ms": 8.437,
+        "p95_ms": 15.95,
+        "p99_ms": 23.157
+      },
+      "worker_boot": {
+        "n": 3,
+        "p50_ms": 1192.425,
+        "p95_ms": 1213.748,
+        "p99_ms": 1213.748
+      },
+      "waves": 1,
+      "elapsed_s": 29.531,
+      "turns_per_second_including_setup": 298.53
+    },
+    {
+      "owners": 10000,
+      "sessions": 10000,
+      "additional_probe_sessions": 0,
+      "turns": 48126,
+      "changed_dialogues": 0,
+      "changed_indices": {},
+      "step": {
+        "n": 48126,
+        "p50_ms": 8.823,
+        "p95_ms": 20.358,
+        "p99_ms": 38.444
+      },
+      "first_window": {
+        "n": 461,
+        "p50_ms": 8.486,
+        "p95_ms": 29.221,
+        "p99_ms": 204.087
+      },
+      "subsequent": {
+        "n": 47665,
+        "p50_ms": 8.826,
+        "p95_ms": 20.292,
+        "p99_ms": 38.207
+      },
+      "worker_boot": {
+        "n": 6,
+        "p50_ms": 878.788,
+        "p95_ms": 977.235,
+        "p99_ms": 977.235
+      },
+      "waves": 2,
+      "elapsed_s": 171.061,
+      "turns_per_second_including_setup": 281.34
+    },
+    {
+      "owners": 10000,
+      "sessions": 20000,
+      "additional_probe_sessions": 10000,
+      "turns": 88126,
+      "changed_dialogues": 0,
+      "changed_indices": {},
+      "step": {
+        "n": 88126,
+        "p50_ms": 10.627,
+        "p95_ms": 31.679,
+        "p99_ms": 65.793
+      },
+      "first_window": {
+        "n": 845,
+        "p50_ms": 9.816,
+        "p95_ms": 25.6,
+        "p99_ms": 83.965
+      },
+      "subsequent": {
+        "n": 87281,
+        "p50_ms": 10.637,
+        "p95_ms": 31.712,
+        "p99_ms": 65.757
+      },
+      "worker_boot": {
+        "n": 6,
+        "p50_ms": 1030.099,
+        "p95_ms": 1144.952,
+        "p99_ms": 1144.952
+      },
+      "waves": 2,
+      "elapsed_s": 451.581,
+      "turns_per_second_including_setup": 195.15
+    },
+    {
+      "owners": 100000,
+      "sessions": 100000,
+      "additional_probe_sessions": 0,
+      "turns": 481250,
+      "changed_dialogues": 0,
+      "changed_indices": {},
+      "step": {
+        "n": 481250,
+        "p50_ms": 5.086,
+        "p95_ms": 28.07,
+        "p99_ms": 62.145
+      },
+      "first_window": {
+        "n": 4620,
+        "p50_ms": 6.549,
+        "p95_ms": 46.989,
+        "p99_ms": 166.748
+      },
+      "subsequent": {
+        "n": 476630,
+        "p50_ms": 5.076,
+        "p95_ms": 27.877,
+        "p99_ms": 61.3
+      },
+      "worker_boot": {
+        "n": 60,
+        "p50_ms": 499.285,
+        "p95_ms": 6391.411,
+        "p99_ms": 6728.116
+      },
+      "waves": 20,
+      "elapsed_s": 1769.051,
+      "turns_per_second_including_setup": 272.04
+    },
+    {
+      "owners": 100000,
+      "sessions": 200000,
+      "additional_probe_sessions": 100000,
+      "turns": 881250,
+      "changed_dialogues": 0,
+      "changed_indices": {},
+      "step": {
+        "n": 881250,
+        "p50_ms": 3.381,
+        "p95_ms": 5.711,
+        "p99_ms": 6.961
+      },
+      "first_window": {
+        "n": 8460,
+        "p50_ms": 3.642,
+        "p95_ms": 8.426,
+        "p99_ms": 26.169
+      },
+      "subsequent": {
+        "n": 872790,
+        "p50_ms": 3.379,
+        "p95_ms": 5.696,
+        "p99_ms": 6.917
+      },
+      "worker_boot": {
+        "n": 60,
+        "p50_ms": 383.427,
+        "p95_ms": 427.643,
+        "p99_ms": 449.881
+      },
+      "waves": 20,
+      "elapsed_s": 1004.487,
+      "turns_per_second_including_setup": 877.31
+    }
+  ]
+}

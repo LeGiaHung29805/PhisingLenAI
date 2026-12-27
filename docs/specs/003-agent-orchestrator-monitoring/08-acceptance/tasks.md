@@ -8,6 +8,8 @@
 - [ ] **08.4** Kiểm M và A với sự kiện lặp, role mất hiệu lực và audit hỏng. Kiểm tại `tests/integration/test_operations.py`. Không bỏ qua vi phạm an toàn khi telemetry thiếu.
 - [ ] **08.5** Ghép E với bằng chứng và quyết định từng mốc. Kiểm tại `eval/agents/acceptance.py`. NOT_RUN, HOLD và BLOCK không tự đổi PASS.
 
+[Các bài đã chạy ở 7.1](vn71-checks.md) · Đã có [sổ nghiệm thu](../../../../eval/agents/acceptance.py) và [kiểm thử quyết định](../../../../tests/unit/test_003_acceptance.py) cho 08.5. Còn thiếu biên bản thực thi toàn tuyến, kiểm quyền đọc biên bản, đối soát bằng chứng và chữ ký duyệt. Giữ mở 08.1 đến 08.5.
+
 ## Ca nghiệm thu tại chỗ
 
 Chạy theo bảng 33 ID trong [spec](spec.md). Kết quả kiểm tĩnh không được đổi trạng thái các ca tích hợp.

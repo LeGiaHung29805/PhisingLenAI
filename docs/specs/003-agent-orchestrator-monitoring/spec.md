@@ -1,5 +1,7 @@
 # Feature Specification: Trợ lý xác minh website, điều phối và giám sát
 
+**VN-SCOPE-7.1 · HOLD** · Trên 240 cặp chuyên sửa và rút, VN5.1 đạt 56, VN7 đạt 154 và VN7.1 đạt 161. Trong 2.008 lượt cần tư vấn có 1.678 lượt đúng cả ngữ cảnh và hành động. Đây là lô riêng cho INVEST, JOB, RECOVERY. [Luật](02-agent-rules-risk/scope7_1.md) · [Kho dữ liệu](03-knowledge-rag/scope7_1/README.md) · [Kiểm thử và phần còn thiếu](08-acceptance/vn71-checks.md) · [Báo cáo sửa và rút](../../../eval/agents/vn_scope7_1/README.md) · [Ngân sách, trace và quyền](06-monitoring/vn71-operations.md) · [Chọn câu theo trang](03-knowledge-rag/scope7_1/site-review.md) · [Duyệt lời tư vấn](05-evaluation/vn71-human-review.md)
+
 **VN-SCOPE-7 · HOLD** · Trên cùng lô 240 cặp mới, 5.1 đạt 83, 6.1 đạt 101 và 7 đạt 162. Ba nhóm ưu tiên đạt 34/60 cặp, đúng ngữ cảnh và hành động ở 359/448 lượt. Còn ba nhánh tư vấn theo dữ kiện cũ. [Luật và P0](02-agent-rules-risk/scope7.md) · [KB và provider](03-knowledge-rag/scope7/README.md) · [Đọc theo tám phần](08-acceptance/spec.md) · [Báo cáo 240 cặp](../../../eval/agents/vn_scope7/README.md)
 
 Các lô trước có đề riêng. [VN6](../../../eval/agents/vn_scope6/README.md) · [VN6.1](../../../eval/agents/vn_scope6_1/README.md) · [88 cặp cần xem lại ở VN7](../../../eval/agents/vn_scope7/review-queue.md)

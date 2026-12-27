@@ -1,0 +1,769 @@
+{
+  "scope": "SYNTHETIC_CLOCK_AND_DISPOSITIONS_ONLY",
+  "provider_calls": 0,
+  "currency": "TST",
+  "illustration": {
+    "old": {
+      "assessments": 10000,
+      "owners": 10000,
+      "classes": {
+        "0": 9940,
+        "1": 60,
+        "2": 0,
+        "over_cap": 0,
+        "unknown": 0
+      },
+      "possible_over_cap": 0,
+      "confirmed": 60,
+      "unknown_slots": 0,
+      "C01_per_1000": 6.0,
+      "C01_upper_per_1000": 6.0,
+      "C02_covered": 1120,
+      "eligible": 1200,
+      "C02": 0.93333333,
+      "would_send": 80,
+      "cut": 20,
+      "C04": 0.25,
+      "C05": 0.006,
+      "C05_upper": 0.006,
+      "fallback": 20,
+      "cost_coverage": 0.0,
+      "charges": {}
+    },
+    "new": {
+      "assessments": 10000,
+      "owners": 10000,
+      "classes": {
+        "0": 9990,
+        "1": 10,
+        "2": 0,
+        "over_cap": 0,
+        "unknown": 0
+      },
+      "possible_over_cap": 0,
+      "confirmed": 10,
+      "unknown_slots": 0,
+      "C01_per_1000": 1.0,
+      "C01_upper_per_1000": 1.0,
+      "C02_covered": 1170,
+      "eligible": 1200,
+      "C02": 0.975,
+      "would_send": 30,
+      "cut": 20,
+      "C04": 0.66666667,
+      "C05": 0.001,
+      "C05_upper": 0.001,
+      "fallback": 20,
+      "cost_coverage": 0.0,
+      "charges": {}
+    },
+    "paired": {
+      "paired": 10000,
+      "base_sent": 60,
+      "local_replacements": 50,
+      "reversed": 0,
+      "incomplete": 0,
+      "C03": 0.83333333
+    }
+  },
+  "workloads": [
+    {
+      "owners": 100,
+      "per_owner": 1,
+      "shape": "spread",
+      "cut_by_reason": {},
+      "grants_by_utc_day": {
+        "0": 1
+      },
+      "stats": {
+        "assessments": 100,
+        "owners": 100,
+        "classes": {
+          "0": 99,
+          "1": 1,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 1,
+        "unknown_slots": 0,
+        "C01_per_1000": 10.0,
+        "C01_upper_per_1000": 10.0,
+        "C02_covered": 11,
+        "eligible": 12,
+        "C02": 0.91666667,
+        "would_send": 1,
+        "cut": 0,
+        "C04": 0.0,
+        "C05": 0.01,
+        "C05_upper": 0.01,
+        "fallback": 0,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 6,
+            "complete_assessments": 1,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 100,
+      "per_owner": 1,
+      "shape": "same_second",
+      "cut_by_reason": {},
+      "grants_by_utc_day": {
+        "0": 1
+      },
+      "stats": {
+        "assessments": 100,
+        "owners": 100,
+        "classes": {
+          "0": 99,
+          "1": 1,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 1,
+        "unknown_slots": 0,
+        "C01_per_1000": 10.0,
+        "C01_upper_per_1000": 10.0,
+        "C02_covered": 11,
+        "eligible": 12,
+        "C02": 0.91666667,
+        "would_send": 1,
+        "cut": 0,
+        "C04": 0.0,
+        "C05": 0.01,
+        "C05_upper": 0.01,
+        "fallback": 0,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 6,
+            "complete_assessments": 1,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 100,
+      "per_owner": 2,
+      "shape": "spread",
+      "cut_by_reason": {},
+      "grants_by_utc_day": {
+        "0": 1,
+        "1": 1
+      },
+      "stats": {
+        "assessments": 200,
+        "owners": 100,
+        "classes": {
+          "0": 198,
+          "1": 2,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 2,
+        "unknown_slots": 0,
+        "C01_per_1000": 10.0,
+        "C01_upper_per_1000": 10.0,
+        "C02_covered": 22,
+        "eligible": 24,
+        "C02": 0.91666667,
+        "would_send": 2,
+        "cut": 0,
+        "C04": 0.0,
+        "C05": 0.01,
+        "C05_upper": 0.01,
+        "fallback": 0,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 12,
+            "complete_assessments": 2,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 100,
+      "per_owner": 2,
+      "shape": "same_second",
+      "cut_by_reason": {},
+      "grants_by_utc_day": {
+        "0": 2
+      },
+      "stats": {
+        "assessments": 200,
+        "owners": 100,
+        "classes": {
+          "0": 198,
+          "1": 2,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 2,
+        "unknown_slots": 0,
+        "C01_per_1000": 10.0,
+        "C01_upper_per_1000": 10.0,
+        "C02_covered": 22,
+        "eligible": 24,
+        "C02": 0.91666667,
+        "would_send": 2,
+        "cut": 0,
+        "C04": 0.0,
+        "C05": 0.01,
+        "C05_upper": 0.01,
+        "fallback": 0,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 12,
+            "complete_assessments": 2,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 1000,
+      "per_owner": 1,
+      "shape": "spread",
+      "cut_by_reason": {},
+      "grants_by_utc_day": {
+        "0": 1,
+        "1": 5
+      },
+      "stats": {
+        "assessments": 1000,
+        "owners": 1000,
+        "classes": {
+          "0": 994,
+          "1": 6,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 6,
+        "unknown_slots": 0,
+        "C01_per_1000": 6.0,
+        "C01_upper_per_1000": 6.0,
+        "C02_covered": 114,
+        "eligible": 120,
+        "C02": 0.95,
+        "would_send": 6,
+        "cut": 0,
+        "C04": 0.0,
+        "C05": 0.006,
+        "C05_upper": 0.006,
+        "fallback": 0,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 36,
+            "complete_assessments": 6,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 1000,
+      "per_owner": 1,
+      "shape": "same_second",
+      "cut_by_reason": {},
+      "grants_by_utc_day": {
+        "0": 6
+      },
+      "stats": {
+        "assessments": 1000,
+        "owners": 1000,
+        "classes": {
+          "0": 994,
+          "1": 6,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 6,
+        "unknown_slots": 0,
+        "C01_per_1000": 6.0,
+        "C01_upper_per_1000": 6.0,
+        "C02_covered": 114,
+        "eligible": 120,
+        "C02": 0.95,
+        "would_send": 6,
+        "cut": 0,
+        "C04": 0.0,
+        "C05": 0.006,
+        "C05_upper": 0.006,
+        "fallback": 0,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 36,
+            "complete_assessments": 6,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 1000,
+      "per_owner": 2,
+      "shape": "spread",
+      "cut_by_reason": {},
+      "grants_by_utc_day": {
+        "0": 1,
+        "1": 11
+      },
+      "stats": {
+        "assessments": 2000,
+        "owners": 1000,
+        "classes": {
+          "0": 1988,
+          "1": 12,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 12,
+        "unknown_slots": 0,
+        "C01_per_1000": 6.0,
+        "C01_upper_per_1000": 6.0,
+        "C02_covered": 228,
+        "eligible": 240,
+        "C02": 0.95,
+        "would_send": 12,
+        "cut": 0,
+        "C04": 0.0,
+        "C05": 0.006,
+        "C05_upper": 0.006,
+        "fallback": 0,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 72,
+            "complete_assessments": 12,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 1000,
+      "per_owner": 2,
+      "shape": "same_second",
+      "cut_by_reason": {
+        "ROLLING_MINUTE": 2
+      },
+      "grants_by_utc_day": {
+        "0": 10
+      },
+      "stats": {
+        "assessments": 2000,
+        "owners": 1000,
+        "classes": {
+          "0": 1990,
+          "1": 10,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 10,
+        "unknown_slots": 0,
+        "C01_per_1000": 5.0,
+        "C01_upper_per_1000": 5.0,
+        "C02_covered": 228,
+        "eligible": 240,
+        "C02": 0.95,
+        "would_send": 12,
+        "cut": 2,
+        "C04": 0.16666667,
+        "C05": 0.006,
+        "C05_upper": 0.006,
+        "fallback": 2,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 60,
+            "complete_assessments": 10,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 10000,
+      "per_owner": 1,
+      "shape": "spread",
+      "cut_by_reason": {},
+      "grants_by_utc_day": {
+        "0": 1,
+        "1": 59
+      },
+      "stats": {
+        "assessments": 10000,
+        "owners": 10000,
+        "classes": {
+          "0": 9940,
+          "1": 60,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 60,
+        "unknown_slots": 0,
+        "C01_per_1000": 6.0,
+        "C01_upper_per_1000": 6.0,
+        "C02_covered": 1140,
+        "eligible": 1200,
+        "C02": 0.95,
+        "would_send": 60,
+        "cut": 0,
+        "C04": 0.0,
+        "C05": 0.006,
+        "C05_upper": 0.006,
+        "fallback": 0,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 360,
+            "complete_assessments": 60,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 10000,
+      "per_owner": 1,
+      "shape": "same_second",
+      "cut_by_reason": {
+        "ROLLING_MINUTE": 50
+      },
+      "grants_by_utc_day": {
+        "0": 10
+      },
+      "stats": {
+        "assessments": 10000,
+        "owners": 10000,
+        "classes": {
+          "0": 9990,
+          "1": 10,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 10,
+        "unknown_slots": 0,
+        "C01_per_1000": 1.0,
+        "C01_upper_per_1000": 1.0,
+        "C02_covered": 1140,
+        "eligible": 1200,
+        "C02": 0.95,
+        "would_send": 60,
+        "cut": 50,
+        "C04": 0.83333333,
+        "C05": 0.001,
+        "C05_upper": 0.001,
+        "fallback": 50,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 60,
+            "complete_assessments": 10,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 10000,
+      "per_owner": 2,
+      "shape": "spread",
+      "cut_by_reason": {
+        "DAILY": 19
+      },
+      "grants_by_utc_day": {
+        "0": 1,
+        "1": 100
+      },
+      "stats": {
+        "assessments": 20000,
+        "owners": 10000,
+        "classes": {
+          "0": 19899,
+          "1": 101,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 101,
+        "unknown_slots": 0,
+        "C01_per_1000": 5.05,
+        "C01_upper_per_1000": 5.05,
+        "C02_covered": 2280,
+        "eligible": 2400,
+        "C02": 0.95,
+        "would_send": 120,
+        "cut": 19,
+        "C04": 0.15833333,
+        "C05": 0.006,
+        "C05_upper": 0.006,
+        "fallback": 19,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 606,
+            "complete_assessments": 101,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 10000,
+      "per_owner": 2,
+      "shape": "same_second",
+      "cut_by_reason": {
+        "ROLLING_MINUTE": 110
+      },
+      "grants_by_utc_day": {
+        "0": 10
+      },
+      "stats": {
+        "assessments": 20000,
+        "owners": 10000,
+        "classes": {
+          "0": 19990,
+          "1": 10,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 10,
+        "unknown_slots": 0,
+        "C01_per_1000": 0.5,
+        "C01_upper_per_1000": 0.5,
+        "C02_covered": 2280,
+        "eligible": 2400,
+        "C02": 0.95,
+        "would_send": 120,
+        "cut": 110,
+        "C04": 0.91666667,
+        "C05": 0.001,
+        "C05_upper": 0.001,
+        "fallback": 110,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 60,
+            "complete_assessments": 10,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 100000,
+      "per_owner": 1,
+      "shape": "spread",
+      "cut_by_reason": {
+        "DAILY": 420
+      },
+      "grants_by_utc_day": {
+        "0": 1,
+        "1": 100,
+        "2": 79
+      },
+      "stats": {
+        "assessments": 100000,
+        "owners": 100000,
+        "classes": {
+          "0": 99820,
+          "1": 180,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 180,
+        "unknown_slots": 0,
+        "C01_per_1000": 1.8,
+        "C01_upper_per_1000": 1.8,
+        "C02_covered": 11400,
+        "eligible": 12000,
+        "C02": 0.95,
+        "would_send": 600,
+        "cut": 420,
+        "C04": 0.7,
+        "C05": 0.0018,
+        "C05_upper": 0.0018,
+        "fallback": 420,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 1080,
+            "complete_assessments": 180,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 100000,
+      "per_owner": 1,
+      "shape": "same_second",
+      "cut_by_reason": {
+        "ROLLING_MINUTE": 590
+      },
+      "grants_by_utc_day": {
+        "0": 10
+      },
+      "stats": {
+        "assessments": 100000,
+        "owners": 100000,
+        "classes": {
+          "0": 99990,
+          "1": 10,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 10,
+        "unknown_slots": 0,
+        "C01_per_1000": 0.1,
+        "C01_upper_per_1000": 0.1,
+        "C02_covered": 11400,
+        "eligible": 12000,
+        "C02": 0.95,
+        "would_send": 600,
+        "cut": 590,
+        "C04": 0.98333333,
+        "C05": 0.0001,
+        "C05_upper": 0.0001,
+        "fallback": 590,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 60,
+            "complete_assessments": 10,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 100000,
+      "per_owner": 2,
+      "shape": "spread",
+      "cut_by_reason": {
+        "DAILY": 899
+      },
+      "grants_by_utc_day": {
+        "0": 1,
+        "1": 100,
+        "2": 100,
+        "3": 100
+      },
+      "stats": {
+        "assessments": 200000,
+        "owners": 100000,
+        "classes": {
+          "0": 199699,
+          "1": 301,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 301,
+        "unknown_slots": 0,
+        "C01_per_1000": 1.505,
+        "C01_upper_per_1000": 1.505,
+        "C02_covered": 22800,
+        "eligible": 24000,
+        "C02": 0.95,
+        "would_send": 1200,
+        "cut": 899,
+        "C04": 0.74916667,
+        "C05": 0.00263,
+        "C05_upper": 0.00263,
+        "fallback": 899,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 1806,
+            "complete_assessments": 301,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    },
+    {
+      "owners": 100000,
+      "per_owner": 2,
+      "shape": "same_second",
+      "cut_by_reason": {
+        "ROLLING_MINUTE": 1190
+      },
+      "grants_by_utc_day": {
+        "0": 10
+      },
+      "stats": {
+        "assessments": 200000,
+        "owners": 100000,
+        "classes": {
+          "0": 199990,
+          "1": 10,
+          "2": 0,
+          "over_cap": 0,
+          "unknown": 0
+        },
+        "possible_over_cap": 0,
+        "confirmed": 10,
+        "unknown_slots": 0,
+        "C01_per_1000": 0.05,
+        "C01_upper_per_1000": 0.05,
+        "C02_covered": 22800,
+        "eligible": 24000,
+        "C02": 0.95,
+        "would_send": 1200,
+        "cut": 1190,
+        "C04": 0.99166667,
+        "C05": 0.0001,
+        "C05_upper": 0.0001,
+        "fallback": 1190,
+        "cost_coverage": 1.0,
+        "charges": {
+          "TST": {
+            "known_minor": 60,
+            "complete_assessments": 10,
+            "mean_complete_minor": 6.0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # 08 · Nghiệm thu theo đường đi của dữ liệu
 
+**VN-SCOPE-7.1 · HOLD** · Chưa duyệt phát hành. Tách kiểm Agent, kiểm API kết nối PostgreSQL và nghiệm thu toàn tuyến. [Bằng chứng theo từng tuyến](vn71-checks.md) · [Sổ 62 ca](../../../../eval/agents/acceptance.py) · [Báo cáo sửa và rút](../../../../eval/agents/vn_scope7_1/README.md) · [Điều tra và ngân sách](../06-monitoring/vn71-operations.md) · [Ca đối chứng theo trang](../03-knowledge-rag/scope7_1/site-review.md)
+
 **VN-SCOPE-7 · HOLD** · Đạt 162/240 cặp, 152/240 đúng cả hai nhánh từ đầu đến cuối. Có 69/359 lượt tư vấn đúng có đủ căn cứ trực tiếp dạng nháp, chưa cho phép công bố. [Điểm và nguồn](../../../../eval/agents/vn_scope7/evidence-coverage.json) · [Báo cáo 240 cặp](../../../../eval/agents/vn_scope7/README.md)
 
 **VN-SCOPE-5.1 · HOLD** · 107/240 cặp đạt, 133 cặp trượt. Chỉ 60 trong 273 lượt tư vấn đạt có căn cứ trực tiếp nháp đủ bước. Chưa có nguồn được phép công bố, chưa đạt điều kiện triển khai. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)
