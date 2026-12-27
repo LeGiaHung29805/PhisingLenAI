@@ -48,14 +48,15 @@ from pathlib import Path
 import runpy
 
 agent = runpy.run_path(str(Path("eval/agents/vn_scope6/agent.py")))
-provider = agent["P"]
+compile_snapshot = agent["P"]["compile_snapshot"]
+make_index, Agent = agent["make_index"], agent["Agent"]
 
 def build(space, encode):
-    return provider["compile_snapshot"](space, agent["catalog"], encode)
+    return compile_snapshot(space, agent["catalog"], encode)
 
 def start(space, approved_snapshot, independently_approved_digest):
-    index = agent["make_index"](space, approved_snapshot, independently_approved_digest)
-    return agent["Agent"]("hybrid", index=index)
+    index = make_index(space, approved_snapshot, independently_approved_digest)
+    return Agent("hybrid", index=index)
 ```
 
 [Kiểm thử](../../../../../tests/unit/test_vn6_agent.py) có adapter giả để kiểm hợp đồng và một phép đổi thật giữa hai chỉ mục ngoại tuyến. Không dùng hạ tầng người dùng hoặc ghi lại hội thoại. Lịch sử trong bộ thử chỉ nằm ở bộ nhớ của phiên. Lưu bền, xóa theo yêu cầu và gắn quyền người dùng thuộc tích hợp ứng dụng tiếp theo.
