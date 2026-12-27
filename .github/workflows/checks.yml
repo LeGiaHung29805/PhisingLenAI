@@ -38,5 +38,7 @@ jobs:
           PG_TEST_CONTAINER: ${{ job.services.postgres.id }}
       - run: npm ci
         working-directory: frontend
+      - run: npm run test:api
+        working-directory: frontend
       - run: npm run build
         working-directory: frontend

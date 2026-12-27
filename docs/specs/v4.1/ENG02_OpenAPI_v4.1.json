@@ -2,7 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ENG02 · Hợp đồng đề xuất",
-    "version": "4.1.0"
+    "version": "4.1.1",
+    "description": "Đích tích hợp M0. Chỉ các thao tác được công bố trên ứng dụng FastAPI mới sẵn sàng. Các schema bao gồm cả đường dẫn dự kiến. Mọi thời điểm trả về theo UTC."
   },
   "paths": {
     "/api/v1/phishing/analyze": {
@@ -17,17 +18,15 @@
                   "$ref": "#/components/schemas/Assessment"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -39,7 +38,13 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
       }
     },
     "/api/v1/phishing/analyze/batch": {
@@ -54,17 +59,15 @@
                   "$ref": "#/components/schemas/Results"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -76,7 +79,13 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
       }
     },
     "/api/v1/phishing/verify/start": {
@@ -91,17 +100,15 @@
                   "$ref": "#/components/schemas/Session"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -113,7 +120,13 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
       }
     },
     "/api/v1/phishing/verify/answer": {
@@ -128,17 +141,15 @@
                   "$ref": "#/components/schemas/Session"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -150,7 +161,13 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
       }
     },
     "/api/v1/phishing/assessments/{id}": {
@@ -165,17 +182,15 @@
                   "$ref": "#/components/schemas/Assessment"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "parameters": [
@@ -184,35 +199,84 @@
             "name": "id",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           }
+        ],
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ],
+        "description": "Trả session cùng phiên bản hiện tại khi có. Kiểm lại nguồn và quyền trước khi hiện lời khuyên."
+      },
+      "delete": {
+        "summary": "Xóa một lượt, giữ sổ ngân sách",
+        "responses": {
+          "204": {
+            "description": "Xóa một lượt, giữ sổ ngân sách",
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "in": "header",
+            "required": true
+          }
+        ],
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
         ]
       }
     },
     "/api/v1/phishing/feedback": {
       "post": {
-        "summary": "Phản hồi chờ duyệt",
+        "summary": "Tiếp nhận phản hồi để thẩm định",
         "responses": {
-          "200": {
-            "description": "OK",
+          "202": {
+            "description": "Tiếp nhận phản hồi để thẩm định",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Status"
+                  "$ref": "#/components/schemas/FeedbackReceipt"
                 }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
               }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -224,7 +288,13 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
       }
     },
     "/api/v1/phishing/health": {
@@ -239,19 +309,21 @@
                   "$ref": "#/components/schemas/Status"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
-        }
+        },
+        "tags": [
+          "Probes"
+        ],
+        "security": []
       }
     },
     "/api/v1/phishing/ready": {
@@ -266,19 +338,24 @@
                   "$ref": "#/components/schemas/Status"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
           }
-        }
+        },
+        "tags": [
+          "Probes"
+        ],
+        "security": []
       }
     },
     "/api/v1/admin/monitoring/traces/{id}": {
@@ -293,17 +370,15 @@
                   "$ref": "#/components/schemas/Trace"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "parameters": [
@@ -312,9 +387,22 @@
             "name": "id",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "x-roles": [
+          "SUPPORT",
+          "AUDITOR"
         ]
       }
     },
@@ -330,17 +418,15 @@
                   "$ref": "#/components/schemas/Status"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -352,7 +438,18 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "x-roles": [
+          "KB_REVIEWER"
+        ]
       }
     },
     "/api/v1/admin/knowledge/publish": {
@@ -367,17 +464,15 @@
                   "$ref": "#/components/schemas/Status"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -389,7 +484,18 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ]
       }
     },
     "/api/v1/admin/models/promote": {
@@ -404,17 +510,15 @@
                   "$ref": "#/components/schemas/Status"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -426,7 +530,18 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ]
       }
     },
     "/api/v1/admin/rollback": {
@@ -441,17 +556,15 @@
                   "$ref": "#/components/schemas/Status"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "default": {
-            "description": "401, 403, 409, 413, 422, 429, 503",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -463,7 +576,18 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ]
       }
     },
     "/api/v1/phishing/verify/sessions/{id}": {
@@ -475,25 +599,40 @@
             "name": "id",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
+          },
+          {
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "in": "header",
+            "required": true
           }
         ],
         "responses": {
           "204": {
-            "description": "Đã xóa"
-          },
-          "default": {
-            "description": "Lỗi quyền hoặc trạng thái",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
+            "description": "Đã xóa",
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
               }
             }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
           }
-        }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
       }
     },
     "/api/v1/context/cards": {
@@ -513,15 +652,30 @@
                   "$ref": "#/components/schemas/Cards"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "403": {
-            "description": "Sai quyền"
+            "$ref": "#/components/responses/ApiError"
           },
           "409": {
-            "description": "Xung đột"
+            "$ref": "#/components/responses/ApiError"
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ],
+        "x-roles": [
+          "KB_REVIEWER",
+          "RELEASER"
+        ]
       }
     },
     "/api/v1/context/decision": {
@@ -541,13 +695,21 @@
                   "$ref": "#/components/schemas/Card"
                 }
               }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
             }
           },
           "403": {
-            "description": "Sai quyền"
+            "$ref": "#/components/responses/ApiError"
           },
           "409": {
-            "description": "Xung đột"
+            "$ref": "#/components/responses/ApiError"
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
           }
         },
         "requestBody": {
@@ -559,7 +721,1840 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ],
+        "x-roles": [
+          "KB_REVIEWER",
+          "RELEASER"
+        ]
+      }
+    },
+    "/api/v1/phishing/assessments": {
+      "get": {
+        "summary": "Lịch sử của chủ yêu cầu",
+        "responses": {
+          "200": {
+            "description": "Lịch sử của chủ yêu cầu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      },
+      "delete": {
+        "summary": "Yêu cầu xóa toàn bộ lịch sử tới mốc hiện tại",
+        "responses": {
+          "202": {
+            "description": "Yêu cầu xóa toàn bộ lịch sử tới mốc hiện tại",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionReceipt"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "confirm",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all"
+              ]
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "in": "header",
+            "required": true
+          }
+        ],
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      }
+    },
+    "/api/v1/phishing/deletions/{id}": {
+      "get": {
+        "summary": "Tiến độ xóa lịch sử",
+        "responses": {
+          "200": {
+            "description": "Tiến độ xóa lịch sử",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionJob"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      }
+    },
+    "/api/v1/phishing/preferences": {
+      "get": {
+        "summary": "Đọc lựa chọn của chủ yêu cầu",
+        "responses": {
+          "200": {
+            "description": "Đọc lựa chọn của chủ yêu cầu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      },
+      "patch": {
+        "summary": "Cập nhật lựa chọn theo phiên bản",
+        "responses": {
+          "200": {
+            "description": "Cập nhật lựa chọn theo phiên bản",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferencePatch"
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      }
+    },
+    "/api/v1/phishing/releases/current": {
+      "get": {
+        "summary": "Thông báo phiên bản tri thức",
+        "responses": {
+          "200": {
+            "description": "Thông báo phiên bản tri thức",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentRelease"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "tags": [
+          "User"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      }
+    },
+    "/api/v1/phishing/assessments/{assessment}/sessions/{session}/context": {
+      "get": {
+        "summary": "Đọc mã tự khai còn hiệu lực",
+        "responses": {
+          "200": {
+            "description": "Đọc mã tự khai còn hiệu lực",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContextSnapshot"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "assessment",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "session",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "tags": [
+          "Context"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      },
+      "delete": {
+        "summary": "Xóa dữ kiện tự khai, đóng phiên và giữ đánh giá ban đầu",
+        "responses": {
+          "200": {
+            "description": "Xóa dữ kiện tự khai, đóng phiên và giữ đánh giá ban đầu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContextReceipt"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContextDelete"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "assessment",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "session",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "in": "header",
+            "required": true
+          }
+        ],
+        "tags": [
+          "Context"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      }
+    },
+    "/api/v1/phishing/assessments/{assessment}/sessions/{session}/context/proposals": {
+      "post": {
+        "summary": "Đề xuất sửa hoặc rút một ý, chưa xác nhận",
+        "responses": {
+          "201": {
+            "description": "Đề xuất sửa hoặc rút một ý, chưa xác nhận",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProposalReceipt"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContextProposal"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "assessment",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "session",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "tags": [
+          "Context"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      }
+    },
+    "/api/v1/phishing/assessments/{assessment}/sessions/{session}/context/confirm": {
+      "post": {
+        "summary": "Xác nhận, phát lại với cùng request_id, proposal_id và revision",
+        "responses": {
+          "200": {
+            "description": "Xác nhận, phát lại với cùng request_id, proposal_id và revision",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContextReceipt"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContextConfirm"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "assessment",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "session",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "tags": [
+          "Context"
+        ],
+        "x-roles": [
+          "USER"
+        ]
+      }
+    },
+    "/api/v1/admin/monitoring/summary": {
+      "get": {
+        "summary": "Tổng quan tối đa 7 ngày",
+        "responses": {
+          "200": {
+            "description": "Tổng quan tối đa 7 ngày",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonitoringSummary"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "env",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "mode",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "version",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "SUPPORT",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/monitoring/traces": {
+      "get": {
+        "summary": "Trace đã che, tối đa 7 ngày",
+        "responses": {
+          "200": {
+            "description": "Trace đã che, tối đa 7 ngày",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraceEntryPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "env",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "mode",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "version",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "SUPPORT",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/agentops": {
+      "get": {
+        "summary": "Thống kê agentops đã che",
+        "responses": {
+          "200": {
+            "description": "Thống kê agentops đã che",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpsSummary"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "env",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "mode",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "version",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "SUPPORT",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/llmops": {
+      "get": {
+        "summary": "Thống kê llmops đã che",
+        "responses": {
+          "200": {
+            "description": "Thống kê llmops đã che",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpsSummary"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "env",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "mode",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "version",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "SUPPORT",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "summary": "Tra mã chủ thể đã che",
+        "responses": {
+          "200": {
+            "description": "Tra mã chủ thể đã che",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEntryPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "search",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users/{id}/state": {
+      "patch": {
+        "summary": "Đổi trạng thái tài khoản",
+        "responses": {
+          "200": {
+            "description": "Đổi trạng thái tài khoản",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEntry"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeState"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users/{id}/roles": {
+      "put": {
+        "summary": "Thay danh sách quyền",
+        "responses": {
+          "200": {
+            "description": "Thay danh sách quyền",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEntry"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeRoles"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/sources": {
+      "get": {
+        "summary": "Danh sách nguồn đăng ký",
+        "responses": {
+          "200": {
+            "description": "Danh sách nguồn đăng ký",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcePage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "KB_EDITOR",
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Đăng ký nguồn chờ duyệt",
+        "responses": {
+          "200": {
+            "description": "Đăng ký nguồn chờ duyệt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceRegistration"
+              }
+            }
+          }
+        },
+        "x-roles": [
+          "KB_EDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/sources/{id}": {
+      "patch": {
+        "summary": "Kích hoạt hoặc thu hồi cần RELEASER",
+        "responses": {
+          "200": {
+            "description": "Kích hoạt hoặc thu hồi cần RELEASER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceChange"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/knowledge/drafts": {
+      "post": {
+        "summary": "Soạn nháp từ nguồn đã duyệt",
+        "responses": {
+          "200": {
+            "description": "Soạn nháp từ nguồn đã duyệt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeRelease"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Draft"
+              }
+            }
+          }
+        },
+        "x-roles": [
+          "KB_EDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/knowledge/releases": {
+      "get": {
+        "summary": "Lịch sử bản tri thức",
+        "responses": {
+          "200": {
+            "description": "Lịch sử bản tri thức",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeReleasePage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "KB_EDITOR",
+          "KB_REVIEWER",
+          "RELEASER",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/knowledge/revoke": {
+      "post": {
+        "summary": "Thu hồi và tăng phiên bản cache",
+        "responses": {
+          "200": {
+            "description": "Thu hồi và tăng phiên bản cache",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevokeReceipt"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revoke"
+              }
+            }
+          }
+        },
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/feedback": {
+      "get": {
+        "summary": "Lọc hàng chờ phản hồi",
+        "responses": {
+          "200": {
+            "description": "Lọc hàng chờ phản hồi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackEntryPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "kind",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "FALSE_POSITIVE",
+                "MISSED_SIGN",
+                "UNCLEAR",
+                "IRRELEVANT_QUESTION",
+                "UNHELPFUL"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "target",
+            "schema": {
+              "type": "string",
+              "pattern": "^(ASSESSMENT|ADVICE|E[0-9]{2,6}|QUESTION:[A-Za-z0-9_-]{1,64})$",
+              "description": "Đối tượng phải thuộc assessment của chủ yêu cầu."
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "state",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "REVIEWED",
+                "REJECTED"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "SUPPORT",
+          "KB_REVIEWER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/feedback/{id}/review": {
+      "post": {
+        "summary": "Thẩm định phản hồi",
+        "responses": {
+          "200": {
+            "description": "Thẩm định phản hồi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackEntry"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackReview"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "x-roles": [
+          "SUPPORT",
+          "KB_REVIEWER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/models": {
+      "get": {
+        "summary": "Phiên bản mô hình",
+        "responses": {
+          "200": {
+            "description": "Phiên bản mô hình",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelEntryPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "ML_ENGINEER",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/ml/runs": {
+      "get": {
+        "summary": "Các lần thử nghiệm",
+        "responses": {
+          "200": {
+            "description": "Các lần thử nghiệm",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunEntryPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "ML_ENGINEER",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/collection/jobs": {
+      "get": {
+        "summary": "Theo dõi tác vụ thu thập",
+        "responses": {
+          "200": {
+            "description": "Theo dõi tác vụ thu thập",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobEntryPage"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Lên lịch từ nguồn được phép",
+        "responses": {
+          "200": {
+            "description": "Lên lịch từ nguồn được phép",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobEntry"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewCollectionJob"
+              }
+            }
+          }
+        },
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/collection/jobs/{id}/stop": {
+      "post": {
+        "summary": "Dừng tác vụ theo phiên bản",
+        "responses": {
+          "200": {
+            "description": "Dừng tác vụ theo phiên bản",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobEntry"
+                }
+              }
+            },
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/TraceId"
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StopCollectionJob"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ]
       }
     }
   },
@@ -570,18 +2565,20 @@
         "properties": {
           "url": {
             "type": "string",
-            "pattern": "^https?://",
+            "pattern": "^https?://[^/?#@\\s]+([/?#]|$)",
             "format": "uri"
           },
           "html": {
             "type": "string"
           },
           "snapshot_ref": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "idempotency_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           },
           "include_explanation": {
             "type": "boolean"
@@ -596,7 +2593,33 @@
             "html",
             "snapshot_ref"
           ]
-        }
+        },
+        "additionalProperties": false,
+        "description": "Không tự tải URL. Chỉ nhận tối đa một nguồn bổ sung. Trên 2 MiB HTML hạ cấp B1 với HTML_TOO_LARGE, trên 4 MiB body trả 413.",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "html": {
+                "type": "string"
+              },
+              "snapshot_ref": false
+            },
+            "required": [
+              "html"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "html": false,
+              "snapshot_ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
       },
       "Error": {
         "type": "object",
@@ -608,7 +2631,8 @@
             "type": "string"
           },
           "trace_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "retryable": {
             "type": "boolean"
@@ -619,7 +2643,8 @@
           "message_vi",
           "trace_id",
           "retryable"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Evidence": {
         "type": "object",
@@ -637,7 +2662,8 @@
             "type": "string"
           },
           "snapshot_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           }
         },
         "required": [
@@ -646,7 +2672,8 @@
           "locator",
           "excerpt",
           "snapshot_id"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Label": {
         "type": "object",
@@ -712,16 +2739,48 @@
           "score",
           "threshold",
           "evidence_ids"
-        ]
+        ],
+        "if": {
+          "properties": {
+            "state": {
+              "const": "ABSTAIN"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "score": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "additionalProperties": false
       },
       "Assessment": {
         "type": "object",
         "properties": {
           "assessment_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "trace_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid",
+            "description": "Trace gốc khi tạo kết quả. Header phản ánh lần gọi hiện tại."
           },
           "status": {
             "type": "string",
@@ -737,7 +2796,7 @@
               "B3",
               "B4"
             ],
-            "description": "AUTO ưu tiên B3 XGBoost khi HTML dùng được, B1 khi chỉ có URL. B4 dành cho phát hành tương lai sau nghiệm thu riêng. Thử nghiệm DL không thay P1."
+            "description": "B3 CatBoost + Platt khi đủ HTML. B1 LinearSVC + ExtraTrees và hồi quy logistic khi chỉ có URL hoặc hạ cấp. Chỉ dùng bundle đã duyệt. B4 dành cho tương lai."
           },
           "coverage": {
             "type": "object",
@@ -822,6 +2881,10 @@
               },
               "policy": {
                 "type": "string"
+              },
+              "schema": {
+                "type": "string",
+                "minLength": 1
               }
             },
             "required": [
@@ -831,7 +2894,8 @@
               "extractor",
               "calibration",
               "taxonomy",
-              "policy"
+              "policy",
+              "schema"
             ]
           },
           "route": {
@@ -848,16 +2912,8 @@
             "maximum": 3
           },
           "p2_shadow": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "null",
+            "description": "Không công bố điểm thử nghiệm qua API người dùng."
           },
           "rule_hits": {
             "type": "array",
@@ -882,6 +2938,16 @@
           },
           "stop_reason": {
             "type": "string"
+          },
+          "session": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Session"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -897,7 +2963,8 @@
           "route",
           "max_turns",
           "p2_shadow"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Batch": {
         "type": "object",
@@ -913,7 +2980,8 @@
         },
         "required": [
           "items"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Results": {
         "type": "object",
@@ -939,57 +3007,80 @@
               ],
               "oneOf": [
                 {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "$ref": "#/components/schemas/Assessment"
+                    },
+                    "error": false
+                  },
                   "required": [
                     "result"
                   ]
                 },
                 {
+                  "type": "object",
+                  "properties": {
+                    "result": false,
+                    "error": {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  },
                   "required": [
                     "error"
                   ]
                 }
               ]
-            }
+            },
+            "minItems": 1,
+            "maxItems": 100
           }
         },
         "required": [
           "results"
-        ]
+        ],
+        "description": "Theo thứ tự gửi. Từng item có khóa và trace riêng, chỉ trả một trong kết quả và lỗi."
       },
       "Start": {
         "type": "object",
         "properties": {
           "assessment_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "idempotency_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           },
           "deep_check": {
             "type": "boolean"
           },
           "resume_session_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           }
         },
         "required": [
           "assessment_id",
           "idempotency_key"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Answer": {
         "type": "object",
         "properties": {
           "session_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "session_version": {
             "type": "integer",
             "minimum": 0
           },
           "question_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "answer": {
             "type": "string",
@@ -1004,10 +3095,12 @@
           },
           "idempotency_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           },
           "replaces_turn_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
@@ -1018,23 +3111,50 @@
         ],
         "oneOf": [
           {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string",
+                "enum": [
+                  "YES",
+                  "NO",
+                  "UNKNOWN"
+                ]
+              },
+              "skip": false
+            },
             "required": [
               "answer"
             ]
           },
           {
+            "type": "object",
+            "properties": {
+              "skip": {
+                "const": true
+              },
+              "answer": false,
+              "replaces_turn_id": false
+            },
             "required": [
               "skip"
             ]
           }
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "skip",
+            "replaces_turn_id"
+          ]
+        }
       },
       "Session": {
         "type": "object",
         "properties": {
           "session_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "session_version": {
             "type": "integer",
@@ -1065,16 +3185,8 @@
             "maximum": 3
           },
           "p2_shadow": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "null",
+            "description": "Không công bố điểm thử nghiệm qua API người dùng."
           },
           "fact": {
             "type": "object",
@@ -1100,7 +3212,15 @@
             ]
           },
           "turn_id": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "stop_reason": {
             "type": "string"
@@ -1127,6 +3247,17 @@
                 "type": "null"
               }
             ]
+          },
+          "pending_question_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -1135,28 +3266,74 @@
           "state",
           "next_question",
           "remaining_turns",
-          "p2_shadow"
-        ]
+          "p2_shadow",
+          "pending_question_id",
+          "turn_id"
+        ],
+        "description": "session_version cùng bộ đếm với revision của P0. Nếu không còn câu chờ, next_question và pending_question_id đều null. Sau 409 đọc lại phiên qua GET assessment.",
+        "if": {
+          "properties": {
+            "next_question": {
+              "type": "null"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "pending_question_id": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "pending_question_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "turn_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
       },
       "Feedback": {
         "type": "object",
         "properties": {
           "assessment_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "kind": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "FALSE_POSITIVE",
+              "MISSED_SIGN",
+              "UNCLEAR",
+              "IRRELEVANT_QUESTION",
+              "UNHELPFUL"
+            ]
           },
           "idempotency_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(ASSESSMENT|ADVICE|E[0-9]{2,6}|QUESTION:[A-Za-z0-9_-]{1,64})$",
+            "description": "Đối tượng phải thuộc assessment của chủ yêu cầu."
           }
         },
         "required": [
           "assessment_id",
           "kind",
-          "idempotency_key"
-        ]
+          "idempotency_key",
+          "target"
+        ],
+        "additionalProperties": false
       },
       "Status": {
         "type": "object",
@@ -1167,13 +3344,15 @@
         },
         "required": [
           "status"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Trace": {
         "type": "object",
         "properties": {
           "trace_id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "stages": {
             "type": "array",
@@ -1199,6 +3378,33 @@
                       "type": "null"
                     }
                   ]
+                },
+                "span_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "parent_span_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "seq": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "attempt_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "event_id": {
+                  "type": "string",
+                  "format": "uuid"
                 }
               },
               "required": [
@@ -1206,7 +3412,8 @@
                 "duration_ms",
                 "status",
                 "reason"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "context_version": {
@@ -1252,7 +3459,8 @@
                 "purpose",
                 "status",
                 "version"
-              ]
+              ],
+              "additionalProperties": false
             },
             "maxItems": 1,
             "description": "Một quyền EXPLAIN duy nhất theo assessment. RESERVED chưa phải lần gửi. Lỗi hoặc timeout không thử lại."
@@ -1260,7 +3468,8 @@
           "model_family": {
             "type": "string",
             "examples": [
-              "XGBoost"
+              "CatBoost",
+              "LinearSVC+ExtraTrees"
             ]
           },
           "phase": {
@@ -1283,12 +3492,28 @@
               "DOCUMENT"
             ],
             "default": "OFF"
+          },
+          "root_trace_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attempt_id": {
+            "type": "string",
+            "format": "uuid"
           }
         },
         "required": [
           "trace_id",
           "stages"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Review": {
         "type": "object",
@@ -1297,7 +3522,8 @@
             "type": "string"
           },
           "hash": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           },
           "decision": {
             "type": "string",
@@ -1307,11 +3533,13 @@
             ]
           },
           "reason": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "idempotency_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           }
         },
         "required": [
@@ -1320,13 +3548,15 @@
           "decision",
           "reason",
           "idempotency_key"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Publish": {
         "type": "object",
         "properties": {
           "hash": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           },
           "kb": {
             "type": "string"
@@ -1339,6 +3569,11 @@
           },
           "idempotency_key": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "reason": {
+            "type": "string",
             "minLength": 1
           }
         },
@@ -1347,8 +3582,10 @@
           "kb",
           "questions",
           "current_version",
-          "idempotency_key"
-        ]
+          "idempotency_key",
+          "reason"
+        ],
+        "additionalProperties": false
       },
       "Change": {
         "type": "object",
@@ -1367,11 +3604,13 @@
             "type": "string"
           },
           "reason": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "idempotency_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           }
         },
         "required": [
@@ -1380,7 +3619,8 @@
           "current_version",
           "reason",
           "idempotency_key"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Card": {
         "type": "object",
@@ -1453,12 +3693,1515 @@
           "reason": {
             "type": "string",
             "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "current_version": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
           "card_id",
           "action",
-          "reason"
+          "reason",
+          "idempotency_key",
+          "current_version"
+        ],
+        "additionalProperties": false
+      },
+      "FeedbackReceipt": {
+        "type": "object",
+        "properties": {
+          "feedback_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING"
+            ]
+          }
+        },
+        "required": [
+          "feedback_id",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "HistoryEntry": {
+        "type": "object",
+        "properties": {
+          "assessment_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B3",
+              "B4"
+            ],
+            "description": "B3 CatBoost + Platt khi đủ HTML. B1 LinearSVC + ExtraTrees và hồi quy logistic khi chỉ có URL hoặc hạ cấp. Chỉ dùng bundle đã duyệt. B4 dành cho tương lai."
+          }
+        },
+        "required": [
+          "assessment_id",
+          "created_at",
+          "level",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "HistoryPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryEntry"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "DeletionReceipt": {
+        "type": "object",
+        "properties": {
+          "deletion_job_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "deletion_job_id"
+        ],
+        "additionalProperties": false
+      },
+      "DeletionJob": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "COMPLETE",
+              "FAILED"
+            ]
+          },
+          "pending_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "pending_count",
+          "finished_at"
+        ],
+        "additionalProperties": false
+      },
+      "Preferences": {
+        "type": "object",
+        "properties": {
+          "invite_verify": {
+            "type": "boolean"
+          },
+          "allow_explain": {
+            "type": "boolean"
+          },
+          "remember_presentation": {
+            "type": "boolean"
+          },
+          "contribute_context": {
+            "type": "boolean"
+          },
+          "concise": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "invite_verify",
+          "allow_explain",
+          "remember_presentation",
+          "contribute_context",
+          "concise",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "PreferencePatch": {
+        "type": "object",
+        "properties": {
+          "invite_verify": {
+            "type": "boolean"
+          },
+          "allow_explain": {
+            "type": "boolean"
+          },
+          "remember_presentation": {
+            "type": "boolean"
+          },
+          "contribute_context": {
+            "type": "boolean"
+          },
+          "concise": {
+            "type": "boolean"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "expected_revision",
+          "idempotency_key"
+        ],
+        "additionalProperties": false,
+        "minProperties": 3
+      },
+      "CurrentRelease": {
+        "type": "object",
+        "properties": {
+          "release": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "notice": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "release",
+          "question_version",
+          "published_at",
+          "notice"
+        ],
+        "additionalProperties": false
+      },
+      "ContextFact": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "pattern": "^[A-Z_]{2,24}$"
+          },
+          "object_key": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z_]{2,32}$"
+          }
+        },
+        "required": [
+          "topic",
+          "object_key",
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "ContextSnapshot": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "release": {
+            "type": "string",
+            "minLength": 1
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContextFact"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "release",
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "ContextProposal": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "pattern": "^[A-Z_]{2,24}$"
+          },
+          "object_key": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z_]{2,32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483646
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "retract": {
+            "type": "boolean",
+            "description": "Nếu bỏ trống, mặc định không rút."
+          }
+        },
+        "required": [
+          "topic",
+          "object_key",
+          "code",
+          "revision",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "ProposalReceipt": {
+        "type": "object",
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "replaces": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "proposal_id",
+          "revision",
+          "replaces"
+        ],
+        "additionalProperties": false
+      },
+      "ContextConfirm": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483646
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "proposal_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "revision",
+          "request_id",
+          "proposal_id"
+        ],
+        "additionalProperties": false
+      },
+      "ContextDelete": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483646
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "ContextReceipt": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "replayed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revision",
+          "replayed"
+        ],
+        "additionalProperties": false
+      },
+      "MonitoringSummary": {
+        "type": "object",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assessments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors_before_p1": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "degraded": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "as_of",
+          "stale",
+          "requests",
+          "assessments",
+          "errors_before_p1",
+          "degraded",
+          "p95_ms"
+        ],
+        "additionalProperties": false
+      },
+      "TraceEntry": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "trace_id",
+          "occurred_at",
+          "stage",
+          "status",
+          "reason_code",
+          "duration_ms"
+        ],
+        "additionalProperties": false
+      },
+      "TraceEntryPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TraceEntry"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "OpsSummary": {
+        "type": "object",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reserved": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sent": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timeout": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "as_of",
+          "stale",
+          "n",
+          "reserved",
+          "sent",
+          "timeout",
+          "tokens",
+          "cost",
+          "coverage"
+        ],
+        "additionalProperties": false
+      },
+      "UserEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subject_masked": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "DISABLED"
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "USER",
+                "SUPPORT",
+                "KB_EDITOR",
+                "KB_REVIEWER",
+                "RELEASER",
+                "ML_ENGINEER",
+                "AUDITOR"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "subject_masked",
+          "state",
+          "roles",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "ChangeState": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "DISABLED"
+            ]
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+            "description": "Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "state",
+          "expected_revision",
+          "reason",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "ChangeRoles": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "USER",
+                "SUPPORT",
+                "KB_EDITOR",
+                "KB_REVIEWER",
+                "RELEASER",
+                "ML_ENGINEER",
+                "AUDITOR"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+            "description": "Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "roles",
+          "expected_revision",
+          "reason",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "UserEntryPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserEntry"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "Source": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "REVOKED"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "uri",
+          "license",
+          "content_hash",
+          "expires_at",
+          "revision",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "SourceRegistration": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "uri",
+          "license",
+          "content_hash",
+          "expires_at",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "SourceChange": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+            "description": "Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "REVOKED"
+            ]
+          }
+        },
+        "required": [
+          "expected_revision",
+          "reason",
+          "idempotency_key",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "SourcePage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "Draft": {
+        "type": "object",
+        "properties": {
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "diff": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "source_ids",
+          "diff",
+          "hash",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "KnowledgeRelease": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "APPROVED",
+              "PUBLISHED",
+              "REVOKED"
+            ]
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "question_version",
+          "hash",
+          "state",
+          "valid_until"
+        ],
+        "additionalProperties": false
+      },
+      "Revoke": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "RELEASE",
+              "ITEM",
+              "CARD"
+            ]
+          },
+          "release_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "current_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "scope",
+          "release_id",
+          "target_id",
+          "reason",
+          "current_version",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "RevokeReceipt": {
+        "type": "object",
+        "properties": {
+          "epoch": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "epoch"
+        ],
+        "additionalProperties": false
+      },
+      "KnowledgeReleasePage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeRelease"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "FeedbackEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "FALSE_POSITIVE",
+              "MISSED_SIGN",
+              "UNCLEAR",
+              "IRRELEVANT_QUESTION",
+              "UNHELPFUL"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(ASSESSMENT|ADVICE|E[0-9]{2,6}|QUESTION:[A-Za-z0-9_-]{1,64})$",
+            "description": "Đối tượng phải thuộc assessment của chủ yêu cầu."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "REVIEWED",
+              "REJECTED"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "target",
+          "state",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "FeedbackReview": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "REVIEWED",
+              "REJECTED"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "decision",
+          "reason",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "FeedbackEntryPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeedbackEntry"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "Metrics": {
+        "type": "object",
+        "properties": {
+          "recall": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fpr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "recall",
+          "fpr",
+          "coverage"
+        ],
+        "additionalProperties": false
+      },
+      "ModelEntry": {
+        "type": "object",
+        "properties": {
+          "bundle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "APPROVED",
+              "REVOKED"
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "data_card": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "bundle",
+          "state",
+          "schema",
+          "metrics",
+          "data_card"
+        ],
+        "additionalProperties": false
+      },
+      "RunEntry": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bundle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "data_card": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "run_id",
+          "bundle",
+          "schema",
+          "metrics",
+          "data_card"
+        ],
+        "additionalProperties": false
+      },
+      "ModelEntryPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelEntry"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "RunEntryPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RunEntry"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "JobEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "COMPLETE",
+              "FAILED",
+              "STOPPED"
+            ]
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duplicates": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "source_id",
+          "state",
+          "content_hash",
+          "duplicates",
+          "error_code",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "NewCollectionJob": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "source_id",
+          "schedule",
+          "reason",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "StopCollectionJob": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+            "description": "Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "expected_revision",
+          "reason",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "JobEntryPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JobEntry"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
         ],
         "additionalProperties": false
       }
@@ -1471,6 +5214,32 @@
       "AdminToken": {
         "type": "http",
         "scheme": "bearer"
+      }
+    },
+    "headers": {
+      "TraceId": {
+        "description": "UUID do máy chủ cấp riêng cho mỗi yêu cầu. Mã trong Error trùng header.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "responses": {
+      "ApiError": {
+        "description": "401 xác thực, 403 quyền, 404 sai chủ hoặc không có, 409 xung đột, 410 đã xóa (chính chủ), 413 quá lớn, 422 sai đầu vào, 429 quota, 503 không sẵn sàng. Không phản chiếu đầu vào.",
+        "headers": {
+          "X-Trace-Id": {
+            "$ref": "#/components/headers/TraceId"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
       }
     }
   },
