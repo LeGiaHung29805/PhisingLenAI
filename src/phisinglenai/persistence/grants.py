@@ -3,7 +3,7 @@
 import psycopg
 from psycopg import sql
 
-# No DDL, no access to research, no write to roles, models, P1 or the LLM ledger.
+# No DDL, no access to research, no editing roles, models, committed P1 or the LLM ledger.
 # UPDATE on a guarded key allows FOR SHARE without exposing mutable columns.
 GRANTS = (
     "USAGE ON SCHEMA app",
@@ -25,7 +25,7 @@ GRANTS = (
 
 
 def grant_runtime(connection: psycopg.Connection, role: str) -> None:
-    """Grant a dedicated, pre-created role the minimum M1/M2 runtime permissions."""
+    """Grant a dedicated, pre-created role the minimum runtime permissions for the applied schema."""
     with connection.transaction():
         eligible = connection.execute(
             """
@@ -52,6 +52,14 @@ def grant_runtime(connection: psycopg.Connection, role: str) -> None:
                 "SELECT, INSERT, UPDATE ON app.request_quota",
                 "SELECT ON app.trace_event",
                 "EXECUTE ON FUNCTION app.change_principal(uuid,uuid,int,text,uuid,text,text[])",
+            )
+        if connection.execute("SELECT to_regclass('app.assessment_manifest')").fetchone()[0]:
+            grants += (
+                "SELECT, INSERT ON app.snapshot, app.assessment_manifest, app.predicted_label, "
+                "app.evidence, app.label_evidence",
+                "INSERT ON app.assessment",
+                "UPDATE (scope) ON app.deployment",
+                "UPDATE (id) ON app.model_bundle, app.question, app.snapshot",
             )
         for grant in grants:
             connection.execute(
