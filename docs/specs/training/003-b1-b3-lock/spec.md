@@ -399,3 +399,7 @@ Có giảm bỏ sót phishing mà không tăng báo nhầm đăng nhập hợp l
 ### SC-089 · Tín hiệu thương hiệu ở từng vùng
 
 Phân biệt cờ thương hiệu khác trong từ điển và trường hợp thiếu tên miền trong vùng HTML. Giữ ROOT 083, B3 016 và baseline 022. Kiểm riêng nhóm không có thương hiệu nào được danh sách cố định nhận diện ở title, H1, logo và footer. Cột xung đột bằng 0 và cả bốn cờ trùng tên đều bằng 0. Nhóm này có thể gồm trang không nêu thương hiệu. Không suy kết quả cho thương hiệu mới từ nhóm này. Tách nhóm miền/DOM theo 083. Cách ly test, xác nhận và CompPhish.
+
+### SC-090 · Đích tải tệp và dấu hiệu HTML tĩnh
+
+Đối chiếu từng biến về đích có đuôi tệp rủi ro F57, dịch vụ rút gọn trong HTML F58, phần tử ẩn F59 và mẫu chuỗi JavaScript F61. Chỉ đọc bảng số 087, không truy cập trang thật, theo liên kết, tải tệp hoặc chạy mã từ website. Giữ toàn bộ khóa 083, 022, B3, ngưỡng đã lưu và test đóng. Không học từ CompPhish.

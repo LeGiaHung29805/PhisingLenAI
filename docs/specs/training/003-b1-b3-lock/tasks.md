@@ -634,3 +634,8 @@ Kaggle 155431951 v2 COMPLETE. 365 kiểm thử đạt. Đối soát 525 pin và 
 ### Bằng chứng 089 · Thương hiệu theo vùng URL và HTML
 
 Kaggle 155435170 v1 COMPLETE. 366 kiểm thử đạt. Kiểm 525 pin và 31.500 vòng CatBoost đạt. Chỉ heading của 068 qua tiêu chí thăm dò. W50 đạt Recall 86,43% và FPR 1,39%, tăng trung bình 6,8 TP, giảm 1 FP và còn 4/25 fold vi phạm. Không cột mới nào của 087 qua sàng lọc ở lượt này. [Báo cáo](../../../../reports/kaggle-089.md) · [Bàn giao](../../../next_turn/2026-12-27-089-brand-regions.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-089-brand-regions.md). 090 kiểm đích và nội dung tĩnh. Giữ nguyên tám tổ hợp 091 đã đăng ký ở aca54f7, không thay bằng cột đứng đầu.
+
+### SC-090 · static-links
+
+- [ ] F9002 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
+- [ ] F9003 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.

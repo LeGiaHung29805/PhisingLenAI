@@ -1,0 +1,20 @@
+{
+  "run": "090",
+  "slug": "static-links",
+  "spec": "SC-090",
+  "arms": {
+    "base": [],
+    "download": [
+      "F57"
+    ],
+    "short": [
+      "F58"
+    ],
+    "hidden": [
+      "F59"
+    ],
+    "script": [
+      "F61"
+    ]
+  }
+}

@@ -640,3 +640,9 @@ Từ 089 giữ trong RAM hai điểm B1 thô theo seed, fold và hash hàng tron
 ### Đăng ký tổ hợp 091 khi 089 đang chạy
 
 Sau 088, trước khi đọc kết quả 089 hoặc chạy 090, cố định ba phép đo có cách giải thích khác nhau và độ phủ đã kiểm tại 087. Dùng F70 khác hostname ở action (890 trang thuộc 791 nhóm), F65 đường dẫn xã hội không gợi nhãn miền (1.180 trang thuộc 1.003 nhóm) và F57 đuôi tệp trong đích HTML (259 trang thuộc 253 nhóm). Chạy toàn bộ tám tập con gồm đối chứng, ba cột đơn, ba cặp và cả ba cùng nhau. Chọn F70 để kiểm việc đánh đổi TP/FP thấy ở 088, không coi là lựa chọn độc lập. F65 và F57 là hai khoảng trống HTML chưa có cột trực tiếp ở B3 theo 087. Không thay thành biến điểm cao nhất sau khi nhìn held. Không học từ CompPhish, mẫu lỗi hoặc nguồn xác nhận. Ghi cả trường hợp không cải thiện.
+
+### SC-090
+
+`experiment/ml-static-links-090` → `develop` sau 089. Áp dụng hợp đồng 088–091. Hoãn F31, F41 vì chỉ có 4 và 3 nhóm hoạt động trên pilot 087. F50–52 trộn tài nguyên và liên kết, F60 có thể chỉ khác CDN. Ưu tiên kiểm từng F57, F58, F59, F61 trên cùng 25 fold. F59 và F61 có chênh lệch lớn giữa hai đợt, phải báo chênh kết quả ở đợt sớm và muộn, sau bỏ nhóm lớn nhất và trên đăng nhập hợp lệ. Báo độ phủ và tỷ trọng nhóm. Không dùng đuôi tệp hoặc mã tĩnh làm bằng chứng hành vi. Không lấy điểm pilot làm bằng chứng giảm thiên lệch nguồn.
+
+089 chỉ có heading của 068 qua sàng lọc W50 nhưng B3 riêng giảm Recall. Giữ đối chứng ban đầu cho từng biến, ghi hiệu quả cả B3 riêng và W50. Không thêm heading vào lượt này.
