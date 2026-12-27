@@ -57,3 +57,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [089 · Thương hiệu theo vùng URL và HTML](../../../reports/kaggle-089.md) · [Bàn giao](../../next_turn/2026-12-27-089-brand-regions.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-089-brand-regions.md).
 
 [090 · Đích tải tệp, rút gọn và dấu hiệu tĩnh](../../../reports/kaggle-090.md) · [Bàn giao](../../next_turn/2026-12-27-090-static-links.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-090-static-links.md).
+
+[091 · Độ bền của từng nhóm tín hiệu](../../../reports/kaggle-091.md) · [Bàn giao](../../next_turn/2026-12-27-091-feature-stability.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-091-feature-stability.md).

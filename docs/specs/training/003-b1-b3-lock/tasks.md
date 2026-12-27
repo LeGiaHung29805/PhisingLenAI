@@ -610,7 +610,8 @@
 - [x] F8801 Đối chứng riêng quan hệ trường nhập, form, đích và đăng nhập hợp lệ.
 - [x] F8901 Đối chứng vùng thương hiệu và khả năng tổng quát hóa ngoài miền quen.
 - [x] F9001 Kiểm độ phủ và thử riêng tín hiệu tải tệp, liên kết, nội dung ẩn.
-- [ ] F9101 Ablation, độ bền theo thời gian, nhóm và nguồn.
+- [x] F9101 Đo từng biến, tổ hợp, kiểm độ bền theo nhóm, ngôn ngữ và thời gian B3.
+- [ ] F9104 Để lại hẳn một nguồn và đo khả năng đoán nguồn theo từng lớp khi có ít nhất hai nguồn phát triển cùng đầu vào và đủ quyền.
 - [ ] F9201 Kiểm điều kiện và xác nhận mới từng tuyến khi đủ căn cứ. Giữ test đóng.
 
 ### Bằng chứng 087 · Bảng đối chiếu CompPhish và B3
@@ -646,5 +647,9 @@ Kaggle 155437182 v1 COMPLETE. 367 kiểm thử đạt. Đã kiểm 375 pin và 2
 
 ### SC-091 · feature-stability
 
-- [ ] F9102 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
-- [ ] F9103 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.
+- [x] F9102 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
+- [x] F9103 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.
+
+### Bằng chứng 091 · Độ bền của từng nhóm tín hiệu
+
+Kaggle 155467369 v1 COMPLETE. 369 kiểm thử đạt. Đã kiểm 600 pin theo nhóm và 45 pin theo thời gian. TP, FP, TN, FN trùng khi tái lập F70, F65, F57. Ghép F70, F65, F57 làm W50 giảm Recall từ 86,27% xuống 85,77%, FPR từ 1,40% xuống 1,39%. Mất ròng 21,6 TP mỗi seed. Không tổ hợp nào qua sàng lọc. [Báo cáo](../../../../reports/kaggle-091.md) · [Bàn giao](../../../next_turn/2026-12-27-091-feature-stability.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-091-feature-stability.md). 092 rà điều kiện từng tuyến và giữ xác nhận đóng khi thiếu nguồn. Chưa đo xuyên nguồn vì chỉ một nguồn phát triển có đủ HTML và quyền. Không đưa cột mới vào mô hình đang giữ.

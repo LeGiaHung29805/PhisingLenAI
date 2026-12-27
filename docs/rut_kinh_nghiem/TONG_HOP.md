@@ -1,4 +1,4 @@
-# Sổ rủi ro ML sau 090
+# Sổ rủi ro ML sau 091
 
 Đọc cùng [kiểm kê từng lượt](../../reports/kaggle-082/history.csv), [bàn giao](../next_turn/README.md) và [báo cáo 082](../../reports/kaggle-082.md). Mỗi khi thay đổi bằng chứng, cập nhật trạng thái và lượt kiểm tiếp.
 
@@ -25,3 +25,4 @@
 | [088](2026-12-27-088-form-destination.md) | Tín hiệu hostname rộng hơn cờ form nhạy cảm. Lợi ích F70 giảm từ 4 TP còn 1 khi không tính nhóm lớn nhất, tăng 5,2 TP ở đợt sớm và giảm 1,2 ở đợt muộn. Khoảng bootstrap chênh Recall đi qua 0. Không thể khẳng định hiệu quả bền. | 089 kiểm riêng vùng thương hiệu trên cùng nhóm, không ghép các cờ form vào mô hình gốc. |
 | [089](2026-12-27-089-brand-regions.md) | Dấu hiệu thương hiệu khác trong title hoặc H1 tăng TP W50 ở 4/5 seed, trong khi B3 riêng giảm Recall còn 79,22%. Khoảng 95% chênh Recall W50 từ −0,047 đến +0,343 điểm phần trăm. Hiệu quả khác theo tuyến, chưa chứng minh lợi ích độc lập. | 090 kiểm đích và nội dung tĩnh. Giữ nguyên tám tổ hợp 091 đã đăng ký ở aca54f7, không thay bằng cột đứng đầu. |
 | [090](2026-12-27-090-static-links.md) | Đuôi tệp trong HTML xuất hiện trên 259 trang thuộc 253 nhóm. W50 thêm 6,4 TP đợt sớm và chỉ 0,8 đợt muộn. Khi bỏ nhóm lớn nhất khỏi thống kê vẫn tăng 6,6 TP. Không dùng cờ JavaScript đơn lẻ vì giảm TP ở cả hai đợt. | 091 giữ tám tổ hợp đã đăng ký trước, bổ sung đối chứng thời gian B3 riêng cho heading từ 089. |
+| [091](2026-12-27-091-feature-stability.md) | Cùng 3.704 trang muộn gồm 1.365 phishing và 2.339 hợp lệ, B3 gốc chia theo nhóm đạt 69,57% / 1,23%. Chỉ học giai đoạn trước đạt 61,52% / 1,18%, giảm 8,04 điểm Recall. Cũng thay đổi cỡ mẫu, nhóm và ngưỡng nên không quy toàn bộ cho thời gian. Heading ở phép kiểm B3 thời gian đạt 56,76% / 1,03%. | 092 rà điều kiện từng tuyến và giữ xác nhận đóng khi thiếu nguồn. Chưa đo xuyên nguồn vì chỉ một nguồn phát triển có đủ HTML và quyền. Không đưa cột mới vào mô hình đang giữ. |

@@ -1,0 +1,13 @@
+arm,field,active,groups,max_group
+hostname,F70,890,791,17
+social,F65,1180,1003,48
+download,F57,259,253,3
+without_form,F65,1180,1003,48
+without_form,F57,259,253,3
+without_social,F70,890,791,17
+without_social,F57,259,253,3
+without_download,F70,890,791,17
+without_download,F65,1180,1003,48
+all_three,F70,890,791,17
+all_three,F65,1180,1003,48
+all_three,F57,259,253,3
