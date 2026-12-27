@@ -643,3 +643,8 @@ Kaggle 155435170 v1 COMPLETE. 366 kiểm thử đạt. Kiểm 525 pin và 31.500
 ### Bằng chứng 090 · Đích tải tệp, rút gọn và dấu hiệu tĩnh
 
 Kaggle 155437182 v1 COMPLETE. 367 kiểm thử đạt. Đã kiểm 375 pin và 22.500 vòng CatBoost. F57 đạt Recall 86,44% và FPR 1,49% ở W50. Tăng 7,2 TP đi kèm thêm 5,6 FP mỗi seed, trong đó thêm 1,8 FP ở trang đăng nhập. Không biến nào qua sàng lọc. [Báo cáo](../../../../reports/kaggle-090.md) · [Bàn giao](../../../next_turn/2026-12-27-090-static-links.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-090-static-links.md). 091 giữ tám tổ hợp đã đăng ký trước, bổ sung đối chứng thời gian B3 riêng cho heading từ 089.
+
+### SC-091 · feature-stability
+
+- [ ] F9102 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
+- [ ] F9103 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.

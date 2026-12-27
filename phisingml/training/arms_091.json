@@ -1,0 +1,39 @@
+{
+  "run": "091",
+  "slug": "feature-stability",
+  "spec": "SC-091",
+  "arms": {
+    "base": [],
+    "hostname": [
+      "F70"
+    ],
+    "social": [
+      "F65"
+    ],
+    "download": [
+      "F57"
+    ],
+    "without_form": [
+      "F65",
+      "F57"
+    ],
+    "without_social": [
+      "F70",
+      "F57"
+    ],
+    "without_download": [
+      "F70",
+      "F65"
+    ],
+    "all_three": [
+      "F70",
+      "F65",
+      "F57"
+    ]
+  },
+  "forward_extra": {
+    "heading": [
+      "heading"
+    ]
+  }
+}

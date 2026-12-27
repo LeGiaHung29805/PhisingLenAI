@@ -130,11 +130,46 @@ def aggregate(root):
     return csv_bytes(uniform),csv_bytes(slices)
 
 
+def forward_check(root, cfg):
+    sub = root/"forward"
+    check_folds(sub)
+    count = cfg["forward_fits"]
+    arms = cfg["recipe"] | read(Path(__file__).with_name("arms_091.json"))["forward_extra"]
+    seals = read(sub/"cuts.json")
+    rows = readcsv(sub,"folds")
+    history = readcsv(sub,"history")
+    trace = [json.loads(r) for r in (sub/"pins.jsonl").read_bytes().splitlines()]
+    require({v["pin"] for v in trace} == set(seals) == {r["cut_sha256"] for r in rows}, "time pins")
+    require(len(seals)==count==len(history)==len(trace)==5*len(arms),"time scope")
+    require(len(readcsv(sub,"loss"))==180*count and len(rows)==2*count,"time fits")
+    for s in seals.values():
+        require(s["split"]["grouping"]=="bridge-time-20250601" and s["cut"]["route"]=="B3","time split")
+    require(all(int(x["fp"])*1000<15*int(x["negative"]) for x in rows if x["part"]=="tune"),"time budget")
+    for seed in cfg["seeds"]:
+        split_ids = {r["split_sha256"] for r in rows if r["seed"]==str(seed)}
+        require(len(split_ids)==1,"time roles")
+    summary = []
+    for key in arms:
+        choices = [r for r in rows if r["arm"]==key and r["part"]=="held"]
+        require(len(choices)==5 and len({r["seed"] for r in choices})==5,"time coverage")
+        summary.append(dict(arm=key,**{k:mean(float(x[k]) for x in choices)
+                       for k in ("n","positive","negative","tp","fp","tn","fn","recall","fpr","ap","auc")},
+                       violations=sum(50*int(x["fp"])>=int(x["negative"]) for x in choices)))
+    return csv_bytes(summary)
+
+
 def check(run, write=False):
     root = Path("reports/kaggle-"+run)
     cfg = read(root/"config.json")
     require(cfg["run"]==run,"wrong run")
     summary, slices = aggregate(root)
+    if run=="091":
+        future = forward_check(root,cfg)
+        if write:
+            (root/"time.csv").write_bytes(future)
+        else:
+            require((root/"time.csv").read_bytes()==future,"chronology")
+            require(validate_files(root/"forward")==6,"forward files")
     if write:
         (root/"summary.csv").write_bytes(summary)
         (root/"slices.csv").write_bytes(slices)

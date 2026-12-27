@@ -646,3 +646,13 @@ Sau 088, trước khi đọc kết quả 089 hoặc chạy 090, cố định ba 
 `experiment/ml-static-links-090` → `develop` sau 089. Áp dụng hợp đồng 088–091. Hoãn F31, F41 vì chỉ có 4 và 3 nhóm hoạt động trên pilot 087. F50–52 trộn tài nguyên và liên kết, F60 có thể chỉ khác CDN. Ưu tiên kiểm từng F57, F58, F59, F61 trên cùng 25 fold. F59 và F61 có chênh lệch lớn giữa hai đợt, phải báo chênh kết quả ở đợt sớm và muộn, sau bỏ nhóm lớn nhất và trên đăng nhập hợp lệ. Báo độ phủ và tỷ trọng nhóm. Không dùng đuôi tệp hoặc mã tĩnh làm bằng chứng hành vi. Không lấy điểm pilot làm bằng chứng giảm thiên lệch nguồn.
 
 089 chỉ có heading của 068 qua sàng lọc W50 nhưng B3 riêng giảm Recall. Giữ đối chứng ban đầu cho từng biến, ghi hiệu quả cả B3 riêng và W50. Không thêm heading vào lượt này.
+
+### SC-091
+
+`experiment/ml-feature-stability-091` → `develop` sau 090. Giữ nguyên hợp đồng 088–091. Tách kiểm chứng khỏi sàng lọc. Dùng đối chứng 62 cột và bộ nhỏ khởi tạo theo giả thuyết từ 087. Chạy từng biến, ghép, bỏ từng cột và đối chiếu theo nhóm, ngôn ngữ, thời gian, không thêm các biến vì chúng đứng đầu bảng điểm. Kiểm bất đồng với 083 và độ nhạy khi loại nhóm lớn nhất khỏi thống kê. Không diễn giải việc bỏ nhóm khi đo là huấn luyện lại bỏ nhóm.
+
+Kiểm thời gian riêng cho B3. Trên pilot đủ HTML dùng cờ từ 01/06/2025 theo 066. Loại toàn bộ nhóm liên thông có hàng muộn khỏi learn, cal và tune, kể cả liên kết qua trang thiếu HTML. Chỉ chấm các hàng muộn đủ HTML. Chia nhóm sớm còn lại bằng GroupKFold 8 xáo theo từng seed 47/147/247/347/447, phần thứ nhất cal, thứ hai tune, sáu phần còn lại learn. Không đổi CatBoost hay Platt. Ngân sách tune <1,5%. check_split, bind_cut và verify_cut riêng trước held, không dùng phép chia cũ. Không gọi đây là xác nhận mới. Không có chứng cứ ngày cho toàn bộ pool URL nên không tuyên bố đã kiểm B1/W50 theo chiều thời gian. Chỉ một nguồn đủ điều kiện, bài đo nhận diện nguồn và để lại một nguồn chưa chạy. Chưa nghiệm thu.
+
+So sánh đầy đủ tám tổ hợp của F70, F65, F57 đã ghi tại 089. Ba biến đại diện ba cơ chế, không thêm người thắng nếu cột khác xếp đầu. Giữ toàn bộ tổ hợp kể cả khi có kết quả âm. Chạy riêng tám cấu hình thời gian. Tổng 200 fit B3 theo nhóm, 40 fit B3 theo thời gian.
+
+Bổ sung riêng ở kiểm thời gian heading do qua sàng lọc W50 089–090. Đây là phân tích thứ cấp sau khi xem pilot. Không nhập vào tám tổ hợp chính hoặc coi như xác nhận độc lập. Tổng số fit thời gian kể cả bổ sung là 45.

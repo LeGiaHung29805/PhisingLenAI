@@ -68,6 +68,15 @@ def build(out, commit, run="088"):
             RAW_CACHE[memo_key] = margins(root, text[ix], a[ix])
         return RAW_CACHE[memo_key].copy()""")
         code += "\nRAW_CACHE = {}\n"
+    if run=="091":
+        chronological = recipe["forward_extra"]
+        assert not set(chronological).intersection(recipe["arms"])
+        code += "\nFORWARD_ONLY = "+repr(chronological)+"\n"
+        temporal = Path(__file__).with_name("forward_091.py").read_text(encoding="utf-8")
+        code += "\n"+temporal+"\n"
+        code = code.replace("    root_path.unlink()", "    timeline91(y,g,full,ids,x,features)\n    root_path.unlink()")
+        code = code.replace("cfg.update(seconds=time.monotonic()-start, pins=",
+                            "cfg.update(forward_fits=5*(len(ARMS)+len(FORWARD_ONLY)), seconds=time.monotonic()-start, pins=")
     code += "\nwith threadpool_limits(limits=2):\n    run83()\n"
     compile(code,"train.py","exec")
     assert all(n.name != "run_arms88" or len(n.args.args)==15 for n in ast.parse(code).body if isinstance(n,ast.FunctionDef))

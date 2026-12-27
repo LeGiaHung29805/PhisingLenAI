@@ -403,3 +403,7 @@ Phân biệt cờ thương hiệu khác trong từ điển và trường hợp t
 ### SC-090 · Đích tải tệp và dấu hiệu HTML tĩnh
 
 Đối chiếu từng biến về đích có đuôi tệp rủi ro F57, dịch vụ rút gọn trong HTML F58, phần tử ẩn F59 và mẫu chuỗi JavaScript F61. Chỉ đọc bảng số 087, không truy cập trang thật, theo liên kết, tải tệp hoặc chạy mã từ website. Giữ toàn bộ khóa 083, 022, B3, ngưỡng đã lưu và test đóng. Không học từ CompPhish.
+
+### SC-091 · Bỏ từng tín hiệu và kiểm theo thời gian
+
+Kiểm lại từng cột, tổ hợp và ảnh hưởng của việc bỏ riêng. Đo FPR, Recall trên nhóm miền và template chưa gặp, theo ngôn ngữ và các đợt thu. Kiểm riêng B3 với hàng tương lai và cả nhóm liên quan được cách ly từ trước fit. Chỉ làm xuyên nguồn khi có từ hai nguồn được phép cho phát triển. Không đưa tập xác nhận vào vòng chọn mô hình, giữ ROOT 083, 022, B3 và test đóng.
