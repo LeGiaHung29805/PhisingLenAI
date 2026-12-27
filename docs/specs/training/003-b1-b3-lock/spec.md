@@ -407,3 +407,7 @@ Phân biệt cờ thương hiệu khác trong từ điển và trường hợp t
 ### SC-091 · Bỏ từng tín hiệu và kiểm theo thời gian
 
 Kiểm lại từng cột, tổ hợp và ảnh hưởng của việc bỏ riêng. Đo FPR, Recall trên nhóm miền và template chưa gặp, theo ngôn ngữ và các đợt thu. Kiểm riêng B3 với hàng tương lai và cả nhóm liên quan được cách ly từ trước fit. Chỉ làm xuyên nguồn khi có từ hai nguồn được phép cho phát triển. Không đưa tập xác nhận vào vòng chọn mô hình, giữ ROOT 083, 022, B3 và test đóng.
+
+### SC-092 · Xét G2 từng tuyến
+
+Phân biệt kết quả pilot, kiểm tổng quát theo thời gian và xác nhận mới. Kiểm đầy đủ 088–091, FPR theo fold, giới hạn nguồn và điều kiện đóng băng. Chỉ mở một lần xác nhận khi có ứng viên cố định, bằng chứng hai lớp, giao thức gốc, bộ trích nhất quán, quyền dùng và phạm vi được duyệt, manifest, loại giao nhóm và nguồn chưa dùng lựa chọn. Không dùng CompPhish, validation đã dùng, test hay nguồn chưa đủ điều kiện. Xét riêng B1 quốc tế, B1 Việt Nam, B3 và W50. Nếu thiếu bất cứ điều kiện nào, ghi rõ trạng thái chặn thay vì ước lượng metric.

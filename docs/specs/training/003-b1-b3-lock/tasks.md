@@ -653,3 +653,8 @@ Kaggle 155437182 v1 COMPLETE. 367 kiểm thử đạt. Đã kiểm 375 pin và 2
 ### Bằng chứng 091 · Độ bền của từng nhóm tín hiệu
 
 Kaggle 155467369 v1 COMPLETE. 369 kiểm thử đạt. Đã kiểm 600 pin theo nhóm và 45 pin theo thời gian. TP, FP, TN, FN trùng khi tái lập F70, F65, F57. Ghép F70, F65, F57 làm W50 giảm Recall từ 86,27% xuống 85,77%, FPR từ 1,40% xuống 1,39%. Mất ròng 21,6 TP mỗi seed. Không tổ hợp nào qua sàng lọc. [Báo cáo](../../../../reports/kaggle-091.md) · [Bàn giao](../../../next_turn/2026-12-27-091-feature-stability.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-091-feature-stability.md). 092 rà điều kiện từng tuyến và giữ xác nhận đóng khi thiếu nguồn. Chưa đo xuyên nguồn vì chỉ một nguồn phát triển có đủ HTML và quyền. Không đưa cột mới vào mô hình đang giữ.
+
+### SC-092 · Điều kiện xác nhận
+
+- [ ] F9202 Lập bảng nguồn, xác nhận bằng chứng chia nhóm và các chỉ số thăm dò.
+- [ ] F9203 Ghi giới hạn và quyết định từng tuyến, không dùng nguồn không đủ điều kiện.

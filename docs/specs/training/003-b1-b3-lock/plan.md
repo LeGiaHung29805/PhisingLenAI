@@ -656,3 +656,7 @@ Kiểm thời gian riêng cho B3. Trên pilot đủ HTML dùng cờ từ 01/06/2
 So sánh đầy đủ tám tổ hợp của F70, F65, F57 đã ghi tại 089. Ba biến đại diện ba cơ chế, không thêm người thắng nếu cột khác xếp đầu. Giữ toàn bộ tổ hợp kể cả khi có kết quả âm. Chạy riêng tám cấu hình thời gian. Tổng 200 fit B3 theo nhóm, 40 fit B3 theo thời gian.
 
 Bổ sung riêng ở kiểm thời gian heading do qua sàng lọc W50 089–090. Đây là phân tích thứ cấp sau khi xem pilot. Không nhập vào tám tổ hợp chính hoặc coi như xác nhận độc lập. Tổng số fit thời gian kể cả bổ sung là 45.
+
+### SC-092
+
+`experiment/ml-readiness-092` → `develop` sau 091. Đọc nhật ký và tái kiểm 082–091. Đối chiếu T019 và danh mục đã rà 075 với metadata mới, không mở hàng xác nhận. Tách quyền dùng dữ liệu gốc khỏi giấy phép mã. Không gửi đơn hoặc chia sẻ dữ liệu cho bên thứ ba. Nếu thiếu dữ liệu mới, chỉ lập ma trận đủ điều kiện, so TP, FP, ngôn ngữ và báo giới hạn. Không fit, chỉnh ngưỡng, nhập trang thật, bật PhoBERT hoặc chọn ứng viên theo nguồn độc lập. Tiêu chí tích hợp và ngưỡng ở kế hoạch 087–092 giữ nguyên.

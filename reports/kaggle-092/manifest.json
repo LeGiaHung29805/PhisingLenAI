@@ -1,0 +1,25 @@
+{
+  "scope": "development review only",
+  "fits": 0,
+  "test": false,
+  "confirmation": false,
+  "lnu": {
+    "url": "https://lnu-phish.github.io/",
+    "page_sha256": "220a764cac53e364cdd8075f2b82dcf5522c5ca1ee70b52a1ef080bbfcb9bfe3",
+    "published_no_screenshots": "cade413ff41a1d7b5ca528336e3b9e8a579540219cccd5963d001f67ce6b18a1",
+    "archive_verified": false
+  },
+  "previous": "8f0d0109d3de939563d0d992786b9741c5cafbfe4e70fc716962569f765156fe",
+  "audits": {
+    "82": "8fb760eec593bc7b9af6053f18e1089a77de65defc527c53514a50e1989f7565",
+    "83": "1eae0ffb16c9cabab23d5afe305c87e3859ddad55980f0469a5b8fc259d0c149",
+    "84": "9a76fce92204dbf1e86d4417fa37817a62f34788906191c676b4e9e9ba1c01a1",
+    "85": "bbf386a6052f2921d4e62438826cc9391aaa425555c11f82074ac2dc139aa8c4",
+    "86": "32983031b6ad9b4704a90fd46110b6b4198ddeba3e7f8c070585ffaceee9cc39",
+    "87": "ac41d692b7237d3c27a20da9734c9a00a3624c91a3da8c792fe0f05470b8b5c1",
+    "88": "2d48127eac90cd027cea94181fd85d22e1f640dd83335de885865a35766297d6",
+    "89": "a8b3bd0b8d75ae0196ce8666036314643ccb63b09c7e98936992a2208c7f8ae1",
+    "90": "cee1b2ff4f574368fb15d84f05542d0896e14fb761679c80a5b307650938c4be",
+    "91": "6708caf1a9c3f44835a4be5f34269588ac6f937c2a7a65d8f1fa0dde41f96ad4"
+  }
+}

@@ -1,0 +1,8 @@
+source,scope,labels,raw_url,raw_html,raw_rights,capture,disjoint,eligible,reason,evidence
+LNU-Phish,international,two,reported,reported,unverified,unverified,no_proof,0,Published no-screenshot digest only. Footer terms do not establish sharing rights for the archive.,https://lnu-phish.github.io/
+Phish360,international,two,reported,reported,unverified,range_only,no_proof,0,Authors report 2020-2023 and legitimate logins. Verify actual capture keys and usage terms first.,https://web.cs.hacettepe.edu.tr/~selman/phish360-dataset/
+PhiShark2026,international,two,reported,reported,restricted,unverified,no_proof,0,Academic approval and signed agreement required.,https://phishark2026dataset.com/
+Zenodo4922598,international,two,unverified,unverified,unverified,unverified,no_proof,0,No verified mapping between URLs and snapshots.,https://zenodo.org/records/4922598
+PhishVN,VN,two,collection_artifact,restricted,restricted,unverified,overlap,0,Training source with collection artifacts and restricted raw snapshots.,https://data.mendeley.com/datasets/b97hxbxtpd/5
+ContentStudy,VN,two,unverified,absent,restricted,unverified,no_proof,0,No raw HTML and research access restricted.,https://zenodo.org/records/24149594
+CompPhish,international,two,not_opened,not_opened,out_of_scope,not_opened,prior_diagnostic,0,Previously used for diagnostics. Do not reuse.,https://data.mendeley.com/datasets/fmbs4kp9wz/5
