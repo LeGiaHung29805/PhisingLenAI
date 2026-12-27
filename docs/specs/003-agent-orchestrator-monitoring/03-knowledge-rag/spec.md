@@ -1,5 +1,7 @@
 # 03 · RAG và vòng đời tri thức
 
+[Bằng chứng bổ sung sau khóa · 16 bài, 35 vị trí, 24 bước](scope5/evidence.md)
+
 **VN-SCOPE-5 · HOLD** · Hybrid tìm được mã trong top 5 ở 57/60 câu mở. Sau điều kiện nghiệp vụ và vị ngữ còn 51/60, không còn thẻ trên 180 câu ngoài miền. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
 
 **Thử API Gemini · HOLD** · Ở ngưỡng 0,55 có 23/24 câu đúng trong top 5 và 12/12 câu ngoài kho vẫn nhận ứng viên. Không dùng điểm vector làm bằng chứng đã chuyển tiền hay đã cấp quyền. [Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../../eval/agents/gemini_pilot/evidence.json)

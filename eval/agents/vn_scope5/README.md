@@ -99,6 +99,8 @@ Một câu mở mỗi gốc. 60 dương, 180 thuộc chín miền còn lại. Tr
 - Gemini Embedding 2 đã xử lý 57 văn bản mô phỏng trong một batch riêng. Khi đánh giá, 56/60 câu mở dương có cụm khớp một truy vấn đã mã hóa. [Hợp đồng đầu vào](../../../docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/scope5/README.md) giải thích khác biệt giữa ánh xạ vào các truy vấn chuẩn và mã hóa trực tiếp văn bản mới. Trước lọc, Hybrid đưa thẻ ưu tiên vào 176/180 ca ngoài miền. Sau kiểm vị ngữ, 0/180 còn thẻ và 9/60 câu dương không còn thẻ đúng. Trong 1.660 lượt, chỉ 6 lượt thực sự dùng gợi ý hỗ trợ luật yếu. Cả 6 phù hợp với mã đích, mẫu quá nhỏ để đảm bảo an toàn.
 - [Kiểm nguồn](../vn_scope3/rag.md) thực hiện riêng sau dự đoán, một lần cho mỗi mã. VN5 có 1.628/1.858 mã trỏ được đến locator mô phỏng, trong đó 1.578 đúng phạm vi. So với 2.274 mã cần có, tỷ lệ định vị đúng là 1.578/2.274. Trong số 1.858 dự đoán có 152 ứng viên hành động, 1.358 tham chiếu ngữ cảnh, 118 đối chứng và 230 thiếu vị trí. Đối chiếu chặt hơn thì 151/152 ứng viên đúng mã và 143/152 lượt chứa chúng đạt rubric cũ. Chưa có trích dẫn được phép hiển thị. Tra cứu thật trả ABSTAIN.
 
+Bổ sung sau khi mở đề · [Đối chiếu 24 bước với 16 bản HTML](../../../docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/scope5/evidence.md). Các locator này không tham gia bản khóa hoặc điểm ở trên.
+
 ## Rà hành động và thứ tự sửa
 
 | Chỉ số | VN4 | VN5 | Δ điểm % |
