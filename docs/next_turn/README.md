@@ -12,5 +12,6 @@ Trước lượt tiếp theo, đọc bản mới nhất của đúng thí nghi�
 - [20/12/2026 · Kaggle 006](2026-12-20-006-kaggle.md)
 - [20/12/2026 · Kaggle 005](2026-12-20-005-kaggle.md)
 - [20/12/2026 · Train lại B1 và xác nhận recall/FPR](2026-12-20-004-b1-recall-fpr.md)
+- [20/12/2026 · Kiểm tra G2 trên dữ liệu phát triển](2026-12-20-003-g2-development-checks.md)
 - [20/12/2026 · Ablation, tuning và PhishVN](2026-12-20-002-ablation-tuning.md)
 - [20/12/2026 · Benchmark PhreshPhish, B1/B2/B3 và ứng viên CatBoost](2026-12-20-001-phreshphish-baseline.md)
