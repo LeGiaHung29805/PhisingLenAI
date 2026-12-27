@@ -17,11 +17,11 @@ Chuẩn bị repository và hợp đồng trước khi thêm route.
 
 Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
-- [ ] T003 Tạo engine/session và Alembic config tại `src/phisinglenai/persistence/session.py`, `migrations/env.py`; health/ready phân biệt DB và model.
+- [x] T003 Tạo engine/session và Alembic config tại `src/phisinglenai/persistence/session.py`, `migrations/env.py`; health/ready phân biệt DB và model.
 - [x] T004 Chuyển baseline `database/001_schema.sql` thành `migrations/versions/0001_handover.py` và ORM tại `src/phisinglenai/persistence/models.py`; giữ đầy đủ PK/FK/check/index/trigger và JSON DTO.
-- [ ] T005 [P] Xác minh token/state/role/owner trong `src/phisinglenai/api/dependencies.py`; thêm principal CAS và role changes audit; không nhận owner từ body.
-- [ ] T006 [P] Viết error envelope, request cap/quota, redaction và trace allowlist trong `src/phisinglenai/api/middleware.py`, `src/phisinglenai/observability/service.py`.
-- [ ] T007 Claim/replay/lease/tombstone idempotency trong `src/phisinglenai/persistence/idempotency.py`; kiểm key/hash/principal trước replay.
+- [x] T005 [P] Xác minh token/state/role/owner trong `src/phisinglenai/api/dependencies.py`; thêm principal CAS và role changes audit; không nhận owner từ body.
+- [x] T006 [P] Viết error envelope, request cap/quota, redaction và trace allowlist trong `src/phisinglenai/api/middleware.py`, `src/phisinglenai/observability/service.py`.
+- [x] T007 Claim/replay/lease/tombstone idempotency trong `src/phisinglenai/persistence/idempotency.py`; kiểm key/hash/principal trước replay.
 
 ## Phase 3: US1 — Kiểm tra và hiểu cảnh báo (Ưu tiên P1)
 

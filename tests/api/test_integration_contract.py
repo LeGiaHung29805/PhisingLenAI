@@ -67,15 +67,20 @@ def test_openapi_and_access_policy():
 
 
 def test_runtime_exposes_only_the_delivered_probes():
-    # M0 requires health. M2 adds ready. Opening any business route needs an explicit acceptance test.
+    # Opening any business route needs an explicit acceptance test.
     mounted = routes(app)
-    assert ("get", BASE + "/health") in mounted
-    assert mounted <= PROBES
+    assert mounted == PROBES
+    assert app.version == API["info"]["version"]
     assert all(verb in API["paths"][path] for verb, path in mounted)
     response = TestClient(app).get(BASE + "/health")
     assert response.status_code == 200
     schema_for("Status").validate(response.json())
     assert response.json() == {"status": "ok"}
+    assert response.headers["x-trace-id"]
+    unready = TestClient(app).get(BASE + "/ready")
+    assert unready.status_code == 503
+    schema_for("Error").validate(unready.json())
+    assert unready.headers["x-trace-id"] == unready.json()["trace_id"]
     assert "503" in API["paths"][BASE + "/ready"]["get"]["responses"]
     assert "202" in API["paths"][BASE + "/feedback"]["post"]["responses"]
 

@@ -46,7 +46,14 @@ def grant_runtime(connection: psycopg.Connection, role: str) -> None:
         ).fetchone()
         if not eligible:
             raise ValueError("Expected an existing dedicated, unprivileged runtime role")
-        for grant in GRANTS:
+        grants = GRANTS
+        if connection.execute("SELECT to_regclass('app.request_quota')").fetchone()[0]:
+            grants += (
+                "SELECT, INSERT, UPDATE ON app.request_quota",
+                "SELECT ON app.trace_event",
+                "EXECUTE ON FUNCTION app.change_principal(uuid,uuid,int,text,uuid,text,text[])",
+            )
+        for grant in grants:
             connection.execute(
                 sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role))
             )

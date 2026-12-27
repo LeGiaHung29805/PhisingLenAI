@@ -73,9 +73,9 @@ Các file HTML trong repository cần được mở bằng trình duyệt trên 
 | Bản thử Workbench | Có luồng nhập dữ liệu, cảnh báo, hỏi đáp, lời khuyên và quản trị bằng dữ liệu giả |
 | Tài liệu thiết kế v4.1 | Có yêu cầu sản phẩm, kiến trúc, quy trình xử lý và tiêu chí nghiệm thu |
 | Giao diện React | Có trang khởi động, kiểm tra kết nối và mở các tài liệu thiết kế |
-| Phần xử lý FastAPI | Có `GET /api/v1/phishing/health`; các chức năng nghiệp vụ cần triển khai |
+| Phần xử lý FastAPI | Có [health và ready](src/phisinglenai/api/README.md), trace và lỗi đã che. Ready trả 503 khi chưa có adapter model. Chưa mở API nghiệp vụ |
 | Huấn luyện và đánh giá mô hình | Có cấu trúc thư mục và kế hoạch nghiên cứu; chưa có kết quả huấn luyện trong repository |
-| Lưu trữ, đăng nhập và kiểm tra quyền | Cần triển khai trước khi sử dụng với dữ liệu thật |
+| Lưu trữ, đăng nhập và kiểm tra quyền | Có [migration và pool PostgreSQL](src/phisinglenai/persistence/README.md), xác thực access token và kiểm quyền trên server. Chưa nối đăng nhập giao diện |
 
 Luồng sử dụng được thiết kế theo năm bước:
 
@@ -106,7 +106,7 @@ Từ thư mục gốc dự án, mở hai terminal.
 ```powershell
 python scripts/setup_env.py
 uv sync --locked
-uv run --env-file .env uvicorn phisinglenai.api.main:app --reload
+uv run --env-file .env uvicorn phisinglenai.api.main:app --no-access-log --reload
 ```
 
 **Terminal 2 — giao diện**

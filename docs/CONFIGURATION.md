@@ -4,7 +4,7 @@ Chạy `python scripts/setup_env.py` ở gốc repo sau khi clone. Script sao ch
 
 | File | Biến | Thành phần đọc | Mặc định |
 |---|---|---|---|
-| `.env` | `UVICORN_HOST` | Uvicorn qua `uv run --env-file .env uvicorn phisinglenai.api.main:app --reload` | `127.0.0.1` |
+| `.env` | `UVICORN_HOST` | Uvicorn qua `uv run --env-file .env uvicorn phisinglenai.api.main:app --no-access-log --reload` | `127.0.0.1` |
 | `.env` | `UVICORN_PORT` | Port HTTP của backend | `8000` |
 | `.env` | `UVICORN_LOG_LEVEL` | Mức log của Uvicorn | `info` |
 | `frontend/.env` | `API_PROXY_TARGET` | Vite chuyển các request `/api` đến backend khi phát triển | `http://127.0.0.1:8000` |
