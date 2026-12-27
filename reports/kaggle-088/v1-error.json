@@ -1,0 +1,28 @@
+[{"stream_name":"stdout","time":8.363304982,"data":"CONFIG {\"commit\": \"7e4ad1fe345fdff2d7873b9cce54c5134bda3ec2\", \"spec\": \"SC-088\", \"device\": \"CPU\", \"epochs\": null, \"sklearn\": \"1.6.1\", \"catboost\": \"1.2.10\", \"numpy\": \"2.1.3\", \"revision\": \"eca603e0ecd4f698f8d4d226c088659e72681239\", \"split_hash\": \"080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44\", \"seeds\": [47, 147, 247, 347, 447], \"outer\": 5, \"inner\": 8, \"budget_per_mille\": 15, \"root_negative\": 2, \"nonroot_positive\": 3, \"svm\": {\"C\": 4, \"class_weight\": null, \"dual\": true, \"fit_intercept\": true, \"intercept_scaling\": 1, \"loss\": \"squared_hinge\", \"max_iter\": 5000, \"multi_class\": \"ovr\", \"penalty\": \"l2\", \"random_state\": 42, \"tol\": 0.0001, \"verbose\": 0}, \"forest\": {\"bootstrap\": false, \"ccp_alpha\": 0.0, \"class_weight\": null, \"criterion\": \"gini\", \"max_depth\": null, \"max_features\": \"sqrt\", \"max_leaf_nodes\": null, \"max_samples\": null, \"min_impurity_decrease\": 0.0, \"min_samples_leaf\": 2, \"min_samples_split\": 2, \"min_weight_fraction_leaf\": 0.0, \"monotonic_cst\": null, \"n_estimators\": 400, \"n_jobs\": 2, \"oob_score\": false, \"random_state\": 42, \"verbose\": 0, \"warm_start\": true}, \"cat_params\": {\"iterations\": 180, \"depth\": 6, \"learning_rate\": 0.08, \"random_seed\": 42, \"thread_count\": 2, \"allow_writing_files\": false, \"verbose\": false}, \"platt\": {\"C\": 10000, \"max_iter\": 2000, \"random_state\": 42}, \"calibrator\": \"Pipeline(steps=[('featureunion',\\n                 FeatureUnion(transformer_list=[('splinetransformer',\\n                                                 SplineTransformer(degree=2,\\n                                                                   include_bias=False)),\\n                                                ('polynomialfeatures',\\n                                                 PolynomialFeatures(include_bias=False,\\n                                                                    interaction_only=True))])),\\n                ('logisticregression',\\n                 LogisticRegression(C=10, max_iter=2000, random_state=42))])\", \"weights\": [0.5, 0.5], \"tfidf_min_df\": 2, \"sublinear_tf\": true, \"scale\": 0.12, \"clip\": 5}\n"}
+,{"stream_name":"stdout","time":10.155288644,"data":"TRAIN 10889 9169 4297 10787\n"}
+,{"stream_name":"stdout","time":11.316747206,"data":"PATCH 386 missing 0\n"}
+,{"stream_name":"stdout","time":15.760403716,"data":"PATCH 2585 missing 0\n"}
+,{"stream_name":"stdout","time":16.586341106,"data":"25 SPLITS + POOL OK {'pool_sha': '3c6de1624dadf3b8294fe91f9d373d3e42f4b4a16cbba21275aeef06a3c2d954', 'rows': 77243, 'positive': 18900, 'groups': 64643, 'group_overlap': 0, 'feature_overlap': 0, 'train_ids_sha': '3c6de1624dadf3b8294fe91f9d373d3e42f4b4a16cbba21275aeef06a3c2d954'}\n"}
+,{"stream_name":"stdout","time":17.941533553,"data":"FIT ROOT learn 77243 weights 0.7756878891343643 2.3270636674030927\n"}
+,{"stream_name":"stdout","time":39.15384535,"data":"B1 FIT {'svm_iterations': 314, 'trees': 400, 'idf': 425605, 'seconds': 22.567406956000013, 'weight_min': 0.7756878891343643, 'weight_max': 2.3270636674030927}\n"}
+,{"stream_name":"stderr","time":46.38161035,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":46.382416698,"data":"  File \"/kaggle/src/script.py\", line 775, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":46.383648653,"data":"    run83()\n"}
+,{"stream_name":"stderr","time":46.383662973,"data":"    ~~~~~^^\n"}
+,{"stream_name":"stderr","time":46.383668511,"data":"  File \"/kaggle/src/script.py\", line 596, in run83\n"}
+,{"stream_name":"stderr","time":46.38367399,"data":"    run_arms88(cfg,start,y,orig,full,text,a,x,ids,g,splits,root,root_path,out)\n"}
+,{"stream_name":"stderr","time":46.383679306,"data":"    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":46.383705304,"data":"  File \"/kaggle/src/script.py\", line 688, in run_arms88\n"}
+,{"stream_name":"stderr","time":46.38372871,"data":"    features, slices = measures88(full,x,orig)\n"}
+,{"stream_name":"stderr","time":46.38373328,"data":"                       ~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":46.383737057,"data":"  File \"/kaggle/src/script.py\", line 628, in measures88\n"}
+,{"stream_name":"stderr","time":46.383741384,"data":"    assert np.array_equal(frame.group_id, orig) and np.array_equal(np.stack(frame.features[full]), base[full])\n"}
+,{"stream_name":"stderr","time":46.383745721,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":46.383757525,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":49.333795852,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":49.333824549,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":49.599623176,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":49.599650739,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":51.612236003,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":52.573115993,"data":"[NbConvertApp] Writing 668059 bytes to __results__.html\n"}
+]

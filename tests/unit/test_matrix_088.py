@@ -33,6 +33,7 @@ def test_offline_ablation(tmp_path, recipe):
     assert all(not any(k in s for k in ("comp","test","confirm","086")) for s in meta["dataset_sources"])
     raw = (out/"train.py").read_text(encoding="utf-8")
     assert raw.index("seal83(proof, hashes83") < raw.index("verified = verify83") < raw.index("sh = scores83(held")
+    assert raw.index("prepared = measures88(full,x,orig)") < raw.index("joblib.dump(fit_root83(")
     table = symtable.symtable(raw,"train.py","exec")
 
     def refs(scope):
@@ -41,3 +42,12 @@ def test_offline_ablation(tmp_path, recipe):
 
     defined = {s.get_name() for s in table.get_symbols() if s.is_assigned() or s.is_imported() or s.is_namespace()}
     assert not refs(table) - defined - set(dir(builtins))
+
+
+def test_check_packed_ablation_outputs():
+    from phisingml.training.report_088 import check
+    for path in sorted(Path("reports").glob("kaggle-0[89][0-9]/config.json")):
+        if not path.parent.joinpath("sha256.json").exists():
+            continue
+        if path.parent.name in {"kaggle-088","kaggle-089","kaggle-090","kaggle-091"}:
+            check(path.parent.name[-3:])

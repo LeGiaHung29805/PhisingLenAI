@@ -1,0 +1,7 @@
+arm,field,active,groups,max_group
+orphan,sensitive_orphan,321,232,30
+absent,sensitive_action_absent,489,360,38
+empty,sensitive_action_empty,60,50,6
+unknown,sensitive_action_unknown,32,23,6
+external,sensitive_action_external,38,27,4
+hostname,F70,890,791,17

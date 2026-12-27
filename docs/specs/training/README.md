@@ -51,3 +51,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [087–092 · Kiểm toán feature và độ ổn định xuyên nguồn](003-b1-b3-lock/spec.md#lộ-trình-087092--tín-hiệu-có-thể-sử-dụng-xuyên-nguồn) · [Kế hoạch 087](003-b1-b3-lock/plan.md#sc-087) · [Tasks](003-b1-b3-lock/tasks.md#lộ-trình-087092).
 
 [087 · Bảng đối chiếu CompPhish và B3](../../../reports/kaggle-087.md) · [Bàn giao](../../next_turn/2026-12-27-087-feature-audit.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-087-feature-audit.md).
+
+[088 · Quan hệ trường nhập, form và đích nhận](../../../reports/kaggle-088.md) · [Bàn giao](../../next_turn/2026-12-27-088-form-destination.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-088-form-destination.md).

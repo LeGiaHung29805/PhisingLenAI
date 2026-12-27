@@ -1,5 +1,7 @@
 # Tiếp tục huấn luyện
 
+**Sau 088** · [Lượt 088](2026-12-27-088-form-destination.md) · [Báo cáo](../../reports/kaggle-088.md)
+
 **Sau 087** · [Lượt 087](2026-12-27-087-feature-audit.md) · [Báo cáo](../../reports/kaggle-087.md)
 
 **Sau 086** · [Lượt 086](2026-12-27-086-root-misses.md) · [Báo cáo](../../reports/kaggle-086.md)

@@ -1,0 +1,20 @@
+{
+  "kernel": 155431951,
+  "version": 2,
+  "private": true,
+  "slug": "thomastedison/phisinglenai-form-destination-088",
+  "commit": "5547cf93af3c31c8173da0c60d5138fcedb7ee0e",
+  "script_lf": "6ee2941e25c1f84f5f763d49e3b4d2f9a0e7a2de3dd1672eb037a02361f870b8",
+  "pull_windows": "f4d18280a3b320bd6cd02d3b1e8d01a55961113e89147024e198fdc42ce62a5b",
+  "files": {
+    "bootstrap.csv": "2b8ab767656fd10b875d94d381bbbbc2d4241912890a3052628a884e0ea431c3",
+    "changes.csv": "d34183d2e445d49bfabf516fd252845bc20aa1f4d688e77ca9d8d52728db33e5",
+    "config.json": "e6f0c313a4be347db99ad7cef8445a20e8ddcc9a19253930ae192678f8f11a49",
+    "coverage.csv": "445c8b1d75ef124c5d576905c72a5b280d9dc729d4994a56c3bac8285b1c799f",
+    "kaggle-log.json": "71832986f9203024bead54e5301de72c8d7f36facd8b851c7c315137ff0e1b41",
+    "slices.csv": "f60e346eae4b21a4716c6f2ea4a138330016adbde5e27fcd378a386097516efe",
+    "splits.csv": "86cb9f413bd44890538c18b2d30a347b2b99cbb146e68c13177fbd44479bedf5",
+    "summary.csv": "50840caa2613e3465798e3f691cb269ac56f93e6252737364922eabaac0f9ca8",
+    "v1-error.json": "755b8f471ff6ee071a7790ef699eeed323131bc14ddc8944a1b997a6324eb3ed"
+  }
+}
