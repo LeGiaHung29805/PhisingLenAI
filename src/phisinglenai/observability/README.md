@@ -9,10 +9,16 @@
 3. Gọi `finish(status_code, reason_code=...)` trong `finally` qua thread pool sau khi giải phóng giao dịch nghiệp vụ. Gọi lặp không tạo thêm sự kiện cuối. Lệnh đồng bộ này đo thời gian HTTP bằng đồng hồ đơn điệu và ghi các mốc vào `app.trace_event` bằng giao dịch riêng. Dùng `persist=False` cho health để phép thử tiến trình không phụ thuộc PostgreSQL. Khi không cấu hình engine, chỉ có log và chỉ số bộ nhớ.
 4. Mỗi mốc ghi một dòng JSON đã lọc ra stdout. Khi ghi PostgreSQL lỗi, tìm `TRACE_WRITE_FAILED` theo trace và xem `trace_failures`. Lỗi stdout tăng `log_failures`. Nếu tiến trình chết trước `finish`, chuỗi log có thể thiếu terminal. Không suy timeout từ phần thiếu. Tắt access log chứa đường dẫn thô ở ASGI và proxy, không bật SQL echo. Các mốc xác nhận commit P1, kiểm toán đặc quyền và outbox cần đi cùng giao dịch nghiệp vụ riêng của chúng.
 
+## Giám sát M3
+
+Mỗi mục lô có trace riêng với `batch_trace_id` và `item_index` trong sự kiện đầu. Không cộng lượt HTTP của lô vào số mục. Kiểm `snapshot_checked`, `bundle_selected`, `inference_finished`, `evidence_checked` và `route_decided` để xác định bước lỗi.
+
+`assessment_committed` chỉ được ghi trong giao dịch nghiệp vụ. Nếu rollback, seq dành cho nó có thể trống. Đối soát bằng DB vì log stdout không có mốc commit này. Khi mất phản hồi sau commit, một lần thử có thể kết thúc HTTP 503 dù P1 đã được lưu. Phát lại cùng khóa sẽ liên kết về trace gốc.
+
 ## Đọc nội bộ
 
 - `telemetry.lookup(trace_id)` nhận UUID, truy vấn tối đa 100 mốc của cùng môi trường và schema 1, sắp theo attempt và seq. PostgreSQL cấp `ingested_at`. Dữ liệu sai danh sách trường cho phép bị từ chối. Không công bố trực tiếp hàm này qua HTTP. Khi mở API quản trị phải kiểm quyền, ghi audit và phân trang ở lớp gọi. Không có kết nối là lỗi, không phải kết quả rỗng.
-- `telemetry.metrics.snapshot()` trả số liệu tích lũy riêng từng tiến trình. Theo dõi số lượt, tổng ms và histogram cộng dồn theo tên thao tác và nhóm HTTP, tối đa 9 × 5 chuỗi. Mốc `150` tính cả lần đúng 150 ms, `+Inf` bằng tổng lượt. Khi tổng hợp, cộng chênh lệch từng bucket của các worker cùng môi trường trong cửa sổ đo và xử lý reset khi restart. Đây là thời gian đến khi kết thúc xử lý yêu cầu, chưa đo riêng thời gian đến commit P1.
+- `telemetry.metrics.snapshot()` trả số liệu tích lũy riêng từng tiến trình. Theo dõi số lượt, tổng ms và histogram cộng dồn theo tên thao tác và nhóm HTTP, tối đa 11 × 5 chuỗi. Mốc `150` tính cả lần đúng 150 ms, `+Inf` bằng tổng lượt. Khi tổng hợp, cộng chênh lệch từng bucket của các worker cùng môi trường trong cửa sổ đo và xử lý reset khi restart. Đây là thời gian đến khi kết thúc xử lý yêu cầu, chưa đo riêng thời gian đến commit P1.
 - Chưa có collector, dịch vụ cảnh báo, dashboard quản trị hoặc tự động xuất log. Cần kiểm tra phạm vi dữ liệu và lịch lưu giữ trước khi triển khai.
 
 Chạy `uv run --locked pytest tests/unit/test_observability.py`. Đặt `CONTEXT_TEST_DSN` trỏ tới cụm PostgreSQL dùng một lần có quyền tạo database để chạy phép kiểm rollback và đọc lại. Không dùng cơ sở dữ liệu vận hành.

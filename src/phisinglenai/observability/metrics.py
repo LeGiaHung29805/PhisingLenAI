@@ -4,7 +4,7 @@ from threading import Lock
 
 
 OPERATIONS = frozenset({
-    "health", "ready", "analyze", "verify_start", "verify_answer",
+    "health", "ready", "analyze", "analyze_batch", "analyze_item", "verify_start", "verify_answer",
     "read_assessment", "admin_roles", "admin_state", "unknown",
 })
 _BOUNDS_MS = (5, 10, 25, 50, 100, 150, 250, 500, 1000, 1500, 2500, 5000, 10000)

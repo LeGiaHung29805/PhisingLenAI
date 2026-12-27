@@ -31,3 +31,9 @@ Từ gốc repo dùng `uv sync --locked --group ml`. SQLAlchemy 2, psycopg 3, Al
 | `TRACE_RETENTION_DAYS`, `AUDIT_RETENTION_DAYS` | Đề xuất 30 và 90 ngày. Chốt với chủ dữ liệu trước pilot. Biến mẫu không tự xóa dữ liệu |
 
 Nếu đã có `.env` cũ, so với `.env.example` và bổ sung biến thiếu trong môi trường triển khai. Không thay tệp của người khác khi chạy setup. Chỉ dùng tài khoản và khóa giả ở môi trường thử.
+
+## M3 · Phân tích
+
+- `SNAPSHOT_ROOT` là đường dẫn tuyệt đối tới kho nội dung riêng ngoài repo, cùng một kho trên mỗi DB. Không dùng thư mục web. Không cấu hình thì chỉ hỗ trợ đầu vào không cần lưu HTML. Chu kỳ `HTML_RETENTION_DAYS` từ 1 đến 7 ngày, mặc định 7. Tài khoản dọn tệp dùng `SNAPSHOT_CLEANUP_DATABASE_URL` riêng theo [hướng dẫn](../src/phisinglenai/snapshots/README.md).
+- `ASSESSMENT_TIMEOUT_MS` từ 100 đến 30000, mặc định 3000 cho một mục, giới hạn trên theo lease. Xem [phân bổ thời gian](../src/phisinglenai/orchestrator/README.md). Cần thực hiện migration 0004 và cấp lại quyền trước khi chạy.
+- `APP_ENV=test` không tự nạp fixture. M3 chỉ kiểm chứng bằng adapter do test cấp. Chưa có bộ nạp mô hình cho hệ thống phục vụ.

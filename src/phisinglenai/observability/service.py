@@ -7,7 +7,7 @@ from threading import Lock
 from time import monotonic_ns
 from uuid import UUID, uuid4
 
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from .metrics import Metrics, OPERATIONS
 
@@ -21,7 +21,11 @@ _REASONS = {
 }
 _ALTERNATIVES = {409: "REQUEST_IN_PROGRESS", 503: "NOT_READY"}
 _SPAN_ID = re.compile("[0-9a-f]{16}")
+_STAGES = {"snapshot_checked", "bundle_selected", "inference_finished", "evidence_checked", "route_decided"}
+_ITEM_FIELDS = {"operation", "batch_trace_id", "item_index"}
 _REDACTED_FIELDS = {
+    **{name: {"operation"} for name in _STAGES},
+    "assessment_committed": {"operation"},
     "request_received": {"operation"},
     "access_checked": {"operation", "allowed"},
     "idempotency_checked": {"operation", "claim"},
@@ -31,10 +35,10 @@ _VALID_REASONS = {"OK", "ACCESS_DENIED", "INTERNAL_ERROR", *_REASONS.values(),
                   *_ALTERNATIVES.values(), *_CLAIMS}
 _INSERT = text("""
     INSERT INTO app.trace_event (
-        schema_version, env, event_id, trace_id, root_trace_id, attempt_id, seq,
+        schema_version, env, event_id, trace_id, root_trace_id, attempt_id, seq, assessment_id,
         span_id, parent_span_id, stage, status, reason_code, duration_ms, occurred_at, data_redacted
     ) VALUES (
-        1, :env, :event_id, :trace_id, :root_trace_id, :attempt_id, :seq,
+        1, :env, :event_id, :trace_id, :root_trace_id, :attempt_id, :seq, :assessment_id,
         :span_id, :parent_span_id, :stage, :status, :reason_code, :duration_ms, :occurred_at,
         CAST(:data_redacted AS jsonb)
     )
@@ -69,9 +73,20 @@ def _public(row: dict) -> dict:
 def _validate(row: dict) -> None:
     # Recheck the allowlist on read. Legacy writers could use arbitrary JSONB.
     data = row["data_redacted"]
+    if type(data) is not dict:
+        raise ValueError("Invalid trace fields")
+    fields = _REDACTED_FIELDS.get(row["stage"])
+    if row["stage"] == "request_received" and data.get("operation") == "analyze_item":
+        fields = _ITEM_FIELDS
+        batch = data.get("batch_trace_id")
+        index = data.get("item_index")
+        if type(batch) is not str or type(index) is not int or not 0 <= index < 100:
+            raise ValueError("Invalid batch fields")
+        batch_id = UUID(batch)
+        if not batch_id.int or str(batch_id) != batch:
+            raise ValueError("Invalid batch UUID")
     if (
-        type(data) is not dict
-        or data.keys() != _REDACTED_FIELDS.get(row["stage"])
+        data.keys() != fields
         or type(data["operation"]) is not str or data["operation"] not in OPERATIONS
         or ("allowed" in data and type(data["allowed"]) is not bool)
         or ("claim" in data and (type(data["claim"]) is not str or data["claim"] not in _CLAIMS))
@@ -98,6 +113,11 @@ class Telemetry:
     def start(self, operation: str) -> "RequestTrace":
         return RequestTrace(self, operation)
 
+    def start_item(self, batch_trace_id: UUID, index: int) -> "RequestTrace":
+        if not isinstance(batch_trace_id, UUID) or not batch_trace_id.int:
+            raise ValueError("Expected batch UUID")
+        return RequestTrace(self, "analyze_item", batch_trace_id=batch_trace_id, item_index=index)
+
     def _log(self, fields: dict) -> None:
         # Emit one JSON line even when called inside an exception handler. Never
         # stringify the exception, HTTP object, SQL, headers, raw URL or payload.
@@ -119,7 +139,7 @@ class Telemetry:
                 connection.exec_driver_sql("SET LOCAL lock_timeout = '100ms'")
                 connection.exec_driver_sql("SET LOCAL statement_timeout = '500ms'")
                 connection.execute(_INSERT, [
-                    {**event, "data_redacted": json.dumps(event["data_redacted"])}
+                    {**event, "assessment_id": None, "data_redacted": json.dumps(event["data_redacted"])}
                     for event in events
                 ])
         except Exception:
@@ -146,7 +166,8 @@ class Telemetry:
 class RequestTrace:
     """Lifecycle of one HTTP attempt. No generic kwargs, tags or arbitrary messages."""
 
-    def __init__(self, telemetry: Telemetry, operation: str) -> None:
+    def __init__(self, telemetry: Telemetry, operation: str, *, batch_trace_id: UUID | None = None,
+                 item_index: int | None = None) -> None:
         self._telemetry = telemetry
         self._operation = operation if type(operation) is str and operation in OPERATIONS else "unknown"
         self._start = monotonic_ns()
@@ -157,25 +178,54 @@ class RequestTrace:
         self._lock = Lock()
         self._finished = False
         self._events: list[dict] = []
-        self._event("request_received", "STARTED", "OK", {})
+        self._seq = 0
+        fields = {} if batch_trace_id is None else {
+            "batch_trace_id": str(batch_trace_id), "item_index": item_index,
+        }
+        self._event("request_received", "STARTED", "OK", fields)
 
-    def _event(self, stage: str, status: str, reason: str, fields: dict,
-               duration_ms: int | None = None) -> None:
+    def _new_event(self, stage: str, status: str, reason: str, fields: dict,
+                   duration_ms: int | None = None) -> dict:
         if self._finished:
             raise RuntimeError("Trace already finished")
+        self._seq += 1
         child = stage not in {"request_received", "request_finished"}
         event = {
             "schema_version": 1, "env": self._telemetry.env, "occurred_at": datetime.now(UTC),
             "event_id": uuid4(), "trace_id": self.trace_id, "root_trace_id": self.root_trace_id,
-            "attempt_id": self.attempt_id, "seq": len(self._events) + 1,
+            "attempt_id": self.attempt_id, "seq": self._seq,
             "span_id": uuid4().hex[:16] if child else self._span,
             "parent_span_id": self._span if child else None,
             "stage": stage, "status": status, "reason_code": reason, "duration_ms": duration_ms,
             "data_redacted": {"operation": self._operation, **fields},
         }
         _validate(event)
+        return event
+
+    def _event(self, stage: str, status: str, reason: str, fields: dict,
+               duration_ms: int | None = None) -> None:
+        event = self._new_event(stage, status, reason, fields, duration_ms)
         self._events.append(event)
         self._telemetry._log(event)
+
+    def stage(self, name: str, status_code: int = 200) -> None:
+        if (type(name) is not str or name not in _STAGES or type(status_code) is not int
+                or not 100 <= status_code <= 599):
+            raise ValueError("Invalid assessment stage")
+        with self._lock:
+            status = "ERROR" if status_code >= 500 else "DENIED" if status_code >= 400 else "OK"
+            self._event(name, status, _reason(status_code, None), {})
+
+    def committed(self, conn: Connection, assessment_id: UUID) -> None:
+        """Write only in the assessment transaction. A rollback leaves a seq gap, never a log."""
+        if not isinstance(assessment_id, UUID) or not assessment_id.int:
+            raise ValueError("Expected assessment UUID")
+        with self._lock:
+            event = self._new_event("assessment_committed", "OK", "OK", {})
+            conn.execute(_INSERT, {
+                **event, "root_trace_id": self.trace_id, "assessment_id": assessment_id,
+                "data_redacted": json.dumps(event["data_redacted"]),
+            })
 
     def link_root(self, root_trace_id: UUID) -> None:
         """Link only after the caller has checked resource ownership."""

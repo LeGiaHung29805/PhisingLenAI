@@ -28,13 +28,16 @@ class Failure(Exception):
         if status == 503 and not_ready:
             self.code, self.message = "NOT_READY", "Chưa sẵn sàng phân tích."
 
-    def response(self, trace_id):
-        headers = {"WWW-Authenticate": "Bearer"} if self.status == 401 else {}
-        if self.retry_after:
-            headers["Retry-After"] = str(self.retry_after)
-        return JSONResponse({
+    def payload(self, trace_id):
+        return {
             "code": self.code,
             "message_vi": self.message,
             "trace_id": str(trace_id),
             "retryable": self.status in (429, 503) or self.code == "REQUEST_IN_PROGRESS",
-        }, status_code=self.status, headers=headers)
+        }
+
+    def response(self, trace_id):
+        headers = {"WWW-Authenticate": "Bearer"} if self.status == 401 else {}
+        if self.retry_after:
+            headers["Retry-After"] = str(self.retry_after)
+        return JSONResponse(self.payload(trace_id), status_code=self.status, headers=headers)

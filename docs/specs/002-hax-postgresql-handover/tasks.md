@@ -27,12 +27,14 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 Độc lập: URL_ONLY/HTML/fallback/503/cùng khóa; có P1 và căn cứ trước hội thoại.
 
-- [ ] T008 [US1] Chuẩn hóa IDN/PSL và parse HTML không network trong `src/phisinglenai/snapshots/normalizer.py`, `src/phisinglenai/snapshots/parser.py`; hash/coverage/private object TTL.
+- [x] T008 [US1] Chuẩn hóa IDN/PSL và parse HTML không network trong `src/phisinglenai/snapshots/normalizer.py`, `src/phisinglenai/snapshots/parser.py`; hash/coverage/private object TTL.
 - [ ] T009 [P] [US1] Khóa từ điển 28/24/10 theo Explorer tại `src/phisinglenai/features/schema.py`, dùng extractor chung `src/phisinglenai/features/extractor.py` cho train/serve; missing có mask.
 - [ ] T010 [US1] Nạp bundle APPROVED/hash/schema/calibration tại `src/phisinglenai/inference/registry.py`; B3→B1 theo deadline; B0 không xác suất.
-- [ ] T011 [US1] Commit P1/versions/evidence/nhãn đúng một lần trong `src/phisinglenai/assessment/service.py`, `src/phisinglenai/orchestrator/service.py`; Gate2 từ điểm chưa làm tròn.
+- [x] T011 [US1] Commit P1/versions/evidence/nhãn đúng một lần trong `src/phisinglenai/assessment/service.py`, `src/phisinglenai/orchestrator/service.py`; Gate2 từ điểm chưa làm tròn.
 - [ ] T012 [US1] Liên kết locator/E-ID/SHAP base/output/top5/remainder trong `src/phisinglenai/evidence/service.py`; ABSTAIN không fake score.
-- [ ] T013 [US1] Expose analyze/batch/get assessment trong `src/phisinglenai/api/routes/assessments.py` theo OpenAPI; từng lỗi/owner/idempotency đúng contract.
+- [x] T013 [US1] Expose analyze/batch/get assessment trong `src/phisinglenai/api/routes/assessments.py` theo OpenAPI; từng lỗi/owner/idempotency đúng contract.
+[Bằng chứng M3](../../../src/phisinglenai/orchestrator/README.md) · [Test phân tích HTTP và PostgreSQL](../../../tests/integration/test_orchestrator.py). T009 dùng lại extractor đã khóa với mặt nạ thiếu, T010 kiểm phiên bản và fallback bằng adapter cách ly. M5 còn kiểm parity và nạp artifact thật. T012 đã kiểm locator và E-ID, M6 còn kiểm SHAP và sai số cộng tính.
+
 - [ ] T014 [US1] Tạo input/result/evidence loading/empty/error/disabled UI trong `frontend/src/features/assessment/AssessmentPage.tsx`, client `frontend/src/services/assessment.ts`.
 
 ## Phase 4: US2 — Xác minh và dữ liệu riêng (Ưu tiên P1)
