@@ -8,3 +8,5 @@
 /src/phisinglenai/features/*.py text eol=lf
 /src/phisinglenai/features/schema.json text eol=lf
 /reports/freeze010.json text eol=lf
+/phisingml/datasets/snapshot_086.py text eol=lf
+/phisingml/datasets/prepare_086.py text eol=lf
