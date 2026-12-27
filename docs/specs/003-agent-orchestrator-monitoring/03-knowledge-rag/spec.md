@@ -1,5 +1,7 @@
 # 03 · RAG và vòng đời tri thức
 
+**VN-SCOPE-5.1 · HOLD** · Thêm 96 cụm gợi ý, 12 câu hỏi và 12 câu xác nhận khi xem trước. Bổ sung 5 bản chụp, 19 đoạn cùng 12 câu hỏi dành riêng cho người duyệt sau khóa. Chưa cấp quyền phát hành. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md)
+
 [Bằng chứng bổ sung sau khóa · 16 bài, 35 vị trí, 24 bước](scope5/evidence.md)
 
 **VN-SCOPE-5 · HOLD** · Hybrid tìm được mã trong top 5 ở 57/60 câu mở. Sau điều kiện nghiệp vụ và vị ngữ còn 51/60, không còn thẻ trên 180 câu ngoài miền. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)

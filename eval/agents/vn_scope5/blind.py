@@ -25,16 +25,20 @@ LABELS = {
 
 
 def examples():
-    rng = random.Random(51247)
+    data = (HERE / "replay.jsonl").read_text(encoding="utf8").splitlines()
+    return review_items(map(json.loads, data), ("VN4", "VN5"), 51247)
+
+
+def review_items(rows, versions, seed):
+    rng = random.Random(seed)
     groups = {}
-    for line in (HERE / "replay.jsonl").read_text(encoding="utf8").splitlines():
-        r = json.loads(line)
+    for r in rows:
         groups.setdefault((r["pair"], r["side"]), []).append(r)
     examples = {}
     for turns in groups.values():
         history = " • ".join(f"{r['turn']}. {r['text']}" for r in turns)
         answers = {}
-        for name in ("VN4", "VN5"):
+        for name in versions:
             answers.setdefault(turns[-1][name]["reply"], []).append(name)
         for text, models in answers.items():
             sample = f"R{rng.getrandbits(64):016X}"
@@ -49,9 +53,10 @@ def examples():
     return examples
 
 
-def export(directory):
+def export(directory, data=None):
     directory.mkdir(exist_ok=False, parents=True)
-    data = examples()
+    if data is None:
+        data = examples()
     for filename, seed in [("rater1.csv", 982), ("rater2.csv", 265)]:
         ids = sorted(data)
         random.Random(seed).shuffle(ids)
@@ -88,8 +93,9 @@ def read(path, data):
     return ratings
 
 
-def score(directory):
-    data = examples()
+def score(directory, data=None):
+    if data is None:
+        data = examples()
     left, right = (read(directory / f"rater{k}.csv", data) for k in (1, 2))
     n = len(data)
     fields = {}

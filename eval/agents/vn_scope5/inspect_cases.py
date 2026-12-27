@@ -78,29 +78,30 @@ def trace(hint):
     )
 
 
-def case(key, rows, outcome):
+def case(key, rows, outcome, baseline="VN4", candidate="VN5", caption="VN5"):
+    result_labels = {k: v.replace("VN5", caption) for k, v in TAGS.items()}
     category = key.split("-")[0]
     kind, style = rows[0]["kind"], rows[0]["style"]
     tags = [outcome]
     if category in FOCUS:
         tags.append("focus")
-    if any(t["VN5"]["obligation_errors"] for t in rows):
+    if any(t[candidate]["obligation_errors"] for t in rows):
         tags.append("actions")
     if any(
         t["gold"]["mode"] in {"CLARIFY", "OTHER"}
-        and (t["VN5"]["facts"] or t["VN5"]["mode"] in {"ANSWER", "RETRACT"})
+        and (t[candidate]["facts"] or t[candidate]["mode"] in {"ANSWER", "RETRACT"})
         for t in rows
     ):
         tags.append("false")
     if any(t["retrieval"]["used"] for t in rows):
         tags.append("used")
-    if rows[len(rows) // 2 - 1]["VN5"]["reply"] == rows[-1]["VN5"]["reply"]:
+    if rows[len(rows) // 2 - 1][candidate]["reply"] == rows[-1][candidate]["reply"]:
         tags.append("same")
     parts = [
         (
             f'<details id="{escape(key)}" data-tags="{" ".join(tags)}" data-group="{escape(category)}" data-kind="{escape(kind)}" data-style="{escape(style)}">'
             f"<summary><b>{escape(key)}</b> · {KINDS[kind]} · {STYLES[style]} "
-            f'<span class="{outcome}">{TAGS[outcome]}</span><p>{escape(rows[0]["text"])}</p></summary>'
+            f'<span class="{outcome}">{result_labels[outcome]}</span><p>{escape(rows[0]["text"])}</p></summary>'
         )
     ]
     for t in rows:
@@ -117,8 +118,8 @@ def case(key, rows, outcome):
         parts.append(
             f'<div class="turn"><section><label>{step}{flag} · Nhãn kỳ vọng</label>'
             f"<b>{brief(t['gold'])}</b><p>{escape(t['text'])}</p>{trace(t['retrieval'])}</section>"
-            + cell(t["VN4"], "VN4")
-            + cell(t["VN5"], "VN5")
+            + cell(t[baseline], baseline)
+            + cell(t[candidate], caption)
             + "</div>"
         )
     return "".join(parts) + "</details>"
@@ -133,11 +134,15 @@ def options(items):
 
 def render():
     result = json.loads((HERE / "results.json").read_text(encoding="utf8"))
+    lines = (HERE / "replay.jsonl").read_text(encoding="utf8").splitlines()
+    return render_report(result, result, map(json.loads, lines), "VN4", "VN5", "VN5")
+
+
+def render_report(result, paired, records, baseline, candidate, caption):
     cases = defaultdict(list)
-    for line in (HERE / "replay.jsonl").read_text(encoding="utf8").splitlines():
-        rec = json.loads(line)
+    for rec in records:
         cases[rec["pair"]].append(rec)
-    names = {k: outcome for outcome in TAGS for k in result[outcome]}
+    names = {k: outcome for outcome in TAGS for k in paired[outcome]}
     if len(cases) != 240 or names.keys() != cases.keys():
         raise ValueError("missing case")
     stats = []
@@ -147,13 +152,13 @@ def render():
         ("Đủ hành động ưu tiên", "joint_action"),
         ("Gán nhầm", "false_attribution"),
     ):
-        left, right = [result["metrics"][k][key] for k in ("VN4", "VN5")]
+        left, right = [result["metrics"][k][key] for k in (baseline, candidate)]
         stats.append(
             f"<div>{name}<strong>{left[0]} → {right[0]} / {right[1]}</strong></div>"
         )
     groups = sorted({key.split("-")[0] for key in cases})
     output = options(
-        TAGS
+        {k: v.replace("VN5", caption) for k, v in TAGS.items()}
         | {
             "false": "Gán nhầm",
             "actions": "Sai hành động ưu tiên",
@@ -166,13 +171,21 @@ def render():
         key=lambda k: (list(TAGS).index(names[k]), k.split("-")[0] not in FOCUS, k),
     )
     html = (HERE / "review.html.in").read_text(encoding="utf8")
+    html = html.replace("VN-SCOPE-5", caption.replace("VN", "VN-SCOPE-"))
+    html = html.replace("VN-SCOPE-4", baseline.replace("VN", "VN-SCOPE-"))
+    html = html.replace("Xem truy xuất VN5", "Xem truy xuất " + caption)
     for key, value in (
         ("stats", "".join(stats)),
         ("output", output),
         ("groups", options({g: g for g in groups})),
         ("kinds", options(KINDS)),
         ("styles", options(STYLES)),
-        ("cases", "".join(case(k, cases[k], names[k]) for k in items)),
+        (
+            "cases",
+            "".join(
+                case(k, cases[k], names[k], baseline, candidate, caption) for k in items
+            ),
+        ),
     ):
         html = html.replace("{{" + key + "}}", value)
     return html

@@ -1,5 +1,7 @@
 # 06 · Monitoring, trace log và xử lý sự cố
 
+**VN-SCOPE-5.1 · HOLD** · Replay tách cảnh báo sai chủ thể, sai bước và thiếu căn cứ. 19/264 lượt gán nhầm, gồm 15 lượt lời dẫn và 4 lượt chưa chắc. Dữ liệu mô phỏng không thay thế giám sát vận hành. [Báo cáo 240 cặp mới](../../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](../03-knowledge-rag/scope5_1/README.md) [Đo p50, p95 và p99 cục bộ](../../../../eval/agents/vn_scope5_1/latency.json)
+
 **VN-SCOPE-5 · HOLD** · Trace ngoại tuyến tách BM25, Gemini, thứ hạng kết hợp, thẻ cùng nhóm, thẻ khớp dữ kiện và thẻ được dùng. Tách kết quả này khỏi kiểm chứng trích dẫn. [Báo cáo 240 cặp](../../../../eval/agents/vn_scope5/README.md) · [Agent và luật](../02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](../03-knowledge-rag/scope5/README.md)
 
 **Thử API Gemini · HOLD** · Tách trễ do chờ, lỗi 503, lệch phiên bản và chi phí thiếu dữ liệu. Chưa triển khai dashboard thật. [Phương pháp và kết quả](../../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../../eval/agents/gemini_pilot/evidence.json)

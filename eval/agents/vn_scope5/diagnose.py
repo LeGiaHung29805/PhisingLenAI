@@ -12,12 +12,13 @@ priority = m["TOPICS"]
 load = m["load"]
 
 
-def audit():
-    rows = [json.loads(line) for line in m["read"](HERE / "replay.jsonl").splitlines()]
+def audit(rows=None, models=("VN4", "VN5"), directory=HERE):
+    if rows is None:
+        rows = map(json.loads, m["read"](directory / "replay.jsonl").splitlines())
     groups = defaultdict(list)
     for row in rows:
         groups[row["pair"], row["side"]].append(row)
-    gold = load(HERE / "oracle.json")
+    gold = load(directory / "oracle.json")
     meta = {row["family"]: row for row in gold}
     index = {
         (r["topic"], r["code"])
@@ -25,7 +26,7 @@ def audit():
         if r["scope"] == "ACTION_CANDIDATE"
     }
     report = {}
-    for name in ("VN4", "VN5"):
+    for name in models:
         labels = defaultdict(lambda: [0, 0])
         issues = Counter()
         attribution = []

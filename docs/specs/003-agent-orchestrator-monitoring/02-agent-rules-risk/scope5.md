@@ -2,6 +2,22 @@
 
 [Đặc tả chính](spec.md) · [KB và cách xếp hạng](../03-knowledge-rag/scope5/README.md) · [Mã truy xuất](../../../../src/phisinglenai/knowledge/hybrid.py) · [Agent thử nghiệm](../../../../eval/agents/vn_scope5/agent.py) · [Đề và kết quả](../../../../eval/agents/vn_scope5/README.md) · [Kiểm thử](../../../../tests/unit/test_vn5_hybrid.py) · [Bài học VinUni](../06-monitoring/vinuni-scope4.md)
 
+## Bổ sung VN-SCOPE-5.1 · Kiểm ngữ cảnh trước khi ghi
+
+[Logic thử nghiệm](../../../../eval/agents/vn_scope5_1/agent.py) · [Kho câu và bằng chứng](../03-knowledge-rag/scope5_1/README.md) · [So sánh cùng đề](../../../../eval/agents/vn_scope5_1/README.md) · [Hồi quy](../../../../tests/unit/test_vn51_agent.py)
+
+Một lượt được xử lý trước trên bản sao trạng thái. Đọc kết quả VN5, kiểm xem người đang nói về việc của ai, câu nào là điều kiện, lời dẫn hay cập nhật có thể chấp nhận. Đối chiếu yêu cầu với hành động đã thực hiện. Ưu tiên câu sửa có phạm vi rõ. Luật đánh dấu không chắc, xung đột và trường còn thiếu theo sự kiện. Chỉ sau đối chiếu mới chuyển các thuộc tính hợp lệ vào phiên. Thất bại có thể dẫn đến hỏi lại, không áp dụng lời của người khác hoặc giữ câu trả lời của VN5. Không có truy cập cơ sở dữ liệu trong bước này.
+
+| Vấn đề cần xử lý | Hợp đồng thử nghiệm | Kiểm trước khi dùng trong hệ thống |
+|---|---|---|
+| Lời dẫn xen giữa | Phân biệt lời của người dùng và nguồn đang xác nhận việc của người đó. Một người khác kể việc của họ không tạo cập nhật | Kiểm thay đổi chủ thể cùng câu, cả câu bắt đầu bằng đại từ rút gọn. Còn 15 lượt OTHER bị gán sai |
+| Hai cách hiểu | CLARIFY, xác định ô còn thiếu nếu có thể và duy trì điều chưa rõ cho sự kiện đó | Không biến câu chưa chắc thành sự kiện chắc chắn ở lần nhắc lại. Còn 4 lượt CLARIFY bị gán sai |
+| Sửa hoặc rút một ý | Xem phạm vi đính chính, giữ ý độc lập, không khôi phục dữ kiện vừa rút từ thẻ gợi ý | Xác minh cả kết quả sau sửa và câu chốt. Hiện đạt 13/48 cặp |
+| Hai sự kiện | Không lấy mức phí, nơi nhận, quyền điều khiển của sự kiện khác. Cập nhật thời gian rõ được xét trước suy diễn | Kiểm cặp A/B và các lượt lịch sử xen giữa. Hiện đạt 27/48 cặp sự kiện và thời điểm |
+| Hỏi có trọng tâm | `preview` dùng câu hỏi đã ghim, tối đa một câu xác nhận từ thuộc tính khác cùng sự kiện | Khi người dùng đổi vụ việc, rút ý, mất quyền hoặc kho bị thu hồi thì kiểm lại toàn bộ trước khi hiển thị |
+
+Khi tích hợp, ngữ cảnh chỉ do người dùng xác nhận mới có thể đi qua hợp đồng lưu ở [điều phối](../01-orchestrator/spec.md). Không biến thẻ truy xuất hoặc giả thuyết của mô hình thành xác nhận. Không tự học chéo người dùng. Không đổi P1 từ một câu hội thoại. Thử nghiệm đánh giá theo từng lượt trên câu trả lời gốc. Bộ câu hỏi xem trước chưa tham gia chấm. Theo [nghiệm thu](../08-acceptance/spec.md) trạng thái vẫn HOLD.
+
 ## Phạm vi và hợp đồng
 
 Chạy ngoại tuyến trên dữ liệu mô phỏng, mặc định tắt ở thư viện. Đầu vào của bộ chạy là từng chuỗi văn bản. Reset bằng sự kiện `null` riêng. Mỗi phiên có một Agent. Câu trả lời chỉ có `topic`, `mode`, `facts`, `reply`. Không đưa ID đề, nhãn, câu trả lời dự kiến hoặc đối thoại khác vào Agent. Trước khi tích hợp cần ràng buộc người dùng, assessment, revision, trạng thái xác nhận và phiên bản kho qua [điều phối](../01-orchestrator/spec.md). P1, E-ID, phân loại ML và điểm rủi ro gốc giữ nguyên. Không có đường tự ghi cơ sở dữ liệu từ gợi ý.

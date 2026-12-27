@@ -1,5 +1,7 @@
 # Feature Specification: Trợ lý xác minh website, điều phối và giám sát
 
+**VN-SCOPE-5.1 · HOLD** · Trên cùng lô 240 cặp mới, VN4 đạt 51, VN5 đạt 84, VN5.1 đạt 107. Ba nhóm ưu tiên đạt 30/60. Tư vấn đúng ngữ cảnh và hành động đạt 273/372, còn 19 lượt gán nhầm. [Báo cáo 240 cặp mới](../../../eval/agents/vn_scope5_1/README.md) · [Agent và luật](02-agent-rules-risk/scope5.md) · [KB 5.1 và nguồn](03-knowledge-rag/scope5_1/README.md)
+
 **VN-SCOPE-5 · HOLD** · Đã chạy BM25, Gemini Embedding và luật trên 240 cặp mới. Hai câu chốt đúng ở 126 cặp so với 77 của VN4. Còn 14/172 lượt gán nhầm. [Báo cáo 240 cặp](../../../eval/agents/vn_scope5/README.md) · [Agent và luật](02-agent-rules-risk/scope5.md) · [Kho tri thức và truy xuất](03-knowledge-rag/scope5/README.md)
 
 **Thử API Gemini · HOLD** · 0/6 lượt sinh đủ điều kiện. Gemini Embedding 2 tìm đúng top 5 ở 23/24 câu, nhưng khớp cả 12 câu ngoài kho. [Phương pháp và kết quả](../../../eval/agents/gemini_pilot/README.md) · [Bằng chứng đã lọc](../../../eval/agents/gemini_pilot/evidence.json)
