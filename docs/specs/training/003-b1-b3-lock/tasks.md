@@ -562,7 +562,7 @@
 - [x] [F8203](../../../../reports/kaggle-082.md) Bổ sung kiểm tra chống leakage, tài liệu, CI và hai nhật ký.
 - [x] F8301 ROOT đánh giá lồng nhau với nguồn gốc ngưỡng từng fold.
 - [x] F8401 So sánh cặp và bất định với đối chứng lịch sử.
-- [ ] F8501 Rà thiên lệch, học tắt và điều kiện xác nhận mới.
+- [x] F8501 Rà thiên lệch, học tắt và điều kiện xác nhận mới.
 
 ### SC-083 · ROOT lồng nhau
 
@@ -584,7 +584,9 @@
 
 ### SC-085 · Thiên lệch và học tắt
 
-- [ ] F8502 Rà cả hai nhật ký, chốt kiểm tra tách vai trò, phân tầng và phép thay biến.
-- [ ] F8503 Phát lại ROOT 083 trên Kaggle, kiểm điểm, quyết định, nhãn, nhóm và pin.
-- [ ] F8504 Đo độ nhạy B1, B3, W50, sai lặp, độ phủ, khả năng tách lớp và giới hạn tín hiệu.
-- [ ] F8505 So nguồn cũ bằng tổng hợp, không học từ nguồn ngoài. Ghi kiểm thử và bàn giao.
+- [x] F8502 Rà cả hai nhật ký, chốt kiểm tra tách vai trò, phân tầng và phép thay biến.
+- [x] F8503 Phát lại ROOT 083 trên Kaggle, kiểm điểm, quyết định, nhãn, nhóm và pin.
+- [x] F8504 Đo độ nhạy B1, B3, W50, sai lặp, độ phủ, khả năng tách lớp và giới hạn tín hiệu.
+- [x] F8505 So nguồn cũ bằng tổng hợp, không học từ nguồn ngoài. Ghi kiểm thử và bàn giao.
+
+[085 · Kết quả](../../../../reports/kaggle-085.md) · [Kaggle v1](https://www.kaggle.com/code/thomastedison/phisinglenai-root-bias-085/versions/1) · [Độ phủ](../../../../reports/kaggle-085/coverage.csv) · [Can thiệp](../../../../reports/kaggle-085/influence.csv) · [So nguồn](../../../../reports/kaggle-085/source_support.csv) · [Bàn giao](../../../next_turn/2026-12-27-085-root-bias.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-085-root-bias.md). Khớp 54.445 lượt W50 và 75 ngưỡng. Đảo cờ HTTPS làm 18,61% quyết định đổi. Chưa xác định một feature thiếu cụ thể. Chỉ đọc số đếm nguồn ngoài đã lưu. 344 kiểm thử đạt. Không fit. G2 mở, test đóng.

@@ -65,3 +65,33 @@ def test_masks_do_not_count_missing_html_in_bias_cohorts():
     assert m["https_path"].sum() == 3
     assert m["https_root"].sum() == 4
     assert not m["cell_12"].any() and m["all"].sum() == 16
+
+
+def test_common_support_does_not_fill_absent_cells_with_zero():
+    import pandas as pd
+    from phisingml.training.report_085 import decompose
+    left = pd.DataFrame({"tp": [20, 0, 10], "positive": [20, 20, 12]})
+    right = pd.DataFrame({"tp": [20, 10, 21], "positive": [40, 20, 21]})
+    result = decompose(left, right, "tp", "positive")
+    assert result["shared"] == 2
+    assert result["left_coverage"] == pytest.approx(40/52)
+    assert result["right_coverage"] == pytest.approx(60/81)
+    assert result["delta_pp"] == 0
+    assert result["mix_pp"] == pytest.approx(100/6)
+    assert result["within_pp"] == pytest.approx(-100/6)
+
+
+def test_no_common_support_is_not_zero_delta():
+    import pandas as pd
+    from phisingml.training.report_085 import decompose
+    left = pd.DataFrame({"fp": [2, 1], "negative": [25, 5]})
+    right = pd.DataFrame({"fp": [1, 1], "negative": [5, 25]})
+    result = decompose(left, right, "fp", "negative")
+    assert result["shared"] == 0 and "delta_pp" not in result
+
+
+def test_kaggle_085_tables(monkeypatch):
+    from phisingml.training import report_085
+
+    monkeypatch.setattr(report_085.sys, "argv", ["report_085", "--check"])
+    report_085.main()

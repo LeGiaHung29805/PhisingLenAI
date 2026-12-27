@@ -1,4 +1,4 @@
-# Sổ rủi ro ML sau 084
+# Sổ rủi ro ML sau 085
 
 Đọc cùng [kiểm kê từng lượt](../../reports/kaggle-082/history.csv), [bàn giao](../next_turn/README.md) và [báo cáo 082](../../reports/kaggle-082.md). Mỗi khi thay đổi bằng chứng, cập nhật trạng thái và lượt kiểm tiếp.
 
@@ -19,3 +19,4 @@
 | 082 | 300 dấu vết vai trò khớp lịch sử. Cùng số fold vẫn có thể đổi thành viên. | Đã thêm kiểm tra mã và CI. 083 đã gọi trực tiếp trong job. Còn mở sai lệch do chọn cấu hình và thiếu nguồn mới. |
 | [083](2026-12-27-083-root-nested.md) | 75 ngưỡng chọn lại. W50 đạt 5/5 seed nhưng chỉ 16/25 fold đạt cả hai mốc. FPR HTTPS gốc 3,62%, Recall HTTPS ngoài gốc 74,20%. | Không dùng ngưỡng trung bình hay học từ held. 084 so cặp theo nhóm, 085 kiểm bias. G2 còn mở. |
 | [084](2026-12-27-084-root-paired.md) | Đổi ngưỡng tái hiện cả 1.228 thay đổi W50. 5 fold vượt trần thêm 80 FP, trong đó 43 HTTPS gốc. Khoảng chênh FPR chứa 0. | 085 tách sai lệch thành phần URL, tỷ lệ lỗi trong nhóm và lỗi lặp. Không học từ held. Lưu cả quyết định tune ở lần fit tiếp. |
+| [085](2026-12-27-085-root-bias.md) | Chỉ 5/16 ô có ≥20 nhóm mỗi lớp. Đảo HTTPS đổi 18,61% quyết định W50. Có 179 phishing HTTPS ngoài gốc cả B1 và B3 cùng sai, W50 luôn cách ngưỡng trên 0,10. | Kiểm nguồn và bản chụp cùng thời điểm, tìm đối chứng mới hai lớp. Chưa đủ căn cứ quy cho một feature. Không dùng nhãn ngoài để chỉnh mô hình. Giữ ROOT 083 và test đóng. |

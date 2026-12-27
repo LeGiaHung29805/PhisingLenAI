@@ -1,0 +1,46 @@
+{
+  "spec": "711a62e",
+  "code": "7771b7021033cfe61f2b709ea8f77b70a62fb0f4",
+  "source": "23ca18fb0849c294b09bf50982eac9ae71bfedaa",
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "split_hash": "080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44",
+  "files": {
+    "root083.joblib": "4ce99774c9e866c95ff29ddce6389656b73e44b24ffdd5427bd1618dba651964",
+    "paired083.npz": "8db9f9840b3738fe0ca019586441e52126e22df771cd4a9b8ee68a59378886f5",
+    "cuts.json": "aaf5ef9764d217fd6c5b9da6f6632f32a94509b4ad26fa88725fbecc34e929c2",
+    "pins.jsonl": "f2c64fb2c287c4e936c0416f6e7ea73b98febd66fc2aee82f9452fda5a7ddfbf",
+    "axes066.npy": "1b9c8fb18f99e31452fe6086e3158585e2113996b404967e06a2666fbe2f941f"
+  },
+  "device": "CPU",
+  "fits": 0,
+  "epochs": null,
+  "sklearn": "1.6.1",
+  "catboost": "1.2.10",
+  "numpy": "2.1.3",
+  "seeds": [
+    47,
+    147,
+    247,
+    347,
+    447
+  ],
+  "donated_repeats": 5,
+  "shape_columns": [
+    0,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17
+  ],
+  "ci_reps": 2000,
+  "seconds": 77.85585699400002,
+  "pins": 75,
+  "held_rows": 54445
+}

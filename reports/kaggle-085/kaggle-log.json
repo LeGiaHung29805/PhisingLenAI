@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":6.806564289,"data":"CONFIG {\"spec\": \"711a62e\", \"code\": \"7771b7021033cfe61f2b709ea8f77b70a62fb0f4\", \"source\": \"23ca18fb0849c294b09bf50982eac9ae71bfedaa\", \"revision\": \"eca603e0ecd4f698f8d4d226c088659e72681239\", \"split_hash\": \"080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44\", \"files\": {\"root083.joblib\": \"4ce99774c9e866c95ff29ddce6389656b73e44b24ffdd5427bd1618dba651964\", \"paired083.npz\": \"8db9f9840b3738fe0ca019586441e52126e22df771cd4a9b8ee68a59378886f5\", \"cuts.json\": \"aaf5ef9764d217fd6c5b9da6f6632f32a94509b4ad26fa88725fbecc34e929c2\", \"pins.jsonl\": \"f2c64fb2c287c4e936c0416f6e7ea73b98febd66fc2aee82f9452fda5a7ddfbf\", \"axes066.npy\": \"1b9c8fb18f99e31452fe6086e3158585e2113996b404967e06a2666fbe2f941f\"}, \"device\": \"CPU\", \"fits\": 0, \"epochs\": null, \"sklearn\": \"1.6.1\", \"catboost\": \"1.2.10\", \"numpy\": \"2.1.3\", \"seeds\": [47, 147, 247, 347, 447], \"donated_repeats\": 5, \"shape_columns\": [0, 3, 4, 5, 7, 10, 11, 12, 13, 15, 16, 17], \"ci_reps\": 2000}\n"}
+,{"stream_name":"stdout","time":9.78894951,"data":"TRAIN 10889 9169 4297 10787\n"}
+,{"stream_name":"stdout","time":10.531897611,"data":"PATCH 386 missing 0\n"}
+,{"stream_name":"stdout","time":14.575324498,"data":"READY 10889 8321 25\n"}
+,{"stream_name":"stdout","time":17.160861007,"data":"CHECKED 47 1 held 1918 seconds 10.35\n"}
+,{"stream_name":"stdout","time":19.832823358,"data":"CHECKED 47 2 held 2210 seconds 13.03\n"}
+,{"stream_name":"stdout","time":22.713548814,"data":"CHECKED 47 3 held 2802 seconds 15.91\n"}
+,{"stream_name":"stdout","time":25.244297965,"data":"CHECKED 47 4 held 1896 seconds 18.44\n"}
+,{"stream_name":"stdout","time":27.819227497,"data":"CHECKED 47 5 held 2063 seconds 21.01\n"}
+,{"stream_name":"stdout","time":30.637934034,"data":"CHECKED 147 1 held 2518 seconds 23.83\n"}
+,{"stream_name":"stdout","time":33.221753546,"data":"CHECKED 147 2 held 2096 seconds 26.42\n"}
+,{"stream_name":"stdout","time":35.859549721,"data":"CHECKED 147 3 held 2227 seconds 29.05\n"}
+,{"stream_name":"stdout","time":38.500511657,"data":"CHECKED 147 4 held 2082 seconds 31.69\n"}
+,{"stream_name":"stdout","time":41.034198333,"data":"CHECKED 147 5 held 1966 seconds 34.23\n"}
+,{"stream_name":"stdout","time":43.686227138,"data":"CHECKED 247 1 held 1914 seconds 36.88\n"}
+,{"stream_name":"stdout","time":46.304099802,"data":"CHECKED 247 2 held 1942 seconds 39.5\n"}
+,{"stream_name":"stdout","time":48.946107132,"data":"CHECKED 247 3 held 2257 seconds 42.14\n"}
+,{"stream_name":"stdout","time":51.582384373,"data":"CHECKED 247 4 held 1979 seconds 44.78\n"}
+,{"stream_name":"stdout","time":54.439945863,"data":"CHECKED 247 5 held 2797 seconds 47.63\n"}
+,{"stream_name":"stdout","time":57.071115628,"data":"CHECKED 347 1 held 2108 seconds 50.26\n"}
+,{"stream_name":"stdout","time":59.661741418,"data":"CHECKED 347 2 held 2001 seconds 52.86\n"}
+,{"stream_name":"stdout","time":62.27572277,"data":"CHECKED 347 3 held 2012 seconds 55.47\n"}
+,{"stream_name":"stdout","time":64.776357153,"data":"CHECKED 347 4 held 1941 seconds 57.97\n"}
+,{"stream_name":"stdout","time":67.593628726,"data":"CHECKED 347 5 held 2827 seconds 60.79\n"}
+,{"stream_name":"stdout","time":70.354000139,"data":"CHECKED 447 1 held 2707 seconds 63.55\n"}
+,{"stream_name":"stdout","time":72.931384715,"data":"CHECKED 447 2 held 1978 seconds 66.13\n"}
+,{"stream_name":"stdout","time":75.428776263,"data":"CHECKED 447 3 held 1926 seconds 68.62\n"}
+,{"stream_name":"stdout","time":78.027842567,"data":"CHECKED 447 4 held 2034 seconds 71.22\n"}
+,{"stream_name":"stdout","time":80.589777854,"data":"CHECKED 447 5 held 2244 seconds 73.78\n"}
+,{"stream_name":"stdout","time":84.662489911,"data":"DONE 77.85585699400002 75 pins 54445 held\n"}
+,{"stream_name":"stderr","time":87.505927791,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":87.505970832,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":87.737894588,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":87.737927643,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":89.329393849,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":90.290140027,"data":"[NbConvertApp] Writing 683668 bytes to __results__.html\n"}
+]
