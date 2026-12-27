@@ -43,3 +43,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [085 · Thiên lệch HTTPS và cấu trúc URL](003-b1-b3-lock/plan.md#sc-085) · [Checklist](003-b1-b3-lock/tasks.md#sc-085--thiên-lệch-và-học-tắt).
 
 [085 · Kết quả kiểm tra thiên lệch và học tắt](../../../reports/kaggle-085.md) · W50 86,27% Recall và 1,40% FPR trên pilot. Nhóm HTTPS ngoài gốc có miền con và không query chỉ đạt 64,85% Recall. Chưa có xác nhận độc lập mới. G2 mở, test đóng.
+
+[086 · Kế hoạch kiểm toán nhãn và HTML của 179 ca](003-b1-b3-lock/plan.md#sc-086--kiểm-toán-179-ca-bỏ-sót-lặp) · [Checklist](003-b1-b3-lock/tasks.md#sc-086--kiểm-toán-179-ca-bỏ-sót).

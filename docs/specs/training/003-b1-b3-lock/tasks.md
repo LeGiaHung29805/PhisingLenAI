@@ -590,3 +590,11 @@
 - [x] F8505 So nguồn cũ bằng tổng hợp, không học từ nguồn ngoài. Ghi kiểm thử và bàn giao.
 
 [085 · Kết quả](../../../../reports/kaggle-085.md) · [Kaggle v1](https://www.kaggle.com/code/thomastedison/phisinglenai-root-bias-085/versions/1) · [Độ phủ](../../../../reports/kaggle-085/coverage.csv) · [Can thiệp](../../../../reports/kaggle-085/influence.csv) · [So nguồn](../../../../reports/kaggle-085/source_support.csv) · [Bàn giao](../../../next_turn/2026-12-27-085-root-bias.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-085-root-bias.md). Khớp 54.445 lượt W50 và 75 ngưỡng. Đảo cờ HTTPS làm 18,61% quyết định đổi. Chưa xác định một feature thiếu cụ thể. Chỉ đọc số đếm nguồn ngoài đã lưu. 344 kiểm thử đạt. Không fit. G2 mở, test đóng.
+
+## SC-086 · Kiểm toán 179 ca bỏ sót
+
+- [ ] F8601 Rà toàn bộ hai nhật ký, đăng ký tập đích và đối chứng, chạy kiểm tra 082–085.
+- [ ] F8602 Kiểm nhãn nguồn, định danh bản chụp và HTML train. Khóa bảng kiểm riêng tư.
+- [ ] F8603 Tái hiện 75 ngưỡng và 179 hàng trên Kaggle. Dừng khi sai bằng chứng.
+- [ ] F8604 Phân tích xung đột nhãn, độ đầy đủ HTML, tín hiệu bổ sung và đối chứng có phân tầng.
+- [ ] F8605 Đối chiếu số đếm và SHA, kiểm thử, ghi giới hạn, cập nhật nhật ký và sổ rủi ro.
