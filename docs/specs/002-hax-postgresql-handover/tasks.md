@@ -10,7 +10,7 @@ Mọi checkbox dưới đây là **công việc implementation còn lại**. Pro
 
 Chuẩn bị repository và hợp đồng trước khi thêm route.
 
-- [ ] T001 Khóa dependency SQLAlchemy/psycopg/Alembic theo plan trong `pyproject.toml`, `uv.lock`; thêm DATABASE_URL/OIDC/retention env vào `.env.example`.
+- [x] T001 Khóa dependency SQLAlchemy/psycopg/Alembic theo plan trong `pyproject.toml`, `uv.lock`; thêm DATABASE_URL/OIDC/retention env vào `.env.example`.
 - [ ] T002 Cập nhật OpenAPI v4.1 trong `docs/specs/v4.1/ENG02_OpenAPI_v4.1.json` theo `contracts/api.md`: prefs/history/delete/target/admin; giữ Error.message_vi và p1.score.
 
 ## Phase 2: Foundation
