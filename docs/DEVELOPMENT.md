@@ -1,5 +1,7 @@
 # Phân công mã nguồn PhisingLenAI
 
+Xem [kế hoạch tích hợp](KE_HOACH_TICH_HOP.md) để đối chiếu mã đã có với các mốc kết nối. [Giám sát và truy vết](GIAM_SAT_VA_TRUY_VET.md) mô tả cách điều tra một lượt, tiêu chí cảnh báo và diễn tập quay lui.
+
 ## Backend
 
 Mỗi dòng là một package dưới `src/phisinglenai/`.
