@@ -581,3 +581,10 @@
 - [x] F8405 Kiểm CSV, log, SHA, ghi giới hạn, kiểm thử và hai nhật ký.
 
 [084 · Kết quả](../../../../reports/kaggle-084.md) · [Kaggle v2](https://www.kaggle.com/code/thomastedison/phisinglenai-root-paired-084/versions/2) · [Đối chiếu](../../../../reports/kaggle-084/changes.csv) · [5 fold](../../../../reports/kaggle-084/diagnosis.csv) · [Sai số tune](../../../../reports/kaggle-084/boundary.csv) · [Bàn giao](../../../next_turn/2026-12-27-084-root-paired.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-084-root-paired.md). 335 kiểm thử đạt. Đủ 54.445 lượt W50, 75 FP tune khớp và quyết định held 083 khớp. V1 dừng. V2 có 1 TP tune sát biên khác số gốc. Không fit hoặc sửa ngưỡng. G2 còn mở.
+
+### SC-085 · Thiên lệch và học tắt
+
+- [ ] F8502 Rà cả hai nhật ký, chốt kiểm tra tách vai trò, phân tầng và phép thay biến.
+- [ ] F8503 Phát lại ROOT 083 trên Kaggle, kiểm điểm, quyết định, nhãn, nhóm và pin.
+- [ ] F8504 Đo độ nhạy B1, B3, W50, sai lặp, độ phủ, khả năng tách lớp và giới hạn tín hiệu.
+- [ ] F8505 So nguồn cũ bằng tổng hợp, không học từ nguồn ngoài. Ghi kiểm thử và bàn giao.

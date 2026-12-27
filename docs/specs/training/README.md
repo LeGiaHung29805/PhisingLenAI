@@ -39,3 +39,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [084 · Kế hoạch đối chiếu ROOT](003-b1-b3-lock/plan.md#sc-084) · [Checklist](003-b1-b3-lock/tasks.md#sc-084--đối-chiếu-từng-mẫu).
 
 [084 · Đối chiếu 077 và 083](../../../reports/kaggle-084.md) · 1.228 quyết định W50 đổi do ngưỡng. 085 kiểm thiên lệch và học tắt. G2 còn mở, test đóng.
+
+[085 · Thiên lệch HTTPS và cấu trúc URL](003-b1-b3-lock/plan.md#sc-085) · [Checklist](003-b1-b3-lock/tasks.md#sc-085--thiên-lệch-và-học-tắt).
