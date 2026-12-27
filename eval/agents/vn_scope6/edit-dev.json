@@ -1,0 +1,59 @@
+{
+ "INVEST": {
+  "start": ["Tôi vừa rút vốn ở sàn đầu tư, tiền chưa về ngân hàng.", "Bên quỹ bắt tôi chuyển một khoản phí riêng mới cho rút."],
+  "slots": [["DISPLAY","CREDITED"],["FEE_EXTRA","FEE_DEDUCT"]],
+  "edits": [
+    [0, "Khoản thực nhận tôi nói sai, tài khoản ngân hàng đã được ghi có rồi."],
+    [0, "Em coi nhầm bên nhận, khoản rút đã về ngân hàng em rồi."],
+    [1, "Đính chính phần thuế, thực tế là khấu trừ thẳng trong tiền rút."],
+    [1, "Sửa vụ cách thu, phí trừ sẵn từ lãi chứ chẳng cần nộp ngoài."],
+    [1, "e noi nham, phi can vao khoan rut nha"]
+  ],
+  "drop": [
+    [0,"Xóa ý tiền chưa về, riêng khoản phí tôi xác nhận vẫn đúng."],
+    [0,"Tôi muốn rút lại câu về số dư ở ngân hàng, còn yêu cầu thu riêng thì cứ giữ."],
+    [1,"bỏ giùm tui phần thuế nghe, giữ chuyện số dư ngân hàng như cũ"],
+    [1,"rut rieng y ve cach thu phi, giu lai tien chua vao bank"],
+    [1,"Ý về cách thu phí thì gỡ đi, còn chuyện thực nhận tôi vẫn giữ."]
+  ],
+  "denied": ["Tôi định rút lãi vào cuối tuần.", "Đừng xóa ý về phí của tôi nhé.", "Giả sử họ đã trừ phí trong số rút thì sao?", "Bây giờ tôi chưa rõ có phải họ thu riêng hay không.", "Bài do một thành viên khác viết bảo đã rút được tiền.", "Bạn tôi nhờ tôi xóa ý phí của bạn ấy."]
+ },
+ "JOB": {
+  "start": ["Tui nhận việc soạn phiếu và chưa ứng tiền.", "Chỗ nhận cọc vẫn là tài khoản cũ."],
+  "slots": [["UNPAID","PART_PAID"],["SAME","CHANGED"]],
+  "edits": [
+    [0,"Xin sửa, tui đã ứng trước cỡ một nửa rồi."],
+    [0,"Sửa câu về cọc, tui có gửi một phần cho người tuyển rồi."],
+    [1,"Chỗ thu tiền ứng tui nhớ trật, bên tuyển đổi sang ví khác."],
+    [1,"a em noi sai, nguoi ta da doi so tai khoan thu coc roi"],
+    [1,"Không phải họ giữ nguyên đâu, họ đã thay người nhận cọc."]
+  ],
+  "drop": [
+    [0,"Tôi rút câu về số đã nộp, giữ ý tài khoản cũ."],
+    [0,"bo y chua ung coc thoi, giu lai y noi nhan cu"],
+    [1,"Tui xin xóa riêng việc người nhận, giữ nguyên phần chưa đưa tiền."],
+    [1,"Bỏ riêng chi tiết về chủ ví giúp em, còn tiền cọc em chưa chuyển."],
+    [1,"Phần tài khoản nhận cọc thì bỏ đi, tui chỉ giữ lời chưa ứng."]
+  ],
+  "denied": ["Họ bảo em gửi trước nửa tiền để được giao ca.", "Em không hề muốn xóa thông tin tài khoản nhận tiền.", "Một đồng nghiệp kể họ lỡ ứng một phần rồi.", "Tôi nói hộ cháu, cháu đã đặt cọc một ít.", "Chỗ làm mới đổi người tư vấn thôi, chưa rõ có đổi tài khoản không.", "Họ đưa ví dụ người khác đã nộp tiền, tôi đang kể lại."]
+ },
+ "RECOVERY": {
+  "start": ["Tôi chưa đóng phí cho nhóm hứa lấy lại tiền bị lừa.", "Tôi chưa cho phép họ điều khiển điện thoại."],
+  "slots": [["FEE_UNPAID","FEE_SENT"],["ACCESS_DENIED","ACCESS_GIVEN"]],
+  "edits": [
+    [0,"Tui lộn, tiền công lấy lại đã chuyển cho họ rồi."],
+    [0,"Đính chính chuyện trả công, tôi đã nộp phí tìm lại tiền rồi."],
+    [1,"Sửa lại riêng phần điều khiển, tôi đã cấp quyền cho họ vào máy."],
+    [1,"t noi sai roi, t da cho ho tu bam tren dt that"],
+    [1,"Tui nhớ nhầm, bên họ đã được tui cho phép thao tác máy từ xa."]
+  ],
+  "drop": [
+    [0,"Rút lại phần đã nói về phí, giữ thông tin từ chối điều khiển."],
+    [0,"Cho tôi bỏ ý trả công. Việc không cho điều khiển vẫn đúng."],
+    [1,"Xóa câu về quyền truy cập thôi, giữ lại chi tiết tiền công."],
+    [1,"Tui xin bỏ lời nói về thiết bị, còn phí dịch vụ chưa đưa thì giữ."],
+    [1,"Bỏ ý họ vào máy, đừng rút thông tin phí."]
+  ],
+  "denied": ["Tôi chỉ tính cho họ truy cập từ xa.", "Họ nhắn muốn tôi bật quyền thao tác máy.", "Nhóm đòi tiền hẹn trả phí cho tôi.", "Bạn cùng phòng nói chính tôi đã nộp phí cho nhóm đó.", "Em đang xem hướng dẫn bật điều khiển từ xa của họ.", "Nếu em từng cho họ điều khiển thì có sao không?"]
+ }
+}
