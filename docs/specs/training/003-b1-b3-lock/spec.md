@@ -373,3 +373,21 @@ Phase 5. Chỉ inference và thống kê. Giữ ROOT 083, 75 pin, baseline B1 02
 Phase 5, theo [bàn giao 085](../../../next_turn/2026-12-27-085-root-bias.md), [bài học 085](../../../rut_kinh_nghiem/2026-12-27-085-root-bias.md) và [sổ rủi ro](../../../rut_kinh_nghiem/TONG_HOP.md). Tái hiện trên Kaggle đúng tập 179 phishing HTTPS ngoài gốc có HTML. Phân biệt sai lệch khi ghép nhãn, mâu thuẫn giữa các bản ghi, dấu hiệu trang lỗi hoặc thiếu nội dung và tín hiệu còn ngoài 62 cột của B3. So đối chứng cùng cấu trúc, thời gian và ngôn ngữ để tìm giới hạn của cách giải thích. Nêu rõ dấu hiệu nào có bằng chứng tĩnh, dấu hiệu nào cần thêm dữ liệu. Không quy nhãn sai vì điểm thấp hay ít dấu hiệu.
 
 Chỉ kiểm toán trên PhreshPhish pilot train. Giữ ROOT 083, 75 ngưỡng, baseline 022, B3 016, chuẩn 020 và đối chứng lịch sử 047/051. Không học, đổi nhãn, chọn mô hình hoặc ngưỡng, truy cập trang thật, chạy JavaScript, ghép dự báo khác nguồn hay mở test, xác nhận hoặc CompPhish. G2, 081B và giai đoạn sau ML chưa mở để nghiệm thu.
+
+## Lộ trình 087–092 · Tín hiệu có thể sử dụng xuyên nguồn
+
+Phase 5. Theo [bàn giao](../../../next_turn/2026-12-27-086-root-misses.md), [bài học 086](../../../rut_kinh_nghiem/2026-12-27-086-root-misses.md) và [sổ rủi ro](../../../rut_kinh_nghiem/TONG_HOP.md). Giữ nguyên ROOT 083, baseline 022, B3 016, chuẩn 020 và đối chứng lịch sử 047/051. Thiết kế hướng đến Recall ≥ 90% và FPR < 2% với cả số liệu theo hàng và nhóm. Giữ test cuối đóng. CompPhish đã dùng để chẩn đoán, chỉ đọc định nghĩa công khai. Không lấy mẫu, thống kê từ mẫu, mô hình phụ, ngưỡng hay nhãn của nguồn đó để học hoặc chọn.
+
+### SC-087 · Đối chiếu feature và khả năng ghép
+
+Đối chiếu đủ F1–F70 trong từ điển CompPhish v5 với 62 cột B3, kiểm cả chiều ngược và lịch sử 001–086. Phân biệt trùng công thức khi cùng đầu vào, suy ra được, gần nghĩa, chưa có, phụ thuộc tài nguyên hoặc có nguy cơ rò nhãn. Tách đã train, đã kiểm toán và chưa thử. Cùng tên hoặc tương quan cao chưa chứng minh tương đương. Chỉ gắn biến dẫn xuất từ cùng bản chụp train bằng quy tắc sẵn có lúc suy luận. Bảng kiểm mở rộng để riêng, chưa đưa vào B3. Không đổi mô hình hay điểm số. Đối chiếu cả trường hợp thiếu HTML, phân bố theo nhóm và nguy cơ học theo đợt lấy mẫu. Không dùng kết quả 179 hàng để thêm trọng số hoặc làm tập xác nhận.
+
+### SC-088 đến SC-092
+
+| Lượt | Câu hỏi và sản phẩm | Điều kiện quyết định |
+|---|---|---|
+| 088 | So đối chứng B3 gốc với từng quan hệ giữa loại trường, form sở hữu và trạng thái đích gửi. Báo riêng đăng nhập hợp lệ, TP cứu/mất và FP thêm/sửa. | Tách các trạng thái vắng, trống, không giải được và có đích. Không lặp nguyên khối 060, không suy hành vi JavaScript. |
+| 089 | Thử riêng vị trí tên thương hiệu trong URL và bất đồng giữa miền, header, footer, bản quyền, liên kết xã hội. | So với biến 068 và B3. Từ điển cố định trước fit, kiểm ngoài thương hiệu/miền đã biết, cấm dùng target. |
+| 090 | Đo độ phủ và thử riêng chỉ báo liên kết tải tệp, rút gọn, nội dung ẩn và sự không nhất quán giữa trang và miền. | Xem đây là dấu hiệu tĩnh. Không gán nhãn miền bị chiếm quyền khi thiếu chứng cứ. Hoãn tín hiệu quá thưa, không tải tệp đích hoặc chạy trang. |
+| 091 | Bỏ riêng từng khối và từng biến còn triển vọng, kiểm qua nhóm, thời gian, ngôn ngữ và giữ riêng từng nguồn. | Loại cải thiện chỉ do một website, nguồn, cách thu hoặc cờ thiếu. Nếu chỉ có một nguồn, ghi chưa kiểm được xuyên nguồn. |
+| 092 | Đóng băng ứng viên, kiểm quyền, đủ hai lớp, đủ đầu vào, trùng lặp, độ độc lập và bằng chứng ngưỡng trước xác nhận ngoài. | Chỉ chấm một lần khi đủ điều kiện và có phạm vi duyệt. Nếu chưa đủ, báo thiếu và giữ G2 mở. Không mở test cuối hoặc dùng CompPhish lại. |

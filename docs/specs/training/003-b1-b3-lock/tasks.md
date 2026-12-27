@@ -600,3 +600,15 @@
 - [x] F8605 Đối chiếu số đếm và SHA, kiểm thử, ghi giới hạn, cập nhật nhật ký và sổ rủi ro.
 
 [086 · Kết quả](../../../../reports/kaggle-086.md) · [Kaggle v1](https://www.kaggle.com/code/thomastedison/phisinglenai-root-misses-086/versions/1) · [Nhãn](../../../../reports/kaggle-086/consistency.csv) · [HTML](../../../../reports/kaggle-086/categories.csv) · [Đối chứng](../../../../reports/kaggle-086/comparison.csv) · [Bàn giao](../../../next_turn/2026-12-27-086-root-misses.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-086-root-misses.md). 10.889 nhãn khớp nguồn, 179 hàng thuộc 80 nhóm. Phân tầng đủ 170/179. 79 trang có yêu cầu nhưng đích không rõ, 55 trang có trường nhạy cảm không gắn được với form thuộc 7 nhóm. Chưa xác nhận hành vi hay giá trị sau khi fit. 354 kiểm thử đạt. Giữ ROOT, B1 022 và B3. 0 fit, test đóng, G2 mở.
+
+## Lộ trình 087–092
+
+- [ ] F8701 Rà hai nhật ký, đăng ký [lộ trình](plan.md#lộ-trình-087092) và nguồn định nghĩa.
+- [ ] F8702 Đối chiếu 70 ↔ 62 và 87 lượt lịch sử. Phân biệt tương đương, gần đúng, đã thử và thiếu.
+- [ ] F8703 Đóng gói bảng không nhãn theo bản chụp, kiểm ghép và độ phủ trên Kaggle.
+- [ ] F8704 Rà nguồn, kiểm rủi ro học theo nhóm, kiểm thử, ghi báo cáo và bàn giao.
+- [ ] F8801 Đối chứng riêng quan hệ trường nhập, form, đích và đăng nhập hợp lệ.
+- [ ] F8901 Đối chứng vùng thương hiệu và khả năng tổng quát hóa ngoài miền quen.
+- [ ] F9001 Kiểm độ phủ và thử riêng tín hiệu tải tệp, liên kết, nội dung ẩn.
+- [ ] F9101 Ablation, độ bền theo thời gian, nhóm và nguồn.
+- [ ] F9201 Kiểm điều kiện và xác nhận mới từng tuyến khi đủ căn cứ. Giữ test đóng.

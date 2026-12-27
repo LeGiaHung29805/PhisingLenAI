@@ -47,3 +47,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [086 · Kế hoạch kiểm toán nhãn và HTML của 179 ca](003-b1-b3-lock/plan.md#sc-086--kiểm-toán-179-ca-bỏ-sót-lặp) · [Checklist](003-b1-b3-lock/tasks.md#sc-086--kiểm-toán-179-ca-bỏ-sót).
 
 [086 · Nhãn, HTML và tín hiệu trong 179 trang](../../../reports/kaggle-086.md) · 10.889 nhãn train khớp nguồn. 79/127 trang có trường định danh hoặc nhạy cảm chưa thấy đích gửi rõ. Chưa đủ chứng cứ để thay đổi mô hình. Test đóng, G2 mở.
+
+[087–092 · Kiểm toán feature và độ ổn định xuyên nguồn](003-b1-b3-lock/spec.md#lộ-trình-087092--tín-hiệu-có-thể-sử-dụng-xuyên-nguồn) · [Kế hoạch 087](003-b1-b3-lock/plan.md#sc-087) · [Tasks](003-b1-b3-lock/tasks.md#lộ-trình-087092).
