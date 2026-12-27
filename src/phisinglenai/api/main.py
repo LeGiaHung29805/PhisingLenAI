@@ -1,4 +1,4 @@
-"""The M2 application exposes only the two public probes."""
+"""Public probes and the protected assessment surface."""
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 
@@ -8,12 +8,17 @@ from pydantic import BaseModel
 from sqlalchemy import text
 from starlette.exceptions import HTTPException
 
+from phisinglenai.evidence.service import EvidenceProvider
+from phisinglenai.inference.registry import Predictor
 from phisinglenai.observability.service import Telemetry
+from phisinglenai.orchestrator.service import AssessmentService
 from phisinglenai.persistence import Database
+from phisinglenai.snapshots.storage import PrivateStore
 
 from .dependencies import AccessTokens
 from .errors import Failure
 from .middleware import BASE, RequestBoundary, handle_failure
+from .routes.assessments import router
 from .settings import Settings
 
 
@@ -39,6 +44,8 @@ DEPLOYMENT = text("""
 
 
 def create_app(settings: Settings | None = None, *, database: Database | None = None,
+               predictor: Predictor | None = None, evidence: EvidenceProvider | None = None,
+               store: PrivateStore | None = None,
                model_ready: Callable[[str, str, str, str, str], bool] | None = None) -> FastAPI:
     settings = settings or Settings.load()
     tokens = AccessTokens(settings)
@@ -58,12 +65,17 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     api = FastAPI(title="PhisingLenAI", version="4.1.1", lifespan=lifespan,
                   docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
     api.state.settings = settings
+    api.state.assessments = AssessmentService(
+        database, settings, predictor=predictor, evidence=evidence, store=store,
+    )
     api.state.tokens = tokens
     api.state.database = database
     api.state.telemetry = Telemetry(database.engine if database else None, env=settings.env)
     api.add_middleware(RequestBoundary, telemetry=api.state.telemetry, limit=settings.max_request_bytes)
     for error in (Failure, HTTPException, RequestValidationError):
         api.add_exception_handler(error, handle_failure)
+
+    api.include_router(router)
 
     @api.get(BASE + "/health")
     def health() -> Status:
@@ -75,10 +87,11 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
             raise Failure(503, not_ready=True)
         with database.engine.connect() as conn:
             deployment = conn.execute(DEPLOYMENT).first()
-        if not deployment or model_ready is None:
+        if not deployment or predictor is None:
             raise Failure(503, not_ready=True)
         try:
-            loaded = model_ready(*deployment)
+            probe = getattr(predictor, "ready", model_ready)
+            loaded = probe(*deployment) if callable(probe) else False
         except Exception:
             raise Failure(503, not_ready=True) from None
         if loaded is not True:

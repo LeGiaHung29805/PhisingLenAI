@@ -1,8 +1,9 @@
-"""The protected routes exist only in this test harness, never in the public app."""
+"""Public API coverage and additional protected routes in a test harness."""
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 import json
 import time
+from types import SimpleNamespace
 from uuid import UUID, uuid4
 
 from cryptography.hazmat.primitives.asymmetric.rsa import generate_private_key
@@ -81,11 +82,16 @@ def error(response, status):
 
 def test_public_routes_and_config():
     api = create_app(Settings.load({}))
-    assert set(api.openapi()["paths"]) == {BASE + "/health", BASE + "/ready"}
+    assert set(api.openapi()["paths"]) == {
+        BASE + path for path in ("/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}")
+    }
     with TestClient(api) as client:
         assert client.get(BASE + "/health").json() == {"status": "ok"}
         error(client.get(BASE + "/ready"), 503)
-        error(client.post(BASE + "/analyze"), 404)
+        error(client.post(BASE + "/analyze"), 401)
+        error(client.post(BASE + "/analyze/batch"), 401)
+        error(client.get(BASE + f"/assessments/{uuid4()}"), 401)
+        error(client.get(BASE + "/assessments"), 404)
         error(client.post(BASE + "/health"), 405)
     assert "secret-marker" not in repr(Settings(database_url="secret-marker"))
     for values in ({"APP_ENV": "invalid"}, {"MAX_REQUEST_BYTES": "4194305"},
@@ -182,7 +188,7 @@ def test_readiness_requires_real_adapter_and_unrevoked_release(access_db, scenar
     ready = BASE + "/ready"
     def accepts(*identity):
         return identity == ("fixture", "a" * 64, "v", "v", "v")
-    with TestClient(create_app(settings, database=db, model_ready=accepts)) as client:
+    with TestClient(create_app(settings, database=db, predictor=object(), model_ready=accepts)) as client:
         error(client.get(ready), 503)
         with access_db.owner.connect() as conn:
             conn.execute("INSERT INTO app.deployment(scope,bundle_id) VALUES ('MODEL_B1','fixture')")
@@ -194,8 +200,12 @@ def test_readiness_requires_real_adapter_and_unrevoked_release(access_db, scenar
         assert client.get(ready).json() == {"status": "ready"}
         def offline(*args):
             raise TimeoutError("secret-marker")
-        with TestClient(create_app(settings, database=db, model_ready=offline)) as broken:
+        # The injected predictor's own readiness takes precedence over any test callback.
+        with TestClient(create_app(settings, database=db, predictor=SimpleNamespace(ready=offline),
+                                   model_ready=accepts)) as broken:
             error(broken.get(ready), 503)
+        with TestClient(create_app(settings, database=db, model_ready=accepts)) as only_callback:
+            error(only_callback.get(ready), 503)
         with TestClient(create_app(settings, database=db)) as no_model:
             error(no_model.get(ready), 503)
         with access_db.owner.connect() as conn:
@@ -286,3 +296,28 @@ def test_missing_audit_rolls_back_privileged_action(access_db, scenario):
     finally:
         with access_db.owner.connect() as db:
             db.execute("ALTER TABLE app.audit_event DROP CONSTRAINT deny_insert")
+
+
+def test_batch_quota_charges_malformed_items_and_preserves_order(access_db, scenario, identity):
+    _, _, _, _, owner, _ = scenario
+    settings, bearer = identity
+    api = create_app(replace(settings, requests_per_minute=3), database=access_db.runtime)
+    # Seed one consumed unit and pin the window across a possible minute boundary.
+    with access_db.owner.connect() as conn:
+        conn.execute("INSERT INTO app.request_quota VALUES (%s,now()+interval '1 minute',1)", (owner,))
+    with TestClient(api, headers=bearer(owner)) as client:
+        path = BASE + "/analyze/batch"
+        response = client.post(path, json={"items": [{}, None, {}]})
+        assert response.status_code == 200
+        items = response.json()["results"]
+        assert [item["error"]["code"] for item in items] == [
+            "INVALID_REQUEST", "INVALID_REQUEST", "RATE_LIMITED",
+        ]
+        for index, item in enumerate(items):
+            events = api.state.telemetry.lookup(UUID(item["error"]["trace_id"]))
+            assert events[0]["data_redacted"] == {
+                "operation": "analyze_item", "batch_trace_id": response.headers["x-trace-id"],
+                "item_index": index,
+            }
+            assert events[-1]["reason_code"] == item["error"]["code"]
+        error(client.post(path, json={"items": [{}]}), 429)

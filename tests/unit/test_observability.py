@@ -192,3 +192,53 @@ def test_p0_correlates_with_host_and_ignores_untrusted_header(nested, caplog):
     assert trace_id != spoofed_id
     assert (trace_id == outer_id) == nested
     assert [r.trace_id for r in caplog.records if r.name == "context.audit"] == [str(trace_id)]
+
+
+def test_assessment_stage_and_batch_fields_are_closed(capsys):
+    telemetry = Telemetry()
+    parent = telemetry.start("analyze_batch")
+    for index in (-1, True, 100, "secret"):
+        with pytest.raises(ValueError):
+            telemetry.start_item(parent.trace_id, index)
+    trace = telemetry.start_item(parent.trace_id, 99)
+    with pytest.raises(ValueError):
+        trace.stage("secret")
+    trace.stage("snapshot_checked")
+    trace.stage("inference_finished", 503)
+    trace.finish(503)
+    parent.finish(200)
+    events = records(capsys)
+    assert len(events) == 6
+    assert events[1]["data_redacted"] == {
+        "operation": "analyze_item", "batch_trace_id": str(parent.trace_id), "item_index": 99,
+    }
+    assert events[2]["status"] == "OK"
+    assert events[3]["status"] == "ERROR" and events[3]["reason_code"] == "UNAVAILABLE"
+    assert "secret" not in str(events)
+
+
+@pytest.mark.parametrize("commit", [True, False])
+def test_marker_follows_business_transaction_only(engine, capsys, commit):
+    telemetry = Telemetry(engine)
+    trace = telemetry.start("analyze")
+    assessment = uuid4()
+    with engine.begin() as conn:
+        trace.committed(conn, assessment)
+        assert conn.scalar(text("SELECT assessment_id FROM app.trace_event")) == assessment
+        if not commit:
+            conn.rollback()
+    if commit:
+        trace.link_root(trace.trace_id)
+    trace.finish(200 if commit else 503)
+    rows = telemetry.lookup(trace.trace_id)
+    assert [row["seq"] for row in rows] == ([1, 2, 3] if commit else [1, 3])
+    assert rows[-1]["stage"] == "request_finished"
+    if commit:
+        assert rows[1]["stage"] == "assessment_committed"
+        assert rows[1]["root_trace_id"] == str(trace.trace_id)
+    else:
+        assert all(row["root_trace_id"] is None for row in rows)
+    logs = records(capsys)
+    assert all(row["stage"] != "assessment_committed" for row in logs)
+    assert str(assessment) not in str(logs)
+    assert telemetry.metrics.snapshot()["trace_failures"] == 0

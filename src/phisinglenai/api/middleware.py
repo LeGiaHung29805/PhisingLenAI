@@ -1,4 +1,6 @@
 """Allocate the trace and enforce a body bound before FastAPI parses anything."""
+import re
+
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
@@ -9,7 +11,13 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from .errors import Failure, MESSAGES
 
 BASE = "/api/v1/phishing"
-PROBES = {("GET", BASE + "/health"): "health", ("GET", BASE + "/ready"): "ready"}
+ROUTES = {
+    ("GET", BASE + "/health"): "health",
+    ("GET", BASE + "/ready"): "ready",
+    ("POST", BASE + "/analyze"): "analyze",
+    ("POST", BASE + "/analyze/batch"): "analyze_batch",
+}
+_ASSESSMENT_PATH = re.compile(BASE + "/assessments/[^/]+")
 
 
 async def handle_failure(request, exc):
@@ -63,7 +71,9 @@ class RequestBoundary:
     async def __call__(self, scope: Scope, receive: Receive, send: Send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
-        operation = PROBES.get((scope["method"], scope["path"]), "unknown")
+        operation = ROUTES.get((scope["method"], scope["path"]), "unknown")
+        if scope["method"] == "GET" and _ASSESSMENT_PATH.fullmatch(scope["path"]):
+            operation = "read_assessment"
         trace = self.telemetry.start(operation)
         state = scope.setdefault("state", {})
         state.update(trace=trace, trace_id=trace.trace_id)
