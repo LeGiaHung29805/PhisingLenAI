@@ -625,3 +625,8 @@ Kaggle 155424364 v1 và 155430227 v1 COMPLETE. Kế hoạch 30b94db, mã 82731f9
 ### Bằng chứng 088 · Quan hệ trường nhập, form và đích nhận
 
 Kaggle 155431951 v2 COMPLETE. 365 kiểm thử đạt. Đối soát 525 pin và 31.500 vòng CatBoost đạt. F70 tăng trung bình 4 TP và 4 FP. W50 đạt 86,37% / 1,46% so với 86,27% / 1,40%. Không biến nào vượt đủ tiêu chí sàng lọc. [Báo cáo](../../../../reports/kaggle-088.md) · [Bàn giao](../../../next_turn/2026-12-27-088-form-destination.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-088-form-destination.md). 089 kiểm riêng vùng thương hiệu trên cùng nhóm, không ghép các cờ form vào mô hình gốc.
+
+### SC-089 · brand-regions
+
+- [ ] F8902 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
+- [ ] F8903 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.

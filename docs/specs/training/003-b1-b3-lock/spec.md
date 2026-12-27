@@ -395,3 +395,7 @@ Phase 5. Theo [bàn giao](../../../next_turn/2026-12-27-086-root-misses.md), [b�
 ### SC-088 · Thử riêng trạng thái đích của form
 
 Có giảm bỏ sót phishing mà không tăng báo nhầm đăng nhập hợp lệ khi biết trường nhạy cảm thuộc form nào và đích có giải được hay không? So sánh trên pilot 083 với đối chứng tái tạo. B3 giữ 62 cột, các bản thí nghiệm chỉ thêm một cột. Giữ khóa 022, ROOT 083, chuẩn 020 và ngân sách tune 1,5%. Không dùng ID lỗi 086, nhãn đích, CompPhish, test, confirmation hoặc dữ liệu mạng. Chưa có mẫu mới đạt quyền và độc lập, nên mọi so sánh 088–091 ở đây chỉ là thăm dò.
+
+### SC-089 · Tín hiệu thương hiệu ở từng vùng
+
+Phân biệt cờ thương hiệu khác trong từ điển và trường hợp thiếu tên miền trong vùng HTML. Giữ ROOT 083, B3 016 và baseline 022. Kiểm riêng nhóm không có thương hiệu nào được danh sách cố định nhận diện ở title, H1, logo và footer. Cột xung đột bằng 0 và cả bốn cờ trùng tên đều bằng 0. Nhóm này có thể gồm trang không nêu thương hiệu. Không suy kết quả cho thương hiệu mới từ nhóm này. Tách nhóm miền/DOM theo 083. Cách ly test, xác nhận và CompPhish.

@@ -52,6 +52,22 @@ def build(out, commit, run="088"):
     code += "\n".join(f"{k}={v!r}" for k,v in scope.items())+"\n"
     code += inspect.getsource(signature)+"\n"+inspect.getsource(bind87)+"\n"
     code += Path(__file__).with_name("matrix_088.py").read_text(encoding="utf-8")
+    if run in {"089","090","091"}:
+        extra = """
+    brand_hits = (base[:,52:56]>0).any(axis=1) | (base[:,61]>0)
+    masks["no_dictionary_hit"] = full & ~brand_hits
+    masks["dictionary_hit"] = full & brand_hits
+"""
+        code = code.replace("    return features, masks", extra+"    return features, masks")
+        # The URL model and rows are invariant across arms. Cache only uncalibrated
+        # margins, after the first authorized access to the role, within this process.
+        original = "        return margins(root, text[ix], a[ix])"
+        assert code.count(original) == 1
+        code = code.replace(original, """        memo_key = (seed, k, hash70(ix))
+        if memo_key not in RAW_CACHE:
+            RAW_CACHE[memo_key] = margins(root, text[ix], a[ix])
+        return RAW_CACHE[memo_key].copy()""")
+        code += "\nRAW_CACHE = {}\n"
     code += "\nwith threadpool_limits(limits=2):\n    run83()\n"
     compile(code,"train.py","exec")
     assert all(n.name != "run_arms88" or len(n.args.args)==15 for n in ast.parse(code).body if isinstance(n,ast.FunctionDef))

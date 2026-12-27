@@ -1,0 +1,26 @@
+{
+  "run": "089",
+  "slug": "brand-regions",
+  "spec": "SC-089",
+  "arms": {
+    "base": [],
+    "heading": [
+      "heading"
+    ],
+    "path_brand": [
+      "F5"
+    ],
+    "footer": [
+      "F62"
+    ],
+    "header": [
+      "F63"
+    ],
+    "copyright": [
+      "F64"
+    ],
+    "social": [
+      "F65"
+    ]
+  }
+}
