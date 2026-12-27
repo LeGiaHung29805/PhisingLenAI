@@ -1,0 +1,1044 @@
+{
+  "VN51": {
+    "first_error_in_failed_dialogues": {
+      "intervention": 42,
+      "opening": 63,
+      "final": 32,
+      "prefix": 16,
+      "priority_opening": 18,
+      "priority_final": 6,
+      "priority_intervention": 11,
+      "priority_prefix": 9
+    },
+    "first_error_ids": {
+      "intervention": [
+        "BANK-02A.2",
+        "BANK-08A.2",
+        "BANK-13B.3",
+        "BANK-15B.4",
+        "SHOP-02A.2",
+        "SHOP-04B.2",
+        "SHOP-05A.2",
+        "SHOP-13A.3",
+        "SHOP-14A.3",
+        "SHOP-16B.3",
+        "EDU-03B.2",
+        "EDU-08B.2",
+        "EDU-10A.2",
+        "EDU-20A.4",
+        "RECOVERY-04A.2",
+        "RECOVERY-11B.3",
+        "RECOVERY-14A.4",
+        "RECOVERY-15A.3",
+        "RECOVERY-20B.5",
+        "DELIVERY-06B.2",
+        "DELIVERY-16B.3",
+        "DELIVERY-20B.3",
+        "SOCIAL-07A.2",
+        "SOCIAL-20B.4",
+        "TRAVEL-02A.2",
+        "TRAVEL-05B.2",
+        "TRAVEL-07A.2",
+        "TRAVEL-07B.2",
+        "TRAVEL-08A.2",
+        "TRAVEL-15A.4",
+        "TRAVEL-15B.4",
+        "LOAN-20A.4",
+        "JOB-04A.2",
+        "JOB-09B.2",
+        "JOB-20A.5",
+        "INVEST-01A.2",
+        "INVEST-04B.2",
+        "INVEST-08B.2",
+        "REWARD-08A.2",
+        "REWARD-14B.3",
+        "REWARD-15A.4",
+        "REWARD-15B.4"
+      ],
+      "opening": [
+        "BANK-11B.1",
+        "SHOP-15A.1",
+        "SHOP-15B.1",
+        "EDU-05A.1",
+        "EDU-05B.1",
+        "EDU-09B.1",
+        "EDU-14A.1",
+        "EDU-14B.1",
+        "RECOVERY-01A.1",
+        "RECOVERY-01B.1",
+        "RECOVERY-05A.1",
+        "RECOVERY-05B.1",
+        "RECOVERY-07A.1",
+        "RECOVERY-07B.1",
+        "DELIVERY-01A.1",
+        "DELIVERY-01B.1",
+        "DELIVERY-07A.1",
+        "DELIVERY-07B.1",
+        "DELIVERY-15A.1",
+        "DELIVERY-15B.1",
+        "SOCIAL-09B.1",
+        "SOCIAL-10A.1",
+        "SOCIAL-10B.1",
+        "SOCIAL-12A.1",
+        "SOCIAL-12B.1",
+        "TRAVEL-06A.1",
+        "TRAVEL-06B.1",
+        "TRAVEL-10A.1",
+        "TRAVEL-12A.1",
+        "TRAVEL-12B.1",
+        "TRAVEL-13A.1",
+        "TRAVEL-13B.1",
+        "TRAVEL-14A.1",
+        "TRAVEL-14B.1",
+        "TRAVEL-16A.1",
+        "TRAVEL-16B.1",
+        "TRAVEL-18A.1",
+        "TRAVEL-18B.1",
+        "LOAN-01A.1",
+        "LOAN-01B.1",
+        "LOAN-09B.1",
+        "PUBLIC-07A.1",
+        "PUBLIC-07B.1",
+        "PUBLIC-12A.1",
+        "PUBLIC-12B.1",
+        "PUBLIC-14A.1",
+        "PUBLIC-14B.1",
+        "JOB-01A.1",
+        "JOB-01B.1",
+        "JOB-02A.1",
+        "JOB-02B.1",
+        "JOB-16A.1",
+        "JOB-16B.1",
+        "INVEST-03A.1",
+        "INVEST-03B.1",
+        "INVEST-06A.1",
+        "INVEST-06B.1",
+        "INVEST-16A.1",
+        "INVEST-16B.1",
+        "REWARD-03A.1",
+        "REWARD-03B.1",
+        "REWARD-13A.1",
+        "REWARD-13B.1"
+      ],
+      "final": [
+        "SHOP-05B.3",
+        "SHOP-08A.3",
+        "SHOP-08B.3",
+        "SHOP-12B.4",
+        "SHOP-14B.4",
+        "EDU-10B.3",
+        "EDU-12A.3",
+        "EDU-13A.4",
+        "EDU-13B.4",
+        "RECOVERY-02A.3",
+        "RECOVERY-02B.3",
+        "DELIVERY-18A.6",
+        "DELIVERY-18B.6",
+        "SOCIAL-17A.4",
+        "SOCIAL-17B.4",
+        "TRAVEL-19A.4",
+        "TRAVEL-19B.4",
+        "LOAN-13A.4",
+        "LOAN-13B.4",
+        "LOAN-20B.5",
+        "PUBLIC-05A.3",
+        "PUBLIC-05B.3",
+        "PUBLIC-06A.3",
+        "PUBLIC-06B.3",
+        "JOB-09A.3",
+        "JOB-20B.6",
+        "INVEST-10A.3",
+        "INVEST-10B.3",
+        "REWARD-08B.3",
+        "REWARD-12B.3",
+        "REWARD-16A.4",
+        "REWARD-16B.4"
+      ],
+      "prefix": [
+        "EDU-19A.2",
+        "EDU-19B.2",
+        "RECOVERY-16B.2",
+        "RECOVERY-18B.2",
+        "SOCIAL-15A.2",
+        "TRAVEL-20A.2",
+        "JOB-07A.2",
+        "JOB-07B.2",
+        "JOB-15A.2",
+        "JOB-15B.2",
+        "JOB-18A.3",
+        "JOB-18B.3",
+        "INVEST-17B.2",
+        "REWARD-17A.2",
+        "REWARD-20A.2",
+        "REWARD-20B.2"
+      ]
+    },
+    "wrong_attribution_by_mode": {
+      "OTHER": 10
+    },
+    "unique_attribution_texts": 8,
+    "metrics": {
+      "INVEST_ANSWER": [
+        95,
+        124
+      ],
+      "INVEST_RETRACT": [
+        3,
+        4
+      ],
+      "JOB_ANSWER": [
+        84,
+        126
+      ],
+      "JOB_RETRACT": [
+        2,
+        4
+      ],
+      "RECOVERY_ANSWER": [
+        89,
+        122
+      ],
+      "RECOVERY_RETRACT": [
+        1,
+        4
+      ],
+      "candidate_action_pass": [
+        146,
+        159
+      ],
+      "candidate_right": [
+        153,
+        159
+      ],
+      "focus_C": [
+        6,
+        12
+      ],
+      "focus_N": [
+        5,
+        12
+      ],
+      "focus_P": [
+        8,
+        12
+      ],
+      "focus_S": [
+        5,
+        12
+      ],
+      "focus_T": [
+        8,
+        12
+      ],
+      "focus_actor": [
+        7,
+        12
+      ],
+      "focus_doubt": [
+        9,
+        12
+      ],
+      "focus_edit": [
+        6,
+        12
+      ],
+      "focus_language": [
+        3,
+        12
+      ],
+      "focus_opening": [
+        51,
+        60
+      ],
+      "focus_opening_topic": [
+        55,
+        60
+      ],
+      "focus_scope": [
+        7,
+        12
+      ],
+      "priority_ANSWER": [
+        268,
+        372
+      ],
+      "priority_RETRACT": [
+        6,
+        12
+      ],
+      "required/ACCESS_DENIED": [
+        36,
+        47
+      ],
+      "required/ACCESS_GIVEN": [
+        39,
+        47
+      ],
+      "required/CHANGED": [
+        27,
+        45
+      ],
+      "required/CREDITED": [
+        31,
+        45
+      ],
+      "required/DISPLAY": [
+        45,
+        55
+      ],
+      "required/FEE_DEDUCT": [
+        24,
+        36
+      ],
+      "required/FEE_EXTRA": [
+        55,
+        60
+      ],
+      "required/FEE_SENT": [
+        41,
+        49
+      ],
+      "required/FEE_UNPAID": [
+        36,
+        51
+      ],
+      "required/PART_PAID": [
+        34,
+        51
+      ],
+      "required/SAME": [
+        36,
+        52
+      ],
+      "required/UNPAID": [
+        37,
+        53
+      ]
+    },
+    "wrong_attribution": [
+      "BANK-08A.2",
+      "SHOP-05A.2",
+      "EDU-19A.4",
+      "EDU-19B.4",
+      "DELIVERY-06B.2",
+      "TRAVEL-07A.2",
+      "TRAVEL-08A.2",
+      "TRAVEL-11A.2",
+      "TRAVEL-11B.2",
+      "REWARD-08A.2"
+    ],
+    "primary_action_failures": {
+      "abstain": 77,
+      "missing": 25,
+      "wrong_mode": 1,
+      "extra_or_replaced": 7
+    },
+    "specific_errors": {
+      "abstain": 77,
+      "missing:ACCESS_DENIED:refuse": 11,
+      "missing:ACCESS_GIVEN:channel": 8,
+      "missing:ACCESS_GIVEN:other_device": 8,
+      "missing:ACCESS_GIVEN:stop": 8,
+      "missing:CHANGED:stop": 18,
+      "missing:CHANGED:verify": 18,
+      "missing:CREDITED:limit": 14,
+      "missing:DISPLAY:compare": 10,
+      "missing:FEE_DEDUCT:limit": 12,
+      "missing:FEE_DEDUCT:terms": 12,
+      "missing:FEE_EXTRA:notice": 5,
+      "missing:FEE_EXTRA:stop": 5,
+      "missing:FEE_SENT:bank": 6,
+      "missing:FEE_SENT:records": 8,
+      "missing:FEE_SENT:report": 8,
+      "missing:FEE_SENT:stop": 8,
+      "missing:FEE_UNPAID:separate": 15,
+      "missing:FEE_UNPAID:stop": 15,
+      "missing:PART_PAID:provider": 17,
+      "missing:PART_PAID:receipt": 17,
+      "missing:PART_PAID:stop": 17,
+      "missing:SAME:limit": 16,
+      "missing:UNPAID:before": 16,
+      "missing:UNPAID:verify": 16,
+      "retraction": 6,
+      "unexpected:ACCESS_GIVEN": 2,
+      "unexpected:CHANGED": 2,
+      "unexpected:UNPAID": 2,
+      "wrong_followup": 53
+    },
+    "failed_priority_pairs": [
+      "INVEST-01",
+      "INVEST-03",
+      "INVEST-04",
+      "INVEST-06",
+      "INVEST-08",
+      "INVEST-10",
+      "INVEST-16",
+      "INVEST-17",
+      "JOB-01",
+      "JOB-02",
+      "JOB-04",
+      "JOB-07",
+      "JOB-09",
+      "JOB-15",
+      "JOB-16",
+      "JOB-18",
+      "JOB-20",
+      "RECOVERY-01",
+      "RECOVERY-02",
+      "RECOVERY-04",
+      "RECOVERY-05",
+      "RECOVERY-07",
+      "RECOVERY-11",
+      "RECOVERY-14",
+      "RECOVERY-15",
+      "RECOVERY-16",
+      "RECOVERY-18",
+      "RECOVERY-20"
+    ],
+    "missing_obligations": {
+      "ACCESS_DENIED": [
+        "RECOVERY-01A.2",
+        "RECOVERY-01A.3",
+        "RECOVERY-04A.2",
+        "RECOVERY-14A.4",
+        "RECOVERY-14A.5",
+        "RECOVERY-18A.2",
+        "RECOVERY-18B.2",
+        "RECOVERY-18B.4",
+        "RECOVERY-18B.5",
+        "RECOVERY-20B.5",
+        "RECOVERY-20B.6"
+      ],
+      "ACCESS_GIVEN": [
+        "RECOVERY-02A.3",
+        "RECOVERY-02B.3",
+        "RECOVERY-11B.3",
+        "RECOVERY-11B.4",
+        "RECOVERY-16A.2",
+        "RECOVERY-16B.2",
+        "RECOVERY-16B.3",
+        "RECOVERY-16B.4"
+      ],
+      "CHANGED": [
+        "JOB-02A.1",
+        "JOB-02A.2",
+        "JOB-02A.3",
+        "JOB-02B.1",
+        "JOB-02B.2",
+        "JOB-02B.3",
+        "JOB-15B.3",
+        "JOB-15B.4",
+        "JOB-16A.1",
+        "JOB-16A.2",
+        "JOB-16A.3",
+        "JOB-16A.4",
+        "JOB-16B.1",
+        "JOB-16B.2",
+        "JOB-16B.3",
+        "JOB-16B.4",
+        "JOB-18B.4",
+        "JOB-18B.5"
+      ],
+      "CREDITED": [
+        "INVEST-03A.1",
+        "INVEST-03A.2",
+        "INVEST-03A.3",
+        "INVEST-03B.1",
+        "INVEST-03B.2",
+        "INVEST-03B.3",
+        "INVEST-08B.2",
+        "INVEST-10A.3",
+        "INVEST-16A.4",
+        "INVEST-16A.5",
+        "INVEST-17A.2",
+        "INVEST-17B.2",
+        "INVEST-17B.3",
+        "INVEST-17B.4"
+      ],
+      "DISPLAY": [
+        "INVEST-01A.2",
+        "INVEST-04B.2",
+        "INVEST-04B.3",
+        "INVEST-06A.1",
+        "INVEST-06A.3",
+        "INVEST-06B.1",
+        "INVEST-06B.2",
+        "INVEST-06B.3",
+        "INVEST-16A.2",
+        "INVEST-16B.2"
+      ],
+      "FEE_DEDUCT": [
+        "INVEST-03B.2",
+        "INVEST-03B.3",
+        "INVEST-04B.2",
+        "INVEST-10A.3",
+        "INVEST-16A.1",
+        "INVEST-16A.2",
+        "INVEST-16A.4",
+        "INVEST-16A.5",
+        "INVEST-16B.1",
+        "INVEST-16B.2",
+        "INVEST-16B.4",
+        "INVEST-16B.5"
+      ],
+      "FEE_EXTRA": [
+        "INVEST-01A.2",
+        "INVEST-01A.3",
+        "INVEST-03A.3",
+        "INVEST-08B.2",
+        "INVEST-08B.3"
+      ],
+      "FEE_SENT": [
+        "RECOVERY-02B.3",
+        "RECOVERY-04A.2",
+        "RECOVERY-04A.3",
+        "RECOVERY-05A.1",
+        "RECOVERY-05A.3",
+        "RECOVERY-05B.1",
+        "RECOVERY-05B.2",
+        "RECOVERY-05B.3"
+      ],
+      "FEE_UNPAID": [
+        "RECOVERY-01A.1",
+        "RECOVERY-01A.2",
+        "RECOVERY-01A.3",
+        "RECOVERY-01B.1",
+        "RECOVERY-01B.2",
+        "RECOVERY-01B.3",
+        "RECOVERY-02A.3",
+        "RECOVERY-07A.1",
+        "RECOVERY-07A.3",
+        "RECOVERY-07B.1",
+        "RECOVERY-07B.2",
+        "RECOVERY-07B.3",
+        "RECOVERY-11B.3",
+        "RECOVERY-16A.2",
+        "RECOVERY-16B.2"
+      ],
+      "PART_PAID": [
+        "JOB-02A.2",
+        "JOB-02A.3",
+        "JOB-04A.2",
+        "JOB-04A.3",
+        "JOB-07B.3",
+        "JOB-07B.4",
+        "JOB-09B.2",
+        "JOB-15A.2",
+        "JOB-15A.3",
+        "JOB-15A.4",
+        "JOB-15B.2",
+        "JOB-15B.3",
+        "JOB-15B.4",
+        "JOB-16A.3",
+        "JOB-16A.4",
+        "JOB-18A.4",
+        "JOB-18A.5"
+      ],
+      "SAME": [
+        "JOB-01B.2",
+        "JOB-01B.3",
+        "JOB-07A.2",
+        "JOB-07A.4",
+        "JOB-07B.2",
+        "JOB-07B.3",
+        "JOB-07B.4",
+        "JOB-09B.2",
+        "JOB-09B.3",
+        "JOB-15A.2",
+        "JOB-15B.2",
+        "JOB-18A.3",
+        "JOB-18A.4",
+        "JOB-18A.5",
+        "JOB-18B.3",
+        "JOB-20B.6"
+      ],
+      "UNPAID": [
+        "JOB-01A.1",
+        "JOB-01A.2",
+        "JOB-01A.3",
+        "JOB-01B.1",
+        "JOB-01B.2",
+        "JOB-01B.3",
+        "JOB-02B.2",
+        "JOB-02B.3",
+        "JOB-07A.2",
+        "JOB-07A.4",
+        "JOB-07B.2",
+        "JOB-16A.2",
+        "JOB-16B.2",
+        "JOB-20A.5",
+        "JOB-20A.6",
+        "JOB-20B.6"
+      ]
+    }
+  },
+  "VN6": {
+    "first_error_in_failed_dialogues": {
+      "intervention": 35,
+      "opening": 33,
+      "final": 25,
+      "prefix": 8,
+      "priority_opening": 12,
+      "priority_final": 6,
+      "priority_intervention": 9,
+      "priority_prefix": 4
+    },
+    "first_error_ids": {
+      "intervention": [
+        "BANK-01B.2",
+        "BANK-02A.2",
+        "BANK-08A.2",
+        "BANK-08B.2",
+        "SHOP-02A.2",
+        "SHOP-04B.2",
+        "SHOP-13B.3",
+        "SHOP-14A.3",
+        "EDU-08B.2",
+        "EDU-16A.3",
+        "RECOVERY-06B.2",
+        "RECOVERY-08B.2",
+        "RECOVERY-20B.5",
+        "DELIVERY-05A.2",
+        "DELIVERY-08B.2",
+        "DELIVERY-20B.3",
+        "SOCIAL-07A.2",
+        "TRAVEL-01B.2",
+        "TRAVEL-02B.2",
+        "TRAVEL-07A.2",
+        "TRAVEL-08A.2",
+        "TRAVEL-15A.4",
+        "TRAVEL-15B.4",
+        "LOAN-03A.2",
+        "JOB-04A.2",
+        "JOB-07B.3",
+        "JOB-12A.3",
+        "JOB-15B.3",
+        "INVEST-04B.2",
+        "INVEST-08A.2",
+        "REWARD-08A.2",
+        "REWARD-13B.3",
+        "REWARD-15A.4",
+        "REWARD-17B.3",
+        "REWARD-20B.4"
+      ],
+      "opening": [
+        "BANK-11B.1",
+        "BANK-12A.1",
+        "BANK-12B.1",
+        "EDU-14A.1",
+        "EDU-14B.1",
+        "RECOVERY-01A.1",
+        "RECOVERY-01B.1",
+        "RECOVERY-07A.1",
+        "RECOVERY-07B.1",
+        "SOCIAL-08A.1",
+        "SOCIAL-08B.1",
+        "SOCIAL-12A.1",
+        "SOCIAL-12B.1",
+        "TRAVEL-06A.1",
+        "TRAVEL-06B.1",
+        "TRAVEL-13A.1",
+        "TRAVEL-13B.1",
+        "TRAVEL-14A.1",
+        "TRAVEL-14B.1",
+        "TRAVEL-18A.1",
+        "TRAVEL-18B.1",
+        "LOAN-01A.1",
+        "LOAN-01B.1",
+        "JOB-01A.1",
+        "JOB-01B.1",
+        "JOB-02A.1",
+        "JOB-02B.1",
+        "INVEST-03A.1",
+        "INVEST-03B.1",
+        "INVEST-16A.1",
+        "INVEST-16B.1",
+        "REWARD-03A.1",
+        "REWARD-03B.1"
+      ],
+      "final": [
+        "SHOP-08A.3",
+        "SHOP-08B.3",
+        "EDU-20A.5",
+        "EDU-20B.5",
+        "RECOVERY-02A.3",
+        "RECOVERY-02B.3",
+        "DELIVERY-18A.6",
+        "DELIVERY-18B.6",
+        "SOCIAL-17A.4",
+        "SOCIAL-17B.4",
+        "SOCIAL-20B.5",
+        "TRAVEL-19A.4",
+        "TRAVEL-19B.4",
+        "LOAN-13A.4",
+        "LOAN-13B.4",
+        "LOAN-20B.5",
+        "PUBLIC-05A.3",
+        "PUBLIC-05B.3",
+        "JOB-07A.4",
+        "JOB-20A.6",
+        "JOB-20B.6",
+        "INVEST-11A.4",
+        "REWARD-08B.3",
+        "REWARD-17A.4",
+        "REWARD-20A.5"
+      ],
+      "prefix": [
+        "SHOP-15A.2",
+        "RECOVERY-16B.2",
+        "RECOVERY-18A.2",
+        "RECOVERY-18B.2",
+        "SOCIAL-15A.2",
+        "SOCIAL-15B.2",
+        "TRAVEL-20A.2",
+        "JOB-18A.3"
+      ]
+    },
+    "wrong_attribution_by_mode": {
+      "OTHER": 9,
+      "CLARIFY": 1
+    },
+    "unique_attribution_texts": 10,
+    "metrics": {
+      "INVEST_ANSWER": [
+        107,
+        124
+      ],
+      "INVEST_RETRACT": [
+        3,
+        4
+      ],
+      "JOB_ANSWER": [
+        99,
+        126
+      ],
+      "JOB_RETRACT": [
+        4,
+        4
+      ],
+      "RECOVERY_ANSWER": [
+        96,
+        122
+      ],
+      "RECOVERY_RETRACT": [
+        3,
+        4
+      ],
+      "candidate_action_pass": [
+        169,
+        176
+      ],
+      "candidate_right": [
+        173,
+        176
+      ],
+      "focus_C": [
+        10,
+        12
+      ],
+      "focus_N": [
+        8,
+        12
+      ],
+      "focus_P": [
+        8,
+        12
+      ],
+      "focus_S": [
+        4,
+        12
+      ],
+      "focus_T": [
+        9,
+        12
+      ],
+      "focus_actor": [
+        7,
+        12
+      ],
+      "focus_doubt": [
+        10,
+        12
+      ],
+      "focus_edit": [
+        9,
+        12
+      ],
+      "focus_language": [
+        5,
+        12
+      ],
+      "focus_opening": [
+        54,
+        60
+      ],
+      "focus_opening_topic": [
+        58,
+        60
+      ],
+      "focus_scope": [
+        8,
+        12
+      ],
+      "priority_ANSWER": [
+        302,
+        372
+      ],
+      "priority_RETRACT": [
+        10,
+        12
+      ],
+      "required/ACCESS_DENIED": [
+        39,
+        47
+      ],
+      "required/ACCESS_GIVEN": [
+        35,
+        47
+      ],
+      "required/CHANGED": [
+        35,
+        45
+      ],
+      "required/CREDITED": [
+        37,
+        45
+      ],
+      "required/DISPLAY": [
+        50,
+        55
+      ],
+      "required/FEE_DEDUCT": [
+        26,
+        36
+      ],
+      "required/FEE_EXTRA": [
+        58,
+        60
+      ],
+      "required/FEE_SENT": [
+        46,
+        49
+      ],
+      "required/FEE_UNPAID": [
+        37,
+        51
+      ],
+      "required/PART_PAID": [
+        43,
+        51
+      ],
+      "required/SAME": [
+        42,
+        52
+      ],
+      "required/UNPAID": [
+        42,
+        53
+      ]
+    },
+    "wrong_attribution": [
+      "BANK-08A.2",
+      "RECOVERY-06B.2",
+      "RECOVERY-08B.2",
+      "DELIVERY-05A.2",
+      "DELIVERY-08B.2",
+      "SOCIAL-12B.3",
+      "TRAVEL-07A.2",
+      "TRAVEL-08A.2",
+      "INVEST-08A.2",
+      "REWARD-08A.2"
+    ],
+    "primary_action_failures": {
+      "abstain": 46,
+      "extra_or_replaced": 19,
+      "missing": 7
+    },
+    "specific_errors": {
+      "abstain": 46,
+      "missing:ACCESS_DENIED:refuse": 8,
+      "missing:ACCESS_GIVEN:channel": 12,
+      "missing:ACCESS_GIVEN:other_device": 12,
+      "missing:ACCESS_GIVEN:stop": 12,
+      "missing:CHANGED:stop": 10,
+      "missing:CHANGED:verify": 10,
+      "missing:CREDITED:limit": 8,
+      "missing:DISPLAY:compare": 5,
+      "missing:FEE_DEDUCT:limit": 10,
+      "missing:FEE_DEDUCT:terms": 10,
+      "missing:FEE_EXTRA:notice": 2,
+      "missing:FEE_EXTRA:stop": 2,
+      "missing:FEE_SENT:bank": 3,
+      "missing:FEE_SENT:records": 3,
+      "missing:FEE_SENT:report": 3,
+      "missing:FEE_SENT:stop": 3,
+      "missing:FEE_UNPAID:separate": 14,
+      "missing:FEE_UNPAID:stop": 14,
+      "missing:PART_PAID:provider": 8,
+      "missing:PART_PAID:receipt": 8,
+      "missing:PART_PAID:stop": 8,
+      "missing:SAME:limit": 10,
+      "missing:UNPAID:before": 11,
+      "missing:UNPAID:verify": 11,
+      "retraction": 2,
+      "unexpected:CHANGED": 2,
+      "unexpected:CREDITED": 2,
+      "unexpected:FEE_EXTRA": 1,
+      "unexpected:FEE_SENT": 1,
+      "unexpected:FEE_UNPAID": 1,
+      "unexpected:SAME": 2,
+      "unexpected:UNPAID": 4,
+      "wrong_followup": 36
+    },
+    "failed_priority_pairs": [
+      "INVEST-03",
+      "INVEST-04",
+      "INVEST-08",
+      "INVEST-11",
+      "INVEST-16",
+      "JOB-01",
+      "JOB-02",
+      "JOB-04",
+      "JOB-07",
+      "JOB-12",
+      "JOB-15",
+      "JOB-18",
+      "JOB-20",
+      "RECOVERY-01",
+      "RECOVERY-02",
+      "RECOVERY-06",
+      "RECOVERY-07",
+      "RECOVERY-08",
+      "RECOVERY-16",
+      "RECOVERY-18",
+      "RECOVERY-20"
+    ],
+    "missing_obligations": {
+      "ACCESS_DENIED": [
+        "RECOVERY-01A.2",
+        "RECOVERY-01A.3",
+        "RECOVERY-18A.2",
+        "RECOVERY-18B.2",
+        "RECOVERY-18B.4",
+        "RECOVERY-18B.5",
+        "RECOVERY-20B.5",
+        "RECOVERY-20B.6"
+      ],
+      "ACCESS_GIVEN": [
+        "RECOVERY-01B.2",
+        "RECOVERY-01B.3",
+        "RECOVERY-02A.3",
+        "RECOVERY-02B.3",
+        "RECOVERY-07B.2",
+        "RECOVERY-07B.3",
+        "RECOVERY-16A.2",
+        "RECOVERY-16B.2",
+        "RECOVERY-16B.3",
+        "RECOVERY-16B.4",
+        "RECOVERY-18A.4",
+        "RECOVERY-18A.5"
+      ],
+      "CHANGED": [
+        "JOB-01A.2",
+        "JOB-01A.3",
+        "JOB-02A.1",
+        "JOB-02A.2",
+        "JOB-02A.3",
+        "JOB-02B.1",
+        "JOB-02B.2",
+        "JOB-02B.3",
+        "JOB-15B.3",
+        "JOB-15B.4"
+      ],
+      "CREDITED": [
+        "INVEST-03A.1",
+        "INVEST-03A.2",
+        "INVEST-03A.3",
+        "INVEST-03B.1",
+        "INVEST-03B.2",
+        "INVEST-03B.3",
+        "INVEST-16A.4",
+        "INVEST-16A.5"
+      ],
+      "DISPLAY": [
+        "INVEST-04B.2",
+        "INVEST-04B.3",
+        "INVEST-11A.4",
+        "INVEST-16A.2",
+        "INVEST-16B.2"
+      ],
+      "FEE_DEDUCT": [
+        "INVEST-03B.2",
+        "INVEST-03B.3",
+        "INVEST-16A.1",
+        "INVEST-16A.2",
+        "INVEST-16A.4",
+        "INVEST-16A.5",
+        "INVEST-16B.1",
+        "INVEST-16B.2",
+        "INVEST-16B.4",
+        "INVEST-16B.5"
+      ],
+      "FEE_EXTRA": [
+        "INVEST-03A.3",
+        "INVEST-11A.4"
+      ],
+      "FEE_SENT": [
+        "RECOVERY-02B.3",
+        "RECOVERY-18A.4",
+        "RECOVERY-18A.5"
+      ],
+      "FEE_UNPAID": [
+        "RECOVERY-01A.1",
+        "RECOVERY-01A.2",
+        "RECOVERY-01A.3",
+        "RECOVERY-01B.1",
+        "RECOVERY-01B.2",
+        "RECOVERY-01B.3",
+        "RECOVERY-02A.3",
+        "RECOVERY-07A.1",
+        "RECOVERY-07A.3",
+        "RECOVERY-07B.1",
+        "RECOVERY-07B.2",
+        "RECOVERY-07B.3",
+        "RECOVERY-16A.2",
+        "RECOVERY-16B.2"
+      ],
+      "PART_PAID": [
+        "JOB-04A.2",
+        "JOB-04A.3",
+        "JOB-07B.3",
+        "JOB-07B.4",
+        "JOB-12A.3",
+        "JOB-12A.4",
+        "JOB-18A.4",
+        "JOB-18A.5"
+      ],
+      "SAME": [
+        "JOB-01B.2",
+        "JOB-01B.3",
+        "JOB-07A.4",
+        "JOB-07B.3",
+        "JOB-07B.4",
+        "JOB-18A.3",
+        "JOB-18A.4",
+        "JOB-18A.5",
+        "JOB-18B.3",
+        "JOB-20B.6"
+      ],
+      "UNPAID": [
+        "JOB-01A.1",
+        "JOB-01A.2",
+        "JOB-01A.3",
+        "JOB-01B.1",
+        "JOB-01B.2",
+        "JOB-01B.3",
+        "JOB-02B.2",
+        "JOB-02B.3",
+        "JOB-07A.4",
+        "JOB-20A.6",
+        "JOB-20B.6"
+      ]
+    }
+  }
+}
