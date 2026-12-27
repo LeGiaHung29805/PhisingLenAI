@@ -115,3 +115,17 @@ def test_087_presence_and_private_pairs(tmp_path):
     raw = (out/"audit.py").read_text(encoding="utf-8")
     assert 'pairs87(data, base, full, g)' in raw
     assert all(key not in raw for key in ('"label"', '"target"', 'snapshot086', '.fit('))
+
+
+def test_087_reconcile_outputs_and_reject_reassigned_rows():
+    from phisingml.training.leakage_guard import LeakageError
+    from phisingml.training.report_087 import OUT, records, validate, verify_pairs, verify_profiles
+    validate()
+    pairs = records(OUT/"pairs.csv")
+    pairs[0]["n"] = "10889"
+    with pytest.raises(LeakageError, match="partition"):
+        verify_pairs(pairs)
+    profiles = records(OUT/"coverage.csv")
+    next(x for x in profiles if x["fid"] == "70" and x["subset"] == "no_html")["available"] = "102"
+    with pytest.raises(LeakageError):
+        verify_profiles(profiles)

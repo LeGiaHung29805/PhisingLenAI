@@ -603,12 +603,16 @@
 
 ## Lộ trình 087–092
 
-- [ ] F8701 Rà hai nhật ký, đăng ký [lộ trình](plan.md#lộ-trình-087092) và nguồn định nghĩa.
-- [ ] F8702 Đối chiếu 70 ↔ 62 và 87 lượt lịch sử. Phân biệt tương đương, gần đúng, đã thử và thiếu.
-- [ ] F8703 Đóng gói bảng không nhãn theo bản chụp, kiểm ghép và độ phủ trên Kaggle.
-- [ ] F8704 Rà nguồn, kiểm rủi ro học theo nhóm, kiểm thử, ghi báo cáo và bàn giao.
+- [x] F8701 Rà hai nhật ký, đăng ký [lộ trình](plan.md#lộ-trình-087092) và nguồn định nghĩa.
+- [x] F8702 Đối chiếu 70 ↔ 62 và 87 lượt lịch sử. Phân biệt tương đương, gần đúng, đã thử và thiếu.
+- [x] F8703 Đóng gói bảng không nhãn theo bản chụp, kiểm ghép và độ phủ trên Kaggle.
+- [x] F8704 Rà nguồn, kiểm rủi ro học theo nhóm, kiểm thử, ghi báo cáo và bàn giao.
 - [ ] F8801 Đối chứng riêng quan hệ trường nhập, form, đích và đăng nhập hợp lệ.
 - [ ] F8901 Đối chứng vùng thương hiệu và khả năng tổng quát hóa ngoài miền quen.
 - [ ] F9001 Kiểm độ phủ và thử riêng tín hiệu tải tệp, liên kết, nội dung ẩn.
 - [ ] F9101 Ablation, độ bền theo thời gian, nhóm và nguồn.
 - [ ] F9201 Kiểm điều kiện và xác nhận mới từng tuyến khi đủ căn cứ. Giữ test đóng.
+
+### Bằng chứng 087 · Bảng đối chiếu CompPhish và B3
+
+Kaggle 155424364 v1 và 155430227 v1 COMPLETE. Kế hoạch 30b94db, mã 82731f9 và 1995a4f. 362 kiểm thử đạt. 70 định nghĩa, 62 cột gốc, 115 mục theo họ biến và 87 lượt lịch sử. Gắn thử 67 cột, 10.889 hàng và 8.321 nhóm. Kiểm 7.907 cặp trên 10.787 trang. Không fit, W50 của 083 vẫn 86,27% / 1,40% trên pilot. [Báo cáo](../../../../reports/kaggle-087.md) · [Bàn giao](../../../next_turn/2026-12-27-087-feature-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-087-feature-audit.md). 088 tách trạng thái đích của đúng form và đo FP đăng nhập hợp lệ. Giữ Phish360 riêng đến khi rõ quyền, thời điểm và trùng nhóm.

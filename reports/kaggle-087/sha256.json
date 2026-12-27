@@ -1,0 +1,33 @@
+{
+  "kernel": 155424364,
+  "version": 1,
+  "dataset": 14883576,
+  "dataset_version": 1,
+  "private": true,
+  "script_lf": "f8bfffd9ba5a28d2e77bb39245efebe5144055195e252536f13eb132a9f52715",
+  "pull_windows": "f8b822473d03585cfcb50c913c08d8fa29d55a45f71ee9c160edec5f844610d8",
+  "files": {
+    "b3.csv": "db0422a7c4ca592d7d46e00de6743cbc9cad49c8884669ef8ce341fd5acbac8e",
+    "config087.json": "3973a5b6ae2221776194d44a5f8418ef1deb67fcb91774bd5122458c312728db",
+    "coverage.csv": "9996f721abe14fe2f4dd74fc46b9351d41bd985c5e115385d0552fda055f6f68",
+    "equality.csv": "dc98a70edb2a36baacf590165bc9dc4a7f76eef1800ca6c29feb492a9dd71e21",
+    "fields087.json": "c5cc759774e635c0c57a03da64190054fe0ca3167f5cbb81c1776fd40eadb4e1",
+    "history.csv": "bfb4f364fab8f669925b71f4164c17c22e4dba8d7331101d57b12381451e3b7a",
+    "kaggle-log.json": "33c570172a2d983a3fa9e8f2ce98bb7d0facf958609ea1abcd5d18362f6227c7",
+    "mapping.csv": "cd04b295d25a8d32e7fedf18973689974c3db85641960b0b9fa1f89e6435cb37",
+    "paired-config.json": "db99e4b0ba4596f4973b301f91b196f644dc77984228cc47b4a67c3becd79822",
+    "paired-log.json": "d038d3d2ebbd0cb61fa91bc36669d75ca3ddd57f53f23650ced4693734442c0d",
+    "pairs.csv": "496eea0e3319dd6fa104ea73972d39d88451c74c90695aa9f79209bfb00ac69d",
+    "summary.csv": "81dcd46837b0f1b6f3a8f719c1b14a4567e0c551f2e781c3d6c06c53796e85e9",
+    "tried.csv": "41d102580704409bb40e283291dd1e4a479da2def075852a060a7d23851b933b"
+  },
+  "paired": {
+    "kernel": 155430227,
+    "version": 1,
+    "dataset": 14883576,
+    "dataset_version": 1,
+    "private": true,
+    "script_lf": "fd4e234b2c01f7940aa551852c79ef3ec249aff4558a4d8f8be82aa99ba76e3d",
+    "pull_windows": "d7db02efaaa12abcadf7a92570459b6cda57d761fd83578e8e2acd5aecca68eb"
+  }
+}

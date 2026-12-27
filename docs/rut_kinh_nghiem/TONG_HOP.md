@@ -1,4 +1,4 @@
-# Sổ rủi ro ML sau 086
+# Sổ rủi ro ML sau 087
 
 Đọc cùng [kiểm kê từng lượt](../../reports/kaggle-082/history.csv), [bàn giao](../next_turn/README.md) và [báo cáo 082](../../reports/kaggle-082.md). Mỗi khi thay đổi bằng chứng, cập nhật trạng thái và lượt kiểm tiếp.
 
@@ -21,3 +21,4 @@
 | [084](2026-12-27-084-root-paired.md) | Đổi ngưỡng tái hiện cả 1.228 thay đổi W50. 5 fold vượt trần thêm 80 FP, trong đó 43 HTTPS gốc. Khoảng chênh FPR chứa 0. | 085 tách sai lệch thành phần URL, tỷ lệ lỗi trong nhóm và lỗi lặp. Không học từ held. Lưu cả quyết định tune ở lần fit tiếp. |
 | [085](2026-12-27-085-root-bias.md) | Chỉ 5/16 ô có ≥20 nhóm mỗi lớp. Đảo HTTPS đổi 18,61% quyết định W50. Có 179 phishing HTTPS ngoài gốc cả B1 và B3 cùng sai, W50 luôn cách ngưỡng trên 0,10. | Kiểm nguồn và bản chụp cùng thời điểm, tìm đối chứng mới hai lớp. Chưa đủ căn cứ quy cho một feature. Không dùng nhãn ngoài để chỉnh mô hình. Giữ ROOT 083 và test đóng. |
 | [086](2026-12-27-086-root-misses.md) | 179 trang thuộc 80 nhóm. 10.889 nhãn khớp nguồn. 55 trang có trường nhạy cảm không gắn được form nhưng chỉ thuộc 7 nhóm. 79 trang chưa thấy đích gửi rõ. | Không đổi nhãn từ cụm văn bản. Cách ly target và lỗi held. Kiểm riêng trạng thái đích trên nhóm mới, chú ý đăng nhập hợp lệ. Chưa có bằng chứng hành vi sau khi chạy trang. G2 mở. |
+| [087](2026-12-27-087-feature-audit.md) | Chỉ 7 cột cùng công thức, 5 cột gần nghĩa trùng thực nghiệm và 5 cột hằng. F70 lệch B35 trên 162 trang. F40, F59, F61 thay đổi theo đợt. Không quy cờ khác miền là phishing hoặc coi bản sao số đo là thêm bằng chứng. | 088 tách trạng thái đích của đúng form và đo FP đăng nhập hợp lệ. Giữ Phish360 riêng đến khi rõ quyền, thời điểm và trùng nhóm. |
