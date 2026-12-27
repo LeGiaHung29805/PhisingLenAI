@@ -2,7 +2,7 @@
 
 Mở **ENG02_Workbench_Demo_2026-12-17.html** trong cùng thư mục. Bấm **Các phần mới** để xem những thay đổi gần nhất.
 
-Đây là bản xem thử, dùng dữ liệu giả. Trang không mở website thay bạn và không có kết quả đánh giá thật. Tải lại trang sẽ xóa các lượt thử trong trang đó.
+Đây là bản xem thử, dùng dữ liệu giả. Trang đọc URL và bản sao HTML tĩnh. Điểm đánh giá chỉ là điểm minh họa trong sáu tình huống mẫu. Lịch sử, tùy chọn, phản hồi và hướng dẫn dùng chung trong phiên trình duyệt. Tải lại hoặc chuyển giữa hai trang trong cùng tab vẫn giữ dữ liệu. Hai tab được mở đồng thời từ cùng địa chỉ máy chủ cũng đồng bộ trực tiếp.
 
 | Chức năng | Bạn làm gì? | Bạn nhận được gì? |
 |---|---|---|
@@ -16,9 +16,9 @@ Mở **ENG02_Workbench_Demo_2026-12-17.html** trong cùng thư mục. Bấm **C�
 | Bỏ qua hỏi thêm | Bấm Bỏ qua hoặc Bỏ qua và xem lời khuyên | Vẫn xem được hướng dẫn mà không phải trả lời |
 | Xem lời khuyên | Xác nhận sau khi kiểm tra lại câu trả lời | Biết việc nên làm tiếp, thông tin còn thiếu và điều cần kiểm tra qua kênh chính thức |
 | Góp ý | Chọn phần cần góp ý và loại vấn đề | Quản trị viên thấy rõ góp ý nói về căn cứ, câu hỏi hay lời khuyên nào |
-| Xem lịch sử | Vào Lịch sử; chọn Tiếp tục hoặc Xem kết quả | Quay lại đúng lượt đang làm dở hoặc đã hoàn tất trong trang đang mở |
+| Xem lịch sử | Vào Lịch sử; chọn Tiếp tục hoặc Xem kết quả | Quay lại đúng lượt đang làm dở hoặc đã hoàn tất trong phiên trình duyệt |
 | Xóa lượt thử | Xóa một lượt hoặc xóa lịch sử, rồi xác nhận | Xóa nội dung thử của bạn; mẫu hướng dẫn đã tách và góp ý đã gửi không tự bị xóa theo |
-| Đổi tùy chọn | Bật/tắt lời mời trả lời, phần soạn lời khuyên, ghi nhớ cách trình bày, đóng góp mẫu; chọn giải thích ngắn | Tự chọn cách nhận hỗ trợ; hai lựa chọn ghi nhớ và đóng góp mặc định tắt, không buộc phải bật cùng nhau |
+| Đổi tùy chọn | Bật/tắt lời mời trả lời, phần soạn lời khuyên, ghi nhớ cách trình bày, đóng góp mẫu; chọn giải thích ngắn | Tự chọn cách nhận hỗ trợ; xác minh và trình bày được ghim cho lượt mới. Tắt diễn giải hoặc đóng góp có hiệu lực ngay. Hai lựa chọn ghi nhớ và đóng góp mặc định tắt |
 | Xem hướng dẫn thay đổi | Xem thông báo khi bản hướng dẫn đổi | Lượt cũ giữ đánh giá ban đầu; hướng dẫn đã thu hồi được thay bằng lời khuyên chung |
 
 Sau khi kết thúc, không sửa thêm câu trả lời trong lượt đó. Nếu tình huống thay đổi, hãy tạo lượt mới. Không nhập mật khẩu, mã xác nhận, thông tin thẻ hay dữ liệu thật vào bản thử.

@@ -5,11 +5,13 @@
 </p>
 
 <p align="center">
-  <strong>Dự án nghiên cứu · Đặc tả v4.1 · Đang phát triển</strong>
+  <strong>Dự án nghiên cứu · Đặc tả v4.1 · Frontend redesign v14</strong>
 </p>
 
 <p align="center">
-  <a href="docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html">Prototype mới</a> ·
+  <a href="PhisingLenAI-frontend-redesign-v14.zip">Tải frontend v14</a> ·
+  <a href="docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html">Trang người dùng</a> ·
+  <a href="docs/specs/v4.1/ENG02_Admin_Dashboard_2026-12-17.html">Trang quản trị</a> ·
   <a href="TREE.md">Bản đồ thư mục</a> ·
   <a href="docs/BAN_GIAO_PHISINGLENAI_2026-12-17/">Bộ bàn giao</a> ·
   <a href="docs/specs/001-phishing-assessment/spec.md">Yêu cầu sản phẩm</a> ·
@@ -19,13 +21,25 @@
 
 ---
 
+## Xem giao diện frontend v14
+
+Bản redesign v14 dành cho nhánh `PhuongThao/frontend-redesign`. Hai trang trong bản phát hành là đúng giao diện đã kiểm tra trên localhost.
+
+1. Mở [PhisingLenAI-frontend-redesign-v14.zip](PhisingLenAI-frontend-redesign-v14.zip) và tải file xuống từ GitHub.
+2. Giải nén toàn bộ ZIP. Mở `ENG02_Workbench_Demo_2026-12-17.html` để xem trang người dùng và `ENG02_Admin_Dashboard_2026-12-17.html` để xem trang quản trị. File `phishlens-theme.css` cần nằm cùng thư mục.
+3. Để thử toàn bộ luồng đồng bộ giữa hai trang, mở terminal trong thư mục đã giải nén, chạy `python -m http.server 5173`, sau đó mở `http://127.0.0.1:5173/ENG02_Workbench_Demo_2026-12-17.html`.
+
+Nếu sử dụng mã nguồn, chạy `npm ci` rồi `npm run dev` trong thư mục `frontend`. Mở đúng địa chỉ Vite in ra với đường dẫn `/ENG02_Workbench_Demo_2026-12-17.html`. Mã nguồn hai trang và CSS nằm trong `docs/specs/v4.1/`.
+
+Các chức năng và phạm vi đánh giá HAX của v14 được mô tả trong [báo cáo kiểm tra](docs/specs/v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md).
+
 ## Dành cho người tiếp nhận dự án
 
 Bắt đầu với ba tài liệu sau để xem sản phẩm và biết phải làm tiếp ở đâu:
 
 | Mở tài liệu | Bạn sẽ biết gì? |
 |---|---|
-| **[Prototype mới](docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html)** | Xem thử các luồng người dùng, quản trị và nút **Các phần mới** |
+| **[Frontend v14](PhisingLenAI-frontend-redesign-v14.zip)** | Bản chạy sẵn gồm trang người dùng, trang quản trị và CSS dùng chung |
 | **[TREE.md — bản đồ thư mục](TREE.md)** | Từng thư mục dùng để làm gì và nơi cần sửa khi phát triển |
 | **[Thư mục bàn giao](docs/BAN_GIAO_PHISINGLENAI_2026-12-17/)** | Toàn bộ bản thử, chức năng user/admin, hướng dẫn backend, PostgreSQL và kết quả kiểm tra |
 
@@ -79,7 +93,7 @@ Mở file sau bằng trình duyệt:
 docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html
 ```
 
-Chọn một tình huống mẫu để xem thử. Cách này không cần cài thư viện, chạy API hoặc cung cấp khóa dịch vụ. Chỉ dùng dữ liệu giả; tải lại trang sẽ đặt lại trạng thái bản thử.
+Chọn một tình huống mẫu để xem thử. Cách này không cần cài thư viện, chạy API hoặc cung cấp khóa dịch vụ. Chỉ dùng dữ liệu giả. Khi chạy qua cùng máy chủ cục bộ, lịch sử, tùy chọn và phản hồi được đồng bộ trong phiên trình duyệt.
 
 ### Chạy khung ứng dụng
 
@@ -103,7 +117,7 @@ npm ci
 npm run dev
 ```
 
-Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu hiển thị tình trạng kết nối và nút mở Workbench.
+Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu chuyển đến Workbench v14. Nếu cần mở trực tiếp, truy cập đường dẫn `/ENG02_Workbench_Demo_2026-12-17.html`.
 
 Kiểm tra phần xử lý tại `http://127.0.0.1:8000/api/v1/phishing/health`. Kết quả mong đợi:
 

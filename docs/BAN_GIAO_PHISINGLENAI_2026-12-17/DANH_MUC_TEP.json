@@ -1,10 +1,10 @@
 {
   "package": "BAN_GIAO_PHISINGLENAI_2026-12-17",
-  "created_at_utc": "2026-12-17T07:08:07.864518+00:00",
-  "source_commit": "da3a7eb4cb03e0a4bbd5ef953296661adca9ce97",
+  "created_at_utc": "2026-12-27T08:47:43.768161+00:00",
+  "source_commit": "804a01707f7489f121557a2b8c99583c477d40dd",
   "includes_uncommitted_work": true,
   "scope": "Documentation, runnable offline prototypes, SQL and synthetic fixtures; no secrets or full application checkout",
-  "file_count": 76,
+  "file_count": 79,
   "files": [
     {
       "path": "00_DOC_DAU_TIEN.md",
@@ -14,18 +14,32 @@
       "note": "Guide authored for this package"
     },
     {
+      "path": "01_PROTOTYPE/ENG02_Admin_Dashboard_2026-12-17.html",
+      "bytes": 116937,
+      "sha256": "d407a58f1cfb1dc2f48d4b938f4e086b343fe3b7b0ac704b1ea03176c8b43aee",
+      "source": "docs/specs/v4.1/ENG02_Admin_Dashboard_2026-12-17.html",
+      "source_sha256": "d407a58f1cfb1dc2f48d4b938f4e086b343fe3b7b0ac704b1ea03176c8b43aee"
+    },
+    {
       "path": "01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html",
-      "bytes": 93649,
-      "sha256": "40178aa7e5f1c28e75ce8554a6b4ddcf0b2bfb7ea1ef93ab83c645b0db951274",
+      "bytes": 116782,
+      "sha256": "43cd6f9b46ebdb75d1701276f602fa64afd292459f9f37ad1d62b1c28e93b749",
       "source": "docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html",
-      "source_sha256": "40178aa7e5f1c28e75ce8554a6b4ddcf0b2bfb7ea1ef93ab83c645b0db951274"
+      "source_sha256": "43cd6f9b46ebdb75d1701276f602fa64afd292459f9f37ad1d62b1c28e93b749"
     },
     {
       "path": "01_PROTOTYPE/ENG02_Workbench_v4.1.html",
-      "bytes": 88490,
-      "sha256": "2c1756cb25b21d97340d1a243cfb16296342ca6a2cc2a25363ad67171e778dbd",
+      "bytes": 111917,
+      "sha256": "2b740eb03d5707bc333a90538a39368bd3c95d7cdc7d85ea31a0d53fef8315e5",
       "source": "docs/specs/v4.1/ENG02_Workbench_v4.1.html",
-      "source_sha256": "2c1756cb25b21d97340d1a243cfb16296342ca6a2cc2a25363ad67171e778dbd"
+      "source_sha256": "2b740eb03d5707bc333a90538a39368bd3c95d7cdc7d85ea31a0d53fef8315e5"
+    },
+    {
+      "path": "01_PROTOTYPE/phishlens-theme.css",
+      "bytes": 80475,
+      "sha256": "10a8b8f003abd7e5583017a6b28aa88618765346daa676d9c40449356dd76c0c",
+      "source": "docs/specs/v4.1/phishlens-theme.css",
+      "source_sha256": "10a8b8f003abd7e5583017a6b28aa88618765346daa676d9c40449356dd76c0c"
     },
     {
       "path": "01_THU_TU_LAM_P1_P2.md",
@@ -36,17 +50,17 @@
     },
     {
       "path": "02_CHUC_NANG/CHUC_NANG_NGUOI_DUNG.md",
-      "bytes": 3932,
-      "sha256": "d7783d0bf212a17f6f9142e02895017db3721442ed30e686c3e141ce02a11e6a",
+      "bytes": 4285,
+      "sha256": "7e5465a466f733a96a5c0d9094e15f25ea04262058ae9c85aefd31736faa375a",
       "source": "docs/specs/v4.1/CHUC_NANG_NGUOI_DUNG.md",
-      "source_sha256": "46590cca52280a61b3d6c437c767492bf07ae7050a4ba8ffab5d89ba37f36345"
+      "source_sha256": "2292bd15eacf1feca233b1a45f60a13259168c2027a02e4de6011c3a4960206f"
     },
     {
       "path": "02_CHUC_NANG/CHUC_NANG_QUAN_TRI.md",
-      "bytes": 4531,
-      "sha256": "339ec3cfce3b0f436fd72a5dcf7df19a172f1e4ff7faab574fd3df63e068ddd8",
+      "bytes": 4748,
+      "sha256": "695242a78629925696a73f8416202bda4704af72be6d743e556d6b8ee112a2fa",
       "source": "docs/specs/v4.1/CHUC_NANG_QUAN_TRI.md",
-      "source_sha256": "2c64ff92dc0cd35768140ced6f1028b392b228eb9e969b4ab1d3cede5a3d91fe"
+      "source_sha256": "1b3f5e7cd91822c0f9042d0969ed22c81d8663ad938039505f9d782ac7e044d8"
     },
     {
       "path": "03_BACKEND/00_HUONG_DAN_BACKEND.md",
@@ -162,10 +176,10 @@
     },
     {
       "path": "06_KIEM_TRA/KET_QUA_KIEM_TRA_BAN_MOI.md",
-      "bytes": 5862,
-      "sha256": "3b42201ae8e2facc1372f9fb284cba446e6a78e0d4911e7ac38957d67e29d855",
+      "bytes": 17670,
+      "sha256": "54666e2de2da44484e61a0721a5285b50b0c5e67dce16c8e3abc79545065c5ae",
       "source": "docs/specs/v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md",
-      "source_sha256": "beefe3681508041f9481ef6b6b5ac63bfb1beb143f2a2e478107748d37f131da"
+      "source_sha256": "a3ee13360464bbb9c30711ee1be6b346d961bbd9ea6b742cd32c518f7a0dce27"
     },
     {
       "path": "06_KIEM_TRA/KIEM_TRA_BO_BAN_GIAO.md",
@@ -190,17 +204,24 @@
     },
     {
       "path": "06_KIEM_TRA/scripts/check_workbench.cjs",
-      "bytes": 8201,
-      "sha256": "67e02b279e8a486ace0a2d16d65d6d5b41e96f693c891d0bdb43506c5dc76d5a",
+      "bytes": 8210,
+      "sha256": "09dd7f31e372543abc136911e546f813f51b74e64824fc4f81133eb3a46f07f5",
       "source": "scripts/check_workbench.cjs",
-      "source_sha256": "b611382c4ed926c311eb9e942351df9a466cc681926bea6494e22095019ef227"
+      "source_sha256": "e9973de7548818f0c05e7f4e1600141edc39f862f7591fcece7c787e18fa6cb2"
     },
     {
       "path": "06_KIEM_TRA/scripts/check_workbench_demo.cjs",
-      "bytes": 1741,
-      "sha256": "df43e7191b3b4305e23fd1de494cf0de19d442901297f984d20e5d1cc024634d",
+      "bytes": 2264,
+      "sha256": "debfc004505b90091c0329d6f22b2e3fe75cd6f855289f5e1cce113ca858db44",
       "source": "scripts/check_workbench_demo.cjs",
-      "source_sha256": "38c7252b6c00fd97b60c875d329089405dae0459cdcd73ceb3f1fdc72c5dff1c"
+      "source_sha256": "f3f28b3b1af0ad31beaacfbc1c216beb1f11068f2f95f2b352cdecebab0d819a"
+    },
+    {
+      "path": "06_KIEM_TRA/scripts/check_workbench_sync.cjs",
+      "bytes": 5883,
+      "sha256": "fb4ce8221abd2de414bfdc0d897c55025b6a45cad146b3c07136e9967298030b",
+      "source": "scripts/check_workbench_sync.cjs",
+      "source_sha256": "04138667ee491d8ee31a77f626eeadd854fa506a607ad07e0638ff5c9f34c9a9"
     },
     {
       "path": "06_KIEM_TRA/validation.md",

@@ -47,7 +47,8 @@ def mapping() -> dict[Path, Path]:
     for source in (ROOT / "frontend/src").rglob("README.md"):
         rel = source.relative_to(ROOT)
         result[rel] = Path("07_TAI_LIEU_THAM_CHIEU") / rel
-    for name in ["ENG02_Workbench_v4.1.html", "ENG02_Workbench_Demo_2026-12-17.html"]:
+    for name in ["ENG02_Workbench_v4.1.html", "ENG02_Workbench_Demo_2026-12-17.html",
+                 "ENG02_Admin_Dashboard_2026-12-17.html", "phishlens-theme.css"]:
         result[DOCS / name] = Path("01_PROTOTYPE") / name
     for name in ["CHUC_NANG_NGUOI_DUNG.md", "CHUC_NANG_QUAN_TRI.md"]:
         result[DOCS / name] = Path("02_CHUC_NANG") / name
@@ -67,7 +68,7 @@ def mapping() -> dict[Path, Path]:
         else:
             target = Path("03_BACKEND") / rel
         result[FEATURE / rel] = target
-    for name in ["check_workbench.cjs", "check_workbench_demo.cjs"]:
+    for name in ["check_workbench.cjs", "check_workbench_demo.cjs", "check_workbench_sync.cjs"]:
         result[Path("scripts") / name] = Path("06_KIEM_TRA/scripts") / name
     return result
 
@@ -155,6 +156,7 @@ def main() -> None:
                                 "../../01_PROTOTYPE/ENG02_Workbench_v4.1.html")
             text = text.replace("../docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html",
                                 "../../01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html")
+            text = text.replace("../docs/specs/v4.1", "../../01_PROTOTYPE")
             data = text.encode("utf-8")
         output = DEST / target
         output.parent.mkdir(parents=True, exist_ok=True)
