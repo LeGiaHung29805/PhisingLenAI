@@ -1,0 +1,151 @@
+{
+  "edition": "VN-SCOPE-5",
+  "status": "DRAFT_LOCAL",
+  "kind": "SYNTHETIC_HINT_ONLY",
+  "cards": [
+    {
+      "topic": "INVEST",
+      "code": "DISPLAY",
+      "text": "Lệnh rút lãi trên nền tảng đầu tư báo hoàn tất. Tiền mới hiện trong ứng dụng, thực tế tài khoản ngân hàng chưa tăng.",
+      "phrases": [
+        "Màn hình nhảy số nhưng tiền không về",
+        "Chỉ có thông báo thành công trên sàn",
+        "Số dư trong ngân hàng vẫn vậy"
+      ],
+      "guard": "Có số dư trên sàn, chưa xác nhận thực nhận",
+      "question": "Đã thấy khoản tiền vào tài khoản của bạn hay chỉ có con số trên sàn?"
+    },
+    {
+      "topic": "INVEST",
+      "code": "CREDITED",
+      "text": "Người rút vốn đầu tư đã tự kiểm tra biến động số dư tại ngân hàng của mình. Khoản rút thực sự được ghi có.",
+      "phrases": [
+        "Có bút toán tiền vào khi rút vốn",
+        "Ngân hàng cộng đúng khoản lãi",
+        "Tiền rút về tài khoản thật rồi"
+      ],
+      "guard": "Phải là tài khoản của người dùng, không phải ảnh người khác gửi",
+      "question": "Bạn đã tự thấy tiền vào tài khoản của mình hay mới thấy ảnh biên nhận?"
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_EXTRA",
+      "text": "Để mở lệnh rút vốn, bên môi giới đòi người đầu tư nộp riêng thêm tiền thuế, tiền đối ứng hoặc phí xác minh trước.",
+      "phrases": [
+        "Chuyển ngoài tiền phí mới được rút",
+        "Nạp thêm để gỡ lệnh",
+        "Đòi ứng thuế trước khi trả lãi"
+      ],
+      "guard": "Yêu cầu đóng thêm không có nghĩa đã đóng",
+      "question": "Họ yêu cầu chuyển thêm một khoản riêng hay khấu trừ ngay trong lệnh rút?"
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_DEDUCT",
+      "text": "Bảng tính lãi trên sàn ghi sẽ khấu trừ phí trực tiếp từ khoản được rút. Không nêu yêu cầu chuyển tiền riêng.",
+      "phrases": [
+        "Cấn tiền công vào khoản rút",
+        "Phí được trừ tại nguồn",
+        "Nhận phần còn lại sau khi trừ phí"
+      ],
+      "guard": "Khấu trừ trong lệnh chưa chứng minh người dùng đã nhận tiền",
+      "question": "Phí được trừ trong khoản rút hay bạn phải gửi riêng?"
+    },
+    {
+      "topic": "JOB",
+      "code": "UNPAID",
+      "text": "Nơi nhận cộng tác viên đề nghị đặt tiền giữ ca làm trước. Người xin việc vẫn giữ tiền và chưa ứng khoản nào.",
+      "phrases": [
+        "Chưa cọc tiền để nhận việc",
+        "Chưa đưa đồng nào cho tuyển dụng",
+        "Được yêu cầu ứng nhưng chưa gửi"
+      ],
+      "guard": "Phải phân biệt chưa nộp gì với chưa nộp nốt",
+      "question": "Bạn đã gửi bất kỳ khoản tiền nào cho bên giao việc chưa?"
+    },
+    {
+      "topic": "JOB",
+      "code": "PART_PAID",
+      "text": "Người tìm việc đã giao một phần khoản cọc nhận nhiệm vụ, chưa trả hết tiền ứng cho bên tuyển dụng.",
+      "phrases": [
+        "Ứng trước được một ít tiền làm việc",
+        "Mới đưa nửa tiền nhận đơn",
+        "Đặt cọc ca còn thiếu phần sau"
+      ],
+      "guard": "Đã chuyển một phần khác với mới dự tính chuyển",
+      "question": "Bạn mới dự định ứng hay đã chuyển một phần tiền nhận việc?"
+    },
+    {
+      "topic": "JOB",
+      "code": "CHANGED",
+      "text": "Bên giao việc thay tài khoản ngân hàng hoặc ví thụ hưởng tiền đặt cọc. Nơi nộp tiền ứng khác lúc đăng tuyển.",
+      "phrases": [
+        "Đổi chủ tài khoản nhận tiền nhiệm vụ",
+        "Đầu nhận cọc việc làm khác trước",
+        "Bắt gửi sang số ví mới"
+      ],
+      "guard": "Đổi số liên hệ hay tài khoản nhận lương không đồng nghĩa đổi bên thu tiền",
+      "question": "Họ đổi nơi thu tiền ứng hay chỉ đổi người nhắn tin cho bạn?"
+    },
+    {
+      "topic": "JOB",
+      "code": "SAME",
+      "text": "Nơi thu tiền ứng tuyển vẫn dùng đúng tài khoản nhận như trước. Tên chủ ví nhận cọc công việc không đổi.",
+      "phrases": [
+        "Giữ nguyên số tài khoản nhận cọc",
+        "Địa chỉ ví nhận ứng vẫn y cũ",
+        "Chủ thụ hưởng giữ ca vẫn giống ban đầu"
+      ],
+      "guard": "Không suy ra việc tuyển dụng đã được xác thực",
+      "question": "Nơi thu tiền cọc vẫn như trước hay bạn chỉ thấy tên người liên hệ giống nhau?"
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_UNPAID",
+      "text": "Sau thiệt hại ban đầu, dịch vụ nhận lấy lại khoản tiền bị lừa yêu cầu phí hồ sơ. Nạn nhân chưa đưa tiền công cho dịch vụ.",
+      "phrases": [
+        "Chưa nộp phí thu hồi",
+        "Chưa trả thêm cho bên gỡ tiền",
+        "Tiền công đòi hộ vẫn chưa chuyển"
+      ],
+      "guard": "Tách tiền đã mất trước đó khỏi khoản trả cho người giúp",
+      "question": "Chỉ có tiền mất lần đầu hay bạn còn chuyển phí cho nhóm nhận đòi lại?"
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_SENT",
+      "text": "Người bị lừa đã trả thêm tiền công cho nhóm hứa thu hồi số tiền mất trước đó. Khoản phí dịch vụ đã chuyển đi.",
+      "phrases": [
+        "Đã nộp phí lấy lại tiền",
+        "Gửi tiền cho bên nhận truy vết",
+        "Trả công nhóm đòi tiền hộ rồi"
+      ],
+      "guard": "Không tính tiền do người khác gửi đến hoặc khoản mất đầu tiên",
+      "question": "Khoản bạn vừa gửi là tiền mất ban đầu hay phí trả thêm để lấy lại tiền?"
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "ACCESS_DENIED",
+      "text": "Nhóm hứa đòi lại tiền đề nghị điều khiển thiết bị từ xa nhưng chủ máy chưa đồng ý, đã từ chối hoặc chưa cấp quyền.",
+      "phrases": [
+        "Từ chối cho nhóm thu hồi vào máy",
+        "Chưa mở quyền thao tác hộ",
+        "Đề nghị điều khiển bị từ chối"
+      ],
+      "guard": "Chỉ có yêu cầu thì chưa rõ người dùng đã đồng ý hay chưa",
+      "question": "Bạn có cho nhóm thu hồi thao tác trên máy không, hay họ mới chỉ hỏi?"
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "ACCESS_GIVEN",
+      "text": "Chủ thiết bị đã cấp quyền truy cập và để dịch vụ nhận thu hồi tiền tự điều khiển điện thoại hoặc máy tính.",
+      "phrases": [
+        "Cho người hứa lấy lại tiền vào máy",
+        "Đã bật quyền điều khiển từ xa",
+        "Bên truy tiền đã được thao tác hộ"
+      ],
+      "guard": "Cài ứng dụng hay nhìn màn hình chưa chứng minh đã cấp quyền",
+      "question": "Bạn đã bật quyền để bên thu hồi tự thao tác hay mới xem hướng dẫn?"
+    }
+  ]
+}

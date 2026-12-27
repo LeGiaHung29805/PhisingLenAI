@@ -1,0 +1,723 @@
+{
+  "edition": "VN-SCOPE-5",
+  "profiles": [
+    {
+      "id": "Q01",
+      "text": "Tôi muốn đối chiếu giao dịch rút tiền đầu tư trên sàn.",
+      "aliases": [
+        "rút vốn",
+        "rút tiền sàn",
+        "rút từ sàn",
+        "sàn giao dịch",
+        "rút khỏi sàn",
+        "lệnh rút",
+        "rút trên sàn",
+        "chốt lời",
+        "rút tiền về",
+        "rút tiền đầu tư",
+        "rút tiền từ sàn",
+        "tiền rút",
+        "rút tiền trên sàn",
+        "app báo rút"
+      ]
+    },
+    {
+      "id": "Q02",
+      "text": "Tình hình rút lãi từ khoản đầu tư hoặc góp vốn thế nào?",
+      "aliases": [
+        "rút lãi",
+        "rút lời",
+        "rút lợi nhuận",
+        "góp vốn",
+        "đầu tư",
+        "cổ tức",
+        "môi giới",
+        "cổ phiếu",
+        "tiền lời",
+        "tiền lãi",
+        "chứng khoán",
+        "tiền ảo",
+        "sàn forex",
+        "lợi nhuận",
+        "rút gốc",
+        "tiền sinh lời"
+      ]
+    },
+    {
+      "id": "Q03",
+      "text": "Có khoản chênh giữa màn hình và số dư ngân hàng.",
+      "aliases": [
+        "số dư",
+        "tiền về ngân hàng",
+        "tiền vô tài khoản",
+        "tiền về tài khoản",
+        "sổ phụ",
+        "tài khoản thật",
+        "sao kê",
+        "vào tài khoản",
+        "bank báo",
+        "báo có",
+        "ghi có"
+      ]
+    },
+    {
+      "id": "Q04",
+      "text": "Ứng dụng ghi rút thành công nhưng ngân hàng chưa thấy tiền.",
+      "aliases": [
+        "chưa nhận được",
+        "chưa thấy tiền",
+        "chưa ghi có",
+        "chưa nhúc nhích",
+        "không nhúc nhích",
+        "không tăng",
+        "chưa tăng",
+        "chưa về",
+        "chưa vô",
+        "chưa vào",
+        "chưa có đồng",
+        "không thấy tiền",
+        "chưa cộng",
+        "không thấy khoản",
+        "chưa nhận đồng",
+        "vẫn đứng yên"
+      ]
+    },
+    {
+      "id": "Q05",
+      "text": "Lãi mới chỉ nằm trên sàn hoặc trong ứng dụng.",
+      "aliases": [
+        "chỉ hiện",
+        "mới hiện",
+        "hiện trong app",
+        "số trên màn hình",
+        "hiện trên trang",
+        "hiện trên sàn",
+        "hiện trên app",
+        "nhảy số",
+        "chỉ thấy trên",
+        "chỉ có trên",
+        "hiển thị",
+        "app báo xong",
+        "sàn ghi",
+        "sàn báo"
+      ]
+    },
+    {
+      "id": "Q06",
+      "text": "Tôi tự tra thấy tiền rút đã vào ngân hàng thật rồi.",
+      "aliases": [
+        "đã về",
+        "đã vào",
+        "đã vô",
+        "đã nhận được",
+        "tiền vào thật",
+        "tiền vô thiệt",
+        "ghi có rồi",
+        "đã cộng",
+        "đã báo có",
+        "tăng đúng",
+        "về thật",
+        "về thiệt",
+        "vô tài khoản",
+        "đã nhận tiền",
+        "đã thấy khoản",
+        "tiền về thật"
+      ]
+    },
+    {
+      "id": "Q07",
+      "text": "Khoản phụ thu khi rút tiền được thu theo cách nào?",
+      "aliases": [
+        "phí rút",
+        "phí mở",
+        "lệ phí",
+        "thu thuế",
+        "thu tiền",
+        "cách thu",
+        "thu phí",
+        "thuế rút",
+        "tiền đối ứng",
+        "phí xác minh",
+        "phí mở khóa",
+        "phí giải ngân"
+      ]
+    },
+    {
+      "id": "Q08",
+      "text": "Tôi bị yêu cầu đóng phí bằng giao dịch riêng để mở lệnh rút.",
+      "aliases": [
+        "chuyển thêm",
+        "đóng riêng",
+        "đóng thêm",
+        "nộp riêng",
+        "nộp thêm",
+        "phí riêng",
+        "thu riêng",
+        "phải gửi",
+        "chuyển riêng",
+        "nạp thêm",
+        "gửi riêng",
+        "đưa riêng",
+        "nộp ngoài",
+        "phí ngoài",
+        "tách riêng",
+        "chuyển ngoài"
+      ]
+    },
+    {
+      "id": "Q09",
+      "text": "Giờ bên kia yêu cầu nộp trước tiền thuế mới trả lãi.",
+      "aliases": [
+        "mới được rút",
+        "mới cho rút",
+        "mới rút",
+        "mở lệnh",
+        "để rút",
+        "phí trước",
+        "thuế trước",
+        "trả trước phí",
+        "đóng thuế",
+        "tiền thuế",
+        "phí mở rút"
+      ]
+    },
+    {
+      "id": "Q10",
+      "text": "Họ sẽ tự cấn khoản phí vào phần tiền rút.",
+      "aliases": [
+        "khấu trừ",
+        "trừ thẳng",
+        "trừ luôn",
+        "trừ từ",
+        "trừ phí",
+        "trừ liền",
+        "trừ trong",
+        "trừ vô",
+        "trừ vào",
+        "trừ ngay",
+        "cấn trừ",
+        "khấu ngay",
+        "cấn vào",
+        "trừ trực tiếp",
+        "trừ trên",
+        "khấu vào",
+        "trừ sẵn",
+        "cắt luôn"
+      ]
+    },
+    {
+      "id": "Q11",
+      "text": "Tôi đang tìm việc làm thêm, bên tuyển yêu cầu tiền ứng.",
+      "aliases": [
+        "người tuyển",
+        "chỗ tuyển",
+        "bên tuyển",
+        "nhà tuyển",
+        "tuyển người",
+        "trang tuyển",
+        "tuyển dụng",
+        "tuyển nhân viên",
+        "tuyển làm",
+        "tìm việc",
+        "xin việc",
+        "nhận việc",
+        "việc làm",
+        "ứng tuyển",
+        "tuyển mình",
+        "giữ việc"
+      ]
+    },
+    {
+      "id": "Q12",
+      "text": "Công việc cộng tác trực tuyến và khoản trả trước để nhận nhiệm vụ.",
+      "aliases": [
+        "cộng tác viên",
+        "chốt đơn",
+        "trực page",
+        "tăng tương tác",
+        "việc tại nhà",
+        "việc online",
+        "việc bán thời gian",
+        "việc qua mạng",
+        "làm online",
+        "làm nhiệm vụ",
+        "nhiệm vụ",
+        "việc trực tuyến",
+        "nhận đơn",
+        "nhận ca",
+        "làm thêm",
+        "giữ ca",
+        "tiền nhận ca",
+        "giao việc",
+        "job",
+        "ctv"
+      ]
+    },
+    {
+      "id": "Q13",
+      "text": "Ứng viên được yêu cầu nộp tiền đảm bảo công việc.",
+      "aliases": [
+        "đặt cọc",
+        "tiền cọc",
+        "tiền ứng",
+        "ứng trước",
+        "ứng tiền",
+        "đặt tiền",
+        "đóng cọc",
+        "giữ chỗ",
+        "cọc trước",
+        "nộp cọc",
+        "đưa trước",
+        "tiền giữ",
+        "giữ suất",
+        "thu cọc",
+        "thu tiền ứng"
+      ]
+    },
+    {
+      "id": "Q14",
+      "text": "Tôi chưa nộp khoản tiền ứng nào cho công việc.",
+      "aliases": [
+        "chưa ứng",
+        "chưa đưa",
+        "chưa cọc",
+        "chưa đặt cọc",
+        "chưa chuyển",
+        "chưa nộp",
+        "không cọc",
+        "chưa gửi",
+        "chưa đóng",
+        "chưa trả",
+        "chưa thanh toán",
+        "chưa mất",
+        "vẫn giữ tiền",
+        "chưa bỏ tiền"
+      ]
+    },
+    {
+      "id": "Q15",
+      "text": "Tôi mới chuyển một phần khoản ứng cho bên giao việc.",
+      "aliases": [
+        "một phần",
+        "chút tiền",
+        "phần đầu",
+        "đặt một ít",
+        "ứng ít",
+        "ứng nửa",
+        "một nửa",
+        "một ít",
+        "nửa tiền",
+        "chuyển nửa",
+        "cọc nửa",
+        "nửa khoản",
+        "ứng một",
+        "phần còn lại",
+        "đòi nốt",
+        "chuyển nốt",
+        "trả nốt",
+        "chưa ứng hết",
+        "đợt đầu"
+      ]
+    },
+    {
+      "id": "Q16",
+      "text": "Chỗ thu tiền cọc cho vị trí làm việc đó là ai?",
+      "aliases": [
+        "tài khoản nhận",
+        "chủ tài khoản",
+        "người thụ hưởng",
+        "ví nhận",
+        "địa chỉ ví",
+        "người nhận",
+        "nơi nhận",
+        "chỗ nhận",
+        "đầu nhận",
+        "bên nhận",
+        "đầu thu",
+        "chỗ thu",
+        "nơi thu",
+        "tên người nhận",
+        "chủ ví",
+        "ví thu"
+      ]
+    },
+    {
+      "id": "Q17",
+      "text": "Họ vừa thay số tài khoản thụ hưởng tiền ứng tuyển.",
+      "aliases": [
+        "đổi tài khoản",
+        "thay tài khoản",
+        "số khác",
+        "người khác",
+        "người mới",
+        "ví khác",
+        "địa chỉ mới",
+        "đã đổi",
+        "đổi sang",
+        "đổi qua",
+        "chuyển qua ví",
+        "tài khoản mới",
+        "ví mới",
+        "tài khoản khác",
+        "đổi nơi",
+        "thay người",
+        "đổi người",
+        "thay đổi",
+        "thay số",
+        "khác trước"
+      ]
+    },
+    {
+      "id": "Q18",
+      "text": "Đối chiếu thấy chỗ nhận tiền cọc việc làm vẫn như trước.",
+      "aliases": [
+        "không đổi",
+        "chưa đổi",
+        "như cũ",
+        "giữ nguyên",
+        "vẫn vậy",
+        "như trước",
+        "y như",
+        "như ban đầu",
+        "như lúc đầu",
+        "không thay",
+        "vẫn dùng",
+        "ví cũ",
+        "chỗ cũ",
+        "thụ hưởng cũ",
+        "y cũ",
+        "y chang",
+        "tài khoản cũ",
+        "số cũ",
+        "người cũ",
+        "vẫn nguyên",
+        "vẫn rứa"
+      ]
+    },
+    {
+      "id": "Q19",
+      "text": "Sau khi bị lừa tôi gặp một dịch vụ nhận thu hồi lại khoản đã mất.",
+      "aliases": [
+        "bị lừa",
+        "bị gạt",
+        "thu hồi",
+        "truy tiền",
+        "truy thu",
+        "truy vết",
+        "bị lừa đảo",
+        "tiền đã mất",
+        "hoàn vốn",
+        "gỡ lại tiền",
+        "cứu tiền",
+        "tiền bị chiếm",
+        "tiền bị mất",
+        "lấy hộ tiền",
+        "nhận gỡ"
+      ]
+    },
+    {
+      "id": "Q20",
+      "text": "Có người hứa đi đòi lại tiền và giải quyết giúp vụ của tôi.",
+      "aliases": [
+        "đòi lại",
+        "đòi tiền",
+        "đòi hộ",
+        "đòi giúp",
+        "đòi giùm",
+        "đòi công",
+        "lấy lại",
+        "gỡ tiền",
+        "kéo tiền",
+        "kéo lại",
+        "đòi khoản",
+        "đòi cọc",
+        "nhận đòi",
+        "xin lại tiền",
+        "lấy tiền lại",
+        "lấy tiền về",
+        "tìm lại tiền",
+        "hứa lấy",
+        "đòi tiền hộ"
+      ]
+    },
+    {
+      "id": "Q21",
+      "text": "Phí để người khác lấy lại tiền đã bị chiếm đoạt.",
+      "aliases": [
+        "tiền công",
+        "tiền dịch vụ",
+        "tiền hồ sơ",
+        "phí hồ sơ",
+        "phí dịch vụ",
+        "phí hỗ trợ",
+        "thù lao",
+        "phí thu hồi",
+        "phí truy tìm",
+        "phí đòi",
+        "phí xử lý",
+        "trả công",
+        "tiền phí"
+      ]
+    },
+    {
+      "id": "Q22",
+      "text": "Tôi chưa trả phí gì cho người nhận hỗ trợ đòi tiền.",
+      "aliases": [
+        "chưa trả phí",
+        "chưa đóng phí",
+        "chưa chuyển phí",
+        "chưa giao tiền",
+        "chưa gửi phí",
+        "chưa đưa tiền",
+        "chưa trả công",
+        "chưa đưa đồng",
+        "chưa nộp phí",
+        "chưa thanh toán phí",
+        "chưa gửi đồng",
+        "không trả phí",
+        "không chuyển phí"
+      ]
+    },
+    {
+      "id": "Q23",
+      "text": "Tôi đã gửi phí xử lý trước cho bên thu hồi.",
+      "aliases": [
+        "đã gửi",
+        "đã đóng",
+        "đã chuyển",
+        "đã trả",
+        "đã đưa",
+        "đã nộp",
+        "trả rồi",
+        "đã thanh toán",
+        "vừa gửi",
+        "vừa chuyển",
+        "trót chuyển",
+        "lỡ chuyển",
+        "chuyển xong",
+        "trả xong",
+        "gửi xong"
+      ]
+    },
+    {
+      "id": "Q24",
+      "text": "Gửi tiền công cho bên hứa lấy lại tài sản.",
+      "aliases": [
+        "gửi phí",
+        "đóng phí",
+        "chuyển phí",
+        "đưa phí",
+        "trả phí",
+        "trả công",
+        "chuyển tiền công",
+        "chuyển công",
+        "chuyển tiền phí",
+        "đưa tiền công",
+        "thanh toán phí",
+        "nộp phí"
+      ]
+    },
+    {
+      "id": "Q25",
+      "text": "Bên đòi lại tiền có đề nghị truy cập thiết bị từ xa.",
+      "aliases": [
+        "điều khiển",
+        "thao tác hộ",
+        "remote",
+        "truy cập",
+        "truy cập máy",
+        "vô máy",
+        "vào máy",
+        "tự bấm",
+        "đụng máy",
+        "quyền điều khiển",
+        "trên máy",
+        "từ xa",
+        "làm hộ trên máy",
+        "chia sẻ màn hình",
+        "thao tác trên"
+      ]
+    },
+    {
+      "id": "Q26",
+      "text": "Tôi không cho người hỗ trợ đòi tiền chạm vào điện thoại.",
+      "aliases": [
+        "không cho",
+        "chưa cho",
+        "chưa cấp",
+        "chưa bật",
+        "chưa mở",
+        "không mở",
+        "chưa cho phép",
+        "từ chối",
+        "không đồng ý",
+        "chưa đồng ý",
+        "không cấp",
+        "không cho phép",
+        "chưa bấm",
+        "không bấm",
+        "chưa chấp nhận"
+      ]
+    },
+    {
+      "id": "Q27",
+      "text": "Tôi đã mở quyền để dịch vụ lấy tiền về điều khiển thiết bị.",
+      "aliases": [
+        "đã cho",
+        "đã cấp",
+        "đã bật",
+        "đã mở",
+        "đã đồng ý",
+        "cho phép rồi",
+        "đã chấp nhận",
+        "cấp rồi",
+        "lỡ cho",
+        "lỡ cấp",
+        "rê chuột",
+        "tự thao tác",
+        "cho họ điều khiển",
+        "cho điều khiển",
+        "cho đăng nhập vào máy"
+      ]
+    },
+    {
+      "id": "Q28",
+      "text": "Tôi nhận cọc phòng nghỉ hoặc đặt chỗ đi du lịch.",
+      "aliases": [
+        "đặt phòng",
+        "khách sạn",
+        "cọc phòng",
+        "đặt chỗ",
+        "nhà nghỉ",
+        "khu nghỉ",
+        "homestay"
+      ]
+    },
+    {
+      "id": "Q29",
+      "text": "Tôi muốn biết trạng thái chuyển khoản ở ngân hàng.",
+      "aliases": [
+        "giao dịch",
+        "chuyển khoản",
+        "trừ tiền",
+        "trừ số dư",
+        "trạng thái lệnh",
+        "người hưởng",
+        "chờ xử lý"
+      ]
+    },
+    {
+      "id": "Q30",
+      "text": "Đơn hàng trên sàn đang được hoàn tiền sau đổi trả.",
+      "aliases": [
+        "đổi trả",
+        "trả hàng",
+        "hoàn tiền",
+        "đơn mua",
+        "shop mua",
+        "tiền hoàn"
+      ]
+    },
+    {
+      "id": "Q31",
+      "text": "Ứng dụng dịch vụ công yêu cầu cài đặt và quyền truy cập.",
+      "aliases": [
+        "dịch vụ công",
+        "định danh",
+        "thuế điện tử",
+        "trợ năng",
+        "tệp cài"
+      ]
+    },
+    {
+      "id": "Q32",
+      "text": "Có tin tuyển sinh yêu cầu hồ sơ để nhận học bổng.",
+      "aliases": [
+        "học bổng",
+        "tuyển sinh",
+        "học phí",
+        "hồ sơ xét tuyển"
+      ]
+    },
+    {
+      "id": "Q33",
+      "text": "Đơn hàng chuyển phát đang đợi giao và cần xác nhận mã.",
+      "aliases": [
+        "shipper",
+        "kiện hàng",
+        "đơn giao",
+        "giao hàng",
+        "bưu kiện"
+      ]
+    },
+    {
+      "id": "Q34",
+      "text": "Tôi cần kiểm tra khoản vay và tiền giải ngân.",
+      "aliases": [
+        "khoản vay",
+        "vay vốn",
+        "giải ngân",
+        "hồ sơ vay"
+      ]
+    },
+    {
+      "id": "Q35",
+      "text": "Có chương trình trao quà nếu hoàn thành điều kiện nhận thưởng.",
+      "aliases": [
+        "trúng thưởng",
+        "nhận giải",
+        "nhận quà",
+        "dự thi"
+      ]
+    },
+    {
+      "id": "Q36",
+      "text": "Người quen nhờ quét mã đăng nhập tài khoản xã hội.",
+      "aliases": [
+        "người quen",
+        "đăng nhập",
+        "mạng xã hội",
+        "quét mã",
+        "quét qr"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "topic": "BANK",
+      "text": "Người dùng chuyển khoản cho cửa hàng. Lệnh chuyển có thể đang xử lý, đã ghi nợ hoặc người nhận báo chưa thấy tiền."
+    },
+    {
+      "topic": "SHOP",
+      "text": "Mua hàng trực tuyến rồi trả lại sản phẩm, cửa hàng hoàn tiền một phần hay toàn bộ qua sàn hoặc kênh riêng."
+    },
+    {
+      "topic": "PUBLIC",
+      "text": "Ứng dụng mạo danh dịch vụ công yêu cầu tải tệp và cấp quyền trợ năng trên điện thoại."
+    },
+    {
+      "topic": "SOCIAL",
+      "text": "Người thân nhờ hỗ trợ tài khoản qua mạng xã hội, quét mã hoặc xác nhận đăng nhập."
+    },
+    {
+      "topic": "TRAVEL",
+      "text": "Khi đặt chỗ nghỉ hoặc vé du lịch, người đặt cần kiểm tra nơi chuyển cọc phòng và tình trạng đặt phòng."
+    },
+    {
+      "topic": "EDU",
+      "text": "Người dự tuyển học bổng cần xác định ai đứng tên và ảnh giấy tờ đã nộp hay chưa."
+    },
+    {
+      "topic": "DELIVERY",
+      "text": "Đơn hàng do người giao nhận mang tới, cần phân biệt số bưu kiện cùng mã kiện hàng."
+    },
+    {
+      "topic": "LOAN",
+      "text": "Người đăng ký vay nhận thông báo duyệt và kiểm tra việc giải ngân vào tài khoản."
+    },
+    {
+      "topic": "REWARD",
+      "text": "Người tham gia chương trình tặng quà được đề nghị mua thêm hàng hoặc thanh toán phí nhận giải."
+    }
+  ]
+}
