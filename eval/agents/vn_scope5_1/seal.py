@@ -29,7 +29,7 @@ def verify(name):
 def build(text):
     inputs, keys = Z["build"](text)
     rng = random.Random(SEED)
-    mapping = {k["id"]: f"R{rng.getrandbits(48):012X}" for k in keys}
+    mapping = {k["id"]: f"V{rng.getrandbits(32):08X}" for k in keys}
     check(len(set(mapping.values())) == len(keys), "duplicate id")
     for record in inputs + keys:
         record["id"] = mapping[record["id"]]
