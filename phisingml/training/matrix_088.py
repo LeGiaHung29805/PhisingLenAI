@@ -5,14 +5,17 @@ import numpy as np
 def measures88(full, base, orig):
     path = verified("phresh005.parquet", PILOT["phresh005.parquet"])
     frame = pd.read_parquet(path, filters=[("split","=","train")], columns=["features","coverage","group_id"])
-    assert np.array_equal(frame.group_id, orig) and np.array_equal(np.stack(frame.features[full]), base[full])
+    assert np.array_equal(frame.group_id.to_numpy().astype(str),np.asarray(orig).astype(str))
+    assert np.array_equal(frame.coverage.to_numpy()==62,full)
+    # Inputs83 stores features as float32. Compare exactly in the model representation.
+    assert np.array_equal(np.stack(frame.features[full]).astype(np.float32),base[full])
     assert signature(frame) == FIELDS["signature"]
     d = np.load(verified("dom059.npz", DOM["sha256"]), allow_pickle=False)["values"]
     f = np.load(verified("fields087.npy", FIELDS["sha256"]), allow_pickle=False)
     c = np.load(verified("context073.npy", CTX["sha256"]), allow_pickle=False)
     b = np.load(verified("brands068.npy", BRANDS["sha256"]), allow_pickle=False)
     ax = np.load(verified("axes066.npy", AXES["sha256"]), allow_pickle=False)
-    assert bind87(orig, frame.coverage, frame.features, f) == FIELDS["join"]
+    assert bind87(frame.group_id, frame.coverage, frame.features, f) == FIELDS["join"]
     assert f.shape == (10889,67) and d.shape == c.shape == (10889,21)
     assert np.isnan(d[~full]).all() and np.isnan(c[~full]).all() and (b[~full]==-1).all()
     assert (c[full]>0).sum(0).tolist() == CTX["counts"] and b[full].sum(0).tolist() == BRANDS["counts"]
@@ -63,9 +66,9 @@ def boot88(y, g, changes, keep, repeats=2000):
     return dict(bootstrap=repeats,groups=n,recall_low=lo[0],recall_high=hi[0],fpr_low=lo[1],fpr_high=hi[1])
 
 
-def run_arms88(cfg, start, y, orig, full, text, a, x, ids, g, splits, root, root_path, out):
+def run_arms88(cfg, start, y, orig, full, text, a, x, ids, g, splits, root, root_path, out, prepared):
     import os
-    features, slices = measures88(full,x,orig)
+    features, slices = prepared
     core = cells(a)[0]
     masks = {"all": np.ones(len(y), bool), "html": full, "missing": ~full}
     for i, name in enumerate(("http_root","http_path","https_root","https_path")):

@@ -47,13 +47,14 @@ def build(out, commit, run="088"):
     code = src.decode().split("    core = cells(a)[0]")[0]
     assert code.endswith("    root = joblib.load(root_path)\n")
     code = code.replace(previous["commit"],commit).replace('spec="d97da99"','spec=SPEC')
-    code += "    run_arms88(cfg,start,y,orig,full,text,a,x,ids,g,splits,root,root_path,out)\n"
+    code = code.replace("    tr, num, labels, cfg[", "    prepared = measures88(full,x,orig)\n    tr, num, labels, cfg[")
+    code += "    run_arms88(cfg,start,y,orig,full,text,a,x,ids,g,splits,root,root_path,out,prepared)\n"
     code += "\n".join(f"{k}={v!r}" for k,v in scope.items())+"\n"
     code += inspect.getsource(signature)+"\n"+inspect.getsource(bind87)+"\n"
     code += Path(__file__).with_name("matrix_088.py").read_text(encoding="utf-8")
     code += "\nwith threadpool_limits(limits=2):\n    run83()\n"
     compile(code,"train.py","exec")
-    assert all(n.name != "run_arms88" or len(n.args.args)==14 for n in ast.parse(code).body if isinstance(n,ast.FunctionDef))
+    assert all(n.name != "run_arms88" or len(n.args.args)==15 for n in ast.parse(code).body if isinstance(n,ast.FunctionDef))
     meta.update(id="thomastedison/phisinglenai-"+recipe["slug"]+"-"+run,
                 title="PhisingLenAI "+recipe["slug"].replace("-"," ").title()+" "+run)
     meta["dataset_sources"].extend("thomastedison/phisinglenai-"+s for s in
