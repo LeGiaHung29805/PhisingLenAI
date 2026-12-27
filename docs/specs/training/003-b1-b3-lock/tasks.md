@@ -609,7 +609,7 @@
 - [x] F8704 Rà nguồn, kiểm rủi ro học theo nhóm, kiểm thử, ghi báo cáo và bàn giao.
 - [x] F8801 Đối chứng riêng quan hệ trường nhập, form, đích và đăng nhập hợp lệ.
 - [x] F8901 Đối chứng vùng thương hiệu và khả năng tổng quát hóa ngoài miền quen.
-- [ ] F9001 Kiểm độ phủ và thử riêng tín hiệu tải tệp, liên kết, nội dung ẩn.
+- [x] F9001 Kiểm độ phủ và thử riêng tín hiệu tải tệp, liên kết, nội dung ẩn.
 - [ ] F9101 Ablation, độ bền theo thời gian, nhóm và nguồn.
 - [ ] F9201 Kiểm điều kiện và xác nhận mới từng tuyến khi đủ căn cứ. Giữ test đóng.
 
@@ -637,5 +637,9 @@ Kaggle 155435170 v1 COMPLETE. 366 kiểm thử đạt. Kiểm 525 pin và 31.500
 
 ### SC-090 · static-links
 
-- [ ] F9002 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
-- [ ] F9003 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.
+- [x] F9002 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
+- [x] F9003 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.
+
+### Bằng chứng 090 · Đích tải tệp, rút gọn và dấu hiệu tĩnh
+
+Kaggle 155437182 v1 COMPLETE. 367 kiểm thử đạt. Đã kiểm 375 pin và 22.500 vòng CatBoost. F57 đạt Recall 86,44% và FPR 1,49% ở W50. Tăng 7,2 TP đi kèm thêm 5,6 FP mỗi seed, trong đó thêm 1,8 FP ở trang đăng nhập. Không biến nào qua sàng lọc. [Báo cáo](../../../../reports/kaggle-090.md) · [Bàn giao](../../../next_turn/2026-12-27-090-static-links.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-090-static-links.md). 091 giữ tám tổ hợp đã đăng ký trước, bổ sung đối chứng thời gian B3 riêng cho heading từ 089.

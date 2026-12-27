@@ -1,0 +1,19 @@
+{
+  "kernel": 155437182,
+  "version": 1,
+  "private": true,
+  "slug": "thomastedison/phisinglenai-static-links-090",
+  "commit": "1f968428579c542a2180a545d510995994ad4abe",
+  "script_lf": "730781614f8c1006f9ed6ee71883484153e6e8ec86e0c4dc72f3f6444ae546f0",
+  "pull_windows": "abe5a8cd194fb8fda74cc87dd5dc74859116092a56040355de1a58b766837f59",
+  "files": {
+    "bootstrap.csv": "e13d826b82d3d583b518191d75d73b4bf4b09dc0d09f747d7f226d9bf3b50da3",
+    "changes.csv": "4e6ee9c2dea8719b6da888b34dc7b177b9af5782c0e89821aebfb46b7b523d7e",
+    "config.json": "1fa11e6bc5062e68d22a5a6fe48e7595c126b0bbdfb051371f23b6cc98a1cb63",
+    "coverage.csv": "03a4da150cd00d9202dbfda1951e480f91bed738c8d66795fc53506c8857c0c4",
+    "kaggle-log.json": "dc0b0e1d47b27934e52f43ef1e4eebd17306bee31bb5dcda323e8deadd4fb348",
+    "slices.csv": "8c535cc976e0eb5dbc744351a7766440febfa2c64845f0e9c2e1be7baf67d0e5",
+    "splits.csv": "86cb9f413bd44890538c18b2d30a347b2b99cbb146e68c13177fbd44479bedf5",
+    "summary.csv": "26ba14659ce91d1c69538dbee62bfd939aea468ae60a9264657c4b4a1c2236f5"
+  }
+}
