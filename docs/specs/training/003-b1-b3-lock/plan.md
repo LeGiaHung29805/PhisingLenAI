@@ -636,3 +636,7 @@ Giữ cùng giới hạn CPU riêng tư, tắt mạng, 1.800 giây, chỉ xuất
 Dùng phép đo theo nhóm 083 trên cả năm seed, báo nhóm vắng tín hiệu đối sánh cũ, nhóm có tín hiệu, miền không giao, ngôn ngữ và đợt thu. Chưa có khóa danh tính thương hiệu đáng tin để chia hoàn toàn theo nhãn hiệu, ghi hạn chế này. Điều kiện thăm dò như 088. Kiểm lại FPR sau từng fold. Không chọn theo test, giữ mô hình đã khóa.
 
 Từ 089 giữ trong RAM hai điểm B1 thô theo seed, fold và hash hàng trong cùng job, chỉ sau lần đọc đúng vai trò. 088 không có cờ đơn lẻ nào qua sàng lọc. Mọi cấu hình vẫn kiểm tệp ROOT, hiệu chuẩn và khóa ngưỡng riêng, kiểm số đếm B1 và đối chứng khớp 083. Không lưu nhãn hoặc kết quả held vào bộ nhớ dùng cho fit.
+
+### Đăng ký tổ hợp 091 khi 089 đang chạy
+
+Sau 088, trước khi đọc kết quả 089 hoặc chạy 090, cố định ba phép đo có cách giải thích khác nhau và độ phủ đã kiểm tại 087. Dùng F70 khác hostname ở action (890 trang thuộc 791 nhóm), F65 đường dẫn xã hội không gợi nhãn miền (1.180 trang thuộc 1.003 nhóm) và F57 đuôi tệp trong đích HTML (259 trang thuộc 253 nhóm). Chạy toàn bộ tám tập con gồm đối chứng, ba cột đơn, ba cặp và cả ba cùng nhau. Chọn F70 để kiểm việc đánh đổi TP/FP thấy ở 088, không coi là lựa chọn độc lập. F65 và F57 là hai khoảng trống HTML chưa có cột trực tiếp ở B3 theo 087. Không thay thành biến điểm cao nhất sau khi nhìn held. Không học từ CompPhish, mẫu lỗi hoặc nguồn xác nhận. Ghi cả trường hợp không cải thiện.
