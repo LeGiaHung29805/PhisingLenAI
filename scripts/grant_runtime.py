@@ -1,0 +1,26 @@
+"""Provision a dedicated runtime role without embedding credentials in SQL or argv."""
+
+import argparse
+import os
+
+from phisinglenai.persistence import Database
+from phisinglenai.persistence.grants import grant_runtime
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--role", required=True, help="Pre-created PostgreSQL runtime role")
+    args = parser.parse_args()
+    dsn = os.environ.get("MIGRATION_DATABASE_URL")
+    if not dsn:
+        parser.error("Set MIGRATION_DATABASE_URL for the migration owner")
+    db = Database(dsn, pool_size=1)
+    try:
+        with db.connect() as connection:
+            grant_runtime(connection, args.role)
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    main()

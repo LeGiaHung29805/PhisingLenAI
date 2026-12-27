@@ -5,9 +5,13 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ["16", "18"]
     services:
       postgres:
-        image: postgres:16
+        image: postgres:${{ matrix.postgres }}
         env:
           POSTGRES_PASSWORD: ci-disposable
         ports:
@@ -31,6 +35,7 @@ jobs:
       - run: uv run --locked --group ml pytest
         env:
           CONTEXT_TEST_DSN: postgresql://postgres:ci-disposable@127.0.0.1:5432/postgres
+          PG_TEST_CONTAINER: ${{ job.services.postgres.id }}
       - run: npm ci
         working-directory: frontend
       - run: npm run test:api

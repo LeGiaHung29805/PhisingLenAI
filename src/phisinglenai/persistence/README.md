@@ -1,0 +1,49 @@
+# M1 · Lưu trữ ứng dụng trên PostgreSQL
+
+[Đặc tả 002](../../../docs/specs/002-hax-postgresql-handover/spec.md) · [T003 và T004](../../../docs/specs/002-hax-postgresql-handover/tasks.md) · [Kiểm thử](../../../tests/integration/test_database.py)
+
+## Tạo hoặc nâng cấp cơ sở dữ liệu
+
+Chạy từ gốc repo. Dùng cơ sở dữ liệu riêng, có chủ sở hữu thực hiện DDL. Truyền DSN chủ sở hữu qua `MIGRATION_DATABASE_URL` chỉ trong tiến trình triển khai. API chỉ nhận `DATABASE_URL` của tài khoản chạy ứng dụng. Không đặt thông tin đăng nhập trong `alembic.ini`, câu lệnh hoặc log.
+
+```powershell
+uv sync --locked
+uv run --locked alembic history
+uv run --locked alembic current
+uv run --locked alembic upgrade head
+uv run --locked alembic current
+```
+
+| Phiên bản | Đầu vào cố định | Kiểm tra |
+|---|---|---|
+| [0001](../../../migrations/versions/0001_handover.py) | [DDL bàn giao](../../../docs/specs/002-hax-postgresql-handover/database/001_schema.sql) | 24 bảng `app`, 8 bảng `research`, khóa ngoại ghép và trigger giữ nguyên P1 và audit |
+| [0002](../../../migrations/versions/0002_context.py) | [DDL P0](../orchestrator/context.sql) | 7 bảng ngữ cảnh, bảo vệ bản ghi sự kiện và các cột dùng để khóa hàng |
+
+Mỗi phiên bản kiểm SHA-256 trên SQL chuẩn hóa LF. Đóng gói cả hai tệp SQL với mã migration. Khi đổi schema, tạo revision mới. Alembic quản lý giao dịch chứa cả DDL và bản ghi phiên bản. Chạy lại `upgrade head` không tạo lại bảng hoặc nạp mẫu.
+
+Với DB đã ở 0001, sao lưu rồi nâng cấp bình thường. Nếu đã chạy SQL thủ công, dừng để đối chiếu schema, trigger, index và quyền với một DB sạch. Không tự gắn mốc cho DB chưa đối chiếu. Không đưa dữ liệu mẫu vào môi trường dịch vụ. [Seed](../../../docs/specs/002-hax-postgresql-handover/database/002_seed.sql) và [assertions](../../../docs/specs/002-hax-postgresql-handover/database/003_assertions.sql) chỉ được nạp riêng trên DB thử dùng một lần.
+
+## Cấp quyền và dùng kết nối
+
+Quản trị viên cấp trước một role riêng (ví dụ `phising_runtime`) không sở hữu bảng, không kế thừa role khác, không có quyền quản trị, tạo schema hay đọc `research`. Dùng một role mới, kiểm tra cả quyền trực tiếp và quyền từ PUBLIC. [Script](../../../scripts/grant_runtime.py) cấp thêm quyền tường minh trong một giao dịch và không thu hồi các quyền đã có.
+
+```powershell
+uv run --locked python scripts/grant_runtime.py --role phising_runtime
+```
+
+- [Quyền M1](grants.py) cho phép đọc thông tin phục vụ kiểm tra chủ phiên, ghi ngữ cảnh, ghi trace và audit, quản lý khóa idempotency. Role không được đổi tài khoản, vai trò, P1, trạng thái tri thức hoặc sổ gửi LLM. Kiểm quyền theo từng người dùng vẫn thuộc backend.
+- PostgreSQL cần quyền cập nhật ít nhất một cột để khóa hàng bằng `FOR SHARE`. Trên các bảng tham chiếu bất biến dùng trong P0, cấp quyền trên một cột khóa đã có trigger chặn mọi cập nhật vào cột đó. Ví dụ, có thể khóa hàng `role_grant` nhưng sửa `principal_id` bị trigger chặn, sửa `role` bị từ chối quyền.
+- Khởi tạo một [Database](session.py) trên mỗi tiến trình sau khi khởi động. Dùng `with db.session() as session` cho ORM, `with db.connect() as conn` cho psycopg và truyền `db.connect` cho factory P0. Cả hai tự commit khi thành công, rollback khi phát sinh ngoại lệ và trả lại kết nối. Gọi `db.close()` khi dừng.
+- Mặc định mỗi tiến trình có tối đa 5 kết nối, chờ pool 2 giây, chờ kết nối máy chủ 3 giây. Đặt tổng số kết nối của tất cả worker dưới giới hạn máy chủ sau khi trừ dự phòng cho vận hành. Cấu hình bằng `pool_size`, `pool_timeout`, `connect_timeout`. [load_models](models.py) ánh xạ ORM từ DDL đã migrate. Gọi một lần khi cần và giữ bảng ánh xạ theo tên SQL. Dùng kết nối nghiên cứu riêng cho `research=True`.
+
+## Kiểm thử và khôi phục
+
+Đặt `CONTEXT_TEST_DSN` trỏ tới cụm PostgreSQL thử cô lập. Tài khoản thử được tạo DB và role, không dùng DSN của dịch vụ. Đặt `PG_TEST_BIN` trỏ tới thư mục có `pg_dump` và `pg_restore` cùng phiên bản máy chủ, DSN thử có host, port và user.
+
+```powershell
+uv run --locked --group ml pytest tests/integration/test_database.py tests/api/test_context.py -q
+```
+
+[CI](../../../.github/workflows/checks.yml) chạy với PostgreSQL 16 và 18. Mỗi job lấy công cụ dump và restore trong chính container dịch vụ. Nếu máy cục bộ chỉ có PostgreSQL nhúng và thiếu công cụ, bài thử sao chép DB bằng `CREATE DATABASE ... TEMPLATE`. Kết quả đó chỉ kiểm bản sao vật lý. Bài thử khôi phục logic cần chạy với đủ công cụ. Các bài thử chỉ dọn DB và role có tên ngẫu nhiên do chính lượt đó tạo.
+
+0001 và 0002 chủ đích không xóa dữ liệu khi hạ phiên bản. Trước nâng cấp, giữ bản sao lưu và kiểm phục hồi vào DB mới. Nếu phải quay lui, dừng ghi, khôi phục sang DB mới, kiểm phiên bản, bất biến, đối soát yêu cầu xóa và ngân sách đã tiêu, cấp lại quyền tối thiểu rồi mới đổi kết nối. Bài thử trên dữ liệu giả chưa chứng minh khôi phục đầy đủ nội dung riêng, đối tượng ngoài DB hoặc sổ xóa thực.
