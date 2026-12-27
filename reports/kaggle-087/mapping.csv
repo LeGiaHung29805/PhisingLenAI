@@ -1,0 +1,71 @@
+fid,name,input,relation,b3_index,b3_fields,related_runs,decision,notes
+1,brand_subdomain,URL,partial,60,brand_mentioned_in_subdomain_only,"001,068,079",089,"Chuỗi thương hiệu trong miền con, loại root. B3 loại cả khi chuỗi có trong miền đăng ký. Từ điển và cách so khác F1."
+2,brand_substring_domain,URL,partial,"27,60",min_brand_levenshtein|brand_mentioned_in_subdomain_only,"001,068",089,"Tìm tên khác gồm trong nhãn chính, không suy ra từ khoảng cách gần nhất tới hostname."
+3,brand_typo_dom,URL,partial,27,min_brand_levenshtein,"001,068",089,"Độ giống nhãn chính trên 90 theo rapidfuzz với danh sách nội bộ, không phải khoảng cách nhỏ nhất trên cả hostname."
+4,fake_tld,URL,partial,"25,58",is_suspicious_tld|claimed_bank_on_suspicious_tld,"001,068",hold,Chỉ báo thay thế tên trùng thương hiệu và đuôi thuộc danh sách rủi ro. Không biết ai sở hữu TLD hay tên miền.
+5,brand_in_path_query,URL,new,,,"004,026,068",089,"Tìm thương hiệu khác trong path hoặc query. N-gram có thể phủ path, không có cột kiểm quan hệ này. Từ điển nội bộ."
+6,dots_path,URL,partial,8,dot_count,"001,031",hold,Đếm dấu chấm trong path. B3 đếm trên cả URL.
+7,url_more_than_mean,URL,blocked,0,url_length,"001,030",exclude,Trung bình độ dài URL dương dùng nhãn. Nếu nghiên cứu sau này chỉ ước lượng trong learn. Không lấy trung bình từ CompPhish.
+8,domain_more_than_mean,URL,blocked,"1,2",hostname_length|etld1_length,"001,030",exclude,Trung bình độ dài miền dương cũng cần nhãn. Không dùng toàn bộ train hay validation làm chuẩn.
+9,gibberish,URL,blocked,18,shannon_entropy_domain,"001,044",exclude,Cần mô hình phụ nhận dạng chuỗi bất thường. Không nạp pickle ngoài. Entropy không thay thế bộ phân loại này.
+10,domain_length,URL,partial,"1,2",hostname_length|etld1_length,"001,039",hold,"Domain chưa quy định rõ gồm miền con hay không. Bản nội bộ chọn miền đăng ký của PSL, trùng cột chỉ số 2 của B3."
+11,url_length,URL,same,0,url_length,"001,020,030",reuse,Độ dài sau chuẩn hóa đầu vào B3. B1 có thể thêm dấu gạch chéo gốc theo 020.
+12,url_contains_ip,URL,partial,19,has_raw_ip_host,"001,039",hold,"Mở rộng kiểm hostname IP chuẩn với dạng số nguyên và hex. Dùng định nghĩa cục bộ, không suy tương đương cho mọi biểu diễn."
+13,presence_of_url_shortner,URL,partial,23,is_url_shortener,"001,039",reuse,Cùng ý tưởng đối chiếu rút gọn nhưng danh mục SHORT của dự án độc lập.
+14,special_characters_count,URL,new,,,"004,024",hold,"Tổng theo danh sách ký hiệu công bố, %20 và dấu % có thể cùng góp. 024 đo thống kê n-gram, không phải tổng này."
+15,no_of_at,URL,partial,10,at_symbol_present,"001,030",hold,Đếm số lần thay cho cờ xuất hiện @.
+16,no_of_comma,URL,new,,,"004,024",hold,Số dấu phẩy trong URL. N-gram không cho số đếm xác định.
+17,no_of_dollar,URL,new,,,"004,024",hold,Số dấu đô la trong URL.
+18,no_of_semicolon,URL,new,,,"004,024",hold,Số chấm phẩy trong URL.
+19,no_of_space,URL,new,,,"004,024",hold,"Đếm khoảng trắng thực sau chuẩn hóa, khác chuỗi mã hóa %20."
+20,no_of_ampersand,URL,partial,7,query_param_count,"001,030",hold,"Đếm dấu nối tham số trên cả URL, khác đếm cặp có dấu bằng."
+21,no_of_dots,URL,same,8,dot_count,"001,030,039",reuse,Đếm dấu chấm trên cả URL đã chuẩn hóa. Thí nghiệm hostname chỉ trên host.
+22,no_of_equal,URL,partial,7,query_param_count,"001,030",hold,Đếm mọi dấu bằng kể cả trong giá trị và path.
+23,no_of_percent,URL,partial,13,percent_encoded_count,"001,030",hold,"Đếm mọi dấu phần trăm, B3 chỉ đếm bộ mã hóa hex hợp lệ."
+24,no_of_underscore,URL,partial,12,underscore_count,"001,030",hold,"Đếm gạch dưới cả URL, B3 giới hạn subdomain và path."
+25,no_of_hyphen,URL,partial,9,hyphen_count_domain,"001,039",hold,"Đếm gạch nối cả URL, B3 chỉ trên host."
+26,no_of_questionmark,URL,partial,"4,7",query_length|query_param_count,"001,035",hold,Số dấu hỏi toàn URL có thể khác độ dài query và số tham số.
+27,no_of_colon,URL,new,,,"004,024",hold,"Đếm dấu hai chấm, gồm giao thức và cổng. Dễ lộ kiểu mã hóa nguồn."
+28,no_of_slashes_inpath,URL,same,5,path_depth,"001,020,031",reuse,Độ sâu path trong B3 chính là số dấu gạch chéo trong path. Giữ đầu vào B3.
+29,has_asterisk,URL,new,,,"004,024",hold,Cờ dấu sao trên URL.
+30,has_or,URL,new,,,"004,024",hold,Cờ ký tự gạch đứng trên URL.
+31,has_embedded_url,URL,partial,11,double_slash_in_path,"001,030",090,"Cờ lặp token giao thức theo quy tắc từ điển, không giới hạn query và không coi là chuyển hướng thật."
+32,uses_https,URL,same,21,is_https,"001,033,034,077,078,085",reuse,"Cùng cờ HTTPS. Đã kiểm can thiệp và giảm ảnh hưởng, không nhân đôi."
+33,num_query_params,URL,partial,7,query_param_count,"001,030,035",hold,Dùng parse_qsl với giá trị rỗng. B3 đếm đoạn chứa dấu bằng nên có khác biệt.
+34,numeric_proportion,URL,partial,15,digit_ratio_url,"001,030",hold,"Đếm chữ số ASCII, B3 dùng isdigit chấp nhận thêm ký tự Unicode."
+35,url_entropy,URL,same,17,shannon_entropy_url,"001,024,030",reuse,"Shannon theo ký tự, cơ số 2, cùng đầu vào URL. 024 còn thử chênh entropy."
+36,hostname_digit_ratio,URL,derived,"14,1",digit_count_domain|hostname_length,"001,039",derive,Từ số chữ số hostname chia độ dài sau IDNA. Host hợp lệ không rỗng.
+37,has_redirections,URL,partial,11,double_slash_in_path,"001,030",hold,"Tìm cặp gạch chéo sau dấu phân tách giao thức trên toàn URL, B3 chỉ kiểm path."
+38,has_punycode,URL,same,20,is_punycode_xn,"001,039",reuse,Kiểm xn-- trên hostname chuẩn IDNA.
+39,count_www,URL,new,,,"004,044",hold,Đếm chuỗi www không phân biệt hoa thường. N-gram và kiểm bỏ TLD không phải cột riêng.
+40,count_com,URL,new,,,"004,044",hold,"Đếm com trên toàn chuỗi, rất dễ học quy luật tên miền của nguồn."
+41,url_has_high_risk_extension,URL,new,,,"001,024,079",090,Đuôi tệp trong URL theo danh sách tĩnh của từ điển. Khác cờ TLD rủi ro.
+42,has_explicit_port,URL,partial,22,non_standard_port,"001,039",hold,Có cổng tường minh kể cả 80 hay 443. B3 chỉ đánh dấu cổng ngoài hai giá trị này.
+43,total_words_url,URL,new,,,"004,024,026",hold,"Số token chữ, số hoặc gạch dưới. Không phải số n-gram."
+44,average_length_of_words,URL,new,,,"024,026",hold,"Trung bình độ dài các token trên URL, khác độ dài path trung bình mỗi tầng."
+45,longest_word_length,URL,new,,,"024,026",hold,"Độ dài token lớn nhất, khác tần suất n-gram lớn nhất."
+46,shortest_word_length,URL,new,,,"024,026",hold,"Độ dài token nhỏ nhất, nhạy với quy tắc chuyển đổi URL."
+47,presence_of_free_hosting,URL,partial,24,is_free_hosting_platform,"001,039",reuse,Danh sách hosting miễn phí cục bộ khác tài nguyên công bố.
+48,no_of_forms,HTML,same,30,form_count,"001,052,055,059",reuse,Đếm thẻ form trong cùng HTML tĩnh. Khác số form chứa trường nhạy cảm.
+49,no_of_images,HTML,partial,38,external_img_ratio,"001,052",hold,"Đếm thẻ ảnh, kể cả không src. B3 chỉ lưu tỷ lệ ảnh ngoài trong ảnh có src."
+50,no_of_hyperlinks,HTML,partial,"36,39",external_link_ratio|null_anchor_ratio,"059,060,061,062,073",090,"URL đích HTTP(S) duy nhất từ href, src và form action. 059 giới hạn anchor dùng được."
+51,no_of_external_links,HTML,partial,36,external_link_ratio,"059,060,061,062,073",090,Số đích duy nhất khác miền đăng ký sau phân giải. B3 đo tỷ lệ anchor ngoài.
+52,no_of_internal_links,HTML,partial,36,external_link_ratio,"059,060,061,062,073",090,Đếm đích nội miền sau phân giải trên nhiều loại thẻ. 059 đo tỷ lệ nội bộ trên anchor.
+53,no_of_null_links,HTML,partial,39,null_anchor_ratio,"001,059,063",hold,Tổng đích trống và tự tham chiếu theo thuộc tính. B3 đo tỷ lệ trên anchor.
+54,no_of_selfreference_links,HTML,partial,39,null_anchor_ratio,"001,059,063",hold,"Đếm riêng giá trị # trên thuộc tính liên kết, src và action."
+55,no_of_empty_links,HTML,partial,39,null_anchor_ratio,"001,059,063",hold,"Tách rỗng, null và dạng void tĩnh khỏi đích #."
+56,EmptyToExternalLinksRatio,HTML,partial,"36,39",external_link_ratio|null_anchor_ratio,"059,062,063",hold,Tỷ lệ đích trống trên đích ngoài. Theo từ điển gán 0 nếu mẫu số 0. Giữ F51 để nhận biết thiếu.
+57,Risky_extensions_In_Html,HTML,new,,,"059,063",090,Cờ đuôi tệp rủi ro trong các đích tĩnh đã phân giải. Không tải hoặc suy tệp độc.
+58,presence_of_shorten_url_html,HTML,partial,23,is_url_shortener,"001,059",090,Kiểm dịch vụ rút gọn trong đích HTML bằng danh sách cục bộ. B3 chỉ kiểm URL trang.
+59,hidden_elements_html,HTML,partial,"34,41",hidden_input_count|hidden_iframe_count,"001,052,063",090,Tìm thuộc tính style và lớp ẩn trên mọi phần tử. B3 đếm input ẩn và iframe ẩn theo quy tắc khác.
+60,Script_loaded_from_ext_domain,HTML,partial,37,external_script_ratio,"001,052",090,Script có hostname đích khác. B3 đo tỷ lệ ở cấp miền đăng ký. Không xác nhận đã tải script.
+61,suspicious_inline_js,HTML,partial,"43,47,50",has_inline_js_redirect|right_click_or_copy_disabled|base64_embedded_asset_count,"001,063,086",090,"Mẫu chuỗi script tĩnh rộng hơn cờ chuyển hướng, khóa sao chép và tài nguyên mã hóa. Có thể trúng văn bản thường."
+62,is_footer_mismatch,HTML,partial,"55,61",copyright_brand_matches_etld1|brand_claim_conflict_score,"001,068",089,"Footer hiện diện nhưng thiếu nhãn miền. B3 đo thương hiệu biết trước ở footer, 068 kiểm lặp nhiều vùng."
+63,is_header_mismatch,HTML,partial,"53,61",h1_brand_matches_etld1|brand_claim_conflict_score,"001,068",089,"Kiểm thẻ header, khác H1. Bản nội bộ dùng nhãn chính."
+64,is_copyright_mismatch,HTML,partial,"55,61",copyright_brand_matches_etld1|brand_claim_conflict_score,"001,068",089,"Kiểm cửa sổ 80 ký tự quanh ký hiệu bản quyền. B3 kiểm vùng footer, không dùng cửa sổ."
+65,is_socials_mismatch,HTML,new,,,"059,068,073",089,"So liên kết mạng xã hội với nhãn miền, không xác thực chủ tài khoản."
+66,is_favicon_mismatch,HTML,partial,"57,45",favicon_domain_matches_etld1|missing_favicon_link,"001,052",089,"Cờ có icon ngoài hostname, khác có icon nội miền. Không đảo cờ khi thiếu icon hoặc có nhiều icon."
+67,has_missing_title,HTML,partial,44,missing_title_tag,"001,052",hold,"Cả title rỗng và title chung chung, B3 chỉ kiểm thiếu hoặc rỗng."
+68,title_mismatch_with_domain,HTML,partial,"52,61",title_brand_matches_etld1|brand_claim_conflict_score,"001,068",089,"Title không chứa nhãn miền. B3 và 068 dùng tập thương hiệu cố định, không thể đảo cờ."
+69,has_inline_event_handlers,HTML,partial,"43,47",has_inline_js_redirect|right_click_or_copy_disabled,"059,086",088,Đo thuộc tính sự kiện trên anchor và button. 086 kiểm onsubmit và nút thuộc đúng form có trường yêu cầu. Chưa fit cờ đó.
+70,form_action_external,HTML,partial,"35,56",has_cross_domain_form_action|form_action_matches_host_etld1,"001,053,055,059,060,086",088,"So hostname sau phân giải cả base href. B3 dùng miền đăng ký, 059 và 086 gắn với trường cụ thể. Không suy đích gửi thật."
