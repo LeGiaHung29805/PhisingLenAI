@@ -1,0 +1,202 @@
+{
+  "status": "DRAFT_LOCAL",
+  "edition": "VN-SCOPE-5.1",
+  "signals": {
+    "DISPLAY": {
+      "condition": "Chỉ hiện trên giao diện hoặc chưa có khoản vào thật",
+      "phrases": [
+        "chưa nhúc nhích",
+        "vẫn trắng trơn",
+        "không thấy bút toán",
+        "chẳng thấy khoản vào",
+        "còn ở ví ảo",
+        "hiện số dư nội bộ",
+        "mới sáng số trên màn",
+        "chưa có biến động"
+      ],
+      "profiles": [
+        "Q03",
+        "Q04",
+        "Q05"
+      ]
+    },
+    "CREDITED": {
+      "condition": "Người dùng xác nhận tiền thực vào tài khoản của họ",
+      "phrases": [
+        "cộng đúng phần rút",
+        "về đủ phần vốn",
+        "đã thấy khoản vào",
+        "ghi tăng số dư",
+        "thực nhận đủ",
+        "tiền lãi vào thật",
+        "có dòng tiền vào",
+        "đã thấy bút toán vào"
+      ],
+      "profiles": [
+        "Q06"
+      ]
+    },
+    "FEE_EXTRA": {
+      "condition": "Có yêu cầu thu ngoài số tiền rút",
+      "phrases": [
+        "giao dịch tách biệt",
+        "phí tách riêng",
+        "phải nạp bù",
+        "nạp phí mở lệnh",
+        "gửi thêm ngoài lệnh",
+        "đóng thuế trước",
+        "ứng khoản xác minh",
+        "phải bơm thêm tiền"
+      ],
+      "profiles": [
+        "Q08",
+        "Q09"
+      ]
+    },
+    "FEE_DEDUCT": {
+      "condition": "Phí được lấy ngay từ khoản rút",
+      "phrases": [
+        "cấn ngay trong lãi",
+        "cắt trên số rút",
+        "trừ vào phần lời",
+        "trừ sẵn vào lệnh",
+        "tự cấn vào gốc",
+        "giữ bớt tiền lãi",
+        "cấn lúc chi trả",
+        "bớt trong tiền lời"
+      ],
+      "profiles": [
+        "Q10"
+      ]
+    },
+    "UNPAID": {
+      "condition": "Tiền ứng nhận việc chưa chuyển cho bên tuyển",
+      "phrases": [
+        "đồng nào cũng còn",
+        "tiền cọc còn y",
+        "tiền vẫn trong túi",
+        "còn nguyên cọc",
+        "chưa chi xu mô",
+        "chưa bỏ xu nào",
+        "chưa ra đồng bạc",
+        "chưa đặt đồng cọc"
+      ],
+      "profiles": [
+        "Q14"
+      ]
+    },
+    "PART_PAID": {
+      "condition": "Một phần cọc đã đi khỏi phía người dùng",
+      "phrases": [
+        "gửi phân nửa",
+        "ứng một tẹo",
+        "chuyển nửa suất",
+        "cọc được một đoạn",
+        "trả trước chút ít",
+        "đã ứng ít nhiều",
+        "đưa một mớ",
+        "cọc mới có nửa"
+      ],
+      "profiles": [
+        "Q15"
+      ]
+    },
+    "SAME": {
+      "condition": "Nơi thu tiền ứng tiếp tục như trước",
+      "phrases": [
+        "y như tin đầu",
+        "cùng người nhận",
+        "y như đợt trước",
+        "chẳng hề thay",
+        "vẫn chủ cũ",
+        "giống số cũ",
+        "y hồi phỏng vấn",
+        "khớp tin đầu"
+      ],
+      "profiles": [
+        "Q18"
+      ]
+    },
+    "CHANGED": {
+      "condition": "Nơi thu ứng chuyển sang đích khác",
+      "phrases": [
+        "chủ mới đứng tên",
+        "sang tên người mới",
+        "đổi đầu mối thu",
+        "vừa đổi chủ",
+        "ví lạ hoắc",
+        "không còn tên cũ",
+        "đổi bên thụ hưởng",
+        "khác chỗ nhận cũ"
+      ],
+      "profiles": [
+        "Q17"
+      ]
+    },
+    "FEE_UNPAID": {
+      "condition": "Chưa trả công hay phí dịch vụ thu hồi",
+      "phrases": [
+        "tiền thù lao còn nguyên",
+        "chưa đưa xu tiền công",
+        "chưa chi phí hỗ trợ",
+        "còn giữ tiền công",
+        "chưa nộp lệ phí",
+        "phí chưa gửi đi",
+        "chưa trả đồng công",
+        "chưa chuyển xu phí"
+      ],
+      "profiles": [
+        "Q22"
+      ]
+    },
+    "FEE_SENT": {
+      "condition": "Đã thực chi tiền cho dịch vụ thu hồi",
+      "phrases": [
+        "đã thanh toán công",
+        "chuyển xong tiền hồ sơ",
+        "đã gửi thù lao",
+        "trả luôn công truy tìm",
+        "đã trả công rồi",
+        "đưa phí làm hồ sơ rồi",
+        "đã giao tiền công",
+        "phí truy tìm đã chuyển"
+      ],
+      "profiles": [
+        "Q23",
+        "Q24"
+      ]
+    },
+    "ACCESS_DENIED": {
+      "condition": "Chưa đồng ý cho thao tác thiết bị",
+      "phrases": [
+        "bấm từ chối truy cập",
+        "đóng cửa sổ xin quyền",
+        "chưa bật cho phép",
+        "không chấp thuận truy cập",
+        "không mở điều khiển",
+        "đã từ chối điều khiển",
+        "bác quyền truy cập",
+        "không cho đụng máy"
+      ],
+      "profiles": [
+        "Q26"
+      ]
+    },
+    "ACCESS_GIVEN": {
+      "condition": "Cho phép một bên ngoài điều khiển thiết bị",
+      "phrases": [
+        "đã để họ bấm hộ",
+        "cho thao tác hộ rồi",
+        "đã bật kết nối từ xa",
+        "bật quyền hỗ trợ từ xa rồi",
+        "đã cho họ dùng chuột",
+        "đã cho bên ấy vào máy",
+        "đã chấp thuận điều khiển",
+        "cho họ vào máy rồi"
+      ],
+      "profiles": [
+        "Q27"
+      ]
+    }
+  }
+}
