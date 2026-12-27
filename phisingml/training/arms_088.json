@@ -1,0 +1,26 @@
+{
+  "run": "088",
+  "slug": "form-destination",
+  "spec": "SC-088",
+  "arms": {
+    "base": [],
+    "orphan": [
+      "sensitive_orphan"
+    ],
+    "absent": [
+      "sensitive_action_absent"
+    ],
+    "empty": [
+      "sensitive_action_empty"
+    ],
+    "unknown": [
+      "sensitive_action_unknown"
+    ],
+    "external": [
+      "sensitive_action_external"
+    ],
+    "hostname": [
+      "F70"
+    ]
+  }
+}

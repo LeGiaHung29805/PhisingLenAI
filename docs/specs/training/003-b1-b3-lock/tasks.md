@@ -616,3 +616,8 @@
 ### Bằng chứng 087 · Bảng đối chiếu CompPhish và B3
 
 Kaggle 155424364 v1 và 155430227 v1 COMPLETE. Kế hoạch 30b94db, mã 82731f9 và 1995a4f. 362 kiểm thử đạt. 70 định nghĩa, 62 cột gốc, 115 mục theo họ biến và 87 lượt lịch sử. Gắn thử 67 cột, 10.889 hàng và 8.321 nhóm. Kiểm 7.907 cặp trên 10.787 trang. Không fit, W50 của 083 vẫn 86,27% / 1,40% trên pilot. [Báo cáo](../../../../reports/kaggle-087.md) · [Bàn giao](../../../next_turn/2026-12-27-087-feature-audit.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-087-feature-audit.md). 088 tách trạng thái đích của đúng form và đo FP đăng nhập hợp lệ. Giữ Phish360 riêng đến khi rõ quyền, thời điểm và trùng nhóm.
+
+### SC-088 · form-destination
+
+- [ ] F8802 Kiểm dữ liệu và proof 082, tái lập 083 và kiểm từng vai trò.
+- [ ] F8803 So kết quả từng seed, từng nhóm, độ bất định và kiểm tra bằng chứng.

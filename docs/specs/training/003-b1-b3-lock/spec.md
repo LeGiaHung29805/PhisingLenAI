@@ -391,3 +391,7 @@ Phase 5. Theo [bàn giao](../../../next_turn/2026-12-27-086-root-misses.md), [b�
 | 090 | Đo độ phủ và thử riêng chỉ báo liên kết tải tệp, rút gọn, nội dung ẩn và sự không nhất quán giữa trang và miền. | Xem đây là dấu hiệu tĩnh. Không gán nhãn miền bị chiếm quyền khi thiếu chứng cứ. Hoãn tín hiệu quá thưa, không tải tệp đích hoặc chạy trang. |
 | 091 | Bỏ riêng từng khối và từng biến còn triển vọng, kiểm qua nhóm, thời gian, ngôn ngữ và giữ riêng từng nguồn. | Loại cải thiện chỉ do một website, nguồn, cách thu hoặc cờ thiếu. Nếu chỉ có một nguồn, ghi chưa kiểm được xuyên nguồn. |
 | 092 | Đóng băng ứng viên, kiểm quyền, đủ hai lớp, đủ đầu vào, trùng lặp, độ độc lập và bằng chứng ngưỡng trước xác nhận ngoài. | Chỉ chấm một lần khi đủ điều kiện và có phạm vi duyệt. Nếu chưa đủ, báo thiếu và giữ G2 mở. Không mở test cuối hoặc dùng CompPhish lại. |
+
+### SC-088 · Thử riêng trạng thái đích của form
+
+Có giảm bỏ sót phishing mà không tăng báo nhầm đăng nhập hợp lệ khi biết trường nhạy cảm thuộc form nào và đích có giải được hay không? So sánh trên pilot 083 với đối chứng tái tạo. B3 giữ 62 cột, các bản thí nghiệm chỉ thêm một cột. Giữ khóa 022, ROOT 083, chuẩn 020 và ngân sách tune 1,5%. Không dùng ID lỗi 086, nhãn đích, CompPhish, test, confirmation hoặc dữ liệu mạng. Chưa có mẫu mới đạt quyền và độc lập, nên mọi so sánh 088–091 ở đây chỉ là thăm dò.

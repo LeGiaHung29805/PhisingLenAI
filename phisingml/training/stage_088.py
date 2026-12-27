@@ -1,0 +1,68 @@
+"""Stage an offline ablation from the exact reviewed 083 implementation."""
+import ast
+import csv
+from hashlib import sha256
+import inspect
+import json
+from pathlib import Path
+import re
+import sys
+from tempfile import TemporaryDirectory
+
+from phisingml.datasets.prepare_059 import signature
+from phisingml.datasets.prepare_087 import bind87
+from . import stage_083
+from .history_082 import read
+from .stage_087 import pinned
+
+
+def build(out, commit, run="088"):
+    assert __debug__ and re.fullmatch("[a-f0-9]{40}",commit)
+    recipe = read(Path(__file__).with_name(f"arms_{run}.json"))
+    assert recipe["run"] == run and list(recipe["arms"])[0] == "base" and recipe["arms"]["base"] == []
+    assert all(re.fullmatch("[a-z][a-z0-9_]+",key) for key in recipe["arms"])
+    previous = pinned("083","config083.json")
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)/"job"
+        stage_083.build(root, previous["commit"])
+        src = (root/"train.py").read_bytes()
+        meta = read(root/"kernel-metadata.json")
+    proof = read(Path("reports/kaggle-083/sha256.json"))
+    assert sha256(src).hexdigest() == proof["script_lf"]
+    counts = {}
+    prior = Path("reports/kaggle-083/metrics.csv").read_bytes()
+    assert sha256(prior).hexdigest() == proof["files"]["metrics.csv"]
+    for row in csv.DictReader(prior.decode().splitlines()):
+        route = row["route"]
+        if row["subset"] == ("html" if route=="B3" else "all"):
+            counts[int(row["seed"]),route] = [int(row[k]) for k in ("tp","fp","tn","fn")]
+    assert len(counts) == 15
+    docs = dict(DOM=pinned("059","dom059.json"),BRANDS=pinned("068","brands068.json"),
+                CTX=pinned("073","context073.json"),AXES=pinned("077","config077.json")["axes"],
+                FIELDS=pinned("087","fields087.json"))
+    for doc in docs.values():
+        for key in ("revision","signature","split"):
+            assert doc[key] == docs["FIELDS"][key]
+    scope = dict(**docs, RUN=run, SPEC=recipe["spec"], ARMS=recipe["arms"], PRIOR_COUNTS=counts)
+    code = src.decode().split("    core = cells(a)[0]")[0]
+    assert code.endswith("    root = joblib.load(root_path)\n")
+    code = code.replace(previous["commit"],commit).replace('spec="d97da99"','spec=SPEC')
+    code += "    run_arms88(cfg,start,y,orig,full,text,a,x,ids,g,splits,root,root_path,out)\n"
+    code += "\n".join(f"{k}={v!r}" for k,v in scope.items())+"\n"
+    code += inspect.getsource(signature)+"\n"+inspect.getsource(bind87)+"\n"
+    code += Path(__file__).with_name("matrix_088.py").read_text(encoding="utf-8")
+    code += "\nwith threadpool_limits(limits=2):\n    run83()\n"
+    compile(code,"train.py","exec")
+    assert all(n.name != "run_arms88" or len(n.args.args)==14 for n in ast.parse(code).body if isinstance(n,ast.FunctionDef))
+    meta.update(id="thomastedison/phisinglenai-"+recipe["slug"]+"-"+run,
+                title="PhisingLenAI "+recipe["slug"].replace("-"," ").title()+" "+run)
+    meta["dataset_sources"].extend("thomastedison/phisinglenai-"+s for s in
+            ("fields-087","dom-059","brands-068","context-073","axes-066"))
+    assert meta["is_private"] and not meta["enable_internet"] and not meta["enable_gpu"]
+    out.mkdir()
+    (out/"train.py").write_bytes(code.encode("utf-8"))
+    (out/"kernel-metadata.json").write_text(json.dumps(meta))
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1]),sys.argv[2],sys.argv[3])
