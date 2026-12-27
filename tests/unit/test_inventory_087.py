@@ -97,3 +97,21 @@ def test_087_private_packaging(tmp_path):
         return used.union(*(refs(c) for c in scope.get_children()))
     defined = {s.get_name() for s in table.get_symbols() if s.is_assigned() or s.is_imported() or s.is_namespace()}
     assert not refs(table) - defined - set(dir(builtins))
+
+
+def test_087_presence_and_private_pairs(tmp_path):
+    from phisingml.training.pairs_087 import compare87, build
+    a = np.array([0,1,1,0,1,1])
+    b = np.array([-1,2,0,1,0,0])
+    g = np.array([1,2,3,4,3,5])
+    row, = compare87(a[:,None],[69],b[:,None],["B60"],g)
+    assert row["only_f"] == 3 and row["only_f_groups"] == row["only_f_max"] == 2
+    assert row["only_old"] == row["neither"] == row["both"] == 1 and row["equal"] == 0
+    out = tmp_path/"pairs"
+    build(out,"a"*40)
+    meta = json.loads((out/"kernel-metadata.json").read_bytes())
+    assert meta["is_private"] and not meta["enable_internet"] and not meta["enable_gpu"]
+    assert len(meta["dataset_sources"]) == 8 and not meta["kernel_sources"]
+    raw = (out/"audit.py").read_text(encoding="utf-8")
+    assert 'pairs87(data, base, full, g)' in raw
+    assert all(key not in raw for key in ('"label"', '"target"', 'snapshot086', '.fit('))
