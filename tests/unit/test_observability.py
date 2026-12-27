@@ -1,4 +1,5 @@
 """Request trace contract tests. PostgreSQL uses a new database on a disposable cluster."""
+import asyncio
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -8,6 +9,7 @@ from uuid import UUID, uuid4
 
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
+import httpx
 import psycopg
 from psycopg import sql
 import pytest
@@ -161,3 +163,32 @@ def test_trace_survives_independent_rollback_and_filters_storage(engine):
         """), {"trace_id": trace.trace_id})
     with pytest.raises(ValueError, match="Invalid trace fields"):
         telemetry.lookup(trace.trace_id)
+
+
+@pytest.mark.parametrize("nested", [True, False])
+def test_p0_correlates_with_host_and_ignores_untrusted_header(nested, caplog):
+    from phisinglenai.api.context import create_context_app
+
+    outer_id, spoofed_id = uuid4(), uuid4()
+    inner = create_context_app(lambda: pytest.fail("unexpected DB"), lambda token: None)
+
+    async def host(scope, receive, send):
+        if nested:
+            scope.setdefault("state", {})["trace_id"] = outer_id
+        await inner(scope, receive, send)
+
+    async def get_context():
+        transport = httpx.ASGITransport(app=host)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            return await client.get(
+                f"/assessments/{uuid4()}/sessions/{uuid4()}/context",
+                headers={"X-Trace-Id": str(spoofed_id)},
+            )
+
+    with caplog.at_level("INFO", logger="context.audit"):
+        response = asyncio.run(get_context())
+    assert response.status_code == 401
+    trace_id = UUID(response.headers["X-Trace-Id"])
+    assert trace_id != spoofed_id
+    assert (trace_id == outer_id) == nested
+    assert [r.trace_id for r in caplog.records if r.name == "context.audit"] == [str(trace_id)]
