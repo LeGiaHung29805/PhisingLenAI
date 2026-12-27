@@ -39,7 +39,11 @@ def create_context_app(connect: Callable, authenticate: Callable[[str], UUID | N
     @app.middleware("http")
     async def observe(request: Request, call_next):
         start = perf_counter()
-        trace_id = request.state.trace_id = uuid4()
+        # A host boundary can already have allocated the request ID. Never
+        # trust an inbound trace header, even in the standalone P0 application.
+        trace_id = getattr(request.state, "trace_id", None)
+        if not isinstance(trace_id, UUID) or not trace_id.int:
+            trace_id = request.state.trace_id = uuid4()
         status = 500
         try:
             response = await call_next(request)

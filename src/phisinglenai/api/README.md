@@ -1,9 +1,36 @@
-# HTTP API
+# HTTP API · M2
 
-**Đầu vào.** Request HTTP, danh tính đã xác thực và payload theo OpenAPI.
+[Hợp đồng M0](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [PostgreSQL M1](../persistence/README.md) · [Giám sát M2](../observability/README.md) · [Cấu hình](../../../docs/CONFIGURATION.md)
 
-**Đầu ra theo thiết kế.** Response theo status/schema và trace khi có lỗi.
+## Khởi động và kiểm tra
 
-**Việc đầu tiên.** Bắt đầu từ main.py đã có. Thêm router theo nhóm phishing/admin/context và test hợp đồng HTTP.
+Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0003](../../../migrations/versions/0003_access_tracing.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
 
-[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../docs/specs/001-phishing-assessment/tasks.md)
+```powershell
+uv run --locked --env-file .env uvicorn phisinglenai.api.main:app --no-access-log
+```
+
+| GET công khai | Điều kiện |
+|---|---|
+| `/api/v1/phishing/health` | 200 và `{"status":"ok"}` nếu tiến trình trả lời. Chỉ ghi log đã che và chỉ số tại tiến trình, không chờ DB |
+| `/api/v1/phishing/ready` | Khả năng phân tích. Thiếu khóa xác thực, DB, B1 APPROVED đang được trỏ, release PUBLISHED có mục hợp lệ và câu hỏi, hoặc bộ nạp model xác nhận đúng gói thì trả 503. 200 chỉ sau khi kiểm đủ |
+
+**Chạy mặc định ở M2 sẽ thấy 503 trên ready.** [Factory](main.py) nhận hàm kiểm gói do adapter M5 cung cấp sau này. Hàm phải xác nhận ID, hash, schema, bộ trích xuất và hiệu chuẩn đang nạp. Chỉ test cô lập mới cấp hàm giả. Không trỏ liveness của cả dịch vụ vào readiness phân tích. Hai probe là toàn bộ API công khai ở M2. Chưa có API phân tích, quản trị hoặc phiên xác minh. [P0](context.md) vẫn chạy riêng. Workbench tiếp tục dùng dữ liệu demo.
+
+## Xác thực và phân quyền
+
+- Cấu hình một issuer HTTPS cố định, audience API và tệp JWKS công khai tin cậy. Khóa RSA ký RS256, ít nhất 2048 bit và `kid` duy nhất. Thay tệp có giai đoạn chồng khóa, khởi động lại các tiến trình và kiểm tra trước khi bỏ khóa cũ. Backend không lấy JWKS từ nội dung token. Thiếu cấu hình thì khóa nghiệp vụ. Cấu hình một phần hoặc khóa lỗi thì dừng khởi tạo.
+- [AccessTokens](dependencies.py) xác minh access token theo [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068.html) với `typ=at+jwt` hoặc `application/at+jwt`, chữ ký, `iss`, `aud`, `exp`, `iat`, `nbf` nếu có, `sub`, `client_id` và `jti`. Token chỉ đến từ header Bearer. Khi đổi issuer phải rà lại ánh xạ subject trước khi cho truy cập.
+- Gắn `Depends(require_role("USER"))` hoặc vai trò theo hợp đồng trên từng route mới. Dùng principal nội bộ ACTIVE và quyền hiện tại trong DB. Đối chiếu owner bằng `owned_assessment` hoặc `owned_session` rồi mới liên kết trace gốc. Tài khoản khác chủ nhận 404. DTO từ client phải cấm trường thừa. Quota theo principal dùng cửa sổ phút của PostgreSQL. Với batch, trừ thêm số item còn lại bằng `charge` trước khi chạy.
+- `change_principal` nhận RELEASER từ dependency, chặn tự sửa, khóa hai tài khoản theo thứ tự, kiểm revision và ghi audit cùng giao dịch. Mã lý do hỗ trợ `TEAM_CHANGE`, `REVIEWED`, `ACCESS_REVOKED`, `SECURITY_REVIEW`, `ACCOUNT_RECOVERY`. Lỗi audit hủy thay đổi. Không cấp kết nối runtime cho người dùng cuối.
+
+## Ghi an toàn và truy vết
+
+1. [Middleware](middleware.py) tạo `X-Trace-Id` trên máy chủ và chặn payload lớn trước parse, kể cả khi thiếu Content-Length. Lỗi chỉ gồm `code`, `message_vi`, `trace_id`, `retryable`. Cấu hình proxy giới hạn thời gian đọc, dung lượng, lưu lượng ẩn danh và tắt ghi URL đầy đủ, body hoặc token.
+2. Gọi [claim](../persistence/idempotency.py) sau khi xác thực và chuẩn hóa payload, gồm ID đích, phiên bản và tùy chọn. Chỉ dùng tên operation do server đặt. Với tài nguyên khác assessment, truyền hàm kiểm chủ tương ứng. Replay phải kiểm lại quyền và chủ. Cùng khóa khác nội dung trả 409. Đang xử lý trả 409 kèm `Retry-After`.
+3. Tính toán ngoài giao dịch. `complete` nhận callback chỉ ghi vào connection được truyền và trả UUID tài nguyên. DB kiểm lease và generation trước và sau callback. Khi đã chắc chắn rollback, `fail` nhả đúng thế hệ. Khi mất phản hồi, kiểm lại khóa. Lease không cấp quyền gửi lại LLM. Xóa phải gọi `tombstone` trong cùng giao dịch sau kiểm chủ. Chủ phát lại nhận 410 tối thiểu 90 ngày.
+4. Tìm bằng `app.state.telemetry.lookup(trace_id)` nội bộ. Log JSON đã che và histogram vẫn hoạt động khi DB lỗi. Chưa mở endpoint đọc trace hay dashboard. Ghi P1 và mốc commit nghiệp vụ thuộc M3.
+
+## Kiểm thử
+
+Dùng `CONTEXT_TEST_DSN` trên cụm thử có quyền tạo DB và role, không dùng DB dịch vụ. Chạy `uv run --locked --group ml pytest -q`. Kiểm tra [truy cập và sự cố](../../../tests/integration/test_access.py), [tranh khóa và phục hồi](../../../tests/integration/test_idempotency.py), [telemetry](../../../tests/unit/test_observability.py) và [hợp đồng](../../../tests/api/test_integration_contract.py). Test sử dụng khóa sinh tạm, tuyến thử riêng và tác dụng ghi revision phiên. Chưa xác nhận SSO với nhà cung cấp thật hoặc việc tạo P1 trên API.

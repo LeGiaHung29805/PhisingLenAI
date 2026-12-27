@@ -1,0 +1,55 @@
+"""Validated API configuration. Never put DSNs in logs or validation messages."""
+import os
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from urllib.parse import urlsplit
+
+
+@dataclass(frozen=True)
+class Settings:
+    env: str = "local"
+    database_url: str = field(default="", repr=False)
+    pool_size: int = 5
+    pool_timeout: int = 2
+    connect_timeout: int = 3
+    issuer: str = ""
+    audience: str = ""
+    jwks_file: str = ""
+    max_request_bytes: int = 4 * 1024 * 1024
+    requests_per_minute: int = 60
+    lease_seconds: int = 30
+    ttl_hours: int = 24
+
+    def __post_init__(self):
+        if self.env not in {"test", "demo", "replay", "staging", "production", "local"}:
+            raise ValueError("Invalid APP_ENV")
+        if min(self.pool_size, self.pool_timeout, self.connect_timeout,
+               self.requests_per_minute, self.lease_seconds, self.ttl_hours) <= 0:
+            raise ValueError("Positive limits required")
+        if not 0 < self.max_request_bytes <= 4 * 1024 * 1024:
+            raise ValueError("Invalid MAX_REQUEST_BYTES")
+        if self.lease_seconds >= self.ttl_hours * 3600:
+            raise ValueError("Lease must expire before the key")
+        if any((self.issuer, self.audience, self.jwks_file)):
+            parsed = urlsplit(self.issuer)
+            if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                    or parsed.query or parsed.fragment or not self.audience or not self.jwks_file):
+                raise ValueError("Set HTTPS OIDC_ISSUER, OIDC_AUDIENCE and OIDC_JWKS_FILE together")
+
+    @classmethod
+    def load(cls, env: Mapping[str, str] | None = None):
+        get = (os.environ if env is None else env).get
+        return cls(
+            env=get("APP_ENV", "local"),
+            database_url=get("DATABASE_URL", ""),
+            pool_size=int(get("DB_POOL_SIZE", "5")),
+            pool_timeout=int(get("DB_POOL_TIMEOUT", "2")),
+            connect_timeout=int(get("DB_CONNECT_TIMEOUT", "3")),
+            issuer=get("OIDC_ISSUER", ""),
+            audience=get("OIDC_AUDIENCE", ""),
+            jwks_file=get("OIDC_JWKS_FILE", ""),
+            max_request_bytes=int(get("MAX_REQUEST_BYTES", "4194304")),
+            requests_per_minute=int(get("REQUESTS_PER_MINUTE", "60")),
+            lease_seconds=int(get("IDEMPOTENCY_LEASE_SECONDS", "30")),
+            ttl_hours=int(get("IDEMPOTENCY_TTL_HOURS", "24")),
+        )
