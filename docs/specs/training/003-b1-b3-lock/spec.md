@@ -411,3 +411,9 @@ Kiểm lại từng cột, tổ hợp và ảnh hưởng của việc bỏ riên
 ### SC-092 · Xét G2 từng tuyến
 
 Phân biệt kết quả pilot, kiểm tổng quát theo thời gian và xác nhận mới. Kiểm đầy đủ 088–091, FPR theo fold, giới hạn nguồn và điều kiện đóng băng. Chỉ mở một lần xác nhận khi có ứng viên cố định, bằng chứng hai lớp, giao thức gốc, bộ trích nhất quán, quyền dùng và phạm vi được duyệt, manifest, loại giao nhóm và nguồn chưa dùng lựa chọn. Không dùng CompPhish, validation đã dùng, test hay nguồn chưa đủ điều kiện. Xét riêng B1 quốc tế, B1 Việt Nam, B3 và W50. Nếu thiếu bất cứ điều kiện nào, ghi rõ trạng thái chặn thay vì ước lượng metric.
+
+### SC-093 · Vì sao B3 hụt Recall theo thời gian?
+
+Trên cùng 3.704 trang muộn của [091](../../../../reports/kaggle-091.md), kiểm riêng tác động của số hàng, đợt thu của dữ liệu học, hiệu chuẩn và chọn ngưỡng. Ưu tiên phép so cặp đổi một phần nhóm học cũ sang nhóm cùng đợt với đích, giữ chính xác số nhóm, cỡ nhóm, thứ tự nhãn và số trang mỗi lớp. Tách độ phân biệt khỏi thay đổi điểm cắt. Đánh giá nghiên cứu, chưa dùng để thay mô hình. Giữ khóa B3 016 (62 cột), baseline 022, chuẩn 020, ROOT 083 và ngưỡng cũ. Không mở validation, test, xác nhận độc lập, dữ liệu CompPhish hoặc dùng ID lỗi. Không train lại B1 hoặc W50.
+
+Chỉ nhóm cũ dùng cho cả learn, cal và tune mới là đánh giá thuần theo thời gian. Các đối chứng dùng trang cùng đợt là phép chẩn đoán trên nhóm tách rời. Rà thêm metadata LNU-Phish và nguồn Việt Nam theo T019, không nhận mẫu, gửi yêu cầu truy cập hoặc gộp nguồn chưa đủ điều kiện.

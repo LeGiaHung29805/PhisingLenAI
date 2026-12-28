@@ -61,3 +61,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [091 · Độ bền của từng nhóm tín hiệu](../../../reports/kaggle-091.md) · [Bàn giao](../../next_turn/2026-12-27-091-feature-stability.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-091-feature-stability.md).
 
 [092 · Kiểm tra điều kiện xác nhận](../../../reports/kaggle-092.md) · [Bàn giao](../../next_turn/2026-12-27-092-readiness.md) · [Bài học](../../rut_kinh_nghiem/2026-12-27-092-readiness.md).
+
+[093 · Vì sao B3 hụt Recall theo thời gian](003-b1-b3-lock/spec.md#sc-093--vì-sao-b3-hụt-recall-theo-thời-gian) · [Đăng ký](003-b1-b3-lock/plan.md#sc-093) · [Checklist](003-b1-b3-lock/tasks.md#sc-093--kiểm-soát-thời-gian-số-lượng-và-ngưỡng).

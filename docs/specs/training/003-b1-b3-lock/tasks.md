@@ -663,3 +663,10 @@ Kaggle 155467369 v1 COMPLETE. 369 kiểm thử đạt. Đã kiểm 600 pin theo 
 ### Bằng chứng 092 · Kiểm tra điều kiện xác nhận
 
 Rà cục bộ, không có job huấn luyện 092. 370 kiểm thử đạt. Đã đối chiếu 2.070 ngưỡng và tái lập số đếm 3 cột qua các lượt. Giữ ROOT 083 và baseline 022. Mô hình chưa qua G2. W50 tham chiếu đạt Recall 86,27% và FPR 1,40% trên pilot, 5/25 fold vẫn chạm hoặc vượt trần 2%. Chưa có nguồn mới đủ điều kiện để nghiệm thu. [Báo cáo](../../../../reports/kaggle-092.md) · [Bàn giao](../../../next_turn/2026-12-27-092-readiness.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-092-readiness.md). Lượt tiếp nên so hai tập learn có cùng số nhóm, số trang và cơ cấu lớp, cùng tập đích thời gian, một tập chỉ dùng các nhóm cũ, một tập có thêm các nhóm cùng đợt nhưng không giao đích. Kiểm riêng ảnh hưởng thay đổi cal và tune. Giữ các mẫu dùng chẩn đoán tách khỏi nguồn xác nhận. Song song kiểm phạm vi quyền và thời điểm LNU-Phish, tìm nguồn Việt Nam mới hai lớp theo T019. Không chấm lại CompPhish.
+
+### SC-093 · Kiểm soát thời gian, số lượng và ngưỡng
+
+- [ ] F9301 Đọc đủ hai bộ nhật ký, kiểm lại 082 và 087–092, khóa kế hoạch trước chạy.
+- [ ] F9302 Kiểm ghép nhóm, tách vai trò và tái tạo đối chứng 091 trên Kaggle.
+- [ ] F9303 Đối chiếu đủ 10 cấu hình, kết quả cặp từng seed, độ bất định và ngưỡng.
+- [ ] F9304 Rà metadata LNU-Phish và T019, ghi bằng chứng, giới hạn và bàn giao.

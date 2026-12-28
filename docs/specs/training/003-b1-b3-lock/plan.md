@@ -660,3 +660,28 @@ Bổ sung riêng ở kiểm thời gian heading do qua sàng lọc W50 089–090
 ### SC-092
 
 `experiment/ml-readiness-092` → `develop` sau 091. Đọc nhật ký và tái kiểm 082–091. Đối chiếu T019 và danh mục đã rà 075 với metadata mới, không mở hàng xác nhận. Tách quyền dùng dữ liệu gốc khỏi giấy phép mã. Không gửi đơn hoặc chia sẻ dữ liệu cho bên thứ ba. Nếu thiếu dữ liệu mới, chỉ lập ma trận đủ điều kiện, so TP, FP, ngôn ngữ và báo giới hạn. Không fit, chỉnh ngưỡng, nhập trang thật, bật PhoBERT hoặc chọn ứng viên theo nguồn độc lập. Tiêu chí tích hợp và ngưỡng ở kế hoạch 087–092 giữ nguyên.
+
+### SC-093
+
+Phase 5 · `experiment/ml-temporal-controls-093` → `develop` phụ thuộc [092](../../../../reports/kaggle-092.md) ở `9a93bc8`. Đã đọc 93 cặp nhật ký 001–092 gồm 075B, hai mục lục và sổ rủi ro. [Bàn giao](../../../next_turn/2026-12-27-092-readiness.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-27-092-readiness.md). 066 và 091 thấy giảm Recall trên đợt sau, 070–071 thay số hàng cũng đổi kết quả, 048/084 chỉ ra ngưỡng có thể chi phối quyết định, 081–083 cấm chuyển pin giữa phân hoạch. 087–091 chưa có lợi ích bền từ thêm biến. Không dùng dữ liệu nguồn ngoài hoặc điểm số W50 để chọn.
+
+#### Khóa trước khi chạy 093
+
+- Kaggle CPU riêng tư tắt Internet, tối đa 1.800 giây, dự toán 3–12 phút, không mua tài nguyên. Giữ phiên bản CatBoost 1.2.10, scikit-learn 1.6.1, NumPy 2.1.3 theo 091. CatBoost 180 vòng, depth 6, learning rate 0,08, random seed 42, 2 luồng. Platt LogisticRegression C=10000, max_iter=2000, random_state=42. Ghi tham số, thời gian, loss 180 vòng mỗi fit. Kiểm thử nhỏ trước học. Đây là đối chứng B3 CPU như 091.
+- PhreshPhish pilot train revision `eca603e0ecd4f698f8d4d226c088659e72681239`, split `080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44`. Chỉ dùng 005, chỉ mục 006, nhóm 065/070 và trục 066 theo SHA khóa. Kiểm chữ ký 10.889 hàng, nối đủ 8.321 nhóm trước lọc 10.787 hàng HTML. Mốc 01/06/2025, tái tạo forward91, bỏ 856 hàng sớm có nhóm lẫn đợt muộn kể cả liên kết qua hàng thiếu HTML. Tái lập hash vai trò từng seed và số đếm dự báo đối chứng 091. Không đọc điểm hay ID lỗi cũ.
+- Seed 47/147/247/347/447. Chia 6.227 hàng sớm đúng GroupKFold 8 của 091. Trên 3.704 hàng muộn chia GroupKFold 5 xáo với seed tương ứng, lấy từng phần làm held, gộp đúng một dự báo mỗi hàng mỗi seed. Chỉ bốn phần còn lại được phép cung cấp nhóm thay thế. Khóa chia đích trước ghép. Tuyệt đối không dùng nhãn của held khi phân vai hoặc tạo đối chứng. Không gộp các lần dự báo thành các trang độc lập.
+- Ghép một đối một cả nhóm theo cặp số trang âm và dương, xét hàng đủ HTML của đúng đợt. Với từng vai trò, lấy tối đa phần nguyên 1/4 số nhóm cũ mỗi tầng, xáo ngẫu nhiên theo seed và fold, thiếu thì giảm theo số nhóm nguồn khả dụng. Không hoàn lại trong và giữa các vai trò. Thay đúng vị trí theo lớp. Báo độ phủ thật, số nhóm và hàng từng lớp. Cấm đổi tầng dựa trên điểm. Kiểm lại vị trí nhãn, cỡ nhóm, tập nhóm, vắng giao mẫu, vai trò, template và miền bằng nhóm liên thông và check_split trước fit. Không dùng tên miền hay ngày làm feature.
+
+#### Đối chứng và tiêu chí 093
+
+| Mã | Thay đổi so với OOO |
+|---|---|
+| OOO | Ba vai trò learn, cal, tune đều cũ như 091. |
+| MOO, OMO, OOM | Lần lượt thay một phần nhóm trong learn, cal, tune. |
+| MMO, MOM, OMM, MMM | Bốn tổ hợp còn lại để đo tương tác. |
+| SMALL | Bỏ khỏi learn cũ các nhóm được chọn thay, cal và tune cũ. |
+| PLUS | Thêm nhóm muộn đã ghép vào learn cũ, cal và tune cũ. |
+
+Mỗi fold có 4 tập learn, 6 cặp learn/cal và 10 phân hoạch. Chỉ dùng chung mô hình khi đúng cùng hàng và thứ tự của vai trò đã fit trong fold. Chọn lại ngưỡng CatBoost đã hiệu chuẩn trên tune với ngân sách FPR nghiêm ngặt dưới 1,5%, khóa riêng theo hash nhóm, model và calibrator. Dùng verify_cut trước held. Lưu 100 lịch sử fit, 150 hiệu chuẩn, 250 pin, 500 hàng tune/held cùng SHA và log. Dừng khi lệch proof hoặc thiếu lớp, mất cột, thiếu vòng, vượt chi phí FP tune hay sai đối chứng.
+
+So chính MOO trừ OOO. Kiểm OOO trừ SMALL để đo hiệu ứng thêm nhóm cũ, PLUS trừ OOO cho thêm nhóm muộn, OMO và OOM trừ OOO cho hiệu chuẩn và tune. Báo cả Recall, FPR, Precision, Macro-F1, AP, ROC-AUC, Brier, ECE, TP, FP, TN, FN, các cặp cứu/mất/thêm/sửa, fold vi phạm, ngôn ngữ, nhóm giao thức và trang gốc. Tách điểm xếp hạng trong fold khỏi điểm gộp giữa các fold. Bootstrap 2.000 lần theo nhóm trên chênh lệch cặp trung bình năm seed. Chỉ xem là tín hiệu để nghiên cứu khi cận dưới chênh Recall lớn hơn 0, ít nhất 4/5 seed tăng TP, FPR gộp từng seed dưới 2% và không tăng số fold vi phạm. Đây là chẩn đoán trên pilot đã dùng lặp, không chứng nhận G2 hoặc nhân quả. Cỡ mẫu thay đổi có thể kéo theo thành phần nhóm. Ghi riêng hạn chế này, thời gian theo metadata 066 và trạng thái T019.
