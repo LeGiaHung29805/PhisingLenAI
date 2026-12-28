@@ -15,6 +15,7 @@ from phisinglenai.assessment.service import (
 )
 from phisinglenai.observability.service import Telemetry
 from phisinglenai.persistence import Database
+from phisinglenai.verification.cleanup import sweep
 from phisinglenai.persistence.grants import grant_runtime
 from phisinglenai.persistence.idempotency import claim, complete
 from tests.api.test_context import scenario  # noqa: F401
@@ -224,6 +225,11 @@ def test_restore_recovers_frozen_assessment_and_replay_key(cluster, access_db, c
     expected = with_proof(candidate) if has_xai else candidate["result"]
     aid = commit(access_db, candidate)
     ticket = candidate["claim"]
+    sid, event = uuid4(), uuid4()
+    # Independent tombstone of an already physically deleted session.
+    with access_db.owner.connect() as db:
+        db.execute("""INSERT INTO app.context_outbox(event_id,session_id,revision,kind)
+                   VALUES (%s,%s,4,'PURGE')""", (event, sid))
     info = conninfo_to_dict(access_db.runtime_dsn)
     origin = make_conninfo(cluster, dbname=info["dbname"])
     # Disconnect both pools for a physical clone on local embedded PostgreSQL.
@@ -237,8 +243,12 @@ def test_restore_recovers_frozen_assessment_and_replay_key(cluster, access_db, c
         upgrade(restored, "head")
         with psycopg.connect(restored) as db:
             grant_runtime(db, info["user"])
-            assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0006",)
+            assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0007",)
             assert db.execute("SELECT to_regclass('app.model_change') IS NOT NULL").fetchone() == (True,)
+            assert sweep(db)["applied"] >= 1
+            assert db.execute("SELECT event_id,purged FROM app.context_watermark WHERE session_id=%s",
+                              (sid,)).fetchone() == (event, True)
+            assert sweep(db)["applied"] == 0
             assert db.execute("""SELECT resource_id FROM app.idempotency
                               WHERE owner_id=%s AND key=%s AND status='COMPLETE'""",
                               (ticket.principal.id, ticket.key)).fetchone() == (aid,)

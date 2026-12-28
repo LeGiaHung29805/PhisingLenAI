@@ -72,6 +72,11 @@ def test_runtime_exposes_probes_assessments_trace_detail_and_models():
     assert mounted == PROBES | {
         ("post", BASE + "/analyze"), ("post", BASE + "/analyze/batch"),
         ("get", BASE + "/assessments/{id}"),
+        ("post", BASE + "/verify/start"), ("post", BASE + "/verify/answer"),
+        ("delete", BASE + "/verify/sessions/{id}"),
+        ("get", BASE + "/preferences"), ("patch", BASE + "/preferences"),
+        ("get", CONTEXT), ("post", CONTEXT + "/proposals"), ("post", CONTEXT + "/confirm"),
+        ("delete", CONTEXT),
         ("get", "/api/v1/admin/monitoring/traces/{id}"),
         ("get", "/api/v1/admin/models"), ("post", "/api/v1/admin/models/promote"),
         ("post", "/api/v1/admin/rollback"),

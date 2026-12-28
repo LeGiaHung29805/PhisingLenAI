@@ -43,8 +43,10 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 Độc lập từ assessment fixture: sửa/resume/skip/delete/global off không đổi P1, không gửi LLM trùng.
 
-- [ ] T015 [US2] Gate2, session CAS/lock/expiry/limits và append answer revisions trong `src/phisinglenai/verification/service.py`; map tự do chờ xác nhận, latest wins.
-- [ ] T016 [US2] Tính P2 unique-new-event từ P1 trong `src/phisinglenai/verification/policy.py`; NO/UNKNOWN/sự kiện lặp không cộng, sửa làm invalid advice.
+- [x] T015 [US2] Gate2, session CAS/lock/expiry/limits và append answer revisions trong `src/phisinglenai/verification/service.py`; map tự do chờ xác nhận, latest wins.
+- [x] T016 [US2] Tính P2 unique-new-event từ P1 trong `src/phisinglenai/verification/policy.py`; NO/UNKNOWN/sự kiện lặp không cộng, sửa làm invalid advice.
+[Bằng chứng M7](../../../reports/m7-verification.md) · [API và worker](../../../src/phisinglenai/verification/README.md). T018 đã có API và tùy chọn CAS. T019 đã có dọn phiên, dấu xóa và phục hồi PURGE. M9 còn kiểm quyền trước khi gửi diễn giải. M10 còn lịch sử, xóa toàn bộ lượt và giao diện.
+
 - [ ] T017 [US2] Template-first và LLM reservation/SENT CAS/no retry/timeout/null cost trong `src/phisinglenai/agents/advice.py`; validate mọi citation, fallback không gọi lại.
 - [ ] T018 [US2] Routes verify/start/answer/delete và preferences CAS trong `src/phisinglenai/api/routes/verification.py`, `src/phisinglenai/api/routes/preferences.py`; tắt explain kiểm ngay trước gửi; tách quyền remember presentation khỏi contribute context, lưu `app.preference.remember_presentation` theo [data-model.md](data-model.md).
 - [ ] T019 [US2] Lịch sử/cursor và deletion job cutoff/TTL/idempotency DELETED tại `src/phisinglenai/persistence/history.py`, `src/phisinglenai/verification/cleanup.py`; xóa private object, giữ budget.

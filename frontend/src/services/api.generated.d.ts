@@ -2088,6 +2088,17 @@ export interface components {
             context_saved?: boolean;
             expires_at?: string | null;
             pending_question_id: string | null;
+            why?: string;
+            /** @description Các câu đã xác nhận theo giá trị mới nhất. Khi phiên còn ACTIVE, dùng turn_id tương ứng để sửa. */
+            answers?: {
+                question_id: string;
+                /** Format: uuid */
+                turn_id: string;
+                /** @constant */
+                origin: "SELF_DECLARED";
+                /** @enum {string} */
+                answer: "YES" | "NO" | "UNKNOWN";
+            }[];
         };
         Feedback: {
             /** Format: uuid */

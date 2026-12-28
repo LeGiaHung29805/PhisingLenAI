@@ -83,7 +83,13 @@ def error(response, status):
 def test_public_routes_and_config():
     api = create_app(Settings.load({}))
     assert set(api.openapi()["paths"]) == {
-        BASE + path for path in ("/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}")
+        BASE + path for path in (
+            "/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}",
+            "/verify/start", "/verify/answer", "/verify/sessions/{id}", "/preferences",
+            "/assessments/{assessment}/sessions/{session}/context",
+            "/assessments/{assessment}/sessions/{session}/context/proposals",
+            "/assessments/{assessment}/sessions/{session}/context/confirm",
+        )
     } | {"/api/v1/admin/monitoring/traces/{id}", "/api/v1/admin/models",
          "/api/v1/admin/models/promote", "/api/v1/admin/rollback"}
     with TestClient(api) as client:
@@ -95,6 +101,16 @@ def test_public_routes_and_config():
         error(client.post(BASE + "/analyze"), 401)
         error(client.post(BASE + "/analyze/batch"), 401)
         error(client.get(BASE + f"/assessments/{uuid4()}"), 401)
+        context = BASE + f"/assessments/{uuid4()}/sessions/{uuid4()}/context"
+        for path in ("/verify/start", "/verify/answer"):
+            error(client.post(BASE + path), 401)
+        error(client.delete(BASE + f"/verify/sessions/{uuid4()}"), 401)
+        error(client.get(BASE + "/preferences"), 401)
+        error(client.patch(BASE + "/preferences"), 401)
+        error(client.get(context), 401)
+        error(client.delete(context), 401)
+        error(client.post(context + "/proposals"), 401)
+        error(client.post(context + "/confirm"), 401)
         error(client.get(BASE + "/assessments"), 404)
         error(client.get(f"/api/v1/admin/monitoring/traces/{uuid4()}"), 401)
         error(client.post(BASE + "/health"), 405)

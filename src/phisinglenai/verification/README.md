@@ -1,9 +1,40 @@
-# Xác minh theo phiên
+# M7 · Phiên xác minh
 
-**Đầu vào.** P1 gốc, route, phiên bản câu hỏi và câu trả lời.
+[Hợp đồng](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [Kế hoạch](../../../docs/KE_HOACH_TICH_HOP.md) · [Bằng chứng kiểm thử](../../../reports/m7-verification.md)
 
-**Đầu ra theo thiết kế.** Trạng thái phiên, dữ kiện SELF_DECLARED và lịch sử sửa.
+## Cách gọi
 
-**Việc đầu tiên.** Kiểm nhánh ngay tại các ngưỡng, sửa trước xác nhận, dừng sớm và đọc lại cùng assessment.
+Các đường dẫn dưới đây dùng tiền tố `/api/v1/phishing`. [API](../api/routes/verification.py) chỉ nhận token OIDC của người dùng có quyền USER đang hoạt động. Chủ lượt được xác định lại từ PostgreSQL. Mỗi yêu cầu có quota và trace riêng. Không đưa token, câu trả lời hay khóa lặp vào log.
 
-[Bản đồ các module liên quan](../../../docs/DEVELOPMENT.md) · [Backlog](../../../docs/specs/001-phishing-assessment/tasks.md)
+1. Lấy `assessment_id` từ kết quả phân tích. Gửi `POST /verify/start` với ID này và `idempotency_key`. Khi tiếp tục có thể gửi thêm `resume_session_id`. Mỗi lượt chỉ có một phiên, hết hạn sau 24 giờ kể từ lúc mở. Bên gọi phải kiểm `invite_verify` trước khi mời. API phân tích không tự mở phiên.
+2. Đọc `next_question`, `why`, `pending_question_id`, `turn_id` và `session_version`. Số `remaining_turns` tính các câu mới còn có thể đưa ra sau câu đang chờ. Dưới 0,35 chỉ hỏi một câu khi có `deep_check=true`. Từ 0,35 đến dưới 0,65 hỏi tối đa ba câu. Từ 0,65 đến dưới 0,85 hỏi tối đa hai câu. Từ 0,85 chỉ trả hướng dẫn chung.
+3. Gửi `POST /verify/answer` với `session_id`, `session_version`, `question_id`, khóa mới và `answer` thuộc YES, NO, UNKNOWN hoặc `skip=true`. Khi sửa trước lúc kết thúc, lấy `question_id` và `replaces_turn_id` từ phần tử tương ứng trong `answers`. Câu chờ giữ nguyên khi sửa. Phiên đã kết thúc chỉ cho đọc, phát lại và xóa.
+4. Khai báo bổ sung qua `/assessments/{assessment}/sessions/{session}/context`. `GET` trả mã còn hiệu lực. `POST /proposals` tạo bản xem trước một ý, tối đa 10 phút và không vượt hạn phiên. `POST /confirm` nhận bộ ba `request_id`, `proposal_id`, `revision`. Rút một ý bằng đề xuất `retract=true` rồi xác nhận. [Bộ nhận diện cục bộ](../../../frontend/src/services/verification.ts) chỉ gợi ý lựa chọn từ câu ngắn rõ nghĩa. Trường hợp mơ hồ phải tự chọn. Chỉ gửi mã sau khi người dùng xác nhận, không gửi văn bản tự do.
+5. `revision` và `session_version` dùng chung một bộ đếm. Khi mất phản hồi, gửi lại nguyên nội dung và khóa. Phát lại lệnh xác minh trả phiên hiện tại. Xác nhận P0 trả biên nhận của lần ghi đầu. Đề xuất đã bị thay hoặc hết hạn trả 409. Sau 409 đọc `GET /assessments/{id}` và kiểm lại trước khi tạo lệnh mới. Khác chủ trả 404. Chủ dùng lại phiên đã xóa nhận 410.
+6. `DELETE /verify/sessions/{id}` trả 204. `DELETE` tại đường dẫn context kiểm thêm `revision` trong JSON và trả biên nhận. Cả hai cần header `Idempotency-Key`, cùng đóng phiên và xóa lời khai, bản xem trước, biên nhận P0, P2 và lời khuyên. Giữ P1, bằng chứng, sổ ngân sách và dấu xóa. Xóa toàn bộ lượt và lịch sử phân trang thuộc M10.
+
+[GET và PATCH /preferences](../api/routes/preferences.py) tách quyền mời, diễn giải, ghi nhớ trình bày và đóng góp. Khi PATCH cần `expected_revision`, khóa lặp và ít nhất một tùy chọn. Người dùng có thể đặt `concise` thủ công kể cả khi tắt ghi nhớ. Chỉ `invite_verify` mặc định bật. M7 không học tự động, tổng hợp thẻ hoặc gọi LLM.
+
+## Quy tắc dữ kiện
+
+[Điều phối](service.py) khóa quyền, lượt và phiên theo thứ tự. Mọi thay đổi cùng biên nhận và lệnh vô hiệu hóa được commit trong một giao dịch ngắn. Mỗi câu mới có ID hiển thị riêng. Câu đã đưa ra và mã đã biết được loại khỏi danh sách chọn tiếp. Thứ tự theo `priority` rồi mã CTX. M7 dừng khi đã đủ mã trong bộ câu hỏi, hết lượt, bỏ qua hoặc không còn câu hợp lệ. Câu trả lời YES đơn lẻ không phải điều kiện dừng chung. Chỉ có mẫu hướng dẫn chung tại chỗ.
+
+Dùng bản phát hành, hash và phiên bản câu hỏi đã ghim khi phân tích. Khi nguồn mất hiệu lực, đọc lại vẫn giữ kết quả ban đầu và ẩn ngữ cảnh cũ. Dữ kiện P0 phải có mục tri thức hợp lệ. [Migration 0007](../../../migrations/versions/0007_verification.py) bổ sung `app.context_mapping` theo release, chủ đề, đối tượng, vị trí và mã. Đưa ánh xạ và thuộc tính câu hỏi vào nội dung được rà soát của từng release. Chỉ nạp từ nguồn đã duyệt, không sửa bản đã phát hành. Nhánh này không nạp bộ tri thức mẫu vào dịch vụ.
+
+[Phép tính nội bộ](policy.py) lấy giá trị mới nhất của mỗi CTX qua cả hai đường. Sự kiện rút chặn giá trị cũ xuất hiện lại. Mã chưa ánh xạ vẫn đọc được qua P0. Chỉ cộng YES có căn cứ là sự kiện riêng, `separate_event=true` và trọng số trùng chính sách. Ví dụ, CTX_R01 cần một tin nhắn thúc ép riêng. Dòng đếm ngược trên trang không đủ căn cứ. Mặc định câu cũ không cộng. P2 là giá trị thử nghiệm tại lần ghi gần nhất, không dùng để ra quyết định hoặc trả về người dùng. Luôn kiểm lại nguồn trước khi sử dụng dữ kiện.
+
+## Nâng cấp và dọn dữ liệu
+
+Sao lưu trước khi nâng cấp. Cấp `MIGRATION_DATABASE_URL` cho bước triển khai. Hai role dưới đây là ví dụ về tài khoản PostgreSQL đã tạo riêng và không sở hữu schema.
+
+```powershell
+uv run --locked alembic upgrade head
+uv run --locked python scripts/grant_runtime.py --role app_runtime
+uv run --locked python scripts/grant_runtime.py --cleanup --role context_cleanup
+```
+
+Chỉ cấp `CLEANUP_DATABASE_URL` cho tiến trình dọn dùng role thứ hai. Chạy `uv run --locked python -m phisinglenai.verification.cleanup` mỗi giờ, sau khi khởi động lại và trước khi phục vụ bản khôi phục. Lệnh thực hiện một đợt tối đa 100 cho từng nhóm phiên, đề xuất và sự kiện. Lặp lại nếu đầy đợt hoặc còn việc sẵn sàng. Bộ lập lịch thuộc môi trường vận hành.
+
+- [Worker](cleanup.py) khóa hàng bằng `SKIP LOCKED`. Cả khi xóa vật lý phiên, PostgreSQL vẫn giữ PURGE độc lập trong `app.context_outbox`. Dấu phiên bản cuối tại `app.context_watermark` chặn sự kiện trùng, cũ hoặc đến sau PURGE. M7 chỉ có bên nhận trong PostgreSQL. Nếu thêm nơi nhận bên ngoài, nơi đó cũng phải khử trùng theo `event_id`.
+- Hiệu ứng và xác nhận giao cùng giao dịch. Mất kết nối làm PostgreSQL trả khóa để lần sau nhận lại. Lỗi xử lý có thể thử lại sau 1, 2, 4 và 8 giây. Sau lần thứ năm giữ bản ghi cho vận hành kiểm tra. Theo dõi các số `sessions`, `proposals`, `applied`, `stale`, `failed`, `pending` và `blocked`. Mã thoát khác 0 khi có lỗi hoặc việc bị chặn. Sau khi sửa nguyên nhân, quản trị viên kiểm đúng `event_id`, đặt lại `attempts=0` và `available_at=clock_timestamp()` cho sự kiện chưa giao đó rồi chạy lại. Không xóa lệnh.
+- [Khôi phục](../persistence/README.md) vào DB riêng, đối chiếu sổ xóa và quyền đã dùng phát sinh sau bản sao, cấp lại quyền ứng dụng và worker, chạy dọn đến khi hết việc tồn rồi mới cho truy cập. Bản sao cũ không tự biết yêu cầu xóa phát sinh sau thời điểm sao lưu. Không hạ phiên bản bằng cách bỏ bảng trên hệ thống đang phục vụ.

@@ -3398,6 +3398,46 @@
                 "type": "null"
               }
             ]
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answers": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "Các câu đã xác nhận theo giá trị mới nhất. Khi phiên còn ACTIVE, dùng turn_id tương ứng để sửa.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "turn_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "origin": {
+                  "const": "SELF_DECLARED"
+                },
+                "answer": {
+                  "type": "string",
+                  "enum": [
+                    "YES",
+                    "NO",
+                    "UNKNOWN"
+                  ]
+                }
+              },
+              "required": [
+                "question_id",
+                "turn_id",
+                "origin",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [

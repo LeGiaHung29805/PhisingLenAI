@@ -25,6 +25,7 @@ from phisinglenai.persistence.idempotency import Claim, Replay, claim, complete,
 from phisinglenai.snapshots.normalizer import NormalizedURL, normalize
 from phisinglenai.snapshots.parser import PARSER_VERSION, Parsed, parse
 from phisinglenai.snapshots.storage import PrivateStore, lock_snapshot
+from phisinglenai.verification.service import attach_session
 
 
 def digest(value: str) -> str:
@@ -60,6 +61,7 @@ class AssessmentService:
         with self.engine.begin() as conn:
             check_active(conn, principal)
             result = read_assessment(conn, principal, assessment_id)
+            attach_session(conn, principal.id, assessment_id, result)
         trace.link_root(UUID(result["trace_id"]))
         return result
 

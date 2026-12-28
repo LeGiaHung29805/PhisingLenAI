@@ -53,7 +53,7 @@ def check_deadlines(cur, state):
         require(now < state["proposal_expiry"])
 
 
-def apply(cur, op, sid, state, body):
+def apply(cur, op, sid, state, body, *, proposal_id=None, durable=False):
     rev, release = state["revision"], state["release_id"]
     if op == "READ":
         rows = cur.execute("""
@@ -84,7 +84,7 @@ def apply(cur, op, sid, state, body):
             """, (sid,)).fetchall()
         require(len(objects) < 8 or any(x["topic"] == body.topic and x["object_key"] == body.object_key
                                         for x in objects))
-        token = uuid4()
+        token = proposal_id or uuid4()
         cur.execute("DELETE FROM app.context_proposal WHERE session_id=%s", (sid,))
         state["proposal_expiry"] = cur.execute("""
             INSERT INTO app.context_proposal VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,
@@ -99,7 +99,8 @@ def apply(cur, op, sid, state, body):
         cur.execute("DELETE FROM app.context_proposal WHERE session_id=%s", (sid,))
         cur.execute("DELETE FROM app.context_receipt WHERE session_id=%s", (sid,))
         cur.execute("DELETE FROM app.context_event WHERE session_id=%s", (sid,))
-        cur.execute("DELETE FROM app.context_outbox WHERE session_id=%s", (sid,))
+        if not durable:  # Standalone P0 schema, before the independent M7 log.
+            cur.execute("DELETE FROM app.context_outbox WHERE session_id=%s", (sid,))
         cur.execute("""UPDATE app.verification_session SET state='EXPIRED', revision=revision+1
                        WHERE id=%s""", (sid,))
         kind = "PURGE"
@@ -159,14 +160,18 @@ def run(db, operation, assessment, session, owner, body, trace_id, start):
                 """, (state["release_id"], state["expires_at"])).fetchone(), 404)["valid_until"]
         before = budget(cur, assessment)
         result = apply(cur, operation, session, state, body)
-        after = budget(cur, assessment)
-        require(before == after)
-        cur.execute("""
-            INSERT INTO app.context_trace(trace_id,operation,status,duration_ms,route,
-                reservations_before,reservations_after) VALUES (%s,%s,%s,%s,'LOCAL_ONLY',%s,%s)
-            """, (trace_id, operation, 201 if operation == "PROPOSE" else 200,
-                  round(1000*(perf_counter()-start)),
-                  before["sent_count"] if before else 0, after["sent_count"] if after else 0))
+        audit(cur, assessment, operation, trace_id, start, before)
         if operation != "DELETE":
             check_deadlines(cur, state)
         return result
+
+
+def audit(cur, assessment, operation, trace_id, start, before, *, status=None):
+    after = budget(cur, assessment)
+    require(before == after)
+    cur.execute("""
+        INSERT INTO app.context_trace(trace_id,operation,status,duration_ms,route,
+            reservations_before,reservations_after) VALUES (%s,%s,%s,%s,'LOCAL_ONLY',%s,%s)
+        """, (trace_id, operation, status or (201 if operation == "PROPOSE" else 200),
+              round(1000*(perf_counter()-start)),
+              before["sent_count"] if before else 0, after["sent_count"] if after else 0))

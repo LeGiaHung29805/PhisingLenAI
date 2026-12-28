@@ -1,10 +1,10 @@
-# HTTP API · M6
+# HTTP API · M7
 
 [Hợp đồng M0](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [PostgreSQL M1](../persistence/README.md) · [Giám sát M2](../observability/README.md) · [Cấu hình](../../../docs/CONFIGURATION.md)
 
 ## Khởi động và kiểm tra
 
-Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0006](../../../migrations/versions/0006_snapshot_xai.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
+Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0007](../../../migrations/versions/0007_verification.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
 
 ```powershell
 uv run --locked --group ml --env-file .env uvicorn phisinglenai.api.main:app --no-access-log
@@ -15,9 +15,9 @@ uv run --locked --group ml --env-file .env uvicorn phisinglenai.api.main:app --n
 | `/api/v1/phishing/health` | 200 và `{"status":"ok"}` nếu tiến trình trả lời. Chỉ ghi log đã che và chỉ số tại tiến trình, không chờ DB |
 | `/api/v1/phishing/ready` | Khả năng phân tích. Thiếu khóa xác thực, DB, B1 APPROVED đang được trỏ, release PUBLISHED có mục hợp lệ và câu hỏi, hoặc bộ nạp model xác nhận đúng gói thì trả 503. 200 chỉ sau khi kiểm đủ |
 
-**Mặc định ready trả 503.** [M5](../inference/README.md) nạp gói theo `MODEL_BUNDLE_ROOT` và deployment, xác minh cả manifest và trọng số. Chỉ test cô lập mới cấp hàm giả. Không trỏ liveness của cả dịch vụ vào readiness phân tích. Hai probe không yêu cầu xác thực. Phiên xác minh còn chờ M7. [P0](context.md) vẫn chạy riêng. Workbench tiếp tục dùng dữ liệu demo.
+**Mặc định ready trả 503.** [M5](../inference/README.md) nạp gói theo `MODEL_BUNDLE_ROOT` và deployment, xác minh cả manifest và trọng số. Chỉ test cô lập mới cấp hàm giả. Không trỏ liveness của cả dịch vụ vào readiness phân tích. Hai probe không yêu cầu xác thực. M7 gắn P0 vào cùng ứng dụng và giữ [factory P0](context.md) cho kiểm thử độc lập. Workbench tiếp tục dùng dữ liệu demo.
 
-## Ba thao tác yêu cầu quyền USER
+## Ba thao tác đánh giá yêu cầu quyền USER
 
 Dùng tiền tố `/api/v1/phishing` và Bearer token. Xem [route](routes/assessments.py), [luồng xử lý M3](../orchestrator/README.md) và [các trường XAI từ M6](../evidence/README.md).
 
@@ -26,6 +26,10 @@ Dùng tiền tố `/api/v1/phishing` và Bearer token. Xem [route](routes/assess
 | `POST /analyze` | 200 sau khi lưu P1. Cần URL và `idempotency_key`, có thể kèm HTML hoặc UUID `snapshot_ref`. Thiếu gói khả dụng trả 503 |
 | `POST /analyze/batch` | `items` có 1–100 phần tử. 200 trả `results` theo thứ tự, mỗi phần tử có `index` và một trong `result` hoặc `error`. Giới hạn kích thước áp dụng cho cả lô |
 | `GET /assessments/{id}` | Trả kết quả đã ghi cho chủ lượt. Không chạy lại ML. Khác chủ trả 404, bản ghi cũ thiếu manifest trả 503 |
+
+## Phiên xác minh và tùy chọn
+
+Cùng tiền tố và quyền USER, M7 mở [start, answer và xóa phiên](routes/verification.py), bốn thao tác đọc, đề xuất, xác nhận và xóa ngữ cảnh cùng [GET và PATCH preferences](routes/preferences.py). `GET /assessments/{id}` trả cả phiên khi có. Trường `session_version` dùng chung với `revision` của P0. Sau 409 cần tải lại để người dùng kiểm tra. Xem [vòng đời, giới hạn, xóa và phục hồi](../verification/README.md). Chưa bật LLM.
 
 ## Phiên bản và đổi gói
 

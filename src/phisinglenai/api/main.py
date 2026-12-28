@@ -21,7 +21,9 @@ from .errors import Failure
 from .middleware import BASE, RequestBoundary, handle_failure
 from .routes.assessments import router
 from .routes.models import router as model_router
+from .routes.preferences import router as preferences_router
 from .routes.traces import router as trace_router
+from .routes.verification import router as verification_router
 from .settings import Settings
 
 
@@ -67,6 +69,8 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     api.include_router(router)
     api.include_router(trace_router)
     api.include_router(model_router)
+    api.include_router(verification_router)
+    api.include_router(preferences_router)
 
     @api.get(BASE + "/health")
     def health() -> Status:

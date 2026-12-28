@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { masked, prepare, validAddress } from '../src/features/assessment/input.ts'
+import { previewChoice } from '../src/services/verification.ts'
 import { requestAssessment, validAssessment, validId } from '../src/services/assessment.ts'
 
 const fixtures = JSON.parse(readFileSync(new URL(
@@ -259,4 +260,25 @@ test('M6 verifies B1 logistic output without turning a hash into a cited word', 
   assert(!validAssessment({ ...a, p1: { score: .6, level: 'MEDIUM' } }))
   a.attribution[1].evidence_id = 'E01'
   assert(!validAssessment(a))
+})
+
+test('free text stays local and never becomes an automatically confirmed command', () => {
+  for (const [text, candidate] of [['  CÓ Ạ! ', 'YES'], ['KHÔNG.', 'NO'], ['Không   rõ', 'UNKNOWN']]) {
+    assert.deepEqual(previewChoice(text.normalize('NFD')), { candidate, confirmed: false })
+  }
+  for (const text of ['có lẽ không', 'có, OTP 123456', 'không?', 'secret-marker', '']) {
+    assert.equal(previewChoice(text), null)
+  }
+})
+
+test('reloading a session rejects an exposed shadow or inconsistent turns', () => {
+  const active = fixtures.Session
+  assert(validAssessment({ ...item, session: active }))
+  const done = { ...active, state: 'COMPLETED', pending_question_id: null, turn_id: null,
+    next_question: null, remaining_turns: 0 }
+  assert(validAssessment({ ...item, session: done }))
+  for (const patch of [{ p2_shadow: .7 }, { turn_id: null }, { state: 'EXPIRED' }, { session_version: -1 },
+    { pending_question_id: null }, { answers: [null] }, { answers: [{ origin: 'AGENT', answer: 'YES' }] }]) {
+    assert(!validAssessment({ ...item, session: { ...active, ...patch } }))
+  }
 })
