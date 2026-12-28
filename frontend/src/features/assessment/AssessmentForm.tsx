@@ -5,6 +5,7 @@ import { byteSize, emptyDraft, masked, prepare, type Draft, type FormMode } from
 
 interface Props {
   mode: FormMode
+  allowExplain?: boolean
   change: (mode: FormMode) => void
   disabled: boolean
   wait: number
@@ -24,8 +25,9 @@ const sources = [
   ['snapshot', 'Mã bản chụp', FileText],
 ] as const
 
-export function AssessmentForm({ mode, change, disabled, wait, previous, submit, dismiss }: Props) {
+export function AssessmentForm({ mode, change, disabled, wait, previous, submit, dismiss, allowExplain }: Props) {
   const [draft, setDraft] = useState<Draft>(() => previous?.kind === 'review' ? { ...emptyDraft, address: previous.id } : emptyDraft)
+  const [explain, setExplain] = useState(false)
   const [editing, setEditing] = useState(false)
   const [error, setError] = useState<{ field: string; message: string }>()
   const form = useRef<HTMLFormElement>(null)
@@ -43,7 +45,7 @@ export function AssessmentForm({ mode, change, disabled, wait, previous, submit,
   function onSubmit(event: FormEvent) {
     event.preventDefault()
     if (disabled || wait) return
-    const entry = prepare(mode, draft, previous)
+    const entry = prepare(mode, draft, previous, !!allowExplain && explain)
     if ('message' in entry) {
       setError(entry)
       form.current?.querySelector<HTMLElement>('#' + entry.field)?.focus()
@@ -118,6 +120,12 @@ export function AssessmentForm({ mode, change, disabled, wait, previous, submit,
             {error?.field === 'extra' && <p className="alert" id="field-error" role="alert">{error.message}</p>}
           </div>}
       </fieldset>}
+      {allowExplain && mode === 'single' && <label className="allow-explain">
+        <input type="checkbox" checked={explain} onChange={e => setExplain(e.target.checked)}/>
+        <span>Yêu cầu diễn giải ngoài cho lượt này
+          <small>Nếu đủ điều kiện, gửi mã bằng chứng và dữ kiện bạn xác nhận tối đa một lần. Không gửi URL hay HTML.</small>
+        </span>
+      </label>}
       <div className="form-end">
         <button className="primary" type="submit" disabled={disabled || !!wait || !draft.address.trim()}>
           {read ? <Search size={20} aria-hidden="true"/> : <ScanLine size={21} aria-hidden="true"/>}

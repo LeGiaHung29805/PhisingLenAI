@@ -61,3 +61,20 @@ Sau [0007](../../../migrations/versions/0007_verification.py), cấp lại quy�
 Sau [0008](../../../migrations/versions/0008_knowledge.py), cấp lại quyền trước khi phục vụ, kể cả khi khôi phục từ bản sao `--no-acl`. Kiểm tra role runtime gọi được `app.manage_knowledge` nhưng không thể gọi trực tiếp `app.publish_package` hoặc ghi nội dung đã phát hành. Đối chiếu lịch sử thu hồi sau thời điểm sao lưu, bản hiện hành, `epoch`, nguồn và hạn theo [M8](../knowledge/README.md). [Bài kiểm tra khôi phục](../../../tests/integration/test_knowledge.py) xác minh cả bản còn hiệu lực lẫn bản có mục đã bị thu hồi.
 
 Sau [0009](../../../migrations/versions/0009_advice.py), chạy lại cấp quyền runtime. Role API có thể gọi `app.explain_step` nhưng không sửa trực tiếp sổ `llm_reservation`. Chỉ dùng bản sao đã kiểm chứng. Trước khi mở lại, đối chiếu xóa nội dung, thế hệ đồng ý, thu hồi và quyền gửi đã dùng sau thời điểm sao lưu. [Kiểm tra phục hồi](../../../tests/integration/test_advice.py) bao gồm xóa đúng phiên, bảo toàn câu trả lời phiên khác và giữ nguyên số lần gửi. Xem [quy trình M9](../agents/README.md).
+
+## M10 · Lịch sử và xóa
+
+1. Sau khi sao lưu, chạy `uv run --locked alembic upgrade head` đến [0010](../../../migrations/versions/0010_history.py). Chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho hai role riêng theo [quy trình](../verification/README.md). Runtime không có quyền DELETE trực tiếp trên assessment hay sửa sổ gửi. Sau restore không ACL, cấp lại quyền để thu hồi quyền thực thi hàm mặc định trước khi cho phép kết nối.
+2. [Dịch vụ](history.py) giới hạn ở chủ hiện tại và cửa sổ 30 ngày. Cùng thời điểm thì phân trang bằng UUID giảm dần. Khi xóa một lượt, khóa theo chủ và lượt, chuyển các biên nhận liên quan sang DELETED ít nhất 90 ngày rồi xóa phiên, lời khai, hướng dẫn, nhãn, căn cứ, P1 và bản chụp không dùng chung. Dấu xóa giữ UUID chủ, lượt, phiên và thời gian. Sổ gửi cùng audit được giữ. Dữ liệu góp ý đã tách chủ và mã lượt chỉ giữ loại cùng nhóm đối tượng. Phiên phát PURGE độc lập.
+3. Dọn tệp dựa trên UUID bản chụp tại `app.object_purge`. Không mở đường dẫn do người dùng cung cấp. API thử xóa ngay sau khi giao dịch xóa riêng lẻ đã commit. Lỗi xóa vật lý hoặc mất kết nối trước ACK vẫn để lại việc cho worker. 204 xác nhận lượt đã bị xóa trong DB. Kiểm tra hàng đợi để xác nhận tệp đã được dọn. Cả API và worker phải cùng trỏ đến kho riêng ban đầu. Vẫn chạy worker [hạn HTML tối đa 7 ngày](../snapshots/cleanup.py).
+4. Xóa hàng loạt đóng băng danh sách UUID của chủ có thể thấy tại thời điểm nhận yêu cầu. Tác vụ không lấy thêm lượt mới. Worker lấy việc bằng `SKIP LOCKED` và commit từng bước. Chỉ báo COMPLETE khi đã xử lý hết đích và yêu cầu dọn tệp. Xóa hết hạn sau 30 ngày dùng chung đường xóa vật lý. Không chờ worker để chặn đọc lượt quá hạn.
+5. Chạy `uv run --locked python -m phisinglenai.verification.cleanup` mỗi giờ, khi khởi động và trước phục vụ bản phục hồi. Cấu hình `CLEANUP_DATABASE_URL` và `SNAPSHOT_ROOT`. Mỗi đợt có tối đa 100 bước lịch sử. Theo dõi `history_steps`, `objects`, `object_errors`. Lỗi tệp trả mã thoát khác 0. Kiểm tra đúng mount và quyền của tiến trình rồi chạy lại. Không tự xóa hàng đợi. Sau restore, đối chiếu cả yêu cầu xóa và sổ chi tiêu phát sinh sau bản sao, chạy lại các yêu cầu thiếu trước khi phục vụ. Nếu phải quay lui, dừng ghi và phục hồi DB và kho từ bản sao đã kiểm chứng ở môi trường riêng.
+
+Kiểm tra hàng đợi bằng tài khoản vận hành có quyền đọc. Chạy lại worker nếu đầy đợt hoặc còn việc.
+
+```sql
+SELECT state, count(*), sum(pending_count) FROM app.deletion_job GROUP BY state;
+SELECT count(*) AS pending_files FROM app.object_purge;
+```
+
+[Kiểm thử nâng cấp, đồng thời, TTL và restore](../../../tests/integration/test_history.py) · [Báo cáo M10](../../../reports/m10-session-history.md)

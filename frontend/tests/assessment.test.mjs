@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { masked, prepare, validAddress } from '../src/features/assessment/input.ts'
+import { checkedSession, historyApi, validPage, validPreferences } from '../src/services/history.ts'
 import { previewChoice } from '../src/services/verification.ts'
 import { requestAssessment, validAssessment, validId } from '../src/services/assessment.ts'
 
@@ -281,4 +282,71 @@ test('reloading a session rejects an exposed shadow or inconsistent turns', () =
     { pending_question_id: null }, { answers: [null] }, { answers: [{ origin: 'AGENT', answer: 'YES' }] }]) {
     assert(!validAssessment({ ...item, session: { ...active, ...patch } }))
   }
+})
+
+test('M10 separate opt-in is part of the command identity, even after a lost reply', () => {
+  const opted = prepare('single', draft, op, true).operation
+  assert.equal(opted.body.include_explanation, true)
+  assert.notEqual(opted.body.idempotency_key, op.body.idempotency_key)
+  assert.deepEqual(prepare('single', draft, opted, true).operation, opted)
+  const no = prepare('single', draft, opted, false).operation
+  assert(!no.body.include_explanation)
+  assert.notEqual(no.body.idempotency_key, opted.body.idempotency_key)
+})
+
+test('M10 history and consent data fail closed on malformed revisions, IDs and duplicate pages', () => {
+  const entry = { assessment_id: id, created_at: '2026-01-01T08:22:02Z', level: 'HIGH', mode: 'B3' }
+  const page = { items: [entry], next_cursor: null }
+  assert(validPage(page))
+  assert(!validPage({ ...page, items: [entry, entry] }))
+  assert(!validPage({ ...page, next_cursor: 'https://other.example' }))
+  for (const patch of [{ level: 'SAFE' }, { mode: 'X' }, { assessment_id: 'x' }, { created_at: 'x' }]) {
+    assert(!validPage({ ...page, items: [{ ...entry, ...patch }] }))
+  }
+  const settings = { invite_verify: true, allow_explain: false, remember_presentation: true,
+    contribute_context: false, concise: false, revision: 0 }
+  assert(validPreferences(settings))
+  for (const patch of [{ allow_explain: 'yes' }, { contribute_context: null }, { revision: -1 }]) {
+    assert(!validPreferences({ ...settings, ...patch }))
+  }
+})
+
+test('M10 rejects invalid advice, forged citations and responses for a different session', () => {
+  const done = { ...fixtures.Session, state: 'COMPLETED', pending_question_id: null, turn_id: null,
+    next_question: null, remaining_turns: 0, advice_mode: 'GENERAL', advice: 'Hướng dẫn', citations: [] }
+  assert.equal(checkedSession(done, item), done)
+  assert.throws(() => checkedSession(done, item, crypto.randomUUID()))
+  for (const patch of [{ p2_shadow: .4 }, { advice: {} }, { citations: ['E01'] },
+    { advice_mode: 'EXPLAIN', citations: ['E59'] }, { advice_mode: 'TEMPLATE', citations: ['https://bad.example'] },
+    { advice_mode: 'TEMPLATE', citations: ['CARD:a:b', 'CARD:a:b'] }, { citations: 'E01' }]) {
+    assert.throws(() => checkedSession({ ...done, ...patch }, item))
+    assert(!validAssessment({ ...item, session: { ...done, ...patch } }))
+  }
+})
+
+test('M10 request paths, deletion headers, CAS conflicts and acknowledgments stay unambiguous', async t => {
+  let response
+  const requests = transport(t, () => response)
+  const api = historyApi('in-memory', new AbortController().signal)
+  response = Response.json({ items: [], next_cursor: null }, { headers })
+  await api.list('abc')
+  assert.equal(new URL(requests.at(-1).url).searchParams.get('cursor'), 'abc')
+  const key = crypto.randomUUID()
+  response = Response.json({ deletion_job_id: id }, { status: 202, headers })
+  assert.equal(await api.clear(key), id)
+  assert.equal(new URL(requests.at(-1).url).searchParams.get('confirm'), 'all')
+  response = new Response(null, { status: 204, headers })
+  await api.remove(id, key, true)
+  assert(requests.at(-1).url.endsWith('/verify/sessions/' + id))
+  for (const req of requests.slice(1)) {
+    assert.equal(req.method, 'DELETE')
+    assert.equal(req.headers.get('Idempotency-Key'), key)
+  }
+  response = Response.json({ ...fixtures.Error, message_vi: 'private-marker' }, { status: 409, headers })
+  await assert.rejects(api.save(fixtures.PreferencePatch), e => e.status === 409 && !e.message.includes('private-marker'))
+  assert.equal(requests.length, 4)
+  response = Response.json({ feedback_id: id, state: 'REVIEWED' }, { status: 202, headers })
+  await assert.rejects(api.feedback(fixtures.Feedback))
+  response = Response.json({ feedback_id: id, state: 'PENDING' }, { status: 202, headers })
+  assert.equal((await api.feedback(fixtures.Feedback)).feedback_id, id)
 })

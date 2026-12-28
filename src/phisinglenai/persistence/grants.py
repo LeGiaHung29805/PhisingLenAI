@@ -80,6 +80,14 @@ def grant_runtime(connection: psycopg.Connection, role: str) -> None:
                 "SELECT, INSERT ON app.advice",
                 "EXECUTE ON FUNCTION app.explain_step",
             )
+        if connection.execute("SELECT to_regclass('app.history_tombstone')").fetchone()[0]:
+            _protect_history(connection)
+            grants += (
+                "SELECT ON app.history_tombstone",
+                "SELECT, INSERT ON app.feedback, app.deletion_job",
+                "INSERT ON app.deletion_target",
+                "EXECUTE ON FUNCTION app.erase_one,app.claim_purge",
+            )
         for grant in grants:
             connection.execute(
                 sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role))
@@ -107,8 +115,18 @@ def grant_cleanup(connection: psycopg.Connection, role: str) -> None:
         if connection.execute("SELECT has_table_privilege(%s,'app.principal','SELECT')",
                               (role,)).fetchone()[0]:
             raise ValueError("Use different API and cleanup roles")
+        if connection.execute("SELECT to_regclass('app.history_tombstone')").fetchone()[0]:
+            _protect_history(connection)
+            grants += ("EXECUTE ON FUNCTION app.erase_next,app.claim_purge",)
         for grant in grants:
             connection.execute(sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role)))
+
+
+def _protect_history(connection):
+    # Restoring with --no-acl resets function execution privileges.
+    connection.execute("""
+        REVOKE ALL ON FUNCTION app.erase_history,app.erase_one,app.erase_next,app.claim_purge FROM PUBLIC
+    """)
 
 
 def _check_role(connection, role):

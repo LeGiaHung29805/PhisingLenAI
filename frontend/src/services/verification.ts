@@ -24,8 +24,15 @@ export function validSession(s: Session, validId: (v: unknown) => boolean) {
     || s.p2_shadow !== null || !Number.isInteger(s.remaining_turns) || s.remaining_turns < 0 || s.remaining_turns > 3
     || (s.why !== undefined && !text(s.why)) || (s.fact !== undefined && !fact(s.fact))
     || (s.expires_at != null && (!text(s.expires_at) || !Number.isFinite(Date.parse(s.expires_at))))) return false
+  if ((s.advice !== undefined && (!text(s.advice) || s.state === 'ACTIVE'
+    || !['GENERAL', 'TEMPLATE', 'EXPLAIN'].includes(s.advice_mode ?? '')))
+    || (s.citations !== undefined && (!Array.isArray(s.citations)
+      || !s.citations.every(id => typeof id === 'string' && /^(E\d{2,6}|(ITEM|CARD):[^\s:]+:[^\s:]+)$/.test(id))
+      || new Set(s.citations).size !== s.citations.length))
+    || (s.advice_mode === 'GENERAL' && s.citations?.length)
+    || (s.advice_mode && s.advice_mode !== 'GENERAL' && (!s.advice || !s.citations?.length))) return false
   if (s.answers !== undefined && (!Array.isArray(s.answers) || s.answers.length > 3
-    || !s.answers.every(a => fact(a) && validId(a.turn_id) && text(a.question_id))
+    || !s.answers.every(a => fact(a) && validId(a.turn_id) && text(a.question_id) && (a.prompt === undefined || text(a.prompt)))
     || new Set(s.answers.map(a => a.question_id)).size !== s.answers.length
     || new Set(s.answers.map(a => a.turn_id)).size !== s.answers.length)) return false
   if (s.state === 'ACTIVE') return text(s.next_question) && text(s.turn_id) && text(s.pending_question_id)

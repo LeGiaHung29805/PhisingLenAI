@@ -71,7 +71,9 @@ def test_runtime_exposes_probes_assessments_trace_detail_and_models():
     mounted = routes(app)
     assert mounted == PROBES | {
         ("post", BASE + "/analyze"), ("post", BASE + "/analyze/batch"),
-        ("get", BASE + "/assessments/{id}"),
+        ("get", BASE + "/assessments/{id}"), ("delete", BASE + "/assessments/{id}"),
+        ("get", BASE + "/assessments"), ("delete", BASE + "/assessments"),
+        ("get", BASE + "/deletions/{id}"), ("post", BASE + "/feedback"),
         ("post", BASE + "/verify/start"), ("post", BASE + "/verify/answer"),
         ("delete", BASE + "/verify/sessions/{id}"),
         ("get", BASE + "/preferences"), ("patch", BASE + "/preferences"),

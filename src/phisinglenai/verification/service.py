@@ -12,6 +12,7 @@ from phisinglenai.agents.provider import Outcome
 from phisinglenai.agents.selection import prioritize
 from phisinglenai.api.errors import Failure
 from phisinglenai.orchestrator import context
+from phisinglenai.persistence.history import missing
 
 from .policy import Fact, WEIGHTS, latest, select_question, shadow
 from .transaction import receipt, transaction
@@ -23,18 +24,21 @@ def _lock(cur, owner, assessment=None, session=None, *, start=False):
             SELECT assessment_id FROM app.verification_session WHERE id=%s AND owner_id=%s
         """, (session, owner)).fetchone()
         if not row:
-            raise Failure(404)
+            missing(cur, owner, session=session)
         assessment = row["assessment_id"]
     lock = " FOR UPDATE OF a" if start else " FOR SHARE OF a"
     parent = cur.execute("""
         SELECT a.id AS assessment_id,a.owner_id,a.trace_id,a.release_id,a.p1,a.turn_limit,
                a.route,a.snapshot_id,a.policy_version,m.versions->>'questions' AS version,m.kb_hash,
-               m.explain_model,m.explain_generation,m.selector
+               m.explain_model,m.explain_generation,m.selector,
+               a.created_at<=clock_timestamp()-interval '30 days' AS retired
         FROM app.assessment a LEFT JOIN app.assessment_manifest m ON m.assessment_id=a.id
         WHERE a.id=%s AND a.owner_id=%s
     """ + lock, (assessment, owner)).fetchone()
     if not parent:
-        raise Failure(404)
+        missing(cur, owner, assessment)
+    if parent["retired"]:
+        raise Failure(410)
     state = cur.execute("""
         SELECT id,state,revision,turn_count,shown,pending_question_id,pending_turn_id,
                stop_reason,expires_at,expires_at<=clock_timestamp() AS elapsed
@@ -78,7 +82,7 @@ def _questions(cur, s):
 def _answers(cur, sid):
     return cur.execute("""
         SELECT DISTINCT ON (a.question_id) a.question_id,a.turn_id,a.answer,a.revision,
-               a.is_new_event,q.context_code
+               a.is_new_event,q.context_code,q.prompt
         FROM app.answer_revision a JOIN app.question q
           ON (q.release_id,q.id)=(a.release_id,a.question_id)
         WHERE a.session_id=%s ORDER BY a.question_id,a.revision DESC
@@ -172,7 +176,7 @@ def _view(cur, s, unavailable=None, *, remember=False):
     answers = [a for a in structured if a["context_code"] in facts
                and facts[a["context_code"]].revision == a["revision"]]
     result["answers"] = [
-        dict(question_id=a["question_id"], turn_id=a["turn_id"], answer=a["answer"],
+        dict(question_id=a["question_id"], prompt=a["prompt"], turn_id=a["turn_id"], answer=a["answer"],
              origin="SELF_DECLARED") for a in answers if a["turn_id"]
     ]
     if answers:
@@ -210,7 +214,10 @@ def attach_session(conn, owner, assessment, result, trace=None):
     """GET and analyze replays read the same state without displaying another turn."""
     with conn.connection.driver_connection.cursor(row_factory=dict_row) as cur:
         s = _lock(cur, owner, assessment)
-        if "id" not in s or s["state"] == "EXPIRED":
+        if "id" not in s:
+            return
+        if s["state"] == "EXPIRED":
+            result["verification_closed"] = True
             return
         reason = "EXPIRED" if s["elapsed"] else None
         if not reason and not _available(cur, s):

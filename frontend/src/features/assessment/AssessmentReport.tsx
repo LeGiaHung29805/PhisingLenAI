@@ -2,6 +2,8 @@ import { useId, useState } from 'react'
 import { AlertCircle, Check, Clipboard, Eye, Info, Lightbulb, ScanSearch, ShieldAlert } from 'lucide-react'
 import { messageFor, type Assessment, type Report } from '../../services/assessment'
 import { masked } from './input'
+import { VerificationPage } from '../verification/VerificationPage'
+import type { Account } from '../../services/history'
 import { Explanation } from './Explanation'
 import { signals } from '../../services/xai'
 
@@ -125,19 +127,34 @@ function Score({ a }: { a: Assessment }) {
   </div>
 }
 
-function Facts({ a, trace }: { a: Assessment; trace: string }) {
+type Controls = { account: Account; reload: () => void; concise: boolean }
+
+function Facts({ a, trace, controls }: { a: Assessment; trace: string; controls?: Controls }) {
+  const [expanded, setExpanded] = useState(false)
+  const hidden = controls?.concise && !expanded
   const prefix = useId()
   const hits = a.rule_hits?.filter(code => Object.hasOwn(rules, code)
     && (!a.rule_evidence || Object.hasOwn(a.rule_evidence, code))) ?? []
   function open(id: string) {
     const node = document.getElementById(prefix + id) as HTMLDetailsElement | null
     if (!node) return
+    if (hidden) {
+      setExpanded(true)
+      requestAnimationFrame(() => { node.open = true; node.querySelector('summary')?.focus() })
+      return
+    }
     node.open = true
     node.querySelector('summary')?.focus()
     node.scrollIntoView({ block: 'nearest' })
   }
   return <>
     <Score a={a}/>
+    {controls ? <VerificationPage item={a} account={controls.account} reload={controls.reload} open={open}/>
+      : <a className="back" href={'#/assessments/'+a.assessment_id}>Mở lượt để xác minh và góp ý</a>}
+    {controls?.concise && <button className="secondary" aria-expanded={!hidden} onClick={() => setExpanded(!expanded)}>
+      {hidden ? 'Xem bằng chứng và chi tiết' : 'Thu gọn chi tiết'}
+    </button>}
+    <div hidden={hidden} className="details-group">
     <Explanation a={a} open={open}/>
     <div className="findings">
       <section className="card block">
@@ -184,6 +201,7 @@ function Facts({ a, trace }: { a: Assessment; trace: string }) {
         </details>)}
       </section>
     </div>
+    </div>
     <div className="card block metadata">
       <CopyId title="Mã lượt kiểm tra" value={a.assessment_id}/>
       <details>
@@ -226,9 +244,9 @@ function TraceReport({ data, trace, audit }: Extract<Report, { kind: 'trace' }>)
   </div>
 }
 
-export function AssessmentReport({ report, retryBatch }: { report: Report; retryBatch?: () => void }) {
+export function AssessmentReport({ report, retryBatch, ...controls }: Controls & { report: Report; retryBatch?: () => void }) {
   if (report.kind === 'trace') return <TraceReport {...report}/>
-  if (report.kind === 'result') return <Facts a={report.data} trace={report.trace}/>
+  if (report.kind === 'result') return <Facts key={report.data.assessment_id} a={report.data} trace={report.trace} controls={controls}/>
   return <div className="batch">
     <div className="card block">
       <strong>{report.data.filter(r => r.result).length}/{report.data.length} liên kết có kết quả</strong>

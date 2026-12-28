@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
-import { ArrowRight, BookOpen, CircleHelp, Info, KeyRound, LogOut, RefreshCw, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, History, Settings2, BookOpen, CircleHelp, Info, KeyRound, LogOut, RefreshCw, ShieldCheck, X } from 'lucide-react'
+import { HistoryPage } from '../features/assessment/HistoryPage'
+import { Preferences } from '../features/assessment/Preferences'
 import { AssessmentPage } from '../features/assessment/AssessmentPage'
 import { checkHealth, type Availability } from '../services/health'
 import { configured, destination, resume, setDestination, signIn, type Session } from '../services/session'
@@ -32,8 +34,8 @@ function ServiceStatus({ revision, refresh }: { revision: number; refresh: () =>
 function Guide() {
   const dialog = useRef<HTMLDialogElement>(null)
   return <>
-    <button className="quiet" onClick={() => dialog.current?.showModal()}>
-      <CircleHelp size={19} aria-hidden="true"/>Hướng dẫn
+    <button className="quiet help" aria-label="Hướng dẫn" onClick={() => dialog.current?.showModal()}>
+      <CircleHelp size={19} aria-hidden="true"/><span>Hướng dẫn</span>
     </button>
     <dialog ref={dialog} aria-labelledby="guide-title">
       <div className="row between">
@@ -44,7 +46,7 @@ function Guide() {
         <li><strong>Sao chép địa chỉ</strong> từ tin nhắn mà không mở trang. Bỏ mật khẩu, mã xác thực và dữ liệu cá nhân trước khi gửi.</li>
         <li><strong>Dán liên kết</strong> bắt đầu bằng http:// hoặc https://. Nếu bạn đã có mã HTML hoặc mã bản chụp, có thể bổ sung một trong hai.</li>
         <li><strong>Đọc mức rủi ro và phạm vi.</strong> Mô hình có thể nhầm. Kiểm tra các dấu hiệu quan sát được và xác minh người gửi qua kênh độc lập.</li>
-        <li><strong>Giữ mã lượt kiểm tra</strong> để mở lại trong mục Xem lại bằng cùng tài khoản. Khi gặp lỗi, gửi mã truy vết cho bộ phận hỗ trợ.</li>
+        <li><strong>Vào Lịch sử</strong> để tiếp tục xác minh, gửi góp ý hoặc xóa kết quả. Trong Tùy chọn, bạn có thể đổi cách trình bày và quyền sử dụng dữ liệu. Khi gặp lỗi, gửi mã truy vết cho bộ phận hỗ trợ.</li>
       </ol>
     </dialog>
   </>
@@ -134,6 +136,14 @@ export function App() {
       <div className="wrap row between">
         <div className="brand"><span><ShieldCheck size={26} aria-hidden="true"/></span>PhisingLen<span>AI</span></div>
         <nav className="row" aria-label="Tiện ích">
+          {session && !route.support && <>
+            <a className="quiet nav-link" href="#/history" aria-label="Lịch sử" aria-current={route.view === 'history' ? 'page' : undefined}>
+              <History size={18}/><span>Lịch sử</span>
+            </a>
+            <a className="quiet nav-link" href="#/preferences" aria-label="Tùy chọn" aria-current={route.view === 'preferences' ? 'page' : undefined}>
+              <Settings2 size={18}/><span>Tùy chọn</span>
+            </a>
+          </>}
           <Guide/>
           {session && <button className="quiet logout" onClick={() => logout()} aria-label="Đăng xuất">
             <LogOut size={18} aria-hidden="true"/><span>Đăng xuất</span>
@@ -143,7 +153,9 @@ export function App() {
     </header>
     <main id="content" tabIndex={-1} className="wrap">
       {session
-        ? <AssessmentPage access={session.access} route={route} logout={logout} refresh={refresh}/>
+        ? route.view === 'history' ? <HistoryPage access={session.access} logout={logout}/>
+        : route.view === 'preferences' ? <Preferences access={session.access} logout={logout}/>
+        : <AssessmentPage access={session.access} route={route} logout={logout} refresh={refresh}/>
         : <section className="welcome card" aria-labelledby="welcome-title">
             <div className="welcome-copy">
               <p className="eyebrow"><KeyRound size={17} aria-hidden="true"/> {route.support ? 'Dành cho bộ phận hỗ trợ' : 'Phòng tránh lừa đảo'}</p>

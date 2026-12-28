@@ -208,7 +208,7 @@ def test_active_user_only_and_live_sources(flow, case):
     for _ in range(2):
         response = client.delete(DELETE + sid, headers=headers)
         assert response.status_code == 204 and response.content == b""
-    assert ok(client.get(READ + aid)) == original
+    assert ok(client.get(READ + aid)) == dict(original, verification_closed=True)
 
 
 @pytest.mark.parametrize("invalid", [
@@ -321,7 +321,7 @@ def test_deletion_replay_tombstones_and_budget(flow, case):
     error(client.post(ANSWER, json=body), 410)
     error(client.post(path+"/confirm", json=preview), 410)
     error(client.get(path), 410)
-    assert ok(client.get(READ+aid)) == original
+    assert ok(client.get(READ+aid)) == dict(original, verification_closed=True)
     with case.db.owner.connect() as db:
         for table in ("answer_revision", "context_event", "context_head", "context_receipt",
                       "context_proposal"):

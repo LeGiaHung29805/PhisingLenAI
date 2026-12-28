@@ -263,27 +263,29 @@ def save_assessment(conn: Connection, *, claim: Claim, deployment: Deployment,
         """), links)
     # Pin both the explicit request and the current consent generation. An old
     # assessment never gains permission when a provider or consent is added later.
+    preference = conn.execute(text("""
+        SELECT invite_verify,allow_explain,explain_generation FROM app.preference
+        WHERE principal_id=:owner FOR SHARE
+    """), {"owner": claim.principal.id}).one_or_none()
     generation = None
-    if explain_model and dto["route"] == "VERIFY":
-        generation = conn.scalar(text("""
-            SELECT explain_generation FROM app.preference
-            WHERE principal_id=:owner AND allow_explain FOR SHARE
-        """), {"owner": claim.principal.id})
+    if explain_model and dto["route"] == "VERIFY" and preference and preference.allow_explain:
+        generation = preference.explain_generation
     # Inserting the manifest closes the evidence and label sets.
     conn.execute(text("""
         INSERT INTO app.assessment_manifest
             (assessment_id, claim_generation, versions, artifact_hash, kb_hash,
              model_revision, kb_revision, status, level, rule_hits, reasons, xai,
-             selector, explain_model, explain_generation)
+             selector, explain_model, explain_generation, invite_verify)
         VALUES (:aid, :generation, CAST(:versions AS jsonb), :artifact, :kb_hash,
                 :model_rev, :kb_rev, :status, :level, :rules, :reasons, CAST(:xai AS jsonb),
-                :selector, :model, :consent)
+                :selector, :model, :consent, :invite)
     """), {"aid": aid, "generation": claim.generation, "versions": json.dumps(versions),
            "artifact": deployment.artifact_hash, "kb_hash": deployment.kb_hash,
            "model_rev": deployment.model_revision, "kb_rev": deployment.kb_revision,
            "status": dto["status"], "level": dto["p1"]["level"],
            "rules": dto["rule_hits"], "reasons": reasons,
            "selector": selector, "model": explain_model if generation is not None else None,
+           "invite": preference.invite_verify if preference else True,
            "consent": generation, "xai": None if explanation is None else json.dumps(explanation, allow_nan=False)})
     trace.committed(conn, aid)
     # A switch, revocation or expiry while computing must cancel every write
@@ -304,8 +306,9 @@ def read_assessment(conn: Connection, principal: Principal, assessment_id: UUID)
     _require_user(conn, principal)
     row = conn.execute(text("""
         SELECT a.id, a.trace_id, a.snapshot_id, a.mode, a.p1, a.route, a.turn_limit,
+               a.created_at<=clock_timestamp()-interval '30 days' AS retired,
                a.bundle_id, a.release_id, a.policy_version, s.coverage, m.versions,
-               m.status, m.level, m.rule_hits, m.xai, s.input_hash, s.html_hash,
+               m.status, m.level, m.rule_hits, m.xai, m.invite_verify, s.input_hash, s.html_hash,
                s.html_hash IS NOT NULL AND (s.object_uri IS NULL OR s.expires_at <= clock_timestamp()) AS expired
           FROM app.assessment a
           JOIN app.snapshot s ON (s.id, s.owner_id) = (a.snapshot_id, a.owner_id)
@@ -314,7 +317,12 @@ def read_assessment(conn: Connection, principal: Principal, assessment_id: UUID)
          FOR SHARE OF a
     """), {"aid": assessment_id, "owner": principal.id}).one_or_none()
     if row is None:
-        raise Failure(404)
+        gone = conn.scalar(text("""
+            SELECT 1 FROM app.history_tombstone WHERE assessment_id=:id AND owner_id=:owner
+        """), {"id": assessment_id, "owner": principal.id})
+        raise Failure(410 if gone else 404)
+    if row.retired:
+        raise Failure(410)
     if (not row.versions or row.versions.get("bundle") != row.bundle_id
             or row.versions.get("kb") != row.release_id or row.versions.get("policy") != row.policy_version):
         # Pre-M3 rows have no frozen manifest. Do not guess historical versions.
@@ -357,4 +365,6 @@ def read_assessment(conn: Connection, principal: Principal, assessment_id: UUID)
         raise Failure(503) from None
     if public and row.expired:
         public["snapshot_expired"] = True
+    if not row.invite_verify:
+        result["invite_verify"] = False
     return result | public

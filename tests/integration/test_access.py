@@ -85,6 +85,7 @@ def test_public_routes_and_config():
     assert set(api.openapi()["paths"]) == {
         BASE + path for path in (
             "/releases/current", "/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}",
+            "/assessments", "/deletions/{id}", "/feedback",
             "/verify/start", "/verify/answer", "/verify/sessions/{id}", "/preferences",
             "/assessments/{assessment}/sessions/{session}/context",
             "/assessments/{assessment}/sessions/{session}/context/proposals",
@@ -121,7 +122,11 @@ def test_public_routes_and_config():
         error(client.delete(context), 401)
         error(client.post(context + "/proposals"), 401)
         error(client.post(context + "/confirm"), 401)
-        error(client.get(BASE + "/assessments"), 404)
+        error(client.get(BASE + "/assessments"), 401)
+        error(client.delete(BASE + "/assessments"), 401)
+        error(client.delete(BASE + "/assessments/" + str(uuid4())), 401)
+        error(client.get(BASE + "/deletions/" + str(uuid4())), 401)
+        error(client.post(BASE + "/feedback"), 401)
         error(client.get(f"/api/v1/admin/monitoring/traces/{uuid4()}"), 401)
         error(client.post(BASE + "/health"), 405)
     assert "secret-marker" not in repr(Settings(database_url="secret-marker"))

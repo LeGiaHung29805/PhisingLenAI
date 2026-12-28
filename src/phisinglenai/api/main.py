@@ -23,6 +23,7 @@ from .errors import Failure
 from .middleware import BASE, RequestBoundary, handle_failure
 from .routes.admin import router as admin_router
 from .routes.assessments import router
+from .routes.feedback import router as feedback_router
 from .routes.models import router as model_router
 from .routes.preferences import router as preferences_router
 from .routes.traces import router as trace_router
@@ -74,6 +75,7 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
         api.add_exception_handler(error, handle_failure)
 
     api.include_router(router)
+    api.include_router(feedback_router)
     api.include_router(trace_router)
     api.include_router(model_router)
     api.include_router(admin_router)

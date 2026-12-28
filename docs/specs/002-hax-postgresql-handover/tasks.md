@@ -45,20 +45,20 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 - [x] T015 [US2] Gate2, session CAS/lock/expiry/limits và append answer revisions trong `src/phisinglenai/verification/service.py`; map tự do chờ xác nhận, latest wins.
 - [x] T016 [US2] Tính P2 unique-new-event từ P1 trong `src/phisinglenai/verification/policy.py`; NO/UNKNOWN/sự kiện lặp không cộng, sửa làm invalid advice.
-[Bằng chứng M7](../../../reports/m7-verification.md) · [API và worker](../../../src/phisinglenai/verification/README.md). T018 đã có API và tùy chọn CAS. T019 đã có dọn phiên, dấu xóa và phục hồi PURGE. [M9](../../../reports/m9-agent.md) đã kiểm quyền trước khi gửi và khi đọc lại. M10 còn lịch sử, xóa toàn bộ lượt và giao diện.
+[Bằng chứng M7](../../../reports/m7-verification.md) · [API và worker](../../../src/phisinglenai/verification/README.md). T018 đã có API và tùy chọn CAS. T019 đã có dọn phiên, dấu xóa và phục hồi PURGE. [M9](../../../reports/m9-agent.md) đã kiểm quyền trước khi gửi và khi đọc lại. [M10](../../../reports/m10-session-history.md) bổ sung lịch sử, xóa toàn bộ lượt, góp ý và giao diện.
 
 - [x] T017 [US2] [Ưu tiên hướng dẫn theo mẫu](../../../src/phisinglenai/agents/advice.py), kiểm trích dẫn và giữ chỗ duy nhất. [Kiểm thử](../../../tests/integration/test_advice.py) xác minh commit SENT trước khi gửi, timeout, phí chưa biết và không gọi lại.
-- [ ] T018 [US2] Routes verify/start/answer/delete và preferences CAS trong `src/phisinglenai/api/routes/verification.py`, `src/phisinglenai/api/routes/preferences.py`; tắt explain kiểm ngay trước gửi; tách quyền remember presentation khỏi contribute context, lưu `app.preference.remember_presentation` theo [data-model.md](data-model.md).
-- [ ] T019 [US2] Lịch sử/cursor và deletion job cutoff/TTL/idempotency DELETED tại `src/phisinglenai/persistence/history.py`, `src/phisinglenai/verification/cleanup.py`; xóa private object, giữ budget.
-- [ ] T020 [P] [US2] Validate target/kind/owner và hàng chờ feedback tại `src/phisinglenai/feedback/service.py`, `src/phisinglenai/api/routes/feedback.py`; không tự train/publish.
-- [ ] T021 [US2] React câu hỏi/chips/free-text-confirm/edit/skip/final ở `frontend/src/features/verification/VerificationPage.tsx`; 409 reload revision, không hỏi lại câu đã biết.
-- [ ] T022 [P] [US2] React history/delete confirmation/settings/granular feedback tại `frontend/src/features/assessment/HistoryPage.tsx`, `frontend/src/features/assessment/Preferences.tsx`.
+- [x] T018 [US2] Routes verify/start/answer/delete và preferences CAS trong `src/phisinglenai/api/routes/verification.py`, `src/phisinglenai/api/routes/preferences.py`; tắt explain kiểm ngay trước gửi; tách quyền remember presentation khỏi contribute context, lưu `app.preference.remember_presentation` theo [data-model.md](data-model.md).
+- [x] T019 [US2] Lịch sử/cursor và deletion job cutoff/TTL/idempotency DELETED tại `src/phisinglenai/persistence/history.py`, `src/phisinglenai/verification/cleanup.py`; xóa private object, giữ budget.
+- [x] T020 [P] [US2] Validate target/kind/owner và hàng chờ feedback tại `src/phisinglenai/feedback/service.py`, `src/phisinglenai/api/routes/feedback.py`; không tự train/publish.
+- [x] T021 [US2] React câu hỏi/chips/free-text-confirm/edit/skip/final ở `frontend/src/features/verification/VerificationPage.tsx`; 409 reload revision, không hỏi lại câu đã biết.
+- [x] T022 [P] [US2] React history/delete confirmation/settings/granular feedback tại `frontend/src/features/assessment/HistoryPage.tsx`, `frontend/src/features/assessment/Preferences.tsx`.
 
 ## Phase 5: US3 — Quản trị an toàn (Ưu tiên P1)
 
 Độc lập: author khác reviewer; hash/publish CAS; revoke chặn cache và kết quả cũ.
 
-[Bằng chứng M8](../../../reports/m8-knowledge.md) · [API quản lý tri thức](../../../src/phisinglenai/knowledge/README.md). T024 đã có quản lý nguồn, phân quyền, lý do, audit, kiểm phiên bản model và đọc trace riêng tư. API quản trị tài khoản và duyệt phản hồi còn mở cho M10–M11.
+[Bằng chứng M8](../../../reports/m8-knowledge.md) · [API quản lý tri thức](../../../src/phisinglenai/knowledge/README.md). T024 đã có quản lý nguồn, phân quyền, lý do, audit, kiểm phiên bản model và đọc trace riêng tư. M10 nhận góp ý chờ xử lý. API quản trị tài khoản và duyệt phản hồi còn mở cho M11.
 
 - [x] T023 [US3] Soạn, duyệt, phát hành và quay lui tại `src/phisinglenai/knowledge/service.py`. Ghim KB và bộ câu hỏi trong cùng giao dịch, kiểm hạn và thu hồi từng mục.
 - [ ] T024 [US3] Validate source/role/state/feedback review/reason và promote model CAS trong `src/phisinglenai/api/routes/admin.py`; emit audit kể cả đọc trace riêng tư.

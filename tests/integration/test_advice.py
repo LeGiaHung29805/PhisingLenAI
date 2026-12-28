@@ -284,7 +284,7 @@ def test_confirmed_context_guide_needs_latest_head(admin, case):
     assert updated["lookup"] == "REVOKED" and updated["citations"] == []
 
 
-@pytest.mark.parametrize("change", ["revoke", "opt_out", "delete", "version", "role", "expire"])
+@pytest.mark.parametrize("change", ["revoke", "opt_out", "delete", "erase_turn", "version", "role", "expire"])
 def test_inflight_changes_drop_output_and_never_resend(admin, case, change):
     bank = deploy(admin)
     receiver = Receiver()
@@ -301,6 +301,8 @@ def test_inflight_changes_drop_output_and_never_resend(admin, case, change):
                 post(admin, REVOKE, revoke(bank, version(admin)), "RevokeReceipt")
             elif change == "opt_out":
                 consent(admin.api, False, 1)
+            elif change == "erase_turn":
+                assert admin.api.delete(READ+aid, headers={"Idempotency-Key": key()}).status_code == 204
             elif change == "delete":
                 r = admin.api.delete(DELETE+first["session_id"], headers={"Idempotency-Key": key()})
                 assert r.status_code == 204
@@ -319,18 +321,21 @@ def test_inflight_changes_drop_output_and_never_resend(admin, case, change):
         receiver.handler = during_send
         r = api.post(ANSWER, json=body)
         assert done.is_set() and len(receiver.calls) == 1
-        if change in {"delete", "role"}:
-            error(r, 410 if change == "delete" else 403)
+        if change in {"delete", "role", "erase_turn"}:
+            error(r, 403 if change == "role" else 410)
         else:
             result = valid(r)
             assert result["advice_mode"] == "GENERAL" and not result["citations"]
         assert ledger(case, aid)[1] == 1
         with case.db.owner.connect() as db:
             assert not db.execute("SELECT 1 FROM app.advice WHERE assessment_id=%s", (aid,)).fetchone()
-        if change != "role":
+        if change == "erase_turn":
+            error(api.get(READ+aid), 410)
+            error(api.post(ANSWER, json=body), 410)
+        elif change != "role":
             read = ok(api.get(READ+aid))
             assert read.pop("session", {}).get("advice_mode") != "EXPLAIN"
-            assert read == original
+            assert read == (dict(original, verification_closed=True) if change == "delete" else original)
         assert len(receiver.calls) == 1
 
 
@@ -608,5 +613,5 @@ def test_restore_preserves_spend_and_purge(admin, case, cluster):
               TestClient(create_app(case.settings, database=pool, explainer=Gateway("stub", receiver)),
                          headers=case.auth) as api):
             error(api.post(ANSWER, json=body), 410)
-            assert ok(api.get(READ+aid)) == original
+            assert ok(api.get(READ+aid)) == dict(original, verification_closed=True)
     assert len(receiver.calls) == 1

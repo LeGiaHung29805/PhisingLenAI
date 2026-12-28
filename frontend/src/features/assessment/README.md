@@ -1,10 +1,10 @@
-# React và API Assessment · M4–M6
+# React và API Assessment · M4–M10
 
 [T014](../../../../docs/specs/002-hax-postgresql-handover/tasks.md) · [Mục 5 của kế hoạch](../../../../docs/KE_HOACH_TICH_HOP.md) · [Cấu hình OIDC](../../../../docs/CONFIGURATION.md) · [API đang mở](../../../../src/phisinglenai/api/README.md)
 
 ## Dùng ứng dụng
 
-1. Chạy API với PostgreSQL đã nâng đến 0006, quyền runtime, JWKS và nhà cung cấp OIDC. Đặt biến công khai trong `frontend/.env`. Từ gốc dự án chạy `npm --prefix frontend ci` rồi `npm --prefix frontend run dev`. Trang `/` là React. Cấu hình phục vụ mặc định báo chưa sẵn sàng phân tích khi chưa cấu hình gói M5 hợp lệ. Vẫn có thể đọc kết quả có sẵn theo quyền.
+1. Chạy API với PostgreSQL đã nâng đến 0010, quyền runtime, JWKS và nhà cung cấp OIDC. Đặt biến công khai trong `frontend/.env`. Từ gốc dự án chạy `npm --prefix frontend ci` rồi `npm --prefix frontend run dev`. Trang `/` là React. Cấu hình phục vụ mặc định báo chưa sẵn sàng phân tích khi chưa cấu hình gói M5 hợp lệ. Vẫn có thể đọc kết quả có sẵn theo quyền.
 2. Đăng nhập rồi chọn **Một URL** hoặc **Danh sách**. Từng URL phải bắt đầu bằng `http://` hoặc `https://`. Bỏ mật khẩu, mã xác thực và thông tin cá nhân trước khi gửi. Giao diện che truy vấn và phần sau dấu # khi rời ô nhập. Không mở trang đích. Có thể bổ sung HTML hoặc mã bản chụp của chính mình cho một URL. Nếu HTML vượt 2 MiB, mô hình chỉ dùng URL. Toàn bộ JSON giới hạn 4 MiB. Mỗi mục trong danh sách 1–100 URL tính một lượt.
 3. Xem mức rủi ro, phạm vi tính điểm và hành động gợi ý. Nhãn thiếu mô hình hoặc căn cứ được ghi **Chưa đủ căn cứ**. Mở từng E-ID để đối chiếu trích đoạn, nguồn, vị trí và mã bản chụp. Tất cả nội dung được hiển thị dưới dạng chữ. Hướng dẫn tĩnh không gọi Agent hoặc LLM.
 4. Lưu **Mã lượt kiểm tra** để tra trong mục **Xem lại** hoặc tải lại `/#/assessments/{id}`. Khi tải lại, ứng dụng xin lại quyền qua phiên SSO và đọc bằng GET. Nếu phiên SSO không còn, cần đăng nhập. Tài khoản khác nhận 404. Mã truy vết gốc thuộc lúc tạo kết quả. Mã của yêu cầu hiện tại thay đổi sau mỗi lần đọc.
@@ -14,6 +14,12 @@
 [Đăng nhập](../../services/session.ts) dùng Authorization Code với PKCE. Chỉ trạng thái chuyển hướng ngắn hạn và mã lượt cần mở được phép đi qua `sessionStorage` trong bước đăng nhập. Đăng xuất xóa phiên ứng dụng, hủy yêu cầu đang chờ và thông báo các thẻ cùng origin. Phiên tại nhà cung cấp do hệ thống định danh quản lý. Đăng nhập thủ công yêu cầu xác thực lại.
 
 Workbench chạy riêng bằng `npm --prefix frontend run dev:demo` tại `http://127.0.0.1:5174/ENG02_Workbench_Demo_2026-12-17.html`. Dữ liệu mô phỏng, HTML demo và tài liệu v4.1 không được sao vào `dist`.
+
+## Xác minh và quản lý dữ liệu
+
+[Xác minh](../verification/README.md) dùng phiên của đúng lượt. [Lịch sử](HistoryPage.tsx) tại `/#/history` phân trang theo thời điểm và UUID. Đọc lại bằng GET, không gọi phân tích lần nữa. Chỉ thấy các lượt mới hơn 30 ngày. Có thể hủy ở hộp thoại trước khi gửi lệnh xóa. Xóa tất cả trả mã tác vụ và theo dõi khi trang đang mở. Bấm **Cập nhật** để đọc lại. Xem [thời hạn và cơ chế khôi phục](../../../../src/phisinglenai/persistence/README.md).
+
+[Tùy chọn](Preferences.tsx) tại `/#/preferences` lưu từng thay đổi theo revision. Chọn ngắn gọn thủ công độc lập với quyền ghi nhớ và đóng góp. Quyền diễn giải ngoài chỉ mở thêm lựa chọn riêng cho một URL. Mặc định vẫn dùng hướng dẫn cục bộ. Chưa tự điều chỉnh theo góp ý.
 
 ## Chạy lại nghiệm thu
 

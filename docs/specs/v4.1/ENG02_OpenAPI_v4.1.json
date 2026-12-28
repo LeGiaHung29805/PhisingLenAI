@@ -3021,6 +3021,14 @@
               "VERIFY"
             ]
           },
+          "invite_verify": {
+            "type": "boolean",
+            "description": "Mặc định bật. Ghim khi tạo lượt. Tắt lời mời tự động vẫn cho phép chủ động xác minh."
+          },
+          "verification_closed": {
+            "type": "boolean",
+            "description": "Phiên đã được dọn. Không thể mở lại hoặc mời xác minh lần nữa."
+          },
           "max_turns": {
             "type": "integer",
             "minimum": 0,
@@ -3425,6 +3433,11 @@
                 "question_id": {
                   "type": "string",
                   "minLength": 1
+                },
+                "prompt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Câu đã hiển thị từ bộ câu hỏi ghim theo lượt, dùng khi xem và sửa."
                 },
                 "turn_id": {
                   "type": "string",

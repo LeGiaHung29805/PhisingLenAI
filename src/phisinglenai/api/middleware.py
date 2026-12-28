@@ -28,6 +28,9 @@ ROUTES = {
     ("POST", "/api/v1/admin/rollback"): "rollback",
     ("POST", BASE + "/verify/start"): "verify_start",
     ("POST", BASE + "/verify/answer"): "verify_answer",
+    ("GET", BASE + "/assessments"): "history",
+    ("DELETE", BASE + "/assessments"): "delete_history",
+    ("POST", BASE + "/feedback"): "feedback",
     ("GET", BASE + "/preferences"): "read_preferences",
     ("PATCH", BASE + "/preferences"): "patch_preferences",
     ("GET", BASE + "/health"): "health",
@@ -35,6 +38,7 @@ ROUTES = {
     ("POST", BASE + "/analyze"): "analyze",
     ("POST", BASE + "/analyze/batch"): "analyze_batch",
 }
+_DELETION_PATH = re.compile(BASE + "/deletions/[^/]+")
 _VERIFY_PATH = re.compile(BASE + "/verify/sessions/[^/]+")
 _CONTEXT_PATH = re.compile(BASE + "/assessments/[^/]+/sessions/[^/]+/context(/proposals|/confirm)?")
 _CONTEXT_OPERATIONS = {
@@ -98,6 +102,10 @@ class RequestBoundary:
         operation = ROUTES.get((scope["method"], scope["path"]), "unknown")
         if scope["method"] == "GET" and _ASSESSMENT_PATH.fullmatch(scope["path"]):
             operation = "read_assessment"
+        elif scope["method"] == "DELETE" and _ASSESSMENT_PATH.fullmatch(scope["path"]):
+            operation = "delete_assessment"
+        elif scope["method"] == "GET" and _DELETION_PATH.fullmatch(scope["path"]):
+            operation = "deletion_progress"
         elif scope["method"] == "GET" and _TRACE_PATH.fullmatch(scope["path"]):
             operation = "read_trace"
         elif scope["method"] == "PATCH" and _SOURCE_PATH.fullmatch(scope["path"]):

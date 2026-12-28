@@ -3,6 +3,7 @@ import { Activity, ArrowLeft, FileSearch, LoaderCircle, RefreshCw, ShieldAlert }
 import { ShieldArt } from '../../app/ShieldArt'
 import { requestAssessment, type Operation, type Problem, type Report } from '../../services/assessment'
 import { setDestination, type Destination } from '../../services/session'
+import { usePreferences } from './useAccount'
 import { AssessmentForm } from './AssessmentForm'
 import { AssessmentReport, CopyId } from './AssessmentReport'
 import type { FormMode } from './input'
@@ -24,6 +25,8 @@ function useCountdown(until: number) {
 }
 
 export function AssessmentPage({ access, route, logout, refresh }: Props) {
+  const account = { access, logout }
+  const preferences = usePreferences(account, !route.support)
   const [formVersion, resetForm] = useReducer(n => n + 1, 0)
   const unavailable = useRef(false)
   const [mode, setMode] = useState<FormMode>(route.support ? 'support' : route.assessment ? 'review' : 'single')
@@ -110,7 +113,9 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
         <ArrowLeft size={17} aria-hidden="true"/>{support ? 'Tra mã khác' : 'Kiểm tra mới'}
       </button>
     </div>
-    <AssessmentReport report={report} retryBatch={last.current?.kind === 'batch' ? retry : undefined}/>
+    <AssessmentReport account={account} concise={!!preferences.value?.concise}
+      reload={() => { if (report.kind === 'result') void run({ kind: 'review', id: report.data.assessment_id }) }}
+      report={report} retryBatch={last.current?.kind === 'batch' ? retry : undefined}/>
   </section>
 
   return <>
@@ -121,7 +126,7 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
     </div>
     <div className="workspace">
       <div ref={form} className="card entry">
-        <AssessmentForm key={formVersion} mode={mode} change={reset} disabled={busy} wait={wait}
+        <AssessmentForm allowExplain={preferences.value?.allow_explain} key={formVersion} mode={mode} change={reset} disabled={busy} wait={wait}
           previous={last.current} submit={run} dismiss={() => {
             setProblem(undefined)
             setDestination({ support })

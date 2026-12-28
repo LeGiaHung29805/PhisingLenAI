@@ -33,7 +33,7 @@ export function masked(text: string): string {
   return text.replace(/([?#])[^\r\n]*/g, '$1•••')
 }
 
-export function prepare(mode: FormMode, draft: Draft, previous?: Operation): Prepared {
+export function prepare(mode: FormMode, draft: Draft, previous?: Operation, explain = false): Prepared {
   const { address, source, extra } = draft
   if (mode === 'review' || mode === 'support') {
     const id = address.trim().toLowerCase()
@@ -70,7 +70,8 @@ export function prepare(mode: FormMode, draft: Draft, previous?: Operation): Pre
     const html = source === 'html' ? extra : undefined
     const snapshot_ref = source === 'snapshot' ? ref : undefined
     const same = last?.url === address && last.html === html && last.snapshot_ref === snapshot_ref
-    const input = { url: address, idempotency_key: same ? last.idempotency_key : crypto.randomUUID() }
+      && !!last.include_explanation === explain
+    const input = { url: address, ...(explain ? { include_explanation: true } : {}), idempotency_key: same ? last.idempotency_key : crypto.randomUUID() }
     operation = { kind: 'single', body: html !== undefined ? { ...input, html }
       : snapshot_ref ? { ...input, snapshot_ref } : input }
   }

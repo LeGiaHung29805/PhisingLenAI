@@ -1,14 +1,17 @@
 """Protected assessment requests. Batch items are independent attempts in input order."""
-from typing import Any, Self
+from typing import Any, Literal, Self
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from sqlalchemy.exc import SQLAlchemyError
+
+from phisinglenai.persistence import history
 
 from ..dependencies import Principal, charge, check_active, require_role
 from ..errors import Failure
 from ..middleware import BASE
+from .verification import User, deletion_key
 
 router = APIRouter(prefix=BASE)
 user = require_role("USER")
@@ -85,3 +88,29 @@ def _run_item(request: Request, principal: Principal, index: int, raw: Any) -> d
 @router.post("/analyze/batch")
 def analyze_batch(request: Request, body: Batch, principal: Principal = Depends(user)):
     return {"results": [_run_item(request, principal, i, item) for i, item in enumerate(body.items)]}
+
+
+@router.get("/assessments")
+def list_history(request: Request, actor: User, cursor: str | None = Query(None, max_length=100),
+                 limit: int = Query(20, ge=1, le=100)):
+    return history.page(request.app.state.database, actor, cursor, limit)
+
+
+@router.delete("/assessments/{id}", status_code=204)
+def delete_assessment(request: Request, actor: User, id: UUID):
+    state = request.app.state
+    history.remove(state.database, actor, request.state.trace, id, deletion_key(request),
+                   state.assessments.store)
+    return Response(status_code=204)
+
+
+@router.delete("/assessments", status_code=202)
+def delete_history(request: Request, actor: User, confirm: Literal["all"]):
+    if request.query_params.multi_items() != [("confirm", "all")]:
+        raise Failure(422)
+    return history.enqueue(request.app.state.database, actor, request.state.trace, deletion_key(request))
+
+
+@router.get("/deletions/{id}")
+def deletion_progress(request: Request, actor: User, id: UUID):
+    return history.progress(request.app.state.database, actor, id)

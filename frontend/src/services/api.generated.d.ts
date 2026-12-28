@@ -2003,6 +2003,10 @@ export interface components {
             };
             /** @enum {string} */
             route: "SKIP" | "EXPLAIN_ONLY" | "VERIFY";
+            /** @description Mặc định bật. Ghim khi tạo lượt. Tắt lời mời tự động vẫn cho phép chủ động xác minh. */
+            invite_verify?: boolean;
+            /** @description Phiên đã được dọn. Không thể mở lại hoặc mời xác minh lần nữa. */
+            verification_closed?: boolean;
             max_turns: number;
             /** @description Không công bố điểm thử nghiệm qua API người dùng. */
             p2_shadow: null;
@@ -2095,6 +2099,8 @@ export interface components {
             /** @description Các câu đã xác nhận theo giá trị mới nhất. Khi phiên còn ACTIVE, dùng turn_id tương ứng để sửa. */
             answers?: {
                 question_id: string;
+                /** @description Câu đã hiển thị từ bộ câu hỏi ghim theo lượt, dùng khi xem và sửa. */
+                prompt?: string;
                 /** Format: uuid */
                 turn_id: string;
                 /** @constant */

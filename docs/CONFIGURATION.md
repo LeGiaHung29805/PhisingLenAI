@@ -35,8 +35,12 @@ Nếu đã có `.env` cũ, so với `.env.example` và bổ sung biến thiếu 
 ## M3 · Phân tích
 
 - `SNAPSHOT_ROOT` là đường dẫn tuyệt đối tới kho nội dung riêng ngoài repo, cùng một kho trên mỗi DB. Không dùng thư mục web. Không cấu hình thì chỉ hỗ trợ đầu vào không cần lưu HTML. Chu kỳ `HTML_RETENTION_DAYS` từ 1 đến 7 ngày, mặc định 7. Tài khoản dọn tệp dùng `SNAPSHOT_CLEANUP_DATABASE_URL` riêng theo [hướng dẫn](../src/phisinglenai/snapshots/README.md).
-- `ASSESSMENT_TIMEOUT_MS` từ 100 đến 30000, mặc định 3000 cho một mục, giới hạn trên theo lease. Xem [phân bổ thời gian](../src/phisinglenai/orchestrator/README.md). Cần thực hiện migration 0009 và cấp lại quyền trước khi chạy.
+- `ASSESSMENT_TIMEOUT_MS` từ 100 đến 30000, mặc định 3000 cho một mục, giới hạn trên theo lease. Xem [phân bổ thời gian](../src/phisinglenai/orchestrator/README.md). Cần thực hiện migration 0010 và cấp lại quyền trước khi chạy.
 - `APP_ENV=test` không tự nạp fixture. Các adapter giả của M3 chỉ được cấp trong test.
+
+## M10 · Phiên, lịch sử và quyền người dùng
+
+Nâng lên [0010](../migrations/versions/0010_history.py) và cấp lại hai role API và dọn dữ liệu. Worker dùng `CLEANUP_DATABASE_URL` và cùng `SNAPSHOT_ROOT` riêng tư với API, kể cả khi chạy lại sau phục hồi. Chạy `uv run --locked python -m phisinglenai.verification.cleanup` mỗi giờ và sau khi khởi động. Theo dõi `object_errors` và hàng đợi trước khi mở lại bản khôi phục. Xem [quy trình](../src/phisinglenai/persistence/README.md). Thao tác xóa hàng loạt chỉ tạo việc cho worker, API không tự tạo lịch.
 
 ## M9 · Tư vấn cục bộ
 
@@ -52,7 +56,7 @@ Sau khi nâng cấp, chạy lại lệnh cấp quyền cho runtime và tạo quy
 
 ## M5–M6 · Suy luận và giải thích
 
-`MODEL_BUNDLE_ROOT` để trống theo mặc định. Khi bật, dùng `--group ml` với uv, kho riêng chỉ đọc và [hướng dẫn xác minh manifest](../src/phisinglenai/inference/README.md). Cần role runtime đã cấp lại quyền sau migration 0009. Chỉ dùng `APP_ENV=replay` cho kiểm chứng cách ly. Không dùng chung DB với production. Không gắn thư mục nghiên cứu vào máy chủ công khai. [XAI](../src/phisinglenai/evidence/README.md) dùng cùng gói, không cần khóa hoặc dịch vụ ngoài.
+`MODEL_BUNDLE_ROOT` để trống theo mặc định. Khi bật, dùng `--group ml` với uv, kho riêng chỉ đọc và [hướng dẫn xác minh manifest](../src/phisinglenai/inference/README.md). Cần role runtime đã cấp lại quyền sau migration 0010. Chỉ dùng `APP_ENV=replay` cho kiểm chứng cách ly. Không dùng chung DB với production. Không gắn thư mục nghiên cứu vào máy chủ công khai. [XAI](../src/phisinglenai/evidence/README.md) dùng cùng gói, không cần khóa hoặc dịch vụ ngoài.
 
 ## M4 · Đăng nhập React
 
@@ -65,6 +69,6 @@ Trong [frontend/.env.example](../frontend/.env.example) có ba biến công khai
 | `VITE_OIDC_SCOPE` | Mặc định `openid`. Thêm scope do hệ thống định danh cấp để lấy access token đúng audience của API. Không yêu cầu `offline_access` |
 
 1. Đăng ký callback chính xác tại gốc ứng dụng, ví dụ `http://localhost:5173/` khi phát triển hoặc `https://app.example/` khi triển khai. Cấp CORS cho origin này trên discovery và endpoint đổi mã nếu khác origin. Cần trả bearer access token, ID token và `expires_in`. API xác thực [access token RS256 và quyền](../src/phisinglenai/api/README.md) bằng cấu hình riêng.
-2. Dùng migration 0009 và cấp quyền runtime. Ánh xạ `sub` vào `app.principal.subject` của tài khoản ACTIVE. Cấp USER để dùng Assessment, SUPPORT hoặc AUDITOR để truy vấn một trace tại `/#/support`. Không suy ra vai trò từ tham số trình duyệt.
+2. Dùng migration 0010 và cấp quyền runtime. Ánh xạ `sub` vào `app.principal.subject` của tài khoản ACTIVE. Cấp USER để dùng Assessment, SUPPORT hoặc AUDITOR để truy vấn một trace tại `/#/support`. Không suy ra vai trò từ tham số trình duyệt.
 3. Phục vụ React qua HTTPS hoặc localhost. Cấu hình reverse proxy cùng origin cho `/api` và chuyển tiếp `Authorization`, `Retry-After`, `X-Trace-Id`, `X-Audit-Result`. Tắt cache API và lọc log ở cả ứng dụng, IdP và proxy, kể cả query callback, mã xác thực, body và thông tin đăng nhập. Vite chỉ dùng `API_PROXY_TARGET` trong môi trường phát triển.
 4. [Bộ kiểm thử M4](../frontend/src/features/assessment/README.md) có issuer và predictor tạm riêng. Không có cấu hình chọn fixture khi khởi chạy ứng dụng. Khi triển khai, xác nhận đăng nhập, đăng xuất cục bộ và quyền trên nhà cung cấp thực trước khi mở dịch vụ.

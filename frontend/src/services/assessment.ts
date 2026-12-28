@@ -34,6 +34,9 @@ const versionKeys = ['bundle', 'kb', 'questions', 'extractor', 'calibration', 't
 export function validAssessment(value: unknown): value is Assessment {
   const a = value as Assessment
   if (!a || !validId(a.assessment_id) || !validId(a.trace_id) || a.p2_shadow !== null
+    || (a.verification_closed !== undefined && typeof a.verification_closed !== 'boolean')
+    || (a.verification_closed && a.session != null)
+    || (a.invite_verify !== undefined && typeof a.invite_verify !== 'boolean')
     || (a.session != null && !validSession(a.session, validId))
     || !['OK', 'DEGRADED'].includes(a.status) || !['B1', 'B3', 'B4'].includes(a.mode)
     || !probability(a.p1?.score) || !['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(a.p1.level)
@@ -54,6 +57,7 @@ export function validAssessment(value: unknown): value is Assessment {
       || !isText(e.source) || !isText(e.excerpt) || !isText(e.locator)) return false
     ids.add(e.id)
   }
+  if (a.session?.citations?.some(id => /^E\d/.test(id) && !ids.has(id))) return false
   const labels = new Set<string>()
   for (const l of a.labels) {
     if (!l || !isText(l.id) || !/^T0[1-7]$/.test(l.id) || labels.has(l.id) || !isText(l.model)

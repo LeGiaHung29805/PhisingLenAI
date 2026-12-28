@@ -2,18 +2,19 @@ import { Log, OidcClient, WebStorageStateStore } from 'oidc-client-ts'
 import { validId } from './assessment'
 
 export type Session = { access: string; expires: number }
-export type Destination = { support: boolean; assessment?: string }
+export type Destination = { support: boolean; assessment?: string; view?: 'history' | 'preferences' }
 
 Log.setLevel(Log.NONE)
 
 export function destination(hash: string): Destination {
   const id = hash.match(/^#\/assessments\/([^/]+)$/)?.[1]
   if (validId(id)) return { support: false, assessment: id.toLowerCase() }
+  if (hash === '#/history' || hash === '#/preferences') return { support: false, view: hash === '#/history' ? 'history' : 'preferences' }
   return { support: hash === '#/support' }
 }
 
 export function setDestination(to: Destination) {
-  const hash = to.support ? '#/support' : validId(to.assessment) ? '#/assessments/' + to.assessment : ''
+  const hash = to.view === 'history' || to.view === 'preferences' ? '#/' + to.view : to.support ? '#/support' : validId(to.assessment) ? '#/assessments/' + to.assessment : ''
   history.replaceState(null, '', '/' + hash)
 }
 
@@ -68,7 +69,7 @@ export async function resume(): Promise<Session | null> {
   setDestination(to)
   if (!callback) {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    if (configured && to.assessment && navigation?.type === 'reload') await signIn(true)
+    if (configured && (to.assessment || to.view) && navigation?.type === 'reload') await signIn(true)
     return null
   }
   if (!url.searchParams.get('state') || url.searchParams.has('access_token') || url.hash) throw new Error('Invalid callback')

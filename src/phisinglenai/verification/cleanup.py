@@ -1,10 +1,14 @@
 """Run hourly and on restart with a dedicated worker login. No network dispatch."""
 import json
 import os
+from pathlib import Path
 from uuid import uuid4
 
 import psycopg
 from psycopg.rows import dict_row
+
+from phisinglenai.persistence.history import sweep_history
+from phisinglenai.snapshots.storage import PrivateStore
 
 from .service import erase
 
@@ -104,11 +108,19 @@ def main():
     try:
         with psycopg.connect(os.environ["CLEANUP_DATABASE_URL"], connect_timeout=3,
                              autocommit=True) as db:
-            stats = sweep(db)
-    except (KeyError, psycopg.Error, ValueError):
+            root = os.getenv("SNAPSHOT_ROOT")
+            store = None
+            if root:
+                path = Path(root)
+                if not path.is_absolute() or not (path / "v1").is_dir():
+                    raise ValueError("Expected an existing private storage root")
+                store = PrivateStore(path)
+            history = sweep_history(db, store)
+            stats = {**history, **sweep(db)}
+    except (KeyError, OSError, psycopg.Error, ValueError):
         raise SystemExit("Context cleanup unavailable") from None
     print(json.dumps(stats))
-    return int(bool(stats["blocked"] or stats["failed"]))
+    return int(bool(stats["blocked"] or stats["failed"] or stats["object_errors"]))
 
 
 if __name__ == "__main__":

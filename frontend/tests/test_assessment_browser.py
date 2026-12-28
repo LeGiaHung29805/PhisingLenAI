@@ -196,7 +196,7 @@ class Edge:
             assert "authorization" not in headers
         async with httpx.AsyncClient(trust_env=False, timeout=15) as client:
             response = await client.request(request.method, self.urls[index] + path, headers=headers,
-                                            content=await request.body())
+                                            params=request.query_params, content=await request.body())
         safe = {k: v for k, v in response.headers.items()
                 if k in ("content-type", "retry-after", "cache-control", "x-trace-id", "x-audit-result")}
         return Response(response.content, response.status_code, {**safe, "x-test-worker": str(index)})
@@ -220,6 +220,30 @@ class Edge:
                 self.controls.empty.set()
             else:
                 self.controls.empty.clear()
+        elif scenario == "history":
+            self.controls.score.value = .51
+            with self.case.db.owner.connect() as db:
+                release = str(uuid4())
+                owner = self.case.owner
+                reviewer = db.execute("SELECT id FROM app.principal WHERE id<>%s", (owner,)).fetchone()[0]
+                db.execute("""INSERT INTO app.knowledge_release VALUES
+                           (%s,'Q2',repeat('b',64),'PUBLISHED',%s,%s,now()+interval '1 day')""",
+                           (release, owner, reviewer))
+                db.execute("""INSERT INTO app.knowledge_item VALUES
+                           (%s,'guide','https://synthetic.example/item',repeat('c',64),now(),
+                            now()+interval '1 day','Kiểm tra qua kênh độc lập.',NULL)""", (release,))
+                for num, prompt, why in (
+                    (1, "Người gửi có thúc giục bạn làm ngay không?", "Yêu cầu gấp có thể khiến bạn bỏ qua bước kiểm tra."),
+                    (2, "Bạn có đang chờ tin nhắn này không?", "Tin nhắn bất ngờ cần được kiểm tra kỹ hơn."),
+                ):
+                    db.execute("INSERT INTO app.question VALUES (%s,%s,%s,%s,%s,0,false,%s)",
+                               (release, f"q{num}", f"CTX_R0{num}", prompt, why, num))
+                assert db.execute("SELECT 1 FROM app.live_knowledge WHERE id=%s", (release,)).fetchone()
+                db.execute("UPDATE app.deployment SET release_id=%s WHERE scope='KNOWLEDGE'", (release,))
+        elif scenario == "sweep":
+            from phisinglenai.persistence.history import sweep_history
+            with self.case.db.owner.connect() as db:
+                assert not sweep_history(db, self.case.store)["object_errors"]
         elif scenario.startswith("score-"):
             self.controls.score.value = float(scenario.removeprefix("score-"))
         else:
@@ -250,7 +274,12 @@ def test_assessment_browser(case, identity, tmp_path):
             other = db.execute("SELECT id FROM app.principal WHERE id<>%s", (case.owner,)).fetchone()[0]
             db.execute("INSERT INTO app.principal (id,subject) VALUES (%s,%s)", (support, str(support)))
             db.execute("INSERT INTO app.role_grant VALUES (%s,'SUPPORT')", (support,))
-        provider = Issuer(origin, identity[1], {"a": case.owner, "b": other, "support": support})
+            accounts = {"a": case.owner, "b": other, "support": support}
+            for name in ("desktop", "mobile"):
+                accounts[name] = uid = uuid4()
+                db.execute("INSERT INTO app.principal (id,subject) VALUES (%s,%s)", (uid, str(uid)))
+                db.execute("INSERT INTO app.role_grant VALUES (%s,'USER')", (uid,))
+        provider = Issuer(origin, identity[1], accounts)
         dist = tmp_path / "app"
         subprocess.run(
             ["node", "node_modules/vite/bin/vite.js", "build", "--outDir", str(dist), "--logLevel", "error"],
@@ -300,7 +329,7 @@ def test_assessment_browser(case, identity, tmp_path):
                 Route("/oidc/.well-known/openid-configuration", provider.discovery),
                 Route("/oidc/authorize", provider.authorize),
                 Route("/oidc/token", provider.token, methods=["POST"]),
-                Route("/api/{path:path}", edge.proxy, methods=["GET", "POST", "DELETE"]),
+                Route("/api/{path:path}", edge.proxy, methods=["GET", "POST", "PATCH", "DELETE"]),
                 Route("/_lab/counts", edge.counts),
                 Route("/_lab/{scenario}", edge.control, methods=["POST"]),
                 Mount("/", StaticFiles(directory=dist, html=True)),
@@ -394,9 +423,13 @@ def check_database(sample, output, staff):
         """, (first["assessment"],)).fetchone() == (sample.owner, first["trace"], first["snapshot"], ["E01", "E02"])
         assert db.execute("""SELECT state,revision,p2_shadow FROM app.verification_session"""
                           ).fetchall() == [("EXPIRED", 3, None)]
-        assert db.execute("SELECT count(*) FROM app.context_outbox WHERE kind='PURGE'").fetchone() == (1,)
+        assert db.execute("SELECT count(*) FROM app.context_outbox WHERE kind='PURGE'").fetchone() == (5,)
         assert db.execute("SELECT count(*) FROM app.llm_reservation").fetchone() == (0,)
         assert db.execute("SELECT count(*) FROM app.answer_revision").fetchone() == (0,)
+        assert db.execute("""SELECT count(*) FROM app.feedback WHERE owner_id IS NULL
+                          AND assessment_id IS NULL AND target='EVIDENCE'""").fetchone() == (2,)
+        assert db.execute("SELECT count(*) FROM app.deletion_job WHERE state='COMPLETE'").fetchone() == (2,)
+        assert not db.execute("SELECT 1 FROM app.object_purge").fetchone()
     evidence["sources"] = ["React (HTTPS)", "Uvicorn workers 0/1", "app.trace_event", "app.audit_event",
                            "app.assessment", "app.snapshot", "app.evidence"]
     (output / "browser.json").write_text(json.dumps(evidence, indent=2), encoding="utf8")

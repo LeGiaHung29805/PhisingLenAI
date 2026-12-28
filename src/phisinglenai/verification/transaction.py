@@ -23,7 +23,7 @@ def transaction(database, actor):
         raise Failure(503) from None
 
 
-def receipt(cur, trace, owner, operation, key, payload, resource, *, proposal_id=None):
+def receipt(cur, trace, owner, operation, key, payload, resource, *, proposal_id=None, generated=False):
     """Call after locking the target, before effects. Rollback also discards the new receipt."""
     if not key or not key.strip() or len(key) > 200 or "\0" in key:
         raise Failure(422)
@@ -54,7 +54,7 @@ def receipt(cur, trace, owner, operation, key, payload, resource, *, proposal_id
     if old["status"] == "DELETED":
         trace.idempotency("DELETED")
         raise Failure(410)
-    if old["resource_id"] != resource or old["status"] != "COMPLETE":
+    if (not generated and old["resource_id"] != resource) or old["status"] != "COMPLETE":
         raise Failure(409)
     trace.idempotency("REPLAY")
     return old
