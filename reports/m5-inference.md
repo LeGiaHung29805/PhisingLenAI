@@ -20,14 +20,14 @@ Cặp đã đóng gói của [kernel riêng 153626778 v1](https://www.kaggle.com
 
 ## Kiểm tra tính nhất quán
 
-Trên 12 URL tổng hợp có IDN, tiếng Việt, IPv4, IPv6, query, fragment, path dài và HTML tĩnh, so trực tiếp với sklearn 1.6.1, NumPy 2.1.3 và CatBoost 1.2.10. Bản phục vụ dùng môi trường khóa trong `uv.lock`. Các cột A và F07, chỉ số và giá trị TF-IDF, 28 số sau chuẩn hóa khớp từng phần tử. Hai thành phần B1 và xác suất thô B3 lệch dưới 10⁻¹². Sau hiệu chuẩn, sai số tuyệt đối lớn nhất B1 là 3,33 × 10⁻¹⁶ và B3 là 0. Quyết định theo ngưỡng khớp 24/24.
+Trên 12 URL tổng hợp có IDN, tiếng Việt, IPv4, IPv6, query, fragment, path dài và HTML tĩnh, so trực tiếp với sklearn 1.6.1, NumPy 2.1.3 và CatBoost 1.2.10. Bản phục vụ dùng môi trường khóa trong `uv.lock`. Các cột A và F07, chỉ số và giá trị TF-IDF, 28 số sau chuẩn hóa khớp từng phần tử. Hai thành phần B1 và xác suất thô B3 lệch dưới 10⁻¹². Khi tạo điểm đối chiếu bằng hai luồng, thứ tự cộng của Extra Trees làm thay đổi chữ số cuối ở hai mẫu. Đã cố định một luồng cho bước này. Hai lần xuất độc lập trên cùng máy trùng cả 6 tệp, kể cả `reference.json` có SHA-256 `705418bac30c428e2f1fa419e2332c8753aa8abd172c0de156eff63afd43643a`. Sau hiệu chuẩn, sai số tuyệt đối lớn nhất B1 là 2,23 × 10⁻¹⁶ hoặc nhỏ hơn, B3 là 0. Quyết định theo ngưỡng khớp 24/24.
 
 Mỗi phiên bản PostgreSQL ghi 24 P1 qua ASGI với token ký tạm, kiểm lại manifest, phát lại cùng khóa và đọc lịch sử. Sai số qua JSON và DB tối đa 6,67 × 10⁻¹⁶. Không thay đổi route hay điểm khi đọc lại. Thời gian tính từ POST đến phản hồi gồm kiểm quyền, điều phối và ghi P1 sau khi nạp gói. Mỗi ô có 12 mẫu, trong khi máy chạy cả kiểm thử khác.
 
 | Máy Windows, PostgreSQL tạm | B1 p95 | B3 p95 |
 |---|---:|---:|
-| 16 | 62,06 ms | 66,52 ms |
-| 18 | 78,82 ms | 72,04 ms |
+| 16 | 79,76 ms | 68,40 ms |
+| 18 | 86,72 ms | 71,74 ms |
 
 [Trình duyệt](../frontend/tests/test_assessment_browser.py) chạy React qua HTTPS, OIDC tạm, hai worker Uvicorn và hai phiên bản PostgreSQL. Khi bật kiểm tra riêng 016, Chromium 1440 px và Firefox 390 px gửi URL và HTML rồi tải lại. Đối chiếu DB, bundle, số điểm, nhãn và một sự kiện commit cho mỗi P1. Kiểm luồng chuẩn M4 riêng. [Kiểm thử quản trị](../tests/integration/test_model_deployment.py) bao gồm mất quyền, thu hồi giữa lúc chấm, sai URI, hỏng tệp, tranh revision, lặp yêu cầu và quay lui.
 

@@ -223,8 +223,11 @@ async function realModels() {
         assert.equal(data.status, 'DEGRADED')
         assert(data.labels.every(item => item.state === 'ABSTAIN' && item.score === null))
         await page.getByText('Chưa có bằng chứng để hiển thị.').waitFor()
+        await page.getByText('Chưa đủ căn cứ để kết luận về từng dấu hiệu.').waitFor()
+        assert(!(await body(page)).includes(data.coverage.reason))
         await page.getByText('Thông tin kỹ thuật').click()
         assert((await body(page)).includes(data.versions.bundle))
+        assert((await body(page)).includes(data.coverage.reason))
         await capture(page, 'real-' + mode + '-' + width)
         const read = await act(page, 'read-' + mode, base + '/assessments/' + data.assessment_id,
           200, () => page.reload())

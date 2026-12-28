@@ -81,6 +81,9 @@ def reference(saved, cbm):
     text = tf.transform(lexical[:, keep])
     scaled = np.clip(scaler.transform(a), -5, 5) * .12
     x = hstack([text, scaled], format="csr")
+    # Parallel aggregation can change the last bit of the golden predictions.
+    # Preserve the fitted estimators and sum tree outputs in index order.
+    trees.set_params(n_jobs=1)
     margins = np.column_stack((svm.decision_function(x), trees.predict_proba(a)[:, 1]))
     p = saved["logistic"].predict_proba(margins)[:, 1]
     model = CatBoostClassifier()
