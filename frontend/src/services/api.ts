@@ -3,7 +3,7 @@ import type { paths } from './api.generated'
 
 /** Only use credentials provided in memory for this origin. No implicit retries. */
 export function createApiClient(readToken: () => string | null = () => null) {
-  const client = createClient<paths>({ baseUrl: location.origin, credentials: 'omit', redirect: 'error' })
+  const client = createClient<paths>({ baseUrl: location.origin, credentials: 'omit', redirect: 'error', cache: 'no-store', referrerPolicy: 'no-referrer' })
   client.use({
     onRequest({ request, schemaPath }) {
       if (new URL(request.url).origin !== location.origin) {
