@@ -66,12 +66,13 @@ def test_openapi_and_access_policy():
                     assert "idempotency_key" in fields["required"]
 
 
-def test_runtime_exposes_only_probes_and_assessment_routes():
+def test_runtime_exposes_only_probes_assessments_and_trace_detail():
     # Opening any business route needs an explicit acceptance test.
     mounted = routes(app)
     assert mounted == PROBES | {
         ("post", BASE + "/analyze"), ("post", BASE + "/analyze/batch"),
         ("get", BASE + "/assessments/{id}"),
+        ("get", "/api/v1/admin/monitoring/traces/{id}"),
     }
     assert app.version == API["info"]["version"]
     assert all(verb in API["paths"][path] for verb, path in mounted)

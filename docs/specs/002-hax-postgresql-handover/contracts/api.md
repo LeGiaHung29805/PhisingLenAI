@@ -1,6 +1,6 @@
 # Hợp đồng HTTP cho giao diện và backend
 
-[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Toàn bộ thao tác khác trong bảng dưới đều chờ triển khai hoặc gắn vào ứng dụng. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. Đã kiểm chứng chấm điểm bằng adapter thử, [chưa triển khai model thật](../../../../src/phisinglenai/orchestrator/README.md). P0 có [ứng dụng con riêng](../../../../src/phisinglenai/api/context.md), chưa nhận lưu lượng từ app chính.
+[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Toàn bộ thao tác khác trong bảng dưới đều chờ triển khai hoặc gắn vào ứng dụng. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. Đã kiểm chứng chấm điểm bằng adapter thử, [chưa triển khai model thật](../../../../src/phisinglenai/orchestrator/README.md). M4 nối [React](../../../../frontend/src/features/assessment/README.md) và mở đọc một trace theo quyền. P0 có [ứng dụng con riêng](../../../../src/phisinglenai/api/context.md), chưa nhận lưu lượng từ app chính.
 
 ## Quy ước
 
@@ -48,7 +48,9 @@ App con hiện trả lỗi dạng `detail`. M7 cần chuyển sang Error chuẩn
 
 ## Quản trị
 
-Giữ GET `/monitoring/traces/{id}`, POST `/knowledge/review`, `/knowledge/publish`, `/models/promote` và `/rollback`. Phiên bản hoặc hash cũ trả 409. Sai vai trò trả 403. Hai đường dẫn `/api/v1/context/cards` và `/api/v1/context/decision` dùng cho thẻ tri thức tổng hợp. Người duyệt có quyền duyệt hoặc từ chối. Chỉ RELEASER được phát hành hoặc thu hồi.
+M4 mở `GET /api/v1/admin/monitoring/traces/{id}` cho SUPPORT hoặc AUDITOR. `Trace.trace_id` là mã cần tra. `X-Trace-Id` là mã thao tác đọc, được ghi vào audit. `X-Audit-Result` ghi kết quả TRACE_READ đã commit, gồm OK hoặc MISSING. Chỉ trả các bước của cùng một lần xử lý, thời gian `duration_ms` tính từ khi nhận yêu cầu. Khi chưa có dữ liệu hoặc thiếu mốc, `stages` rỗng và UI báo thiếu dữ liệu. Khi lỗi kiểm tra hoặc ghi nhật ký, trả 503. Xem [route và cách tra](../../../../src/phisinglenai/api/README.md).
+
+Giữ POST `/knowledge/review`, `/knowledge/publish`, `/models/promote` và `/rollback`. Phiên bản hoặc hash cũ trả 409. Sai vai trò trả 403. Hai đường dẫn `/api/v1/context/cards` và `/api/v1/context/decision` dùng cho thẻ tri thức tổng hợp. Người duyệt có quyền duyệt hoặc từ chối. Chỉ RELEASER được phát hành hoặc thu hồi.
 
 | Thao tác dưới `/api/v1/admin` | Dữ liệu và quyền |
 |---|---|

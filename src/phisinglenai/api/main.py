@@ -1,4 +1,4 @@
-"""Public probes and the protected assessment surface."""
+"""Public probes, protected assessments and audited trace lookup."""
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 
@@ -19,6 +19,7 @@ from .dependencies import AccessTokens
 from .errors import Failure
 from .middleware import BASE, RequestBoundary, handle_failure
 from .routes.assessments import router
+from .routes.traces import router as trace_router
 from .settings import Settings
 
 
@@ -76,6 +77,7 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
         api.add_exception_handler(error, handle_failure)
 
     api.include_router(router)
+    api.include_router(trace_router)
 
     @api.get(BASE + "/health")
     def health() -> Status:

@@ -17,7 +17,7 @@ Mỗi mục lô có trace riêng với `batch_trace_id` và `item_index` trong s
 
 ## Đọc nội bộ
 
-- `telemetry.lookup(trace_id)` nhận UUID, truy vấn tối đa 100 mốc của cùng môi trường và schema 1, sắp theo attempt và seq. PostgreSQL cấp `ingested_at`. Dữ liệu sai danh sách trường cho phép bị từ chối. Không công bố trực tiếp hàm này qua HTTP. Khi mở API quản trị phải kiểm quyền, ghi audit và phân trang ở lớp gọi. Không có kết nối là lỗi, không phải kết quả rỗng.
+- `telemetry.lookup(trace_id)` nhận UUID, truy vấn tối đa 100 mốc của cùng môi trường và schema 1, sắp theo attempt và seq. PostgreSQL cấp `ingested_at`. Dữ liệu sai danh sách trường cho phép bị từ chối. [M4](../api/routes/traces.py) kiểm quyền, ghi audit và chỉ công bố các trường cần thiết của một trace. Tìm kiếm, phân trang và dashboard thuộc M11. Không có kết nối là lỗi, không phải kết quả rỗng.
 - `telemetry.metrics.snapshot()` trả số liệu tích lũy riêng từng tiến trình. Theo dõi số lượt, tổng ms và histogram cộng dồn theo tên thao tác và nhóm HTTP, tối đa 11 × 5 chuỗi. Mốc `150` tính cả lần đúng 150 ms, `+Inf` bằng tổng lượt. Khi tổng hợp, cộng chênh lệch từng bucket của các worker cùng môi trường trong cửa sổ đo và xử lý reset khi restart. Đây là thời gian đến khi kết thúc xử lý yêu cầu, chưa đo riêng thời gian đến commit P1.
 - Chưa có collector, dịch vụ cảnh báo, dashboard quản trị hoặc tự động xuất log. Cần kiểm tra phạm vi dữ liệu và lịch lưu giữ trước khi triển khai.
 

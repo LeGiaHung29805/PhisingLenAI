@@ -380,6 +380,8 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description TRACE_READ outcome after audit commit, correlated by X-Trace-Id. */
+                        "X-Audit-Result"?: "OK" | "MISSING";
                         "X-Trace-Id": components["headers"]["TraceId"];
                         [name: string]: unknown;
                     };

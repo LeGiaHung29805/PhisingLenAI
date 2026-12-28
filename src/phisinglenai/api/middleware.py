@@ -11,6 +11,8 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from .errors import Failure, MESSAGES
 
 BASE = "/api/v1/phishing"
+TRACE_BASE = "/api/v1/admin/monitoring/traces"
+_TRACE_PATH = re.compile(TRACE_BASE + "/[^/]+")
 ROUTES = {
     ("GET", BASE + "/health"): "health",
     ("GET", BASE + "/ready"): "ready",
@@ -74,6 +76,8 @@ class RequestBoundary:
         operation = ROUTES.get((scope["method"], scope["path"]), "unknown")
         if scope["method"] == "GET" and _ASSESSMENT_PATH.fullmatch(scope["path"]):
             operation = "read_assessment"
+        elif scope["method"] == "GET" and _TRACE_PATH.fullmatch(scope["path"]):
+            operation = "read_trace"
         trace = self.telemetry.start(operation)
         state = scope.setdefault("state", {})
         state.update(trace=trace, trace_id=trace.trace_id)
