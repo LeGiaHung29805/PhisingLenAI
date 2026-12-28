@@ -61,6 +61,11 @@ def grant_runtime(connection: psycopg.Connection, role: str) -> None:
                 "UPDATE (scope) ON app.deployment",
                 "UPDATE (id) ON app.model_bundle, app.question, app.snapshot",
             )
+        if connection.execute("SELECT to_regclass('app.model_change')").fetchone()[0]:
+            grants += (
+                "EXECUTE ON FUNCTION app.switch_model",
+                "SELECT (actor_id, key_hash, payload_hash, revision) ON app.model_change",
+            )
         for grant in grants:
             connection.execute(
                 sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role))

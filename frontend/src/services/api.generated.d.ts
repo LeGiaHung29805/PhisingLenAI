@@ -2415,6 +2415,10 @@ export interface components {
         ModelEntry: {
             bundle: string;
             /** @enum {string} */
+            mode?: "B1" | "B3";
+            artifact_hash?: string;
+            active_revision?: number | null;
+            /** @enum {string} */
             state: "DRAFT" | "APPROVED" | "REVOKED";
             schema: string;
             metrics: components["schemas"]["Metrics"];

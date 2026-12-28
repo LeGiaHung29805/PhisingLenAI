@@ -23,6 +23,7 @@ class Settings:
     snapshot_root: str = field(default="", repr=False)
     html_retention_days: int = 7
     assessment_timeout_ms: int = 3000
+    model_root: str = field(default="", repr=False)
 
     def __post_init__(self):
         if self.env not in {"test", "demo", "replay", "staging", "production", "local"}:
@@ -36,6 +37,16 @@ class Settings:
             path = Path(self.snapshot_root)
             if (not path.is_absolute() or path.resolve().is_relative_to(Path(__file__).resolve().parents[3])):
                 raise ValueError("SNAPSHOT_ROOT must be an absolute directory outside the repository")
+        if self.model_root:
+            root = Path(self.model_root)
+            repo = Path(__file__).resolve().parents[3]
+            stores = [repo]
+            if self.snapshot_root:
+                stores.append(Path(self.snapshot_root).resolve())
+            if (not root.is_absolute() or root.is_symlink() or root.is_junction()
+                    or any(root.resolve().is_relative_to(other) or other.is_relative_to(root.resolve())
+                           for other in stores)):
+                raise ValueError("MODEL_BUNDLE_ROOT must be a separate absolute directory")
         if not 1 <= self.html_retention_days <= 7:
             raise ValueError("Invalid HTML_RETENTION_DAYS")
         if not 100 <= self.assessment_timeout_ms <= 30000:
@@ -65,6 +76,7 @@ class Settings:
             lease_seconds=int(get("IDEMPOTENCY_LEASE_SECONDS", "30")),
             ttl_hours=int(get("IDEMPOTENCY_TTL_HOURS", "24")),
             snapshot_root=get("SNAPSHOT_ROOT", ""),
+            model_root=get("MODEL_BUNDLE_ROOT", ""),
             html_retention_days=int(get("HTML_RETENTION_DAYS", "7")),
             assessment_timeout_ms=int(get("ASSESSMENT_TIMEOUT_MS", "3000")),
         )

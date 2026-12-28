@@ -5,11 +5,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel
-from sqlalchemy import text
+from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 
+from phisinglenai.assessment.service import select_deployment
 from phisinglenai.evidence.service import EvidenceProvider
-from phisinglenai.inference.registry import Predictor
+from phisinglenai.inference.registry import Predictor, Registry, is_ready
 from phisinglenai.observability.service import Telemetry
 from phisinglenai.orchestrator.service import AssessmentService
 from phisinglenai.persistence import Database
@@ -19,29 +20,13 @@ from .dependencies import AccessTokens
 from .errors import Failure
 from .middleware import BASE, RequestBoundary, handle_failure
 from .routes.assessments import router
+from .routes.models import router as model_router
 from .routes.traces import router as trace_router
 from .settings import Settings
 
 
 class Status(BaseModel):
     status: str
-
-
-# The model adapter must verify the actual loaded artifact against this immutable identity.
-DEPLOYMENT = text("""
-    SELECT b.id, b.artifact_hash, b.feature_schema, b.extractor, b.calibration
-    FROM app.deployment m JOIN app.model_bundle b ON b.id = m.bundle_id,
-         app.deployment k JOIN app.knowledge_release r ON r.id = k.release_id
-    WHERE m.scope = 'MODEL_B1' AND b.mode = 'B1' AND b.state = 'APPROVED'
-      AND btrim(b.feature_schema) <> '' AND btrim(b.calibration) <> ''
-      AND btrim(b.extractor) <> '' AND btrim(b.artifact_uri) <> ''
-      AND k.scope = 'KNOWLEDGE' AND r.state = 'PUBLISHED' AND r.valid_until > now()
-      AND btrim(r.question_version) <> ''
-      AND EXISTS (SELECT FROM app.question q WHERE q.release_id = r.id AND btrim(q.prompt) <> '')
-      AND EXISTS (SELECT FROM app.knowledge_item i WHERE i.release_id = r.id
-                  AND i.revoked_at IS NULL AND i.reviewed_at <= now()
-                  AND i.expires_at > now() AND btrim(i.guide) <> '')
-""")
 
 
 def create_app(settings: Settings | None = None, *, database: Database | None = None,
@@ -58,6 +43,8 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     @asynccontextmanager
     async def lifespan(_):
         try:
+            if database and isinstance(adapter, Registry):
+                await run_in_threadpool(adapter.warm, database.engine)
             yield
         finally:
             if owns_pool:
@@ -69,6 +56,7 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     api.state.assessments = AssessmentService(
         database, settings, predictor=predictor, evidence=evidence, store=store,
     )
+    adapter = api.state.assessments.predictor
     api.state.tokens = tokens
     api.state.database = database
     api.state.telemetry = Telemetry(database.engine if database else None, env=settings.env)
@@ -78,6 +66,7 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
 
     api.include_router(router)
     api.include_router(trace_router)
+    api.include_router(model_router)
 
     @api.get(BASE + "/health")
     def health() -> Status:
@@ -88,12 +77,11 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
         if database is None or not tokens.keys:
             raise Failure(503, not_ready=True)
         with database.engine.connect() as conn:
-            deployment = conn.execute(DEPLOYMENT).first()
-        if not deployment or predictor is None:
+            deployment = select_deployment(conn, "B1")
+        if not deployment or adapter is None:
             raise Failure(503, not_ready=True)
         try:
-            probe = getattr(predictor, "ready", model_ready)
-            loaded = probe(*deployment) if callable(probe) else False
+            loaded = is_ready(adapter, deployment, model_ready)
         except Exception:
             raise Failure(503, not_ready=True) from None
         if loaded is not True:

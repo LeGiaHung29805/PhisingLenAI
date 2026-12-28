@@ -66,3 +66,58 @@ if __name__ == "__main__":
     hashes = registry()
     with ThreadPoolExecutor(args.workers) as pool:
         list(pool.map(fetch, [(n, hashes[n]) for n in shards()]))
+
+
+def receive_training_shard(stream, name, root, *, source, delete_after=None):
+    """Stream into a fresh private quarantine. Accept only the verified PhreshPhish train map."""
+    from datetime import UTC, datetime
+    from tempfile import mkdtemp
+
+    if name not in {f"train-{i:03}.parquet" for i in range(56)}:
+        raise ValueError("Expected an original training shard")
+    received = datetime.now(UTC)
+    if delete_after is not None and (delete_after.tzinfo is None or delete_after <= received):
+        raise ValueError("Invalid retention deadline")
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    folder = Path(mkdtemp(prefix="quarantine-", dir=root))
+    staging = folder / "object.part"
+    with staging.open("xb") as out:
+        shutil.copyfileobj(stream, out, length=1024 * 1024)
+    checksum = digest(staging)
+    allowed = (source.get("source") == REPO and source.get("revision") == REV
+               and source.get("license") == "CC-BY-4.0" and source.get("license_status") == "APPROVED"
+               and source.get("label_map") == {"benign": 0, "phish": 1})
+    status = "PENDING"
+    if allowed:
+        # Compare to the pinned upstream LFS digest, not a checksum supplied by the sender.
+        status = "APPROVED" if checksum == registry().get(name) else "REJECTED"
+    path = folder / (name if status == "APPROVED" else "object.quarantine")
+    staging.rename(path)
+    receipt = dict(source=REPO, uri=f"https://huggingface.co/datasets/{REPO}/resolve/{REV}/data/{name}",
+                   revision=REV, license=source.get("license"), license_status=status,
+                   received_at=received.isoformat(), delete_after=delete_after.isoformat() if delete_after else None,
+                   checksum=checksum, object_path=path.name,
+                   label_map={"benign": 0, "phish": 1} if status == "APPROVED" else None)
+    manifest = folder / "manifest.json"
+    manifest.write_text(json.dumps(receipt, sort_keys=True), encoding="utf8")
+    return manifest
+
+
+def approved_training_shard(manifest, *, source):
+    """Recheck live source rights and retention before handing an object to offline processing."""
+    from datetime import UTC, datetime
+
+    record = json.loads(manifest.read_bytes())
+    name = record["object_path"]
+    path = manifest.parent / name
+    if (record["license_status"] != "APPROVED"
+            or any(record[k] != source.get(k) for k in ("source", "revision", "license", "license_status", "label_map"))
+            or record["source"] != REPO or record["revision"] != REV or record["license"] != "CC-BY-4.0"
+            or record["label_map"] != {"benign": 0, "phish": 1}
+            or name not in {f"train-{i:03}.parquet" for i in range(56)}
+            or path.is_symlink() or not path.is_file()
+            or (record["delete_after"] and datetime.fromisoformat(record["delete_after"]) <= datetime.now(UTC))
+            or record["checksum"] != registry().get(name) or digest(path) != record["checksum"]):
+        raise ValueError("Shard is not eligible for processing")
+    return path

@@ -14,6 +14,9 @@ BASE = "/api/v1/phishing"
 TRACE_BASE = "/api/v1/admin/monitoring/traces"
 _TRACE_PATH = re.compile(TRACE_BASE + "/[^/]+")
 ROUTES = {
+    ("GET", "/api/v1/admin/models"): "read_models",
+    ("POST", "/api/v1/admin/models/promote"): "promote_model",
+    ("POST", "/api/v1/admin/rollback"): "rollback_model",
     ("GET", BASE + "/health"): "health",
     ("GET", BASE + "/ready"): "ready",
     ("POST", BASE + "/analyze"): "analyze",

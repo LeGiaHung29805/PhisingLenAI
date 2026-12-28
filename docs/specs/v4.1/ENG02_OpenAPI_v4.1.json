@@ -4942,6 +4942,17 @@
             "type": "string",
             "minLength": 1
           },
+          "mode": {
+            "type": "string",
+            "enum": ["B1", "B3"]
+          },
+          "artifact_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "active_revision": {
+            "anyOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]
+          },
           "state": {
             "type": "string",
             "enum": [

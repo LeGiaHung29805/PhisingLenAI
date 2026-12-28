@@ -208,7 +208,38 @@ async function main() {
   }
 }
 
-await main()
+async function realModels() {
+  for (const [engine, width] of [[chromium, 1440], [firefox, 390]]) {
+    const browser = await engine.launch()
+    try {
+      const page = await actor(browser, 'a', width)
+      await login(page)
+      for (const mode of ['B1', 'B3']) {
+        if (mode === 'B3') await button(page, 'Kiểm tra mới').click()
+        await single(page, mode === 'B3')
+        const data = await act(page, mode, analyze, 200, () => button(page, 'Kiểm tra').click())
+        assert.equal(data.mode, mode)
+        assert.equal(data.versions.bundle, 'run016-' + mode)
+        assert.equal(data.status, 'DEGRADED')
+        assert(data.labels.every(item => item.state === 'ABSTAIN' && item.score === null))
+        await page.getByText('Chưa có bằng chứng để hiển thị.').waitFor()
+        await page.getByText('Thông tin kỹ thuật').click()
+        assert((await body(page)).includes(data.versions.bundle))
+        await capture(page, 'real-' + mode + '-' + width)
+        const read = await act(page, 'read-' + mode, base + '/assessments/' + data.assessment_id,
+          200, () => page.reload())
+        assert.deepEqual(data, read)
+        await page.getByText('Chưa có bằng chứng để hiển thị.').waitFor()
+      }
+    } finally {
+      await browser.close()
+    }
+  }
+  assert.deepEqual(failures, [])
+}
+
+if (process.env.M5_REPLAY_ROOT) await realModels()
+else await main()
 await writeFile(join(output, 'browser.json'), JSON.stringify({ records, screens }, null, 2))
 
 async function isolate(page, first) {
