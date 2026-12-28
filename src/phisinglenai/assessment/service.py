@@ -192,7 +192,8 @@ def _require_user(conn: Connection, principal: Principal) -> None:
 
 def save_assessment(conn: Connection, *, claim: Claim, deployment: Deployment,
                     snapshot: SnapshotRecord, result: dict, trace: RequestTrace,
-                    reasons: list[str], explanation: dict | None = None) -> UUID:
+                    reasons: list[str], explanation: dict | None = None,
+                    explain_model: str | None = None, selector: str = "V2") -> UUID:
     """Persist one verified prediction without committing or leaving this connection."""
     _require_user(conn, claim.principal)
     if claim.operation != "analyze" or not conn.scalar(
@@ -260,19 +261,30 @@ def save_assessment(conn: Connection, *, claim: Claim, deployment: Deployment,
             INSERT INTO app.label_evidence (assessment_id, label, evidence_id, ordinal)
             VALUES (:aid, :label, :eid, :ordinal)
         """), links)
+    # Pin both the explicit request and the current consent generation. An old
+    # assessment never gains permission when a provider or consent is added later.
+    generation = None
+    if explain_model and dto["route"] == "VERIFY":
+        generation = conn.scalar(text("""
+            SELECT explain_generation FROM app.preference
+            WHERE principal_id=:owner AND allow_explain FOR SHARE
+        """), {"owner": claim.principal.id})
     # Inserting the manifest closes the evidence and label sets.
     conn.execute(text("""
         INSERT INTO app.assessment_manifest
             (assessment_id, claim_generation, versions, artifact_hash, kb_hash,
-             model_revision, kb_revision, status, level, rule_hits, reasons, xai)
+             model_revision, kb_revision, status, level, rule_hits, reasons, xai,
+             selector, explain_model, explain_generation)
         VALUES (:aid, :generation, CAST(:versions AS jsonb), :artifact, :kb_hash,
-                :model_rev, :kb_rev, :status, :level, :rules, :reasons, CAST(:xai AS jsonb))
+                :model_rev, :kb_rev, :status, :level, :rules, :reasons, CAST(:xai AS jsonb),
+                :selector, :model, :consent)
     """), {"aid": aid, "generation": claim.generation, "versions": json.dumps(versions),
            "artifact": deployment.artifact_hash, "kb_hash": deployment.kb_hash,
            "model_rev": deployment.model_revision, "kb_rev": deployment.kb_revision,
            "status": dto["status"], "level": dto["p1"]["level"],
            "rules": dto["rule_hits"], "reasons": reasons,
-           "xai": None if explanation is None else json.dumps(explanation, allow_nan=False)})
+           "selector": selector, "model": explain_model if generation is not None else None,
+           "consent": generation, "xai": None if explanation is None else json.dumps(explanation, allow_nan=False)})
     trace.committed(conn, aid)
     # A switch, revocation or expiry while computing must cancel every write
     # above, including the marker. complete() then fences the claim once more.

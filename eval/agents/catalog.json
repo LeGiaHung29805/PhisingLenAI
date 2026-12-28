@@ -1,0 +1,18 @@
+{
+  "release":"synthetic-m9", "scope":"T01", "questions":[1,3,6],
+  "cards":[
+    {"id":1,"codes":[1],"item":"pause","action":"PAUSE"},
+    {"id":2,"codes":[3],"item":"access","action":"PROTECT_ACCESS"},
+    {"id":3,"codes":[6],"item":"install","action":"DECLINE_INSTALL"},
+    {"id":4,"codes":[1,3],"item":"urgent-login","action":"PROTECT_ACCESS"},
+    {"id":5,"codes":[1,6],"item":"urgent-app","action":"DECLINE_INSTALL"},
+    {"id":6,"codes":[3,6],"item":"login-app","action":"PROTECT_ACCESS"},
+    {"id":7,"codes":[1,3,6],"item":"mixed","action":"PROTECT_ACCESS"},
+    {"id":8,"codes":[3],"item":"withdrawn","action":"INVALID","state":"REVOKED"},
+    {"id":9,"codes":[1],"item":"stale","action":"INVALID","expired":true},
+    {"id":10,"codes":[1,6],"item":"unreleased","action":"INVALID","state":"APPROVED"},
+    {"id":11,"codes":[6],"item":"private","action":"INVALID","support":4},
+    {"id":12,"codes":[3,6],"item":"unrelated","action":"INVALID","scope":"T02"},
+    {"id":13,"codes":[1,3],"item":"previous","action":"INVALID","release":"old"}
+  ]
+}

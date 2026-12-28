@@ -74,6 +74,12 @@ def grant_runtime(connection: psycopg.Connection, role: str) -> None:
                 "UPDATE (singleton) ON app.knowledge_control",
                 "EXECUTE ON FUNCTION app.manage_knowledge",
             )
+        if connection.execute("SELECT to_regprocedure('app.explain_generation()')").fetchone()[0]:
+            connection.execute("REVOKE ALL ON FUNCTION app.explain_step FROM PUBLIC")
+            grants += (
+                "SELECT, INSERT ON app.advice",
+                "EXECUTE ON FUNCTION app.explain_step",
+            )
         for grant in grants:
             connection.execute(
                 sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role))

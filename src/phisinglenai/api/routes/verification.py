@@ -71,7 +71,7 @@ def verify_start(request: Request, actor: User, body: Start):
 
 @router.post("/verify/answer")
 def verify_answer(request: Request, actor: User, body: Answer):
-    return answer(request.app.state.database, actor, request.state.trace, body)
+    return answer(request.app.state.database, actor, request.state.trace, body, request.app.state.explainer)
 
 
 @router.delete("/verify/sessions/{id}", status_code=204)

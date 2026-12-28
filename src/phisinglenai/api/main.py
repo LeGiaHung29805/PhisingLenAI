@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 
+from phisinglenai.agents.provider import Gateway
 from phisinglenai.assessment.service import select_deployment
 from phisinglenai.evidence.service import EvidenceProvider
 from phisinglenai.inference.registry import Predictor, Registry, is_ready
@@ -35,7 +36,8 @@ class Status(BaseModel):
 
 def create_app(settings: Settings | None = None, *, database: Database | None = None,
                predictor: Predictor | None = None, evidence: EvidenceProvider | None = None,
-               store: PrivateStore | None = None,
+               store: PrivateStore | None = None, explainer: Gateway | None = None,
+               selector: str = "V2",
                model_ready: Callable[[str, str, str, str, str], bool] | None = None) -> FastAPI:
     settings = settings or Settings.load()
     tokens = AccessTokens(settings)
@@ -57,8 +59,10 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     api = FastAPI(title="PhisingLenAI", version="4.1.1", lifespan=lifespan,
                   docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
     api.state.settings = settings
+    api.state.explainer = explainer
     api.state.assessments = AssessmentService(
         database, settings, predictor=predictor, evidence=evidence, store=store,
+        selector=selector, explain_model=explainer.model if explainer else None,
     )
     adapter = api.state.assessments.predictor
     api.state.tokens = tokens

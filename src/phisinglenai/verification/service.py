@@ -3,13 +3,17 @@ from time import perf_counter
 from types import SimpleNamespace
 from uuid import uuid4
 
+import psycopg
 from fastapi import HTTPException
 from psycopg.rows import dict_row
 
+from phisinglenai.agents import advice
+from phisinglenai.agents.provider import Outcome
+from phisinglenai.agents.selection import prioritize
 from phisinglenai.api.errors import Failure
 from phisinglenai.orchestrator import context
 
-from .policy import Fact, GUIDE, WEIGHTS, latest, select_question, shadow
+from .policy import Fact, WEIGHTS, latest, select_question, shadow
 from .transaction import receipt, transaction
 
 
@@ -24,7 +28,8 @@ def _lock(cur, owner, assessment=None, session=None, *, start=False):
     lock = " FOR UPDATE OF a" if start else " FOR SHARE OF a"
     parent = cur.execute("""
         SELECT a.id AS assessment_id,a.owner_id,a.trace_id,a.release_id,a.p1,a.turn_limit,
-               a.route,m.versions->>'questions' AS version,m.kb_hash
+               a.route,a.snapshot_id,a.policy_version,m.versions->>'questions' AS version,m.kb_hash,
+               m.explain_model,m.explain_generation,m.selector
         FROM app.assessment a LEFT JOIN app.assessment_manifest m ON m.assessment_id=a.id
         WHERE a.id=%s AND a.owner_id=%s
     """ + lock, (assessment, owner)).fetchone()
@@ -42,10 +47,10 @@ def _lock(cur, owner, assessment=None, session=None, *, start=False):
 
 def _available(cur, s):
     # Do not follow the current deployment if it has changed since Gate 1.
-    cur.execute("SELECT epoch FROM app.knowledge_control FOR SHARE")
+    s["epoch"] = cur.execute("SELECT epoch FROM app.knowledge_control FOR SHARE").fetchone()["epoch"]
     s["check_sources"] = True
     source = cur.execute("""
-        SELECT l.valid_until,i.expires_at FROM app.knowledge_release r
+        SELECT l.valid_until,i.expires_at,l.published_at FROM app.knowledge_release r
         JOIN app.live_knowledge l ON l.id=r.id
         JOIN app.knowledge_item i ON i.release_id=r.id
         JOIN app.live_item checked ON (checked.release_id,checked.id)=(i.release_id,i.id)
@@ -57,7 +62,8 @@ def _available(cur, s):
     """, (s["release_id"], s["version"], s["kb_hash"])).fetchone()
     if not source:
         return False
-    s["release_expiry"] = min(source.values())
+    s["managed"] = source["published_at"] is not None
+    s["release_expiry"] = min(source["valid_until"], source["expires_at"])
     return True
 
 
@@ -120,6 +126,12 @@ def _advance(cur, s, *, skip=False):
     if skip:
         question, stop = None, "SKIPPED"
     else:
+        try:
+            with cur.connection.transaction():
+                available = prioritize(cur, s, available, facts)
+        except (psycopg.Error, TimeoutError, OSError, ValueError):
+            # Continue with the pinned V2 order when optional hints fail.
+            s["selector"] = "V2"
         question, stop = select_question(available, facts, pending, s["turn_count"], s["turn_limit"])
     if question and question["id"] != pending:
         s["turn_count"] += 1
@@ -143,13 +155,14 @@ def _advance(cur, s, *, skip=False):
     cur.execute("DELETE FROM app.advice WHERE assessment_id=%s", (s["assessment_id"],))
 
 
-def _view(cur, s, unavailable=None):
+def _view(cur, s, unavailable=None, *, remember=False):
     result = dict(session_id=s["id"], session_version=s["revision"], expires_at=s["expires_at"],
                   state=s["state"], next_question=None, pending_question_id=None, turn_id=None,
                   p2_shadow=None, remaining_turns=0)
     if unavailable:
         return dict(result, state="EXPIRED" if s["elapsed"] else "EARLY_STOPPED",
-                    stop_reason=unavailable, advice=GUIDE)
+                    stop_reason=unavailable,
+                    **advice.fallback(unavailable, "REVOKED" if unavailable == "SOURCE_UNAVAILABLE" else "OFF"))
     if "projection" in s:
         structured, facts = s["projection"]
     else:
@@ -173,12 +186,27 @@ def _view(cur, s, unavailable=None):
                       pending_question_id=question["id"], turn_id=s["pending_turn_id"],
                       remaining_turns=s["turn_limit"] - s["turn_count"])
     else:
-        result.update(stop_reason=s["stop_reason"] or "COMPLETED", advice=GUIDE)
+        result.update(stop_reason=s["stop_reason"] or "COMPLETED",
+                      **advice.recommend(cur, s, facts, remember=remember))
     context.check_deadlines(cur, s)
     return result
 
 
-def attach_session(conn, owner, assessment, result):
+def _record(trace, result):
+    if "advice" in result:
+        trace.agent("kb_lookup", result["lookup"])
+        if result["citations"]:
+            trace.agent("citation_checked", "OK")
+        if result.get("fallback_reason") in {"STALE", "SOURCE_UNAVAILABLE"}:
+            trace.agent("citation_checked", "STALE")
+            trace.agent("advice_invalidated", "STALE")
+        if "fallback_reason" in result:
+            trace.agent("fallback", result["fallback_reason"])
+        trace.agent("advice_emitted", result["advice_mode"])
+    return result
+
+
+def attach_session(conn, owner, assessment, result, trace=None):
     """GET and analyze replays read the same state without displaying another turn."""
     with conn.connection.driver_connection.cursor(row_factory=dict_row) as cur:
         s = _lock(cur, owner, assessment)
@@ -194,6 +222,9 @@ def attach_session(conn, owner, assessment, result):
             if exc.status_code not in (404, 422):
                 raise
             result["session"] = _view(cur, s, "SOURCE_UNAVAILABLE")
+        if trace:
+            trace.agent("context_resumed", "OK")
+            _record(trace, result["session"])
 
 
 def _live(cur, s):
@@ -222,10 +253,17 @@ def start(database, actor, trace, body):
                 body.model_dump(mode="json", exclude={"idempotency_key"}), s["id"])
         if new:
             _advance(cur, s)
-        return _view(cur, s)
+            trace.agent("session_opened", s["selector"])
+            if s["pending_question_id"]:
+                trace.agent("question_selected", s["selector"])
+            else:
+                trace.agent("session_closed", "OK")
+        else:
+            trace.agent("context_resumed", "OK")
+        return _record(trace, _view(cur, s))
 
 
-def answer(database, actor, trace, body):
+def answer(database, actor, trace, body, gateway=None):
     with transaction(database, actor) as cur:
         s = _lock(cur, actor.id, session=body.session_id)
         trace.link_root(s["trace_id"])
@@ -233,7 +271,7 @@ def answer(database, actor, trace, body):
         replay = receipt(cur, trace, actor.id, "verify_answer", body.idempotency_key,
                          body.model_dump(mode="json", exclude={"idempotency_key"}), s["id"])
         if replay:
-            return _view(cur, s)
+            return _record(trace, _view(cur, s))
         if s["state"] != "ACTIVE" or body.session_version != s["revision"]:
             raise Failure(409)
         question = next((q for q in _questions(cur, s) if q["id"] == body.question_id), None)
@@ -274,8 +312,21 @@ def answer(database, actor, trace, body):
             INSERT INTO app.context_outbox(event_id,session_id,revision,kind)
             VALUES (%s,%s,%s,'INVALIDATE')
         """, (uuid4(), s["id"], s["revision"]))
+        shown = s["turn_count"]
         _advance(cur, s, skip=body.skip)
-        return _view(cur, s)
+        if s["turn_count"] > shown:
+            trace.agent("question_selected", s["selector"])
+        result = _view(cur, s, remember=True)
+        attempt = advice.reserve(cur, s, gateway)
+    trace.agent("context_saved", "OK")
+    if not body.skip:
+        trace.agent("fact_replaced" if body.replaces_turn_id else "fact_confirmed", "OK")
+    if result["state"] != "ACTIVE":
+        trace.agent("session_closed", "OK")
+    if attempt:
+        trace.agent("llm_reserved", "RESERVED")
+        result = _explain(database, actor, trace, attempt, gateway)
+    return _record(trace, result)
 
 
 def _preview(cur, s, body, token):
@@ -339,9 +390,74 @@ def supplement(database, actor, trace, op, session, *, assessment=None, body=Non
                     if s["state"] != "ACTIVE":
                         raise Failure(409)
                     s["revision"] = result["revision"]
+                    shown = s["turn_count"]
                     _advance(cur, s)
+                    if s["turn_count"] > shown:
+                        trace.agent("question_selected", s["selector"])
+                    if s["state"] != "ACTIVE":
+                        trace.agent("session_closed", "OK")
+        if op in {"CONFIRM", "DELETE"}:
+            trace.agent("context_deleted" if op == "DELETE" else "context_saved", "OK")
         context.audit(cur, s["assessment_id"], op, trace.trace_id, started, before,
                       status=204 if op == "DELETE" and not body else None)
         if op != "DELETE":
             context.check_deadlines(cur, s)
         return result
+
+
+def _review(cur, actor, attempt):
+    s = _lock(cur, actor.id, attempt.assessment, attempt.plan.session)
+    if s["state"] == "EXPIRED":
+        raise Failure(410)
+    reason = "EXPIRED" if s["elapsed"] else None
+    if not reason and not _available(cur, s):
+        reason = "SOURCE_UNAVAILABLE"
+    return s, _view(cur, s, reason)
+
+
+def _explain(database, actor, trace, attempt, gateway):
+    def commit_sent():
+        with transaction(database, actor) as cur:
+            current, _ = _review(cur, actor, attempt)
+            if current.get("plan") != attempt.plan or not attempt.step(cur, "SENT"):
+                return False
+        trace.agent("dispatch_committed", "SENT")
+        return True
+
+    started = perf_counter()
+    try:
+        outcome = gateway.once(attempt.plan.prompt, commit_sent)
+    except (OSError, RuntimeError):
+        outcome = Outcome("ERROR")
+    ms = round((perf_counter() - started) * 1000)
+    if outcome.status == "SUCCESS":
+        # SENT alone is not evidence of delivery. Only a validated reply is an ACK.
+        trace.agent("llm_sent", "ACKNOWLEDGED", ms)
+    with transaction(database, actor) as cur:
+        try:
+            current, result = _review(cur, actor, attempt)
+        except Failure as exc:
+            if exc.status not in (404, 410):
+                raise
+            # Preserve the spent ledger after deletion without recreating content.
+            attempt.step(cur, "ERROR" if outcome.status == "SUCCESS" else outcome.status, outcome)
+            trace.agent("llm_finished", "STALE", ms)
+            result = None
+        else:
+            valid = current.get("plan") == attempt.plan
+            status = "ERROR" if outcome.status == "SUCCESS" and not valid else outcome.status
+            won = attempt.step(cur, status, outcome)
+            if won and valid and status == "SUCCESS":
+                try:
+                    with cur.connection.transaction():
+                        advice.publish(cur, current, attempt.plan, outcome)
+                except (psycopg.Error, ValueError):
+                    # The model responded, but a failed cache write must not
+                    # roll back the spent ledger or expose uncommitted output.
+                    status = "STALE"
+            trace.agent("llm_finished", status if valid and won else "STALE", ms)
+            if valid or result.get("fallback_reason") == "PENDING":
+                result = _view(cur, current)
+    if result is None:
+        raise Failure(410)
+    return result

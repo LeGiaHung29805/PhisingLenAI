@@ -145,14 +145,28 @@ if os.getenv("M5_REPLAY_ROOT"):
                 summary.update(counts_by_type, max_residual=max(residuals),
                                http_max=max(errors), p95_ms=float(np.percentile(timings, 95)), n=len(errors))
             assert case.counts() == (24, 24, 24)
-            # M7 must preserve the actual signed XAI proof and unrounded score in both modes.
+            # M9 uses a synthetic confirmed code only on eligible routes.
+            # The real score, label and XAI must remain byte-for-byte comparable.
+            matched = Counter()
             for original in originals:
                 aid = original["assessment_id"]
                 response = client.post(BASE + "/verify/start", json=dict(
                     assessment_id=aid, idempotency_key=str(uuid4()), deep_check=True))
                 assert response.status_code == 200
                 session = response.json()
-                if original["max_turns"]:
+                if original["route"] == "VERIFY":
+                    path = READ + aid + "/sessions/" + session["session_id"] + "/context"
+                    proposal = client.post(path+"/proposals", json=dict(
+                        revision=0, idempotency_key=str(uuid4()), topic="CHAT", code="URGENT", object_key="A"))
+                    assert proposal.status_code == 201
+                    confirmed = client.post(path+"/confirm", json=dict(
+                        revision=0, request_id=str(uuid4()), proposal_id=proposal.json()["proposal_id"]))
+                    assert confirmed.status_code == 200
+                    session = ok(client.get(READ+aid))["session"]
+                    assert session["lookup"] == "MATCH" and session["advice_mode"] == "TEMPLATE"
+                    assert session["citations"] == ["ITEM:"+bank["id"]+":guard"]
+                    matched[original["mode"]] += 1
+                elif original["max_turns"]:
                     assert session["state"] == "ACTIVE"
                     response = client.post(BASE + "/verify/answer", json=dict(
                         session_id=session["session_id"], session_version=0,
@@ -165,11 +179,16 @@ if os.getenv("M5_REPLAY_ROOT"):
                     assert session["stop_reason"] == "EXPLAIN_ONLY"
                 assert session["p2_shadow"] is None
                 assert ok(client.get(READ+aid)) == dict(original, session=session)
+            assert matched == {"B1": 4, "B3": 3}
             assert case.counts()[:2] == (24, 24)
+            with case.db.owner.connect() as db:
+                assert not db.execute("SELECT 1 FROM app.llm_reservation").fetchone()
             post(admin, REVOKE, revoke(bank, version(admin)), "RevokeReceipt")
             assert client.get(CURRENT).status_code == client.get(BASE+"/ready").status_code == 503
             for original in originals:
                 restored = ok(client.get(READ + original["assessment_id"]))
-                assert restored.pop("session")["stop_reason"] == "SOURCE_UNAVAILABLE"
+                session = restored.pop("session")
+                assert session["stop_reason"] == "SOURCE_UNAVAILABLE"
+                assert session["lookup"] == "REVOKED" and session["citations"] == []
                 assert restored == original
         print("M5_REAL", json.dumps(results, sort_keys=True))

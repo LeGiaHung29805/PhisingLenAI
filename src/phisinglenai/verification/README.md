@@ -17,7 +17,7 @@ Các đường dẫn dưới đây dùng tiền tố `/api/v1/phishing`. [API](.
 
 ## Quy tắc dữ kiện
 
-[Điều phối](service.py) khóa quyền, lượt và phiên theo thứ tự. Mọi thay đổi cùng biên nhận và lệnh vô hiệu hóa được commit trong một giao dịch ngắn. Mỗi câu mới có ID hiển thị riêng. Câu đã đưa ra và mã đã biết được loại khỏi danh sách chọn tiếp. Thứ tự theo `priority` rồi mã CTX. M7 dừng khi đã đủ mã trong bộ câu hỏi, hết lượt, bỏ qua hoặc không còn câu hợp lệ. Câu trả lời YES đơn lẻ không phải điều kiện dừng chung. Chỉ có mẫu hướng dẫn chung tại chỗ.
+[Điều phối](service.py) khóa quyền, lượt và phiên theo thứ tự. Mọi thay đổi cùng biên nhận và lệnh vô hiệu hóa được commit trong một giao dịch ngắn. Mỗi câu mới có ID hiển thị riêng. Câu đã đưa ra và mã đã biết được loại khỏi danh sách chọn tiếp. Thứ tự theo `priority` rồi mã CTX. M7 dừng khi đã đủ mã trong bộ câu hỏi, hết lượt, bỏ qua hoặc không còn câu hợp lệ. Câu trả lời YES đơn lẻ không phải điều kiện dừng chung. Từ [M9](../agents/README.md), khi hoàn thành có thể nhận hướng dẫn có nguồn hoặc mẫu chung kèm lý do.
 
 Dùng bản phát hành, hash và phiên bản câu hỏi đã ghim khi phân tích. Khi nguồn mất hiệu lực, đọc lại vẫn giữ kết quả ban đầu và ẩn ngữ cảnh cũ. Dữ kiện P0 phải có mục tri thức hợp lệ. [Migration 0007](../../../migrations/versions/0007_verification.py) bổ sung `app.context_mapping` theo release, chủ đề, đối tượng, vị trí và mã. Đưa ánh xạ và thuộc tính câu hỏi vào nội dung được rà soát của từng release. Chỉ nạp từ nguồn đã duyệt, không sửa bản đã phát hành. Nhánh này không nạp bộ tri thức mẫu vào dịch vụ.
 
