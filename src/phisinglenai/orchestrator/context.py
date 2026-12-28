@@ -39,6 +39,13 @@ def allowed(cur, state, topic, code):
           AND k.revoked_at IS NULL AND k.expires_at>clock_timestamp()
           AND k.reviewed_at<=clock_timestamp() FOR SHARE OF k,c
         """, (state["release_id"], topic, code)).fetchone(), 422)
+    if state.get("check_sources"):
+        live = require(cur.execute("""
+            SELECT i.valid_until FROM app.context_code c JOIN app.live_item i
+            ON i.release_id=c.release_id AND i.id=c.item_id
+            WHERE c.release_id=%s AND c.topic=%s AND c.code=%s
+        """, (state["release_id"], topic, code)).fetchone(), 422)
+        item["expires_at"] = min(item["expires_at"], live["valid_until"])
     state["item_expiry"] = min(item["expires_at"], state.get("item_expiry", item["expires_at"]))
     return item["slot"]
 

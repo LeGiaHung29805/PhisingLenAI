@@ -27,7 +27,7 @@ Với DB đã ở 0001, sao lưu rồi nâng cấp bình thường. Nếu đã c
 
 ## Cấp quyền và dùng kết nối
 
-Quản trị viên cấp trước một role riêng (ví dụ `phising_runtime`) không sở hữu bảng, không kế thừa role khác, không có quyền quản trị, tạo schema hay đọc `research`. Dùng một role mới, kiểm tra cả quyền trực tiếp và quyền từ PUBLIC. [Script](../../../scripts/grant_runtime.py) cấp thêm quyền tường minh trong một giao dịch và không thu hồi các quyền đã có.
+Quản trị viên cấp trước một role riêng (ví dụ `phising_runtime`) không sở hữu bảng, không kế thừa role khác, không có quyền quản trị, tạo schema hay đọc `research`. Dùng một role mới, kiểm tra cả quyền trực tiếp và quyền từ PUBLIC. [Script](../../../scripts/grant_runtime.py) cấp quyền tường minh trong một giao dịch. Từ 0008, script cũng thu lại quyền thực thi mặc định của PUBLIC trên các hàm quản trị. Cần rà riêng các quyền đã cấp trực tiếp cho từng role.
 
 ```powershell
 uv run --locked python scripts/grant_runtime.py --role phising_runtime
@@ -57,3 +57,5 @@ uv run --locked --group ml pytest tests/integration/test_database.py tests/api/t
 Sau [0006](../../../migrations/versions/0006_snapshot_xai.py), cấp lại quyền runtime và kiểm tra đọc lịch sử. Cột `app.assessment_manifest.xai` cho phép NULL ở lượt cũ. Trigger hiện có khóa toàn bản ghi. Lưu [phép tính M6](../evidence/README.md) cùng bằng chứng, P1 và dấu commit. [Kiểm thử sao lưu](../../../tests/integration/test_assessment_persistence.py) đối chiếu cả lượt có XAI và lượt cũ. Khi cần quay lui, dừng ghi, giữ bản sao mới nhất và khôi phục bản sao đã kiểm tra vào DB riêng. Không bỏ cột trên DB đang phục vụ.
 
 Sau [0007](../../../migrations/versions/0007_verification.py), cấp lại quyền runtime và cấp quyền dọn ngữ cảnh cho một role khác. [Hướng dẫn vận hành](../verification/README.md) mô tả cách chạy sau khởi động và phục hồi. Hàng đợi `context_outbox` tồn tại độc lập với phiên. Xóa vật lý cũng sinh lệnh PURGE qua trigger. Kiểm tra có thể phục hồi và xử lý lại lệnh này trước khi phục vụ.
+
+Sau [0008](../../../migrations/versions/0008_knowledge.py), cấp lại quyền trước khi phục vụ, kể cả khi khôi phục từ bản sao `--no-acl`. Kiểm tra role runtime gọi được `app.manage_knowledge` nhưng không thể gọi trực tiếp `app.publish_package` hoặc ghi nội dung đã phát hành. Đối chiếu lịch sử thu hồi sau thời điểm sao lưu, bản hiện hành, `epoch`, nguồn và hạn theo [M8](../knowledge/README.md). [Bài kiểm tra khôi phục](../../../tests/integration/test_knowledge.py) xác minh cả bản còn hiệu lực lẫn bản có mục đã bị thu hồi.

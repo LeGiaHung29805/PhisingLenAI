@@ -13,10 +13,19 @@ from .errors import Failure, MESSAGES
 BASE = "/api/v1/phishing"
 TRACE_BASE = "/api/v1/admin/monitoring/traces"
 _TRACE_PATH = re.compile(TRACE_BASE + "/[^/]+")
+_SOURCE_PATH = re.compile("/api/v1/admin/sources/[^/]+")
 ROUTES = {
+    ("GET", BASE + "/releases/current"): "current_knowledge",
+    ("GET", "/api/v1/admin/sources"): "read_sources",
+    ("POST", "/api/v1/admin/sources"): "register_source",
+    ("POST", "/api/v1/admin/knowledge/drafts"): "draft_knowledge",
+    ("GET", "/api/v1/admin/knowledge/releases"): "read_knowledge",
+    ("POST", "/api/v1/admin/knowledge/review"): "review_knowledge",
+    ("POST", "/api/v1/admin/knowledge/publish"): "publish_knowledge",
+    ("POST", "/api/v1/admin/knowledge/revoke"): "revoke_knowledge",
     ("GET", "/api/v1/admin/models"): "read_models",
     ("POST", "/api/v1/admin/models/promote"): "promote_model",
-    ("POST", "/api/v1/admin/rollback"): "rollback_model",
+    ("POST", "/api/v1/admin/rollback"): "rollback",
     ("POST", BASE + "/verify/start"): "verify_start",
     ("POST", BASE + "/verify/answer"): "verify_answer",
     ("GET", BASE + "/preferences"): "read_preferences",
@@ -91,6 +100,8 @@ class RequestBoundary:
             operation = "read_assessment"
         elif scope["method"] == "GET" and _TRACE_PATH.fullmatch(scope["path"]):
             operation = "read_trace"
+        elif scope["method"] == "PATCH" and _SOURCE_PATH.fullmatch(scope["path"]):
+            operation = "change_source"
         elif scope["method"] == "DELETE" and _VERIFY_PATH.fullmatch(scope["path"]):
             operation = "verify_delete"
         elif match := _CONTEXT_PATH.fullmatch(scope["path"]):

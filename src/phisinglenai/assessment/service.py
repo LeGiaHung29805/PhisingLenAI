@@ -56,6 +56,8 @@ def select_deployment(conn: Connection, mode: str, *, lock: bool = False) -> Dep
         return None
     # On the last check lock both pointers, the bundle, the release and one
     # eligible item/question. Keep the same readiness conditions as /ready.
+    if lock:
+        conn.execute(text("SELECT epoch FROM app.knowledge_control FOR SHARE"))
     guard = " FOR SHARE" if lock else ""
     row = conn.execute(text(f"""
         SELECT b.id, b.mode, b.artifact_hash, b.feature_schema, b.extractor, b.calibration,
@@ -67,6 +69,7 @@ def select_deployment(conn: Connection, mode: str, *, lock: bool = False) -> Dep
            AND btrim(b.feature_schema) <> '' AND btrim(b.calibration) <> ''
            AND btrim(b.extractor) <> '' AND btrim(b.artifact_uri) <> ''
            AND r.state = 'PUBLISHED' AND r.valid_until > clock_timestamp()
+           AND EXISTS (SELECT 1 FROM app.live_knowledge l WHERE l.id=r.id)
            AND btrim(r.question_version) <> ''
            AND EXISTS (SELECT FROM app.question q
                        WHERE q.release_id = r.id AND btrim(q.prompt) <> '' {guard})

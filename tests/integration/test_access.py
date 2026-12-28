@@ -84,17 +84,27 @@ def test_public_routes_and_config():
     api = create_app(Settings.load({}))
     assert set(api.openapi()["paths"]) == {
         BASE + path for path in (
-            "/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}",
+            "/releases/current", "/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}",
             "/verify/start", "/verify/answer", "/verify/sessions/{id}", "/preferences",
             "/assessments/{assessment}/sessions/{session}/context",
             "/assessments/{assessment}/sessions/{session}/context/proposals",
             "/assessments/{assessment}/sessions/{session}/context/confirm",
         )
     } | {"/api/v1/admin/monitoring/traces/{id}", "/api/v1/admin/models",
-         "/api/v1/admin/models/promote", "/api/v1/admin/rollback"}
+         "/api/v1/admin/models/promote", "/api/v1/admin/rollback"} | {
+        "/api/v1/admin/" + path for path in ("sources", "sources/{id}", "knowledge/releases",
+            "knowledge/drafts", "knowledge/review", "knowledge/publish", "knowledge/revoke")
+    }
     with TestClient(api) as client:
         assert client.get(BASE + "/health").json() == {"status": "ok"}
         error(client.get(BASE + "/ready"), 503)
+        error(client.get(BASE + "/releases/current"), 401)
+        error(client.get("/api/v1/admin/sources"), 401)
+        error(client.post("/api/v1/admin/sources"), 401)
+        error(client.patch(f"/api/v1/admin/sources/{uuid4()}"), 401)
+        error(client.get("/api/v1/admin/knowledge/releases"), 401)
+        for path in ("drafts", "review", "publish", "revoke"):
+            error(client.post("/api/v1/admin/knowledge/" + path), 401)
         error(client.get("/api/v1/admin/models"), 401)
         error(client.post("/api/v1/admin/models/promote"), 401)
         error(client.post("/api/v1/admin/rollback"), 401)

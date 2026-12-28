@@ -11,6 +11,7 @@ from starlette.exceptions import HTTPException
 from phisinglenai.assessment.service import select_deployment
 from phisinglenai.evidence.service import EvidenceProvider
 from phisinglenai.inference.registry import Predictor, Registry, is_ready
+from phisinglenai.knowledge.retrieval import KnowledgeIndex
 from phisinglenai.observability.service import Telemetry
 from phisinglenai.orchestrator.service import AssessmentService
 from phisinglenai.persistence import Database
@@ -19,6 +20,7 @@ from phisinglenai.snapshots.storage import PrivateStore
 from .dependencies import AccessTokens
 from .errors import Failure
 from .middleware import BASE, RequestBoundary, handle_failure
+from .routes.admin import router as admin_router
 from .routes.assessments import router
 from .routes.models import router as model_router
 from .routes.preferences import router as preferences_router
@@ -61,6 +63,7 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     adapter = api.state.assessments.predictor
     api.state.tokens = tokens
     api.state.database = database
+    api.state.knowledge = KnowledgeIndex(database) if database else None
     api.state.telemetry = Telemetry(database.engine if database else None, env=settings.env)
     api.add_middleware(RequestBoundary, telemetry=api.state.telemetry, limit=settings.max_request_bytes)
     for error in (Failure, HTTPException, RequestValidationError):
@@ -69,6 +72,7 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     api.include_router(router)
     api.include_router(trace_router)
     api.include_router(model_router)
+    api.include_router(admin_router)
     api.include_router(verification_router)
     api.include_router(preferences_router)
 

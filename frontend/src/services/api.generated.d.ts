@@ -1541,6 +1541,8 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
+                    /** @description Chọn một bản để kiểm tra trước khi duyệt. Không dùng cùng cursor. */
+                    candidate_id?: string;
                 };
                 header?: never;
                 path?: never;
@@ -2160,6 +2162,7 @@ export interface components {
             hash: string;
             /** @enum {string} */
             decision: "APPROVED" | "REJECTED";
+            /** @description Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do. */
             reason: string;
             idempotency_key: string;
         };
@@ -2169,6 +2172,7 @@ export interface components {
             questions: string;
             current_version: string;
             idempotency_key: string;
+            /** @description Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do. */
             reason: string;
         };
         Change: {
@@ -2176,6 +2180,7 @@ export interface components {
             scope: "MODEL" | "KNOWLEDGE";
             target_version: string;
             current_version: string;
+            /** @description Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do. */
             reason: string;
             idempotency_key: string;
         };
@@ -2384,11 +2389,11 @@ export interface components {
         };
         SourceChange: {
             expected_revision: number;
-            /** @description Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit. */
+            /** @description Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do. */
             reason: string;
             idempotency_key: string;
             /** @enum {string} */
-            state: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+            state: "APPROVED" | "REJECTED" | "REVOKED";
         };
         SourcePage: {
             items: components["schemas"]["Source"][];
@@ -2396,6 +2401,7 @@ export interface components {
         };
         Draft: {
             source_ids: string[];
+            /** @description Chuỗi JSON chứa toàn bộ bản đề xuất. Hash SHA-256 tính trên chính chuỗi UTF-8 này. */
             diff: string;
             hash: string;
             idempotency_key: string;
@@ -2408,12 +2414,17 @@ export interface components {
             state: "DRAFT" | "APPROVED" | "PUBLISHED" | "REVOKED";
             /** Format: date-time */
             valid_until: string;
+            /** @description Tài liệu để đối chiếu hash, chỉ gửi khi có candidate_id. */
+            diff?: string | null;
+            decision?: ("APPROVED" | "REJECTED") | null;
+            published_at?: string | null;
         };
         Revoke: {
             /** @enum {string} */
             scope: "RELEASE" | "ITEM" | "CARD";
             release_id: string;
             target_id: string;
+            /** @description Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do. */
             reason: string;
             current_version: string;
             idempotency_key: string;
@@ -2424,6 +2435,8 @@ export interface components {
         KnowledgeReleasePage: {
             items: components["schemas"]["KnowledgeRelease"][];
             next_cursor: string | null;
+            current_version: string;
+            epoch: number;
         };
         FeedbackEntry: {
             /** Format: uuid */

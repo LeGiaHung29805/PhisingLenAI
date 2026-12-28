@@ -2053,6 +2053,17 @@
             },
             "in": "query",
             "required": false
+          },
+          {
+            "name": "candidate_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Chọn một bản để kiểm tra trước khi duyệt. Không dùng cùng cursor."
           }
         ],
         "x-roles": [
@@ -3714,7 +3725,8 @@
           },
           "reason": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do."
           },
           "idempotency_key": {
             "type": "string",
@@ -3754,7 +3766,8 @@
           },
           "reason": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do."
           }
         },
         "required": [
@@ -3785,7 +3798,8 @@
           },
           "reason": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do."
           },
           "idempotency_key": {
             "type": "string",
@@ -4753,7 +4767,7 @@
           "reason": {
             "type": "string",
             "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
-            "description": "Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit."
+            "description": "Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do."
           },
           "idempotency_key": {
             "type": "string",
@@ -4763,7 +4777,6 @@
           "state": {
             "type": "string",
             "enum": [
-              "PENDING",
               "APPROVED",
               "REJECTED",
               "REVOKED"
@@ -4815,11 +4828,14 @@
               "format": "uuid"
             },
             "minItems": 1,
-            "uniqueItems": true
+            "uniqueItems": true,
+            "maxItems": 64
           },
           "diff": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200000,
+            "description": "Chuỗi JSON chứa toàn bộ bản đề xuất. Hash SHA-256 tính trên chính chuỗi UTF-8 này."
           },
           "hash": {
             "type": "string",
@@ -4866,6 +4882,42 @@
           "valid_until": {
             "type": "string",
             "format": "date-time"
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Tài liệu để đối chiếu hash, chỉ gửi khi có candidate_id."
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "APPROVED",
+                  "REJECTED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -4898,7 +4950,8 @@
           },
           "reason": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Mã lý do đã duyệt theo phạm vi thao tác. Không ghi văn bản tự do."
           },
           "current_version": {
             "type": "string",
@@ -4952,11 +5005,21 @@
                 "type": "null"
               }
             ]
+          },
+          "current_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 0
           }
         },
         "required": [
           "items",
-          "next_cursor"
+          "next_cursor",
+          "current_version",
+          "epoch"
         ],
         "additionalProperties": false
       },

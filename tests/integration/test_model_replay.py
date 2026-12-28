@@ -29,11 +29,19 @@ def register(db, entry, *, active=True):
 
 # CI and fresh checkouts collect zero private cases. Their registry tests use synthetic weights.
 if os.getenv("M5_REPLAY_ROOT"):
-    def test_run_016(case):
+    from tests.integration.test_knowledge import (
+        CURRENT, PUBLISH, REVOKE, admin, package, post, prepared, publish, revoke, version,
+    )
+
+    def test_run_016(case, admin):
         import numpy as np
         from phisinglenai.inference.b1 import counts
         from scripts.pack_m5_016 import WEIGHTS, CALIBRATION
 
+        doc = package(admin.source)
+        doc["questions"] = doc["questions"][:1]
+        bank = prepared(admin, doc)
+        post(admin, PUBLISH, publish(bank, version(admin)))
         root = Path(os.environ["M5_REPLAY_ROOT"])
         refs = json.loads((root / "reference.json").read_bytes())
         assert len(refs) == 12 and digest((root / "calibration.json").read_bytes()) == CALIBRATION
@@ -87,6 +95,8 @@ if os.getenv("M5_REPLAY_ROOT"):
                     timings.append((perf_counter() - start) * 1000)
                     result = ok(response)
                     assert result["mode"] == mode and result["versions"]["bundle"] == f"run016-{mode}"
+                    assert result["versions"]["kb"] == bank["id"]
+                    assert result["versions"]["questions"] == bank["question_version"]
                     evidence, chart, top = result["evidence"], result["xai"], result["attribution"]
                     assert result["status"] == ("OK" if evidence else "DEGRADED")
                     assert chart["method"] == ("B1_REFERENCE" if mode == "B1" else "B3_TREE_SHAP")
@@ -156,4 +166,10 @@ if os.getenv("M5_REPLAY_ROOT"):
                 assert session["p2_shadow"] is None
                 assert ok(client.get(READ+aid)) == dict(original, session=session)
             assert case.counts()[:2] == (24, 24)
+            post(admin, REVOKE, revoke(bank, version(admin)), "RevokeReceipt")
+            assert client.get(CURRENT).status_code == client.get(BASE+"/ready").status_code == 503
+            for original in originals:
+                restored = ok(client.get(READ + original["assessment_id"]))
+                assert restored.pop("session")["stop_reason"] == "SOURCE_UNAVAILABLE"
+                assert restored == original
         print("M5_REAL", json.dumps(results, sort_keys=True))

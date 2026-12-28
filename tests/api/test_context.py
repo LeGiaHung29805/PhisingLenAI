@@ -46,7 +46,7 @@ def scenario(database):
                       'APPROVED','{}') ON CONFLICT DO NOTHING""")
         db.execute("""INSERT INTO app.knowledge_release VALUES (%s,'test',repeat('b',64),'PUBLISHED',
                       %s,%s,now()+interval '1 day')""", (release, owner, reviewer))
-        db.execute("""INSERT INTO app.knowledge_item VALUES (%s,'sample','local',repeat('c',64),now(),
+        db.execute("""INSERT INTO app.knowledge_item VALUES (%s,'sample','https://synthetic.example/item',repeat('c',64),now(),
                       now()+interval '1 day','fixture',NULL)""", (release,))
         db.execute("""INSERT INTO app.context_code VALUES (%s,'BANK','PENDING',0,'sample'),
                       (%s,'BANK','DEBITED',0,'sample'),(%s,'BANK','RECEIVED',1,'sample')""", (release,)*3)

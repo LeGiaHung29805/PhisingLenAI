@@ -46,6 +46,10 @@ def access_db():
                     command.upgrade(config, "head")
                 with owner.connect() as conn:
                     grant_runtime(conn, role)
+                    # Existing M3–M7 fixtures refer to this isolated synthetic source.
+                    conn.execute("""INSERT INTO app.source VALUES
+                        (gen_random_uuid(),'https://synthetic.example/item','fixture',repeat('c',64),now(),
+                         now()+interval '2 days','APPROVED',0)""")
                 yield AccessDB(owner, runtime, dsn)
             finally:
                 runtime.close()
