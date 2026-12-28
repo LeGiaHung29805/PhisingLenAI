@@ -1,6 +1,6 @@
 # Hợp đồng HTTP cho giao diện và backend
 
-[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Toàn bộ thao tác khác trong bảng dưới đều chờ triển khai hoặc gắn vào ứng dụng. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. M5 [đã kiểm chứng nạp mô hình thật](../../../../src/phisinglenai/inference/README.md) trên môi trường replay. M4 nối [React](../../../../frontend/src/features/assessment/README.md) và mở đọc một trace theo quyền. M7 mở [phiên xác minh, P0 và tùy chọn](../../../../src/phisinglenai/verification/README.md).
+[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Các bảng dưới mô tả cả thao tác dự kiến. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. M5 [đã kiểm chứng nạp mô hình thật](../../../../src/phisinglenai/inference/README.md) trên môi trường replay. M4 nối [React](../../../../frontend/src/features/assessment/README.md) và mở đọc một trace theo quyền. M7 mở [phiên xác minh, P0 và tùy chọn](../../../../src/phisinglenai/verification/README.md). M8 mở [chín thao tác về nguồn và tri thức](../../../../src/phisinglenai/api/routes/admin.py) và bổ sung quay lui tri thức.
 
 ## Quy ước
 
@@ -58,7 +58,7 @@ M7 dùng Error chuẩn và trace của middleware M2 trên app chính. App con P
 
 M4 mở `GET /api/v1/admin/monitoring/traces/{id}` cho SUPPORT hoặc AUDITOR. `Trace.trace_id` là mã cần tra. `X-Trace-Id` là mã thao tác đọc, được ghi vào audit. `X-Audit-Result` ghi kết quả TRACE_READ đã commit, gồm OK hoặc MISSING. Chỉ trả các bước của cùng một lần xử lý, thời gian `duration_ms` tính từ khi nhận yêu cầu. Khi chưa có dữ liệu hoặc thiếu mốc, `stages` rỗng và UI báo thiếu dữ liệu. Khi lỗi kiểm tra hoặc ghi nhật ký, trả 503. Xem [route và cách tra](../../../../src/phisinglenai/api/README.md).
 
-M5 mở [xem, đổi và quay lui gói model](../../../../src/phisinglenai/api/README.md) với hash và revision. Đổi tri thức chờ M8. Giữ POST `/knowledge/review`, `/knowledge/publish`, `/models/promote` và `/rollback`. Phiên bản hoặc hash cũ trả 409. Sai vai trò trả 403. Hai đường dẫn `/api/v1/context/cards` và `/api/v1/context/decision` dùng cho thẻ tri thức tổng hợp. Người duyệt có quyền duyệt hoặc từ chối. Chỉ RELEASER được phát hành hoặc thu hồi.
+M5 mở [xem, đổi và quay lui gói model](../../../../src/phisinglenai/api/README.md) với hash và revision. M8 dùng [quy trình soạn và phát hành](../../../../src/phisinglenai/knowledge/README.md). Với `GET /knowledge/releases`, truyền `candidate_id` thay cho `cursor` để đọc đúng `diff` đã nộp. Tính SHA-256 trên byte UTF-8 trước khi gửi `POST /knowledge/review`. Dùng `current_version` từ danh sách khi phát hành, thu hồi hoặc quay lui với `scope=KNOWLEDGE`. `epoch` tăng khi đổi bản hoặc thu hồi. Phiên bản hoặc hash cũ trả 409. Sai vai trò trả 403. Hai đường dẫn dự kiến `/api/v1/context/cards` và `/api/v1/context/decision` dùng cho thẻ tri thức tổng hợp. Người duyệt có quyền duyệt hoặc từ chối. Chỉ RELEASER được phát hành hoặc thu hồi.
 
 | Thao tác dưới `/api/v1/admin` | Dữ liệu và quyền |
 |---|---|
@@ -66,6 +66,8 @@ M5 mở [xem, đổi và quay lui gói model](../../../../src/phisinglenai/api/R
 | GET `/users`, PATCH `/users/{id}/state`, PUT `/users/{id}/roles` | RELEASER. Tra mã đã che. Mọi thay đổi kiểm expected_revision và ghi audit |
 | GET/POST `/sources`, PATCH `/sources/{id}` | KB_EDITOR đăng ký nguồn có quyền dùng, hash và hạn. RELEASER đổi trạng thái sau kiểm phiên bản |
 | POST `/knowledge/drafts`, GET `/knowledge/releases` | KB_EDITOR soạn nháp từ nguồn đã duyệt. Tách tác giả và người duyệt |
+| POST `/knowledge/review` | KB_REVIEWER duyệt hoặc từ chối đúng bản có hash được kiểm tra, kèm lý do |
+| POST `/knowledge/publish`, POST `/rollback` | RELEASER đổi đồng thời bộ tri thức và câu hỏi. Quay lui chỉ đến bản đã phát hành, còn hiệu lực |
 | POST `/knowledge/revoke` | RELEASER thu hồi bản, mục hoặc thẻ, tăng epoch và vô hiệu cache |
 | GET `/feedback`, POST `/feedback/{id}/review` | SUPPORT hoặc KB_REVIEWER. Lọc theo loại, đối tượng, trạng thái, thời gian. Quyết định có lý do và không tự gán nhãn |
 | GET `/models` và `/ml/runs` | ML_ENGINEER hoặc AUDITOR. Trả phiên bản, schema, số liệu và thẻ dữ liệu, không trả thông tin truy cập kho |

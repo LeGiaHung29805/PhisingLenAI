@@ -8,6 +8,8 @@ from sqlalchemy import text
 
 from phisinglenai.inference.bundle import Identity, digest, encode
 from phisinglenai.inference.registry import Registry, probability
+from phisinglenai.knowledge.contracts import Rollback
+from phisinglenai.knowledge.service import change
 
 from ..dependencies import Principal, check_active, require_role
 from ..errors import Failure
@@ -106,5 +108,7 @@ def promote(body: Change, request: Request, actor: Principal = Depends(releaser)
 
 
 @router.post("/rollback")
-def rollback(body: Change, request: Request, actor: Principal = Depends(releaser)):
+def rollback(body: Change | Rollback, request: Request, actor: Principal = Depends(releaser)):
+    if isinstance(body, Rollback):
+        return change(request.app.state.database, actor, request.state.trace, "KB_ROLLBACK", body)
     return switch(request, actor, body, "MODEL_ROLLBACK")

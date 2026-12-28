@@ -42,9 +42,13 @@ def _lock(cur, owner, assessment=None, session=None, *, start=False):
 
 def _available(cur, s):
     # Do not follow the current deployment if it has changed since Gate 1.
+    cur.execute("SELECT epoch FROM app.knowledge_control FOR SHARE")
+    s["check_sources"] = True
     source = cur.execute("""
-        SELECT r.valid_until,i.expires_at FROM app.knowledge_release r
+        SELECT l.valid_until,i.expires_at FROM app.knowledge_release r
+        JOIN app.live_knowledge l ON l.id=r.id
         JOIN app.knowledge_item i ON i.release_id=r.id
+        JOIN app.live_item checked ON (checked.release_id,checked.id)=(i.release_id,i.id)
         WHERE r.id=%s AND r.question_version=%s AND r.content_hash=%s
           AND r.state='PUBLISHED' AND r.valid_until>clock_timestamp()
           AND i.reviewed_at<=clock_timestamp() AND i.revoked_at IS NULL

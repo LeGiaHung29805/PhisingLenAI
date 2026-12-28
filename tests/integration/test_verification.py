@@ -450,7 +450,7 @@ def test_live_code_source_and_question_pin_are_rechecked(flow, case):
     confirm(client, path, propose(client, path, 0, "URGENT"))
     with case.db.owner.connect() as db:
         db.execute("""INSERT INTO app.knowledge_item VALUES
-                   (%s,'valid','local',repeat('f',64),now(),now()+interval '1 day','guide',NULL)""",
+                   (%s,'valid','https://synthetic.example/item',repeat('c',64),now(),now()+interval '1 day','guide',NULL)""",
                    (case.release,))
         db.execute("UPDATE app.knowledge_item SET revoked_at=now() WHERE release_id=%s AND id='example'",
                    (case.release,))

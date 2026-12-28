@@ -75,6 +75,7 @@ Các file HTML trong repository cần được mở bằng trình duyệt trên 
 | Giao diện React | [M4](frontend/src/features/assessment/README.md) đăng nhập OIDC, gửi một URL hoặc danh sách, xem lại bằng mã và đối chiếu bằng chứng trên API |
 | Giải thích dự đoán | [M6](reports/m6-xai.md) hiển thị đóng góp có dấu của B1/B3, đối chiếu E-ID với bản chụp và đọc lại cùng P1 |
 | Xác minh theo phiên | [M7](reports/m7-verification.md) nối hỏi đáp và dữ kiện P0 với PostgreSQL, có sửa, rút, xóa và khôi phục lệnh dọn. Giao diện phiên đầy đủ thuộc M10 |
+| Quản lý tri thức | [M8](reports/m8-knowledge.md) kiểm nguồn, tách người soạn và người duyệt, phát hành đồng thời hướng dẫn và câu hỏi. Có thu hồi, quay lui và tra cứu theo phiên |
 | Phần xử lý FastAPI | Có [API assessment, probe, tra cứu trace và quản trị phiên bản](src/phisinglenai/api/README.md). [M5](src/phisinglenai/inference/README.md) đã kiểm chứng trọng số thật trên DB tạm. Mặc định chưa bật model |
 | Huấn luyện và đánh giá mô hình | Có cấu trúc thư mục và kế hoạch nghiên cứu; chưa có kết quả huấn luyện trong repository |
 | Lưu trữ, đăng nhập và kiểm tra quyền | Có [migration và pool PostgreSQL](src/phisinglenai/persistence/README.md), xác thực access token và kiểm quyền trên server. Cần cấu hình nhà cung cấp OIDC thật trước khi sử dụng |

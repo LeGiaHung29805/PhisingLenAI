@@ -58,7 +58,9 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 Độc lập: author khác reviewer; hash/publish CAS; revoke chặn cache và kết quả cũ.
 
-- [ ] T023 [US3] KB draft/review/publish/rollback transaction và item expiry/revocation tại `src/phisinglenai/knowledge/service.py`; deployment pin KB+Q nguyên tử.
+[Bằng chứng M8](../../../reports/m8-knowledge.md) · [API quản lý tri thức](../../../src/phisinglenai/knowledge/README.md). T024 đã có quản lý nguồn, phân quyền, lý do, audit, kiểm phiên bản model và đọc trace riêng tư. API quản trị tài khoản và duyệt phản hồi còn mở cho M10–M11.
+
+- [x] T023 [US3] Soạn, duyệt, phát hành và quay lui tại `src/phisinglenai/knowledge/service.py`. Ghim KB và bộ câu hỏi trong cùng giao dịch, kiểm hạn và thu hồi từng mục.
 - [ ] T024 [US3] Validate source/role/state/feedback review/reason và promote model CAS trong `src/phisinglenai/api/routes/admin.py`; emit audit kể cả đọc trace riêng tư.
 - [ ] T025 [P] [US3] Dashboard aggregates/traces/errors-before-P1/reserved-vs-sent/null-cost/as_of tại `src/phisinglenai/observability/queries.py`.
 - [ ] T026 [US3] Admin overview/users/sources/KB/feedback/models/ops UI với quyền và confirmation có diff/reason tại `frontend/src/features/admin/AdminPage.tsx`; không sửa P1 từ dashboard.

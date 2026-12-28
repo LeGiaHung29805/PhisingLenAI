@@ -61,6 +61,19 @@ def grant_runtime(connection: psycopg.Connection, role: str) -> None:
                 "contribute_context,concise,revision) ON app.preference",
                 "SELECT (assessment_id), DELETE ON app.advice",
             )
+        if connection.execute("SELECT to_regclass('app.knowledge_control')").fetchone()[0]:
+            # A --no-acl logical restore recreates function defaults. Reapply
+            # the private boundary before admitting the API or cleanup roles.
+            connection.execute("""
+                REVOKE ALL ON FUNCTION app.check_package, app.publish_package,
+                    app.manage_knowledge, app.switch_model, app.change_principal FROM PUBLIC
+            """)
+            grants += (
+                "SELECT ON app.source,app.knowledge_document,app.knowledge_control,"
+                "app.knowledge_pointer,app.live_item,app.live_knowledge,app.context_card",
+                "UPDATE (singleton) ON app.knowledge_control",
+                "EXECUTE ON FUNCTION app.manage_knowledge",
+            )
         for grant in grants:
             connection.execute(
                 sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role))

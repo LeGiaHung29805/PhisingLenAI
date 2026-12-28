@@ -116,7 +116,7 @@ def case(access_db, identity, tmp_path):
                    (%s,'Q1',repeat('b',64),'PUBLISHED',%s,%s,now()+interval '1 day')""",
                    (release, owner, other))
         db.execute("""INSERT INTO app.knowledge_item VALUES
-                   (%s,'example','local',repeat('c',64),now(),now()+interval '1 day','guide',NULL)""",
+                   (%s,'example','https://synthetic.example/item',repeat('c',64),now(),now()+interval '1 day','guide',NULL)""",
                    (release,))
         db.execute("INSERT INTO app.question VALUES (%s,'q','CTX_R01','prompt','why',0.5)", (release,))
         db.execute("""INSERT INTO app.deployment(scope,release_id) VALUES ('KNOWLEDGE',%s)

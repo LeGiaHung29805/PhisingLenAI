@@ -1,10 +1,10 @@
-# HTTP API · M7
+# HTTP API · M8
 
 [Hợp đồng M0](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [PostgreSQL M1](../persistence/README.md) · [Giám sát M2](../observability/README.md) · [Cấu hình](../../../docs/CONFIGURATION.md)
 
 ## Khởi động và kiểm tra
 
-Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0007](../../../migrations/versions/0007_verification.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
+Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0008](../../../migrations/versions/0008_knowledge.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
 
 ```powershell
 uv run --locked --group ml --env-file .env uvicorn phisinglenai.api.main:app --no-access-log
@@ -36,8 +36,12 @@ Cùng tiền tố và quyền USER, M7 mở [start, answer và xóa phiên](rout
 [Ba route M5](routes/models.py) dưới `/api/v1/admin` dùng cùng OIDC, kiểm quyền đang có trong DB, quota và trace. Không cung cấp đường dẫn lưu trữ hoặc dữ liệu nghiên cứu thô.
 
 - `GET /models` cho ML_ENGINEER và AUDITOR, phân trang bằng `cursor` và `limit` từ 1 đến 100. Xem mode, trạng thái, ID, SHA-256, revision đang dùng hoặc null, schema, mã thẻ dữ liệu và các chỉ số được phép. `/ml/runs` chưa mở.
-- `POST /models/promote` và `POST /rollback` chỉ cho RELEASER. Body theo Change, `scope` là `MODEL`. `target_version` có dạng `<id>@<hash-manifest>`. `current_version` là `<id>@<hash-manifest>@<revision>` của cùng tuyến hoặc `NONE@0` khi khởi tạo. Dùng thông tin đã được ML_ENGINEER hoặc AUDITOR đối chiếu. `reason` là REVIEWED, QUALITY, RECOVERY hoặc INCIDENT. Gửi `idempotency_key` riêng cho mỗi thay đổi. Không gửi nội dung tự do. Đổi tri thức chờ M8.
+- `POST /models/promote` và `POST /rollback` chỉ cho RELEASER. Body theo Change, `scope` là `MODEL`. `target_version` có dạng `<id>@<hash-manifest>`. `current_version` là `<id>@<hash-manifest>@<revision>` của cùng tuyến hoặc `NONE@0` khi khởi tạo. Dùng thông tin đã được ML_ENGINEER hoặc AUDITOR đối chiếu. `reason` là REVIEWED, QUALITY, RECOVERY hoặc INCIDENT. Gửi `idempotency_key` riêng cho mỗi thay đổi. Không gửi nội dung tự do.
 - Chỉ nhận gói APPROVED nạp được trong môi trường hiện thời. Quay lui đòi gói từng là phiên bản trước trên cùng tuyến và còn hợp lệ. Sai hash, revision, gói bị thu hồi hoặc khóa dùng cho nội dung khác trả 409. Đổi con trỏ, tăng revision, lưu biên nhận và audit trong cùng giao dịch. Gửi lại thành công không đổi con trỏ lần hai. [Kiểm thử](../../../tests/integration/test_model_deployment.py).
+
+## Quản lý tri thức và câu hỏi
+
+[M8](routes/admin.py) mở đăng ký, duyệt và thu hồi nguồn, tạo nháp, duyệt, phát hành và thu hồi tri thức dưới `/api/v1/admin`. Đọc [phân quyền và ví dụ tạo gói](../knowledge/README.md). Dùng `POST /api/v1/admin/rollback` với `scope=KNOWLEDGE` để chuyển về cặp tri thức và câu hỏi còn hiệu lực. Với USER, `GET /api/v1/phishing/releases/current` trả thông tin bản M8 đang phục vụ hoặc 503 nếu chưa có bản hợp lệ. Phiên cũ vẫn kiểm tra bản đã ghim.
 
 ## Đọc một trace
 
