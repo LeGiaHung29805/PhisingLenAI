@@ -84,7 +84,7 @@ def test_public_routes_and_config():
     api = create_app(Settings.load({}))
     assert set(api.openapi()["paths"]) == {
         BASE + path for path in ("/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}")
-    }
+    } | {"/api/v1/admin/monitoring/traces/{id}"}
     with TestClient(api) as client:
         assert client.get(BASE + "/health").json() == {"status": "ok"}
         error(client.get(BASE + "/ready"), 503)
@@ -92,6 +92,7 @@ def test_public_routes_and_config():
         error(client.post(BASE + "/analyze/batch"), 401)
         error(client.get(BASE + f"/assessments/{uuid4()}"), 401)
         error(client.get(BASE + "/assessments"), 404)
+        error(client.get(f"/api/v1/admin/monitoring/traces/{uuid4()}"), 401)
         error(client.post(BASE + "/health"), 405)
     assert "secret-marker" not in repr(Settings(database_url="secret-marker"))
     for values in ({"APP_ENV": "invalid"}, {"MAX_REQUEST_BYTES": "4194305"},

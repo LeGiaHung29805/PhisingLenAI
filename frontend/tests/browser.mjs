@@ -1,0 +1,432 @@
+import { strict as assert } from 'node:assert'
+import { writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
+import { chromium, firefox } from 'playwright'
+
+const [, , origin, output] = process.argv
+const base = '/api/v1/phishing'
+const analyze = base + '/analyze'
+const support = '/api/v1/admin/monitoring/traces/'
+const url = 'https://parcel.example/path?token=secret-marker'
+const html = '<form><input type="password"><p>secret-marker</p></form>'
+const records = []
+const failures = []
+const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
+const button = (page, name) => page.getByRole('button', { name, exact: true })
+const heading = (page, name) => page.getByRole('heading', { name, exact: true }).waitFor()
+const address = page => page.locator('#address')
+const body = page => page.locator('body').innerText()
+const at = path => r => new URL(r.url()).pathname === path
+const screens = []
+
+async function actor(browser, who, width = 1440) {
+  const context = await browser.newContext({
+    ignoreHTTPSErrors: true, viewport: { width, height: 900 }, reducedMotion: 'reduce',
+  })
+  await context.addCookies([{ name: 'fixture', value: who, url: origin + '/oidc/authorize', secure: true, httpOnly: true }])
+  const page = await context.newPage()
+  page.setDefaultTimeout(8000)
+  page.on('pageerror', error => failures.push(error.name))
+  page.on('console', msg => {
+    if (/secret-marker|parcel\.example|Bearer |code_verifier/.test(msg.text())) failures.push('unmasked log')
+  })
+  await page.route('**/*', route => {
+    if (new URL(route.request().url()).origin === origin) return route.continue()
+    failures.push('unexpected network')
+    return route.abort()
+  })
+  return page
+}
+
+async function login(page, path = '') {
+  await page.goto(origin + '/' + path)
+  await button(page, 'Đăng nhập để tiếp tục').click()
+  await button(page, 'Đăng xuất').waitFor()
+  assert.equal(new URL(page.url()).search, '')
+}
+
+async function checkStorage(page) {
+  const clean = await page.evaluate(() => [localStorage, sessionStorage].every(store => store.length === 0))
+  assert(clean, 'No user data, token or residual PKCE state expected')
+}
+
+async function capture(page, name, audit = true) {
+  await page.evaluate(() => document.fonts.ready)
+  const size = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth])
+  assert(size[0] <= size[1] + 1, `${name} overflow ${size}`)
+  assert(!/secret-marker|parcel\.example|Bearer /.test(await body(page)), 'private data in screenshot')
+  await checkStorage(page)
+  await page.screenshot({ path: join(output, name + '.png'), fullPage: true, animations: 'disabled' })
+  if (audit) {
+    await page.addScriptTag({ path: axePath })
+    const violations = await page.evaluate(async () => {
+      const report = await window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+      })
+      return report.violations.map(v => [v.id, v.nodes.map(n => n.target)])
+    })
+    if (violations.length) failures.push([name, violations])
+  }
+  screens.push({ name, width: size[1], axe: audit })
+}
+
+async function control(page, scenario) {
+  const r = await page.request.post(origin + '/_lab/' + scenario)
+  assert.equal(r.status(), 204)
+}
+
+async function record(page, action, response, status) {
+  assert.equal(response.status(), status, action)
+  const headers = response.headers()
+  const trace = headers['x-trace-id']
+  assert.match(trace, /^[\da-f-]{36}$/)
+  assert.equal(headers['cache-control'], 'no-store')
+  assert(!records.some(item => item.trace === trace))
+  const json = await response.json()
+  assert(!/secret-marker|parcel\.example|Bearer |data_redacted/.test(JSON.stringify(json)), action + ' leaked data')
+  if (status >= 400) assert.equal(json.trace_id, trace)
+  const counts = await (await page.request.get(origin + '/_lab/counts')).json()
+  const details = json.assessment_id ? {
+    assessment: json.assessment_id, root: json.trace_id, p1: json.p1, mode: json.mode, coverage: json.coverage,
+    evidence: json.evidence.map(e => e.id), snapshot: json.evidence[0]?.snapshot_id,
+  } : json.stages ? { target: json.trace_id, audit: headers['x-audit-result'], stages: json.stages.map(s => [s.stage, s.status]) }
+    : json.results ? { items: json.results.map(r => r.result?.assessment_id ?? r.error?.code) } : { code: json.code }
+  records.push({ action, status, trace, worker: headers['x-test-worker'], ...details, counts })
+  return json
+}
+
+async function act(page, action, path, status, trigger) {
+  const [response] = await Promise.all([page.waitForResponse(at(path)), trigger()])
+  return record(page, action, response, status)
+}
+
+async function single(page, withHtml = false) {
+  await address(page).fill(url)
+  if (withHtml) {
+    await page.getByText('HTML', { exact: true }).click()
+    await page.locator('#extra').fill(html)
+  }
+}
+
+async function lostResponse(page) {
+  await page.goto(origin)
+  await button(page, 'Đăng nhập để tiếp tục').waitFor()
+  await capture(page, '01-login')
+  await page.keyboard.press('Tab')
+  assert(await page.locator('.skip').evaluate(node => node === document.activeElement))
+  await page.keyboard.press('Enter')
+  await button(page, 'Hướng dẫn').click()
+  await page.getByRole('dialog').waitFor()
+  await page.keyboard.press('Escape')
+  await button(page, 'Đăng nhập để tiếp tục').click()
+  await address(page).waitFor()
+  await capture(page, '02-empty')
+  assert(await button(page, 'Kiểm tra').isDisabled())
+  await address(page).fill('https://user@invalid.example')
+  await page.keyboard.press('Enter')
+  await page.locator('#field-error').waitFor()
+  assert(await address(page).evaluate(node => node === document.activeElement))
+  await address(page).fill(url)
+  await page.keyboard.press('Tab')
+  assert(!(await address(page).inputValue()).includes('secret-marker'))
+  await page.getByRole('radio', { name: 'Chỉ URL' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('Tab')
+  assert(await page.locator('#extra').evaluate(node => node === document.activeElement))
+  await page.keyboard.insertText(html)
+  await page.keyboard.press('Tab')
+  assert(await button(page, 'Kiểm tra').evaluate(node => node === document.activeElement))
+
+  let release, started
+  const hold = new Promise(resolve => { release = resolve })
+  const sent = new Promise(resolve => { started = resolve })
+  let first, count = 0, original
+  await page.route('**' + analyze, async route => {
+    count++
+    started()
+    await hold
+    original = route.request().postData()
+    const response = await route.fetch()
+    first = await record(page, 'A_LOST', response, 200)
+    await route.abort('failed')
+  })
+  await page.keyboard.press('Enter')
+  await sent
+  const submit = page.locator('button[type=submit]')
+  assert(await submit.isDisabled())
+  await submit.evaluate(node => { node.click(); node.form.requestSubmit() })
+  await heading(page, 'Đang kiểm tra…')
+  release()
+  await button(page, 'Thử lại').waitFor()
+  assert.equal(count, 1)
+  await page.unroute('**' + analyze)
+  let replay
+  await page.route('**' + analyze, async route => {
+    assert(route.request().postData() === original, 'retry body or key changed')
+    const received = await route.fetch()
+    replay = await record(page, 'A_RETRY', received, 200)
+    const changed = await route.fetch({ postData: { ...JSON.parse(original), url: url + '2' } })
+    await record(page, 'A_CONFLICT', changed, 409)
+    await route.fulfill({ response: received })
+  }, { times: 1 })
+  await Promise.all([page.waitForResponse(at(analyze)), button(page, 'Thử lại').click()])
+  assert.deepEqual(replay, first)
+  assert.equal(replay.mode, 'B3')
+  assert.deepEqual(replay.evidence.map(e => e.id), ['E01', 'E02'])
+  assert.deepEqual(replay.evidence.map(e => e.source), ['URL', 'HTML'])
+  assert.equal(replay.labels[2].state, 'ABSTAIN')
+  assert.equal(replay.labels[2].score, null)
+  assert.equal(new Set(replay.evidence.map(e => e.snapshot_id)).size, 1)
+  await heading(page, 'Rủi ro trung bình')
+  await capture(page, '03-result')
+  await page.getByText('Thu thập thông tin', { exact: false }).first().click()
+  await button(page, 'E01').click()
+  assert(await page.locator('details[open]').filter({ hasText: 'Mã bản chụp' }).count() > 0)
+  await page.getByText('Thông tin kỹ thuật').click()
+  const text = await body(page)
+  for (const id of [first.trace_id, records.find(r => r.action === 'A_RETRY').trace, first.assessment_id, first.evidence[0].snapshot_id]) {
+    assert(text.includes(id))
+  }
+  assert(text.includes('Chưa đủ căn cứ'))
+  await capture(page, '04-evidence')
+  const read = await act(page, 'A_RELOAD', base + '/assessments/' + first.assessment_id, 200, () => page.reload())
+  assert.deepEqual(read, first)
+  await heading(page, 'Rủi ro trung bình')
+  return first
+}
+
+async function main() {
+  const browser = await chromium.launch()
+  try {
+    const a = await actor(browser, 'a')
+    const first = await lostResponse(a)
+    await allScenarios(a, browser, first)
+    assert.deepEqual(failures, [])
+  } finally {
+    await browser.close()
+  }
+}
+
+await main()
+await writeFile(join(output, 'browser.json'), JSON.stringify({ records, screens }, null, 2))
+
+async function isolate(page, first) {
+  await login(page)
+  await capture(page, '05-mobile')
+  await button(page, 'Xem lại').click()
+  await address(page).fill(first.assessment_id)
+  const failed = await act(page, 'B_DENIED', base + '/assessments/' + first.assessment_id, 404,
+    () => button(page, 'Xem kết quả').click())
+  await page.getByText(failed.trace_id).waitFor()
+  assert(!(await body(page)).includes(first.trace_id))
+  assert(!await page.locator('.gauge').count())
+  await capture(page, '06-denied')
+  await button(page, 'Một URL').click()
+  await single(page)
+  const own = await act(page, 'B_OWN', analyze, 200, () => button(page, 'Kiểm tra').click())
+  await heading(page, 'Rủi ro trung bình')
+  assert.notEqual(own.assessment_id, first.assessment_id)
+  assert.equal(own.coverage.reason, 'URL_ONLY')
+  assert((await body(page)).includes('chưa đọc nội dung trang'))
+  await capture(page, '07-mobile-result')
+  return own
+}
+
+async function unavailable(page) {
+  await control(page, 'url')
+  await button(page, 'Kiểm tra mới').click()
+  await single(page, true)
+  const partial = await act(page, 'A_FALLBACK', analyze, 200, () => button(page, 'Kiểm tra').click())
+  assert.equal(partial.mode, 'B1')
+  assert.equal(partial.status, 'DEGRADED')
+  assert.equal(partial.coverage.reason, 'B3_UNAVAILABLE')
+  await page.getByText('Phân tích hạn chế.').waitFor()
+  assert((await body(page)).includes('Điểm chỉ dựa trên URL'))
+  await capture(page, '08-fallback')
+  await control(page, 'off')
+  await button(page, 'Kiểm tra mới').click()
+  await single(page, true)
+  const error = await act(page, 'A_UNAVAILABLE', analyze, 503, () => button(page, 'Kiểm tra').click())
+  await page.getByText('Phân tích chưa sẵn sàng', { exact: true }).waitFor()
+  await page.getByText(error.trace_id).waitFor()
+  assert(!await page.locator('.gauge').count())
+  // Never capture a form that contains the raw HTML or a sensitive URL.
+  await page.locator('.placeholder').screenshot({ path: join(output, '09-unavailable.png') })
+  await checkStorage(page)
+  return error.trace_id
+}
+
+async function lookup(page, trace, status, label) {
+  await address(page).fill(trace)
+  const data = await act(page, label, support + trace, status, () => button(page, 'Tra cứu').click())
+  if (status === 200) await heading(page, 'Chi tiết truy vết')
+  else await page.getByText(data.trace_id, { exact: true }).waitFor()
+  return data
+}
+
+async function diagnostics(a, b, staff, failure) {
+  await login(staff, '#/support')
+  const detail = await lookup(staff, failure, 200, 'SUPPORT_READ')
+  assert(detail.stages.some(s => s.stage === 'bundle_selected' && s.status === 'ERROR'))
+  assert((await body(staff)).includes(records.at(-1).trace))
+  assert((await body(staff)).includes('TRACE_READ · OK'))
+  await capture(staff, '10-trace')
+  await b.goto(origin + '/#/support')
+  await heading(b, 'Tra cứu mã truy vết')
+  await lookup(b, failure, 403, 'B_FORBIDDEN')
+  assert(!(await body(b)).includes('bundle_selected'))
+  await control(a, 'collector-off')
+  const missing = await act(a, 'A_NO_COLLECTOR', analyze, 503, () => button(a, 'Thử lại').click())
+  await a.getByText(missing.trace_id).waitFor()
+  await control(a, 'collector-on')
+  await button(staff, 'Tra mã khác').click()
+  const data = await lookup(staff, missing.trace_id, 200, 'SUPPORT_MISSING')
+  assert.deepEqual(data.stages, [])
+  assert((await body(staff)).includes('Thiếu dữ liệu truy vết'))
+  assert((await body(staff)).includes('TRACE_READ · MISSING'))
+  await capture(staff, '11-missing')
+  await control(a, 'full')
+}
+
+async function allScenarios(a, browser, first) {
+  const second = await firefox.launch()
+  try {
+    const b = await actor(second, 'b', 360)
+    const own = await isolate(b, first)
+    const failure = await unavailable(a)
+    const staff = await actor(browser, 'support', 1024)
+    await diagnostics(a, b, staff, failure)
+    await extraCases(a, first, own)
+    await errorsAndExpiry(a, own)
+  } finally {
+    await second.close()
+  }
+}
+
+async function extraCases(a, first, own) {
+  await act(a, 'A_RECOVER', analyze, 200, () => button(a, 'Thử lại').click())
+  await a.getByText('Sẵn sàng phân tích', { exact: true }).waitFor()
+  await heading(a, 'Rủi ro trung bình')
+  await button(a, 'Kiểm tra mới').click()
+  await a.setViewportSize({ width: 390, height: 844 })
+  await address(a).fill(url)
+  await a.getByText('Mã bản chụp', { exact: true }).click()
+  await a.locator('#extra').fill(first.evidence[0].snapshot_id)
+  const ref = await act(a, 'A_SNAPSHOT', analyze, 200, () => button(a, 'Kiểm tra').click())
+  assert.equal(ref.coverage.source, 'SNAPSHOT_REF')
+  assert.equal(ref.mode, 'B3')
+  await heading(a, 'Rủi ro trung bình')
+  await button(a, 'Kiểm tra mới').click()
+  await button(a, 'Danh sách').click()
+  await address(a).fill([url, 'https://faß.example/', 'https://second.example/'].join('\n'))
+  const batch = await act(a, 'A_BATCH', analyze + '/batch', 200, () => button(a, 'Kiểm tra danh sách').click())
+  assert.equal(batch.results.length, 3)
+  assert(batch.results[0].result && batch.results[2].result)
+  assert.equal(batch.results[1].error.code, 'INVALID_REQUEST')
+  await heading(a, 'Kết quả theo danh sách')
+  await a.locator('.batch > details > summary').nth(1).click()
+  assert((await body(a)).includes(batch.results[1].error.trace_id))
+  await capture(a, '12-batch')
+  await button(a, 'Kiểm tra mới').click()
+  await control(a, 'no-evidence')
+  await single(a)
+  await act(a, 'A_NO_EVIDENCE', analyze, 200, () => button(a, 'Kiểm tra').click())
+  await a.getByText('Chưa có bằng chứng để hiển thị.').waitFor()
+  await capture(a, '13-no-evidence')
+  await control(a, 'evidence')
+
+  for (const [score, label] of [
+    [.3499, 'thấp'], [.35, 'trung bình'], [.6499, 'trung bình'],
+    [.65, 'cao'], [.8499, 'cao'], [.85, 'rất cao'],
+  ]) {
+    await control(a, 'score-' + score)
+    await button(a, 'Kiểm tra mới').click()
+    await single(a)
+    await act(a, 'P1_' + score, analyze, 200, () => button(a, 'Kiểm tra').click())
+    await heading(a, 'Rủi ro ' + label)
+    assert.equal(await a.locator('.gauge strong').innerText(), String(score).replace('.', ','))
+    if (score === .85) await capture(a, '14-critical')
+  }
+
+  // A new login for B in A's browser must never show A's previous result or pending response.
+  await button(a, 'Kiểm tra mới').click()
+  await button(a, 'Xem lại').click()
+  await address(a).fill(first.assessment_id)
+  const readPath = base + '/assessments/' + first.assessment_id
+  let resume, pending
+  const hold = new Promise(resolve => { resume = resolve })
+  const started = new Promise(resolve => { pending = resolve })
+  await a.route('**' + readPath, async route => {
+    const response = await route.fetch()
+    await record(a, 'A_IN_FLIGHT', response, 200)
+    pending()
+    await hold
+    await route.fulfill({ response })
+  }, { times: 1 })
+  await button(a, 'Xem kết quả').click()
+  await started
+  await button(a, 'Đăng xuất').click()
+  await button(a, 'Đăng nhập để tiếp tục').waitFor()
+  assert.equal(new URL(a.url()).hash, '')
+  resume()
+  await a.context().addCookies([{ name: 'fixture', value: 'b', url: origin + '/oidc/authorize', secure: true, httpOnly: true }])
+  await button(a, 'Đăng nhập để tiếp tục').click()
+  await heading(a, 'Chưa có kết quả')
+  assert.equal(await address(a).inputValue(), '')
+  await checkStorage(a)
+  await button(a, 'Xem lại').click()
+  await address(a).fill(first.assessment_id)
+  await act(a, 'SWITCH_DENIED', readPath, 404, () => button(a, 'Xem kết quả').click())
+  await heading(a, 'Chưa thể tra cứu')
+  assert(!(await body(a)).includes(first.trace_id))
+  await address(a).fill(own.assessment_id)
+  await act(a, 'SWITCH_OWN', base + '/assessments/' + own.assessment_id, 200, () => button(a, 'Xem kết quả').click())
+  await heading(a, 'Rủi ro trung bình')
+  assert(!(await body(a)).includes(first.assessment_id))
+  await checkStorage(a)
+}
+
+// Transport faults are injected in the browser only. The final 401 comes from FastAPI.
+async function errorsAndExpiry(page, own) {
+  await button(page, 'Kiểm tra mới').click()
+  await single(page)
+  const id = '44a219a5-fe93-4b74-ac71-f6dba00ce5b9'
+  let calls = 0
+  await page.route('**' + analyze, route => {
+    calls++
+    return route.fulfill({
+      status: 429, headers: { 'Retry-After': '2', 'X-Trace-Id': id },
+      json: { code: 'RATE_LIMITED', message_vi: 'secret-marker', trace_id: id, retryable: true },
+    })
+  }, { times: 1 })
+  await button(page, 'Kiểm tra').click()
+  await page.getByText(id).waitFor()
+  assert(await page.locator('.placeholder button.secondary').isDisabled())
+  assert(await page.locator('button[type=submit]').isDisabled())
+  assert(!(await body(page)).includes('secret-marker'))
+  await button(page, 'Thử lại').waitFor()
+  assert.equal(calls, 1)
+  await page.route('**' + analyze, route => route.fulfill({
+    status: 200, headers: { 'X-Trace-Id': id }, json: { ...own, p2_shadow: 0.1 },
+  }), { times: 1 })
+  await button(page, 'Thử lại').click()
+  await page.getByText('Phản hồi không hợp lệ.', { exact: false }).waitFor()
+  assert(!await page.locator('.gauge').count())
+  await page.route('**' + analyze, route => {
+    const headers = route.request().headers()
+    delete headers.authorization
+    return route.continue({ headers })
+  }, { times: 1 })
+  const error = await act(page, 'EXPIRED', analyze, 401, () => button(page, 'Thử lại').click())
+  await button(page, 'Đăng nhập để tiếp tục').waitFor()
+  assert((await body(page)).includes(error.trace_id))
+  assert(!await address(page).count())
+  assert(!new URL(page.url()).hash)
+  await checkStorage(page)
+  await page.goto(origin + '/?access_token=secret-marker#access_token=secret-marker')
+  await button(page, 'Đăng nhập để tiếp tục').waitFor()
+  assert.equal(page.url(), origin + '/')
+  assert(!await address(page).count())
+  await checkStorage(page)
+}

@@ -1,151 +1,172 @@
-import { useEffect, useState } from 'react'
-import { checkHealth } from '../services/health'
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
+import { ArrowRight, BookOpen, CircleHelp, Info, KeyRound, LogOut, RefreshCw, ShieldCheck, X } from 'lucide-react'
+import { AssessmentPage } from '../features/assessment/AssessmentPage'
+import { checkHealth, type Availability } from '../services/health'
+import { configured, destination, resume, setDestination, signIn, type Session } from '../services/session'
+import { ShieldArt } from './ShieldArt'
 
-const WORKBENCH = './ENG02_Workbench_Demo_2026-12-17.html'
-
-const resources = [
-  { label: 'Kiến trúc hệ thống', detail: 'Thành phần, dữ liệu và luồng xử lý', href: './ENG02_04_Architecture_Explorer_v4.1.html' },
-  { label: 'Luồng giao diện', detail: 'Các trạng thái người dùng và quản trị', href: './ENG02_05_UI_Workflow_v4.1.html' },
-  { label: 'Hợp đồng OpenAPI', detail: 'Endpoint và schema tích hợp backend', href: './ENG02_OpenAPI_v4.1.json' },
-]
-
-function ArrowIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+const availability = {
+  checking: 'Đang kiểm tra kết nối',
+  connected: 'Sẵn sàng phân tích',
+  starting: 'Phân tích chưa sẵn sàng',
+  offline: 'Chưa kết nối API',
 }
 
-function ShieldIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4.5 6.2v5.4c0 4.4 3.1 7.8 7.5 9.4 4.4-1.6 7.5-5 7.5-9.4V6.2L12 3Z" /><path d="m8.7 12 2.1 2.1 4.6-4.8" /></svg>
-}
-
-function SparkIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c0 6.1 3.9 10 10 10-6.1 0-10 3.9-10 10 0-6.1-3.9-10-10-10 6.1 0 10-3.9 10-10Z" /></svg>
-}
-
-export function App() {
-  const [apiConnected, setApiConnected] = useState<boolean | null>(null)
-
+function ServiceStatus({ revision, refresh }: { revision: number; refresh: () => void }) {
+  const [status, setStatus] = useState<Availability>('checking')
   useEffect(() => {
     const controller = new AbortController()
-    checkHealth(controller.signal)
-      .then(setApiConnected)
-      .catch(() => { if (!controller.signal.aborted) setApiConnected(false) })
+    setStatus('checking')
+    checkHealth(controller.signal).then(value => {
+      if (!controller.signal.aborted) setStatus(value)
+    })
     return () => controller.abort()
+  }, [revision])
+  return <button className={'status ' + status} onClick={refresh}
+    disabled={status === 'checking'} title="Kiểm tra lại kết nối">
+    <span className="led"/><span aria-live="polite">{availability[status]}</span>
+    <RefreshCw size={14} aria-hidden="true"/><span className="sr-only">Kiểm tra lại kết nối</span>
+  </button>
+}
+
+function Guide() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  return <>
+    <button className="quiet" onClick={() => dialog.current?.showModal()}>
+      <CircleHelp size={19} aria-hidden="true"/>Hướng dẫn
+    </button>
+    <dialog ref={dialog} aria-labelledby="guide-title">
+      <div className="row between">
+        <h2 id="guide-title">Kiểm tra một liên kết</h2>
+        <button className="icon" aria-label="Đóng hướng dẫn" onClick={() => dialog.current?.close()}><X/></button>
+      </div>
+      <ol>
+        <li><strong>Sao chép địa chỉ</strong> từ tin nhắn mà không mở trang. Bỏ mật khẩu, mã xác thực và dữ liệu cá nhân trước khi gửi.</li>
+        <li><strong>Dán liên kết</strong> bắt đầu bằng http:// hoặc https://. Nếu bạn đã có mã HTML hoặc mã bản chụp, có thể bổ sung một trong hai.</li>
+        <li><strong>Đọc mức rủi ro và phạm vi.</strong> Mô hình có thể nhầm. Kiểm tra các dấu hiệu quan sát được và xác minh người gửi qua kênh độc lập.</li>
+        <li><strong>Giữ mã lượt kiểm tra</strong> để mở lại trong mục Xem lại bằng cùng tài khoản. Khi gặp lỗi, gửi mã truy vết cho bộ phận hỗ trợ.</li>
+      </ol>
+    </dialog>
+  </>
+}
+
+const signInError = 'Không thể đăng nhập. Hãy kiểm tra kết nối hoặc liên hệ quản trị viên.'
+
+export function App() {
+  const [session, setSession] = useState<Session | null>(null)
+  const [busy, setBusy] = useState(true)
+  const [message, setMessage] = useState('')
+  const [revision, refresh] = useReducer(n => n + 1, 0)
+  const [route, setRoute] = useState(() => destination(location.hash))
+  const channel = useRef<BroadcastChannel | null>(null)
+  const logout = useCallback((notice = '', notify = true) => {
+    setSession(null)
+    setDestination({ support: false })
+    setRoute({ support: false })
+    setMessage(notice)
+    if (notify) channel.current?.postMessage('clear')
   }, [])
 
-  const status = apiConnected === null
-    ? 'Đang kiểm tra API'
-    : apiConnected
-      ? 'API đã kết nối'
-      : 'Giao diện sẵn sàng'
+  useEffect(() => {
+    const bus = typeof BroadcastChannel === 'function' ? new BroadcastChannel('pla.session') : null
+    channel.current = bus
+    let active = true
+    if (bus) bus.onmessage = () => logout('Phiên đã thay đổi trong thẻ khác. Hãy đăng nhập lại.', false)
+    resume().then(value => {
+      if (!active) return
+      setRoute(destination(location.hash))
+      setSession(value)
+      if (value) bus?.postMessage('clear')
+    }).catch(() => { if (active) setMessage(signInError) })
+      .finally(() => { if (active) setBusy(false) })
+    function change() {
+      const to = destination(location.hash)
+      setDestination(to)
+      setRoute(to)
+    }
+    function leave(e: PageTransitionEvent) {
+      if (e.persisted) document.body.hidden = true
+    }
+    function restore(e: PageTransitionEvent) {
+      if (e.persisted) location.replace('/')
+    }
+    window.addEventListener('hashchange', change)
+    window.addEventListener('pagehide', leave)
+    window.addEventListener('pageshow', restore)
+    return () => {
+      active = false
+      bus?.close()
+      window.removeEventListener('hashchange', change)
+      window.removeEventListener('pagehide', leave)
+      window.removeEventListener('pageshow', restore)
+    }
+  }, [logout])
 
-  return (
-    <div className="site-shell">
-      <header className="site-header">
-        <a className="site-brand" href="#top" aria-label="PhisingLenAI — về đầu trang">
-          <span className="brand-mark"><ShieldIcon /></span>
-          <span><strong>PhisingLen<span>AI</span></strong><small>Human-centered security</small></span>
-        </a>
-        <nav aria-label="Điều hướng chính">
-          <a href="#capabilities">Khả năng</a>
-          <a href="#resources">Tài liệu</a>
-          <a className="header-cta" href={WORKBENCH}>Mở Workbench <ArrowIcon /></a>
+  useEffect(() => {
+    if (!session) return
+    const expire = () => logout('Phiên đã hết hạn. Hãy đăng nhập lại.')
+    const onFocus = () => { if (Date.now() >= session.expires) expire() }
+    const timer = window.setTimeout(expire, session.expires - Date.now())
+    window.addEventListener('focus', onFocus)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('focus', onFocus)
+    }
+  }, [session, logout])
+
+  async function login() {
+    setMessage('')
+    setBusy(true)
+    try {
+      await signIn()
+    } catch {
+      setMessage(signInError)
+      setBusy(false)
+    }
+  }
+
+  return <>
+    <a className="skip" href="#content" onClick={event => {
+      event.preventDefault()
+      document.getElementById('content')?.focus()
+    }}>Đến nội dung chính</a>
+    <header>
+      <div className="wrap row between">
+        <div className="brand"><span><ShieldCheck size={26} aria-hidden="true"/></span>PhisingLen<span>AI</span></div>
+        <nav className="row" aria-label="Tiện ích">
+          <Guide/>
+          {session && <button className="quiet logout" onClick={() => logout()} aria-label="Đăng xuất">
+            <LogOut size={18} aria-hidden="true"/><span>Đăng xuất</span>
+          </button>}
         </nav>
-      </header>
-
-      <main id="top">
-        <section className="landing-hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow"><SparkIcon /> Explainable phishing intelligence</p>
-            <h1 id="hero-title">Kiểm tra trước khi tin.</h1>
-            <p className="hero-lead">Phân tích dấu hiệu trong URL và bản sao HTML tĩnh, giải thích căn cứ, rồi hướng dẫn bạn xác minh bằng kênh độc lập.</p>
-            <div className="hero-actions">
-              <a className="primary-action" href={WORKBENCH}>Bắt đầu kiểm tra <ArrowIcon /></a>
-              <a className="secondary-action" href="#capabilities">Xem các chức năng</a>
+      </div>
+    </header>
+    <main id="content" tabIndex={-1} className="wrap">
+      {session
+        ? <AssessmentPage access={session.access} route={route} logout={logout} refresh={refresh}/>
+        : <section className="welcome card" aria-labelledby="welcome-title">
+            <div className="welcome-copy">
+              <p className="eyebrow"><KeyRound size={17} aria-hidden="true"/> {route.support ? 'Dành cho bộ phận hỗ trợ' : 'Phòng tránh lừa đảo'}</p>
+              <h1 id="welcome-title">{route.support ? 'Tra cứu mã truy vết' : route.assessment
+                ? 'Xem lại kết quả' : <>Kiểm tra liên kết <em>trước khi mở</em></>}</h1>
+              <p>{route.support ? 'Đăng nhập bằng tài khoản có quyền tra cứu. Mỗi lần đọc đều được ghi nhật ký.'
+                : route.assessment ? 'Đăng nhập bằng tài khoản đã tạo lượt kiểm tra để xem lại kết quả.'
+                : 'Phát hiện dấu hiệu đáng ngờ và xem cách xử lý mà không cần truy cập trang đích.'}</p>
+              {message && <p className="alert" role="alert">{message}</p>}
+              {configured ? <>
+                <button className="primary" onClick={login} disabled={busy}>
+                  {busy ? 'Đang đăng nhập…' : 'Đăng nhập để tiếp tục'}<ArrowRight size={20} aria-hidden="true"/>
+                </button>
+                <small>{route.support ? 'Quyền truy cập do máy chủ xác nhận.' : 'Kết quả được lưu theo tài khoản của bạn.'}</small>
+              </> : <p className="notice row"><Info size={20} aria-hidden="true"/>
+                Chưa cấu hình đăng nhập. Hãy liên hệ quản trị viên để kết nối tài khoản tổ chức.</p>}
             </div>
-            <div className="trust-row" aria-label="Cam kết an toàn của hệ thống">
-              <span><i /> Không mở URL sống</span>
-              <span><i /> Không thực thi JavaScript</span>
-              <span><i /> Dữ liệu được bảo vệ</span>
-            </div>
-          </div>
-
-          <div className="hero-visual" aria-label="Quá trình phân tích an toàn">
-            <div className="visual-glow" />
-            <div className="scan-window">
-              <div className="window-top"><span /><span /><span /><small>PhisingLenAI / scan</small></div>
-              <div className="address-row"><span className="lock-dot">⌁</span><strong>parcel-check.example/retry</strong><span className="scan-chip">Đang kiểm tra</span></div>
-              <div className="signal-grid">
-                <article><small>Tín hiệu</small><strong>Phí giao lại</strong><span className="signal-tag warning">Cần xác minh</span></article>
-                <article><small>Phạm vi</small><strong>URL + HTML</strong><span className="signal-tag neutral">B3 · Tĩnh</span></article>
-              </div>
-              <div className="evidence-row"><span className="evidence-icon"><ShieldIcon /></span><div><small>Căn cứ E02</small><strong>Thời hạn 15 phút tạo áp lực thao tác</strong></div></div>
-              <div className="scan-line" />
-            </div>
-            <div className="floating-card privacy-card"><ShieldIcon /><span><strong>Phân tích tĩnh</strong><small>Không truy cập website</small></span></div>
-            <div className="floating-card evidence-card"><span className="metric">6</span><span><strong>Tình huống mẫu</strong><small>Đủ nhánh để thử</small></span></div>
-          </div>
-        </section>
-
-        <section className="capabilities" id="capabilities" aria-labelledby="capabilities-title">
-          <div className="section-heading">
-            <p className="eyebrow">Một Workbench, hai không gian</p>
-            <h2 id="capabilities-title">Đủ luồng cho người dùng và quản trị</h2>
-            <p>Giao diện giữ nguyên toàn bộ luồng nghiệp vụ v4.1, đồng thời tổ chức thông tin rõ ràng để dễ sử dụng và kiểm tra.</p>
-          </div>
-
-          <div className="bento-grid">
-            <article className="bento-card user-flow">
-              <span className="card-index">01</span>
-              <div><p className="card-kicker">Người dùng</p><h3>Kiểm tra, hiểu căn cứ, nhận lời khuyên</h3><p>Nhập URL/HTML, thử sáu tình huống, trả lời hoặc bỏ qua, sửa câu trả lời, gửi góp ý và tiếp tục từ lịch sử.</p></div>
-              <div className="mini-steps"><span className="done">1</span><i /><span className="done">2</span><i /><span className="active">3</span><i /><span>4</span><i /><span>5</span></div>
-            </article>
-
-            <article className="bento-card admin-flow">
-              <span className="card-index">02</span>
-              <p className="card-kicker">Quản trị</p>
-              <h3>Sidebar dashboard rõ trạng thái</h3>
-              <p>Theo dõi vận hành, nguồn cảnh báo, phản hồi, mô hình và quy trình duyệt–phát hành–thu hồi tri thức.</p>
-              <div className="dashboard-preview"><span /><div><i /><i /><i /></div><div><b /><b /><b /><b /></div></div>
-            </article>
-
-            <article className="bento-card hax-card">
-              <span className="card-index">18</span>
-              <p className="card-kicker">Microsoft HAX</p>
-              <h3>Ánh xạ đủ 18 hướng dẫn</h3>
-              <p>Hiển thị giới hạn, cho sửa và bỏ qua, giải thích bằng căn cứ, kiểm soát tùy chọn và thông báo thay đổi.</p>
-              <span className="honesty-note">Đã ánh xạ thiết kế · chưa tự tuyên bố đạt 18/18</span>
-            </article>
-
-            <article className="bento-card safe-card">
-              <span className="card-index"><ShieldIcon /></span>
-              <p className="card-kicker">An toàn mặc định</p>
-              <h3>Bảo vệ theo thiết kế</h3>
-              <p>Hệ thống không tự động mở website, không chạy script từ HTML được cung cấp và hạn chế lưu dữ liệu nhạy cảm.</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="resources-section" id="resources" aria-labelledby="resources-title">
-          <div className="section-heading compact">
-            <p className="eyebrow">Dành cho đội triển khai</p>
-            <h2 id="resources-title">Tài liệu đi cùng giao diện</h2>
-          </div>
-          <div className="resource-list">
-            {resources.map((resource, index) => (
-              <a key={resource.href} href={resource.href}>
-                <span className="resource-number">0{index + 1}</span>
-                <span><strong>{resource.label}</strong><small>{resource.detail}</small></span>
-                <ArrowIcon />
-              </a>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <span>PhisingLenAI · Nền tảng phân tích rủi ro website</span>
-        <span className={`runtime-status ${apiConnected ? 'online' : ''}`} role="status"><i />{status}</span>
-      </footer>
-    </div>
-  )
+            <ShieldArt/>
+          </section>}
+    </main>
+    <footer className="wrap row between">
+      <ServiceStatus revision={revision} refresh={refresh}/>
+      <span className="row"><BookOpen size={16} aria-hidden="true"/>Kết quả hỗ trợ đánh giá và có thể có sai sót.</span>
+    </footer>
+  </>
 }

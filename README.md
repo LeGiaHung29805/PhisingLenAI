@@ -29,7 +29,7 @@ Bản redesign v14 dành cho nhánh `PhuongThao/frontend-redesign`. Hai trang tr
 2. Giải nén toàn bộ ZIP. Mở `ENG02_Workbench_Demo_2026-12-17.html` để xem trang người dùng và `ENG02_Admin_Dashboard_2026-12-17.html` để xem trang quản trị. File `phishlens-theme.css` cần nằm cùng thư mục.
 3. Để thử toàn bộ luồng đồng bộ giữa hai trang, mở terminal trong thư mục đã giải nén, chạy `python -m http.server 5173`, sau đó mở `http://127.0.0.1:5173/ENG02_Workbench_Demo_2026-12-17.html`.
 
-Nếu sử dụng mã nguồn, chạy `npm ci` rồi `npm run dev` trong thư mục `frontend`. Mở đúng địa chỉ Vite in ra với đường dẫn `/ENG02_Workbench_Demo_2026-12-17.html`. Mã nguồn hai trang và CSS nằm trong `docs/specs/v4.1/`.
+Nếu sử dụng mã nguồn, chạy `npm ci` rồi `npm run dev:demo` trong thư mục `frontend`. Mở `http://127.0.0.1:5174/ENG02_Workbench_Demo_2026-12-17.html`. Mã nguồn hai trang và CSS nằm trong `docs/specs/v4.1/`.
 
 Các chức năng và phạm vi đánh giá HAX của v14 được mô tả trong [báo cáo kiểm tra](docs/specs/v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md).
 
@@ -72,10 +72,10 @@ Các file HTML trong repository cần được mở bằng trình duyệt trên 
 |---|---|
 | Bản thử Workbench | Có luồng nhập dữ liệu, cảnh báo, hỏi đáp, lời khuyên và quản trị bằng dữ liệu giả |
 | Tài liệu thiết kế v4.1 | Có yêu cầu sản phẩm, kiến trúc, quy trình xử lý và tiêu chí nghiệm thu |
-| Giao diện React | Có trang khởi động, kiểm tra kết nối và mở các tài liệu thiết kế |
-| Phần xử lý FastAPI | Có [health, ready và ba API assessment](src/phisinglenai/api/README.md). [M3](src/phisinglenai/orchestrator/README.md) kiểm chứng bằng mô hình giả cách ly. Mặc định chưa thể chấm điểm thật |
+| Giao diện React | [M4](frontend/src/features/assessment/README.md) đăng nhập OIDC, gửi một URL hoặc danh sách, xem lại bằng mã và đối chiếu bằng chứng trên API |
+| Phần xử lý FastAPI | Có [health, ready, ba API assessment và tra cứu một trace theo quyền](src/phisinglenai/api/README.md). [M3](src/phisinglenai/orchestrator/README.md) kiểm chứng bằng mô hình giả cách ly. Mặc định chưa thể chấm điểm thật |
 | Huấn luyện và đánh giá mô hình | Có cấu trúc thư mục và kế hoạch nghiên cứu; chưa có kết quả huấn luyện trong repository |
-| Lưu trữ, đăng nhập và kiểm tra quyền | Có [migration và pool PostgreSQL](src/phisinglenai/persistence/README.md), xác thực access token và kiểm quyền trên server. Chưa nối đăng nhập giao diện |
+| Lưu trữ, đăng nhập và kiểm tra quyền | Có [migration và pool PostgreSQL](src/phisinglenai/persistence/README.md), xác thực access token và kiểm quyền trên server. Cần cấu hình nhà cung cấp OIDC thật trước khi sử dụng |
 
 Luồng sử dụng được thiết kế theo năm bước:
 
@@ -95,7 +95,7 @@ docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html
 
 Chọn một tình huống mẫu để xem thử. Cách này không cần cài thư viện, chạy API hoặc cung cấp khóa dịch vụ. Chỉ dùng dữ liệu giả. Khi chạy qua cùng máy chủ cục bộ, lịch sử, tùy chọn và phản hồi được đồng bộ trong phiên trình duyệt.
 
-### Chạy khung ứng dụng
+### Chạy ứng dụng React và API
 
 **Cần có:** Python 3.12 hoặc 3.13, công cụ `uv`, Node.js từ 22.12 và npm.
 
@@ -117,7 +117,7 @@ npm ci
 npm run dev
 ```
 
-Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu chuyển đến Workbench v14. Nếu cần mở trực tiếp, truy cập đường dẫn `/ENG02_Workbench_Demo_2026-12-17.html`.
+Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu mở React. Cấu hình [OIDC và quyền theo tài khoản](docs/CONFIGURATION.md) để gọi API nghiệp vụ. Khi chưa có mô hình M5, `ready` trả 503. Có thể [chạy bộ kiểm tra M4](frontend/src/features/assessment/README.md) với PostgreSQL tạm và bộ dự đoán biệt lập. Workbench chỉ chạy ở lối demo riêng.
 
 Kiểm tra phần xử lý tại `http://127.0.0.1:8000/api/v1/phishing/health`. Kết quả mong đợi:
 

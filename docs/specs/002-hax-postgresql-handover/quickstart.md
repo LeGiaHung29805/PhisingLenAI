@@ -18,7 +18,9 @@ npm run build
 npm run dev
 ```
 
-Mở Workbench từ trang Vite. Kiểm user → Tùy chọn; tắt mời xác minh rồi mở mẫu mới; chọn giải thích ngắn; góp ý vào E-ID; vào admin xem loại/đối tượng; bật đóng góp mẫu (mặc định tắt) rồi tạo mẫu MATCH, thu hồi rồi mở lại kết quả. Tải lại tab xóa dữ liệu prototype; FastAPI chưa lưu lịch sử. Xem README gốc để chạy health API riêng.
+Trang mặc định là React. Xem [hướng dẫn M4](../../../frontend/src/features/assessment/README.md) để cấu hình đăng nhập và chạy kiểm thử liên thông.
+
+Để thử prototype riêng, chạy `npm run dev:demo` và mở `http://127.0.0.1:5174/ENG02_Workbench_Demo_2026-12-17.html`. Kiểm user → Tùy chọn; tắt mời xác minh rồi mở mẫu mới; chọn giải thích ngắn; góp ý vào E-ID; vào admin xem loại/đối tượng; bật đóng góp mẫu (mặc định tắt) rồi tạo mẫu MATCH, thu hồi rồi mở lại kết quả. Dữ liệu prototype tách khỏi API. Ứng dụng React đọc lại từng kết quả theo mã. Danh sách lịch sử thuộc M10. Xem README gốc để chạy health API riêng.
 
 ## PostgreSQL thực: database mới dành riêng kiểm thử
 

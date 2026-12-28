@@ -1,4 +1,4 @@
-# HTTP API · M3
+# HTTP API · M4
 
 [Hợp đồng M0](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [PostgreSQL M1](../persistence/README.md) · [Giám sát M2](../observability/README.md) · [Cấu hình](../../../docs/CONFIGURATION.md)
 
@@ -15,7 +15,7 @@ uv run --locked --env-file .env uvicorn phisinglenai.api.main:app --no-access-lo
 | `/api/v1/phishing/health` | 200 và `{"status":"ok"}` nếu tiến trình trả lời. Chỉ ghi log đã che và chỉ số tại tiến trình, không chờ DB |
 | `/api/v1/phishing/ready` | Khả năng phân tích. Thiếu khóa xác thực, DB, B1 APPROVED đang được trỏ, release PUBLISHED có mục hợp lệ và câu hỏi, hoặc bộ nạp model xác nhận đúng gói thì trả 503. 200 chỉ sau khi kiểm đủ |
 
-**Chạy mặc định ở M3 sẽ thấy 503 trên ready.** [Factory](main.py) nhận hàm kiểm gói do adapter M5 cung cấp sau này. Hàm phải xác nhận ID, hash, schema, bộ trích xuất và hiệu chuẩn đang nạp. Chỉ test cô lập mới cấp hàm giả. Không trỏ liveness của cả dịch vụ vào readiness phân tích. Hai probe không yêu cầu xác thực. Chưa mở API quản trị hoặc phiên xác minh. [P0](context.md) vẫn chạy riêng. Workbench tiếp tục dùng dữ liệu demo.
+**Chạy mặc định ở M4 sẽ thấy 503 trên ready.** [Factory](main.py) nhận hàm kiểm gói do adapter M5 cung cấp sau này. Hàm phải xác nhận ID, hash, schema, bộ trích xuất và hiệu chuẩn đang nạp. Chỉ test cô lập mới cấp hàm giả. Không trỏ liveness của cả dịch vụ vào readiness phân tích. Hai probe không yêu cầu xác thực. Quản trị chỉ mở tra cứu một trace. Phiên xác minh còn chờ M7. [P0](context.md) vẫn chạy riêng. Workbench tiếp tục dùng dữ liệu demo.
 
 ## Ba thao tác yêu cầu quyền USER
 
@@ -26,6 +26,10 @@ Dùng tiền tố `/api/v1/phishing` và Bearer token. Xem [route](routes/assess
 | `POST /analyze` | 200 sau khi lưu P1. Cần URL và `idempotency_key`, có thể kèm HTML hoặc UUID `snapshot_ref`. Thiếu gói khả dụng trả 503 |
 | `POST /analyze/batch` | `items` có 1–100 phần tử. 200 trả `results` theo thứ tự, mỗi phần tử có `index` và một trong `result` hoặc `error`. Giới hạn kích thước áp dụng cho cả lô |
 | `GET /assessments/{id}` | Trả kết quả đã ghi cho chủ lượt. Không chạy lại ML. Khác chủ trả 404, bản ghi cũ thiếu manifest trả 503 |
+
+## Đọc một trace
+
+`GET /api/v1/admin/monitoring/traces/{id}` chỉ nhận SUPPORT hoặc AUDITOR. [Route](routes/traces.py) gọi `Telemetry.lookup` trong cùng môi trường, chỉ trả các trường của Trace trong hợp đồng, kiểm tra lại quyền và ghi audit trước khi trả. Mã truy vết HTTP của lần tra cứu dùng để đối chiếu `app.audit_event.trace_id`. UUID đích nằm trong `resource`. Truy vấn không đủ mốc trả danh sách trống, ghi MISSING. Lỗi đọc hoặc ghi audit chặn trả nội dung. [Kiểm thử quyền, lỗi và thu hồi](../../../tests/integration/test_trace_detail.py).
 
 ## Xác thực và phân quyền
 
@@ -39,7 +43,7 @@ Dùng tiền tố `/api/v1/phishing` và Bearer token. Xem [route](routes/assess
 1. [Middleware](middleware.py) tạo `X-Trace-Id` trên máy chủ và chặn payload lớn trước parse, kể cả khi thiếu Content-Length. Lỗi chỉ gồm `code`, `message_vi`, `trace_id`, `retryable`. Cấu hình proxy giới hạn thời gian đọc, dung lượng, lưu lượng ẩn danh và tắt ghi URL đầy đủ, body hoặc token.
 2. Gọi [claim](../persistence/idempotency.py) sau khi xác thực và chuẩn hóa payload, gồm ID đích, phiên bản và tùy chọn. Chỉ dùng tên operation do server đặt. Với tài nguyên khác assessment, truyền hàm kiểm chủ tương ứng. Replay phải kiểm lại quyền và chủ. Cùng khóa khác nội dung trả 409. Đang xử lý trả 409 kèm `Retry-After`.
 3. Tính toán ngoài giao dịch. `complete` nhận callback chỉ ghi vào connection được truyền và trả UUID tài nguyên. DB kiểm lease và generation trước và sau callback. Khi đã chắc chắn rollback, `fail` nhả đúng thế hệ. Khi mất phản hồi, kiểm lại khóa. Lease không cấp quyền gửi lại LLM. Xóa phải gọi `tombstone` trong cùng giao dịch sau kiểm chủ. Chủ phát lại nhận 410 tối thiểu 90 ngày.
-4. Tìm bằng `app.state.telemetry.lookup(trace_id)` nội bộ. Log JSON đã che và histogram vẫn hoạt động khi DB lỗi. Chưa mở endpoint đọc trace hay dashboard. Sự kiện `assessment_committed` được ghi cùng giao dịch P1.
+4. Tìm bằng `app.state.telemetry.lookup(trace_id)` nội bộ. Log JSON đã che và histogram vẫn hoạt động khi DB lỗi. M4 mở đọc theo một UUID, dashboard còn chờ M11. Sự kiện `assessment_committed` được ghi cùng giao dịch P1.
 
 ## Kiểm thử
 
