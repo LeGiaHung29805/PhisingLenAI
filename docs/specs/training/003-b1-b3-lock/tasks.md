@@ -692,7 +692,13 @@ Kế hoạch `8226bc6`, mã chạy `a3fac9a`. Kiểm đủ 94 cặp đến 093 v
 
 ### SC-095 · Đối chiếu quyết định B3 và W50
 
-- [ ] F9501 Kiểm hai bộ nhật ký, lịch sử và đăng ký phân tích trước chạy.
-- [ ] F9502 Tái tạo OOO và FREE1–3 trên Kaggle, đối chiếu vai trò, ngưỡng, ROOT và số đếm với 094.
-- [ ] F9503 Phân rã B1, B3 và W50 theo từng chuyển đổi, biên điểm, nhóm URL, nhóm lớn và khoảng bootstrap.
-- [ ] F9504 Báo song song hai tuyến, mốc lịch sử, giới hạn, bằng chứng và hai nhật ký.
+- [x] F9501 Kiểm hai bộ nhật ký, lịch sử và đăng ký phân tích trước chạy.
+- [x] F9502 Tái tạo OOO và FREE1–3 trên Kaggle, đối chiếu vai trò, ngưỡng, ROOT và số đếm với 094.
+- [x] F9503 Phân rã B1, B3 và W50 theo từng chuyển đổi, biên điểm, nhóm URL, nhóm lớn và khoảng bootstrap.
+- [x] F9504 Báo song song hai tuyến, mốc lịch sử, giới hạn, bằng chứng và hai nhật ký.
+
+### Bằng chứng 095 · Chuyển đổi quyết định và biên điểm
+
+[Kaggle 155751427 v1 COMPLETE](https://www.kaggle.com/code/thomastedison/phisinglenai-w50-recall-095/versions/1) · [Báo cáo](../../../../reports/kaggle-095.md) · [Bảng chéo](../../../../reports/kaggle-095/flow.csv) · [Bàn giao](../../../next_turn/2026-12-28-095-w50-recall.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-28-095-w50-recall.md).
+
+Khóa kế hoạch `f731dd4`, mã chạy `bc515f3`. Đã đọc 95 cặp, kiểm 082, 087, 092–095. Tái lập đúng số đếm OOO và FREE1–3 của 094, 100 fit B3, 300 ngưỡng, 600 dòng tune/held. 396 kiểm thử đạt. Trên đợt muộn, B3 tăng 4,855 điểm Recall, W50 tăng 0,347 điểm. Trong 103,53 ca B3 phát hiện thêm, W50 đã bắt 89,33. Trên toàn đích W50 tăng 26,80 và mất 22,07 TP. W50 FREE đạt 76,01% / 1,31% trên đợt muộn. Tách riêng mốc W50 86,27% / 1,40% toàn pilot. Giữ 022, ROOT 083, W50 và điều kiện F9104, F9204, T019. Không dùng CompPhish, không mở test, chưa G2.

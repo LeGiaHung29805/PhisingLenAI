@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="510" viewBox="0 0 1040 510" role="img" aria-labelledby="title" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">Phần trùng giữa các ca B3 phát hiện thêm và các ca W50 đã nhận ra</title>
+<rect width="1040" height="510" rx="12" fill="#f6f9fc"/>
+<text x="32" y="44" font-size="24" font-weight="700" fill="#162f45">Trong 103,53 ca phishing B3 phát hiện thêm, W50 đã bắt được bao nhiêu?</text>
+<text x="32" y="76" font-size="16" font-weight="400" fill="#48617b">Lượt 095  /  1.365 trang phishing  /  Trung bình qua 5 seed và 3 lần ghép nhóm</text>
+<rect x="32" y="103" width="842.138" height="42" fill="#225679"/>
+<rect x="32" y="176" width="12" height="12" fill="#225679"/>
+<text x="55" y="188" font-size="17" font-weight="400" fill="#162f45">W50 đã bắt từ trước</text>
+<text x="55" y="226" font-size="23" font-weight="700" fill="#225679">89,33 ca    86,28%</text>
+<rect x="874.138" y="103" width="82.328" height="42" fill="#00776c"/>
+<rect x="361" y="176" width="12" height="12" fill="#00776c"/>
+<text x="384" y="188" font-size="17" font-weight="400" fill="#162f45">W50 phát hiện thêm</text>
+<text x="384" y="226" font-size="23" font-weight="700" fill="#00776c">8,73 ca    8,44%</text>
+<rect x="956.466" y="103" width="51.534" height="42" fill="#99541c"/>
+<rect x="690" y="176" width="12" height="12" fill="#99541c"/>
+<text x="713" y="188" font-size="17" font-weight="400" fill="#162f45">W50 vẫn bỏ sót</text>
+<text x="713" y="226" font-size="23" font-weight="700" fill="#99541c">5,47 ca    5,28%</text>
+<rect x="32" y="259" width="976" height="1" fill="#c4d3df"/>
+<text x="32" y="302" font-size="21" font-weight="700" fill="#162f45">Trên toàn bộ 1.365 trang phishing</text>
+<text x="32" y="339" font-size="17" font-weight="400" fill="#162f45">W50 còn phát hiện thêm 18,07 ca dù quyết định B3 không đổi.</text>
+<text x="32" y="390" font-size="16" font-weight="400" fill="#162f45">W50 phát hiện thêm</text>
+<text x="32" y="432" font-size="30" font-weight="700" fill="#00776c">26,80 ca</text>
+<text x="361" y="390" font-size="16" font-weight="400" fill="#162f45">W50 mất ca cũ</text>
+<text x="361" y="432" font-size="30" font-weight="700" fill="#99541c">22,07 ca</text>
+<text x="690" y="390" font-size="16" font-weight="400" fill="#162f45">W50 tăng ròng</text>
+<text x="690" y="432" font-size="30" font-weight="700" fill="#225679">4,73 ca</text>
+<text x="32" y="477" font-size="15" font-weight="400" fill="#48617b">Số ca là trung bình mỗi lần chấm. Tổng được tính trước khi làm tròn.</text>
+</svg>

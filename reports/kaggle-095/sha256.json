@@ -1,0 +1,31 @@
+{
+  "kernel": 155751427,
+  "version": 1,
+  "private": true,
+  "slug": "thomastedison/phisinglenai-w50-recall-095",
+  "commit": "bc515f3868f031103051467802776a95ff8e7595",
+  "script_lf": "75e70348cc4069b54a77226f7a75053abba199feaab819cd94b8cb14d1840f9d",
+  "pull_windows": "553d5142db1712fccc14e22b88690d26907dd86ec868645cb4c7fefcdd0a7c69",
+  "files": {
+    "bootstrap.csv": "696756fcbb50707491db97a5a900732526f31d1cbcb5f73cc5f1680c6069fee4",
+    "changes.csv": "7d63d3d0e1bf0349d659e0531a2bc114f7518ab6eeda636faedf9323cc9bc7b9",
+    "config095.json": "21b6f7b5c82dd39c8a3d7c49cfa79ecd18e0f4e44472edf6a55c9c0e47f5d9b8",
+    "cuts.json": "2524c3933e6332055cd656bc315c37c38a5c036e119123a68f9721ae31f16037",
+    "directions.csv": "1f6abbe8a0b766c83b9f89f0f7bda44247298b946e507c44af3c9dcdcc63ad7c",
+    "flow.csv": "d3943ef7fdb8a3b990f94679ee166c12463ce99d3df4d747cab84eabc18abbb5",
+    "folds.csv": "728cdaf1cffa35ed7ff7c320bdd5d1f135c87a097059ada9ae1f577c78dda73b",
+    "history.csv": "efe7584228e374533e41612820519985a18387057517dd2ab558f9a1cd291a20",
+    "kaggle-log.json": "6c6de7b361c8bce487f67613688aeaa23c8e667986e11f333e9fe0d033d63afa",
+    "loss.csv": "8b14346e4abd095a65a72ef9aa40de811f9b7fd398bf504f87fd0a2929c74c1e",
+    "matches.csv": "9f652974c3fd62d4d0486816bf2073b0a825dd05b15d243a7e20f87d2dee5602",
+    "metrics.csv": "6031d00ac783e8481d4c036d37a14779660af1ee2c9b89537f82353386a6a688",
+    "moments.csv": "1bcd37c6a93ab72a174a56f9fde890cb3aee5980e6068ca6af7f69f91b159cfb",
+    "overlap.svg": "6affaa99dac4198db4319773793ff2fc87a450a984a791a4273b06318a9128a7",
+    "paired.csv": "4b1142c63f4c2e58fdb6eeed1b003326876cdb8d0a4dc4d519fbfafa3a8f7e04",
+    "pins.jsonl": "714237b7688500eb8caea4bb22396ff0a1dae1c533afb86eaf50aef0bcc0e3a4",
+    "roles.csv": "cf6d5e6cce3457893dfa5126fd67bcc0fb3512c6d641fa1ea26fa2ce1789c3b8",
+    "seed_changes.csv": "8e5d7fa186102feff936d1bb574dfbf8d2b61cdbffc9023f6b0cb1b5cdbe4bb9",
+    "summary.csv": "98e208b4c03edf369dd8bf49c84b32ecd88775be785c33a1a3f6b2cfca38523a",
+    "transitions.csv": "70ccb98c7fe04af2d9fb16d1d3cad8ff7640887955b27b3a9d5ca16705e190c9"
+  }
+}

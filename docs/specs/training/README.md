@@ -71,3 +71,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [094 · Báo cáo đối chứng B3 và W50](../../../reports/kaggle-094.md) · [Bàn giao](../../next_turn/2026-12-28-094-url-structure.md) · [Bài học](../../rut_kinh_nghiem/2026-12-28-094-url-structure.md).
 
 [095 · Vì sao B3 tăng Recall nhưng W50 tăng ít](003-b1-b3-lock/spec.md#sc-095--vì-sao-b3-tăng-recall-nhưng-w50-tăng-ít) · [Kế hoạch](003-b1-b3-lock/plan.md#sc-095) · [Checklist](003-b1-b3-lock/tasks.md#sc-095--đối-chiếu-quyết-định-b3-và-w50).
+
+[095 · Báo cáo vì sao B3 tăng Recall nhưng W50 tăng ít](../../../reports/kaggle-095.md) · [Bàn giao](../../next_turn/2026-12-28-095-w50-recall.md) · [Bài học](../../rut_kinh_nghiem/2026-12-28-095-w50-recall.md).

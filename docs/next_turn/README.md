@@ -1,5 +1,7 @@
 # Tiếp tục huấn luyện
 
+**Sau 095** · [Lượt 095](2026-12-28-095-w50-recall.md) · [Báo cáo](../../reports/kaggle-095.md)
+
 **Sau 094** · [Lượt 094](2026-12-28-094-url-structure.md) · [Báo cáo](../../reports/kaggle-094.md)
 
 **Sau 093** · [Lượt 093](2026-12-28-093-temporal-controls.md) · [Báo cáo](../../reports/kaggle-093.md)

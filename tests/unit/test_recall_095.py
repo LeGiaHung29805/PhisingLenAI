@@ -81,3 +81,46 @@ def test_rebuild_094_stage_before_subsetting(tmp_path):
             visit(sub)
 
     visit(top)
+
+
+def test_reject_inconsistent_margin_direction():
+    from phisingml.training.leakage_guard import LeakageError
+    from phisingml.training.report_095 import validate_cell
+
+    p = [0.55, 0.2, 0.85, 0.3]
+    t = {"B1": 0.5, "B3": 0.5, "W50": 0.6}
+    output = []
+    job.tally95(
+        output,
+        defaultdict(lambda: defaultdict(int)),
+        47,
+        1,
+        1,
+        "tune",
+        np.array([1, 1, 1, 0]),
+        np.arange(4),
+        np.zeros(4, bool),
+        scores(p, [0.2, 0.2, 0.4, 0.7]),
+        scores(p, [0.6, 0.9, 0.8, 0.9]),
+        t,
+        t,
+    )
+    cell = next(x for x in output if x["b3_before"] == 0 and x["b3_after"] == 1)
+    validate_cell(cell)
+    with pytest.raises(LeakageError, match="direction coverage"):
+        validate_cell({**cell, "B3_score_only": 0})
+
+
+def test_reject_shifted_prior_threshold():
+    from phisingml.training.leakage_guard import LeakageError
+    from phisingml.training.report_095 import PREV, records, same_decision
+
+    row = records("folds", PREV)[0]
+    with pytest.raises(LeakageError, match="094 split or cut"):
+        same_decision({**row, "threshold": str(float(row["threshold"]) + 1e-5)}, row)
+
+
+def test_095_real_replay_with_paired_accounting():
+    from phisingml.training.report_095 import check
+
+    check()
