@@ -18,7 +18,7 @@ M3 kiểm tra đường đi từ yêu cầu HTTP tới P1 trên PostgreSQL bằn
 ## Phạm vi thực nghiệm
 
 - [Giao diện suy luận](../inference/registry.py) nhận bản chụp, cấu hình đã ghim, URL riêng, vector theo đúng thứ tự và mặt nạ thiếu giá trị. Mỗi tiến trình giới hạn tám tác vụ tính. Khi hết hạn, tác vụ đang chạy có thể hoàn tất tính toán nhưng không nhận giao dịch hoặc quyền ghi. Mặc định ngân sách một mục là 3 giây, tối đa bằng lease. Sau khi chọn gói, dành 20% phần còn lại cho kiểm chứng và ghi, dành 30% thời gian suy luận cho B1 khi có cả hai. Đây là ngân sách xử lý, chưa phải số đo p95. Chờ pool, truyền HTTP và thời gian commit DB có thể tăng tổng thời gian.
-- Chỉ `create_app` với `Settings(env="test")` nhận adapter kiểm thử. Thay biến môi trường không tự tạo mô hình. [M5](../../../docs/KE_HOACH_TICH_HOP.md) cần bổ sung bộ nạp thật có kiểm hash tệp, kiểm parity, n-gram và điều kiện chất lượng. M6 thực hiện SHAP và kiểm phép cộng. M7 mới nối phiên xác minh. Không mở test ML cuối.
+- Chỉ `create_app` với `Settings(env="test")` nhận adapter kiểm thử. Thay biến môi trường không tự tạo mô hình. [M5](../inference/README.md) nạp trọng số thật có kiểm hash tệp và điều kiện chất lượng. [Phát lại 016](../../../reports/m5-inference.md) kiểm cả n-gram và điểm sau hiệu chuẩn. M6 thực hiện SHAP và kiểm phép cộng. M7 mới nối phiên xác minh. Không mở test ML cuối.
 - M3 không chạy worker định kỳ. Đặt `SNAPSHOT_ROOT` trên kho đã kiểm quyền và làm theo [quy trình dọn tệp](../snapshots/README.md). Thiếu kho cho HTML cần lưu thì trả 503. Không truyền dữ liệu thật vào bộ kiểm thử.
 
 ## Kiểm chứng

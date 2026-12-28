@@ -39,6 +39,7 @@ class Deployment:
     model_revision: int
     kb_revision: int
     kb_hash: str
+    artifact_uri: str = ""
 
     def versions(self, taxonomy: str, policy: str) -> dict:
         return {
@@ -57,7 +58,7 @@ def select_deployment(conn: Connection, mode: str, *, lock: bool = False) -> Dep
     guard = " FOR SHARE" if lock else ""
     row = conn.execute(text(f"""
         SELECT b.id, b.mode, b.artifact_hash, b.feature_schema, b.extractor, b.calibration,
-               r.id, r.question_version, m.revision, k.revision, r.content_hash
+               r.id, r.question_version, m.revision, k.revision, r.content_hash, b.artifact_uri
           FROM app.deployment m JOIN app.model_bundle b ON b.id = m.bundle_id
           JOIN app.deployment k ON k.scope = 'KNOWLEDGE'
           JOIN app.knowledge_release r ON r.id = k.release_id

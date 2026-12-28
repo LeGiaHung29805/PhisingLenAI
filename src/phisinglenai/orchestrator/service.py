@@ -18,7 +18,7 @@ from phisinglenai.assessment.service import (
     SnapshotRecord, read_assessment, save_assessment, select_deployment,
 )
 from phisinglenai.evidence.service import EvidenceProvider, verify
-from phisinglenai.inference.registry import InvalidPrediction, Predictor, infer
+from phisinglenai.inference.registry import InvalidPrediction, Predictor, Registry, infer
 from phisinglenai.observability.service import RequestTrace
 from phisinglenai.persistence import Database
 from phisinglenai.persistence.idempotency import Claim, Replay, claim, complete, fail
@@ -47,6 +47,8 @@ class AssessmentService:
         self.engine = database.engine if database else None
         self.settings = settings
         self.predictor = predictor
+        if predictor is None and settings.model_root:
+            self.predictor = Registry(settings.model_root, settings.env)
         self.evidence = evidence
         self.store = store
         if self.store is None and settings.snapshot_root:

@@ -1,13 +1,13 @@
-# HTTP API · M4
+# HTTP API · M5
 
 [Hợp đồng M0](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [PostgreSQL M1](../persistence/README.md) · [Giám sát M2](../observability/README.md) · [Cấu hình](../../../docs/CONFIGURATION.md)
 
 ## Khởi động và kiểm tra
 
-Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0004](../../../migrations/versions/0004_assessment.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
+Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0005](../../../migrations/versions/0005_model_deployment.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
 
 ```powershell
-uv run --locked --env-file .env uvicorn phisinglenai.api.main:app --no-access-log
+uv run --locked --group ml --env-file .env uvicorn phisinglenai.api.main:app --no-access-log
 ```
 
 | GET công khai | Điều kiện |
@@ -15,7 +15,7 @@ uv run --locked --env-file .env uvicorn phisinglenai.api.main:app --no-access-lo
 | `/api/v1/phishing/health` | 200 và `{"status":"ok"}` nếu tiến trình trả lời. Chỉ ghi log đã che và chỉ số tại tiến trình, không chờ DB |
 | `/api/v1/phishing/ready` | Khả năng phân tích. Thiếu khóa xác thực, DB, B1 APPROVED đang được trỏ, release PUBLISHED có mục hợp lệ và câu hỏi, hoặc bộ nạp model xác nhận đúng gói thì trả 503. 200 chỉ sau khi kiểm đủ |
 
-**Chạy mặc định ở M4 sẽ thấy 503 trên ready.** [Factory](main.py) nhận hàm kiểm gói do adapter M5 cung cấp sau này. Hàm phải xác nhận ID, hash, schema, bộ trích xuất và hiệu chuẩn đang nạp. Chỉ test cô lập mới cấp hàm giả. Không trỏ liveness của cả dịch vụ vào readiness phân tích. Hai probe không yêu cầu xác thực. Quản trị chỉ mở tra cứu một trace. Phiên xác minh còn chờ M7. [P0](context.md) vẫn chạy riêng. Workbench tiếp tục dùng dữ liệu demo.
+**Mặc định ready trả 503.** [M5](../inference/README.md) nạp gói theo `MODEL_BUNDLE_ROOT` và deployment, xác minh cả manifest và trọng số. Chỉ test cô lập mới cấp hàm giả. Không trỏ liveness của cả dịch vụ vào readiness phân tích. Hai probe không yêu cầu xác thực. Phiên xác minh còn chờ M7. [P0](context.md) vẫn chạy riêng. Workbench tiếp tục dùng dữ liệu demo.
 
 ## Ba thao tác yêu cầu quyền USER
 
@@ -26,6 +26,14 @@ Dùng tiền tố `/api/v1/phishing` và Bearer token. Xem [route](routes/assess
 | `POST /analyze` | 200 sau khi lưu P1. Cần URL và `idempotency_key`, có thể kèm HTML hoặc UUID `snapshot_ref`. Thiếu gói khả dụng trả 503 |
 | `POST /analyze/batch` | `items` có 1–100 phần tử. 200 trả `results` theo thứ tự, mỗi phần tử có `index` và một trong `result` hoặc `error`. Giới hạn kích thước áp dụng cho cả lô |
 | `GET /assessments/{id}` | Trả kết quả đã ghi cho chủ lượt. Không chạy lại ML. Khác chủ trả 404, bản ghi cũ thiếu manifest trả 503 |
+
+## Phiên bản và đổi gói
+
+[Ba route M5](routes/models.py) dưới `/api/v1/admin` dùng cùng OIDC, kiểm quyền đang có trong DB, quota và trace. Không cung cấp đường dẫn lưu trữ hoặc dữ liệu nghiên cứu thô.
+
+- `GET /models` cho ML_ENGINEER và AUDITOR, phân trang bằng `cursor` và `limit` từ 1 đến 100. Xem mode, trạng thái, ID, SHA-256, revision đang dùng hoặc null, schema, mã thẻ dữ liệu và các chỉ số được phép. `/ml/runs` chưa mở.
+- `POST /models/promote` và `POST /rollback` chỉ cho RELEASER. Body theo Change, `scope` là `MODEL`. `target_version` có dạng `<id>@<hash-manifest>`. `current_version` là `<id>@<hash-manifest>@<revision>` của cùng tuyến hoặc `NONE@0` khi khởi tạo. Dùng thông tin đã được ML_ENGINEER hoặc AUDITOR đối chiếu. `reason` là REVIEWED, QUALITY, RECOVERY hoặc INCIDENT. Gửi `idempotency_key` riêng cho mỗi thay đổi. Không gửi nội dung tự do. Đổi tri thức chờ M8.
+- Chỉ nhận gói APPROVED nạp được trong môi trường hiện thời. Quay lui đòi gói từng là phiên bản trước trên cùng tuyến và còn hợp lệ. Sai hash, revision, gói bị thu hồi hoặc khóa dùng cho nội dung khác trả 409. Đổi con trỏ, tăng revision, lưu biên nhận và audit trong cùng giao dịch. Gửi lại thành công không đổi con trỏ lần hai. [Kiểm thử](../../../tests/integration/test_model_deployment.py).
 
 ## Đọc một trace
 

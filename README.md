@@ -73,7 +73,7 @@ Các file HTML trong repository cần được mở bằng trình duyệt trên 
 | Bản thử Workbench | Có luồng nhập dữ liệu, cảnh báo, hỏi đáp, lời khuyên và quản trị bằng dữ liệu giả |
 | Tài liệu thiết kế v4.1 | Có yêu cầu sản phẩm, kiến trúc, quy trình xử lý và tiêu chí nghiệm thu |
 | Giao diện React | [M4](frontend/src/features/assessment/README.md) đăng nhập OIDC, gửi một URL hoặc danh sách, xem lại bằng mã và đối chiếu bằng chứng trên API |
-| Phần xử lý FastAPI | Có [health, ready, ba API assessment và tra cứu một trace theo quyền](src/phisinglenai/api/README.md). [M3](src/phisinglenai/orchestrator/README.md) kiểm chứng bằng mô hình giả cách ly. Mặc định chưa thể chấm điểm thật |
+| Phần xử lý FastAPI | Có [API assessment, probe, tra cứu trace và quản trị phiên bản](src/phisinglenai/api/README.md). [M5](src/phisinglenai/inference/README.md) đã kiểm chứng trọng số thật trên DB tạm. Mặc định chưa bật model |
 | Huấn luyện và đánh giá mô hình | Có cấu trúc thư mục và kế hoạch nghiên cứu; chưa có kết quả huấn luyện trong repository |
 | Lưu trữ, đăng nhập và kiểm tra quyền | Có [migration và pool PostgreSQL](src/phisinglenai/persistence/README.md), xác thực access token và kiểm quyền trên server. Cần cấu hình nhà cung cấp OIDC thật trước khi sử dụng |
 
@@ -117,7 +117,7 @@ npm ci
 npm run dev
 ```
 
-Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu mở React. Cấu hình [OIDC và quyền theo tài khoản](docs/CONFIGURATION.md) để gọi API nghiệp vụ. Khi chưa có mô hình M5, `ready` trả 503. Có thể [chạy bộ kiểm tra M4](frontend/src/features/assessment/README.md) với PostgreSQL tạm và bộ dự đoán biệt lập. Workbench chỉ chạy ở lối demo riêng.
+Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu mở React. Cấu hình [OIDC và quyền theo tài khoản](docs/CONFIGURATION.md) để gọi API nghiệp vụ. Khi chưa cấu hình gói B1 và tri thức hợp lệ, `ready` trả 503. Có thể [chạy bộ kiểm tra M4](frontend/src/features/assessment/README.md) với PostgreSQL tạm và bộ dự đoán biệt lập. Workbench chỉ chạy ở lối demo riêng.
 
 Kiểm tra phần xử lý tại `http://127.0.0.1:8000/api/v1/phishing/health`. Kết quả mong đợi:
 

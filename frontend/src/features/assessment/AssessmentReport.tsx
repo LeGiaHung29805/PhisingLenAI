@@ -117,7 +117,7 @@ function Score({ a }: { a: Assessment }) {
     </div>
     {limited && <div className="notice row"><AlertCircle size={18} aria-hidden="true"/>
       <span><strong>Phân tích hạn chế.</strong> {a.evidence.length ? 'Phạm vi đánh giá đã bị thu hẹp.'
-        : 'Chưa có căn cứ được xác nhận cho dự đoán này.'} {reason && <code>{reason}</code>}</span>
+        : 'Chưa có căn cứ được xác nhận cho dự đoán này.'}</span>
     </div>}
   </div>
 }
@@ -154,7 +154,9 @@ function Facts({ a, trace }: { a: Assessment; trace: string }) {
       </section>
       <section className="card block">
         <h3 className="row"><ShieldAlert size={20} aria-hidden="true"/>Dấu hiệu dự đoán</h3>
-        <p>{a.labels.length ? 'Mỗi dấu hiệu được đánh giá riêng, có thể có sai sót.' : 'Chưa có dự đoán cho từng dấu hiệu.'}</p>
+        <p>{a.labels.some(label => label.state !== 'ABSTAIN')
+          ? 'Mỗi dấu hiệu được đánh giá riêng, có thể có sai sót.'
+          : 'Chưa đủ căn cứ để kết luận về từng dấu hiệu.'}</p>
         {a.labels.map(label => <details key={label.id}>
           <summary>
             {labelNames[label.id]}
@@ -179,6 +181,8 @@ function Facts({ a, trace }: { a: Assessment; trace: string }) {
           <CopyId title="Mã truy vết gốc" value={a.trace_id}/>
           <CopyId title="Mã truy vết yêu cầu" value={trace}/>
           <dl>
+            {a.coverage.reason && Object.hasOwn(reasons, a.coverage.reason) &&
+              <div><dt>Mã trạng thái đầu vào</dt><dd><code>{a.coverage.reason}</code></dd></div>}
             <div><dt>Điểm P1 gốc</dt><dd>{a.p1.score}</dd></div>
             <div><dt>Hướng xử lý</dt><dd>{a.route} · Tối đa {a.max_turns} câu</dd></div>
             {(Object.keys(versions) as (keyof typeof versions)[]).map(k =>

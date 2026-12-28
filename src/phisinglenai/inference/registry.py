@@ -1,15 +1,17 @@
-"""M3 serving boundary. Only a test host can inject predictors until M5."""
+"""Snapshot-bound inference with a bounded cache of validated local artifacts."""
 from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from math import isfinite
-from threading import BoundedSemaphore
+from pathlib import Path
+from threading import BoundedSemaphore, Lock
 from time import monotonic
 from types import MappingProxyType
 from typing import Protocol
 from uuid import UUID
 
-from phisinglenai.assessment.service import Deployment
+from phisinglenai.assessment.service import Deployment, select_deployment
+from .bundle import Identity, Loaded, load
 from phisinglenai.features.extractor import snapshot_features
 from phisinglenai.features.schema import A, NAMES
 
@@ -46,9 +48,6 @@ class InferenceInput:
 
 
 class Predictor(Protocol):
-    def ready(self, bundle: str, artifact_hash: str, schema: str, extractor: str,
-              calibration: str) -> bool: ...
-
     def predict(self, item: InferenceInput) -> Prediction:
         """Return a calibrated score for exactly this immutable snapshot and bundle."""
         ...
@@ -90,8 +89,8 @@ def infer(predictor: Predictor, deployment: Deployment, snapshot_id: UUID, url: 
           html: str | None, deadline: float) -> tuple[InferenceInput, Prediction]:
     """Check the pinned identity, schema shape and score. Never mix B1 and B3 scores."""
     def run():
-        if predictor.ready(deployment.bundle, deployment.artifact_hash, deployment.schema,
-                           deployment.extractor, deployment.calibration) is not True:
+        # The registry resolves the pinned object once, inside predict.
+        if not isinstance(predictor, Registry) and not is_ready(predictor, deployment):
             raise RuntimeError("Bundle unavailable")
         full = deployment.mode == "B3"
         values, reason = snapshot_features(url, html if full else None)
@@ -106,3 +105,52 @@ def infer(predictor: Predictor, deployment: Deployment, snapshot_id: UUID, url: 
             or result.bundle != deployment.bundle or not probability(result.score)):
         raise InvalidPrediction()
     return item, result
+
+
+class Registry:
+    """One active artifact per mode and worker. Never cache DB authorization."""
+
+    def __init__(self, root: str, env: str):
+        self.root = Path(root)
+        self.env = env
+        self._cache: dict[str, tuple[Identity, Loaded]] = {}
+        self._locks = {mode: Lock() for mode in ("B1", "B3")}
+
+    def resolve(self, identity: Identity) -> Loaded:
+        # Called after a fresh DB check. No SQL connections held over disk/model I/O.
+        with self._locks[identity.mode]:
+            entry = self._cache.get(identity.mode)
+            if entry is not None and entry[0] == identity and entry[1].unchanged():
+                return entry[1]
+            loaded = load(self.root, identity, self.env)
+            self._cache[identity.mode] = (identity, loaded)
+            return loaded
+
+    def warm(self, engine):
+        # A missing DB, invalid artifact or absent optional ML dependency must
+        # leave liveness, history, administration and the other mode available.
+        for mode in ("B1", "B3"):
+            try:
+                with engine.connect() as conn:
+                    active = select_deployment(conn, mode)
+                if active:
+                    self.resolve(Identity.pinned(active))
+            except Exception:
+                continue
+
+    def predict(self, item: InferenceInput):
+        model = self.resolve(Identity.pinned(item.deployment))
+        if monotonic() >= item.deadline:
+            raise TimeoutError()
+        score = model.score(item.url, item.features)
+        return Prediction(item.snapshot_id, item.deployment.bundle, score)
+
+
+def is_ready(predictor, deployment, fallback=None):
+    if isinstance(predictor, Registry):
+        predictor.resolve(Identity.pinned(deployment))
+        return True
+    probe = getattr(predictor, "ready", fallback)
+    return (predictor is not None and callable(probe)
+            and probe(deployment.bundle, deployment.artifact_hash, deployment.schema,
+                      deployment.extractor, deployment.calibration) is True)

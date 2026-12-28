@@ -84,10 +84,14 @@ def test_public_routes_and_config():
     api = create_app(Settings.load({}))
     assert set(api.openapi()["paths"]) == {
         BASE + path for path in ("/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}")
-    } | {"/api/v1/admin/monitoring/traces/{id}"}
+    } | {"/api/v1/admin/monitoring/traces/{id}", "/api/v1/admin/models",
+         "/api/v1/admin/models/promote", "/api/v1/admin/rollback"}
     with TestClient(api) as client:
         assert client.get(BASE + "/health").json() == {"status": "ok"}
         error(client.get(BASE + "/ready"), 503)
+        error(client.get("/api/v1/admin/models"), 401)
+        error(client.post("/api/v1/admin/models/promote"), 401)
+        error(client.post("/api/v1/admin/rollback"), 401)
         error(client.post(BASE + "/analyze"), 401)
         error(client.post(BASE + "/analyze/batch"), 401)
         error(client.get(BASE + f"/assessments/{uuid4()}"), 401)

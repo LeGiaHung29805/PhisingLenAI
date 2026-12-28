@@ -215,10 +215,11 @@ def test_restore_m3_recovers_frozen_assessment_and_replay_key(cluster, access_db
         if tools:
             dump = pg_tool(origin, "pg_dump", ["--format=custom", "--no-acl"])
             pg_tool(restored, "pg_restore", ["--no-owner", "--exit-on-error"], dump)
-        upgrade(restored, "0004")
+        upgrade(restored, "head")
         with psycopg.connect(restored) as db:
             grant_runtime(db, info["user"])
-            assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0004",)
+            assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0005",)
+            assert db.execute("SELECT to_regclass('app.model_change') IS NOT NULL").fetchone() == (True,)
             assert db.execute("""SELECT resource_id FROM app.idempotency
                               WHERE owner_id=%s AND key=%s AND status='COMPLETE'""",
                               (ticket.principal.id, ticket.key)).fetchone() == (aid,)

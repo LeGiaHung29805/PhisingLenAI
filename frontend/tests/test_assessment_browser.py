@@ -128,7 +128,7 @@ def run_worker(sock, dsn, settings, store, controls, ready, stop, log_path):
 
     pool = Database(dsn)
     try:
-        stub = BrowserStub()
+        stub = None if settings.model_root else BrowserStub()
         app = create_app(settings, database=pool, predictor=stub, evidence=stub, store=store)
         save = app.state.telemetry._save
 
@@ -263,6 +263,19 @@ def test_assessment_browser(case, identity, tmp_path):
                 for marker in ("Workbench_Demo", "fixture-b1", "parcel.example", "secret-marker", "/_lab/"):
                     assert marker not in content
         settings = replace(case.settings, issuer=provider.url, requests_per_minute=300)
+        replay = os.environ.get("M5_REPLAY_ROOT")
+        if replay:
+            from phisinglenai.inference.bundle import Manifest, digest
+            from tests.integration.test_model_replay import register
+            from scripts.pack_m5_016 import WEIGHTS
+
+            settings = replace(settings, env="replay", model_root=replay)
+            with case.db.owner.connect() as db:
+                for mode in ("B1", "B3"):
+                    raw = (Path(replay) / f"run016-{mode}" / "manifest.json").read_bytes()
+                    manifest = Manifest.model_validate_json(raw)
+                    assert manifest.weights_sha256 == WEIGHTS[mode] and manifest.status == "RESEARCH_ONLY"
+                    register(db, manifest.identity(digest(raw)))
         with workers(case, settings, [first, second], tmp_path) as controls:
             edge = Edge(case, controls, [first.getsockname()[1], second.getsockname()[1]])
             app = Starlette(routes=[
@@ -283,8 +296,29 @@ def test_assessment_browser(case, identity, tmp_path):
                 )
             if process.returncode != 0:
                 raise AssertionError(process.stdout[-2600:])
-            assert provider.exchanges >= 5 and not provider.codes
-        check_database(case, output, support)
+            assert provider.exchanges >= (2 if replay else 5) and not provider.codes
+        if replay:
+            check_replay(case, output)
+        else:
+            check_database(case, output, support)
+
+
+def check_replay(sample, output):
+    records = json.loads((output / "browser.json").read_bytes())["records"]
+    assert len(records) == 8 and {r["worker"] for r in records} == {"0", "1"}
+    assert sample.counts() == (4, 4, 4)
+    with sample.db.owner.connect() as db:
+        for record in records:
+            row = db.execute("""
+                SELECT a.bundle_id, a.p1, m.status, m.versions->>'bundle',
+                       (SELECT count(*) FROM app.trace_event t
+                         WHERE t.trace_id=a.trace_id AND t.stage='assessment_committed')
+                  FROM app.assessment a JOIN app.assessment_manifest m ON m.assessment_id=a.id
+                 WHERE a.id=%s
+            """, (record["assessment"],)).fetchone()
+            bundle = "run016-" + record["mode"]
+            assert row[0] == row[3] == bundle and row[2] == "DEGRADED" and row[4] == 1
+            assert abs(float(row[1]) - record["p1"]["score"]) < 1e-6
 
 
 def check_database(sample, output, staff):

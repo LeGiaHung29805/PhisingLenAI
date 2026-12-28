@@ -40,6 +40,8 @@ uv run --locked python scripts/grant_runtime.py --role phising_runtime
 
 Sau 0004, chạy lại script cấp quyền. API có thể tạo và đọc bản chụp, P1, bộ bằng chứng, nhãn và manifest. Các cột khóa phục vụ kiểm phiên bản bị chặn sửa bằng trigger. Chỉ cấp quyền dọn tệp theo [hướng dẫn snapshot](../snapshots/README.md) cho role riêng.
 
+Sau [0005](../../../migrations/versions/0005_model_deployment.py), chạy lại lệnh cấp quyền. Role runtime chỉ đọc một số cột biên nhận và gọi hàm đổi con trỏ đã kiểm RELEASER. Không cấp trực tiếp quyền đổi trạng thái model hoặc sửa deployment. Kiểm tra [quy trình quản trị model](../api/README.md) trước khi đổi gói. Giữ phiên bản cũ còn hiệu lực để quay lui. Bản sao DB không chứa trọng số, cần giữ riêng đúng các tệp đã ghim theo hash.
+
 ## Kiểm thử và khôi phục
 
 Đặt `CONTEXT_TEST_DSN` trỏ tới cụm PostgreSQL thử cô lập. Tài khoản thử được tạo DB và role, không dùng DSN của dịch vụ. Đặt `PG_TEST_BIN` trỏ tới thư mục có `pg_dump` và `pg_restore` cùng phiên bản máy chủ, DSN thử có host, port và user.
