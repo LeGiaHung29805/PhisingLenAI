@@ -1,6 +1,6 @@
 # Hợp đồng HTTP cho giao diện và backend
 
-[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Toàn bộ thao tác khác trong bảng dưới đều chờ triển khai hoặc gắn vào ứng dụng. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. M5 [đã kiểm chứng nạp mô hình thật](../../../../src/phisinglenai/inference/README.md) trên môi trường replay. M4 nối [React](../../../../frontend/src/features/assessment/README.md) và mở đọc một trace theo quyền. P0 có [ứng dụng con riêng](../../../../src/phisinglenai/api/context.md), chưa nhận lưu lượng từ app chính.
+[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Toàn bộ thao tác khác trong bảng dưới đều chờ triển khai hoặc gắn vào ứng dụng. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. M5 [đã kiểm chứng nạp mô hình thật](../../../../src/phisinglenai/inference/README.md) trên môi trường replay. M4 nối [React](../../../../frontend/src/features/assessment/README.md) và mở đọc một trace theo quyền. M7 mở [phiên xác minh, P0 và tùy chọn](../../../../src/phisinglenai/verification/README.md).
 
 ## Quy ước
 
@@ -48,11 +48,11 @@ Tiền tố đầy đủ là `/api/v1/phishing/assessments/{assessment}/sessions
 | Thao tác | Đầu vào và hành vi | Kết quả |
 |---|---|---|
 | GET tại gốc | Xác thực chủ, phiên, hạn và nguồn | 200 với revision, release và danh sách mã |
-| POST `/proposals` | Gửi topic, object_key, code và revision. Dùng `retract` để rút một ý. Adapter M7 phải xử lý khóa lặp của API công khai trước khi chuyển body cho model P0 nội bộ | 201 với proposal_id và mã bị thay. Hết hạn sau tối đa 10 phút hoặc khi phiên hết hạn |
+| POST `/proposals` | Gửi topic, object_key, code, revision và `idempotency_key`. Dùng `retract` để rút một ý. API M7 kiểm tra khóa lặp trong giao dịch P0 | 201 với proposal_id và mã bị thay. Hết hạn sau tối đa 10 phút hoặc khi phiên hết hạn |
 | POST `/confirm` | Giữ cùng request_id, proposal_id và revision khi thử lại. Không sinh request_id mới cho một lần xác nhận đã gửi | 200 với revision và replayed. Chỉ đọc dữ kiện hiện hành qua GET |
 | DELETE tại gốc | Header khóa lặp, body revision. Đóng phiên và tạo yêu cầu PURGE. Giữ P1 và sổ ngân sách | 200 với biên nhận |
 
-App con hiện trả lỗi dạng `detail`. M7 cần chuyển sang Error chuẩn, giữ trace của middleware M2, xử lý khóa lặp ở biên và kiểm tra phiên dùng chung với verify. Chưa thể gọi các đường dẫn này qua API chính ở M0.
+M7 dùng Error chuẩn và trace của middleware M2 trên app chính. App con P0 vẫn dùng `detail` cho thử nghiệm riêng. `Session.why` cho biết lý do hỏi và `Session.answers` liệt kê câu trả lời có cấu trúc còn hiệu lực với `turn_id` để sửa. Khi `route=SKIP`, chỉ yêu cầu thêm một câu bằng `deep_check=true`.
 
 ## Quản trị
 

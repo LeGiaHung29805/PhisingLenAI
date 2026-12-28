@@ -492,9 +492,11 @@ async function extraCases(a, first, own) {
   await heading(a, 'Chưa thể tra cứu')
   assert(!(await body(a)).includes(first.trace_id))
   await address(a).fill(own.assessment_id)
+  const fixtureRequest = a.waitForRequest(r => new URL(r.url()).pathname === base + '/assessments/' + own.assessment_id)
   await act(a, 'SWITCH_OWN', base + '/assessments/' + own.assessment_id, 200, () => button(a, 'Xem kết quả').click())
   await heading(a, 'Rủi ro trung bình')
   assert(!(await body(a)).includes(first.assessment_id))
+  await verification(a, own, await (await fixtureRequest).headerValue('authorization'))
   await checkStorage(a)
 }
 
@@ -540,4 +542,57 @@ async function errorsAndExpiry(page, own) {
   assert.equal(page.url(), origin + '/')
   assert(!await address(page).count())
   await checkStorage(page)
+}
+
+// M7 API exercise using only the synthetic OIDC fixture in memory. The React page
+// reloads the real assessment after the losing tab gets 409. The full UI is M10.
+async function verification(page, original, authorization) {
+  const other = await page.context().newPage()
+  const id = () => crypto.randomUUID()
+  const call = (tab, path, body, method = 'POST') => tab.evaluate(async args => {
+    const response = await fetch(args.path, {
+      method: args.method, credentials: 'omit', redirect: 'error', cache: 'no-store',
+      headers: { authorization: args.authorization, 'content-type': 'application/json',
+        'idempotency-key': args.key },
+      body: JSON.stringify(args.body),
+    })
+    return { status: response.status, worker: response.headers.get('x-test-worker'),
+      result: response.status === 204 ? null : await response.json() }
+  }, { path, method, authorization, body, key: id() })
+  try {
+    await other.goto(origin)
+    const readPath = base + '/assessments/' + original.assessment_id
+    const start = { assessment_id: original.assessment_id, idempotency_key: id() }
+    const first = await call(page, base + '/verify/start', start)
+    const resumed = await call(other, base + '/verify/start', start)
+    assert.equal(first.status, 200)
+    assert.notEqual(first.worker, resumed.worker)
+    assert.deepEqual(first.result, resumed.result)
+    const session = first.result
+    const path = readPath + '/sessions/' + session.session_id + '/context'
+    const preview = await call(page, path + '/proposals', { revision: 0, object_key: 'A',
+      topic: 'CHAT', code: 'PENDING', idempotency_key: id() })
+    assert.equal(preview.status, 201)
+    const confirmed = await call(page, path + '/confirm', { revision: 0,
+      proposal_id: preview.result.proposal_id, request_id: id() })
+    assert.deepEqual(confirmed.result, { revision: 1, replayed: false })
+    const answer = { session_id: session.session_id, session_version: 1, question_id: session.pending_question_id }
+    const replies = await Promise.all([page, other].map((tab, i) => call(tab, base + '/verify/answer',
+      { ...answer, answer: i ? 'UNKNOWN' : 'NO', idempotency_key: id() })))
+    assert.deepEqual(replies.map(r => r.status).sort(), [200, 409])
+    assert.notEqual(replies[0].worker, replies[1].worker)
+    const { session: latest, ...result } = await act(page, 'M7_RELOAD', readPath, 200, () => page.reload())
+    assert.deepEqual(result, original)
+    assert.deepEqual(latest, replies.find(r => r.status === 200).result)
+    assert.equal(latest.session_version, 2)
+    assert.equal(latest.p2_shadow, null)
+    assert.equal(latest.state, 'COMPLETED')
+    await heading(page, 'Rủi ro trung bình')
+    const removed = await call(page, base + '/verify/sessions/' + session.session_id, undefined, 'DELETE')
+    assert.equal(removed.status, 204)
+    assert.deepEqual((await call(other, readPath, undefined, 'GET')).result, original)
+    await checkStorage(other)
+  } finally {
+    await other.close()
+  }
 }

@@ -188,7 +188,7 @@ class Edge:
         # Alternate successive requests to each operation, including retries.
         index = self.attempts.get(path, 0) % 2
         self.attempts[path] = index + 1
-        headers = {k: v for k, v in request.headers.items() if k in ("content-type", "authorization")}
+        headers = {k: v for k, v in request.headers.items() if k in ("content-type", "authorization", "idempotency-key")}
         if path.endswith(("/health", "/ready")):
             assert "authorization" not in headers
         async with httpx.AsyncClient(trust_env=False, timeout=15) as client:
@@ -287,13 +287,17 @@ def test_assessment_browser(case, identity, tmp_path):
                     manifest = Manifest.model_validate_json(raw)
                     assert manifest.weights_sha256 == WEIGHTS[mode] and manifest.status == "RESEARCH_ONLY"
                     register(db, manifest.identity(digest(raw)))
+        if not settings.model_root:
+            with case.db.owner.connect() as db:
+                db.execute("INSERT INTO app.context_code VALUES (%s,'CHAT','PENDING',1,'example')",
+                           (case.release,))
         with workers(case, settings, [first, second], tmp_path) as controls:
             edge = Edge(case, controls, [first.getsockname()[1], second.getsockname()[1]])
             app = Starlette(routes=[
                 Route("/oidc/.well-known/openid-configuration", provider.discovery),
                 Route("/oidc/authorize", provider.authorize),
                 Route("/oidc/token", provider.token, methods=["POST"]),
-                Route("/api/{path:path}", edge.proxy, methods=["GET", "POST"]),
+                Route("/api/{path:path}", edge.proxy, methods=["GET", "POST", "DELETE"]),
                 Route("/_lab/counts", edge.counts),
                 Route("/_lab/{scenario}", edge.control, methods=["POST"]),
                 Mount("/", StaticFiles(directory=dist, html=True)),
@@ -385,7 +389,11 @@ def check_database(sample, output, staff):
             FROM app.assessment a JOIN app.evidence e ON (a.id,a.snapshot_id)=(e.assessment_id,e.snapshot_id)
             WHERE a.id=%s GROUP BY a.owner_id, a.trace_id, e.snapshot_id
         """, (first["assessment"],)).fetchone() == (sample.owner, first["trace"], first["snapshot"], ["E01", "E02"])
-        assert db.execute("SELECT count(*) FROM app.verification_session").fetchone() == (0,)
+        assert db.execute("""SELECT state,revision,p2_shadow FROM app.verification_session"""
+                          ).fetchall() == [("EXPIRED", 3, None)]
+        assert db.execute("SELECT count(*) FROM app.context_outbox WHERE kind='PURGE'").fetchone() == (1,)
+        assert db.execute("SELECT count(*) FROM app.llm_reservation").fetchone() == (0,)
+        assert db.execute("SELECT count(*) FROM app.answer_revision").fetchone() == (0,)
     evidence["sources"] = ["React (HTTPS)", "Uvicorn workers 0/1", "app.trace_event", "app.audit_event",
                            "app.assessment", "app.snapshot", "app.evidence"]
     (output / "browser.json").write_text(json.dumps(evidence, indent=2), encoding="utf8")

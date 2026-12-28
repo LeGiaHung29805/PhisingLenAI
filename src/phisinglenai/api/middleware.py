@@ -17,10 +17,20 @@ ROUTES = {
     ("GET", "/api/v1/admin/models"): "read_models",
     ("POST", "/api/v1/admin/models/promote"): "promote_model",
     ("POST", "/api/v1/admin/rollback"): "rollback_model",
+    ("POST", BASE + "/verify/start"): "verify_start",
+    ("POST", BASE + "/verify/answer"): "verify_answer",
+    ("GET", BASE + "/preferences"): "read_preferences",
+    ("PATCH", BASE + "/preferences"): "patch_preferences",
     ("GET", BASE + "/health"): "health",
     ("GET", BASE + "/ready"): "ready",
     ("POST", BASE + "/analyze"): "analyze",
     ("POST", BASE + "/analyze/batch"): "analyze_batch",
+}
+_VERIFY_PATH = re.compile(BASE + "/verify/sessions/[^/]+")
+_CONTEXT_PATH = re.compile(BASE + "/assessments/[^/]+/sessions/[^/]+/context(/proposals|/confirm)?")
+_CONTEXT_OPERATIONS = {
+    ("GET", None): "context_read", ("DELETE", None): "context_delete",
+    ("POST", "/proposals"): "context_propose", ("POST", "/confirm"): "context_confirm",
 }
 _ASSESSMENT_PATH = re.compile(BASE + "/assessments/[^/]+")
 
@@ -81,6 +91,10 @@ class RequestBoundary:
             operation = "read_assessment"
         elif scope["method"] == "GET" and _TRACE_PATH.fullmatch(scope["path"]):
             operation = "read_trace"
+        elif scope["method"] == "DELETE" and _VERIFY_PATH.fullmatch(scope["path"]):
+            operation = "verify_delete"
+        elif match := _CONTEXT_PATH.fullmatch(scope["path"]):
+            operation = _CONTEXT_OPERATIONS.get((scope["method"], match[1]), "unknown")
         trace = self.telemetry.start(operation)
         state = scope.setdefault("state", {})
         state.update(trace=trace, trace_id=trace.trace_id)

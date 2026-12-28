@@ -5,6 +5,7 @@ from math import fsum
 import os
 from pathlib import Path
 from time import perf_counter
+from uuid import uuid4
 
 import pytest
 
@@ -73,6 +74,7 @@ if os.getenv("M5_REPLAY_ROOT"):
         with case.client(use_stub=False, env="replay", model_root=str(root),
                          requests_per_minute=200) as client:
             assert client.get(BASE + "/ready").status_code == 200
+            originals = []
             for mode, summary in results.items():
                 timings, errors, residuals = [], [], []
                 counts_by_type = Counter()
@@ -118,6 +120,7 @@ if os.getenv("M5_REPLAY_ROOT"):
                     assert (result["p1"]["level"], result["route"], result["max_turns"]) == gate(expected)
                     assert ok(client.post(ANALYZE, json=body)) == result
                     assert ok(client.get(READ + result["assessment_id"])) == result
+                    originals.append(result)
                     with case.db.owner.connect() as db:
                         row = db.execute("""SELECT artifact_hash,versions,xai FROM app.assessment_manifest
                                             WHERE assessment_id=%s""", (result["assessment_id"],)).fetchone()
@@ -132,4 +135,25 @@ if os.getenv("M5_REPLAY_ROOT"):
                 summary.update(counts_by_type, max_residual=max(residuals),
                                http_max=max(errors), p95_ms=float(np.percentile(timings, 95)), n=len(errors))
             assert case.counts() == (24, 24, 24)
+            # M7 must preserve the actual signed XAI proof and unrounded score in both modes.
+            for original in originals:
+                aid = original["assessment_id"]
+                response = client.post(BASE + "/verify/start", json=dict(
+                    assessment_id=aid, idempotency_key=str(uuid4()), deep_check=True))
+                assert response.status_code == 200
+                session = response.json()
+                if original["max_turns"]:
+                    assert session["state"] == "ACTIVE"
+                    response = client.post(BASE + "/verify/answer", json=dict(
+                        session_id=session["session_id"], session_version=0,
+                        question_id=session["pending_question_id"], answer="UNKNOWN",
+                        idempotency_key=str(uuid4())))
+                    assert response.status_code == 200
+                    session = response.json()
+                    assert session["state"] == "COMPLETED"
+                else:
+                    assert session["stop_reason"] == "EXPLAIN_ONLY"
+                assert session["p2_shadow"] is None
+                assert ok(client.get(READ+aid)) == dict(original, session=session)
+            assert case.counts()[:2] == (24, 24)
         print("M5_REAL", json.dumps(results, sort_keys=True))

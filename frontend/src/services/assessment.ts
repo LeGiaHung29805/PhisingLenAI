@@ -1,3 +1,4 @@
+import { validSession } from './verification.ts'
 import { validXai } from './xai.ts'
 import { createApiClient } from './api.ts'
 import type { components } from './api.generated'
@@ -33,6 +34,7 @@ const versionKeys = ['bundle', 'kb', 'questions', 'extractor', 'calibration', 't
 export function validAssessment(value: unknown): value is Assessment {
   const a = value as Assessment
   if (!a || !validId(a.assessment_id) || !validId(a.trace_id) || a.p2_shadow !== null
+    || (a.session != null && !validSession(a.session, validId))
     || !['OK', 'DEGRADED'].includes(a.status) || !['B1', 'B3', 'B4'].includes(a.mode)
     || !probability(a.p1?.score) || !['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(a.p1.level)
     || !['SKIP', 'EXPLAIN_ONLY', 'VERIFY'].includes(a.route)
