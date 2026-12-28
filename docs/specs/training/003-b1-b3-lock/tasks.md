@@ -676,3 +676,10 @@ Rà cục bộ, không có job huấn luyện 092. 370 kiểm thử đạt. Đã
 [Job Kaggle 155725872 v2 COMPLETE](https://www.kaggle.com/code/thomastedison/phisinglenai-temporal-controls-093/versions/2) · [Báo cáo](../../../../reports/kaggle-093.md) · [Bảng so cặp](../../../../reports/kaggle-093/contrasts.csv) · [Bàn giao](../../../next_turn/2026-12-28-093-temporal-controls.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-28-093-temporal-controls.md).
 
 Đã đọc 93 cặp nhật ký gồm 075B và khóa kế hoạch `8a12605`. v1 dừng do thứ tự ID nhóm. v2 `f1ad00f` khớp 091 trên 5 seed, 100 lần fit, 150 hiệu chuẩn, 250 ngưỡng và 379 kiểm thử đạt. OOO 61,52% / 1,18%. MOO 64,47% / 1,06% trên cùng số hàng và cơ cấu nhãn. PLUS 67,58% / 1,15% sau khi thêm các nhóm muộn ngoài fold. MOO và PLUS chỉ dùng cho nghiên cứu. [Rà 7 nguồn](../../../../reports/kaggle-093/metadata.json), chưa có nguồn mới đủ điều kiện. Giữ F9104, F9204, T019 và G2 mở. Giữ 016, 020, 022, ROOT 083, validation, xác nhận và test đóng. Không dùng CompPhish.
+
+### SC-094 · Kiểm soát cấu trúc URL và đối chiếu W50
+
+- [ ] F9401 Đọc đủ nhật ký và sổ rủi ro, chạy kiểm tra lịch sử, đăng ký so cặp trước khi chạy.
+- [ ] F9402 Kiểm bốn phương án trên các vị trí chung, tách nhóm, đối chiếu OOO 093 và pool 083 trên Kaggle.
+- [ ] F9403 Kiểm đủ 325 fit B3, 975 ngưỡng, độ phủ ghép, FPR, các lát cắt và độ nhạy nhóm lớn.
+- [ ] F9404 Báo song song B3 và W50 đúng mẫu số, ghi bằng chứng, giới hạn, nhật ký và bước sau.

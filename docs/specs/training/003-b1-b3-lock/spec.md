@@ -417,3 +417,11 @@ Phân biệt kết quả pilot, kiểm tổng quát theo thời gian và xác nh
 Trên cùng 3.704 trang muộn của [091](../../../../reports/kaggle-091.md), kiểm riêng tác động của số hàng, đợt thu của dữ liệu học, hiệu chuẩn và chọn ngưỡng. Ưu tiên phép so cặp đổi một phần nhóm học cũ sang nhóm cùng đợt với đích, giữ chính xác số nhóm, cỡ nhóm, thứ tự nhãn và số trang mỗi lớp. Tách độ phân biệt khỏi thay đổi điểm cắt. Đánh giá nghiên cứu, chưa dùng để thay mô hình. Giữ khóa B3 016 (62 cột), baseline 022, chuẩn 020, ROOT 083 và ngưỡng cũ. Không mở validation, test, xác nhận độc lập, dữ liệu CompPhish hoặc dùng ID lỗi. Không train lại B1 hoặc W50.
 
 Chỉ nhóm cũ dùng cho cả learn, cal và tune mới là đánh giá thuần theo thời gian. Các đối chứng dùng trang cùng đợt là phép chẩn đoán trên nhóm tách rời. Rà thêm metadata LNU-Phish và nguồn Việt Nam theo T019, không nhận mẫu, gửi yêu cầu truy cập hoặc gộp nguồn chưa đủ điều kiện.
+
+### SC-094 · Cấu trúc URL và Recall B3
+
+Vì sao thay nhóm học trong [093](../../../../reports/kaggle-093.md) tăng Recall B3? Trên cùng các vị trí ghép được, so lấy nhóm mới theo cỡ và nhãn với ba ràng buộc bổ sung gồm giao thức, có đường dẫn ngoài gốc, hoặc cả hai. Không thêm cột hay đổi thuật toán. Tách tác động lên quyết định khỏi biến động theo nhóm, điểm cắt và số lượng mẫu.
+
+Báo B3 và W50 song song trên cùng trang và cùng fold. Tái tạo riêng B1 ROOT 083 theo công thức đã khóa, dùng chung giữa các phương án. Chuỗi thời gian của pool URL ngoài pilot chưa được chứng minh. Chỉ B3 dùng toàn bộ nhóm cũ là đối chứng thuần thời gian. Luôn đặt mốc W50 86,27% / 1,40% toàn pilot ở bảng riêng. Đánh giá nghiên cứu, chưa dùng để chọn mô hình triển khai hay duyệt G2.
+
+Giữ 016, chuẩn 020, baseline 022, ROOT 083 và các ngưỡng lịch sử. Không dùng ID lỗi, CompPhish, validation, xác nhận hay test. Không fit tại máy cá nhân.
