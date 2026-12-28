@@ -79,3 +79,14 @@ def test_offline_stage(tmp_path):
 
     defined = {s.get_name() for s in table.get_symbols() if s.is_assigned() or s.is_imported() or s.is_namespace()}
     assert not refs(table) - defined - set(dir(builtins))
+
+
+def test_preserves_lexical_group_codes_for_091_split():
+    numeric = np.array([1,2,10,11])
+    names = numeric.astype(str)
+    order = t.group_order93(names,numeric)
+    assert np.unique(order,return_inverse=True)[1].tolist()==[0,3,1,2]
+    with pytest.raises(AssertionError):
+        t.group_order93(numeric,numeric)
+    with pytest.raises(AssertionError):
+        t.group_order93(names[::-1],numeric)

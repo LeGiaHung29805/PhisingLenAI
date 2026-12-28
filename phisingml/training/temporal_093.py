@@ -43,6 +43,12 @@ def verified(name, expected):
     return path
 
 
+def group_order93(reference, numeric):
+    # 006 and 091 encoded IDs as strings. np.unique assigns group codes in sorted order.
+    assert reference.dtype.kind == "U" and np.array_equal(reference,numeric.astype(str))
+    return reference
+
+
 def inputs93():
     frame = pd.read_parquet(verified("phresh005.parquet", BASE_FILES["phresh005.parquet"]),
                              filters=[("split","=","train")],
@@ -56,11 +62,11 @@ def inputs93():
     assert np.isfinite(x[full]).all() and np.isin(y,[0,1]).all()
     with np.load(verified("intl-keys.npz", BASE_FILES["intl-keys.npz"]),allow_pickle=False) as keys:
         ix = np.flatnonzero(keys["splits"] == "train")
-        assert np.array_equal(keys["groups"][ix].astype(str),frame.group_id.to_numpy().astype(str))
+        original = group_order93(keys["groups"][ix],frame.group_id.to_numpy())
     ids = [INFO["split"]+"/"+str(i) for i in ix]
     partitions = partitions65(full,x[full])
     bridge = np.load(verified("groups070.npy",BRIDGE["sha256"]),allow_pickle=False)
-    g = combined_groups(frame.group_id.to_numpy(),full,partitions["dom"])
+    g = combined_groups(original,full,partitions["dom"])
     g = combined_groups(g,np.ones(len(y),bool),bridge)
     assert len(np.unique(g))==8321 and len(np.unique(g[full]))==8232
     axes = np.load(verified("axes066.npy",AXES["sha256"]),allow_pickle=False)
@@ -266,7 +272,8 @@ def run93():
     for seed in SEEDS:
         roles,used = forward91(g,full,late,seed)
         prior = proof93(ids,g,roles,seed,1,reference=True)
-        assert _digest(prior)==REFERENCE[seed] and len(used)==9931
+        print("ROLE PROOF",seed,len(used),_digest(prior),REFERENCE[seed],flush=True)
+        assert len(used)==9931 and _digest(prior)==REFERENCE[seed]
         target = roles[3]
         assert np.array_equal(target,np.flatnonzero(keep))
         pred = {name:np.zeros(len(g),bool) for name in ARMS}
