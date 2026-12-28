@@ -9,6 +9,7 @@ from psycopg.types.json import Jsonb
 
 from pydantic import BaseModel, ConfigDict
 
+from phisinglenai.observability.service import request_environment
 from phisinglenai.knowledge.contracts import Identifier
 from phisinglenai.knowledge.retrieval import live_heads
 from phisinglenai.verification.policy import GUIDE
@@ -128,7 +129,7 @@ def publish(cur, s, plan, outcome: Outcome):
 
 
 def _unmatched(cur, s, known, lookup):
-    if not s["explain_model"] or not cur.execute("""
+    if not s.get("explain_enabled", True) or not s["explain_model"] or not cur.execute("""
         SELECT 1 FROM app.preference WHERE principal_id=%s AND allow_explain
             AND explain_generation=%s FOR SHARE
     """, (s["owner_id"], s["explain_generation"])).fetchone():
@@ -196,6 +197,16 @@ def recommend(cur, s, facts, *, remember=False):
     s.pop("plan", None)
     try:
         with cur.connection.transaction():
+            env = request_environment.get()
+            if env:
+                # A control change cannot race the final review/commit of dispatch.
+                cur.execute("SELECT pg_advisory_xact_lock_shared(hashtextextended(%s,11026))", (env,))
+                controls = cur.execute("""
+                    SELECT rag_enabled,explain_enabled FROM app.ops_control WHERE env=%s
+                """, (env,)).fetchone()
+                if controls and not controls["rag_enabled"]:
+                    return fallback("LOCAL_ONLY", "OFF")
+                s["explain_enabled"] = not controls or controls["explain_enabled"]
             return _recommend(cur, s, facts, remember)
     except (psycopg.Error, ValueError, TimeoutError, OSError):
         s.pop("plan", None)

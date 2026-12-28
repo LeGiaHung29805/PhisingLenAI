@@ -1,6 +1,8 @@
 # Giám sát và truy vết từ giao diện đến PostgreSQL
 
-**Thiết kế đề xuất cho M2, M11 và M12** trong [kế hoạch tích hợp](KE_HOACH_TICH_HOP.md). Nền `develop@57a3b49` mới có logger và bảng cục bộ cho API ngữ cảnh. Các sự kiện, bộ thu, báo động và dashboard bên dưới là công việc cần triển khai.
+**M11 trên nhánh `feature/observability-admin`** · [Kết quả và giới hạn](../reports/m11-monitoring.md) · [Quy trình triển khai](../src/phisinglenai/observability/README.md) · [Dashboard](../frontend/src/features/admin/README.md) · [Kế hoạch tích hợp](KE_HOACH_TICH_HOP.md).
+
+M2–M10 đã cung cấp sổ nghiệp vụ, sự kiện và định danh. M11 bổ sung sổ nhận, đối soát trace, chỉ số, giao diện có phân quyền, bộ thu thập và cảnh báo trong ứng dụng. Các bảng dưới mô tả phạm vi đích đến M12. Những mục cần hạ tầng hoặc người đo độc lập được tách trong báo cáo M11.
 
 **Câu hỏi nghiệm thu** · Người dùng báo “bấm kiểm tra hai lần, lần sau báo lỗi”. Với một mã tra cứu, người trực phải biết yêu cầu bị từ chối ở đâu, có bao nhiêu P1 đã ghi, có đổi phiên bản hay không và có gửi diễn giải ra ngoài hay chưa. Người trực không cần xem URL hoặc nội dung hội thoại.
 
@@ -74,7 +76,7 @@
 
 ## 3. Dashboard và cách tính chỉ số
 
-Đặt ba điểm đọc dưới `/api/v1/admin/monitoring`. `GET /traces/{id}` đã có thiết kế v4.1. `GET /summary` và `GET /traces` cần bổ sung. Mỗi tổng hợp trả cửa sổ đo, môi trường, `as_of`, n, mẫu số áp dụng và trạng thái dữ liệu. Hiển thị “Chưa đủ mẫu” khi mẫu số bằng 0, “Thiếu dữ liệu” khi mất sự kiện, “Dữ liệu cũ” khi vượt độ trễ. Từ biểu đồ có thể mở trace đã che theo quyền, không đưa ID vào nhãn time series.
+Đặt ba điểm đọc dưới `/api/v1/admin/monitoring`. M11 cung cấp `GET /traces/{id}`, `GET /summary`, `GET /traces` và `GET /compare`. Cả tra cứu, so sánh và mở theo mã đều cần phiếu. Mỗi tổng hợp trả cửa sổ đo, môi trường, `as_of`, n, mẫu số áp dụng và trạng thái dữ liệu. Hiển thị “Chưa đủ mẫu” khi mẫu số bằng 0, “Thiếu dữ liệu” khi mất sự kiện, “Dữ liệu cũ” khi vượt độ trễ. Từ biểu đồ có thể mở trace đã che theo quyền, không đưa ID vào nhãn time series.
 
 | Màn hình · người trực | Chỉ số và mẫu số | Khi bất thường |
 |---|---|---|
@@ -87,6 +89,10 @@
 | D7 · Độ tin cậy dữ liệu · vận hành và kiểm toán | Tỷ lệ attempt đủ mốc / số attempt độc lập tại ingress, chênh lệch đồng hồ, tuổi sự kiện, khoảng trống audit, số sự kiện rơi và bị bộ lọc chặn | Kiểm trễ exporter và lỗi schema. Đối chiếu DB với log đã che. Không tăng tải khi không biết độ phủ |
 
 **Giới hạn nhãn** gồm env, operation, mode, stage, nhóm status, reason đã chuẩn hóa và số ít phiên bản đang hoạt động. Lưu chi tiết từng phiên bản dài hạn trong DB. Dùng histogram để tổng hợp phân vị giữa nhiều worker. Không lấy trung bình các giá trị p95.
+
+### Đối chiếu D5 trên nhánh M11
+
+`GET /api/v1/admin/agentops` đo theo lớp nghiệp vụ. Tạo đề xuất chưa làm tăng số thay đổi. Xác nhận có thể chỉ trả một revision. Tư vấn đầu tiên ở lần đọc kế tiếp được tính một lần theo sự kiện đã xác nhận, kể cả khi có hai yêu cầu cùng đến. Đo riêng số lần đọc lại, dự phòng có hoặc không cam kết gửi, đề xuất thiếu biên nhận, hết hạn và lệnh ghi bị từ chối. Các giá trị đó không chứng minh chủ thể, nội dung hoặc hành động được hiểu đúng. Cần kiểm riêng trên bộ đã gán nhãn. [Mẫu số và vòng đời](../src/phisinglenai/observability/README.md#đọc-vòng-đời-ngữ-cảnh) · [Đối chiếu 24 đánh giá](../reports/m11-monitoring.md#replay-016)
 
 ## 4. Cảnh báo và xử lý sự cố
 

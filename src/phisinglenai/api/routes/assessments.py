@@ -57,6 +57,7 @@ def read_assessment(request: Request, id: UUID, principal: Principal = Depends(u
 def _run_item(request: Request, principal: Principal, index: int, raw: Any) -> dict:
     state = request.app.state
     trace = state.telemetry.start_item(request.state.trace_id, index)
+    trace.persist_receipt()
     try:
         # Authorization already charged the first unit. Charge every additional
         # attempt, including malformed entries, before invoking the orchestrator.

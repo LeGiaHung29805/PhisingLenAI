@@ -8,7 +8,7 @@ from fastapi import HTTPException
 from psycopg.rows import dict_row
 
 from phisinglenai.agents import advice
-from phisinglenai.agents.provider import Outcome
+from phisinglenai.agents.provider import Outcome, delivery_observer
 from phisinglenai.agents.selection import prioritize
 from phisinglenai.api.errors import Failure
 from phisinglenai.orchestrator import context
@@ -196,7 +196,12 @@ def _view(cur, s, unavailable=None, *, remember=False):
     return result
 
 
-def _record(trace, result):
+def _record(trace, result, session):
+    trace.decision(session_id=result["session_id"], revision=result["session_version"],
+                   epoch=session.get("epoch"), turn_count=session["turn_count"],
+                   question=result.get("pending_question_id"),
+                   state=result["state"], mode=result.get("advice_mode"),
+                   citations=result.get("citations", []))
     if "advice" in result:
         trace.agent("kb_lookup", result["lookup"])
         if result["citations"]:
@@ -231,7 +236,7 @@ def attach_session(conn, owner, assessment, result, trace=None):
             result["session"] = _view(cur, s, "SOURCE_UNAVAILABLE")
         if trace:
             trace.agent("context_resumed", "OK")
-            _record(trace, result["session"])
+            _record(trace, result["session"], s)
 
 
 def _live(cur, s):
@@ -267,7 +272,7 @@ def start(database, actor, trace, body):
                 trace.agent("session_closed", "OK")
         else:
             trace.agent("context_resumed", "OK")
-        return _record(trace, _view(cur, s))
+        return _record(trace, _view(cur, s), s)
 
 
 def answer(database, actor, trace, body, gateway=None):
@@ -278,8 +283,10 @@ def answer(database, actor, trace, body, gateway=None):
         replay = receipt(cur, trace, actor.id, "verify_answer", body.idempotency_key,
                          body.model_dump(mode="json", exclude={"idempotency_key"}), s["id"])
         if replay:
-            return _record(trace, _view(cur, s))
+            return _record(trace, _view(cur, s), s)
         if s["state"] != "ACTIVE" or body.session_version != s["revision"]:
+            reason = "SESSION_CLOSED" if s["state"] != "ACTIVE" else "REVISION_CONFLICT"
+            trace.agent("revision_checked", reason)
             raise Failure(409)
         question = next((q for q in _questions(cur, s) if q["id"] == body.question_id), None)
         if not question:
@@ -332,8 +339,8 @@ def answer(database, actor, trace, body, gateway=None):
         trace.agent("session_closed", "OK")
     if attempt:
         trace.agent("llm_reserved", "RESERVED")
-        result = _explain(database, actor, trace, attempt, gateway)
-    return _record(trace, result)
+        result, s = _explain(database, actor, trace, attempt, gateway)
+    return _record(trace, result, s)
 
 
 def _preview(cur, s, body, token):
@@ -377,6 +384,7 @@ def supplement(database, actor, trace, op, session, *, assessment=None, body=Non
             if s["state"] == "EXPIRED":
                 raise Failure(410)
             if body and body.revision != s["revision"]:
+                trace.agent("revision_checked", "REVISION_CONFLICT")
                 raise Failure(409)
             result = erase(cur, s, "OWNER_REQUEST", trace.trace_id)
         else:
@@ -391,6 +399,18 @@ def supplement(database, actor, trace, op, session, *, assessment=None, body=Non
                                  payload, session, proposal_id=token)
                 result = (_preview(cur, s, body, replay["proposal_id"]) if replay else
                           context.apply(cur, op, session, s, body, proposal_id=token))
+                if not replay:
+                    # Keep monitoring independent of the owner's proposal commit.
+                    try:
+                        with cur.connection.transaction():
+                            cur.execute("""
+                                UPDATE app.context_proposal SET ops_attempt_id=%s
+                                 WHERE session_id=%s AND proposal_id=%s
+                            """, (trace.attempt_id, session, token))
+                            tracked = cur.rowcount == 1
+                    except psycopg.Error:
+                        tracked = False
+                    trace.agent("context_proposed", "OK" if tracked else "UNTRACKED")
             else:
                 result = context.apply(cur, op, session, s, body)
                 if op == "CONFIRM" and not result["replayed"]:
@@ -403,8 +423,17 @@ def supplement(database, actor, trace, op, session, *, assessment=None, body=Non
                         trace.agent("question_selected", s["selector"])
                     if s["state"] != "ACTIVE":
                         trace.agent("session_closed", "OK")
-        if op in {"CONFIRM", "DELETE"}:
-            trace.agent("context_deleted" if op == "DELETE" else "context_saved", "OK")
+        if op == "CONFIRM":
+            if result["replayed"]:
+                trace.idempotency("REPLAY")
+            else:
+                kind = cur.execute("""
+                    SELECT op FROM app.context_event WHERE session_id=%s AND revision=%s
+                """,(session,result["revision"])).fetchone()["op"]
+                stage = {"RETRACT":"context_withdrawn","REPLACE":"context_replaced","SET":"context_saved"}
+                trace.agent(stage[kind],"OK")
+        elif op == "DELETE":
+            trace.agent("context_deleted","OK")
         context.audit(cur, s["assessment_id"], op, trace.trace_id, started, before,
                       status=204 if op == "DELETE" and not body else None)
         if op != "DELETE":
@@ -432,10 +461,13 @@ def _explain(database, actor, trace, attempt, gateway):
         return True
 
     started = perf_counter()
+    token = delivery_observer.set(trace.delivery(attempt.assessment))
     try:
         outcome = gateway.once(attempt.plan.prompt, commit_sent)
     except (OSError, RuntimeError):
         outcome = Outcome("ERROR")
+    finally:
+        delivery_observer.reset(token)
     ms = round((perf_counter() - started) * 1000)
     if outcome.status == "SUCCESS":
         # SENT alone is not evidence of delivery. Only a validated reply is an ACK.
@@ -467,4 +499,4 @@ def _explain(database, actor, trace, attempt, gateway):
                 result = _view(cur, current)
     if result is None:
         raise Failure(410)
-    return result
+    return result, current

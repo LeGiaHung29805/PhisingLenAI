@@ -2,11 +2,13 @@ import { Log, OidcClient, WebStorageStateStore } from 'oidc-client-ts'
 import { validId } from './assessment'
 
 export type Session = { access: string; expires: number }
-export type Destination = { support: boolean; assessment?: string; view?: 'history' | 'preferences' }
+export type Destination = { support: boolean; assessment?: string; view?: 'history' | 'preferences' | 'admin'; section?: string }
 
 Log.setLevel(Log.NONE)
 
 export function destination(hash: string): Destination {
+  const admin = hash.match(/^#\/admin(?:\/([a-z-]{1,24}))?$/)
+  if (admin) return { support: false, view: 'admin', section: admin[1] }
   const id = hash.match(/^#\/assessments\/([^/]+)$/)?.[1]
   if (validId(id)) return { support: false, assessment: id.toLowerCase() }
   if (hash === '#/history' || hash === '#/preferences') return { support: false, view: hash === '#/history' ? 'history' : 'preferences' }
@@ -14,7 +16,8 @@ export function destination(hash: string): Destination {
 }
 
 export function setDestination(to: Destination) {
-  const hash = to.view === 'history' || to.view === 'preferences' ? '#/' + to.view : to.support ? '#/support' : validId(to.assessment) ? '#/assessments/' + to.assessment : ''
+  const segment = to.section && /^[a-z-]{1,24}$/.test(to.section) ? '/' + to.section : ''
+  const hash = to.view === 'admin' ? '#/admin' + segment : to.view === 'history' || to.view === 'preferences' ? '#/' + to.view : to.support ? '#/support' : validId(to.assessment) ? '#/assessments/' + to.assessment : ''
   history.replaceState(null, '', '/' + hash)
 }
 

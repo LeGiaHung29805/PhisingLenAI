@@ -1,7 +1,7 @@
 """M6. Test the real registry boundary, immutable proof and fail-closed history."""
 from copy import deepcopy
 from dataclasses import replace
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import psycopg
 import pytest
@@ -29,6 +29,12 @@ def test_rules_have_grounded_refs_outside_top_and_batch_has_separate_snapshots(c
         assert "secret-marker" not in response.text and "different.example" not in response.text
         assert full == replay and full["xai"]["snapshot_id"] != url["xai"]["snapshot_id"]
         assert len(full["attribution"]) == 1 and len(full["evidence"]) == 6
+        # D3 counts the model ranking only. B0 locator-only evidence is not part of its denominator.
+        from phisinglenai.observability.queries import grounding
+        with case.db.runtime.engine.connect() as conn:
+            stats=grounding(conn,[{"id":UUID(full["assessment_id"]),"status":full["status"]}])
+            assert stats["signals"]==stats["grounded"]==stats["ranked"]==1
+            assert stats["grounding_rate"]==1 and stats["invalid_links"]==0
         assert full["rule_evidence"] == {
             "IP_HOST": "E02", "NON_STANDARD_PORT": "E03", "CROSS_DOMAIN_FORM": "E04",
             "PASSWORD_FIELD": "E05", "OTP_FIELD": "E06",

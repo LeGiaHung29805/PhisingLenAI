@@ -243,7 +243,7 @@ def test_restore_recovers_frozen_assessment_and_replay_key(cluster, access_db, c
         upgrade(restored, "head")
         with psycopg.connect(restored) as db:
             grant_runtime(db, info["user"])
-            assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0010",)
+            assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0011",)
             assert db.execute("SELECT to_regclass('app.model_change') IS NOT NULL").fetchone() == (True,)
             assert sweep(db)["applied"] >= 1
             assert db.execute("SELECT event_id,purged FROM app.context_watermark WHERE session_id=%s",

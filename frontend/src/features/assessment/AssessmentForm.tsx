@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { CodeXml, FileText, Fingerprint, History, Link2, List, LockKeyhole, ScanLine, Search, X } from 'lucide-react'
-import type { Operation } from '../../services/assessment'
+import { validId, type Operation } from '../../services/assessment'
 import { byteSize, emptyDraft, masked, prepare, type Draft, type FormMode } from './input'
 
 interface Props {
@@ -27,6 +27,8 @@ const sources = [
 
 export function AssessmentForm({ mode, change, disabled, wait, previous, submit, dismiss, allowExplain }: Props) {
   const [draft, setDraft] = useState<Draft>(() => previous?.kind === 'review' ? { ...emptyDraft, address: previous.id } : emptyDraft)
+  const [ticket, setTicket] = useState('')
+  const [purpose, setPurpose] = useState<'INCIDENT' | 'SUPPORT_CASE' | 'AUDIT' | 'QUALITY_REVIEW'>('INCIDENT')
   const [explain, setExplain] = useState(false)
   const [editing, setEditing] = useState(false)
   const [error, setError] = useState<{ field: string; message: string }>()
@@ -46,13 +48,18 @@ export function AssessmentForm({ mode, change, disabled, wait, previous, submit,
     event.preventDefault()
     if (disabled || wait) return
     const entry = prepare(mode, draft, previous, !!allowExplain && explain)
+    if (support && !validId(ticket.trim())) {
+      setError({ field: 'ticket', message: 'Nhập mã phiếu đã cấp cho tài khoản này.' })
+      form.current?.querySelector<HTMLInputElement>('#ticket')?.focus()
+      return
+    }
     if ('message' in entry) {
       setError(entry)
       form.current?.querySelector<HTMLElement>('#' + entry.field)?.focus()
     } else {
       setError(undefined)
       setEditing(false)
-      submit(entry.operation)
+      submit(entry.operation.kind === 'support' ? { ...entry.operation, ticket: ticket.trim(), purpose } : entry.operation)
     }
   }
 
@@ -76,6 +83,23 @@ export function AssessmentForm({ mode, change, disabled, wait, previous, submit,
             <Glyph size={18} aria-hidden="true"/>{title}
           </button>)}
       </div>}
+      {support && <>
+        <label className="field">Mục đích truy cập
+          <select value={purpose} onChange={e => { setPurpose(e.target.value as typeof purpose); dismiss() }}>
+            <option value="INCIDENT">Điều tra sự cố</option><option value="SUPPORT_CASE">Hỗ trợ theo phiếu</option>
+            <option value="AUDIT">Kiểm toán</option><option value="QUALITY_REVIEW">Rà soát chất lượng</option>
+          </select>
+        </label>
+        <div className="field">
+          <label htmlFor="ticket">Mã phiếu truy cập</label>
+          <div className="input-shell">
+            <LockKeyhole size={20} aria-hidden="true"/>
+            <input id="ticket" value={ticket} type="password" maxLength={36} autoComplete="off"
+              aria-invalid={error?.field === 'ticket'} placeholder="Mã do quản trị viên cấp"
+              onChange={e => { setTicket(e.target.value); setError(undefined); dismiss() }}/>
+          </div>
+        </div>
+      </>}
       <div className="field">
         <label htmlFor="address">{label}</label>
         {batch
@@ -84,7 +108,7 @@ export function AssessmentForm({ mode, change, disabled, wait, previous, submit,
               <Icon size={20} aria-hidden="true"/>
               <input {...common} inputMode={read ? 'text' : 'url'} placeholder={read ? idHint : 'https://…'}/>
               {draft.address && <button className="icon" type="button" aria-label="Xóa nội dung"
-                onClick={() => { update({ address: '' }); form.current?.querySelector('input')?.focus() }}>
+                onClick={() => { update({ address: '' }); form.current?.querySelector<HTMLInputElement>('#address')?.focus() }}>
                 <X size={17} aria-hidden="true"/>
               </button>}
             </div>}

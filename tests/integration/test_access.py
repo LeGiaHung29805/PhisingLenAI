@@ -93,7 +93,29 @@ def test_public_routes_and_config():
         )
     } | {"/api/v1/admin/monitoring/traces/{id}", "/api/v1/admin/models",
          "/api/v1/admin/models/promote", "/api/v1/admin/rollback"} | {
-        "/api/v1/admin/" + path for path in ("sources", "sources/{id}", "knowledge/releases",
+        "/api/v1/admin/" + path for path in (
+            "access",
+            "users",
+            "users/{id}/state",
+            "users/{id}/roles",
+            "users/{id}/proposals",
+            "feedback",
+            "feedback/{id}/review",
+            "monitoring/summary",
+            "monitoring/traces",
+            "monitoring/compare",
+            "agentops",
+            "llmops",
+            "monitoring/incidents",
+            "monitoring/incidents/{id}/transition",
+            "monitoring/controls",
+            "audit-events",
+            "ml/runs",
+            "monitoring/quality",
+            "monitoring/exports",
+            "monitoring/exports/{id}",
+            "monitoring/exports/{id}/download",
+            "sources", "sources/{id}", "knowledge/releases", "knowledge/gaps",
             "knowledge/drafts", "knowledge/review", "knowledge/publish", "knowledge/revoke")
     }
     with TestClient(api) as client:
@@ -264,6 +286,8 @@ def test_outage_keeps_health_and_terminal_log(access_db, identity, capsys, monke
     logs = capsys.readouterr().out
     assert "secret-marker" not in logs and str(trace) in logs and "TRACE_WRITE_FAILED" in logs
     assert api.state.telemetry.metrics.snapshot()["trace_failures"] == 1
+    assert api.state.telemetry.metrics.snapshot()["ingress_failures"] == 1
+    assert "INGRESS_WRITE_FAILED" in logs
 
 
 def test_principal_changes_are_authorized_atomic_and_audited(access_db, scenario):

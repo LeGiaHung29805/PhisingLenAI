@@ -41,6 +41,9 @@ class AccessTokens:
             raise ValueError("Invalid public OIDC_JWKS_FILE") from None
 
     def subject(self, headers: list[str]) -> str:
+        return self.identity(headers)[0]
+
+    def identity(self, headers: list[str]) -> tuple[str, int]:
         if len(headers) != 1 or len(headers[0]) > 16384:
             raise Failure(401)
         scheme, _, token = headers[0].partition(" ")
@@ -62,7 +65,9 @@ class AccessTokens:
             if any(not isinstance(claims[k], str) or not claims[k].strip() or "\0" in claims[k]
                    for k in ("sub", "client_id", "jti")):
                 raise Failure(401)
-            return claims["sub"]
+            if type(claims["iat"]) is not int:
+                raise Failure(401)
+            return claims["sub"], claims["iat"]
         except (KeyError, TypeError, AttributeError, ValueError, OverflowError, jwt.PyJWTError):
             raise Failure(401) from None
 
@@ -100,6 +105,21 @@ def charge(conn: Connection, owner: UUID, limit: int, units: int = 1) -> None:
         raise Failure(429, retry_after=int(wait))
 
 
+def _check_admin_query(request: Request) -> None:
+    """The route and its dependencies declare all scalar filters, including their aliases."""
+    if not request.url.path.startswith("/api/v1/admin/") or not request.query_params:
+        return
+    fields = set()
+    pending = [request.scope["route"].dependant]
+    while pending:
+        dependency = pending.pop()
+        fields.update(field.alias for field in dependency.query_params)
+        pending.extend(dependency.dependencies)
+    if any(name not in fields or len(request.query_params.getlist(name)) != 1
+           for name in request.query_params):
+        raise Failure(422)
+
+
 def require_role(*accepted: str):
     if not accepted:
         raise ValueError("Specify the required role")
@@ -108,25 +128,34 @@ def require_role(*accepted: str):
         state = request.app.state
         trace = request.state.trace
         try:
-            subject = state.tokens.subject(request.headers.getlist("authorization"))
+            subject, issued = state.tokens.identity(request.headers.getlist("authorization"))
             if state.database is None:
                 raise Failure(503)
             with state.database.engine.begin() as conn:
                 row = conn.execute(text("""
-                    SELECT p.id, g.role FROM app.principal p
+                    SELECT p.id, g.role, p.privileges_changed_at FROM app.principal p
                     JOIN app.role_grant g ON g.principal_id = p.id
                     WHERE p.subject = :sub AND p.state = 'ACTIVE' AND g.role = ANY(:roles)
                     ORDER BY g.role LIMIT 1
                 """), {"sub": subject, "roles": list(accepted)}).first()
                 if row is None:
+                    if request.url.path.startswith("/api/v1/admin/"):
+                        request.state.denied_id = conn.scalar(text(
+                            "SELECT id FROM app.principal WHERE subject=:sub"
+                        ), {"sub": subject})
                     raise Failure(403)
+                if row.role != "USER" and row.privileges_changed_at and issued < row.privileges_changed_at.timestamp():
+                    request.state.denied_id = row.id
+                    raise Failure(401)
                 charge(conn, row.id, state.settings.requests_per_minute)
         except Failure as exc:
             if exc.status in (401, 403):
                 trace.access(False)
             raise
         trace.access(True)
-        return Principal(row.id, row.role)
+        request.state.principal = Principal(row.id, row.role)
+        _check_admin_query(request)
+        return request.state.principal
 
     return authorize
 

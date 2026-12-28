@@ -14,7 +14,7 @@
     "preview": "vite preview",
     "api:generate": "openapi-typescript ../docs/specs/v4.1/ENG02_OpenAPI_v4.1.json -o src/services/api.generated.d.ts",
     "api:check": "openapi-typescript ../docs/specs/v4.1/ENG02_OpenAPI_v4.1.json -o src/services/api.generated.d.ts --check",
-    "test:api": "node --experimental-strip-types --test tests/api.test.mjs tests/assessment.test.mjs"
+    "test:api": "node --experimental-strip-types --test tests/api.test.mjs tests/assessment.test.mjs tests/admin.test.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^6.0.1",

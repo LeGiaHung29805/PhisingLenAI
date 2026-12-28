@@ -365,11 +365,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Đọc trace theo quyền */
+        /** Đọc trace đã che theo phiếu */
         get: {
             parameters: {
                 query?: never;
-                header?: never;
+                header: {
+                    "X-Access-Purpose": "SUPPORT_CASE" | "INCIDENT" | "AUDIT" | "QUALITY_REVIEW";
+                    "X-Ticket-Ref": string;
+                };
                 path: {
                     id: string;
                 };
@@ -377,12 +380,9 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description OK */
+                /** @description Đọc trace đã che theo phiếu */
                 200: {
                     headers: {
-                        /** @description TRACE_READ outcome after audit commit, correlated by X-Trace-Id. */
-                        "X-Audit-Result"?: "OK" | "MISSING";
-                        "X-Trace-Id": components["headers"]["TraceId"];
                         [name: string]: unknown;
                     };
                     content: {
@@ -1070,16 +1070,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Tổng quan tối đa 7 ngày */
+        /** Tổng hợp yêu cầu và đánh giá theo UTC, tối đa 7 ngày */
         get: {
             parameters: {
                 query: {
                     from: string;
                     to: string;
                     env?: string;
-                    mode?: string;
+                    mode?: "B1" | "B3" | "B4";
                     version?: string;
-                    status?: string;
+                    status?: "OK" | "ERROR" | "PARTIAL" | "DENIED" | "DEGRADED";
                 };
                 header?: never;
                 path?: never;
@@ -1087,10 +1087,9 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Tổng quan tối đa 7 ngày */
+                /** @description Tổng hợp yêu cầu và đánh giá theo UTC, tối đa 7 ngày */
                 200: {
                     headers: {
-                        "X-Trace-Id": components["headers"]["TraceId"];
                         [name: string]: unknown;
                     };
                     content: {
@@ -1115,7 +1114,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Trace đã che, tối đa 7 ngày */
+        /** Tìm trace đã che theo phiếu */
         get: {
             parameters: {
                 query: {
@@ -1124,20 +1123,31 @@ export interface paths {
                     from: string;
                     to: string;
                     env?: string;
-                    mode?: string;
+                    mode?: "B1" | "B3" | "B4";
                     version?: string;
-                    status?: string;
+                    status?: "OK" | "ERROR" | "PARTIAL" | "DENIED" | "DEGRADED";
+                    trace_id?: string;
+                    stage?: string;
+                    reason?: string;
+                    route?: "SKIP" | "VERIFY" | "EXPLAIN_ONLY";
+                    lookup?: "OFF" | "MATCH" | "MISS" | "HINT" | "ERROR" | "REVOKED";
+                    min_ms?: number;
+                    guard?: boolean;
+                    before_p1?: boolean;
+                    missing_assessment?: boolean;
                 };
-                header?: never;
+                header: {
+                    "X-Access-Purpose": "SUPPORT_CASE" | "INCIDENT" | "AUDIT" | "QUALITY_REVIEW";
+                    "X-Ticket-Ref": string;
+                };
                 path?: never;
                 cookie?: never;
             };
             requestBody?: never;
             responses: {
-                /** @description Trace đã che, tối đa 7 ngày */
+                /** @description Tìm trace đã che theo phiếu */
                 200: {
                     headers: {
-                        "X-Trace-Id": components["headers"]["TraceId"];
                         [name: string]: unknown;
                     };
                     content: {
@@ -1162,16 +1172,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Thống kê agentops đã che */
+        /** Xác minh, câu hỏi, tra cứu và dự phòng */
         get: {
             parameters: {
                 query: {
                     from: string;
                     to: string;
                     env?: string;
-                    mode?: string;
+                    mode?: "B1" | "B3" | "B4";
                     version?: string;
-                    status?: string;
+                    status?: "OK" | "ERROR" | "PARTIAL" | "DENIED" | "DEGRADED";
+                    variant?: "V2" | "V3";
+                    release?: string;
+                    model?: string;
+                    prompt?: string;
                 };
                 header?: never;
                 path?: never;
@@ -1179,10 +1193,9 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Thống kê agentops đã che */
+                /** @description Xác minh, câu hỏi, tra cứu và dự phòng */
                 200: {
                     headers: {
-                        "X-Trace-Id": components["headers"]["TraceId"];
                         [name: string]: unknown;
                     };
                     content: {
@@ -1207,16 +1220,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Thống kê llmops đã che */
+        /** Đối chiếu ngân sách, bằng chứng gửi và chi phí */
         get: {
             parameters: {
                 query: {
                     from: string;
                     to: string;
                     env?: string;
-                    mode?: string;
+                    mode?: "B1" | "B3" | "B4";
                     version?: string;
-                    status?: string;
+                    status?: "OK" | "ERROR" | "PARTIAL" | "DENIED" | "DEGRADED";
+                    variant?: "V2" | "V3";
+                    release?: string;
+                    model?: string;
+                    prompt?: string;
                 };
                 header?: never;
                 path?: never;
@@ -1224,10 +1241,9 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Thống kê llmops đã che */
+                /** @description Đối chiếu ngân sách, bằng chứng gửi và chi phí */
                 200: {
                     headers: {
-                        "X-Trace-Id": components["headers"]["TraceId"];
                         [name: string]: unknown;
                     };
                     content: {
@@ -1252,7 +1268,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Tra mã chủ thể đã che */
+        /** Tài khoản đã che. SUPPORT cần mã chính xác và phiếu theo tài khoản */
         get: {
             parameters: {
                 query?: {
@@ -1260,16 +1276,18 @@ export interface paths {
                     limit?: number;
                     search?: string;
                 };
-                header?: never;
+                header?: {
+                    "X-Access-Purpose"?: "SUPPORT_CASE";
+                    "X-Ticket-Ref"?: string;
+                };
                 path?: never;
                 cookie?: never;
             };
             requestBody?: never;
             responses: {
-                /** @description Tra mã chủ thể đã che */
+                /** @description Tài khoản đã che. SUPPORT cần mã chính xác và phiếu theo tài khoản */
                 200: {
                     headers: {
-                        "X-Trace-Id": components["headers"]["TraceId"];
                         [name: string]: unknown;
                     };
                     content: {
@@ -1541,7 +1559,7 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
-                    /** @description Chọn một bản để kiểm tra trước khi duyệt. Không dùng cùng cursor. */
+                    /** @description Chỉ KB_EDITOR, KB_REVIEWER hoặc RELEASER được yêu cầu nội dung gói. AUDITOR đọc lịch sử. Không dùng cùng cursor. */
                     candidate_id?: string;
                 };
                 header?: never;
@@ -1620,17 +1638,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Lọc hàng chờ phản hồi */
+        /** Hàng chờ góp ý không dùng làm nhãn */
         get: {
             parameters: {
                 query?: {
                     cursor?: string;
                     limit?: number;
-                    kind?: "FALSE_POSITIVE" | "MISSED_SIGN" | "UNCLEAR" | "IRRELEVANT_QUESTION" | "UNHELPFUL";
-                    target?: string;
                     state?: "PENDING" | "REVIEWED" | "REJECTED";
-                    from?: string;
-                    to?: string;
                 };
                 header?: never;
                 path?: never;
@@ -1638,10 +1652,9 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Lọc hàng chờ phản hồi */
+                /** @description Hàng chờ góp ý không dùng làm nhãn */
                 200: {
                     headers: {
-                        "X-Trace-Id": components["headers"]["TraceId"];
                         [name: string]: unknown;
                     };
                     content: {
@@ -1890,6 +1903,541 @@ export interface paths {
                 default: components["responses"]["ApiError"];
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Vai trò quản trị đang có hiệu lực */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Vai trò quản trị đang có hiệu lực */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminAccess"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/monitoring/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Đối chiếu hai trace trong phạm vi đã cấp */
+        get: {
+            parameters: {
+                query: {
+                    left: string;
+                    right: string;
+                };
+                header: {
+                    "X-Access-Purpose": "SUPPORT_CASE" | "INCIDENT" | "AUDIT" | "QUALITY_REVIEW";
+                    "X-Ticket-Ref": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Đối chiếu hai trace trong phạm vi đã cấp */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TraceComparison"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/knowledge/gaps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Khoảng trống tri thức đã che theo bảy ngày UTC hoàn tất */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Khoảng trống tri thức đã che theo bảy ngày UTC hoàn tất */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["KnowledgeGaps"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Đề xuất quyền phát hành, chờ người khác duyệt */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangeRoles"];
+                };
+            };
+            responses: {
+                /** @description Đề xuất quyền phát hành, chờ người khác duyệt */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserEntry"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/monitoring/incidents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sự cố và kiểm tra ngưỡng */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    state?: "OPEN" | "ACKNOWLEDGED" | "MITIGATED" | "RESOLVED";
+                    severity?: "P0" | "P1" | "P2";
+                    version?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Sự cố và kiểm tra ngưỡng */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncidentPage"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/monitoring/incidents/{id}/transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Nhận, khắc phục hoặc kết luận */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Access-Purpose": "INCIDENT";
+                    "X-Ticket-Ref": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IncidentUpdate"];
+                };
+            };
+            responses: {
+                /** @description Nhận, khắc phục hoặc kết luận */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Incident"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/monitoring/controls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trạng thái cô lập RAG và EXPLAIN */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Trạng thái cô lập RAG và EXPLAIN */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Controls"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        /** Cô lập hoặc khôi phục sau kiểm chứng */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Access-Purpose": "INCIDENT";
+                    "X-Ticket-Ref": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ControlUpdate"];
+                };
+            };
+            responses: {
+                /** @description Cô lập hoặc khôi phục sau kiểm chứng */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Controls"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Nhật ký truy cập 90 ngày đã che */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    from?: string;
+                    to?: string;
+                    action?: string;
+                    actor_ref?: string;
+                    resource_ref?: string;
+                    trace_id?: string;
+                    result?: "ALLOW" | "DENY" | "OK" | "MISSING" | "ERROR" | "REPLAY" | "COMMITTED";
+                };
+                header: {
+                    "X-Access-Purpose": "AUDIT";
+                    "X-Ticket-Ref": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Nhật ký truy cập 90 ngày đã che */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AuditPage"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/monitoring/quality": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Nhãn đến trễ, độ phủ, CI95 và drift cho 1–7 ngày UTC đã kết thúc, hai mốc tại 00:00 UTC */
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                    env?: string;
+                    mode?: "B1" | "B3" | "B4";
+                    version?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Nhãn đến trễ, độ phủ, CI95 và drift cho 1–7 ngày UTC đã kết thúc, hai mốc tại 00:00 UTC */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QualityReport"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/monitoring/exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Chuẩn bị thống kê theo ngày UTC trong 15 phút */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Access-Purpose": "AUDIT";
+                    "X-Ticket-Ref": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ExportRequest"];
+                };
+            };
+            responses: {
+                /** @description Chuẩn bị thống kê theo ngày UTC trong 15 phút */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExportReceipt"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/monitoring/exports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trạng thái bản xuất còn hạn */
+        get: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Access-Purpose": "AUDIT";
+                    "X-Ticket-Ref": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Trạng thái bản xuất còn hạn */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExportReceipt"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/monitoring/exports/{id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tải JSON tổng hợp đúng một lần */
+        get: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Access-Purpose": "AUDIT";
+                    "X-Ticket-Ref": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Tải JSON tổng hợp đúng một lần */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QualityReport"];
+                    };
+                };
+                default: components["responses"]["ApiError"];
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2172,6 +2720,13 @@ export interface components {
             root_trace_id?: string | null;
             /** Format: uuid */
             attempt_id?: string;
+            attempt?: components["schemas"]["TraceEntry"];
+            events?: components["schemas"]["TraceEvent"][];
+            session_state?: string | null;
+            turn_count?: number | null;
+            revisions?: components["schemas"]["TraceRevision"][];
+            dispatch?: components["schemas"]["DispatchEvidence"];
+            decision?: components["schemas"]["TraceDecision"];
         };
         Review: {
             candidate_id: string;
@@ -2320,38 +2875,189 @@ export interface components {
         MonitoringSummary: {
             /** Format: date-time */
             as_of: string;
+            /** Format: date-time */
+            start: string;
+            /** Format: date-time */
+            end: string;
+            partial: boolean;
+            low_volume: boolean;
+            env: string;
+            last_collection: string | null;
+            collector_age_s: number | null;
+            collector_partial: boolean | null;
             stale: boolean;
             requests: number;
-            assessments: number;
-            errors_before_p1: number;
-            degraded: number;
+            completed: number;
+            missing_terminal: number;
+            errors_5xx: number;
+            rate_5xx: number | null;
+            errors_4xx: number;
+            throttled: number;
+            latency: components["schemas"]["Latency"];
             p95_ms: number | null;
+            attempts: number;
+            complete: number;
+            completeness: number | null;
+            orphans: number;
+            invalid: number;
+            truncated: boolean;
+            errors_before_p1: number;
+            failures_before_p1: number;
+            commits: number;
+            items: components["schemas"]["Traffic"];
+            item_degraded: number;
+            replayed: number;
+            modes: components["schemas"]["ModeLatency"][];
+            operations: components["schemas"]["OperationTraffic"][];
+            timeline: components["schemas"]["TimeTraffic"][];
+            reasons: components["schemas"]["OpsCount"][];
+            stages: components["schemas"]["OpsCount"][];
+            evidence: components["schemas"]["OpsCount"][];
+            claims: components["schemas"]["OpsCount"][];
+            assessments: number;
+            degraded: number;
+            degraded_rate: number | null;
+            routes: components["schemas"]["OpsCount"][];
+            bundles: components["schemas"]["OpsCount"][];
+            releases: components["schemas"]["OpsCount"][];
+            queue: components["schemas"]["QueueHealth"];
+            ingress: components["schemas"]["IngressHealth"] | null;
+            worker_failures: components["schemas"]["WorkerFailures"];
+            full_requests: number;
+            url_only: number;
+            ranked: number;
+            xai_unavailable: number;
+            signals: number;
+            grounded: number;
+            grounding_rate: number | null;
+            invalid_links: number;
+            predicted: number;
+            abstained: number;
+            abstention_rate: number | null;
+            stage_latency: components["schemas"]["StageLatency"][];
         };
         TraceEntry: {
             /** Format: uuid */
             trace_id: string;
+            /** Format: uuid */
+            root_trace_id: string;
+            /** Format: uuid */
+            attempt_id: string;
             /** Format: date-time */
             occurred_at: string;
+            operation: string;
             stage: string;
-            status: string;
-            reason_code: string | null;
+            reason_code: string;
             duration_ms: number | null;
+            /** @enum {string} */
+            status: "OK" | "ERROR" | "PARTIAL" | "DENIED" | "DEGRADED";
+            http_status: number | null;
+            complete: boolean;
+            received: boolean;
+            before_p1: boolean;
+            commit: boolean;
+            claim: string | null;
+            lookup: ("OFF" | "MATCH" | "MISS" | "HINT" | "ERROR" | "REVOKED") | null;
+            mode: ("B1" | "B3" | "B4") | null;
+            route: ("SKIP" | "VERIFY" | "EXPLAIN_ONLY") | null;
+            versions: components["schemas"]["PinnedVersions"];
+            fallback: string | null;
+            guard: boolean;
+            batch_trace_id: string | null;
+            item_index: number | null;
         };
         TraceEntryPage: {
             items: components["schemas"]["TraceEntry"][];
             next_cursor: string | null;
+            partial: boolean;
+            /** Format: date-time */
+            as_of: string;
+            env: string;
+            last_collection: string | null;
+            collector_age_s: number | null;
+            collector_partial: boolean | null;
+            stale: boolean;
+            invalid: number;
+            /** Format: date-time */
+            start: string;
+            /** Format: date-time */
+            end: string;
         };
         OpsSummary: {
             /** Format: date-time */
             as_of: string;
+            /** Format: date-time */
+            start: string;
+            /** Format: date-time */
+            end: string;
+            partial: boolean;
+            low_volume: boolean;
+            env: string;
+            last_collection: string | null;
+            collector_age_s: number | null;
+            collector_partial: boolean | null;
             stale: boolean;
             n: number;
             reserved: number;
+            committed: number;
             sent: number;
+            unknown: number;
             timeout: number;
+            timeout_confirmed: number;
+            timeout_rate: number | null;
+            late_discarded: number;
+            success: number;
+            cancelled: number;
+            orphan_reservations: number;
+            zero: number;
+            one: number;
+            unconfirmed: number;
+            cap: number;
             tokens: number | null;
             cost: number | null;
+            currency: string | null;
+            billed: number;
             coverage: number | null;
+            token_coverage: number | null;
+            delivery_coverage: number | null;
+            providers: components["schemas"]["OpsCount"][];
+            prompts: components["schemas"]["OpsCount"][];
+            delivery: components["schemas"]["OpsCount"][];
+            provider_latency: components["schemas"]["Latency"];
+            provisional: boolean;
+            invited: number;
+            accepted: number;
+            acceptance: number | null;
+            opening_unknown: number;
+            opened: number;
+            still_open: number;
+            skipped: number;
+            skip_rate: number | null;
+            resumed: number;
+            resume_rate: number | null;
+            selectors: components["schemas"]["OpsCount"][];
+            confirmed: number;
+            answers_unknown: number;
+            unknown_rate: number | null;
+            turns: number;
+            edits: number;
+            withdrawals: number;
+            deleted_sessions: number;
+            lookup: components["schemas"]["OpsCount"][];
+            enabled_lookups: number;
+            lookup_errors: number;
+            lookup_error_rate: number | null;
+            match_rate: number | null;
+            rag_recall_at_5: number | null;
+            advice: components["schemas"]["OpsCount"][];
+            template_rate: number | null;
+            fallbacks: components["schemas"]["OpsCount"][];
+            fallback_after_dispatch: number;
+            citations: components["schemas"]["OpsCount"][];
+            rereads: number;
+            context: components["schemas"]["ContextMetrics"];
+            general_rate: number | null;
+            fallback_without_dispatch: number;
         };
         UserEntry: {
             /** Format: uuid */
@@ -2361,25 +3067,31 @@ export interface components {
             state: "ACTIVE" | "DISABLED";
             roles: ("USER" | "SUPPORT" | "KB_EDITOR" | "KB_REVIEWER" | "RELEASER" | "ML_ENGINEER" | "AUDITOR")[];
             revision: number;
+            self: boolean;
+            can_approve: boolean;
+            proposal: ("USER" | "SUPPORT" | "KB_EDITOR" | "KB_REVIEWER" | "RELEASER" | "ML_ENGINEER" | "AUDITOR")[] | null;
         };
         ChangeState: {
             /** @enum {string} */
             state: "ACTIVE" | "DISABLED";
             expected_revision: number;
-            /** @description Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit. */
-            reason: string;
+            /** @enum {string} */
+            reason: "TEAM_CHANGE" | "REVIEWED" | "ACCESS_REVOKED" | "SECURITY_REVIEW" | "ACCOUNT_RECOVERY";
             idempotency_key: string;
         };
         ChangeRoles: {
             roles: ("USER" | "SUPPORT" | "KB_EDITOR" | "KB_REVIEWER" | "RELEASER" | "ML_ENGINEER" | "AUDITOR")[];
             expected_revision: number;
-            /** @description Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit. */
-            reason: string;
+            /** @enum {string} */
+            reason: "TEAM_CHANGE" | "REVIEWED" | "ACCESS_REVOKED" | "SECURITY_REVIEW" | "ACCOUNT_RECOVERY";
             idempotency_key: string;
         };
         UserEntryPage: {
             items: components["schemas"]["UserEntry"][];
             next_cursor: string | null;
+            /** Format: date-time */
+            as_of: string;
+            partial: boolean;
         };
         Source: {
             /** Format: uuid */
@@ -2469,12 +3181,16 @@ export interface components {
         FeedbackReview: {
             /** @enum {string} */
             decision: "REVIEWED" | "REJECTED";
-            reason: string;
+            /** @enum {string} */
+            reason: "REVIEWED" | "DUPLICATE" | "OUT_OF_SCOPE" | "INSUFFICIENT_EVIDENCE";
             idempotency_key: string;
         };
         FeedbackEntryPage: {
             items: components["schemas"]["FeedbackEntry"][];
             next_cursor: string | null;
+            /** Format: date-time */
+            as_of: string;
+            partial: boolean;
         };
         Metrics: {
             recall: number | null;
@@ -2503,10 +3219,17 @@ export interface components {
         ModelEntryPage: {
             items: components["schemas"]["ModelEntry"][];
             next_cursor: string | null;
+            active: {
+                B1: string;
+                B3: string;
+            };
         };
         RunEntryPage: {
             items: components["schemas"]["RunEntry"][];
             next_cursor: string | null;
+            /** Format: date-time */
+            as_of: string;
+            partial: boolean;
         };
         JobEntry: {
             /** Format: uuid */
@@ -2536,6 +3259,355 @@ export interface components {
         JobEntryPage: {
             items: components["schemas"]["JobEntry"][];
             next_cursor: string | null;
+        };
+        AdminAccess: {
+            roles: ("USER" | "SUPPORT" | "KB_EDITOR" | "KB_REVIEWER" | "RELEASER" | "ML_ENGINEER" | "AUDITOR")[];
+            revision: number;
+            env: string;
+        };
+        OpsCount: {
+            code: string;
+            n: number;
+        };
+        Latency: {
+            n: number;
+            p50_ms: number | null;
+            p95_ms: number | null;
+            p99_ms: number | null;
+        };
+        ModeLatency: {
+            /** @enum {string} */
+            mode: "B1" | "B3" | "B4";
+            n: number;
+            p50_ms: number | null;
+            p95_ms: number | null;
+            p99_ms: number | null;
+        };
+        Traffic: {
+            requests: number;
+            completed: number;
+            missing_terminal: number;
+            errors_5xx: number;
+            rate_5xx: number | null;
+            errors_4xx: number;
+            throttled: number;
+            latency: components["schemas"]["Latency"];
+        };
+        OperationTraffic: {
+            operation: string;
+            requests: number;
+            completed: number;
+            missing_terminal: number;
+            errors_5xx: number;
+            rate_5xx: number | null;
+            errors_4xx: number;
+            throttled: number;
+            latency: components["schemas"]["Latency"];
+        };
+        TimeTraffic: {
+            /** Format: date-time */
+            at: string;
+            requests: number;
+            completed: number;
+            missing_terminal: number;
+            errors_5xx: number;
+            rate_5xx: number | null;
+            errors_4xx: number;
+            throttled: number;
+            latency: components["schemas"]["Latency"];
+        };
+        QueueHealth: {
+            outbox_pending: number;
+            oldest_s: number | null;
+            exhausted: number;
+            failed_purge: number;
+            object_purges: number;
+            expired_leases: number;
+        };
+        IngressHealth: {
+            expected: number;
+            complete: number;
+            unregistered: number;
+            coverage: number | null;
+            events: number;
+            late: number;
+            clock_skew: number;
+            p95_ingest_ms: number | null;
+        };
+        WorkerFailures: {
+            trace_failures: number;
+            audit_failures: number;
+            ingress_failures: number;
+            log_failures: number;
+        };
+        StageLatency: {
+            stage: string;
+            n: number;
+            p50_ms: number | null;
+            p95_ms: number | null;
+            p99_ms: number | null;
+        };
+        PinnedVersions: {
+            bundle?: string;
+            schema?: string;
+            extractor?: string;
+            calibration?: string;
+            kb?: string;
+            questions?: string;
+            taxonomy?: string;
+            policy?: string;
+        };
+        TraceEvent: {
+            seq: number;
+            /** Format: uuid */
+            event_id: string;
+            stage: string;
+            status: string;
+            reason: string;
+            span_id: string;
+            parent_span_id: string | null;
+            /** Format: date-time */
+            at: string;
+            elapsed_ms: number | null;
+            duration_ms: number | null;
+        };
+        TraceRevision: {
+            revision: number;
+            question: string | null;
+        };
+        DispatchEvidence: {
+            committed: boolean;
+            /** @enum {string} */
+            evidence: "NOT_COMMITTED" | "UNKNOWN" | "RESPONSE_REJECTED" | "ACKNOWLEDGED" | "LATE_DISCARDED";
+            model: string | null;
+            prompt: string | null;
+            tokens: number | null;
+            cost: number | null;
+            provider_ms: number | null;
+        };
+        TraceDecision: {
+            epoch: number | null;
+            question: string | null;
+            citations: string[];
+            mode: string | null;
+        };
+        TraceComparison: {
+            items: components["schemas"]["Trace"][];
+        };
+        Signal: {
+            rule: string;
+            version: string;
+            /** @enum {string} */
+            severity: "P0" | "P1" | "P2";
+            /** @enum {string} */
+            status: "NORMAL" | "FIRING" | "INSUFFICIENT";
+            observed: number | null;
+            sample: number;
+            /** Format: date-time */
+            assessed_at: string;
+        };
+        Incident: {
+            /** Format: uuid */
+            id: string;
+            rule: string;
+            version: string;
+            /** @enum {string} */
+            severity: "P0" | "P1" | "P2";
+            owner_role: string;
+            /** @enum {string} */
+            state: "OPEN" | "ACKNOWLEDGED" | "MITIGATED" | "RESOLVED";
+            revision: number;
+            /** Format: date-time */
+            first_seen: string;
+            /** Format: date-time */
+            last_seen: string;
+            occurrences: number;
+            /** Format: date-time */
+            checked_at: string;
+            healthy_windows: number;
+            observed: number | null;
+            sample: number | null;
+            evidence_id: string | null;
+            resolved_at: string | null;
+            history: components["schemas"]["IncidentStep"][];
+            mitigation_reasons: ("ISOLATED" | "ROLLED_BACK" | "REPAIRED")[];
+        };
+        IncidentStep: {
+            revision: number;
+            /** @enum {string} */
+            state: "OPEN" | "ACKNOWLEDGED" | "MITIGATED" | "RESOLVED";
+            reason: string;
+            /** Format: date-time */
+            changed_at: string;
+            /** Format: uuid */
+            trace_id: string;
+            evidence_id: string | null;
+        };
+        IncidentPage: {
+            items: components["schemas"]["Incident"][];
+            next_cursor: string | null;
+            partial: boolean;
+            /** Format: date-time */
+            as_of: string;
+            signals: components["schemas"]["Signal"][];
+            env: string;
+            last_collection: string | null;
+            collector_age_s: number | null;
+            collector_partial: boolean | null;
+            stale: boolean;
+        };
+        Controls: {
+            revision: number;
+            rag_enabled: boolean;
+            explain_enabled: boolean;
+            updated_at: string | null;
+        };
+        AuditRow: {
+            /** Format: date-time */
+            created_at: string;
+            action: string;
+            actor_role: string | null;
+            access_purpose: string | null;
+            reason: string;
+            result: string | null;
+            trace_id: string | null;
+            row_count: number | null;
+            actor_ref: string | null;
+            resource_ref: string | null;
+            component: string | null;
+            before_version: string | null;
+            after_version: string | null;
+        };
+        AuditPage: {
+            items: components["schemas"]["AuditRow"][];
+            next_cursor: string | null;
+            partial: boolean;
+            /** Format: date-time */
+            as_of: string;
+        };
+        ControlUpdate: {
+            expected_revision: number;
+            idempotency_key: string;
+            /** @enum {string} */
+            component: "RAG" | "EXPLAIN";
+            enabled: boolean;
+            /** @enum {string} */
+            reason: "INCIDENT" | "BUDGET" | "SECURITY_REVIEW" | "SMOKE_VERIFIED";
+            /** @description Khi mở lại cần SMOKE_RAG hoặc SMOKE_EXPLAIN đúng chức năng, do AUDITOR độc lập xác nhận sau khi cô lập. */
+            evidence_id?: string | null;
+        };
+        IncidentUpdate: {
+            expected_revision: number;
+            idempotency_key: string;
+            /** @enum {string} */
+            state: "ACKNOWLEDGED" | "MITIGATED" | "RESOLVED";
+            /** @enum {string} */
+            reason: "INVESTIGATING" | "ISOLATED" | "ROLLED_BACK" | "REPAIRED" | "VERIFIED";
+            /** @description Bắt buộc khi MITIGATED theo danh sách mitigation_reasons, và khi RESOLVED P0/P1 bằng RESOLUTION_CHECK độc lập sau khắc phục, đúng sự cố. Để trống khi ACKNOWLEDGED hoặc RESOLVED P2. */
+            evidence_id?: string | null;
+        };
+        Confidence: {
+            recall: number[] | null;
+            fpr: number[] | null;
+            macro_f1: number[] | null;
+        };
+        QualityRow: {
+            /** @enum {string} */
+            mode: "B1" | "B3" | "B4";
+            bundle: string;
+            reference: string | null;
+            threshold: number | null;
+            n: number;
+            labelled: number;
+            groups: number;
+            coverage: number | null;
+            median_label_age_days: number | null;
+            psi: number | null;
+            dom_rate: number | null;
+            dom_delta: number | null;
+            ci95: components["schemas"]["Confidence"] | null;
+            tp: number | null;
+            fp: number | null;
+            tn: number | null;
+            fn: number | null;
+            recall: number | null;
+            fpr: number | null;
+            pr_auc: number | null;
+            macro_f1: number | null;
+            ece: number | null;
+            brier: number | null;
+        };
+        QualityReport: {
+            env: string;
+            /** Format: date-time */
+            start: string;
+            /** Format: date-time */
+            end: string;
+            /** Format: date-time */
+            as_of: string;
+            items: components["schemas"]["QualityRow"][];
+            suppressed: boolean;
+            partial: boolean;
+            min_owners: number;
+            method: string;
+            resamples: number;
+            seed: number;
+            units: string;
+        };
+        ExportReceipt: {
+            /** Format: uuid */
+            export_id: string;
+            sha256: string;
+            /** Format: date-time */
+            expires_at: string;
+            /** @enum {string} */
+            status: "READY";
+        };
+        ExportRequest: {
+            /** Format: date-time */
+            start: string;
+            /** Format: date-time */
+            end: string;
+            /** @enum {string} */
+            reason: "QUALITY_AUDIT";
+            idempotency_key: string;
+            mode?: ("B1" | "B3" | "B4") | null;
+        };
+        KnowledgeGap: {
+            day: string;
+            release: string;
+            /** @enum {string} */
+            reason: "MISS" | "HINT" | "REVOKED" | "ERROR";
+            minimum: number;
+        };
+        KnowledgeGaps: {
+            /** Format: date-time */
+            start: string;
+            /** Format: date-time */
+            end: string;
+            /** Format: date-time */
+            as_of: string;
+            min_owners: number;
+            items: components["schemas"]["KnowledgeGap"][];
+            partial: boolean;
+        };
+        /** @description Theo lúc phát đề xuất và trạng thái tại as_of. Mẫu số xác nhận gồm đã nhận và còn chờ. Mẫu số hết hạn gồm các đề xuất đã đối soát. Sửa và rút tính trên thay đổi dữ kiện thực đã ghi. */
+        ContextMetrics: {
+            proposed: number;
+            accepted: number;
+            pending: number;
+            expired: number;
+            invalidated: number;
+            missing: number;
+            writes: number;
+            write_failures: number;
+            write_rejected: number;
+            committed: number;
+            acceptance: number | null;
+            expiry_rate: number | null;
+            failure_rate: number | null;
+            edit_rate: number | null;
+            withdrawal_rate: number | null;
         };
     };
     responses: {

@@ -37,7 +37,7 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 - [x] T014 [US1] Tạo input/result/evidence loading/empty/error/disabled UI trong `frontend/src/features/assessment/AssessmentPage.tsx`, client `frontend/src/services/assessment.ts`.
 
-[Bằng chứng M4](../../../frontend/src/features/assessment/README.md) · [Kịch bản trình duyệt](../../../frontend/tests/browser.mjs) · [Đối chiếu PostgreSQL](../../../frontend/tests/test_assessment_browser.py). Chỉ mở đọc một trace có audit để kiểm lỗi 503. T024–026 vẫn chờ M11.
+[Bằng chứng M4](../../../frontend/src/features/assessment/README.md) · [Kịch bản trình duyệt](../../../frontend/tests/browser.mjs) · [Đối chiếu PostgreSQL](../../../frontend/tests/test_assessment_browser.py). Chỉ mở đọc một trace có audit để kiểm lỗi 503. Phạm vi quản trị tiếp theo nằm trong [bằng chứng M11](../../../reports/m11-monitoring.md).
 
 ## Phase 4: US2 — Xác minh và dữ liệu riêng (Ưu tiên P1)
 
@@ -58,12 +58,14 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 Độc lập: author khác reviewer; hash/publish CAS; revoke chặn cache và kết quả cũ.
 
-[Bằng chứng M8](../../../reports/m8-knowledge.md) · [API quản lý tri thức](../../../src/phisinglenai/knowledge/README.md). T024 đã có quản lý nguồn, phân quyền, lý do, audit, kiểm phiên bản model và đọc trace riêng tư. M10 nhận góp ý chờ xử lý. API quản trị tài khoản và duyệt phản hồi còn mở cho M11.
+[Bằng chứng M8](../../../reports/m8-knowledge.md) · [API quản lý tri thức](../../../src/phisinglenai/knowledge/README.md). T024 đã có quản lý nguồn, phân quyền, lý do, audit, kiểm phiên bản model và đọc trace riêng tư. M10 nhận góp ý chờ xử lý. M11 bổ sung [tài khoản và duyệt phản hồi](../../../src/phisinglenai/api/routes/accounts.py).
 
 - [x] T023 [US3] Soạn, duyệt, phát hành và quay lui tại `src/phisinglenai/knowledge/service.py`. Ghim KB và bộ câu hỏi trong cùng giao dịch, kiểm hạn và thu hồi từng mục.
-- [ ] T024 [US3] Validate source/role/state/feedback review/reason và promote model CAS trong `src/phisinglenai/api/routes/admin.py`; emit audit kể cả đọc trace riêng tư.
-- [ ] T025 [P] [US3] Dashboard aggregates/traces/errors-before-P1/reserved-vs-sent/null-cost/as_of tại `src/phisinglenai/observability/queries.py`.
-- [ ] T026 [US3] Admin overview/users/sources/KB/feedback/models/ops UI với quyền và confirmation có diff/reason tại `frontend/src/features/admin/AdminPage.tsx`; không sửa P1 từ dashboard.
+[Bàn giao M11](../../../reports/m11-monitoring.md) · [Số liệu kiểm thử](../../../reports/m11-measurements.json) · [Vận hành và cấp phiếu](../../../src/phisinglenai/observability/README.md) · [Màn hình theo vai](../../../frontend/src/features/admin/README.md) · [Kiểm thử trình duyệt](../../../frontend/tests/admin.browser.mjs). Dấu hoàn thành dưới đây áp dụng cho phần triển khai trên nhánh công việc. Chưa nghiệm thu U04 với người trực hoặc chạy pilot.
+
+- [x] T024 [US3] Validate source/role/state/feedback review/reason và promote model CAS trong `src/phisinglenai/api/routes/admin.py`; emit audit kể cả đọc trace riêng tư.
+- [x] T025 [P] [US3] Dashboard aggregates/traces/errors-before-P1/reserved-vs-sent/null-cost/as_of tại `src/phisinglenai/observability/queries.py`.
+- [x] T026 [US3] Admin overview/users/sources/KB/feedback/models/ops UI với quyền và confirmation có diff/reason tại `frontend/src/features/admin/AdminPage.tsx`; không sửa P1 từ dashboard.
 
 ## Phase 6: US4 — Dữ liệu và ML (Ưu tiên P1)
 
@@ -85,7 +87,7 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 - [ ] T033 [P] [US5] Scheduler allowlist/source/job lease/dedupe/limited retry/stop/audit tại `src/phisinglenai/knowledge/collection.py`; bổ sung migration lịch sử job nếu cần.
 - [ ] T034 [US5] Preference concise qua UNCLEAR opt-in và version notice/revoked fallback trong `frontend/src/features/assessment/Preferences.tsx`, `frontend/src/features/verification/VerificationPage.tsx`.
 - [x] T035 [US5] [Phát lại V0–V3](../../../eval/agents/evaluate.py), Recall@5, nguồn cấm, cặp đổi tên người gửi và ngôn ngữ. [Kế hoạch HAX](../../../reports/hax-study-protocol.md) tách riêng nghiên cứu người thật. V1 dùng giả lập. Chưa nghiệm thu với người dùng.
-- [ ] T036 [P] [US5] Delayed labels/model drift/CI95/report export có audit tại `src/phisinglenai/observability/reports.py`, `frontend/src/features/admin/Reports.tsx`.
+- [x] T036 [P] [US5] [Nhãn đến trễ, drift, CI95 và xuất có audit](../../../reports/m11-monitoring.md#bao-cao) tại `src/phisinglenai/observability/reports.py`, `frontend/src/features/admin/Reports.tsx`.
 - [ ] T037 [US5] Chỉ sau gate ML, triển khai E04a/b/E05 shadow và XAI/paired eval tại `phisingml/training/train_shadow.py`, `phisingml/experiments/shadow.json`; không thay P1 online.
 
 ## Phase 8: Polish & cross-cutting

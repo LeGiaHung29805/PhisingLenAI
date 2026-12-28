@@ -15,7 +15,21 @@ def grant(case, identity, role):
     with case.db.owner.connect() as db:
         db.execute("INSERT INTO app.principal (id,subject) VALUES (%s,%s)", (actor, str(actor)))
         db.execute("INSERT INTO app.role_grant VALUES (%s,%s)", (actor, role))
-    return actor, identity[1](actor)
+    headers = identity[1](actor)
+    if role in {"SUPPORT", "AUDITOR", "RELEASER"}:
+        headers.update(ticket(case, actor, role))
+    return actor, headers
+
+
+def ticket(case, actor, role, *, root=None, subject=None, purpose=None):
+    from phisinglenai.observability.audit import issue_ticket
+
+    if purpose is None:
+        purpose = "SUPPORT_CASE" if root or subject else "INCIDENT" if role!="AUDITOR" else "AUDIT"
+    with case.db.owner.engine.begin() as conn:
+        key = issue_ticket(conn, actor=actor, role=role, env=case.settings.env,
+                           purpose=purpose, minutes=60, root=root, subject=subject)
+    return {"X-Access-Purpose": purpose, "X-Ticket-Ref": str(key)}
 
 
 def audit(case, response):
@@ -33,7 +47,7 @@ def test_lookup(case, identity, role):
         error(client.get(DETAIL + target), 403)
         error(client.get(DETAIL + "invalid", headers=headers), 422)
         error(client.get(DETAIL + str(UUID(int=0)), headers=headers), 422)
-        error(client.get(DETAIL.rstrip("/"), headers=headers), 404)
+        error(client.get(DETAIL.rstrip("/"), headers=headers), 422)
         response = client.get(DETAIL + target, headers=headers)
         assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
         data = response.json()
@@ -60,7 +74,12 @@ def test_trace_missing_partial_and_untrusted(case, identity):
             db.execute("UPDATE app.trace_event SET env='local' WHERE trace_id=%s AND seq=1", (target,))
         for key in (target, str(uuid4())):
             response = client.get(DETAIL + key, headers=headers)
-            assert response.json() == {"trace_id": key, "stages": []}
+            data = response.json()
+            assert data["trace_id"] == key and data["stages"] == []
+            if key == target:
+                assert data["attempt"]["status"] == "PARTIAL" and data["events"]
+            else:
+                assert data == {"trace_id": key, "stages": []}
             assert audit(case, response)[0][-1] == response.headers["x-audit-result"] == "MISSING"
         with case.db.owner.connect() as db:
             db.execute("""UPDATE app.trace_event SET data_redacted='{"raw":"secret-marker"}'
@@ -92,7 +111,8 @@ def test_recheck_after_lookup_and_no_disclosure_if_audit_fails(case, identity, m
             response = client.get(DETAIL + target, headers=headers)
             error(response, 503)
             assert "x-audit-result" not in response.headers
-            assert not audit(case, response)
+            # A failed privileged read is logged independently, without exposing the target.
+            assert audit(case, response) == [(actor, "READ_TRACE", "ADMIN", "HTTP_503", "ERROR")]
         finally:
             with case.db.owner.connect() as db:
                 db.execute("ALTER TABLE app.audit_event DROP CONSTRAINT audit_event_action_check")

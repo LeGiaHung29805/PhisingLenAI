@@ -21,6 +21,12 @@
 
 ---
 
+## Giám sát và quản trị M11
+
+Trong ứng dụng React đã đăng nhập, mở **Hướng dẫn → Khu vực vận hành** hoặc `/#/admin`. Máy chủ xác minh vai và kiểm tra phiếu khi đọc dữ liệu riêng tư. Bản HTML v14 bên dưới dùng cho demo.
+
+[Bàn giao và kết quả kiểm thử](reports/m11-monitoring.md) · [Màn hình theo vai](frontend/src/features/admin/README.md) · [Cấp phiếu, theo dõi và xử lý sự cố](src/phisinglenai/observability/README.md) · [Công việc theo đặc tả](docs/specs/002-hax-postgresql-handover/tasks.md)
+
 ## Xem giao diện frontend v14
 
 Bản redesign v14 dành cho nhánh `PhuongThao/frontend-redesign`. Hai trang trong bản phát hành là đúng giao diện đã kiểm tra trên localhost.

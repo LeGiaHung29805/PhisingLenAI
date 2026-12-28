@@ -135,9 +135,9 @@ def run_worker(sock, dsn, settings, store, controls, ready, stop, log_path, rece
                          explainer=Gateway("stub", receiver) if receiver else None)
         save = app.state.telemetry._save
 
-        def collect(events):
+        def collect(events, **kwargs):
             if not controls.missing.is_set():
-                save(events)
+                return save(events, **kwargs)
 
         app.state.telemetry._save = collect
         with log_path.open("w", encoding="utf8") as log, redirect_stdout(log), serve(app, sock):
@@ -191,7 +191,7 @@ class Edge:
         # Alternate successive requests to each operation, including retries.
         index = self.attempts.get(path, 0) % 2
         self.attempts[path] = index + 1
-        headers = {k: v for k, v in request.headers.items() if k in ("content-type", "authorization", "idempotency-key")}
+        headers = {k: v for k, v in request.headers.items() if k in ("content-type", "authorization", "idempotency-key", "x-ticket-ref", "x-access-purpose")}
         if path.endswith(("/health", "/ready")):
             assert "authorization" not in headers
         async with httpx.AsyncClient(trust_env=False, timeout=15) as client:
@@ -265,13 +265,20 @@ class Edge:
 
 
 def test_assessment_browser(case, identity, tmp_path):
+    run_browser(case, identity, tmp_path)
+
+
+def run_browser(case, identity, tmp_path, *, admin=False):
     with socket() as frontend, socket() as first, socket() as second:
         for sock in (frontend, first, second):
             sock.bind(("127.0.0.1", 0))
         origin = f"https://127.0.0.1:{frontend.getsockname()[1]}"
         support = uuid4()
         with case.db.owner.connect() as db:
-            other = db.execute("SELECT id FROM app.principal WHERE id<>%s", (case.owner,)).fetchone()[0]
+            other = db.execute(
+                "SELECT p.id FROM app.principal p JOIN app.role_grant g ON g.principal_id=p.id "
+                "WHERE g.role='USER' AND p.id<>%s", (case.owner,),
+            ).fetchone()[0]
             db.execute("INSERT INTO app.principal (id,subject) VALUES (%s,%s)", (support, str(support)))
             db.execute("INSERT INTO app.role_grant VALUES (%s,'SUPPORT')", (support,))
             accounts = {"a": case.owner, "b": other, "support": support}
@@ -279,6 +286,13 @@ def test_assessment_browser(case, identity, tmp_path):
                 accounts[name] = uid = uuid4()
                 db.execute("INSERT INTO app.principal (id,subject) VALUES (%s,%s)", (uid, str(uid)))
                 db.execute("INSERT INTO app.role_grant VALUES (%s,'USER')", (uid,))
+        from phisinglenai.observability.audit import issue_ticket
+        with case.db.owner.engine.begin() as conn:
+            staff_ticket = issue_ticket(conn, actor=support, role="SUPPORT", env="test",
+                                        purpose="INCIDENT", minutes=20)
+        browser_env = {"M11_TEST_TICKET": str(staff_ticket)}
+        if admin:
+            browser_env.update(admin(case, accounts))
         provider = Issuer(origin, identity[1], accounts)
         dist = tmp_path / "app"
         subprocess.run(
@@ -329,21 +343,26 @@ def test_assessment_browser(case, identity, tmp_path):
                 Route("/oidc/.well-known/openid-configuration", provider.discovery),
                 Route("/oidc/authorize", provider.authorize),
                 Route("/oidc/token", provider.token, methods=["POST"]),
-                Route("/api/{path:path}", edge.proxy, methods=["GET", "POST", "PATCH", "DELETE"]),
+                Route("/api/{path:path}", edge.proxy, methods=["GET", "POST", "PATCH", "PUT", "DELETE"]),
                 Route("/_lab/counts", edge.counts),
                 Route("/_lab/{scenario}", edge.control, methods=["POST"]),
                 Mount("/", StaticFiles(directory=dist, html=True)),
             ])
             output = Path(os.getenv("M4_EVIDENCE_DIR", tmp_path / "evidence")).resolve()
+            if admin:
+                output = output / "admin"
             output.mkdir(parents=True, exist_ok=True)
             with serve(app, frontend, **tls(tmp_path)):
                 process = subprocess.run(
                     ["node", "tests/browser.mjs", origin, str(output)], cwd=FRONTEND, timeout=240,
+                    env={**os.environ, **browser_env},
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf8", errors="replace",
                 )
             if process.returncode != 0:
                 raise AssertionError(process.stdout[-2600:])
-            assert provider.exchanges >= (2 if settings.model_root else 5) and not provider.codes
+            assert provider.exchanges >= (2 if settings.model_root or admin else 5) and not provider.codes
+        if admin:
+            return
         if settings.model_root:
             check_replay(case, output, fixtures)
         else:

@@ -88,6 +88,32 @@ def grant_runtime(connection: psycopg.Connection, role: str) -> None:
                 "INSERT ON app.deletion_target",
                 "EXECUTE ON FUNCTION app.erase_one,app.claim_purge",
             )
+        if connection.execute("SELECT to_regclass('app.ops_heartbeat')").fetchone()[0]:
+            if connection.execute("SELECT has_table_privilege(%s,'app.ops_heartbeat','UPDATE')",
+                                  (role,)).fetchone()[0]:
+                raise ValueError("Use different API and observer roles")
+            connection.execute("""
+                REVOKE ALL ON FUNCTION app.review_feedback,app.apply_principal,
+                    app.propose_releaser,app.change_principal,app.expire_operations,app.ops_session_counts FROM PUBLIC
+            """)
+            grants += (
+                "SELECT ON app.ops_grounding,app.audit_projection,app.access_ticket,app.ops_heartbeat,app.ops_signal,"
+                "app.ops_attestation,"
+                "app.reviewed_outcome,app.drift_reference,app.run_card",
+                "UPDATE (id) ON app.access_ticket",
+                "SELECT, INSERT ON app.trace_reference,app.ops_ingress",
+                "SELECT (attempt_id), INSERT ON app.ops_context_reply",
+                "SELECT ON app.ops_proposal_lifecycle",
+                "UPDATE (ops_attempt_id) ON app.context_proposal",
+                "SELECT, INSERT ON app.ops_delivery,app.ops_snapshot,app.ops_receipt,app.ops_export,app.ops_transition",
+                "UPDATE (downloaded_at,payload) ON app.ops_export",
+                "SELECT, UPDATE (state,revision,acknowledged_by,mitigated_by,evidence_id,"
+                "resolved_at) ON app.ops_incident",
+                "SELECT, INSERT, UPDATE (revision,rag_enabled,explain_enabled,updated_at) ON app.ops_control",
+                "EXECUTE ON FUNCTION app.review_feedback,app.propose_releaser,app.ops_session_counts",
+                "SELECT ON app.releaser_proposal",
+                "SELECT (queued_at) ON app.object_purge",
+            )
         for grant in grants:
             connection.execute(
                 sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role))
@@ -118,6 +144,12 @@ def grant_cleanup(connection: psycopg.Connection, role: str) -> None:
         if connection.execute("SELECT to_regclass('app.history_tombstone')").fetchone()[0]:
             _protect_history(connection)
             grants += ("EXECUTE ON FUNCTION app.erase_next,app.claim_purge",)
+        if connection.execute("SELECT to_regclass('app.ops_heartbeat')").fetchone()[0]:
+            connection.execute("REVOKE ALL ON FUNCTION app.expire_operations FROM PUBLIC")
+            if connection.execute("SELECT has_table_privilege(%s,'app.ops_heartbeat','UPDATE')",
+                                  (role,)).fetchone()[0]:
+                raise ValueError("Use different cleanup and observer roles")
+            grants += ("EXECUTE ON FUNCTION app.expire_operations",)
         for grant in grants:
             connection.execute(sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role)))
 
@@ -149,3 +181,37 @@ def _check_role(connection, role):
     ).fetchone()
     if not eligible:
         raise ValueError("Expected an existing dedicated, unprivileged runtime role")
+
+
+def grant_observer(connection: psycopg.Connection, role: str) -> None:
+    """A scheduled reader may update health and incidents. No API, export or identity privileges."""
+    grants = (
+        "USAGE ON SCHEMA app",
+        "SELECT ON app.ops_grounding,app.ops_heartbeat,app.ops_signal,app.ops_violation,app.ops_delivery,"
+        "app.ops_incident,app.trace_event,app.audit_projection,app.ops_ingress",
+        "SELECT (attempt_id) ON app.ops_context_reply",
+        "SELECT ON app.ops_proposal_lifecycle",
+        "SELECT (activated_at) ON app.audit_namespace",
+        "INSERT,UPDATE ON app.ops_heartbeat,app.ops_signal,app.ops_incident",
+        "INSERT ON app.ops_transition",
+        "SELECT (id,trace_id,mode,route,bundle_id,policy_version,release_id,created_at) ON app.assessment",
+        "SELECT (assessment_id,invite_verify,status,versions,selector) ON app.assessment_manifest",
+        "SELECT (assessment_id,id,state,turn_count,stop_reason,opened_at) ON app.verification_session",
+        "EXECUTE ON FUNCTION app.ops_session_counts",
+        "SELECT (assessment_id,reserved_at,sent_at,status,sent_count,tokens,cost,prompt_version,"
+        "model_version) ON app.llm_reservation",
+        "SELECT (delivered_at,enqueued_at,available_at,attempts,kind) ON app.context_outbox",
+        "SELECT (queued_at) ON app.object_purge",
+        "SELECT (status,lease_until) ON app.idempotency",
+        "SELECT (expires_at),DELETE ON app.ops_snapshot,app.ops_export",
+        "SELECT (created_at),DELETE ON app.ops_receipt",
+    )
+    with connection.transaction():
+        _check_role(connection, role)
+        if connection.execute("""
+            SELECT has_table_privilege(%s,'app.principal','SELECT')
+                OR has_table_privilege(%s,'app.context_watermark','UPDATE')
+        """, (role,role)).fetchone()[0]:
+            raise ValueError("Use a dedicated observer login")
+        for grant in grants:
+            connection.execute(sql.SQL("GRANT {} TO {}").format(sql.SQL(grant),sql.Identifier(role)))

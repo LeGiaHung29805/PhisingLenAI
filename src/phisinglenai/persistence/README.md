@@ -78,3 +78,9 @@ SELECT count(*) AS pending_files FROM app.object_purge;
 ```
 
 [Kiểm thử nâng cấp, đồng thời, TTL và restore](../../../tests/integration/test_history.py) · [Báo cáo M10](../../../reports/m10-session-history.md)
+
+## PostgreSQL M11
+
+[Migration 0011](../../../migrations/versions/0011_operations.py) nối tiếp 0010. Tách role API, bộ thu và dọn dữ liệu. Chạy lại [lệnh cấp quyền](../../../scripts/grant_runtime.py) sau nâng cấp và sau khôi phục, trước khi mở kết nối ứng dụng. API chỉ đọc bản chiếu audit và bằng chứng thẩm định. Chỉ đầu mối tin cậy ghi biên bản kiểm lại, cấp phiếu và nhập hồ sơ chất lượng. Mỗi môi trường dùng một DB riêng.
+
+[Thiết lập và vận hành](../observability/README.md) · [Kết quả thử nâng cấp, khôi phục và phân quyền](../../../reports/m11-monitoring.md)

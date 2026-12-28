@@ -1,6 +1,7 @@
 """One bounded EXPLAIN attempt. Provider text, HTML and URLs never cross this boundary."""
 from collections.abc import Callable
 from concurrent.futures import Future
+from contextvars import ContextVar
 from dataclasses import dataclass
 from decimal import Decimal
 from http.client import HTTPSConnection
@@ -46,6 +47,12 @@ class Outcome:
     cost: Decimal | None = None
 
 
+# Capture only a typed receipt callback. A late worker can never modify the advice or ledger.
+delivery_observer: ContextVar[Callable[[bool, bool, int], None] | None] = ContextVar(
+    "delivery_observer", default=None
+)
+
+
 class Gateway:
     """Injected by the server only. A transport performs one send without retry or redirect."""
 
@@ -86,13 +93,16 @@ class Gateway:
         if not self._slots.acquire(blocking=False):
             return Outcome("CANCELLED")
         result = Future()
+        observe = delivery_observer.get()
 
         def run(deadline):
+            received = False
             try:
                 remaining = deadline - monotonic()
                 if remaining <= 0:
                     raise TimeoutError
                 data = self.transport(prompt.encode(self.model), remaining)
+                received = isinstance(data, bytes)
                 if not isinstance(data, bytes) or len(data) > 4096:
                     raise ValueError("Invalid reply")
                 reply = Reply.model_validate(json.loads(data, object_pairs_hook=unique_keys))
@@ -107,7 +117,11 @@ class Gateway:
                 outcome = Outcome("ERROR")
             finally:
                 self._slots.release()
-            result.set_result(outcome if monotonic() < deadline else Outcome("TIMEOUT"))
+            done = monotonic()
+            late = done >= deadline
+            result.set_result(Outcome("TIMEOUT") if late else outcome)
+            if received and observe is not None:
+                observe(late, outcome.status == "SUCCESS", max(0, round((done-deadline+self.timeout)*1000)))
 
         started = False
         try:

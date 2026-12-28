@@ -51,7 +51,7 @@ jobs:
       - name: Install browsers for M4
         run: node frontend/node_modules/playwright/cli.js install --with-deps --only-shell chromium firefox
       - name: Exercise React, OIDC, two API workers and PostgreSQL
-        run: uv run --locked --group ml pytest -q --show-capture=no frontend/tests/test_assessment_browser.py
+        run: uv run --locked --group ml pytest -q --show-capture=no frontend/tests/test_assessment_browser.py frontend/tests/test_admin_browser.py
         env:
           CONTEXT_TEST_DSN: postgresql://postgres:ci-disposable@127.0.0.1:5432/postgres
           M4_EVIDENCE_DIR: ${{ runner.temp }}/m4
@@ -68,6 +68,8 @@ jobs:
           path: |
             ${{ runner.temp }}/m4/*.png
             ${{ runner.temp }}/m4/browser.json
+            ${{ runner.temp }}/m4/admin/*.png
+            ${{ runner.temp }}/m4/admin/browser.json
             ${{ runner.temp }}/m6/*.png
             ${{ runner.temp }}/m6/browser.json
           if-no-files-found: error

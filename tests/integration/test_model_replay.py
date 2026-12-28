@@ -33,7 +33,7 @@ if os.getenv("M5_REPLAY_ROOT"):
         CURRENT, PUBLISH, REVOKE, admin, package, post, prepared, publish, revoke, version,
     )
 
-    def test_run_016(case, admin):
+    def test_run_016(case, admin, identity):
         import numpy as np
         from phisinglenai.inference.b1 import counts
         from scripts.pack_m5_016 import WEIGHTS, CALIBRATION
@@ -191,4 +191,61 @@ if os.getenv("M5_REPLAY_ROOT"):
                 assert session["stop_reason"] == "SOURCE_UNAVAILABLE"
                 assert session["lookup"] == "REVOKED" and session["citations"] == []
                 assert restored == original
+            _check_m11(case, identity, client, originals)
         print("M5_REAL", json.dumps(results, sort_keys=True))
+
+
+    def _check_m11(case, identity, client, originals):
+        """Reconcile the synthetic replay through support views even after KB revocation."""
+        from phisinglenai.observability.audit import issue_ticket
+        from tests.integration.test_operations import ADMIN, LIST, MON, ok as checked, window
+        from tests.integration.test_trace_detail import grant
+
+        actor, headers = grant(case, identity, "SUPPORT")
+        with case.db.owner.engine.begin() as conn:
+            key = issue_ticket(conn, actor=actor, role="SUPPORT", env="replay",
+                               purpose="INCIDENT", minutes=20)
+        headers["X-Ticket-Ref"] = str(key)
+        query = window()
+        health = checked(client.get(MON + "/summary", params=query, headers=headers))
+        assert health["assessments"] == health["ranked"] == len(originals) == 24
+        assert health["url_only"] == health["full_requests"] == 12
+        assert health["invalid_links"] == health["xai_unavailable"] == 0
+        assert health["signals"] == sum(len(item["attribution"]) for item in originals)
+        assert health["grounded"] == 44 + 54
+        for mode, linked, total in (("B1", 44, 54), ("B3", 54, 60)):
+            sliced = checked(client.get(MON + "/summary", params={**query, "mode": mode},
+                                        headers=headers))
+            assert sliced["assessments"] == 12 and sliced["ingress"] is None
+            assert (sliced["grounded"], sliced["signals"]) == (linked, total)
+        ingress = health["ingress"]
+        assert ingress["expected"] == ingress["complete"] > 24
+        assert ingress["unregistered"] == 0
+        ops = checked(client.get(ADMIN + "/agentops", params=query, headers=headers))
+        assert ops["n"] == ops["zero"] == 24
+        assert ops["sent"] == ops["reserved"] == 0
+        assert ops["context"]["proposed"] == ops["context"]["accepted"] == 7
+        assert ops["context"]["missing"] == ops["context"]["write_failures"] == 0
+        assert sum(x["n"] for x in ops["advice"] if x["code"] == "TEMPLATE") == 7
+        assert sum(x["n"] for x in ops["lookup"] if x["code"] == "MATCH") == 7
+        for original in originals:
+            detail = checked(client.get(LIST + "/" + original["trace_id"], headers=headers))
+            attempt = detail["attempt"]
+            assert attempt["complete"] and attempt["trace_id"] == original["trace_id"]
+            for field in ("kb", "questions", "bundle"):
+                assert attempt["versions"][field] == original["versions"][field]
+            assert not detail["llm_calls"]
+        if directory := os.getenv("M11_EVIDENCE_DIR"):
+            # Aggregates only. The local run must not publish model or request data.
+            evidence = dict(
+                scenario="run016", mode="RESEARCH_ONLY", synthetic_pairs=12,
+                assessments=health["assessments"], checked_traces=len(originals),
+                ingress={key: ingress[key] for key in ("expected", "complete", "unregistered")},
+                grounded=health["grounded"], signals=health["signals"],
+                invalid_links=health["invalid_links"], context=ops["context"],
+                advice=ops["advice"], lookup=ops["lookup"], rereads=ops["rereads"],
+                zero=ops["zero"], reserved=ops["reserved"], sent=ops["sent"],
+            )
+            folder = Path(directory)
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "replay-016.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf8")

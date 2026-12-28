@@ -183,8 +183,11 @@ def test_review_hash_separation_and_immutable_publication(admin, case):
     with case.db.owner.connect() as db:
         events = db.execute("""SELECT action,reason,result,trace_id FROM app.audit_event
                              WHERE resource=%s ORDER BY id""", (kb["id"],)).fetchall()
-        assert [row[0] for row in events] == ["KB_DRAFT", "KB_REVIEW", "KB_PUBLISH"]
-        assert all(r[2] == "COMMITTED" and r[3] for r in events)
+        assert [(r[0], r[2]) for r in events] == [
+            ("KB_DRAFT", "COMMITTED"), ("RELEASE_READ", "ALLOW"),
+            ("KB_REVIEW", "COMMITTED"), ("KB_PUBLISH", "COMMITTED"),
+        ]
+        assert len({r[3] for r in events if r[3]}) == 4
         for statement in ("UPDATE app.knowledge_document SET body='{}' WHERE release_id=%s",
                           "UPDATE app.question SET prompt='changed' WHERE release_id=%s",
                           "DELETE FROM app.context_mapping WHERE release_id=%s"):
@@ -203,7 +206,12 @@ def test_sources_are_metadata_only_scoped_and_cas(admin, case, capsys):
     error(api.post(SOURCES, headers=admin.editor, json=dict(record, expires_at=when(-1))), 422)
     source = post(admin, SOURCES, record, "Source", "editor")
     assert source["state"] == "PENDING" and source["revision"] == 0
-    assert post(admin, SOURCES, record, "Source", "editor") == source
+    replay = api.post(SOURCES, headers=admin.editor, json=record)
+    assert valid(replay, "Source") == source
+    with case.db.owner.connect() as db:
+        assert db.execute("""SELECT action,result,env,resource FROM app.audit_event
+                             WHERE trace_id=%s""", (replay.headers["X-Trace-Id"],)).fetchall() == [
+            ("KNOWLEDGE_REPLAY", "REPLAY", case.settings.env, "SOURCE_REGISTER")]
     error(api.post(SOURCES, headers=admin.editor, json=dict(record, idempotency_key=key())), 409)
     error(api.post(SOURCES, headers=admin.editor, json=dict(record, license="other")), 409)
     error(api.post(DRAFT, headers=admin.editor, json=draft(package(source))), 409)
@@ -347,8 +355,9 @@ def test_no_partial_release_on_audit_failure(admin, case):
                    FOR EACH ROW EXECUTE FUNCTION app.block_mutation()""")
     try:
         error(admin.api.post(PUBLISH, headers=admin.release, json=command), 503)
-        assert version(admin) == "NONE@0"
+        error(admin.api.get(RELEASES, headers=admin.release), 503)
         with case.db.owner.connect() as db:
+            assert db.execute("SELECT version FROM app.knowledge_pointer").fetchone() == ("NONE@0",)
             assert db.execute("SELECT state FROM app.knowledge_release WHERE id=%s",
                               (kb["id"],)).fetchone() == ("APPROVED",)
             for table in ("question", "context_code", "context_mapping", "knowledge_item"):
@@ -574,3 +583,25 @@ def test_two_uvicorn_processes_see_the_same_release_and_revoke(admin, case, tmp_
             error(client.post(urls[1]+ANSWER, headers=case.auth, json=submit(session, answer="YES")), 409)
             result = ok(client.get(urls[1]+READ+aid, headers=case.auth))
             assert result.pop("session")["stop_reason"] == "SOURCE_UNAVAILABLE" and result == original
+
+def test_release_content_requires_a_kb_grant_and_records_the_grant_used(admin, case, identity):
+    viewer = uuid4()
+    with case.db.owner.connect() as db:
+        db.execute("INSERT INTO app.principal(id,subject) VALUES (%s,%s)",(viewer,str(viewer)))
+        for role in ("AUDITOR","KB_REVIEWER"):
+            db.execute("INSERT INTO app.role_grant VALUES (%s,%s)",(viewer,role))
+    body = draft(package(admin.source))
+    kb = post(admin, DRAFT, body, "KnowledgeRelease", "editor")
+    query = {"candidate_id": kb["id"]}
+    history = valid(admin.api.get(RELEASES,headers=admin.auditor),"KnowledgeReleasePage")
+    assert history["items"] and all(not row.get("diff") for row in history["items"])
+    denied = admin.api.get(RELEASES,headers=admin.auditor,params=query)
+    error(denied,403)
+    allowed = admin.api.get(RELEASES,headers=identity[1](viewer),params=query)
+    assert valid(allowed,"KnowledgeReleasePage")["items"][0]["diff"] == body["diff"]
+    with case.db.owner.connect() as db:
+        assert db.execute("SELECT result FROM app.audit_event WHERE trace_id=%s",
+                          (denied.headers["x-trace-id"],)).fetchall() == [("DENY",)]
+        assert db.execute("""SELECT action,actor_role,result,resource FROM app.audit_event WHERE trace_id=%s""",
+                          (allowed.headers["x-trace-id"],)).fetchall() == [
+            ("RELEASE_READ","KB_REVIEWER","ALLOW",kb["id"])]

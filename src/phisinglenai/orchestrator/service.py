@@ -130,14 +130,16 @@ class AssessmentService:
         return parsed, expires
 
     def _score(self, trace, snapshot_id, url, parsed, deadline):
+        selected_at = perf_counter()
         # Reserve the last fifth of the remaining budget for verification and commit.
         with self.engine.connect() as conn:
             b3 = select_deployment(conn, "B3") if parsed.dom else None
             b1 = select_deployment(conn, "B1")
         if self.predictor is None or (b3 is None and b1 is None):
-            trace.stage("bundle_selected", 503)
+            trace.stage("bundle_selected", 503, duration_ms=round((perf_counter()-selected_at)*1000))
             raise Failure(503, not_ready=True)
-        trace.stage("bundle_selected")
+        trace.stage("bundle_selected", duration_ms=round((perf_counter()-selected_at)*1000))
+        infer_at = perf_counter()
         inference_end = deadline - remaining(deadline) * 0.2 / 1000
         reason = "B3_UNAVAILABLE" if parsed.dom else parsed.reason
         for deployment in (b3, b1):
@@ -150,29 +152,30 @@ class AssessmentService:
             try:
                 item, prediction = infer(self.predictor, deployment, snapshot_id, url, parsed.html, cutoff)
             except InvalidPrediction:
-                trace.stage("inference_finished", 503)
+                trace.stage("inference_finished", 503, duration_ms=round((perf_counter()-infer_at)*1000))
                 raise Failure(503) from None
             except Exception as exc:
                 reason = "B3_TIMEOUT" if isinstance(exc, TimeoutError) else "B3_FAILED"
                 continue
-            trace.stage("inference_finished")
+            trace.stage("inference_finished", duration_ms=round((perf_counter()-infer_at)*1000))
             return item, prediction, "HTML_OK" if full else reason
-        trace.stage("inference_finished", 503)
+        trace.stage("inference_finished", 503, duration_ms=round((perf_counter()-infer_at)*1000))
         raise Failure(503)
 
     def _run(self, ticket: Claim, trace: RequestTrace, target: NormalizedURL, html: str | None,
              reference: UUID | None, deadline: float, include_explanation: bool) -> UUID:
         snapshot_id, assessment_id = uuid4(), uuid4()
+        snapshot_at = perf_counter()
         url_hash = digest(target.canonical)
         try:
             parsed, expires = self._snapshot(ticket.principal.id, url_hash, html, reference)
         except Failure as exc:
-            trace.stage("snapshot_checked", exc.status)
+            trace.stage("snapshot_checked", exc.status, duration_ms=round((perf_counter()-snapshot_at)*1000))
             raise
         except (ValueError, OSError):
-            trace.stage("snapshot_checked", 503)
+            trace.stage("snapshot_checked", 503, duration_ms=round((perf_counter()-snapshot_at)*1000))
             raise Failure(503) from None
-        trace.stage("snapshot_checked")
+        trace.stage("snapshot_checked", duration_ms=round((perf_counter()-snapshot_at)*1000))
         item, prediction, reason = self._score(trace, snapshot_id, target.canonical, parsed, deadline)
         started = perf_counter()
         try:
@@ -181,13 +184,14 @@ class AssessmentService:
                 deadline - remaining(deadline) * 0.5 / 1000,
             )
         except Exception:
-            trace.stage("evidence_checked", 503)
+            trace.stage("evidence_checked", 503, duration_ms=round((perf_counter()-started)*1000))
             raise Failure(503) from None
         failure = (explanation or {}).get("xai_unavailable")
         trace.evidence(round((perf_counter() - started) * 1000),
                        failure or ("OK" if evidence else "NO_VERIFIED_EVIDENCE"))
+        route_at = perf_counter()
         level, route, turns = gate(prediction.score)
-        trace.stage("route_decided")
+        trace.stage("route_decided", duration_ms=round((perf_counter()-route_at)*1000))
         deployment = item.deployment
         coverage = {
             "url": True, "dom": parsed.dom, "text": parsed.text, "reason": reason,

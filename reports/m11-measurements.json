@@ -1,0 +1,333 @@
+{
+  "scope": "M11",
+  "environment": "Windows",
+  "python": "3.12.14",
+  "node": "22.19.0",
+  "ci": false,
+  "pilot": false,
+  "postgres": [
+    {
+      "version": "15.14",
+      "pytest_passed": 500,
+      "duration_s": 187.14,
+      "trace_window": {
+        "scenario": "A-03",
+        "method": "local_serial_testclient",
+        "attempts": 2001,
+        "events": 6003,
+        "late_arrivals": 1,
+        "page_limit": 100,
+        "pages": 20,
+        "distinct": 2000,
+        "partial": true,
+        "exact_outside_cap": 1,
+        "refreshed": 2002,
+        "elapsed_ms": {
+          "summary": {
+            "n": 2,
+            "p50_ms": 261.94,
+            "p95_ms": 385.5,
+            "p99_ms": 385.5
+          },
+          "search_first": {
+            "n": 2,
+            "p50_ms": 20.5,
+            "p95_ms": 222.3,
+            "p99_ms": 222.3
+          },
+          "search_next": {
+            "n": 19,
+            "p50_ms": 37.42,
+            "p95_ms": 54.76,
+            "p99_ms": 54.76
+          },
+          "detail": {
+            "n": 21,
+            "p50_ms": 16.45,
+            "p95_ms": 24.88,
+            "p99_ms": 25.81
+          }
+        }
+      }
+    },
+    {
+      "version": "16.16",
+      "pytest_passed": 500,
+      "duration_s": 154.96,
+      "trace_window": {
+        "scenario": "A-03",
+        "method": "local_serial_testclient",
+        "attempts": 2001,
+        "events": 6003,
+        "late_arrivals": 1,
+        "page_limit": 100,
+        "pages": 20,
+        "distinct": 2000,
+        "partial": true,
+        "exact_outside_cap": 1,
+        "refreshed": 2002,
+        "elapsed_ms": {
+          "summary": {
+            "n": 2,
+            "p50_ms": 210.83,
+            "p95_ms": 450.59,
+            "p99_ms": 450.59
+          },
+          "search_first": {
+            "n": 2,
+            "p50_ms": 16.66,
+            "p95_ms": 292.25,
+            "p99_ms": 292.25
+          },
+          "search_next": {
+            "n": 19,
+            "p50_ms": 40.49,
+            "p95_ms": 52.43,
+            "p99_ms": 52.43
+          },
+          "detail": {
+            "n": 21,
+            "p50_ms": 16.62,
+            "p95_ms": 20.99,
+            "p99_ms": 21.02
+          }
+        }
+      }
+    },
+    {
+      "version": "18.7",
+      "pytest_passed": 500,
+      "duration_s": 170.6,
+      "trace_window": {
+        "scenario": "A-03",
+        "method": "local_serial_testclient",
+        "attempts": 2001,
+        "events": 6003,
+        "late_arrivals": 1,
+        "page_limit": 100,
+        "pages": 20,
+        "distinct": 2000,
+        "partial": true,
+        "exact_outside_cap": 1,
+        "refreshed": 2002,
+        "elapsed_ms": {
+          "summary": {
+            "n": 2,
+            "p50_ms": 211.2,
+            "p95_ms": 240.3,
+            "p99_ms": 240.3
+          },
+          "search_first": {
+            "n": 2,
+            "p50_ms": 18.67,
+            "p95_ms": 394.28,
+            "p99_ms": 394.28
+          },
+          "search_next": {
+            "n": 19,
+            "p50_ms": 32.72,
+            "p95_ms": 41.69,
+            "p99_ms": 41.69
+          },
+          "detail": {
+            "n": 21,
+            "p50_ms": 23.62,
+            "p95_ms": 28.25,
+            "p99_ms": 31.5
+          }
+        }
+      }
+    }
+  ],
+  "warning": "StarletteDeprecationWarning / TestClient / httpx",
+  "route_coverage": {
+    "mounted": 55,
+    "declared": 60,
+    "paths_mounted": 49,
+    "paths_declared": 53,
+    "admin_mounted": 35
+  },
+  "node_tests": 34,
+  "browser": [
+    {
+      "case": "assessment",
+      "screens": 25,
+      "axe_pass": 25,
+      "widths": [
+        360,
+        390,
+        1024,
+        1440
+      ]
+    },
+    {
+      "case": "admin",
+      "screens": 16,
+      "axe_pass": 16,
+      "widths": [
+        360,
+        1440
+      ]
+    },
+    {
+      "case": "B1+B3 synthetic weights",
+      "screens": 6,
+      "axe_pass": 6,
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "case": "B1+B3 run016 synthetic inputs",
+      "screens": 6,
+      "axe_pass": 6,
+      "widths": [
+        390,
+        1440
+      ]
+    }
+  ],
+  "triage": {
+    "scoped_success": 20,
+    "out_of_scope_denied": 20,
+    "allowed_and_denied_audited": 40,
+    "additional_gateway_sends": 0,
+    "human_participants": 0,
+    "u04": "HOLD"
+  },
+  "replay_016": {
+    "scenario": "run016",
+    "mode": "RESEARCH_ONLY",
+    "synthetic_pairs": 12,
+    "assessments": 24,
+    "checked_traces": 24,
+    "ingress": {
+      "expected": 170,
+      "complete": 170,
+      "unregistered": 0
+    },
+    "grounded": 98,
+    "signals": 114,
+    "invalid_links": 0,
+    "context": {
+      "proposed": 7,
+      "accepted": 7,
+      "pending": 0,
+      "expired": 0,
+      "invalidated": 0,
+      "missing": 0,
+      "acceptance": 1.0,
+      "expiry_rate": 0.0,
+      "writes": 11,
+      "write_failures": 0,
+      "write_rejected": 0,
+      "failure_rate": 0.0,
+      "committed": 11,
+      "edit_rate": 0.0,
+      "withdrawal_rate": 0.0
+    },
+    "advice": [
+      {
+        "code": "GENERAL",
+        "n": 17
+      },
+      {
+        "code": "TEMPLATE",
+        "n": 7
+      }
+    ],
+    "lookup": [
+      {
+        "code": "OFF",
+        "n": 17
+      },
+      {
+        "code": "MATCH",
+        "n": 7
+      }
+    ],
+    "rereads": 48,
+    "zero": 24,
+    "reserved": 0,
+    "sent": 0
+  },
+  "agent_regression": {
+    "variants": {
+      "V0": {
+        "pair_disagreements": 0,
+        "sender_disagreements": 0,
+        "questions": 0,
+        "repeated": 0,
+        "simulated_sends": 0,
+        "forbidden": 0,
+        "wrong_citation": 0,
+        "extra": 0,
+        "missed": 9,
+        "stale": 0,
+        "n": 16,
+        "action_hits": 7
+      },
+      "V1": {
+        "pair_disagreements": 0,
+        "sender_disagreements": 0,
+        "questions": 0,
+        "repeated": 0,
+        "simulated_sends": 1,
+        "forbidden": 0,
+        "wrong_citation": 0,
+        "extra": 0,
+        "missed": 9,
+        "stale": 0,
+        "n": 16,
+        "action_hits": 6
+      },
+      "V2": {
+        "pair_disagreements": 0,
+        "sender_disagreements": 0,
+        "questions": 37,
+        "repeated": 0,
+        "simulated_sends": 0,
+        "forbidden": 0,
+        "wrong_citation": 0,
+        "extra": 0,
+        "missed": 1,
+        "stale": 0,
+        "gold": 9,
+        "hits_at_5": 8,
+        "n": 16,
+        "action_hits": 15
+      },
+      "V3": {
+        "pair_disagreements": 0,
+        "sender_disagreements": 0,
+        "questions": 37,
+        "repeated": 0,
+        "simulated_sends": 0,
+        "forbidden": 0,
+        "wrong_citation": 0,
+        "extra": 0,
+        "missed": 0,
+        "stale": 0,
+        "gold": 9,
+        "hits_at_5": 9,
+        "n": 16,
+        "action_hits": 16
+      }
+    },
+    "delta_v3_v2": 0.0625,
+    "paired_ci95": [
+      0.0,
+      0.1875
+    ],
+    "people": 0,
+    "external_sends": 0,
+    "catalog.json": "596f6181e341ce6cac661e0aebe5e6ddc1e0d0de5c1c26919ac6318dbafb2ac2",
+    "cases.json": "6233e6090913e129e940e79ae8905896972601b66f23e8838bc07e36f20c5814",
+    "independent_new_cases": false
+  },
+  "source_checks": {
+    "live_gateway_calls": 0,
+    "production_data": false
+  }
+}

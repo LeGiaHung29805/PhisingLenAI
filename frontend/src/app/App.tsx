@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
-import { ArrowRight, History, Settings2, BookOpen, CircleHelp, Info, KeyRound, LogOut, RefreshCw, ShieldCheck, X } from 'lucide-react'
+import { lazy, Suspense, useCallback, useEffect, useReducer, useRef, useState } from 'react'
+import { ArrowRight, Gauge, Link2, History, Settings2, BookOpen, CircleHelp, Info, KeyRound, LogOut, RefreshCw, ShieldCheck, X } from 'lucide-react'
 import { HistoryPage } from '../features/assessment/HistoryPage'
 import { Preferences } from '../features/assessment/Preferences'
 import { AssessmentPage } from '../features/assessment/AssessmentPage'
 import { checkHealth, type Availability } from '../services/health'
 import { configured, destination, resume, setDestination, signIn, type Session } from '../services/session'
 import { ShieldArt } from './ShieldArt'
+
+const AdminPage = lazy(() => import('../features/admin/AdminPage'))
 
 const availability = {
   checking: 'Đang kiểm tra kết nối',
@@ -48,6 +50,7 @@ function Guide() {
         <li><strong>Đọc mức rủi ro và phạm vi.</strong> Mô hình có thể nhầm. Kiểm tra các dấu hiệu quan sát được và xác minh người gửi qua kênh độc lập.</li>
         <li><strong>Vào Lịch sử</strong> để tiếp tục xác minh, gửi góp ý hoặc xóa kết quả. Trong Tùy chọn, bạn có thể đổi cách trình bày và quyền sử dụng dữ liệu. Khi gặp lỗi, gửi mã truy vết cho bộ phận hỗ trợ.</li>
       </ol>
+      <a href="#/admin" className="quiet nav-link" onClick={() => dialog.current?.close()}>Khu vực vận hành</a>
     </dialog>
   </>
 }
@@ -136,7 +139,13 @@ export function App() {
       <div className="wrap row between">
         <div className="brand"><span><ShieldCheck size={26} aria-hidden="true"/></span>PhisingLen<span>AI</span></div>
         <nav className="row" aria-label="Tiện ích">
-          {session && !route.support && <>
+          {session && route.view === 'admin' && <a className="quiet nav-link" href="#/" aria-label="Kiểm tra liên kết" title="Kiểm tra liên kết">
+            <Link2 size={18} aria-hidden="true"/><span>Kiểm tra liên kết</span>
+          </a>}
+          {session && route.support && <a className="quiet nav-link" href="#/admin" aria-label="Vận hành" title="Vận hành">
+            <Gauge size={18} aria-hidden="true"/><span>Vận hành</span>
+          </a>}
+          {session && !route.support && route.view !== 'admin' && <>
             <a className="quiet nav-link" href="#/history" aria-label="Lịch sử" aria-current={route.view === 'history' ? 'page' : undefined}>
               <History size={18}/><span>Lịch sử</span>
             </a>
@@ -151,17 +160,19 @@ export function App() {
         </nav>
       </div>
     </header>
-    <main id="content" tabIndex={-1} className="wrap">
+    <main id="content" tabIndex={-1} className={session && route.view === 'admin' ? 'ops-wrap' : 'wrap'}>
       {session
-        ? route.view === 'history' ? <HistoryPage access={session.access} logout={logout}/>
+        ? route.view === 'admin' ? <Suspense fallback={<p role="status">Đang mở khu vực vận hành…</p>}>
+          <AdminPage access={session.access} section={route.section} logout={logout}/>
+        </Suspense> : route.view === 'history' ? <HistoryPage access={session.access} logout={logout}/>
         : route.view === 'preferences' ? <Preferences access={session.access} logout={logout}/>
         : <AssessmentPage access={session.access} route={route} logout={logout} refresh={refresh}/>
         : <section className="welcome card" aria-labelledby="welcome-title">
             <div className="welcome-copy">
               <p className="eyebrow"><KeyRound size={17} aria-hidden="true"/> {route.support ? 'Dành cho bộ phận hỗ trợ' : 'Phòng tránh lừa đảo'}</p>
-              <h1 id="welcome-title">{route.support ? 'Tra cứu mã truy vết' : route.assessment
+              <h1 id="welcome-title">{route.view === 'admin' ? 'Khu vực vận hành' : route.support ? 'Tra cứu mã truy vết' : route.assessment
                 ? 'Xem lại kết quả' : <>Kiểm tra liên kết <em>trước khi mở</em></>}</h1>
-              <p>{route.support ? 'Đăng nhập bằng tài khoản có quyền tra cứu. Mỗi lần đọc đều được ghi nhật ký.'
+              <p>{route.view === 'admin' ? 'Đăng nhập bằng tài khoản được phân quyền. Các lượt truy cập sẽ được ghi vào nhật ký.' : route.support ? 'Đăng nhập bằng tài khoản có quyền tra cứu. Mỗi lần đọc đều được ghi nhật ký.'
                 : route.assessment ? 'Đăng nhập bằng tài khoản đã tạo lượt kiểm tra để xem lại kết quả.'
                 : 'Phát hiện dấu hiệu đáng ngờ và xem cách xử lý mà không cần truy cập trang đích.'}</p>
               {message && <p className="alert" role="alert">{message}</p>}

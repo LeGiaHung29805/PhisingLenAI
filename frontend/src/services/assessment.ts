@@ -10,7 +10,7 @@ export type Results = Schema['Results']['results']
 export type Operation =
   | { kind: 'single'; body: Schema['Input'] }
   | { kind: 'batch'; body: Schema['Batch'] }
-  | { kind: 'review' | 'support'; id: string }
+  | { kind: 'review' | 'support'; id: string; ticket?: string; purpose?: 'INCIDENT' | 'SUPPORT_CASE' | 'AUDIT' | 'QUALITY_REVIEW' }
 
 export type Report =
   | { kind: 'result'; data: Assessment; trace: string }
@@ -141,7 +141,11 @@ export async function requestAssessment(token: string, op: Operation, cancel: Ab
       error, response.headers.get('Retry-After'))
   try {
     if (op.kind === 'support') {
-      const r = await client.GET('/api/v1/admin/monitoring/traces/{id}', { params: { path: { id: op.id } }, signal })
+      const r = await client.GET('/api/v1/admin/monitoring/traces/{id}', {
+        params: { path: { id: op.id }, header: {
+          'X-Ticket-Ref': op.ticket ?? '', 'X-Access-Purpose': op.purpose ?? 'INCIDENT',
+        } }, signal,
+      })
       if (!r.response.ok) return failure(r)
       if (!trace || !r.data || !validTrace(r.data, op.id)) return invalid(trace)
       const audit = r.response.headers.get('X-Audit-Result')

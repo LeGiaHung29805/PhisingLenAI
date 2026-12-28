@@ -327,7 +327,10 @@ async function realModels() {
   assert.deepEqual(failures, [])
 }
 
-if (process.env.M5_REPLAY_ROOT || process.env.M6_TEST_MODELS === '1') await realModels()
+if (process.env.M11_ADMIN_DRILL) {
+  const { adminScenarios } = await import('./admin.browser.mjs')
+  await adminScenarios({ actor, login, capture, heading, button, failures, body, at, origin, control })
+} else if (process.env.M5_REPLAY_ROOT || process.env.M6_TEST_MODELS === '1') await realModels()
 else await main()
 await writeFile(join(output, 'browser.json'), JSON.stringify({ records, screens, timings }, null, 2))
 
@@ -378,6 +381,7 @@ async function unavailable(page) {
 }
 
 async function lookup(page, trace, status, label) {
+  await page.getByLabel('Mã phiếu truy cập').fill(process.env.M11_TEST_TICKET)
   await address(page).fill(trace)
   const data = await act(page, label, support + trace, status, () => button(page, 'Tra cứu').click())
   if (status === 200) await heading(page, 'Chi tiết truy vết')

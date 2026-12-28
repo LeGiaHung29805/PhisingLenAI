@@ -2,8 +2,11 @@
 from dataclasses import dataclass, field
 from threading import Lock
 
+from .operations import ADMIN
+
 
 OPERATIONS = frozenset({
+    *ADMIN.values(),
     "health", "ready", "analyze", "analyze_batch", "analyze_item", "verify_start", "verify_answer",
     "read_assessment", "read_trace", "admin_roles", "admin_state", "unknown",
     "verify_delete", "context_read", "context_propose", "context_confirm", "context_delete",
@@ -35,6 +38,8 @@ class Metrics:
         self._lock = Lock()
         self._requests: dict[tuple[str, str], _Histogram] = {}
         self._trace_failures = 0
+        self._ingress_failures = 0
+        self._audit_failures = 0
         self._log_failures = 0
 
     def observe(self, operation: str, code: int, ms: int) -> None:
@@ -50,6 +55,14 @@ class Metrics:
         with self._lock:
             self._trace_failures += 1
 
+    def ingress_failed(self) -> None:
+        with self._lock:
+            self._ingress_failures += 1
+
+    def audit_failed(self) -> None:
+        with self._lock:
+            self._audit_failures += 1
+
     def log_failed(self) -> None:
         with self._lock:
             self._log_failures += 1
@@ -59,6 +72,8 @@ class Metrics:
         with self._lock:
             return {
                 "trace_failures": self._trace_failures,
+                "ingress_failures": self._ingress_failures,
+                "audit_failures": self._audit_failures,
                 "log_failures": self._log_failures,
                 "requests": [
                     {

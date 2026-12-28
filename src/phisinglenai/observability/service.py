@@ -1,4 +1,5 @@
 """Closed-schema HTTP telemetry. Only server-issued IDs and categorical values enter logs."""
+from contextvars import ContextVar
 from datetime import UTC, datetime
 import json
 import re
@@ -12,6 +13,7 @@ from sqlalchemy import Connection, Engine, text
 from .metrics import Metrics, OPERATIONS
 
 
+request_environment: ContextVar[str | None] = ContextVar("request_environment", default=None)
 _ENVS = {"test", "demo", "replay", "staging", "production", "local"}
 _CLAIMS = {"PENDING", "COMPLETE", "CONFLICT", "REPLAY", "DELETED", "FAILED", "CLAIMED"}
 _REASONS = {
@@ -25,6 +27,7 @@ _STAGES = {"snapshot_checked", "bundle_selected", "inference_finished", "evidenc
 _ITEM_FIELDS = {"operation", "batch_trace_id", "item_index"}
 _AGENT = {
     "session_opened": {"V2", "V3"},
+    "revision_checked": {"REVISION_CONFLICT","SESSION_CLOSED"},
     "session_closed": {"OK"},
     "question_selected": {"V2", "V3"},
     "fact_confirmed": {"OK"},
@@ -32,8 +35,11 @@ _AGENT = {
     "citation_checked": {"OK", "STALE"},
     "advice_invalidated": {"STALE"},
     "context_resumed": {"OK"},
+    "context_proposed": {"OK", "UNTRACKED"},
     "context_saved": {"OK"},
     "context_deleted": {"OK"},
+    "context_replaced": {"OK"},
+    "context_withdrawn": {"OK"},
     "kb_lookup": {"OFF", "MATCH", "MISS", "HINT", "REVOKED", "ERROR"},
     "llm_reserved": {"RESERVED"},
     "dispatch_committed": {"SENT"},
@@ -56,7 +62,7 @@ _REDACTED_FIELDS = {
 _EVIDENCE_REASONS = {"OK", "NO_VERIFIED_EVIDENCE", "ADDITIVITY_FAILED", "XAI_TIMEOUT", "XAI_UNAVAILABLE"}
 _VALID_REASONS = {*_EVIDENCE_REASONS, "ACCESS_DENIED", "INTERNAL_ERROR", *_REASONS.values(),
                   *_ALTERNATIVES.values(), *_CLAIMS}
-_INSERT = text("""
+_EVENT_SQL = """
     INSERT INTO app.trace_event (
         schema_version, env, event_id, trace_id, root_trace_id, attempt_id, seq, assessment_id,
         span_id, parent_span_id, stage, status, reason_code, duration_ms, occurred_at, data_redacted
@@ -65,13 +71,18 @@ _INSERT = text("""
         :span_id, :parent_span_id, :stage, :status, :reason_code, :duration_ms, :occurred_at,
         CAST(:data_redacted AS jsonb)
     )
-""")
+"""
+# Only re-deliverable telemetry tolerates duplicate event IDs. The P1 commit
+# marker is mandatory in the business transaction and must fail on conflict.
+_INSERT = text(_EVENT_SQL + " ON CONFLICT (event_id) DO NOTHING")
+_COMMIT_MARKER = text(_EVENT_SQL)
 _SELECT = text("""
     SELECT schema_version, env, event_id, trace_id, root_trace_id, attempt_id, seq,
            span_id, parent_span_id, stage, status, reason_code, duration_ms,
            occurred_at, ingested_at, data_redacted
       FROM app.trace_event
      WHERE trace_id = :trace_id AND env = :env AND schema_version = 1
+       AND occurred_at >= statement_timestamp() - interval '30 days'
      ORDER BY attempt_id, seq LIMIT 100
 """)
 _STDOUT_LOCK = Lock()
@@ -87,7 +98,7 @@ def _reason(code: int, supplied: str | None) -> str:
 
 def _public(row: dict) -> dict:
     return {
-        k: v.astimezone(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        k: v.astimezone(UTC).isoformat(timespec="microseconds").replace("+00:00", "Z")
         if isinstance(v, datetime) else str(v) if isinstance(v, UUID) else v
         for k, v in row.items()
     }
@@ -151,9 +162,30 @@ class Telemetry:
         except Exception:
             self.metrics.log_failed()
 
-    def _save(self, events: list[dict]) -> None:
+    def audit_failed(self, trace_id: UUID) -> None:
+        self.metrics.audit_failed()
+        self._log({"trace_id": trace_id, "env": self.env, "reason_code": "AUDIT_WRITE_FAILED"})
+
+    def _admit(self, event: dict) -> None:
+        """An independent commit gives a denominator even if all event writes fail."""
         if self._engine is None:
             return
+        try:
+            with self._engine.begin() as conn:
+                conn.exec_driver_sql("SET LOCAL lock_timeout='100ms'")
+                conn.exec_driver_sql("SET LOCAL statement_timeout='300ms'")
+                conn.execute(text("""
+                    INSERT INTO app.ops_ingress(attempt_id,env,operation,received_at)
+                    VALUES (:attempt,:env,:operation,:at) ON CONFLICT DO NOTHING
+                """),dict(attempt=event["attempt_id"],env=self.env,at=event["occurred_at"],
+                             operation=event["data_redacted"]["operation"]))
+        except Exception:
+            self.metrics.ingress_failed()
+            self._log({"trace_id":event["trace_id"],"env":self.env,"reason_code":"INGRESS_WRITE_FAILED"})
+
+    def _save(self, events: list[dict], *, receipt: bool = False, decision=None) -> bool:
+        if self._engine is None:
+            return False
         try:
             # No dependency on the request transaction. A rolled-back request
             # can still be diagnosed. Business commit markers belong in that
@@ -165,10 +197,45 @@ class Telemetry:
                     {**event, "assessment_id": None, "data_redacted": json.dumps(event["data_redacted"])}
                     for event in events
                 ])
+                if decision:
+                    # Keep the terminal even if concurrent erasure wins the race.
+                    try:
+                        with connection.begin_nested():
+                            connection.execute(text("""
+                                INSERT INTO app.trace_reference
+                                  (attempt_id,session_id,revision,epoch,turn_count,question_id,state,advice_mode,citations)
+                                SELECT :attempt,s.id,:revision,:epoch,:turn_count,:question,:state,:mode,CAST(:citations AS text[])
+                                  FROM app.verification_session s JOIN app.assessment a ON s.assessment_id=a.id
+                                 WHERE s.id=:session AND a.trace_id=:root
+                                   AND s.state<>'EXPIRED' AND s.expires_at>clock_timestamp()
+                                 FOR SHARE OF s
+                                ON CONFLICT (attempt_id) DO NOTHING
+                            """), decision)
+                            # A context confirmation returns only a revision. Only a
+                            # later response with advice can satisfy this receipt.
+                            if decision["mode"] is not None and decision["revision"] > 0:
+                                connection.execute(text("""
+                                    INSERT INTO app.ops_context_reply(attempt_id,event_id)
+                                    SELECT r.attempt_id,e.event_id FROM app.trace_reference r
+                                      JOIN app.context_event e ON e.session_id=r.session_id
+                                           AND e.revision=r.revision
+                                      JOIN app.verification_session s ON s.id=r.session_id
+                                           AND s.revision=r.revision
+                                     WHERE r.attempt_id=:attempt
+                                       AND s.state IN ('COMPLETED','EARLY_STOPPED')
+                                    ON CONFLICT DO NOTHING
+                                """), {"attempt": decision["attempt"]})
+                    except Exception:
+                        self.metrics.trace_failed()
+            return True
         except Exception:
+            # A failed early receipt is retried with the terminal batch. Count loss once.
+            if receipt:
+                return False
             self.metrics.trace_failed()
             self._log({"trace_id": events[0]["trace_id"], "env": self.env,
                        "reason_code": "TRACE_WRITE_FAILED"})
+            return False
 
     def lookup(self, trace_id: UUID) -> list[dict]:
         """Internal read only. Callers must authorize and audit any disclosure."""
@@ -201,6 +268,7 @@ class RequestTrace:
         self._lock = Lock()
         self._finished = False
         self._events: list[dict] = []
+        self._decision = None
         self._seq = 0
         fields = {} if batch_trace_id is None else {
             "batch_trace_id": str(batch_trace_id), "item_index": item_index,
@@ -231,13 +299,14 @@ class RequestTrace:
         self._events.append(event)
         self._telemetry._log(event)
 
-    def stage(self, name: str, status_code: int = 200) -> None:
+    def stage(self, name: str, status_code: int = 200, *, duration_ms: int | None = None) -> None:
         if (type(name) is not str or name not in _STAGES or type(status_code) is not int
+                or (duration_ms is not None and (type(duration_ms) is not int or duration_ms<0))
                 or not 100 <= status_code <= 599):
             raise ValueError("Invalid assessment stage")
         with self._lock:
             status = "ERROR" if status_code >= 500 else "DENIED" if status_code >= 400 else "OK"
-            self._event(name, status, _reason(status_code, None), {})
+            self._event(name, status, _reason(status_code, None), {}, duration_ms)
 
     def agent(self, stage: str, reason: str, duration_ms: int = 0) -> None:
         if (stage not in _AGENT or reason not in _AGENT[stage] or type(duration_ms) is not int
@@ -245,6 +314,8 @@ class RequestTrace:
             raise ValueError("Invalid agent event")
         with self._lock:
             status = "ERROR" if reason in {"ERROR", "LOOKUP_ERROR", "TIMEOUT"} else "OK"
+            if stage == "revision_checked":
+                status = "DENIED"
             self._event(stage, status, reason, {}, duration_ms)
 
     def evidence(self, duration_ms: int, reason: str) -> None:
@@ -262,10 +333,52 @@ class RequestTrace:
             raise ValueError("Expected assessment UUID")
         with self._lock:
             event = self._new_event("assessment_committed", "OK", "OK", {})
-            conn.execute(_INSERT, {
+            conn.execute(_COMMIT_MARKER, {
                 **event, "root_trace_id": self.trace_id, "assessment_id": assessment_id,
                 "data_redacted": json.dumps(event["data_redacted"]),
             })
+
+    def decision(self, *, session_id, revision, epoch, turn_count, question, state, mode, citations):
+        """Only typed identifiers, never question text, answers, advice, P2 or HTML."""
+        from .projection import safe_refs, safe_version
+
+        if (mode not in (None,"TEMPLATE","GENERAL","EXPLAIN") or
+                state not in {"EXPIRED","ACTIVE","EARLY_STOPPED","COMPLETED"}):
+            return
+        with self._lock:
+            self._decision = {
+                "attempt":self.attempt_id, "root":self.root_trace_id, "session":session_id,
+                "revision":revision, "epoch":epoch, "question":safe_version(question),
+                "turn_count": turn_count,
+                "state":state, "mode":mode, "citations":safe_refs(citations),
+            }
+
+    def delivery(self, assessment_id: UUID):
+        """Store independent evidence of a returned response, including discarded late replies."""
+        def observe(late: bool, validated: bool, elapsed_ms: int) -> None:
+            try:
+                with self._telemetry._engine.begin() as conn:
+                    conn.exec_driver_sql("SET LOCAL statement_timeout='500ms'")
+                    conn.execute(text("""
+                        INSERT INTO app.ops_delivery(assessment_id,trace_id,env,late,validated,elapsed_ms)
+                        SELECT assessment_id,:trace,:env,:late,:valid,:ms FROM app.llm_reservation
+                         WHERE assessment_id=:id AND sent_count=1
+                        ON CONFLICT (assessment_id) DO NOTHING
+                    """), {"id": assessment_id, "trace": self.trace_id, "env": self._telemetry.env,
+                           "late": late, "valid": validated, "ms": elapsed_ms})
+            except Exception:
+                self._telemetry.metrics.trace_failed()
+                self._telemetry._log({"trace_id": self.trace_id, "env": self._telemetry.env,
+                                      "reason_code": "DELIVERY_EVIDENCE_FAILED"})
+        return observe
+
+    def persist_receipt(self) -> None:
+        """Keep evidence of a request even when its handler never reaches finish()."""
+        with self._lock:
+            if len(self._events) == 1 and self._events[0]["stage"] == "request_received":
+                self._telemetry._admit(self._events[0])
+                if self._telemetry._save(self._events, receipt=True):
+                    self._events.clear()
 
     def link_root(self, root_trace_id: UUID) -> None:
         """Link only after the caller has checked resource ownership."""
@@ -305,4 +418,4 @@ class RequestTrace:
             self._finished = True
         self._telemetry.metrics.observe(self._operation, status_code, ms)
         if persist:
-            self._telemetry._save(self._events)
+            self._telemetry._save(self._events,decision=self._decision if status_code<400 else None)

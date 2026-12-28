@@ -8,6 +8,10 @@ from starlette.datastructures import Headers, MutableHeaders
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from phisinglenai.observability import audit
+from phisinglenai.observability.operations import operation_for
+from phisinglenai.observability.service import request_environment
+
 from .errors import Failure, MESSAGES
 
 BASE = "/api/v1/phishing"
@@ -114,7 +118,11 @@ class RequestBoundary:
             operation = "verify_delete"
         elif match := _CONTEXT_PATH.fullmatch(scope["path"]):
             operation = _CONTEXT_OPERATIONS.get((scope["method"], match[1]), "unknown")
+        private = scope["path"].startswith("/api/v1/admin/")
+        if private and operation == "unknown":
+            operation = operation_for(scope["method"], scope["path"])
         trace = self.telemetry.start(operation)
+        env_token = request_environment.set(self.telemetry.env)
         state = scope.setdefault("state", {})
         state.update(trace=trace, trace_id=trace.trace_id)
         status, started = 500, False
@@ -123,6 +131,8 @@ class RequestBoundary:
             nonlocal started, status
             if message["type"] == "http.response.start":
                 started, status = True, message["status"]
+                if private and status >= 400 and "app" in scope and scope["app"].state.database:
+                    await run_in_threadpool(audit.failed, scope, operation, status)
                 headers = MutableHeaders(scope=message)
                 headers["X-Trace-Id"] = str(trace.trace_id)
                 headers["Cache-Control"] = "no-store"
@@ -131,6 +141,8 @@ class RequestBoundary:
             await send(message)
 
         try:
+            if operation != "health":
+                await run_in_threadpool(trace.persist_receipt)
             stream = await bounded(scope, receive, self.limit)
             if stream is None:
                 status, state["reason"] = 400, "INVALID_REQUEST"
@@ -147,5 +159,6 @@ class RequestBoundary:
             else:
                 status = 500
         finally:
+            request_environment.reset(env_token)
             await run_in_threadpool(trace.finish, status, reason_code=state.get("reason"),
                                     persist=operation != "health")

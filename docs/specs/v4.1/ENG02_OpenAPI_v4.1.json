@@ -360,30 +360,15 @@
     },
     "/api/v1/admin/monitoring/traces/{id}": {
       "get": {
-        "summary": "Đọc trace theo quyền",
+        "summary": "Đọc trace đã che theo phiếu",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "Đọc trace đã che theo phiếu",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Trace"
                 }
-              }
-            },
-            "headers": {
-              "X-Audit-Result": {
-                "description": "TRACE_READ outcome after audit commit, correlated by X-Trace-Id.",
-                "schema": {
-                  "type": "string",
-                  "enum": [
-                    "OK",
-                    "MISSING"
-                  ]
-                }
-              },
-              "X-Trace-Id": {
-                "$ref": "#/components/headers/TraceId"
               }
             }
           },
@@ -393,13 +378,36 @@
         },
         "parameters": [
           {
-            "in": "path",
             "name": "id",
-            "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUPPORT_CASE",
+                "INCIDENT",
+                "AUDIT",
+                "QUALITY_REVIEW"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
           }
         ],
         "tags": [
@@ -1233,20 +1241,15 @@
     },
     "/api/v1/admin/monitoring/summary": {
       "get": {
-        "summary": "Tổng quan tối đa 7 ngày",
+        "summary": "Tổng hợp yêu cầu và đánh giá theo UTC, tối đa 7 ngày",
         "responses": {
           "200": {
-            "description": "Tổng quan tối đa 7 ngày",
+            "description": "Tổng hợp yêu cầu và đánh giá theo UTC, tối đa 7 ngày",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MonitoringSummary"
                 }
-              }
-            },
-            "headers": {
-              "X-Trace-Id": {
-                "$ref": "#/components/headers/TraceId"
               }
             }
           },
@@ -1286,7 +1289,11 @@
             "name": "mode",
             "schema": {
               "type": "string",
-              "minLength": 1
+              "enum": [
+                "B1",
+                "B3",
+                "B4"
+              ]
             },
             "in": "query",
             "required": false
@@ -1304,7 +1311,13 @@
             "name": "status",
             "schema": {
               "type": "string",
-              "minLength": 1
+              "enum": [
+                "OK",
+                "ERROR",
+                "PARTIAL",
+                "DENIED",
+                "DEGRADED"
+              ]
             },
             "in": "query",
             "required": false
@@ -1326,20 +1339,15 @@
     },
     "/api/v1/admin/monitoring/traces": {
       "get": {
-        "summary": "Trace đã che, tối đa 7 ngày",
+        "summary": "Tìm trace đã che theo phiếu",
         "responses": {
           "200": {
-            "description": "Trace đã che, tối đa 7 ngày",
+            "description": "Tìm trace đã che theo phiếu",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TraceEntryPage"
                 }
-              }
-            },
-            "headers": {
-              "X-Trace-Id": {
-                "$ref": "#/components/headers/TraceId"
               }
             }
           },
@@ -1399,7 +1407,11 @@
             "name": "mode",
             "schema": {
               "type": "string",
-              "minLength": 1
+              "enum": [
+                "B1",
+                "B3",
+                "B4"
+              ]
             },
             "in": "query",
             "required": false
@@ -1417,10 +1429,128 @@
             "name": "status",
             "schema": {
               "type": "string",
+              "enum": [
+                "OK",
+                "ERROR",
+                "PARTIAL",
+                "DENIED",
+                "DEGRADED"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "trace_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "stage",
+            "schema": {
+              "type": "string",
               "minLength": 1
             },
             "in": "query",
             "required": false
+          },
+          {
+            "name": "reason",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "route",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SKIP",
+                "VERIFY",
+                "EXPLAIN_ONLY"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "lookup",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OFF",
+                "MATCH",
+                "MISS",
+                "HINT",
+                "ERROR",
+                "REVOKED"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "min_ms",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "guard",
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "before_p1",
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "missing_assessment",
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUPPORT_CASE",
+                "INCIDENT",
+                "AUDIT",
+                "QUALITY_REVIEW"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
           }
         ],
         "x-roles": [
@@ -1439,20 +1569,15 @@
     },
     "/api/v1/admin/agentops": {
       "get": {
-        "summary": "Thống kê agentops đã che",
+        "summary": "Xác minh, câu hỏi, tra cứu và dự phòng",
         "responses": {
           "200": {
-            "description": "Thống kê agentops đã che",
+            "description": "Xác minh, câu hỏi, tra cứu và dự phòng",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OpsSummary"
                 }
-              }
-            },
-            "headers": {
-              "X-Trace-Id": {
-                "$ref": "#/components/headers/TraceId"
               }
             }
           },
@@ -1492,7 +1617,11 @@
             "name": "mode",
             "schema": {
               "type": "string",
-              "minLength": 1
+              "enum": [
+                "B1",
+                "B3",
+                "B4"
+              ]
             },
             "in": "query",
             "required": false
@@ -1508,6 +1637,51 @@
           },
           {
             "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OK",
+                "ERROR",
+                "PARTIAL",
+                "DENIED",
+                "DEGRADED"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "variant",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "V2",
+                "V3"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "release",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "model",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "prompt",
             "schema": {
               "type": "string",
               "minLength": 1
@@ -1532,20 +1706,15 @@
     },
     "/api/v1/admin/llmops": {
       "get": {
-        "summary": "Thống kê llmops đã che",
+        "summary": "Đối chiếu ngân sách, bằng chứng gửi và chi phí",
         "responses": {
           "200": {
-            "description": "Thống kê llmops đã che",
+            "description": "Đối chiếu ngân sách, bằng chứng gửi và chi phí",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OpsSummary"
                 }
-              }
-            },
-            "headers": {
-              "X-Trace-Id": {
-                "$ref": "#/components/headers/TraceId"
               }
             }
           },
@@ -1585,7 +1754,11 @@
             "name": "mode",
             "schema": {
               "type": "string",
-              "minLength": 1
+              "enum": [
+                "B1",
+                "B3",
+                "B4"
+              ]
             },
             "in": "query",
             "required": false
@@ -1601,6 +1774,51 @@
           },
           {
             "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OK",
+                "ERROR",
+                "PARTIAL",
+                "DENIED",
+                "DEGRADED"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "variant",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "V2",
+                "V3"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "release",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "model",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "prompt",
             "schema": {
               "type": "string",
               "minLength": 1
@@ -1625,20 +1843,15 @@
     },
     "/api/v1/admin/users": {
       "get": {
-        "summary": "Tra mã chủ thể đã che",
+        "summary": "Tài khoản đã che. SUPPORT cần mã chính xác và phiếu theo tài khoản",
         "responses": {
           "200": {
-            "description": "Tra mã chủ thể đã che",
+            "description": "Tài khoản đã che. SUPPORT cần mã chính xác và phiếu theo tài khoản",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UserEntryPage"
                 }
-              }
-            },
-            "headers": {
-              "X-Trace-Id": {
-                "$ref": "#/components/headers/TraceId"
               }
             }
           },
@@ -1671,14 +1884,35 @@
             "name": "search",
             "schema": {
               "type": "string",
-              "minLength": 1
+              "format": "uuid"
             },
             "in": "query",
+            "required": false
+          },
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUPPORT_CASE"
+              ]
+            },
+            "in": "header",
+            "required": false
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
             "required": false
           }
         ],
         "x-roles": [
-          "RELEASER"
+          "RELEASER",
+          "SUPPORT"
         ],
         "tags": [
           "Admin"
@@ -1851,6 +2085,7 @@
         ],
         "x-roles": [
           "KB_EDITOR",
+          "KB_REVIEWER",
           "RELEASER"
         ],
         "tags": [
@@ -2063,7 +2298,12 @@
               "minLength": 1,
               "maxLength": 64
             },
-            "description": "Chọn một bản để kiểm tra trước khi duyệt. Không dùng cùng cursor."
+            "description": "Chỉ KB_EDITOR, KB_REVIEWER hoặc RELEASER được yêu cầu nội dung gói. AUDITOR đọc lịch sử. Không dùng cùng cursor.",
+            "x-roles": [
+              "KB_EDITOR",
+              "KB_REVIEWER",
+              "RELEASER"
+            ]
           }
         ],
         "x-roles": [
@@ -2130,20 +2370,15 @@
     },
     "/api/v1/admin/feedback": {
       "get": {
-        "summary": "Lọc hàng chờ phản hồi",
+        "summary": "Hàng chờ góp ý không dùng làm nhãn",
         "responses": {
           "200": {
-            "description": "Lọc hàng chờ phản hồi",
+            "description": "Hàng chờ góp ý không dùng làm nhãn",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FeedbackEntryPage"
                 }
-              }
-            },
-            "headers": {
-              "X-Trace-Id": {
-                "$ref": "#/components/headers/TraceId"
               }
             }
           },
@@ -2173,31 +2408,6 @@
             "required": false
           },
           {
-            "name": "kind",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "FALSE_POSITIVE",
-                "MISSED_SIGN",
-                "UNCLEAR",
-                "IRRELEVANT_QUESTION",
-                "UNHELPFUL"
-              ]
-            },
-            "in": "query",
-            "required": false
-          },
-          {
-            "name": "target",
-            "schema": {
-              "type": "string",
-              "pattern": "^(ASSESSMENT|ADVICE|E[0-9]{2,6}|QUESTION:[A-Za-z0-9_-]{1,64})$",
-              "description": "Đối tượng phải thuộc assessment của chủ yêu cầu."
-            },
-            "in": "query",
-            "required": false
-          },
-          {
             "name": "state",
             "schema": {
               "type": "string",
@@ -2206,24 +2416,6 @@
                 "REVIEWED",
                 "REJECTED"
               ]
-            },
-            "in": "query",
-            "required": false
-          },
-          {
-            "name": "from",
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "in": "query",
-            "required": false
-          },
-          {
-            "name": "to",
-            "schema": {
-              "type": "string",
-              "format": "date-time"
             },
             "in": "query",
             "required": false
@@ -2348,7 +2540,8 @@
         ],
         "x-roles": [
           "ML_ENGINEER",
-          "AUDITOR"
+          "AUDITOR",
+          "RELEASER"
         ],
         "tags": [
           "Admin"
@@ -2574,6 +2767,874 @@
         "security": [
           {
             "AdminToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/access": {
+      "get": {
+        "summary": "Vai trò quản trị đang có hiệu lực",
+        "x-roles": [
+          "SUPPORT",
+          "KB_EDITOR",
+          "KB_REVIEWER",
+          "RELEASER",
+          "ML_ENGINEER",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vai trò quản trị đang có hiệu lực",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAccess"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/monitoring/compare": {
+      "get": {
+        "summary": "Đối chiếu hai trace trong phạm vi đã cấp",
+        "x-roles": [
+          "SUPPORT",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Đối chiếu hai trace trong phạm vi đã cấp",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraceComparison"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "left",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "right",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUPPORT_CASE",
+                "INCIDENT",
+                "AUDIT",
+                "QUALITY_REVIEW"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/knowledge/gaps": {
+      "get": {
+        "summary": "Khoảng trống tri thức đã che theo bảy ngày UTC hoàn tất",
+        "x-roles": [
+          "KB_EDITOR",
+          "KB_REVIEWER",
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Khoảng trống tri thức đã che theo bảy ngày UTC hoàn tất",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeGaps"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{id}/proposals": {
+      "post": {
+        "summary": "Đề xuất quyền phát hành, chờ người khác duyệt",
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Đề xuất quyền phát hành, chờ người khác duyệt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEntry"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeRoles"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/monitoring/incidents": {
+      "get": {
+        "summary": "Sự cố và kiểm tra ngưỡng",
+        "x-roles": [
+          "SUPPORT",
+          "AUDITOR",
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sự cố và kiểm tra ngưỡng",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "state",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "ACKNOWLEDGED",
+                "MITIGATED",
+                "RESOLVED"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "severity",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "P0",
+                "P1",
+                "P2"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "version",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/monitoring/incidents/{id}/transition": {
+      "post": {
+        "summary": "Nhận, khắc phục hoặc kết luận",
+        "x-roles": [
+          "SUPPORT",
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nhận, khắc phục hoặc kết luận",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Incident"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "INCIDENT"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/monitoring/controls": {
+      "get": {
+        "summary": "Trạng thái cô lập RAG và EXPLAIN",
+        "x-roles": [
+          "SUPPORT",
+          "AUDITOR",
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trạng thái cô lập RAG và EXPLAIN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Controls"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      },
+      "post": {
+        "summary": "Cô lập hoặc khôi phục sau kiểm chứng",
+        "x-roles": [
+          "RELEASER"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cô lập hoặc khôi phục sau kiểm chứng",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Controls"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "INCIDENT"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit-events": {
+      "get": {
+        "summary": "Nhật ký truy cập 90 ngày đã che",
+        "x-roles": [
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nhật ký truy cập 90 ngày đã che",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "action",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "actor_ref",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "resource_ref",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "trace_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "result",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "OK",
+                "MISSING",
+                "ERROR",
+                "REPLAY",
+                "COMMITTED"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AUDIT"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/monitoring/quality": {
+      "get": {
+        "summary": "Nhãn đến trễ, độ phủ, CI95 và drift cho 1–7 ngày UTC đã kết thúc, hai mốc tại 00:00 UTC",
+        "x-roles": [
+          "ML_ENGINEER",
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nhãn đến trễ, độ phủ, CI95 và drift cho 1–7 ngày UTC đã kết thúc, hai mốc tại 00:00 UTC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "required": true
+          },
+          {
+            "name": "env",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "mode",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "B1",
+                "B3",
+                "B4"
+              ]
+            },
+            "in": "query",
+            "required": false
+          },
+          {
+            "name": "version",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/monitoring/exports": {
+      "post": {
+        "summary": "Chuẩn bị thống kê theo ngày UTC trong 15 phút",
+        "x-roles": [
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "202": {
+            "description": "Chuẩn bị thống kê theo ngày UTC trong 15 phút",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportReceipt"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AUDIT"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/monitoring/exports/{id}": {
+      "get": {
+        "summary": "Trạng thái bản xuất còn hạn",
+        "x-roles": [
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trạng thái bản xuất còn hạn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AUDIT"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/monitoring/exports/{id}/download": {
+      "get": {
+        "summary": "Tải JSON tổng hợp đúng một lần",
+        "x-roles": [
+          "AUDITOR"
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "AdminToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tải JSON tổng hợp đúng một lần",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path",
+            "required": true
+          },
+          {
+            "name": "X-Access-Purpose",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AUDIT"
+              ]
+            },
+            "in": "header",
+            "required": true
+          },
+          {
+            "name": "X-Ticket-Ref",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "header",
+            "required": true
           }
         ]
       }
@@ -3751,6 +4812,49 @@
           "attempt_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "attempt": {
+            "$ref": "#/components/schemas/TraceEntry"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TraceEvent"
+            }
+          },
+          "session_state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "turn_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TraceRevision"
+            }
+          },
+          "dispatch": {
+            "$ref": "#/components/schemas/DispatchEvidence"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/TraceDecision"
           }
         },
         "required": [
@@ -4383,6 +5487,56 @@
             "type": "string",
             "format": "date-time"
           },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "low_volume": {
+            "type": "boolean"
+          },
+          "env": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_collection": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collector_age_s": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collector_partial": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "stale": {
             "type": "boolean"
           },
@@ -4390,17 +5544,40 @@
             "type": "integer",
             "minimum": 0
           },
-          "assessments": {
+          "completed": {
             "type": "integer",
             "minimum": 0
           },
-          "errors_before_p1": {
+          "missing_terminal": {
             "type": "integer",
             "minimum": 0
           },
-          "degraded": {
+          "errors_5xx": {
             "type": "integer",
             "minimum": 0
+          },
+          "rate_5xx": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors_4xx": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "throttled": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "latency": {
+            "$ref": "#/components/schemas/Latency"
           },
           "p95_ms": {
             "anyOf": [
@@ -4412,16 +5589,284 @@
                 "type": "null"
               }
             ]
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "complete": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completeness": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "orphans": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invalid": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "errors_before_p1": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failures_before_p1": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "commits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "$ref": "#/components/schemas/Traffic"
+          },
+          "item_degraded": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "replayed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "modes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModeLatency"
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OperationTraffic"
+            }
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimeTraffic"
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "assessments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "degraded": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "degraded_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "bundles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "queue": {
+            "$ref": "#/components/schemas/QueueHealth"
+          },
+          "ingress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IngressHealth"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "worker_failures": {
+            "$ref": "#/components/schemas/WorkerFailures"
+          },
+          "full_requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "url_only": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ranked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xai_unavailable": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "signals": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "grounded": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "grounding_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "invalid_links": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "predicted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "abstained": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "abstention_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stage_latency": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageLatency"
+            }
           }
         },
         "required": [
           "as_of",
+          "start",
+          "end",
+          "partial",
+          "low_volume",
+          "env",
+          "last_collection",
+          "collector_age_s",
+          "collector_partial",
           "stale",
           "requests",
-          "assessments",
+          "completed",
+          "missing_terminal",
+          "errors_5xx",
+          "rate_5xx",
+          "errors_4xx",
+          "throttled",
+          "latency",
+          "p95_ms",
+          "attempts",
+          "complete",
+          "completeness",
+          "orphans",
+          "invalid",
+          "truncated",
           "errors_before_p1",
+          "failures_before_p1",
+          "commits",
+          "items",
+          "item_degraded",
+          "replayed",
+          "modes",
+          "operations",
+          "timeline",
+          "reasons",
+          "stages",
+          "evidence",
+          "claims",
+          "assessments",
           "degraded",
-          "p95_ms"
+          "degraded_rate",
+          "routes",
+          "bundles",
+          "releases",
+          "queue",
+          "ingress",
+          "worker_failures",
+          "full_requests",
+          "url_only",
+          "ranked",
+          "xai_unavailable",
+          "signals",
+          "grounded",
+          "grounding_rate",
+          "invalid_links",
+          "predicted",
+          "abstained",
+          "abstention_rate",
+          "stage_latency"
         ],
         "additionalProperties": false
       },
@@ -4432,19 +5877,75 @@
             "type": "string",
             "format": "uuid"
           },
+          "root_trace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "attempt_id": {
+            "type": "string",
+            "format": "uuid"
+          },
           "occurred_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1
           },
           "stage": {
             "type": "string",
             "minLength": 1
           },
-          "status": {
+          "reason_code": {
             "type": "string",
             "minLength": 1
           },
-          "reason_code": {
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "ERROR",
+              "PARTIAL",
+              "DENIED",
+              "DEGRADED"
+            ]
+          },
+          "http_status": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "received": {
+            "type": "boolean"
+          },
+          "before_p1": {
+            "type": "boolean"
+          },
+          "commit": {
+            "type": "boolean"
+          },
+          "claim": {
             "anyOf": [
               {
                 "type": "string",
@@ -4455,7 +5956,83 @@
               }
             ]
           },
-          "duration_ms": {
+          "lookup": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "OFF",
+                  "MATCH",
+                  "MISS",
+                  "HINT",
+                  "ERROR",
+                  "REVOKED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "B1",
+                  "B3",
+                  "B4"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "route": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SKIP",
+                  "VERIFY",
+                  "EXPLAIN_ONLY"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "versions": {
+            "$ref": "#/components/schemas/PinnedVersions"
+          },
+          "fallback": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guard": {
+            "type": "boolean"
+          },
+          "batch_trace_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "item_index": {
             "anyOf": [
               {
                 "type": "integer",
@@ -4469,11 +6046,28 @@
         },
         "required": [
           "trace_id",
+          "root_trace_id",
+          "attempt_id",
           "occurred_at",
+          "operation",
           "stage",
-          "status",
           "reason_code",
-          "duration_ms"
+          "duration_ms",
+          "status",
+          "http_status",
+          "complete",
+          "received",
+          "before_p1",
+          "commit",
+          "claim",
+          "lookup",
+          "mode",
+          "route",
+          "versions",
+          "fallback",
+          "guard",
+          "batch_trace_id",
+          "item_index"
         ],
         "additionalProperties": false
       },
@@ -4496,11 +6090,79 @@
                 "type": "null"
               }
             ]
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "env": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_collection": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collector_age_s": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collector_partial": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "invalid": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
           "items",
-          "next_cursor"
+          "next_cursor",
+          "partial",
+          "as_of",
+          "env",
+          "last_collection",
+          "collector_age_s",
+          "collector_partial",
+          "stale",
+          "invalid",
+          "start",
+          "end"
         ],
         "additionalProperties": false
       },
@@ -4510,6 +6172,56 @@
           "as_of": {
             "type": "string",
             "format": "date-time"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "low_volume": {
+            "type": "boolean"
+          },
+          "env": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_collection": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collector_age_s": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collector_partial": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "stale": {
             "type": "boolean"
@@ -4522,11 +6234,67 @@
             "type": "integer",
             "minimum": 0
           },
+          "committed": {
+            "type": "integer",
+            "minimum": 0
+          },
           "sent": {
             "type": "integer",
             "minimum": 0
           },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0
+          },
           "timeout": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timeout_confirmed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timeout_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "late_discarded": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "success": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cancelled": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "orphan_reservations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "zero": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "one": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unconfirmed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cap": {
             "type": "integer",
             "minimum": 0
           },
@@ -4552,6 +6320,21 @@
               }
             ]
           },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "billed": {
+            "type": "integer",
+            "minimum": 0
+          },
           "coverage": {
             "anyOf": [
               {
@@ -4563,18 +6346,341 @@
                 "type": "null"
               }
             ]
+          },
+          "token_coverage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delivery_coverage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "prompts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "delivery": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "provider_latency": {
+            "$ref": "#/components/schemas/Latency"
+          },
+          "provisional": {
+            "type": "boolean"
+          },
+          "invited": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "acceptance": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opening_unknown": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "opened": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "still_open": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "skipped": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "skip_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resumed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "resume_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "confirmed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "answers_unknown": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unknown_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "turns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "edits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "withdrawals": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "deleted_sessions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lookup": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "enabled_lookups": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lookup_errors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lookup_error_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "match_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rag_recall_at_5": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "advice": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "template_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fallbacks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "fallback_after_dispatch": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpsCount"
+            }
+          },
+          "rereads": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "context": {
+            "$ref": "#/components/schemas/ContextMetrics"
+          },
+          "general_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fallback_without_dispatch": {
+            "type": "integer",
+            "minimum": 0
           }
         },
         "required": [
           "as_of",
+          "start",
+          "end",
+          "partial",
+          "low_volume",
+          "env",
+          "last_collection",
+          "collector_age_s",
+          "collector_partial",
           "stale",
           "n",
           "reserved",
+          "committed",
           "sent",
+          "unknown",
           "timeout",
+          "timeout_confirmed",
+          "timeout_rate",
+          "late_discarded",
+          "success",
+          "cancelled",
+          "orphan_reservations",
+          "zero",
+          "one",
+          "unconfirmed",
+          "cap",
           "tokens",
           "cost",
-          "coverage"
+          "currency",
+          "billed",
+          "coverage",
+          "token_coverage",
+          "delivery_coverage",
+          "providers",
+          "prompts",
+          "delivery",
+          "provider_latency",
+          "provisional",
+          "invited",
+          "accepted",
+          "acceptance",
+          "opening_unknown",
+          "opened",
+          "still_open",
+          "skipped",
+          "skip_rate",
+          "resumed",
+          "resume_rate",
+          "selectors",
+          "confirmed",
+          "answers_unknown",
+          "unknown_rate",
+          "turns",
+          "edits",
+          "withdrawals",
+          "deleted_sessions",
+          "lookup",
+          "enabled_lookups",
+          "lookup_errors",
+          "lookup_error_rate",
+          "match_rate",
+          "rag_recall_at_5",
+          "advice",
+          "template_rate",
+          "fallbacks",
+          "fallback_after_dispatch",
+          "citations",
+          "rereads",
+          "context",
+          "general_rate",
+          "fallback_without_dispatch"
         ],
         "additionalProperties": false
       },
@@ -4615,6 +6721,34 @@
           "revision": {
             "type": "integer",
             "minimum": 0
+          },
+          "self": {
+            "type": "boolean"
+          },
+          "can_approve": {
+            "type": "boolean"
+          },
+          "proposal": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "USER",
+                    "SUPPORT",
+                    "KB_EDITOR",
+                    "KB_REVIEWER",
+                    "RELEASER",
+                    "ML_ENGINEER",
+                    "AUDITOR"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -4622,7 +6756,10 @@
           "subject_masked",
           "state",
           "roles",
-          "revision"
+          "revision",
+          "self",
+          "can_approve",
+          "proposal"
         ],
         "additionalProperties": false
       },
@@ -4642,8 +6779,13 @@
           },
           "reason": {
             "type": "string",
-            "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
-            "description": "Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit."
+            "enum": [
+              "TEAM_CHANGE",
+              "REVIEWED",
+              "ACCESS_REVOKED",
+              "SECURITY_REVIEW",
+              "ACCOUNT_RECOVERY"
+            ]
           },
           "idempotency_key": {
             "type": "string",
@@ -4676,7 +6818,9 @@
                 "AUDITOR"
               ]
             },
-            "uniqueItems": true
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 7
           },
           "expected_revision": {
             "type": "integer",
@@ -4684,8 +6828,13 @@
           },
           "reason": {
             "type": "string",
-            "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
-            "description": "Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit."
+            "enum": [
+              "TEAM_CHANGE",
+              "REVIEWED",
+              "ACCESS_REVOKED",
+              "SECURITY_REVIEW",
+              "ACCOUNT_RECOVERY"
+            ]
           },
           "idempotency_key": {
             "type": "string",
@@ -4720,11 +6869,20 @@
                 "type": "null"
               }
             ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "partial": {
+            "type": "boolean"
           }
         },
         "required": [
           "items",
-          "next_cursor"
+          "next_cursor",
+          "as_of",
+          "partial"
         ],
         "additionalProperties": false
       },
@@ -5095,7 +7253,7 @@
           },
           "target": {
             "type": "string",
-            "pattern": "^(ASSESSMENT|ADVICE|E[0-9]{2,6}|QUESTION:[A-Za-z0-9_-]{1,64})$",
+            "pattern": "^(ASSESSMENT|ADVICE|QUESTION|EVIDENCE|REDACTED|E[0-9]{2,6}|QUESTION:[A-Za-z0-9_-]{1,64})$",
             "description": "Đối tượng phải thuộc assessment của chủ yêu cầu."
           },
           "state": {
@@ -5132,7 +7290,12 @@
           },
           "reason": {
             "type": "string",
-            "minLength": 1
+            "enum": [
+              "REVIEWED",
+              "DUPLICATE",
+              "OUT_OF_SCOPE",
+              "INSUFFICIENT_EVIDENCE"
+            ]
           },
           "idempotency_key": {
             "type": "string",
@@ -5166,11 +7329,20 @@
                 "type": "null"
               }
             ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "partial": {
+            "type": "boolean"
           }
         },
         "required": [
           "items",
-          "next_cursor"
+          "next_cursor",
+          "as_of",
+          "partial"
         ],
         "additionalProperties": false
       },
@@ -5240,7 +7412,15 @@
             "pattern": "^[0-9a-f]{64}$"
           },
           "active_revision": {
-            "anyOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "state": {
             "type": "string",
@@ -5329,11 +7509,30 @@
                 "type": "null"
               }
             ]
+          },
+          "active": {
+            "type": "object",
+            "properties": {
+              "B1": {
+                "type": "string",
+                "minLength": 1
+              },
+              "B3": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "B1",
+              "B3"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
           "items",
-          "next_cursor"
+          "next_cursor",
+          "active"
         ],
         "additionalProperties": false
       },
@@ -5356,11 +7555,20 @@
                 "type": "null"
               }
             ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "partial": {
+            "type": "boolean"
           }
         },
         "required": [
           "items",
-          "next_cursor"
+          "next_cursor",
+          "as_of",
+          "partial"
         ],
         "additionalProperties": false
       },
@@ -5514,6 +7722,2137 @@
           "next_cursor"
         ],
         "additionalProperties": false
+      },
+      "AdminAccess": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "USER",
+                "SUPPORT",
+                "KB_EDITOR",
+                "KB_REVIEWER",
+                "RELEASER",
+                "ML_ENGINEER",
+                "AUDITOR"
+              ]
+            }
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "env": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "roles",
+          "revision",
+          "env"
+        ],
+        "additionalProperties": false
+      },
+      "OpsCount": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "code",
+          "n"
+        ],
+        "additionalProperties": false
+      },
+      "Latency": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p50_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p99_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "n",
+          "p50_ms",
+          "p95_ms",
+          "p99_ms"
+        ],
+        "additionalProperties": false
+      },
+      "ModeLatency": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B3",
+              "B4"
+            ]
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p50_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p99_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "n",
+          "p50_ms",
+          "p95_ms",
+          "p99_ms"
+        ],
+        "additionalProperties": false
+      },
+      "Traffic": {
+        "type": "object",
+        "properties": {
+          "requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missing_terminal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors_5xx": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rate_5xx": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors_4xx": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "throttled": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "latency": {
+            "$ref": "#/components/schemas/Latency"
+          }
+        },
+        "required": [
+          "requests",
+          "completed",
+          "missing_terminal",
+          "errors_5xx",
+          "rate_5xx",
+          "errors_4xx",
+          "throttled",
+          "latency"
+        ],
+        "additionalProperties": false
+      },
+      "OperationTraffic": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missing_terminal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors_5xx": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rate_5xx": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors_4xx": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "throttled": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "latency": {
+            "$ref": "#/components/schemas/Latency"
+          }
+        },
+        "required": [
+          "operation",
+          "requests",
+          "completed",
+          "missing_terminal",
+          "errors_5xx",
+          "rate_5xx",
+          "errors_4xx",
+          "throttled",
+          "latency"
+        ],
+        "additionalProperties": false
+      },
+      "TimeTraffic": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missing_terminal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors_5xx": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rate_5xx": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors_4xx": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "throttled": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "latency": {
+            "$ref": "#/components/schemas/Latency"
+          }
+        },
+        "required": [
+          "at",
+          "requests",
+          "completed",
+          "missing_terminal",
+          "errors_5xx",
+          "rate_5xx",
+          "errors_4xx",
+          "throttled",
+          "latency"
+        ],
+        "additionalProperties": false
+      },
+      "QueueHealth": {
+        "type": "object",
+        "properties": {
+          "outbox_pending": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "oldest_s": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exhausted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed_purge": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "object_purges": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expired_leases": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "outbox_pending",
+          "oldest_s",
+          "exhausted",
+          "failed_purge",
+          "object_purges",
+          "expired_leases"
+        ],
+        "additionalProperties": false
+      },
+      "IngressHealth": {
+        "type": "object",
+        "properties": {
+          "expected": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "complete": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unregistered": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "events": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "late": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "clock_skew": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p95_ingest_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "expected",
+          "complete",
+          "unregistered",
+          "coverage",
+          "events",
+          "late",
+          "clock_skew",
+          "p95_ingest_ms"
+        ],
+        "additionalProperties": false
+      },
+      "WorkerFailures": {
+        "type": "object",
+        "properties": {
+          "trace_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "audit_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ingress_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "log_failures": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "trace_failures",
+          "audit_failures",
+          "ingress_failures",
+          "log_failures"
+        ],
+        "additionalProperties": false
+      },
+      "StageLatency": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p50_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p99_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "stage",
+          "n",
+          "p50_ms",
+          "p95_ms",
+          "p99_ms"
+        ],
+        "additionalProperties": false
+      },
+      "PinnedVersions": {
+        "type": "object",
+        "properties": {
+          "bundle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "extractor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "calibration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kb": {
+            "type": "string",
+            "minLength": 1
+          },
+          "questions": {
+            "type": "string",
+            "minLength": 1
+          },
+          "taxonomy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "TraceEvent": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "span_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_span_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "elapsed_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "seq",
+          "event_id",
+          "stage",
+          "status",
+          "reason",
+          "span_id",
+          "parent_span_id",
+          "at",
+          "elapsed_ms",
+          "duration_ms"
+        ],
+        "additionalProperties": false
+      },
+      "TraceRevision": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "revision",
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "DispatchEvidence": {
+        "type": "object",
+        "properties": {
+          "committed": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string",
+            "enum": [
+              "NOT_COMMITTED",
+              "UNKNOWN",
+              "RESPONSE_REJECTED",
+              "ACKNOWLEDGED",
+              "LATE_DISCARDED"
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provider_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "committed",
+          "evidence",
+          "model",
+          "prompt",
+          "tokens",
+          "cost",
+          "provider_ms"
+        ],
+        "additionalProperties": false
+      },
+      "TraceDecision": {
+        "type": "object",
+        "properties": {
+          "epoch": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "epoch",
+          "question",
+          "citations",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "TraceComparison": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Trace"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "Signal": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NORMAL",
+              "FIRING",
+              "INSUFFICIENT"
+            ]
+          },
+          "observed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assessed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "rule",
+          "version",
+          "severity",
+          "status",
+          "observed",
+          "sample",
+          "assessed_at"
+        ],
+        "additionalProperties": false
+      },
+      "Incident": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "owner_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "ACKNOWLEDGED",
+              "MITIGATED",
+              "RESOLVED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "first_seen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "occurrences": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "healthy_windows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "observed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IncidentStep"
+            }
+          },
+          "mitigation_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ISOLATED",
+                "ROLLED_BACK",
+                "REPAIRED"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "version",
+          "severity",
+          "owner_role",
+          "state",
+          "revision",
+          "first_seen",
+          "last_seen",
+          "occurrences",
+          "checked_at",
+          "healthy_windows",
+          "observed",
+          "sample",
+          "evidence_id",
+          "resolved_at",
+          "history",
+          "mitigation_reasons"
+        ],
+        "additionalProperties": false
+      },
+      "IncidentStep": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "ACKNOWLEDGED",
+              "MITIGATED",
+              "RESOLVED"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "changed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "trace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "evidence_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "revision",
+          "state",
+          "reason",
+          "changed_at",
+          "trace_id",
+          "evidence_id"
+        ],
+        "additionalProperties": false
+      },
+      "IncidentPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Incident"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "signals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            }
+          },
+          "env": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_collection": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collector_age_s": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collector_partial": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stale": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "partial",
+          "as_of",
+          "signals",
+          "env",
+          "last_collection",
+          "collector_age_s",
+          "collector_partial",
+          "stale"
+        ],
+        "additionalProperties": false
+      },
+      "Controls": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rag_enabled": {
+            "type": "boolean"
+          },
+          "explain_enabled": {
+            "type": "boolean"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "revision",
+          "rag_enabled",
+          "explain_enabled",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "AuditRow": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actor_role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "access_purpose": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trace_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "row_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actor_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resource_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "component": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "before_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "after_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "created_at",
+          "action",
+          "actor_role",
+          "access_purpose",
+          "reason",
+          "result",
+          "trace_id",
+          "row_count",
+          "actor_ref",
+          "resource_ref",
+          "component",
+          "before_version",
+          "after_version"
+        ],
+        "additionalProperties": false
+      },
+      "AuditPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditRow"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "partial",
+          "as_of"
+        ],
+        "additionalProperties": false
+      },
+      "ControlUpdate": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "component": {
+            "type": "string",
+            "enum": [
+              "RAG",
+              "EXPLAIN"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "INCIDENT",
+              "BUDGET",
+              "SECURITY_REVIEW",
+              "SMOKE_VERIFIED"
+            ]
+          },
+          "evidence_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Khi mở lại cần SMOKE_RAG hoặc SMOKE_EXPLAIN đúng chức năng, do AUDITOR độc lập xác nhận sau khi cô lập."
+          }
+        },
+        "required": [
+          "expected_revision",
+          "idempotency_key",
+          "component",
+          "enabled",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "IncidentUpdate": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACKNOWLEDGED",
+              "MITIGATED",
+              "RESOLVED"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "INVESTIGATING",
+              "ISOLATED",
+              "ROLLED_BACK",
+              "REPAIRED",
+              "VERIFIED"
+            ]
+          },
+          "evidence_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Bắt buộc khi MITIGATED theo danh sách mitigation_reasons, và khi RESOLVED P0/P1 bằng RESOLUTION_CHECK độc lập sau khắc phục, đúng sự cố. Để trống khi ACKNOWLEDGED hoặc RESOLVED P2."
+          }
+        },
+        "required": [
+          "expected_revision",
+          "idempotency_key",
+          "state",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "Confidence": {
+        "type": "object",
+        "properties": {
+          "recall": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fpr": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "macro_f1": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "recall",
+          "fpr",
+          "macro_f1"
+        ],
+        "additionalProperties": false
+      },
+      "QualityRow": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B3",
+              "B4"
+            ]
+          },
+          "bundle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "labelled": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "groups": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "median_label_age_days": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "psi": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dom_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dom_delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ci95": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Confidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tp": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fp": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tn": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fn": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recall": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fpr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pr_auc": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "macro_f1": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ece": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "brier": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "bundle",
+          "reference",
+          "threshold",
+          "n",
+          "labelled",
+          "groups",
+          "coverage",
+          "median_label_age_days",
+          "psi",
+          "dom_rate",
+          "dom_delta",
+          "ci95",
+          "tp",
+          "fp",
+          "tn",
+          "fn",
+          "recall",
+          "fpr",
+          "pr_auc",
+          "macro_f1",
+          "ece",
+          "brier"
+        ],
+        "additionalProperties": false
+      },
+      "QualityReport": {
+        "type": "object",
+        "properties": {
+          "env": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QualityRow"
+            }
+          },
+          "suppressed": {
+            "type": "boolean"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "min_owners": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resamples": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "units": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "env",
+          "start",
+          "end",
+          "as_of",
+          "items",
+          "suppressed",
+          "partial",
+          "min_owners",
+          "method",
+          "resamples",
+          "seed",
+          "units"
+        ],
+        "additionalProperties": false
+      },
+      "ExportReceipt": {
+        "type": "object",
+        "properties": {
+          "export_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "READY"
+            ]
+          }
+        },
+        "required": [
+          "export_id",
+          "sha256",
+          "expires_at",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "ExportRequest": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "QUALITY_AUDIT"
+            ]
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "B1",
+                  "B3",
+                  "B4"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "reason",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "KnowledgeGap": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "minLength": 1
+          },
+          "release": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "MISS",
+              "HINT",
+              "REVOKED",
+              "ERROR"
+            ]
+          },
+          "minimum": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "day",
+          "release",
+          "reason",
+          "minimum"
+        ],
+        "additionalProperties": false
+      },
+      "KnowledgeGaps": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "min_owners": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeGap"
+            }
+          },
+          "partial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "as_of",
+          "min_owners",
+          "items",
+          "partial"
+        ],
+        "additionalProperties": false
+      },
+      "ContextMetrics": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Theo lúc phát đề xuất và trạng thái tại as_of. Mẫu số xác nhận gồm đã nhận và còn chờ. Mẫu số hết hạn gồm các đề xuất đã đối soát. Sửa và rút tính trên thay đổi dữ kiện thực đã ghi.",
+        "properties": {
+          "proposed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pending": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expired": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invalidated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missing": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "writes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "write_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "write_rejected": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "committed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "acceptance": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiry_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failure_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "edit_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "withdrawal_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "proposed",
+          "accepted",
+          "pending",
+          "expired",
+          "invalidated",
+          "missing",
+          "writes",
+          "write_failures",
+          "write_rejected",
+          "committed",
+          "acceptance",
+          "expiry_rate",
+          "failure_rate",
+          "edit_rate",
+          "withdrawal_rate"
+        ]
       }
     },
     "securitySchemes": {

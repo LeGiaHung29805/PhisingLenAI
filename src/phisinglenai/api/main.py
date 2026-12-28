@@ -21,8 +21,12 @@ from phisinglenai.snapshots.storage import PrivateStore
 from .dependencies import AccessTokens
 from .errors import Failure
 from .middleware import BASE, RequestBoundary, handle_failure
+from .routes.accounts import router as account_router
 from .routes.admin import router as admin_router
+from .routes.incidents import router as incident_router
+from .routes.monitoring import router as monitoring_router
 from .routes.assessments import router
+from .routes.exports import router as export_router
 from .routes.feedback import router as feedback_router
 from .routes.models import router as model_router
 from .routes.preferences import router as preferences_router
@@ -79,6 +83,10 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     api.include_router(trace_router)
     api.include_router(model_router)
     api.include_router(admin_router)
+    api.include_router(account_router)
+    api.include_router(monitoring_router)
+    api.include_router(incident_router)
+    api.include_router(export_router)
     api.include_router(verification_router)
     api.include_router(preferences_router)
 
