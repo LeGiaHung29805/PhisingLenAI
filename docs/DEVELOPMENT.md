@@ -51,4 +51,4 @@ Xem [quy trình thực nghiệm](specs/v4.1/ml/ENG02_06_Data_and_ML_Experiment_v
 | `tests/api/`, `tests/unit/`, `tests/integration/` | Kiểm thử hợp đồng HTTP, logic độc lập và luồng qua nhiều module |
 | `scripts/` | Script phát triển và xử lý lặp lại |
 
-Vite phục vụ tài liệu từ `docs/specs/v4.1/` để các liên kết tương đối trong Workbench và Architecture Explorer tiếp tục hoạt động khi build. Khi thêm chức năng, đặt mã và kiểm thử vào các vị trí tương ứng, dẫn đường dẫn đặc tả trong pull request.
+[M4](../frontend/src/features/assessment/README.md) chạy React qua `npm --prefix frontend run dev`. Client gọi `/api` cùng origin. Dùng `npm --prefix frontend run dev:demo` để mở riêng tài liệu v4.1 và Workbench tại cổng 5174, không có proxy API. Bản build tắt `publicDir`. [Kiểm thử trình duyệt](../frontend/tests/test_assessment_browser.py) dùng môi trường cô lập. CI chạy kịch bản này riêng sau khi cài trình duyệt.

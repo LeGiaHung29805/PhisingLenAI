@@ -35,7 +35,9 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 - [x] T013 [US1] Expose analyze/batch/get assessment trong `src/phisinglenai/api/routes/assessments.py` theo OpenAPI; từng lỗi/owner/idempotency đúng contract.
 [Bằng chứng M3](../../../src/phisinglenai/orchestrator/README.md) · [Test phân tích HTTP và PostgreSQL](../../../tests/integration/test_orchestrator.py). T009 dùng lại extractor đã khóa với mặt nạ thiếu, T010 kiểm phiên bản và fallback bằng adapter cách ly. M5 còn kiểm parity và nạp artifact thật. T012 đã kiểm locator và E-ID, M6 còn kiểm SHAP và sai số cộng tính.
 
-- [ ] T014 [US1] Tạo input/result/evidence loading/empty/error/disabled UI trong `frontend/src/features/assessment/AssessmentPage.tsx`, client `frontend/src/services/assessment.ts`.
+- [x] T014 [US1] Tạo input/result/evidence loading/empty/error/disabled UI trong `frontend/src/features/assessment/AssessmentPage.tsx`, client `frontend/src/services/assessment.ts`.
+
+[Bằng chứng M4](../../../frontend/src/features/assessment/README.md) · [Kịch bản trình duyệt](../../../frontend/tests/browser.mjs) · [Đối chiếu PostgreSQL](../../../frontend/tests/test_assessment_browser.py). Chỉ mở đọc một trace có audit để kiểm lỗi 503. T024–026 vẫn chờ M11.
 
 ## Phase 4: US2 — Xác minh và dữ liệu riêng (Ưu tiên P1)
 

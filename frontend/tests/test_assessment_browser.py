@@ -1,0 +1,335 @@
+"""Real browser, TLS, authorization code + PKCE, two API workers and a disposable PostgreSQL.
+
+Run explicitly after npm ci and browser installation. Only this test edge has a fake issuer,
+scenario controls, synthetic users and adapters. Nothing here is imported by the application.
+"""
+from base64 import urlsafe_b64encode
+from contextlib import contextmanager, redirect_stdout
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from hashlib import sha256
+from ipaddress import ip_address
+import json
+from multiprocessing import get_context
+import os
+from pathlib import Path
+import secrets
+from socket import socket
+import subprocess
+from threading import Thread
+import time
+from types import SimpleNamespace
+from urllib.parse import parse_qs, urlencode
+from uuid import uuid4
+
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric.rsa import generate_private_key
+import httpx
+from starlette.applications import Starlette
+from starlette.responses import JSONResponse, RedirectResponse, Response
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
+import uvicorn
+
+from phisinglenai.api.main import create_app
+from phisinglenai.persistence import Database
+from tests.integration.conftest import access_db
+from tests.integration.test_access import identity
+from tests.integration.test_orchestrator import Stub, case
+
+FRONTEND = Path(__file__).resolve().parents[1]
+
+
+def tls(path):
+    key = generate_private_key(public_exponent=65537, key_size=2048)
+    name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, "localhost")])
+    now = datetime.now(UTC)
+    cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name)
+            .public_key(key.public_key()).serial_number(x509.random_serial_number())
+            .not_valid_before(now - timedelta(minutes=1)).not_valid_after(now + timedelta(hours=1))
+            .add_extension(x509.SubjectAlternativeName([x509.IPAddress(ip_address("127.0.0.1"))]), False)
+            .sign(key, hashes.SHA256()))
+    (path / "cert.pem").write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    (path / "key.pem").write_bytes(key.private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+    return {"ssl_certfile": str(path / "cert.pem"), "ssl_keyfile": str(path / "key.pem")}
+
+
+@contextmanager
+def serve(app, sock, **options):
+    server = uvicorn.Server(uvicorn.Config(app, access_log=False, log_level="critical", timeout_keep_alive=1,
+                                          timeout_graceful_shutdown=2, **options))
+    worker = Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+    worker.start()
+    try:
+        deadline = time.monotonic() + 12
+        while not server.started and worker.is_alive() and time.monotonic() < deadline:
+            time.sleep(.02)
+        assert server.started
+        yield
+    finally:
+        server.should_exit = True
+        worker.join(10)
+        assert not worker.is_alive()
+
+
+class Issuer:
+    def __init__(self, origin, bearer, accounts):
+        self.origin = origin
+        self.url = origin + "/oidc"
+        self.bearer = bearer
+        self.accounts = accounts
+        self.codes = {}
+        self.exchanges = 0
+
+    async def discovery(self, _):
+        return JSONResponse({"issuer": self.url, "authorization_endpoint": self.url + "/authorize",
+                             "token_endpoint": self.url + "/token"})
+
+    async def authorize(self, request):
+        params = request.query_params
+        assert params["response_type"] == "code" and params["client_id"] == "client"
+        assert params["code_challenge_method"] == "S256" and params["code_challenge"]
+        assert params["scope"] == "openid" and params["redirect_uri"] == self.origin + "/"
+        assert params["nonce"] and params["state"] and params["prompt"] in ("login", "none")
+        actor = self.accounts.get(request.cookies.get("fixture"))
+        if not actor:
+            return Response(status_code=401)
+        code = secrets.token_urlsafe(32)
+        self.codes[code] = (actor, params["nonce"], params["code_challenge"])
+        return RedirectResponse(self.origin + "/?" + urlencode({"code": code, "state": params["state"]}))
+
+    async def token(self, request):
+        params = parse_qs((await request.body()).decode())
+        assert params["grant_type"] == ["authorization_code"] and params["client_id"] == ["client"]
+        assert params["redirect_uri"] == [self.origin + "/"] and "client_secret" not in params
+        actor, nonce, challenge = self.codes.pop(params["code"][0])
+        actual = urlsafe_b64encode(sha256(params["code_verifier"][0].encode()).digest()).decode().rstrip("=")
+        assert secrets.compare_digest(actual, challenge)
+        self.exchanges += 1
+        access = self.bearer(actor, iss=self.url)
+        identity_token = self.bearer(actor, iss=self.url, aud="client", nonce=nonce, headers={"typ": "JWT"})
+        return JSONResponse({
+            "access_token": access["Authorization"].split()[1], "token_type": "Bearer",
+            "id_token": identity_token["Authorization"].split()[1], "expires_in": 300,
+        }, headers={"Cache-Control": "no-store"})
+
+
+def run_worker(sock, dsn, settings, store, controls, ready, stop, log_path):
+    # Independent OS process, runtime login and predictor instance per worker.
+    class BrowserStub(Stub):
+        def predict(self, item):
+            self.score = controls.score.value
+            return super().predict(item)
+
+        def observe(self, item, prediction):
+            return () if controls.empty.is_set() else super().observe(item, prediction)
+
+    pool = Database(dsn)
+    try:
+        stub = BrowserStub()
+        app = create_app(settings, database=pool, predictor=stub, evidence=stub, store=store)
+        save = app.state.telemetry._save
+
+        def collect(events):
+            if not controls.missing.is_set():
+                save(events)
+
+        app.state.telemetry._save = collect
+        with log_path.open("w", encoding="utf8") as log, redirect_stdout(log), serve(app, sock):
+            ready.set()
+            stop.wait(320)
+    finally:
+        pool.close()
+
+
+@contextmanager
+def workers(sample, settings, sockets, tmp_path):
+    ctx = get_context("spawn")
+    controls = SimpleNamespace(missing=ctx.Event(), empty=ctx.Event(), score=ctx.Value("d", 0.51))
+    stop = ctx.Event()
+    jobs = []
+    try:
+        for index, sock in enumerate(sockets):
+            log = tmp_path / f"worker-{index}.log"
+            ready = ctx.Event()
+            job = ctx.Process(target=run_worker, args=(
+                sock, sample.db.runtime_dsn, settings, sample.store, controls, ready, stop, log,
+            ))
+            job.start()
+            jobs.append((job, ready, log))
+        for job, ready, _ in jobs:
+            assert ready.wait(40) and job.is_alive()
+        yield controls
+    finally:
+        stop.set()
+        for job, _, _ in jobs:
+            job.join(15)
+            if job.is_alive():
+                job.terminate()
+                job.join(5)
+        for job, _, log in jobs:
+            assert job.exitcode == 0
+            logs = log.read_text(encoding="utf8")
+            assert "request_finished" in logs
+            assert not any(value in logs for value in ("secret-marker", "parcel.example", "Bearer ", "code_verifier"))
+
+
+class Edge:
+    def __init__(self, sample, controls, ports):
+        self.case = sample
+        self.controls = controls
+        self.urls = [f"http://127.0.0.1:{port}" for port in ports]
+        self.attempts = {}
+
+    async def proxy(self, request):
+        path = request.url.path
+        # Alternate successive requests to each operation, including retries.
+        index = self.attempts.get(path, 0) % 2
+        self.attempts[path] = index + 1
+        headers = {k: v for k, v in request.headers.items() if k in ("content-type", "authorization")}
+        if path.endswith(("/health", "/ready")):
+            assert "authorization" not in headers
+        async with httpx.AsyncClient(trust_env=False, timeout=15) as client:
+            response = await client.request(request.method, self.urls[index] + path, headers=headers,
+                                            content=await request.body())
+        safe = {k: v for k, v in response.headers.items()
+                if k in ("content-type", "retry-after", "cache-control", "x-trace-id", "x-audit-result")}
+        return Response(response.content, response.status_code, {**safe, "x-test-worker": str(index)})
+
+    async def control(self, request):
+        scenario = request.path_params["scenario"]
+        if scenario in ("full", "url", "off"):
+            with self.case.db.owner.connect() as db:
+                db.execute("DELETE FROM app.deployment WHERE scope IN ('MODEL_B1','MODEL_B3')")
+                modes = {"full": ("B1", "B3"), "url": ("B1",), "off": ()}
+                for mode in modes[scenario]:
+                    db.execute("INSERT INTO app.deployment(scope,bundle_id) VALUES (%s,%s)",
+                               ("MODEL_" + mode, mode))
+        elif scenario in ("collector-off", "collector-on"):
+            if scenario == "collector-off":
+                self.controls.missing.set()
+            else:
+                self.controls.missing.clear()
+        elif scenario in ("no-evidence", "evidence"):
+            if scenario == "no-evidence":
+                self.controls.empty.set()
+            else:
+                self.controls.empty.clear()
+        elif scenario.startswith("score-"):
+            self.controls.score.value = float(scenario.removeprefix("score-"))
+        else:
+            return Response(status_code=400)
+        return Response(status_code=204)
+
+    async def counts(self, _):
+        with self.case.db.owner.connect() as db:
+            counts = db.execute("""
+                SELECT (SELECT count(*) FROM app.assessment),
+                       (SELECT count(*) FROM app.snapshot),
+                       (SELECT count(*) FROM app.evidence),
+                       (SELECT count(*) FROM app.audit_event WHERE action='TRACE_READ'),
+                       (SELECT count(DISTINCT owner_id) FROM app.assessment),
+                       (SELECT count(*) FROM app.verification_session)
+            """).fetchone()
+            return JSONResponse(dict(zip(("assessments", "snapshots", "evidence", "audits",
+                                          "owners", "sessions"), counts)))
+
+
+def test_assessment_browser(case, identity, tmp_path):
+    with socket() as frontend, socket() as first, socket() as second:
+        for sock in (frontend, first, second):
+            sock.bind(("127.0.0.1", 0))
+        origin = f"https://127.0.0.1:{frontend.getsockname()[1]}"
+        support = uuid4()
+        with case.db.owner.connect() as db:
+            other = db.execute("SELECT id FROM app.principal WHERE id<>%s", (case.owner,)).fetchone()[0]
+            db.execute("INSERT INTO app.principal (id,subject) VALUES (%s,%s)", (support, str(support)))
+            db.execute("INSERT INTO app.role_grant VALUES (%s,'SUPPORT')", (support,))
+        provider = Issuer(origin, identity[1], {"a": case.owner, "b": other, "support": support})
+        dist = tmp_path / "app"
+        subprocess.run(
+            ["node", "node_modules/vite/bin/vite.js", "build", "--outDir", str(dist), "--logLevel", "error"],
+            check=True, cwd=FRONTEND, timeout=100, env={
+                **os.environ, "VITE_OIDC_AUTHORITY": provider.url, "VITE_OIDC_CLIENT_ID": "client",
+                "VITE_OIDC_SCOPE": "openid",
+            },
+        )
+        assert sorted(p.name for p in dist.iterdir()) == ["assets", "index.html"]
+        for path in dist.rglob("*"):
+            if path.suffix in {".html", ".js", ".css"}:
+                content = path.read_text(encoding="utf8")
+                for marker in ("Workbench_Demo", "fixture-b1", "parcel.example", "secret-marker", "/_lab/"):
+                    assert marker not in content
+        settings = replace(case.settings, issuer=provider.url, requests_per_minute=300)
+        with workers(case, settings, [first, second], tmp_path) as controls:
+            edge = Edge(case, controls, [first.getsockname()[1], second.getsockname()[1]])
+            app = Starlette(routes=[
+                Route("/oidc/.well-known/openid-configuration", provider.discovery),
+                Route("/oidc/authorize", provider.authorize),
+                Route("/oidc/token", provider.token, methods=["POST"]),
+                Route("/api/{path:path}", edge.proxy, methods=["GET", "POST"]),
+                Route("/_lab/counts", edge.counts),
+                Route("/_lab/{scenario}", edge.control, methods=["POST"]),
+                Mount("/", StaticFiles(directory=dist, html=True)),
+            ])
+            output = Path(os.getenv("M4_EVIDENCE_DIR", tmp_path / "evidence")).resolve()
+            output.mkdir(parents=True, exist_ok=True)
+            with serve(app, frontend, **tls(tmp_path)):
+                process = subprocess.run(
+                    ["node", "tests/browser.mjs", origin, str(output)], cwd=FRONTEND, timeout=240,
+                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf8", errors="replace",
+                )
+            if process.returncode != 0:
+                raise AssertionError(process.stdout[-2600:])
+            assert provider.exchanges >= 5 and not provider.codes
+        check_database(case, output, support)
+
+
+def check_database(sample, output, staff):
+    evidence = json.loads((output / "browser.json").read_text(encoding="utf8"))
+    events = evidence["records"]
+    by_name = {r["action"]: r for r in events}
+    first = by_name["A_LOST"]
+    assert first["worker"] != by_name["A_RETRY"]["worker"]
+    for action in ("A_LOST", "A_CONFLICT", "A_RETRY", "A_RELOAD", "B_DENIED"):
+        assert by_name[action]["counts"] == dict(assessments=1, snapshots=1, evidence=2,
+                                                 audits=0, owners=1, sessions=0)
+    for action in ("A_RETRY", "A_RELOAD"):
+        result = by_name[action]
+        assert all(result[key] == first[key] for key in ("assessment", "root", "snapshot", "p1", "evidence"))
+    assert by_name["B_OWN"]["counts"]["owners"] == 2
+    assert by_name["B_OWN"]["snapshot"] != first["snapshot"]
+    assert by_name["A_FALLBACK"]["counts"]["assessments"] == 3
+    for action in ("A_UNAVAILABLE", "A_NO_COLLECTOR"):
+        for key in ("assessments", "snapshots", "evidence"):
+            assert by_name[action]["counts"][key] == by_name["A_FALLBACK"]["counts"][key]
+    with sample.db.owner.connect() as db:
+        for event in events:
+            rows = db.execute("""
+                SELECT stage, status, data_redacted->>'operation' FROM app.trace_event
+                WHERE trace_id=%s AND env='test' ORDER BY seq
+            """, (event["trace"],)).fetchall()
+            if event["action"] == "A_NO_COLLECTOR":
+                assert not rows
+            else:
+                assert rows[0][0] == "request_received" and rows[-1][0] == "request_finished"
+                assert rows[0][2] in ("analyze", "analyze_batch", "read_assessment", "read_trace")
+            event["events"] = rows
+        assert db.execute("""
+            SELECT actor_id, resource, trace_id::text, result FROM app.audit_event
+            WHERE action='TRACE_READ' ORDER BY id
+        """).fetchall() == [
+            (staff, by_name["A_UNAVAILABLE"]["trace"], by_name["SUPPORT_READ"]["trace"], "OK"),
+            (staff, by_name["A_NO_COLLECTOR"]["trace"], by_name["SUPPORT_MISSING"]["trace"], "MISSING"),
+        ]
+        assert db.execute("""
+            SELECT a.owner_id, a.trace_id::text, e.snapshot_id::text, array_agg(e.id ORDER BY e.id)
+            FROM app.assessment a JOIN app.evidence e ON (a.id,a.snapshot_id)=(e.assessment_id,e.snapshot_id)
+            WHERE a.id=%s GROUP BY a.owner_id, a.trace_id, e.snapshot_id
+        """, (first["assessment"],)).fetchone() == (sample.owner, first["trace"], first["snapshot"], ["E01", "E02"])
+        assert db.execute("SELECT count(*) FROM app.verification_session").fetchone() == (0,)
+    evidence["sources"] = ["React (HTTPS)", "Uvicorn workers 0/1", "app.trace_event", "app.audit_event",
+                           "app.assessment", "app.snapshot", "app.evidence"]
+    (output / "browser.json").write_text(json.dumps(evidence, indent=2), encoding="utf8")
