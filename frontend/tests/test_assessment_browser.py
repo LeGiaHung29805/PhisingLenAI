@@ -116,7 +116,7 @@ class Issuer:
         }, headers={"Cache-Control": "no-store"})
 
 
-def run_worker(sock, dsn, settings, store, controls, ready, stop, log_path):
+def run_worker(sock, dsn, settings, store, controls, ready, stop, log_path, receiver):
     # Independent OS process, runtime login and predictor instance per worker.
     class BrowserStub(Stub):
         def predict(self, item):
@@ -129,7 +129,10 @@ def run_worker(sock, dsn, settings, store, controls, ready, stop, log_path):
     pool = Database(dsn)
     try:
         stub = None if settings.model_root else BrowserStub()
-        app = create_app(settings, database=pool, predictor=stub, evidence=stub, store=store)
+        from phisinglenai.agents.provider import Gateway
+
+        app = create_app(settings, database=pool, predictor=stub, evidence=stub, store=store,
+                         explainer=Gateway("stub", receiver) if receiver else None)
         save = app.state.telemetry._save
 
         def collect(events):
@@ -145,7 +148,7 @@ def run_worker(sock, dsn, settings, store, controls, ready, stop, log_path):
 
 
 @contextmanager
-def workers(sample, settings, sockets, tmp_path):
+def workers(sample, settings, sockets, tmp_path, *, receiver=None):
     ctx = get_context("spawn")
     controls = SimpleNamespace(missing=ctx.Event(), empty=ctx.Event(), score=ctx.Value("d", 0.51))
     stop = ctx.Event()
@@ -155,7 +158,7 @@ def workers(sample, settings, sockets, tmp_path):
             log = tmp_path / f"worker-{index}.log"
             ready = ctx.Event()
             job = ctx.Process(target=run_worker, args=(
-                sock, sample.db.runtime_dsn, settings, sample.store, controls, ready, stop, log,
+                sock, sample.db.runtime_dsn, settings, sample.store, controls, ready, stop, log, receiver,
             ))
             job.start()
             jobs.append((job, ready, log))

@@ -35,8 +35,12 @@ Nếu đã có `.env` cũ, so với `.env.example` và bổ sung biến thiếu 
 ## M3 · Phân tích
 
 - `SNAPSHOT_ROOT` là đường dẫn tuyệt đối tới kho nội dung riêng ngoài repo, cùng một kho trên mỗi DB. Không dùng thư mục web. Không cấu hình thì chỉ hỗ trợ đầu vào không cần lưu HTML. Chu kỳ `HTML_RETENTION_DAYS` từ 1 đến 7 ngày, mặc định 7. Tài khoản dọn tệp dùng `SNAPSHOT_CLEANUP_DATABASE_URL` riêng theo [hướng dẫn](../src/phisinglenai/snapshots/README.md).
-- `ASSESSMENT_TIMEOUT_MS` từ 100 đến 30000, mặc định 3000 cho một mục, giới hạn trên theo lease. Xem [phân bổ thời gian](../src/phisinglenai/orchestrator/README.md). Cần thực hiện migration 0008 và cấp lại quyền trước khi chạy.
+- `ASSESSMENT_TIMEOUT_MS` từ 100 đến 30000, mặc định 3000 cho một mục, giới hạn trên theo lease. Xem [phân bổ thời gian](../src/phisinglenai/orchestrator/README.md). Cần thực hiện migration 0009 và cấp lại quyền trước khi chạy.
 - `APP_ENV=test` không tự nạp fixture. Các adapter giả của M3 chỉ được cấp trong test.
+
+## M9 · Tư vấn cục bộ
+
+Dùng [migration 0009](../migrations/versions/0009_advice.py), cấp lại quyền runtime và giữ role dọn dữ liệu riêng. Bộ chọn V2 chạy cục bộ, không cần khóa ngoài. Đầu nối chỉ được truyền trong cấu hình khởi tạo của máy chủ. Không nhận địa chỉ dịch vụ, mã mô hình hay hạn mức từ yêu cầu người dùng. Xem [điều kiện gửi và phục hồi](../src/phisinglenai/agents/README.md).
 
 ## M8 · Phát hành tri thức
 
@@ -48,7 +52,7 @@ Sau khi nâng cấp, chạy lại lệnh cấp quyền cho runtime và tạo quy
 
 ## M5–M6 · Suy luận và giải thích
 
-`MODEL_BUNDLE_ROOT` để trống theo mặc định. Khi bật, dùng `--group ml` với uv, kho riêng chỉ đọc và [hướng dẫn xác minh manifest](../src/phisinglenai/inference/README.md). Cần role runtime đã cấp lại quyền sau migration 0008. Chỉ dùng `APP_ENV=replay` cho kiểm chứng cách ly. Không dùng chung DB với production. Không gắn thư mục nghiên cứu vào máy chủ công khai. [XAI](../src/phisinglenai/evidence/README.md) dùng cùng gói, không cần khóa hoặc dịch vụ ngoài.
+`MODEL_BUNDLE_ROOT` để trống theo mặc định. Khi bật, dùng `--group ml` với uv, kho riêng chỉ đọc và [hướng dẫn xác minh manifest](../src/phisinglenai/inference/README.md). Cần role runtime đã cấp lại quyền sau migration 0009. Chỉ dùng `APP_ENV=replay` cho kiểm chứng cách ly. Không dùng chung DB với production. Không gắn thư mục nghiên cứu vào máy chủ công khai. [XAI](../src/phisinglenai/evidence/README.md) dùng cùng gói, không cần khóa hoặc dịch vụ ngoài.
 
 ## M4 · Đăng nhập React
 
@@ -61,6 +65,6 @@ Trong [frontend/.env.example](../frontend/.env.example) có ba biến công khai
 | `VITE_OIDC_SCOPE` | Mặc định `openid`. Thêm scope do hệ thống định danh cấp để lấy access token đúng audience của API. Không yêu cầu `offline_access` |
 
 1. Đăng ký callback chính xác tại gốc ứng dụng, ví dụ `http://localhost:5173/` khi phát triển hoặc `https://app.example/` khi triển khai. Cấp CORS cho origin này trên discovery và endpoint đổi mã nếu khác origin. Cần trả bearer access token, ID token và `expires_in`. API xác thực [access token RS256 và quyền](../src/phisinglenai/api/README.md) bằng cấu hình riêng.
-2. Dùng migration 0008 và cấp quyền runtime. Ánh xạ `sub` vào `app.principal.subject` của tài khoản ACTIVE. Cấp USER để dùng Assessment, SUPPORT hoặc AUDITOR để truy vấn một trace tại `/#/support`. Không suy ra vai trò từ tham số trình duyệt.
+2. Dùng migration 0009 và cấp quyền runtime. Ánh xạ `sub` vào `app.principal.subject` của tài khoản ACTIVE. Cấp USER để dùng Assessment, SUPPORT hoặc AUDITOR để truy vấn một trace tại `/#/support`. Không suy ra vai trò từ tham số trình duyệt.
 3. Phục vụ React qua HTTPS hoặc localhost. Cấu hình reverse proxy cùng origin cho `/api` và chuyển tiếp `Authorization`, `Retry-After`, `X-Trace-Id`, `X-Audit-Result`. Tắt cache API và lọc log ở cả ứng dụng, IdP và proxy, kể cả query callback, mã xác thực, body và thông tin đăng nhập. Vite chỉ dùng `API_PROXY_TARGET` trong môi trường phát triển.
 4. [Bộ kiểm thử M4](../frontend/src/features/assessment/README.md) có issuer và predictor tạm riêng. Không có cấu hình chọn fixture khi khởi chạy ứng dụng. Khi triển khai, xác nhận đăng nhập, đăng xuất cục bộ và quyền trên nhà cung cấp thực trước khi mở dịch vụ.

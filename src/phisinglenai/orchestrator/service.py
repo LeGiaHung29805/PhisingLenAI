@@ -42,7 +42,12 @@ def remaining(deadline: float) -> int:
 class AssessmentService:
     def __init__(self, database: Database | None, settings: Settings, *,
                  predictor: Predictor | None = None, evidence: EvidenceProvider | None = None,
-                 store: PrivateStore | None = None):
+                 store: PrivateStore | None = None, explain_model: str | None = None,
+                 selector: str = "V2"):
+        if selector != "V2" and (selector != "V3" or settings.env not in {"test", "replay"}):
+            raise ValueError("Experimental selection requires isolated evaluation")
+        self.explain_model = explain_model
+        self.selector = selector
         if settings.env != "test" and (predictor is not None or evidence is not None):
             raise ValueError("M3 adapters are restricted to isolated tests")
         self.engine = database.engine if database else None
@@ -61,8 +66,8 @@ class AssessmentService:
         with self.engine.begin() as conn:
             check_active(conn, principal)
             result = read_assessment(conn, principal, assessment_id)
-            attach_session(conn, principal.id, assessment_id, result)
-        trace.link_root(UUID(result["trace_id"]))
+            trace.link_root(UUID(result["trace_id"]))
+            attach_session(conn, principal.id, assessment_id, result, trace)
         return result
 
     def analyze(self, principal: Principal, trace: RequestTrace, *, url: str, idempotency_key: str,
@@ -90,7 +95,7 @@ class AssessmentService:
         if isinstance(ticket, Replay):
             return self.get(principal, trace, ticket.resource_id)
         try:
-            committed = self._run(ticket, trace, target, html, reference, deadline)
+            committed = self._run(ticket, trace, target, html, reference, deadline, include_explanation)
         except (SQLAlchemyError, psycopg.Error, Failure, OSError, ValueError) as exc:
             # A conditional FAILED cannot undo COMPLETE after an ambiguous disconnect.
             # Never delete a staged object here. The orphan worker checks committed refs.
@@ -156,7 +161,7 @@ class AssessmentService:
         raise Failure(503)
 
     def _run(self, ticket: Claim, trace: RequestTrace, target: NormalizedURL, html: str | None,
-             reference: UUID | None, deadline: float) -> UUID:
+             reference: UUID | None, deadline: float, include_explanation: bool) -> UUID:
         snapshot_id, assessment_id = uuid4(), uuid4()
         url_hash = digest(target.canonical)
         try:
@@ -227,7 +232,9 @@ class AssessmentService:
             if expires <= datetime.now(UTC):
                 raise Failure(503)
             saved = save_assessment(conn, claim=ticket, deployment=deployment, snapshot=snapshot,
-                                    result=result, trace=trace, reasons=reasons, explanation=explanation)
+                                    result=result, trace=trace, reasons=reasons, explanation=explanation,
+                                    selector=self.selector,
+                                    explain_model=self.explain_model if include_explanation else None)
             remaining(deadline)
             return saved
 

@@ -23,7 +23,29 @@ _ALTERNATIVES = {409: "REQUEST_IN_PROGRESS", 503: "NOT_READY"}
 _SPAN_ID = re.compile("[0-9a-f]{16}")
 _STAGES = {"snapshot_checked", "bundle_selected", "inference_finished", "evidence_checked", "route_decided"}
 _ITEM_FIELDS = {"operation", "batch_trace_id", "item_index"}
+_AGENT = {
+    "session_opened": {"V2", "V3"},
+    "session_closed": {"OK"},
+    "question_selected": {"V2", "V3"},
+    "fact_confirmed": {"OK"},
+    "fact_replaced": {"OK"},
+    "citation_checked": {"OK", "STALE"},
+    "advice_invalidated": {"STALE"},
+    "context_resumed": {"OK"},
+    "context_saved": {"OK"},
+    "context_deleted": {"OK"},
+    "kb_lookup": {"OFF", "MATCH", "MISS", "HINT", "REVOKED", "ERROR"},
+    "llm_reserved": {"RESERVED"},
+    "dispatch_committed": {"SENT"},
+    "llm_sent": {"ACKNOWLEDGED"},
+    "llm_finished": {"SUCCESS", "TIMEOUT", "ERROR", "CANCELLED", "STALE"},
+    "advice_emitted": {"GENERAL", "TEMPLATE", "EXPLAIN"},
+    "fallback": {"INSUFFICIENT", "STOPPED", "NO_PACKAGE", "STALE", "LOCAL_ONLY", "PENDING",
+                 "NO_TEMPLATE", "TIMEOUT", "ERROR", "CANCELLED", "LOOKUP_ERROR", "SOURCE_UNAVAILABLE",
+                 "EXPIRED", "UNAVAILABLE"},
+}
 _REDACTED_FIELDS = {
+    **{name: {"operation"} for name in _AGENT},
     **{name: {"operation"} for name in _STAGES},
     "assessment_committed": {"operation"},
     "request_received": {"operation"},
@@ -93,7 +115,7 @@ def _validate(row: dict) -> None:
         or ("claim" in data and (type(data["claim"]) is not str or data["claim"] not in _CLAIMS))
         or ("http_status" in data and (type(data["http_status"]) is not int
                                       or not 100 <= data["http_status"] <= 599))
-        or row["reason_code"] not in _VALID_REASONS
+        or row["reason_code"] not in _AGENT.get(row["stage"], _VALID_REASONS)
         or row["status"] not in {"STARTED", "OK", "DENIED", "ERROR"}
         or not _SPAN_ID.fullmatch(row["span_id"] or "")
         or (row["parent_span_id"] is not None and not _SPAN_ID.fullmatch(row["parent_span_id"]))
@@ -216,6 +238,14 @@ class RequestTrace:
         with self._lock:
             status = "ERROR" if status_code >= 500 else "DENIED" if status_code >= 400 else "OK"
             self._event(name, status, _reason(status_code, None), {})
+
+    def agent(self, stage: str, reason: str, duration_ms: int = 0) -> None:
+        if (stage not in _AGENT or reason not in _AGENT[stage] or type(duration_ms) is not int
+                or duration_ms < 0):
+            raise ValueError("Invalid agent event")
+        with self._lock:
+            status = "ERROR" if reason in {"ERROR", "LOOKUP_ERROR", "TIMEOUT"} else "OK"
+            self._event(stage, status, reason, {}, duration_ms)
 
     def evidence(self, duration_ms: int, reason: str) -> None:
         """Log only a bounded vocabulary and elapsed time, never the observation or score."""

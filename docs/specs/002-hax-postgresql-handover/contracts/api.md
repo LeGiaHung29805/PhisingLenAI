@@ -1,6 +1,6 @@
 # Hợp đồng HTTP cho giao diện và backend
 
-[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Các bảng dưới mô tả cả thao tác dự kiến. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. M5 [đã kiểm chứng nạp mô hình thật](../../../../src/phisinglenai/inference/README.md) trên môi trường replay. M4 nối [React](../../../../frontend/src/features/assessment/README.md) và mở đọc một trace theo quyền. M7 mở [phiên xác minh, P0 và tùy chọn](../../../../src/phisinglenai/verification/README.md). M8 mở [chín thao tác về nguồn và tri thức](../../../../src/phisinglenai/api/routes/admin.py) và bổ sung quay lui tri thức.
+[OpenAPI v4.1.1](../../v4.1/ENG02_OpenAPI_v4.1.json) là nguồn sinh kiểu cho giao diện. Mốc M0 của [kế hoạch tích hợp](../../../KE_HOACH_TICH_HOP.md) mô tả **47 thao tác trên 41 đường dẫn**. Tại M0, [ứng dụng chính](../../../../src/phisinglenai/api/main.py) chỉ phục vụ `GET /api/v1/phishing/health`. Các bảng dưới mô tả cả thao tác dự kiến. M2 bổ sung `GET /api/v1/phishing/ready`. M3 mở ba [thao tác assessment](../../../../src/phisinglenai/api/routes/assessments.py) yêu cầu USER. M5 [đã kiểm chứng nạp mô hình thật](../../../../src/phisinglenai/inference/README.md) trên môi trường replay. M4 nối [React](../../../../frontend/src/features/assessment/README.md) và mở đọc một trace theo quyền. M7 mở [phiên xác minh, P0 và tùy chọn](../../../../src/phisinglenai/verification/README.md). M8 mở [chín thao tác về nguồn và tri thức](../../../../src/phisinglenai/api/routes/admin.py) và bổ sung quay lui tri thức. M9 trả [hướng dẫn theo ngữ cảnh](../../../../src/phisinglenai/agents/README.md) qua chính các thao tác xác minh và đọc lại lượt.
 
 ## Quy ước
 
@@ -38,6 +38,8 @@
 | GET `/preferences` | Theo tài khoản | Quyền mời xác minh, diễn giải, ghi nhớ cách trình bày, đóng góp và chế độ ngắn gọn |
 | PATCH `/preferences` | Ít nhất một tùy chọn cùng expected_revision | 200 với phiên bản mới hoặc 409 khi xung đột |
 | GET `/releases/current` | Theo tài khoản | Thông báo và phiên bản đang công bố, không trả nguồn riêng tư |
+
+Khi phiên kết thúc, M9 trả `advice`, `advice_mode` (GENERAL, TEMPLATE hoặc EXPLAIN), `lookup` và mảng `citations`. Tham chiếu có dạng `E01`, `ITEM:<release>:<id>` hoặc `CARD:<release>:<id>`. Mẫu chung có `fallback_reason` và danh sách trích dẫn trống. MATCH dùng đúng hướng dẫn đã duyệt. HINT không cấp nội dung. MISS, ERROR, OFF và REVOKED phân biệt thiếu mẫu, lỗi, tắt và mất hiệu lực nguồn. `include_explanation` mặc định false, độc lập với XAI. Không thể yêu cầu gửi lại qua GET hoặc resume.
 
 Câu đang chờ gồm `pending_question_id`, `next_question` và `turn_id`. Khi kết thúc, hai trường đầu bằng null. Feedback định vị đúng đánh giá (`ASSESSMENT`), lời khuyên (`ADVICE`), mã căn cứ như `E01` hoặc mã câu hỏi như `QUESTION:Q1`. Phản hồi 202 chỉ xác nhận đã vào hàng chờ.
 

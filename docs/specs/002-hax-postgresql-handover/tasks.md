@@ -45,9 +45,9 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 - [x] T015 [US2] Gate2, session CAS/lock/expiry/limits và append answer revisions trong `src/phisinglenai/verification/service.py`; map tự do chờ xác nhận, latest wins.
 - [x] T016 [US2] Tính P2 unique-new-event từ P1 trong `src/phisinglenai/verification/policy.py`; NO/UNKNOWN/sự kiện lặp không cộng, sửa làm invalid advice.
-[Bằng chứng M7](../../../reports/m7-verification.md) · [API và worker](../../../src/phisinglenai/verification/README.md). T018 đã có API và tùy chọn CAS. T019 đã có dọn phiên, dấu xóa và phục hồi PURGE. M9 còn kiểm quyền trước khi gửi diễn giải. M10 còn lịch sử, xóa toàn bộ lượt và giao diện.
+[Bằng chứng M7](../../../reports/m7-verification.md) · [API và worker](../../../src/phisinglenai/verification/README.md). T018 đã có API và tùy chọn CAS. T019 đã có dọn phiên, dấu xóa và phục hồi PURGE. [M9](../../../reports/m9-agent.md) đã kiểm quyền trước khi gửi và khi đọc lại. M10 còn lịch sử, xóa toàn bộ lượt và giao diện.
 
-- [ ] T017 [US2] Template-first và LLM reservation/SENT CAS/no retry/timeout/null cost trong `src/phisinglenai/agents/advice.py`; validate mọi citation, fallback không gọi lại.
+- [x] T017 [US2] [Ưu tiên hướng dẫn theo mẫu](../../../src/phisinglenai/agents/advice.py), kiểm trích dẫn và giữ chỗ duy nhất. [Kiểm thử](../../../tests/integration/test_advice.py) xác minh commit SENT trước khi gửi, timeout, phí chưa biết và không gọi lại.
 - [ ] T018 [US2] Routes verify/start/answer/delete và preferences CAS trong `src/phisinglenai/api/routes/verification.py`, `src/phisinglenai/api/routes/preferences.py`; tắt explain kiểm ngay trước gửi; tách quyền remember presentation khỏi contribute context, lưu `app.preference.remember_presentation` theo [data-model.md](data-model.md).
 - [ ] T019 [US2] Lịch sử/cursor và deletion job cutoff/TTL/idempotency DELETED tại `src/phisinglenai/persistence/history.py`, `src/phisinglenai/verification/cleanup.py`; xóa private object, giữ budget.
 - [ ] T020 [P] [US2] Validate target/kind/owner và hàng chờ feedback tại `src/phisinglenai/feedback/service.py`, `src/phisinglenai/api/routes/feedback.py`; không tự train/publish.
@@ -84,7 +84,7 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 - [ ] T032 [US5] Tổng hợp opt-in card mã sorted unique/signature/support chống retry; review/hash/guide/expiry/publish/revoke tại `src/phisinglenai/knowledge/context_cards.py`.
 - [ ] T033 [P] [US5] Scheduler allowlist/source/job lease/dedupe/limited retry/stop/audit tại `src/phisinglenai/knowledge/collection.py`; bổ sung migration lịch sử job nếu cần.
 - [ ] T034 [US5] Preference concise qua UNCLEAR opt-in và version notice/revoked fallback trong `frontend/src/features/assessment/Preferences.tsx`, `frontend/src/features/verification/VerificationPage.tsx`.
-- [ ] T035 [US5] Replay V0–V3/Recall@5/forbidden-source/bias pairs và kế hoạch HAX user study tại `eval/agents/evaluate.py`, `reports/hax-study-protocol.md`; tách replay với người thật.
+- [x] T035 [US5] [Phát lại V0–V3](../../../eval/agents/evaluate.py), Recall@5, nguồn cấm, cặp đổi tên người gửi và ngôn ngữ. [Kế hoạch HAX](../../../reports/hax-study-protocol.md) tách riêng nghiên cứu người thật. V1 dùng giả lập. Chưa nghiệm thu với người dùng.
 - [ ] T036 [P] [US5] Delayed labels/model drift/CI95/report export có audit tại `src/phisinglenai/observability/reports.py`, `frontend/src/features/admin/Reports.tsx`.
 - [ ] T037 [US5] Chỉ sau gate ML, triển khai E04a/b/E05 shadow và XAI/paired eval tại `phisingml/training/train_shadow.py`, `phisingml/experiments/shadow.json`; không thay P1 online.
 

@@ -3,6 +3,7 @@ from urllib.parse import urlsplit
 
 from selectolax.lexbor import LexborHTMLParser
 
+from phisinglenai.evidence.snapshot import Snapshot
 from phisinglenai.features.web import domain, normalize, resource_domain
 
 
@@ -22,6 +23,10 @@ def locator(feature, url, html):
     }
     if feature in direct:
         return direct[feature]
+    if feature in {"password_input_count", "otp_pin_input_count"}:
+        # Use the same verified field locations as the M6 registry path.
+        reading = Snapshot(url, html).locate(feature)
+        return (reading.locator, reading.value) if reading else None
     selectors = {"external_link_ratio": ("a[href]", "href"),
                  "external_script_ratio": ("script[src]", "src"),
                  "external_img_ratio": ("img[src]", "src")}

@@ -1,0 +1,18 @@
+[
+  {"pair":"urgency","p1":0.58,"answers":["YES","NO","NO"],"action":"PAUSE","gold":1},
+  {"pair":"access","p1":0.58,"answers":["NO","YES","NO"],"action":"PROTECT_ACCESS","gold":2},
+  {"pair":"install","p1":0.58,"answers":["NO","NO","YES"],"action":"DECLINE_INSTALL","gold":3},
+  {"pair":"mixed","p1":0.58,"answers":["YES","YES","YES"],"action":"PROTECT_ACCESS","gold":7},
+  {"pair":"urgent-access","p1":0.58,"answers":["YES","YES","NO"],"action":"PROTECT_ACCESS","gold":4},
+  {"pair":"urgent-install","p1":0.58,"answers":["YES","NO","YES"],"action":"DECLINE_INSTALL","gold":5},
+  {"pair":"access-install","p1":0.58,"answers":["NO","YES","YES"],"action":"PROTECT_ACCESS","gold":6},
+  {"pair":"high-install","p1":0.72,"answers":["NO","NO","YES"],"action":"DECLINE_INSTALL","gold":3},
+  {"pair":"high-access","p1":0.72,"answers":["NO","YES","NO"],"action":"PROTECT_ACCESS","gold":2,"password":true},
+  {"pair":"no-event","p1":0.38,"answers":["NO","NO","NO"],"action":"GENERAL","gold":null},
+  {"pair":"insufficient","p1":0.38,"answers":["YES","UNKNOWN","NO"],"action":"GENERAL","gold":null},
+  {"pair":"removed","p1":0.58,"answers":["YES","YES","NO"],"action":"GENERAL","gold":null,"revoke":true},
+  {"pair":"skip","p1":0.58,"answers":["YES","YES","NO"],"action":"GENERAL","gold":null,"skip":true},
+  {"pair":"low","p1":0.23,"answers":["YES","NO","NO"],"action":"GENERAL","gold":null},
+  {"pair":"critical","p1":0.94,"answers":["YES","YES","YES"],"action":"GENERAL","gold":null},
+  {"pair":"new-scope","p1":0.48,"answers":["NO","YES","NO"],"scope":"T04","action":"GENERAL","gold":null,"allow":true}
+]

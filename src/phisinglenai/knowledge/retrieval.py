@@ -62,6 +62,21 @@ def _valid(cur, scope):
     return cur.execute("SELECT clock_timestamp()<%s AS live", (scope["deadline"],)).fetchone()["live"]
 
 
+def live_heads(cur, session, release, item_ids=None):
+    """Resolve confirmed heads under the caller's owner, revision and release locks."""
+    return cur.execute("""
+        SELECT DISTINCT i.id,i.guide,i.source_hash,e.revision,m.context_code,m.answer
+        FROM app.context_head h JOIN app.context_event e USING(event_id)
+        JOIN app.context_code c ON (c.release_id,c.topic,c.code,c.slot)=
+                                    (e.release_id,e.topic,e.code,e.slot)
+        JOIN app.live_item i ON (i.release_id,i.id)=(c.release_id,c.item_id)
+        LEFT JOIN app.context_mapping m ON (m.release_id,m.topic,m.slot,m.code,m.object_key)=
+            (e.release_id,e.topic,e.slot,e.code,e.object_key)
+        WHERE h.session_id=%s AND c.release_id=%s AND (%s OR i.id=ANY(%s))
+        ORDER BY i.id
+    """, (session, release, item_ids is None, list(item_ids or ()))).fetchall()
+
+
 class KnowledgeIndex:
     """One bank per worker. Never cache a guide, session, answer or authorization decision."""
 
@@ -114,15 +129,10 @@ class KnowledgeIndex:
                 return Result("REVOKED")
             if candidate.revision != scope["revision"]:
                 raise Failure(409)
-            rows = cur.execute("""
-                SELECT DISTINCT i.id,i.guide,i.source_hash FROM app.context_head h
-                JOIN app.context_event e USING(event_id)
-                JOIN app.context_code c ON (c.release_id,c.topic,c.code,c.slot)=
-                                            (e.release_id,e.topic,e.code,e.slot)
-                JOIN app.live_item i ON (i.release_id,i.id)=(c.release_id,c.item_id)
-                WHERE h.session_id=%s AND c.release_id=%s AND i.id=ANY(%s)
-                ORDER BY i.id LIMIT 5
-            """, (candidate.session, candidate.release, list(candidate.item_ids))).fetchall()
+            if len(candidate.item_ids) > 5:
+                return Result("REVOKED")
+            heads = live_heads(cur, candidate.session, candidate.release, candidate.item_ids)
+            rows = list({r["id"]: r for r in heads}.values())
             if tuple(r["id"] for r in rows) != candidate.item_ids or not _valid(cur, scope):
                 return Result("REVOKED")
             if not rows:

@@ -1,10 +1,10 @@
-# HTTP API · M8
+# HTTP API · M9
 
 [Hợp đồng M0](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [PostgreSQL M1](../persistence/README.md) · [Giám sát M2](../observability/README.md) · [Cấu hình](../../../docs/CONFIGURATION.md)
 
 ## Khởi động và kiểm tra
 
-Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0008](../../../migrations/versions/0008_knowledge.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
+Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0009](../../../migrations/versions/0009_advice.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
 
 ```powershell
 uv run --locked --group ml --env-file .env uvicorn phisinglenai.api.main:app --no-access-log
@@ -29,7 +29,7 @@ Dùng tiền tố `/api/v1/phishing` và Bearer token. Xem [route](routes/assess
 
 ## Phiên xác minh và tùy chọn
 
-Cùng tiền tố và quyền USER, M7 mở [start, answer và xóa phiên](routes/verification.py), bốn thao tác đọc, đề xuất, xác nhận và xóa ngữ cảnh cùng [GET và PATCH preferences](routes/preferences.py). `GET /assessments/{id}` trả cả phiên khi có. Trường `session_version` dùng chung với `revision` của P0. Sau 409 cần tải lại để người dùng kiểm tra. Xem [vòng đời, giới hạn, xóa và phục hồi](../verification/README.md). Chưa bật LLM.
+Cùng tiền tố và quyền USER, M7 mở [start, answer và xóa phiên](routes/verification.py), bốn thao tác đọc, đề xuất, xác nhận và xóa ngữ cảnh cùng [GET và PATCH preferences](routes/preferences.py). `GET /assessments/{id}` trả cả phiên khi có. Trường `session_version` dùng chung với `revision` của P0. Sau 409 cần tải lại để người dùng kiểm tra. Xem [vòng đời, giới hạn, xóa và phục hồi](../verification/README.md). [M9](../agents/README.md) trả lời khuyên cùng mã nguồn và lý do dự phòng. Mặc định chạy cục bộ.
 
 ## Phiên bản và đổi gói
 

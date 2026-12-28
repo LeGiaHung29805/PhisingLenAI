@@ -3383,7 +3383,8 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Mã E-ID của lượt hoặc ITEM và CARD kèm phiên bản tri thức và mã mục."
           },
           "context_saved": {
             "type": "boolean"
@@ -3449,6 +3450,45 @@
               ],
               "additionalProperties": false
             }
+          },
+          "advice_mode": {
+            "type": "string",
+            "enum": [
+              "GENERAL",
+              "TEMPLATE",
+              "EXPLAIN"
+            ],
+            "description": "Hướng dẫn chung, mẫu được duyệt hoặc cách trình bày đã kiểm tra."
+          },
+          "lookup": {
+            "type": "string",
+            "enum": [
+              "MATCH",
+              "MISS",
+              "HINT",
+              "REVOKED",
+              "OFF",
+              "ERROR"
+            ]
+          },
+          "fallback_reason": {
+            "type": "string",
+            "enum": [
+              "NO_PACKAGE",
+              "INSUFFICIENT",
+              "LOCAL_ONLY",
+              "PENDING",
+              "NO_TEMPLATE",
+              "STOPPED",
+              "STALE",
+              "TIMEOUT",
+              "ERROR",
+              "CANCELLED",
+              "LOOKUP_ERROR",
+              "EXPIRED",
+              "SOURCE_UNAVAILABLE",
+              "UNAVAILABLE"
+            ]
           }
         },
         "required": [
@@ -5177,7 +5217,10 @@
           },
           "mode": {
             "type": "string",
-            "enum": ["B1", "B3"]
+            "enum": [
+              "B1",
+              "B3"
+            ]
           },
           "artifact_hash": {
             "type": "string",

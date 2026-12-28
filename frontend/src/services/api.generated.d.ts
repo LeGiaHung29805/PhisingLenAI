@@ -2086,6 +2086,7 @@ export interface components {
             turn_id: string | null;
             stop_reason?: string;
             advice?: string;
+            /** @description Mã E-ID của lượt hoặc ITEM và CARD kèm phiên bản tri thức và mã mục. */
             citations?: string[];
             context_saved?: boolean;
             expires_at?: string | null;
@@ -2101,6 +2102,15 @@ export interface components {
                 /** @enum {string} */
                 answer: "YES" | "NO" | "UNKNOWN";
             }[];
+            /**
+             * @description Hướng dẫn chung, mẫu được duyệt hoặc cách trình bày đã kiểm tra.
+             * @enum {string}
+             */
+            advice_mode?: "GENERAL" | "TEMPLATE" | "EXPLAIN";
+            /** @enum {string} */
+            lookup?: "MATCH" | "MISS" | "HINT" | "REVOKED" | "OFF" | "ERROR";
+            /** @enum {string} */
+            fallback_reason?: "NO_PACKAGE" | "INSUFFICIENT" | "LOCAL_ONLY" | "PENDING" | "NO_TEMPLATE" | "STOPPED" | "STALE" | "TIMEOUT" | "ERROR" | "CANCELLED" | "LOOKUP_ERROR" | "EXPIRED" | "SOURCE_UNAVAILABLE" | "UNAVAILABLE";
         };
         Feedback: {
             /** Format: uuid */
