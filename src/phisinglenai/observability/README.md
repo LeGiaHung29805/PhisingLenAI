@@ -53,6 +53,8 @@ uv run --locked python -m scripts.grant_runtime --role pla_observer --observer
 uv run --locked python -m phisinglenai.observability.worker --env test
 ```
 
+Từ M12, có thể dùng `--cycles 0 --interval-seconds 60` trong supervisor riêng. Dùng `--check` ở tiến trình khác để phát hiện mất heartbeat hoặc thiếu dữ liệu mà không gia hạn heartbeat. Đọc [quy trình vận hành](../../../docs/OPERATIONS.md).
+
 Các cửa sổ tỷ lệ kết thúc trước thời điểm thu 30 giây để nhận mốc kết thúc đang trên đường ghi. Đồng hồ heartbeat, hàng đợi, chi phí ngày và truy vấn vi phạm khẩn cấp theo thời điểm nhập vẫn theo giờ thu thực. Cảnh báo từ kênh xác nhận trực tiếp mở ngay trong giao dịch báo sự cố. Mỗi lần chạy kiểm tra khóa advisory theo môi trường, tính chỉ số, upsert tín hiệu, cập nhật sự cố và ghi heartbeat trong một giao dịch. Nếu chết giữa chừng, lần chốt trước vẫn còn hiệu lực. Nên gọi mỗi phút từ bộ quản lý tiến trình. Không có vòng lặp nền khi khởi động API. Thiếu heartbeat, trễ trên 300 giây hoặc đồng hồ DB lệch tương lai quá 5 giây thì hiện STALE. Phải có giám sát ngoài tiến trình khi chính bộ thu ngừng. Nếu biết đơn giá, khai báo cả `OPS_PRICED_MODEL` và `OPS_DAILY_BUDGET` cùng đơn vị chi phí của một model. Để trống cả hai nếu không xác định được đơn vị. Cấu hình thiếu một trong hai, ngân sách không dương hoặc không hữu hạn khiến lệnh dừng với `OPS_COLLECTION_FAILED`. Không dùng giá trị tổng hợp này để suy ra đơn vị tiền tệ.
 
 ## Cấp, thu hồi phiếu và ghi nhận vi phạm

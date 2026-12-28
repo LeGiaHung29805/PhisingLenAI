@@ -320,3 +320,6 @@ dt { color: var(--muted); }
   .xai .track { grid-column: 1; grid-row: 2; }
   .xai li strong { grid-column: 2 / 4; grid-row: 2; font-size: .84rem; }
 }
+
+.version-notice { padding: 1rem 1.25rem; margin-block: 1rem; border-inline-start: 4px solid #5346bf; overflow-wrap: anywhere; }
+.version-notice p { margin: .5rem 0 0; }

@@ -36,6 +36,7 @@ export function Feedback({ account, item, session }: { account: Account; item: A
   }
   return <details className="feedback">
     <summary><MessageSquareText size={16}/>Góp ý về lượt này</summary>
+    {current === 'UNCLEAR' && <p>Nếu bạn đã bật “Ghi nhớ cách trình bày”, góp ý “Khó hiểu” sẽ bật chế độ ngắn gọn cho các lượt sau. Bạn có thể đổi lại trong Tùy chọn.</p>}
     <p>Chỉ gửi loại góp ý và mục bạn chọn để chờ thẩm định. Góp ý không thay đổi điểm hay tự trở thành nhãn huấn luyện.</p>
     <div className="feedback-fields">
       <label>Mục cần góp ý<select value={active} disabled={busy} onChange={e => {

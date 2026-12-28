@@ -51,4 +51,11 @@ def submit(database, actor, trace, body):
                     INSERT INTO app.feedback(id,owner_id,assessment_id,target,kind)
                     VALUES (%s,%s,%s,%s,%s)
                 """, (fid, actor.id, aid, target, kind))
+                # Adapt only a newly accepted report, under current consent. A replay
+                # must never undo the owner's later explicit presentation choice.
+                if kind == "UNCLEAR":
+                    cur.execute("""
+                        UPDATE app.preference SET concise=true,revision=revision+1
+                        WHERE principal_id=%s AND remember_presentation AND NOT concise
+                    """, (actor.id,))
         return dict(feedback_id=fid, state="PENDING")

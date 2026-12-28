@@ -65,12 +65,25 @@ def probability(value) -> bool:
 # receives neither a DB connection nor a lease. The caller alone commits results.
 _POOL = ThreadPoolExecutor(max_workers=8, thread_name_prefix="assessment")
 _SLOTS = BoundedSemaphore(8)
+# Bound admission separately. A pending caller holds no connection, and cannot
+# submit a task until a compute slot is available within its original deadline.
+_WAITERS = BoundedSemaphore(16)
 
 
 def bounded_call[T](deadline: float, call: Callable[[], T]) -> T:
-    if deadline <= monotonic() or not _SLOTS.acquire(blocking=False):
+    if deadline <= monotonic():
         raise TimeoutError()
+    if not _SLOTS.acquire(blocking=False):
+        if not _WAITERS.acquire(blocking=False):
+            raise TimeoutError()
+        try:
+            if not _SLOTS.acquire(timeout=max(0, deadline - monotonic())):
+                raise TimeoutError()
+        finally:
+            _WAITERS.release()
     try:
+        if deadline <= monotonic():
+            raise TimeoutError()
         future = _POOL.submit(call)
     except BaseException:
         _SLOTS.release()

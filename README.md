@@ -12,6 +12,9 @@
   <a href="PhisingLenAI-frontend-redesign-v14.zip">Tải frontend v14</a> ·
   <a href="docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html">Trang người dùng</a> ·
   <a href="docs/specs/v4.1/ENG02_Admin_Dashboard_2026-12-17.html">Trang quản trị</a> ·
+  <a href="reports/handover-acceptance.md">Nghiệm thu M12</a> ·
+  <a href="docs/specs/002-hax-postgresql-handover/quickstart.md">Chạy kiểm thử</a> ·
+  <a href="docs/OPERATIONS.md">Vận hành và phục hồi</a> ·
   <a href="TREE.md">Bản đồ thư mục</a> ·
   <a href="docs/BAN_GIAO_PHISINGLENAI_2026-12-17/">Bộ bàn giao</a> ·
   <a href="docs/specs/001-phishing-assessment/spec.md">Yêu cầu sản phẩm</a> ·

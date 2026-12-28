@@ -85,7 +85,7 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 - [ ] T032 [US5] Tổng hợp opt-in card mã sorted unique/signature/support chống retry; review/hash/guide/expiry/publish/revoke tại `src/phisinglenai/knowledge/context_cards.py`.
 - [ ] T033 [P] [US5] Scheduler allowlist/source/job lease/dedupe/limited retry/stop/audit tại `src/phisinglenai/knowledge/collection.py`; bổ sung migration lịch sử job nếu cần.
-- [ ] T034 [US5] Preference concise qua UNCLEAR opt-in và version notice/revoked fallback trong `frontend/src/features/assessment/Preferences.tsx`, `frontend/src/features/verification/VerificationPage.tsx`.
+- [x] T034 [US5] [Ghi nhớ ngắn gọn khi có đồng ý](../../../src/phisinglenai/feedback/service.py), [góp ý](../../../frontend/src/features/verification/Feedback.tsx), [thông báo bản mới và thu hồi](../../../frontend/src/features/assessment/AssessmentPage.tsx). [Ca kiểm consent, replay, phiên ghim](../../../tests/integration/test_handover.py).
 - [x] T035 [US5] [Phát lại V0–V3](../../../eval/agents/evaluate.py), Recall@5, nguồn cấm, cặp đổi tên người gửi và ngôn ngữ. [Kế hoạch HAX](../../../reports/hax-study-protocol.md) tách riêng nghiên cứu người thật. V1 dùng giả lập. Chưa nghiệm thu với người dùng.
 - [x] T036 [P] [US5] [Nhãn đến trễ, drift, CI95 và xuất có audit](../../../reports/m11-monitoring.md#bao-cao) tại `src/phisinglenai/observability/reports.py`, `frontend/src/features/admin/Reports.tsx`.
 - [ ] T037 [US5] Chỉ sau gate ML, triển khai E04a/b/E05 shadow và XAI/paired eval tại `phisingml/training/train_shadow.py`, `phisingml/experiments/shadow.json`; không thay P1 online.
@@ -94,9 +94,9 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 Kiểm các bất biến đã yêu cầu trong spec và ghi bằng chứng thật trước pilot.
 
-- [ ] T038 Triển khai acceptance API/auth/owner/2-worker/revision/idempotency/LLM/rollback/revoke/TTL theo spec tại `tests/integration/test_handover.py`; kiểm PostgreSQL nhiều connection, provider fake đếm sends.
-- [ ] T039 Giữ `scripts/sync_workbench_dataset.cjs` không drift với Workbench; thực thi 26 scenario, HAX keyboard/mobile/screen-reader và kiểm coverage toàn endpoint trong `tests/api/test_handover_contract.py`, `reports/handover-acceptance.md`; ghi thiếu bằng chứng người thật.
-- [ ] T040 Chạy hướng dẫn `docs/specs/002-hax-postgresql-handover/quickstart.md`, cập nhật `README.md`, `.env.example` và deployment/backup restore deletion ledger ở `docs/OPERATIONS.md`.
+- [x] T038 [Kiểm thử liên mốc](../../../tests/integration/test_handover.py) cho auth, chủ, hai worker, revision, khóa lặp, quyền gửi, rollback, thu hồi và TTL. Xem [bằng chứng M12](../../../reports/handover-acceptance.md).
+- [ ] T039 Đã kiểm [60 thao tác](../../../tests/api/test_handover_contract.py), đồng bộ Workbench, 26 kịch bản, bàn phím, mobile, axe và cây ARIA. [Biên bản HAX](../../../reports/handover-acceptance.md) còn thiếu phiên dùng trình đọc màn hình thực tế và bằng chứng người dùng. Giữ mở.
+- [x] T040 [Chạy lại từ môi trường mới](quickstart.md), [cấu hình](../../../.env.example), [hướng dẫn](../../../README.md), [vận hành và phục hồi](../../OPERATIONS.md), [kiểm sổ xóa](../../../scripts/verify_restore.py). Diễn tập thực tế đo RPO và RTO vẫn là điều kiện trước pilot.
 
 ## Dependencies & execution order
 

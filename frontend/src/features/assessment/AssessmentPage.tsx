@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Activity, ArrowLeft, FileSearch, LoaderCircle, RefreshCw, ShieldAlert } from 'lucide-react'
+import { createApiClient } from '../../services/api'
 import { ShieldArt } from '../../app/ShieldArt'
 import { requestAssessment, type Operation, type Problem, type Report } from '../../services/assessment'
 import { setDestination, type Destination } from '../../services/session'
@@ -9,6 +10,32 @@ import { AssessmentReport, CopyId } from './AssessmentReport'
 import type { FormMode } from './input'
 
 type Props = { access: string; route: Destination; logout: (message: string) => void; refresh: () => void }
+
+function VersionNotice({ access, report }: { access: string; report: Extract<Report, { kind: 'result' }> }) {
+  const [current, setCurrent] = useState<{ release: string; question_version: string } | null>()
+  const pinned = report.data.versions
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+    const client = createApiClient(() => access)
+    void client.GET('/api/v1/phishing/releases/current', { signal }).then(({ data }) => {
+      if (signal.aborted) return
+      const valid = (s: unknown) => typeof s === 'string' && /^[a-zA-Z0-9_.+-]{1,80}$/.test(s)
+      setCurrent(data && valid(data.release) && valid(data.question_version) ? data : null)
+    }).catch(() => { if (!signal.aborted) setCurrent(null) })
+    return () => controller.abort()
+  }, [access, report])
+  if (report.data.session?.stop_reason === 'SOURCE_UNAVAILABLE') {
+    return <p role="status">Nguồn của phiên này không còn hiệu lực. Hướng dẫn cũ đã được ẩn. Điểm ban đầu vẫn giữ nguyên.</p>
+  }
+  if (current === null) return <p role="status">Chưa đối chiếu được phiên bản hiện tại. Kết quả dưới đây dùng bản đã lưu.</p>
+  if (!current || (current.release === pinned.kb && current.question_version === pinned.questions)) return null
+  return <aside role="status" className="card version-notice">
+    <strong>Kho tri thức hoặc bộ câu hỏi đã thay đổi</strong>
+    <p>Lượt này giữ bản {pinned.kb} và bộ câu hỏi {pinned.questions}. Lượt mới dùng bản {current.release} và bộ câu hỏi {current.question_version}.</p>
+    <p>Điểm và câu trả lời đã lưu không thay đổi. Chọn “Kiểm tra mới” nếu bạn muốn dùng bản hiện tại.</p>
+  </aside>
+}
 
 function useCountdown(until: number) {
   const [now, setNow] = useState(Date.now)
@@ -99,6 +126,14 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
   }, [report, problem])
 
   function reset(next: FormMode) {
+    // Feedback can advance the preference revision. Read the authoritative
+    // setting for the next assessment without collapsing the current report.
+    if (report && next !== 'support' && preferences.value?.remember_presentation) {
+      void preferences.run(async api => {
+        const current = await api.preferences()
+        return () => preferences.setValue(current)
+      })
+    }
     clear(next)
     requestAnimationFrame(() => form.current?.querySelector<HTMLElement>('#address')?.focus())
   }
@@ -113,6 +148,8 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
         <ArrowLeft size={17} aria-hidden="true"/>{support ? 'Tra mã khác' : 'Kiểm tra mới'}
       </button>
     </div>
+    {mode === 'review' && report.kind === 'result' &&
+      <VersionNotice key={report.data.assessment_id} access={access} report={report}/>}
     <AssessmentReport account={account} concise={!!preferences.value?.concise}
       reload={() => { if (report.kind === 'result') void run({ kind: 'review', id: report.data.assessment_id }) }}
       report={report} retryBatch={last.current?.kind === 'batch' ? retry : undefined}/>

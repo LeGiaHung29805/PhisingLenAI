@@ -1,8 +1,9 @@
-"""Run one monitored collection cycle. No work is scheduled from a request or server startup."""
+"""Run monitored collection or a separate read-only heartbeat check. No work is scheduled from a request or server startup."""
 
 import argparse
 import json
 import os
+import time
 from dataclasses import replace
 from datetime import UTC, timedelta
 from math import isfinite
@@ -14,7 +15,7 @@ from phisinglenai.persistence import Database
 from .alerts import POLICY, evaluate, persist
 from .operations import ADMIN
 from .projection import safe_version
-from .queries import agentops, health
+from .queries import agentops, freshness, health
 from .service import _ENVS
 
 # Rate windows need time for terminals to arrive. Critical detections, spend,
@@ -193,20 +194,60 @@ def _budget(config):
     return model, amount
 
 
+def heartbeat(conn, env):
+    status = freshness(conn, env, conn.scalar(text("SELECT clock_timestamp()")))
+    if status["stale"]:
+        return "STALE"
+    return "PARTIAL" if status["collector_partial"] else "OK"
+
+
+def run_cycles(db, env, *, cycles, interval, model, budget):
+    failed = False
+    index = 0
+    while not cycles or index < cycles:
+        started = time.monotonic()
+        index += 1
+        report = {"env": env, "policy": POLICY, "cycle": index}
+        try:
+            with db.engine.begin() as conn:
+                signals = collect(conn, env, daily_budget=budget, priced_model=model)
+                status = heartbeat(conn, env)
+            report.update(status=status, firing=[s.rule for s in signals if s.firing])
+        except Exception:
+            # Emit no driver messages, connection details or raw events. Roll back and
+            # let the next scheduled cycle retry in a new transaction.
+            failed = True
+            report.update(status="FAILED")
+        elapsed = time.monotonic() - started
+        print(json.dumps(dict(report, duration_ms=round(elapsed * 1000, 1))), flush=True)
+        if not cycles or index < cycles:
+            time.sleep(max(0, interval - elapsed))
+    return int(failed)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Run one private M11 collection cycle")
+    parser = argparse.ArgumentParser(description="Private monitoring worker")
     parser.add_argument("--env", required=True, choices=sorted(_ENVS))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cycles", type=int, default=1, help="0 runs continuously")
+    mode.add_argument("--check", action="store_true", help="Read heartbeat without collecting")
+    parser.add_argument("--interval-seconds", type=int, default=60)
     args = parser.parse_args()
+    if args.cycles < 0 or not 10 <= args.interval_seconds <= 240:
+        parser.error("cycles must be nonnegative and interval must be 10..240 seconds")
     db = None
     try:
         db = Database(os.environ["OBSERVER_DATABASE_URL"], pool_size=1)
+        if args.check:
+            with db.engine.begin() as conn:
+                conn.exec_driver_sql("SET TRANSACTION READ ONLY")
+                conn.exec_driver_sql("SET LOCAL statement_timeout='5s'")
+                status = heartbeat(conn, args.env)
+            print(json.dumps({"env": args.env, "heartbeat": status}))
+            return int(status != "OK")
         model, budget = _budget(os.environ)
-        with db.engine.begin() as conn:
-            results = collect(conn, args.env, daily_budget=budget, priced_model=model)
-        print(
-            json.dumps(
-                {"env": args.env, "policy": POLICY, "firing": [s.rule for s in results if s.firing]}
-            )
+        return run_cycles(
+            db, args.env, cycles=args.cycles, interval=args.interval_seconds, model=model, budget=budget
         )
     except Exception:
         raise SystemExit("OPS_COLLECTION_FAILED") from None
@@ -216,4 +257,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,8 +1,12 @@
 """U04 technical rehearsal only. No human task time or release decision is inferred."""
 
+import json
+import os
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
 from random import Random
+from time import perf_counter
 from uuid import UUID
 
 from phisinglenai.agents import advice
@@ -73,9 +77,11 @@ def test_twenty_scoped_diagnoses_and_no_reinference(admin, case, identity, monke
         assert len(tasks) == len({task.target for task in tasks}) == 20
         assert len(gateway.calls) == 5
         Random(11004).shuffle(tasks)
+        measured = []
         examined = []
         for i, task in enumerate(tasks):
             scoped = {**support, **ticket(case, actor, "SUPPORT", root=UUID(task.root))}
+            started = perf_counter()
             response = api.get(LIST + "/" + task.target, headers=scoped)
             trace = ok(response)
             assert "secret-marker" not in response.text
@@ -90,6 +96,7 @@ def test_twenty_scoped_diagnoses_and_no_reinference(admin, case, identity, monke
                 assert not trace["dispatch"]["tokens"]
             else:
                 assert versions[task.field] == task.version
+            measured.append((perf_counter() - started) * 1000)
             rejected = api.get(LIST + "/" + tasks[i - 1].target, headers=scoped)
             error(rejected, 404)
             examined.extend([response.headers["X-Trace-Id"], rejected.headers["X-Trace-Id"]])
@@ -104,3 +111,18 @@ def test_twenty_scoped_diagnoses_and_no_reinference(admin, case, identity, monke
             assert Counter(row[0] for row in outcomes) == {"OK": 20, "DENY": 20}
             assert db.execute("SELECT count(*) FROM app.assessment").fetchone()[0] == 15
         assert len(gateway.calls) == 5
+        if folder := os.getenv("M12_EVIDENCE_DIR"):
+            path = Path(folder) / "triage.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                json.dumps(
+                    dict(
+                        correct=len(measured),
+                        rejected=len(tasks),
+                        audited=len(examined),
+                        extra_sends=len(gateway.calls) - 5,
+                        automated_get_p95_ms=round(sorted(measured)[18], 2),
+                    )
+                ),
+                encoding="utf8",
+            )
