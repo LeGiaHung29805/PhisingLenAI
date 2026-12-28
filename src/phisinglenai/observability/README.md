@@ -22,3 +22,7 @@ Mỗi mục lô có trace riêng với `batch_trace_id` và `item_index` trong s
 - Chưa có collector, dịch vụ cảnh báo, dashboard quản trị hoặc tự động xuất log. Cần kiểm tra phạm vi dữ liệu và lịch lưu giữ trước khi triển khai.
 
 Chạy `uv run --locked pytest tests/unit/test_observability.py`. Đặt `CONTEXT_TEST_DSN` trỏ tới cụm PostgreSQL dùng một lần có quyền tạo database để chạy phép kiểm rollback và đọc lại. Không dùng cơ sở dữ liệu vận hành.
+
+## M6 · Theo dõi giải thích
+
+Sự kiện `evidence_checked` ghi thời gian tính và đối chiếu bằng chứng bằng mili giây. Mã `NO_VERIFIED_EVIDENCE` đánh dấu lượt không có E-ID. `ADDITIVITY_FAILED`, `XAI_TIMEOUT` và `XAI_UNAVAILABLE` ghi lỗi ở bước này, trong khi `request_finished` vẫn có thể là 200 nếu P1 hợp lệ và đã lưu kết quả hạn chế. Kiểm riêng mã `UNAVAILABLE` khi chặn kết quả mâu thuẫn. Không ghi dấu hiệu, URL, số đo, trọng số hoặc mã E-ID vào log.

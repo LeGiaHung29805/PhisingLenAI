@@ -183,3 +183,80 @@ test('trace detail must match the requested ID and committed audit outcome', asy
   audit = 'MISSING'
   assert.deepEqual(await call(request), { kind: 'trace', data, trace: current, audit })
 })
+
+test('M6 labels follow the frozen extractor and keep lexical fragments opaque', async () => {
+  const { signals } = await import('../src/services/xai.ts')
+  const order = JSON.parse(readFileSync(new URL('../../src/phisinglenai/features/schema.json', import.meta.url)))
+  assert.deepEqual(Object.keys(signals), [...order, 'host_path_ngrams'])
+  assert.equal(new Set(Object.values(signals)).size, 63)
+})
+
+function explained() {
+  const snapshot_id = crypto.randomUUID()
+  return {
+    ...item, mode: 'B3', status: 'OK', labels: [], rule_hits: ['PASSWORD_FIELD'], rule_evidence: { PASSWORD_FIELD: 'E02' },
+    evidence: [
+      { id: 'E01', snapshot_id, source: 'URL', excerpt: 'url_length = 18', locator: 'url' },
+      { id: 'E02', snapshot_id, source: 'HTML', excerpt: 'password_input_count = 1', locator: 'input[2]' },
+    ],
+    xai: { version: 'snapshot-xai-v1', class_index: 1, method: 'B3_TREE_SHAP',
+      output_space: 'CATBOOST_RAW', base_value: -.4, raw_output: .35, remainder: -.1, snapshot_id },
+    attribution: [
+      { feature: 'url_length', contribution: .6, evidence_id: 'E01', reason: null },
+      { feature: 'external_link_ratio', contribution: .25, evidence_id: null, reason: 'NO_DENOMINATOR' },
+    ],
+  }
+}
+
+test('M6 accepts linked contributions and separate B0 observations including expired snapshots', () => {
+  const a = explained()
+  assert(validAssessment(a))
+  assert(validAssessment({ ...a, snapshot_expired: true }))
+  a.attribution[1] = { feature: 'password_input_count', contribution: .25, evidence_id: 'E02', reason: null }
+  assert(validAssessment(a))
+  delete a.xai
+  delete a.attribution
+  a.status = 'DEGRADED'
+  a.xai_unavailable = 'ADDITIVITY_FAILED'
+  assert(validAssessment(a))
+  assert(!validAssessment({ ...a, xai_unavailable: 'XAI_TIMEOUT' }))
+  assert(validAssessment({ ...a, xai_unavailable: 'XAI_TIMEOUT', evidence: [], rule_evidence: {} }))
+})
+
+test('M6 rejects wrong output scale, broken sums, leaked excerpts, missing and forged references', () => {
+  for (const change of [
+    a => { a.xai.method = 'B1_REFERENCE' }, a => { a.xai.output_space = 'LOGISTIC_MARGIN' },
+    a => { a.xai.class_index = 0 }, a => { a.xai.snapshot_id = crypto.randomUUID() },
+    a => { a.xai.base_value = NaN }, a => { a.xai.raw_output += .002 },
+    a => { a.xai_unavailable = 'XAI_TIMEOUT' }, a => { a.attribution[0].evidence_id = 'E02' },
+    a => { a.attribution[1].feature = 'host_path_ngrams' }, a => { a.attribution[1].feature = 'url_length' },
+    a => { a.attribution[1].reason = null }, a => { a.attribution.reverse() },
+    a => { a.attribution[1].contribution = Infinity }, a => { a.attribution[1].feature = 'private' },
+    a => { a.evidence[0].excerpt += '?token=x' }, a => { a.evidence[0].locator = '<script>' },
+    a => { a.evidence[0].excerpt = 'url_length = 1e999' }, a => { a.evidence[0].locator = 'input[1]' },
+    a => { a.evidence[0].excerpt = 'url_length = 1 (1/2)' }, a => { a.attribution[1].feature = 'path_length' },
+    a => { a.evidence[0].source = 'HTML' }, a => { a.rule_evidence.PASSWORD_FIELD = 'E01' },
+    a => { a.evidence[1].excerpt = 'password_input_count = 0' }, a => { a.rule_evidence = {} },
+    a => { delete a.attribution }, a => { delete a.xai },
+  ]) {
+    const a = explained()
+    change(a)
+    assert(!validAssessment(a), String(change))
+  }
+})
+
+test('M6 verifies B1 logistic output without turning a hash into a cited word', () => {
+  const a = explained()
+  a.mode = 'B1'
+  a.xai.output_space = 'LOGISTIC_MARGIN'
+  a.xai.method = 'B1_REFERENCE'
+  a.rule_hits = []
+  a.rule_evidence = {}
+  a.evidence.pop()
+  a.attribution[1] = { feature: 'host_path_ngrams', contribution: .25, evidence_id: null, reason: 'HASHED_GROUP' }
+  a.p1 = { score: 1 / (1 + Math.exp(-.35)), level: 'MEDIUM' }
+  assert(validAssessment(a))
+  assert(!validAssessment({ ...a, p1: { score: .6, level: 'MEDIUM' } }))
+  a.attribution[1].evidence_id = 'E01'
+  assert(!validAssessment(a))
+})

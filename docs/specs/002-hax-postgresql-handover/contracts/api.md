@@ -10,6 +10,14 @@
 - Chỉ tạo assessment sau khi ghim bundle đã duyệt, KB và bộ câu hỏi hợp lệ. B3 dùng CatBoost + Platt, B1 dùng LinearSVC và ExtraTrees kết hợp bằng hồi quy logistic theo [Training 003](../../training/003-b1-b3-lock/spec.md). Thiếu mô hình dùng được trả 503, không tạo P1. Nhãn YES/NO có đủ căn cứ ánh xạ sang SUSPECTED/BELOW_THRESHOLD. UNKNOWN hoặc thiếu mô hình nhãn trả ABSTAIN với điểm null. Luôn giữ `p2_shadow` bằng null trên phản hồi người dùng.
 - Từ v4.1.0, client cần cập nhật phần phiên, mã lỗi, phân quyền, phiên bản schema, phản hồi 202 và các trường bắt buộc. Bản thiết kế M0 dùng để phối hợp trước khi mở API. Thay đổi này chưa phát hành endpoint nghiệp vụ.
 
+## Giải thích dự đoán M6
+
+[Assessment](../../v4.1/ENG02_OpenAPI_v4.1.json) dùng cùng cách biểu diễn cho tạo mới, từng kết quả trong lô và đọc lại. M6 chỉ bổ sung trường, giữ nguyên các đường dẫn.
+
+- `xai` và `attribution` đi cùng nhau. Thông tin nền, thang đo, lớp, phiên bản, mã bản chụp và tổng phần còn lại nằm trong `xai`. Mỗi phần tử xếp hạng có `feature`, `contribution` và một trong hai trường có giá trị là `evidence_id` hoặc `reason`. Tối đa năm dòng.
+- `rule_evidence` ánh xạ mã luật trong `rule_hits` tới E-ID của lượt này. Có thể dùng lại E-ID đã cấp cho đóng góp. Các mã không có căn cứ không được hiện như quan sát. `snapshot_expired` báo HTML gốc đã hết hạn. Trích đoạn số đã che vẫn có thể đọc theo quyền.
+- Khi có `xai_unavailable` thì không có biểu đồ. Phép cộng sai vẫn trả các quan sát hợp lệ. [Quy ước M6](../../../../src/phisinglenai/evidence/README.md) áp dụng cả khi `include_explanation=false`. Không gọi LLM. Lượt M3–M5 không có bản ghi XAI giữ nguyên cấu trúc đã trả.
+
 ## Người dùng
 
 | Thao tác | Dữ liệu chính | Kết quả và điều kiện |

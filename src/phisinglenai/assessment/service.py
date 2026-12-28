@@ -10,6 +10,7 @@ from sqlalchemy import Connection, text
 
 from phisinglenai.api.dependencies import Principal, check_active
 from phisinglenai.api.errors import Failure
+from phisinglenai.evidence import audit
 from phisinglenai.observability.service import RequestTrace
 from phisinglenai.persistence.idempotency import LIVE, Claim
 
@@ -139,7 +140,7 @@ class _Result(TypedDict):
     coverage: _Coverage
     p1: _P1
     labels: list[_Label]
-    evidence: Annotated[list[_Evidence], Field(max_length=5)]
+    evidence: Annotated[list[_Evidence], Field(max_length=11)]  # Five ranked terms and six B0 rules
     versions: _Versions
     route: Literal["VERIFY", "SKIP", "EXPLAIN_ONLY"]
     max_turns: Annotated[int, Field(ge=0, le=3)]
@@ -188,7 +189,7 @@ def _require_user(conn: Connection, principal: Principal) -> None:
 
 def save_assessment(conn: Connection, *, claim: Claim, deployment: Deployment,
                     snapshot: SnapshotRecord, result: dict, trace: RequestTrace,
-                    reasons: list[str]) -> UUID:
+                    reasons: list[str], explanation: dict | None = None) -> UUID:
     """Persist one verified prediction without committing or leaving this connection."""
     _require_user(conn, claim.principal)
     if claim.operation != "analyze" or not conn.scalar(
@@ -198,7 +199,9 @@ def save_assessment(conn: Connection, *, claim: Claim, deployment: Deployment,
     dto = _validate(result, snapshot.id)
     try:
         reasons = _REASONS.validate_python(reasons, strict=True)
-    except ValidationError:
+        audit.validate(explanation, mode=dto["mode"], snapshot_id=snapshot.id,
+                       score=dto["p1"]["score"], evidence=dto["evidence"], hits=dto["rule_hits"])
+    except (ValueError, ArithmeticError):
         raise Failure(503) from None
     versions = dto["versions"]
     if (versions != deployment.versions(versions["taxonomy"], versions["policy"])
@@ -258,14 +261,15 @@ def save_assessment(conn: Connection, *, claim: Claim, deployment: Deployment,
     conn.execute(text("""
         INSERT INTO app.assessment_manifest
             (assessment_id, claim_generation, versions, artifact_hash, kb_hash,
-             model_revision, kb_revision, status, level, rule_hits, reasons)
+             model_revision, kb_revision, status, level, rule_hits, reasons, xai)
         VALUES (:aid, :generation, CAST(:versions AS jsonb), :artifact, :kb_hash,
-                :model_rev, :kb_rev, :status, :level, :rules, :reasons)
+                :model_rev, :kb_rev, :status, :level, :rules, :reasons, CAST(:xai AS jsonb))
     """), {"aid": aid, "generation": claim.generation, "versions": json.dumps(versions),
            "artifact": deployment.artifact_hash, "kb_hash": deployment.kb_hash,
            "model_rev": deployment.model_revision, "kb_rev": deployment.kb_revision,
            "status": dto["status"], "level": dto["p1"]["level"],
-           "rules": dto["rule_hits"], "reasons": reasons})
+           "rules": dto["rule_hits"], "reasons": reasons,
+           "xai": None if explanation is None else json.dumps(explanation, allow_nan=False)})
     trace.committed(conn, aid)
     # A switch, revocation or expiry while computing must cancel every write
     # above, including the marker. complete() then fences the claim once more.
@@ -286,7 +290,8 @@ def read_assessment(conn: Connection, principal: Principal, assessment_id: UUID)
     row = conn.execute(text("""
         SELECT a.id, a.trace_id, a.snapshot_id, a.mode, a.p1, a.route, a.turn_limit,
                a.bundle_id, a.release_id, a.policy_version, s.coverage, m.versions,
-               m.status, m.level, m.rule_hits
+               m.status, m.level, m.rule_hits, m.xai, s.input_hash, s.html_hash,
+               s.html_hash IS NOT NULL AND (s.object_uri IS NULL OR s.expires_at <= clock_timestamp()) AS expired
           FROM app.assessment a
           JOIN app.snapshot s ON (s.id, s.owner_id) = (a.snapshot_id, a.owner_id)
           LEFT JOIN app.assessment_manifest m ON m.assessment_id = a.id
@@ -300,9 +305,14 @@ def read_assessment(conn: Connection, principal: Principal, assessment_id: UUID)
         # Pre-M3 rows have no frozen manifest. Do not guess historical versions.
         raise Failure(503)
     evidence = conn.execute(text("""
-        SELECT id, source, locator, excerpt_redacted AS excerpt, snapshot_id::text
+        SELECT id, source, locator, excerpt_redacted AS excerpt, snapshot_id::text, source_hash
           FROM app.evidence WHERE assessment_id = :aid ORDER BY id
     """), {"aid": row.id}).mappings().all()
+    evidence = [dict(entry) for entry in evidence]
+    for entry in evidence:
+        expected = row.html_hash if entry["source"] == "HTML" else row.input_hash
+        if entry.pop("source_hash") != expected:
+            raise Failure(503)
     labels = conn.execute(text("""
         SELECT p.label AS id, p.value, p.model, p.score, p.threshold, p.taxonomy,
                ARRAY(SELECT e.evidence_id FROM app.label_evidence e
@@ -312,7 +322,7 @@ def read_assessment(conn: Connection, principal: Principal, assessment_id: UUID)
     """), {"aid": row.id}).mappings().all()
     if any(label["taxonomy"] != row.versions.get("taxonomy") for label in labels):
         raise Failure(503)
-    return _validate({
+    result = _validate({
         "assessment_id": str(row.id), "trace_id": str(row.trace_id), "status": row.status,
         "mode": row.mode, "coverage": row.coverage, "versions": row.versions,
         "route": row.route, "max_turns": row.turn_limit, "p2_shadow": None,
@@ -323,5 +333,13 @@ def read_assessment(conn: Connection, principal: Principal, assessment_id: UUID)
              "evidence_ids": label["evidence_ids"]}
             for label in labels
         ],
-        "evidence": [dict(item) for item in evidence],
+        "evidence": evidence,
     }, row.snapshot_id)
+    try:
+        public = audit.validate(row.xai, mode=row.mode, snapshot_id=row.snapshot_id,
+                                score=row.p1, evidence=evidence, hits=row.rule_hits)
+    except (ValueError, ArithmeticError):
+        raise Failure(503) from None
+    if public and row.expired:
+        public["snapshot_expired"] = True
+    return result | public

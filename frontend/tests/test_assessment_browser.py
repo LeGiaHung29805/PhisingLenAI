@@ -264,7 +264,18 @@ def test_assessment_browser(case, identity, tmp_path):
                     assert marker not in content
         settings = replace(case.settings, issuer=provider.url, requests_per_minute=300)
         replay = os.environ.get("M5_REPLAY_ROOT")
-        if replay:
+        fixtures = os.getenv("M6_TEST_MODELS") == "1"
+        if fixtures:
+            assert not replay
+            from tests.integration.test_model_replay import register
+            from tests.model_factory import make
+
+            root = tmp_path / "models"
+            settings = replace(settings, env="replay", model_root=str(root))
+            with case.db.owner.connect() as db:
+                for mode in ("B1", "B3"):
+                    register(db, make(root, mode))
+        elif replay:
             from phisinglenai.inference.bundle import Manifest, digest
             from tests.integration.test_model_replay import register
             from scripts.pack_m5_016 import WEIGHTS
@@ -296,28 +307,39 @@ def test_assessment_browser(case, identity, tmp_path):
                 )
             if process.returncode != 0:
                 raise AssertionError(process.stdout[-2600:])
-            assert provider.exchanges >= (2 if replay else 5) and not provider.codes
-        if replay:
-            check_replay(case, output)
+            assert provider.exchanges >= (2 if settings.model_root else 5) and not provider.codes
+        if settings.model_root:
+            check_replay(case, output, fixtures)
         else:
             check_database(case, output, support)
 
 
-def check_replay(sample, output):
-    records = json.loads((output / "browser.json").read_bytes())["records"]
+def check_replay(sample, output, fixtures):
+    results = json.loads((output / "browser.json").read_bytes())
+    records = results["records"]
+    measured = not fixtures and os.getenv("M6_TIMING") == "1"
+    assert len(results["timings"]) == (40 if measured else 0)
+    for row in results["timings"]:
+        assert row["mode"] in ("B1", "B3") and row["width"] in (1440, 390) and row["ms"] > 0
     assert len(records) == 8 and {r["worker"] for r in records} == {"0", "1"}
-    assert sample.counts() == (4, 4, 4)
+    assert sample.counts() == (4 + len(results["timings"]),) * 3
     with sample.db.owner.connect() as db:
         for record in records:
             row = db.execute("""
                 SELECT a.bundle_id, a.p1, m.status, m.versions->>'bundle',
                        (SELECT count(*) FROM app.trace_event t
-                         WHERE t.trace_id=a.trace_id AND t.stage='assessment_committed')
+                         WHERE t.trace_id=a.trace_id AND t.stage='assessment_committed'),
+                       m.xai, a.snapshot_id::text
                   FROM app.assessment a JOIN app.assessment_manifest m ON m.assessment_id=a.id
                  WHERE a.id=%s
             """, (record["assessment"],)).fetchone()
-            bundle = "run016-" + record["mode"]
-            assert row[0] == row[3] == bundle and row[2] == "DEGRADED" and row[4] == 1
+            prefix = ("fixture-" if fixtures else "run016-") + record["mode"]
+            assert row[0] == row[3] and row[0].startswith(prefix)
+            assert row[2] == "OK" and row[4] == 1
+            assert row[5]["xai"]["snapshot_id"] == record["snapshot"] == row[6]
+            linked = [t["evidence_id"] for t in row[5]["attribution"] if t["evidence_id"]]
+            assert linked == record["evidence"][:len(linked)]
+            assert bool(set(record["evidence"]) - set(linked)) == (record["mode"] == "B3")
             assert abs(float(row[1]) - record["p1"]["score"]) < 1e-6
 
 

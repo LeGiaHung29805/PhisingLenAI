@@ -2656,6 +2656,99 @@
         ],
         "additionalProperties": false
       },
+      "XaiSummary": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "enum": [
+              "snapshot-xai-v1"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "B1_REFERENCE",
+              "B3_TREE_SHAP"
+            ]
+          },
+          "output_space": {
+            "type": "string",
+            "enum": [
+              "LOGISTIC_MARGIN",
+              "CATBOOST_RAW"
+            ]
+          },
+          "class_index": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "snapshot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "base_value": {
+            "type": "number"
+          },
+          "raw_output": {
+            "type": "number"
+          },
+          "remainder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "version",
+          "method",
+          "output_space",
+          "class_index",
+          "snapshot_id",
+          "base_value",
+          "raw_output",
+          "remainder"
+        ],
+        "additionalProperties": false
+      },
+      "Attribution": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "contribution": {
+            "type": "number"
+          },
+          "evidence_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^E0[1-5]$"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "HASHED_GROUP",
+              "NO_DENOMINATOR",
+              "LOCATOR_UNAVAILABLE",
+              null
+            ]
+          }
+        },
+        "required": [
+          "feature",
+          "contribution",
+          "evidence_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
       "Evidence": {
         "type": "object",
         "properties": {
@@ -2866,7 +2959,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Evidence"
-            }
+            },
+            "maxItems": 11
           },
           "versions": {
             "type": "object",
@@ -2931,11 +3025,33 @@
               "type": "string"
             }
           },
+          "rule_evidence": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^E(0[1-9]|1[01])$"
+            }
+          },
+          "snapshot_expired": {
+            "type": "boolean"
+          },
+          "xai": {
+            "$ref": "#/components/schemas/XaiSummary"
+          },
           "attribution": {
             "type": "array",
+            "maxItems": 5,
             "items": {
-              "type": "object"
+              "$ref": "#/components/schemas/Attribution"
             }
+          },
+          "xai_unavailable": {
+            "type": "string",
+            "enum": [
+              "ADDITIVITY_FAILED",
+              "XAI_TIMEOUT",
+              "XAI_UNAVAILABLE"
+            ]
           },
           "advice": {
             "type": "string"
@@ -2974,7 +3090,21 @@
           "max_turns",
           "p2_shadow"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "dependentRequired": {
+          "xai": [
+            "attribution"
+          ],
+          "attribution": [
+            "xai"
+          ]
+        },
+        "not": {
+          "required": [
+            "xai",
+            "xai_unavailable"
+          ]
+        }
       },
       "Batch": {
         "type": "object",

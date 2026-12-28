@@ -199,10 +199,29 @@ class TestUpgrade:
             assert db.execute("SELECT object_uri FROM app.snapshot").fetchone() == (None,)
 
 
-def test_restore_m3_recovers_frozen_assessment_and_replay_key(cluster, access_db, candidate):
+def with_proof(candidate):
+    # P1 = sigmoid(0). Preserve the decomposition and the separate rule on restore.
+    dto = candidate["result"]
+    dto["evidence"][0]["excerpt"] = "url_length = 18"
+    dto["evidence"][1].update(excerpt="has_raw_ip_host = 1", locator="url.hostname")
+    chart = dict(version="snapshot-xai-v1", method="B1_REFERENCE", output_space="LOGISTIC_MARGIN",
+                 class_index=1, snapshot_id=str(candidate["snapshot"].id), base_value=-.25,
+                 raw_output=0., remainder=0.)
+    top = [dict(feature="url_length", contribution=.25, evidence_id="E01", reason=None)]
+    parts = {
+        "linear_svc": dict(base_value=-.5, raw_output=-.25, remainder=0., top=[.25], weight=1.),
+        "extra_trees": dict(base_value=.25, raw_output=.25, remainder=0., top=[0.], weight=1.),
+    }
+    candidate["explanation"] = dict(xai=chart, attribution=top, components=parts, intercept=0., slope=None)
+    return dto | dict(xai=chart, attribution=top, rule_evidence={"IP_HOST": "E02"})
+
+
+@pytest.mark.parametrize("has_xai", [False, True])
+def test_restore_recovers_frozen_assessment_and_replay_key(cluster, access_db, candidate, has_xai):
     tools = os.getenv("PG_TEST_BIN") or os.getenv("PG_TEST_CONTAINER")
     if os.getenv("GITHUB_ACTIONS") and not tools:
         pytest.fail("CI must restore a logical dump using matching PostgreSQL tools")
+    expected = with_proof(candidate) if has_xai else candidate["result"]
     aid = commit(access_db, candidate)
     ticket = candidate["claim"]
     info = conninfo_to_dict(access_db.runtime_dsn)
@@ -218,7 +237,7 @@ def test_restore_m3_recovers_frozen_assessment_and_replay_key(cluster, access_db
         upgrade(restored, "head")
         with psycopg.connect(restored) as db:
             grant_runtime(db, info["user"])
-            assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0005",)
+            assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0006",)
             assert db.execute("SELECT to_regclass('app.model_change') IS NOT NULL").fetchone() == (True,)
             assert db.execute("""SELECT resource_id FROM app.idempotency
                               WHERE owner_id=%s AND key=%s AND status='COMPLETE'""",
@@ -231,6 +250,6 @@ def test_restore_m3_recovers_frozen_assessment_and_replay_key(cluster, access_db
         runtime = Database(make_conninfo(access_db.runtime_dsn, dbname=conninfo_to_dict(restored)["dbname"]))
         try:
             with runtime.engine.begin() as conn:
-                assert read_assessment(conn, ticket.principal, aid) == candidate["result"]
+                assert read_assessment(conn, ticket.principal, aid) == expected
         finally:
             runtime.close()

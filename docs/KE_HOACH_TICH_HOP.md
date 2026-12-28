@@ -6,7 +6,7 @@
 
 Đọc cùng [quy tắc nghiệp vụ 002](specs/002-hax-postgresql-handover/HANDOVER.md), [40 công việc gốc](specs/002-hax-postgresql-handover/tasks.md) và [thiết kế giám sát, truy vết và xử lý sự cố](GIAM_SAT_VA_TRUY_VET.md). Số T trong kế hoạch trỏ về bộ 002. **P1** dưới đây là xác suất ban đầu đã hiệu chuẩn. **Gate 2** là bước xác minh sau P1. **G2 của ML** là điều kiện nghiệm thu mô hình, độc lập với bước xác minh.
 
-> **Cập nhật M5.** Bảng kiểm kê dưới đây ghi nhận trạng thái khi lập kế hoạch. Xem [các route hiện có](../src/phisinglenai/api/README.md), [React và bằng chứng nghiệm thu M4](../frontend/src/features/assessment/README.md). [M5](../reports/m5-inference.md) đã đối chiếu B1/B3 thật trong môi trường phát lại. G2 vẫn mở, XAI và xác minh theo M6–M10.
+> **Cập nhật M6.** Bảng kiểm kê dưới đây ghi nhận trạng thái khi lập kế hoạch. Xem [các route hiện có](../src/phisinglenai/api/README.md), [React và bằng chứng nghiệm thu M4](../frontend/src/features/assessment/README.md). [M5](../reports/m5-inference.md) đã đối chiếu B1/B3 thật trong môi trường phát lại. [M6](../reports/m6-xai.md) kiểm tra cách tính và căn cứ trên cùng bản chụp, có biểu đồ trên React. G2 và T031 còn mở. Xác minh theo M7–M10.
 
 ## 1. Kiểm kê theo mã đang có
 

@@ -1,3 +1,4 @@
+import { validXai } from './xai.ts'
 import { createApiClient } from './api.ts'
 import type { components } from './api.generated'
 
@@ -62,7 +63,7 @@ export function validAssessment(value: unknown): value is Assessment {
       || !probability(l.threshold) || !l.evidence_ids.length) return false
     labels.add(l.id)
   }
-  return true
+  return validXai(a, validId)
 }
 
 function validItem(value: unknown, index: number): value is Results[number] {
