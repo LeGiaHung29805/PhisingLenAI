@@ -666,7 +666,13 @@ Rà cục bộ, không có job huấn luyện 092. 370 kiểm thử đạt. Đã
 
 ### SC-093 · Kiểm soát thời gian, số lượng và ngưỡng
 
-- [ ] F9301 Đọc đủ hai bộ nhật ký, kiểm lại 082 và 087–092, khóa kế hoạch trước chạy.
-- [ ] F9302 Kiểm ghép nhóm, tách vai trò và tái tạo đối chứng 091 trên Kaggle.
-- [ ] F9303 Đối chiếu đủ 10 cấu hình, kết quả cặp từng seed, độ bất định và ngưỡng.
-- [ ] F9304 Rà metadata LNU-Phish và T019, ghi bằng chứng, giới hạn và bàn giao.
+- [x] F9301 Đọc đủ hai bộ nhật ký, kiểm lại 082 và 087–092, khóa kế hoạch trước chạy.
+- [x] F9302 Kiểm ghép nhóm, tách vai trò và tái tạo đối chứng 091 trên Kaggle.
+- [x] F9303 Đối chiếu đủ 10 cấu hình, kết quả cặp từng seed, độ bất định và ngưỡng.
+- [x] F9304 Rà metadata LNU-Phish và T019, ghi bằng chứng, giới hạn và bàn giao.
+
+### Bằng chứng 093 · Đối chứng theo thời gian
+
+[Job Kaggle 155725872 v2 COMPLETE](https://www.kaggle.com/code/thomastedison/phisinglenai-temporal-controls-093/versions/2) · [Báo cáo](../../../../reports/kaggle-093.md) · [Bảng so cặp](../../../../reports/kaggle-093/contrasts.csv) · [Bàn giao](../../../next_turn/2026-12-28-093-temporal-controls.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-28-093-temporal-controls.md).
+
+Đã đọc 93 cặp nhật ký gồm 075B và khóa kế hoạch `8a12605`. v1 dừng do thứ tự ID nhóm. v2 `f1ad00f` khớp 091 trên 5 seed, 100 lần fit, 150 hiệu chuẩn, 250 ngưỡng và 379 kiểm thử đạt. OOO 61,52% / 1,18%. MOO 64,47% / 1,06% trên cùng số hàng và cơ cấu nhãn. PLUS 67,58% / 1,15% sau khi thêm các nhóm muộn ngoài fold. MOO và PLUS chỉ dùng cho nghiên cứu. [Rà 7 nguồn](../../../../reports/kaggle-093/metadata.json), chưa có nguồn mới đủ điều kiện. Giữ F9104, F9204, T019 và G2 mở. Giữ 016, 020, 022, ROOT 083, validation, xác nhận và test đóng. Không dùng CompPhish.

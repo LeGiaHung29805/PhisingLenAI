@@ -1,5 +1,7 @@
 # Tiếp tục huấn luyện
 
+**Sau 093** · [Lượt 093](2026-12-28-093-temporal-controls.md) · [Báo cáo](../../reports/kaggle-093.md)
+
 **Sau 092** · [Lượt 092](2026-12-27-092-readiness.md) · [Báo cáo](../../reports/kaggle-092.md)
 
 **Sau 091** · [Lượt 091](2026-12-27-091-feature-stability.md) · [Báo cáo](../../reports/kaggle-091.md)

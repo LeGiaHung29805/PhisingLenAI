@@ -1,0 +1,94 @@
+{
+  "review_date": "2026-12-28",
+  "access": "Public metadata and filenames only. No website or dataset rows.",
+  "kaggle_search": [
+    "Vietnamese phishing",
+    "PhishVN",
+    "Vietnam fraud website"
+  ],
+  "T019": false,
+  "sources": [
+    {
+      "url": "https://lnu-phish.github.io/",
+      "metadata_sha256": "220a764cac53e364cdd8075f2b82dcf5522c5ca1ee70b52a1ef080bbfcb9bfe3",
+      "admitted": false,
+      "published_no_screenshots": "cade413ff41a1d7b5ca528336e3b9e8a579540219cccd5963d001f67ce6b18a1",
+      "archive_verified": false,
+      "stated_total": 23364,
+      "phishing": 7861,
+      "benign": 15773,
+      "parts_total": 23634,
+      "discrepancy": 270,
+      "alexa_as_of": "2019-03",
+      "phishing_collection": [
+        "2019-03",
+        "2019-04"
+      ],
+      "reason": "Earlier campaigns, conflicting published counts, raw and derived data permissions for Kaggle unresolved"
+    },
+    {
+      "url": "https://data.mendeley.com/datasets/b97hxbxtpd/5",
+      "metadata_sha256": "e5216c3bdfde469d50639290f39338c4181ba33a6733e4ed5ad493ad461b6c03",
+      "admitted": false,
+      "verified_phishing": 2587,
+      "verified_benign": 16410,
+      "excluded_bronze": 34119,
+      "reason": "Same data files as v4, scheme is a collection artifact, HTML gated"
+    },
+    {
+      "url": "https://zenodo.org/records/24149594",
+      "metadata_sha256": "7989be590aa175fb8c6002976bdfdf193c87fffb71dcea692afff27c15e2456b",
+      "admitted": false,
+      "metadata": "https://zenodo.org/api/records/24149594",
+      "phishing": 207,
+      "benign": 1712,
+      "reason": "Restricted. No raw HTML. Independent URL protocol and group isolation unverified"
+    },
+    {
+      "url": "https://github.com/DevVoid-echoi/PhishFinder",
+      "metadata_sha256": "d80a8b8609af512efb090985c7ac3886b5bb9a7c35870444b4c940e63624fe6d",
+      "admitted": false,
+      "metadata": "https://raw.githubusercontent.com/DevVoid-echoi/PhishFinder/main/README.md",
+      "reason": "Public repository excludes raw pages and evaluation lists"
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/nhthongakari/phishing",
+      "dataset_id": 11708578,
+      "admitted": false,
+      "metadata_sha256": "53b6145b89758785ef802006545ff34c53745c2b5b4fd6e5220f4637508d36ef",
+      "names_first_page_sha256": "f0f2e3eb9a425264d9007313526918d438f1c4b31b7035c69e664844b9b7a644",
+      "examples": [
+        "PhishVN A Time-Stamped Vietnamese URL Phishing Dat/PhishVN_v3.0.0_results_bundle/p1a_results_bundle/MANIFEST.txt",
+        "PhishVN A Time-Stamped Vietnamese URL Phishing Dat/PhishVN_v3.0.0_results_bundle/p1a_results_bundle/README.md",
+        "PhishVN A Time-Stamped Vietnamese URL Phishing Dat/PhishVN_v3.0.0_results_bundle/p1a_results_bundle/environment.json"
+      ],
+      "reason": "PhishVN results bundle listed, no evidence of independent groups or original protocol"
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/ngovanhh/vi-fraud-bench-vi",
+      "dataset_id": 13248200,
+      "admitted": false,
+      "metadata_sha256": "c8dd6b5bc0ceb5d208c40c866d0d34f1f0965b4ef06247380953ca9dab7770df",
+      "names_first_page_sha256": "7f1770a21e91eeba908889712b49c172b17a494c3c6c165f202070e5b0d8e754",
+      "examples": [
+        "README.md",
+        "ext_anti.jsonl",
+        "ext_phishvn.jsonl"
+      ],
+      "reason": "Fraud text, SMS and call transcripts, not a paired website and HTML dataset"
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/pak3k8/scamshield-vn-vietnamese-scam-and-phishing-detection",
+      "dataset_id": 10968081,
+      "admitted": false,
+      "metadata_sha256": "b03da1007349c37ac8455f106261bbcbdab9e882215bf16cfe34185ee052cbf8",
+      "names_first_page_sha256": "d2e94c3449aadba5b54c52c3da7e166f9d77ca39d9324ea1342407d44426184d",
+      "examples": [
+        "LICENSE_NOTES.md",
+        "README.md",
+        "data_manifest.json"
+      ],
+      "reason": "File list provides no proof of both website classes, original URL scheme and disjoint groups"
+    }
+  ]
+}

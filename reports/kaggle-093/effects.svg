@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="468" viewBox="0 0 1050 468"
+ role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif" fill="#182f46">
+<title id="title">Lượt 093 · Thay đổi Recall của B3 trên 3.704 trang thu muộn</title>
+<desc id="desc">Đo theo điểm phần trăm. Thanh ngang là khoảng bootstrap 95% theo nhóm. Thay nhóm cùng cỡ tăng 2,95 điểm. Thêm nhóm muộn tăng 6,05 điểm. Chỉ đổi tune làm tăng số fold vi phạm.</desc>
+<rect width="1050" height="468" rx="12" fill="#f8fafc"/>
+<text x="28" y="38" font-size="24" font-weight="700" text-anchor="start" fill="#182f46">Lượt 093    /    B3 trên 3.704 trang thu muộn</text>
+<text x="28" y="65" font-size="15" font-weight="400" text-anchor="start" fill="#465a6f">Chênh lệch so với đối chứng, tính theo điểm phần trăm. Thanh ngang biểu diễn khoảng bootstrap 95% theo nhóm.</text>
+<text x="28" y="103" font-size="15" font-weight="600" text-anchor="start" fill="#182f46">Phép so sánh</text>
+<text x="545" y="103" font-size="15" font-weight="600" text-anchor="middle" fill="#182f46">Δ Recall</text>
+<text x="818" y="103" font-size="15" font-weight="600" text-anchor="middle" fill="#182f46">Δ FPR</text>
+<text x="951" y="103" font-size="15" font-weight="600" text-anchor="middle" fill="#182f46">Fold FPR ≥ 2%</text>
+<path d="M336.0 126V398" stroke="#dce5ed"/>
+<text x="336.0" y="121" font-size="12" font-weight="400" text-anchor="middle" fill="#465a6f">-2</text>
+<path d="M405.0 126V398" stroke="#687f95"/>
+<text x="405.0" y="121" font-size="12" font-weight="400" text-anchor="middle" fill="#465a6f">0</text>
+<path d="M474.0 126V398" stroke="#dce5ed"/>
+<text x="474.0" y="121" font-size="12" font-weight="400" text-anchor="middle" fill="#465a6f">2</text>
+<path d="M543.0 126V398" stroke="#dce5ed"/>
+<text x="543.0" y="121" font-size="12" font-weight="400" text-anchor="middle" fill="#465a6f">4</text>
+<path d="M612.0 126V398" stroke="#dce5ed"/>
+<text x="612.0" y="121" font-size="12" font-weight="400" text-anchor="middle" fill="#465a6f">6</text>
+<path d="M681.0 126V398" stroke="#dce5ed"/>
+<text x="681.0" y="121" font-size="12" font-weight="400" text-anchor="middle" fill="#465a6f">8</text>
+<path d="M750.0 126V398" stroke="#dce5ed"/>
+<text x="750.0" y="121" font-size="12" font-weight="400" text-anchor="middle" fill="#465a6f">10</text>
+<text x="28" y="150" font-size="16" font-weight="600" text-anchor="start" fill="#182f46">Thay nhóm học cùng cỡ</text>
+<text x="28" y="169" font-size="13" font-weight="400" text-anchor="start" fill="#465a6f">MOO − OOO</text>
+<path d="M409.89 151H629.56" stroke="#006b66" stroke-width="4" stroke-linecap="round"/>
+<circle cx="506.6" cy="151" r="6" fill="#006b66" stroke="white"/>
+<text x="506.6" y="141" font-size="14" font-weight="700" text-anchor="middle" fill="#006b66">+2,95</text>
+<text x="818" y="156" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">-0,12</text>
+<text x="951" y="156" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">0</text>
+<text x="28" y="204" font-size="16" font-weight="600" text-anchor="start" fill="#182f46">Thêm nhóm cũ</text>
+<text x="28" y="223" font-size="13" font-weight="400" text-anchor="start" fill="#465a6f">OOO − SMALL</text>
+<path d="M458.62 205H650.81" stroke="#006b66" stroke-width="4" stroke-linecap="round"/>
+<circle cx="552.1" cy="205" r="6" fill="#006b66" stroke="white"/>
+<text x="552.1" y="195" font-size="14" font-weight="700" text-anchor="middle" fill="#006b66">+4,26</text>
+<text x="818" y="210" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">-0,05</text>
+<text x="951" y="210" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">0</text>
+<text x="28" y="258" font-size="16" font-weight="600" text-anchor="start" fill="#182f46">Thêm nhóm muộn</text>
+<text x="28" y="277" font-size="13" font-weight="400" text-anchor="start" fill="#465a6f">PLUS − OOO</text>
+<path d="M512.33 259H702.94" stroke="#006b66" stroke-width="4" stroke-linecap="round"/>
+<circle cx="613.77" cy="259" r="6" fill="#006b66" stroke="white"/>
+<text x="613.77" y="249" font-size="14" font-weight="700" text-anchor="middle" fill="#006b66">+6,05</text>
+<text x="818" y="264" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">-0,03</text>
+<text x="951" y="264" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">-1</text>
+<text x="28" y="312" font-size="16" font-weight="600" text-anchor="start" fill="#182f46">Chỉ đổi hiệu chuẩn</text>
+<text x="28" y="331" font-size="13" font-weight="400" text-anchor="start" fill="#465a6f">OMO − OOO</text>
+<path d="M405.0 313H405.0" stroke="#864609" stroke-width="4" stroke-linecap="round"/>
+<circle cx="405.0" cy="313" r="6" fill="#864609" stroke="white"/>
+<text x="405.0" y="303" font-size="14" font-weight="700" text-anchor="middle" fill="#864609">0,00</text>
+<text x="818" y="318" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">0,00</text>
+<text x="951" y="318" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">0</text>
+<text x="28" y="366" font-size="16" font-weight="600" text-anchor="start" fill="#182f46">Chỉ đổi tập chọn ngưỡng</text>
+<text x="28" y="385" font-size="13" font-weight="400" text-anchor="start" fill="#465a6f">OOM − OOO</text>
+<path d="M390.47 367H512.57" stroke="#864609" stroke-width="4" stroke-linecap="round"/>
+<circle cx="448.98" cy="367" r="6" fill="#864609" stroke="white"/>
+<text x="448.98" y="357" font-size="14" font-weight="700" text-anchor="middle" fill="#864609">+1,27</text>
+<text x="818" y="372" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">+0,21</text>
+<text x="951" y="372" font-size="16" font-weight="400" text-anchor="middle" fill="#182f46">+2</text>
+<text x="28" y="427" font-size="15" font-weight="400" text-anchor="start" fill="#465a6f">Xanh đậm = đạt tiêu chí nghiên cứu. Nâu = chưa đạt. Cột cuối là thay đổi số fold vi phạm trong 25 fold.</text>
+<text x="28" y="451" font-size="15" font-weight="400" text-anchor="start" fill="#465a6f">Chỉ OOO và SMALL dùng toàn bộ dữ liệu trước mốc 01/06/2025 để học, hiệu chuẩn và chọn ngưỡng.</text>
+</svg>

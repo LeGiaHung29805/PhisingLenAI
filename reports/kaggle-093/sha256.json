@@ -1,0 +1,30 @@
+{
+  "kernel": 155725872,
+  "version": 2,
+  "private": true,
+  "slug": "thomastedison/phisinglenai-temporal-controls-093",
+  "commit": "f1ad00fd63c63ca9c4f6a1af358005b44fbd51f2",
+  "script_lf": "bf34be577a3d4dc8116a5a5ed89ee94a772ee2dad49297d972d1c6bde37a314c",
+  "pull_windows": "10b3b42f5dc4bf9acbb15c44c2966de223a3f76a8357a7de1d5b04b1d6d701ef",
+  "files": {
+    "bootstrap.csv": "9dc9e648b2ea2d2fb07cab03b866189c3bc9611ab1408fcda5f4c279134bd1c6",
+    "calibration.csv": "773085dfbf29bacbe18b38c6827ce9830c86d2e5edefab8bdedd16a0a3a7ac9a",
+    "changes.csv": "1f4bdf446010a4384d0d2d885dc4d43ea6c12d2e2899b01091c61bd9ee788120",
+    "config093.json": "b588ca57d0cecba937c62ba48e831ef5d68ceac27859428b43ae83ce20b19c3e",
+    "contrasts.csv": "a6d543b72456160e4c713cbfc8ae4359c182fc7fa8888dbbd9e81f9fff2daac3",
+    "cuts.json": "5b4749fdaf0349900c0ffff19b8e5050ba69168c3d25571dc30930c02164c654",
+    "effects.svg": "04291a2d1b869ddca07b88b60fa32ad48f77820f886980e99684cca99c05cd09",
+    "folds.csv": "b8a858127fcfe7a072f483f9165e55e2e5ad4fb32f628d731fa2caf6326acf87",
+    "history.csv": "23ce5d64b932b021b77f17ce5a5941f03f0366ce975ac180a52835ec423e79db",
+    "kaggle-log.json": "e8265ea6b767f6b7047270cb2285e515a205af34b50a4407b1e3e8ffa8f27a7e",
+    "loss.csv": "c1aad6af560a3d914d9467302f83f2eb186378db7a6a8092e175239d74ba4360",
+    "metadata.json": "6bb3387a16d41cd9d56a6e97211a608c352eea001c46d8d5d773b64f92103f05",
+    "metrics.csv": "39ab997bf7a399f7cf3f8d2f1c70e2a4639ff4f6891003fd5240b4308b14d10e",
+    "pins.jsonl": "9f6e1570f511195da7ce83bdab7b1fb9023ad1ee5dd964085a5a72a743a2ba51",
+    "roles.csv": "03446110d0e24848d2eec951af3803a28c2adde743f38667c3c2f10bda9e20dc",
+    "slices.csv": "7ac6adef2023e423fab45e7bfb688e72d3bba392811febe3a0c32fad1409c59d",
+    "summary.csv": "962f49fded85f9f87f05fc8f28bdb92de0c3a77196fa06113b4ce8c9707f8470",
+    "support.csv": "b465f67a823c271f094ffa3ac020786a708645cc89b4c751bcb4f842c9823336",
+    "v1-error.json": "b9791fb3bff7db2adddf25f5c585810fc69a42b35242039c4ca2488a62420ee1"
+  }
+}

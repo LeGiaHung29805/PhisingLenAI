@@ -1,0 +1,69 @@
+{
+  "run": "093",
+  "spec": "8a126059753e0a448ea75b6c2a956c0fe5246aa9",
+  "commit": "f1ad00fd63c63ca9c4f6a1af358005b44fbd51f2",
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "split_hash": "080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44",
+  "device": "CPU",
+  "epochs": null,
+  "cat_params": {
+    "iterations": 180,
+    "depth": 6,
+    "learning_rate": 0.08,
+    "random_seed": 42,
+    "thread_count": 2,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "platt": {
+    "C": 10000,
+    "max_iter": 2000,
+    "random_state": 42
+  },
+  "versions": [
+    "1.6.1",
+    "1.2.10",
+    "2.1.3"
+  ],
+  "seeds": [
+    47,
+    147,
+    247,
+    347,
+    447
+  ],
+  "outer": 5,
+  "inner": 8,
+  "features": 62,
+  "budget_per_mille": 15,
+  "group_fraction": 0.25,
+  "arms": [
+    "OOO",
+    "MOO",
+    "OMO",
+    "OOM",
+    "MMO",
+    "MOM",
+    "OMM",
+    "MMM",
+    "SMALL",
+    "PLUS"
+  ],
+  "cutoff": "2025-06-01",
+  "input_sha": {
+    "phresh005.parquet": "b2df0064f9d42a60ad432edaa629db6dd70e9a552631d25b57414cfa946e8988",
+    "intl-keys.npz": "d79c4d50c0ebb4a9a3463cf3753cf690822556118f8e52ae4c9366e97fee660b",
+    "axes066.npy": "1b9c8fb18f99e31452fe6086e3158585e2113996b404967e06a2666fbe2f941f",
+    "groups070.npy": "1ac1a83fad1993afe11fa61b54552cd041eb1b13a6ab1e29c09d121c003dc935",
+    "templates065.npy": "714b0308838ebbec0cb84774db015476be5b136a56ebf75890a98cd4efdaef17"
+  },
+  "bootstrap": 2000,
+  "bootstrap_seed": 8747,
+  "seconds": 119.41209306499997,
+  "pins": 250,
+  "fits": 100,
+  "calibration_fits": 150,
+  "held": 3704,
+  "groups": 2915,
+  "positive": 1365
+}
