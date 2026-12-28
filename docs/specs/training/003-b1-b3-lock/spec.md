@@ -425,3 +425,9 @@ Vì sao thay nhóm học trong [093](../../../../reports/kaggle-093.md) tăng Re
 Báo B3 và W50 song song trên cùng trang và cùng fold. Tái tạo riêng B1 ROOT 083 theo công thức đã khóa, dùng chung giữa các phương án. Chuỗi thời gian của pool URL ngoài pilot chưa được chứng minh. Chỉ B3 dùng toàn bộ nhóm cũ là đối chứng thuần thời gian. Luôn đặt mốc W50 86,27% / 1,40% toàn pilot ở bảng riêng. Đánh giá nghiên cứu, chưa dùng để chọn mô hình triển khai hay duyệt G2.
 
 Giữ 016, chuẩn 020, baseline 022, ROOT 083 và các ngưỡng lịch sử. Không dùng ID lỗi, CompPhish, validation, xác nhận hay test. Không fit tại máy cá nhân.
+
+### SC-095 · Vì sao B3 tăng Recall nhưng W50 tăng ít?
+
+Tái tạo hai cách học B3 của [094](../../../../reports/kaggle-094.md) trên Kaggle. OOO dùng các nhóm cũ. FREE thay một phần nhóm học bằng nhóm muộn cùng cỡ và nhãn. Trên cùng trang, xác định B1 đã nhận ra bao nhiêu ca B3 cứu thêm, bao nhiêu ca cả hai từng bỏ sót và quyết định W50 thực sự đổi ra sao. Đối chiếu tất cả ca mất, ca báo nhầm và ca không đổi quyết định B3. Tách biến động điểm khỏi biến động ngưỡng bằng biên điểm. Phân tích sau khóa, không chọn trọng số hay ngưỡng mới từ held.
+
+Giữ nguyên B3 016, chuẩn 020, baseline 022, ROOT 083, W50 trung bình 50/50. Chỉ dùng PhreshPhish train, không dùng ID lỗi, CompPhish, validation, xác nhận hay test. Tách mốc W50 toàn pilot 86,27% / 1,40% khỏi kết quả 3.704 trang muộn. Chưa xác minh đủ ngày thu của pool B1, nên không coi W50 là phép dự báo thuần thời gian.
