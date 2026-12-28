@@ -3,7 +3,7 @@ from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
-from time import monotonic
+from time import monotonic, perf_counter
 from uuid import UUID, uuid4
 
 import psycopg
@@ -49,7 +49,7 @@ class AssessmentService:
         self.predictor = predictor
         if predictor is None and settings.model_root:
             self.predictor = Registry(settings.model_root, settings.env)
-        self.evidence = evidence
+        self.evidence = self.predictor if isinstance(self.predictor, Registry) else evidence
         self.store = store
         if self.store is None and settings.snapshot_root:
             self.store = PrivateStore(Path(settings.snapshot_root))
@@ -167,15 +167,18 @@ class AssessmentService:
             raise Failure(503) from None
         trace.stage("snapshot_checked")
         item, prediction, reason = self._score(trace, snapshot_id, target.canonical, parsed, deadline)
+        started = perf_counter()
         try:
-            evidence, labels, reasons = verify(
+            evidence, labels, reasons, explanation = verify(
                 self.evidence, item, prediction, parsed.html,
                 deadline - remaining(deadline) * 0.5 / 1000,
             )
         except Exception:
             trace.stage("evidence_checked", 503)
             raise Failure(503) from None
-        trace.stage("evidence_checked")
+        failure = (explanation or {}).get("xai_unavailable")
+        trace.evidence(round((perf_counter() - started) * 1000),
+                       failure or ("OK" if evidence else "NO_VERIFIED_EVIDENCE"))
         level, route, turns = gate(prediction.score)
         trace.stage("route_decided")
         deployment = item.deployment
@@ -183,7 +186,8 @@ class AssessmentService:
             "url": True, "dom": parsed.dom, "text": parsed.text, "reason": reason,
             "source": "SNAPSHOT_REF" if reference else "HTML" if html is not None else "URL",
         }
-        degraded = reason not in ("URL_ONLY", "HTML_OK") or not evidence
+        degraded = (reason not in ("URL_ONLY", "HTML_OK") or not evidence
+                    or bool(failure))
         result = {
             "assessment_id": str(assessment_id), "trace_id": str(trace.trace_id),
             "status": "DEGRADED" if degraded else "OK", "mode": deployment.mode,
@@ -221,7 +225,7 @@ class AssessmentService:
             if expires <= datetime.now(UTC):
                 raise Failure(503)
             saved = save_assessment(conn, claim=ticket, deployment=deployment, snapshot=snapshot,
-                                    result=result, trace=trace, reasons=reasons)
+                                    result=result, trace=trace, reasons=reasons, explanation=explanation)
             remaining(deadline)
             return saved
 

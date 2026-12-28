@@ -5,9 +5,13 @@ import re
 from typing import Protocol
 from uuid import UUID
 
+from phisinglenai.assessment.policy import RULE_FEATURES, rule_hits
+from phisinglenai.evidence import audit
 from phisinglenai.evidence.locators import locator
+from phisinglenai.evidence.snapshot import RATIOS, URL_FIELDS, Snapshot
+from phisinglenai.inference.bundle import Identity
 from phisinglenai.inference.registry import (
-    InferenceInput, LabelScore, Prediction, bounded_call, probability,
+    InferenceInput, LabelScore, Prediction, Registry, bounded_call, probability,
 )
 
 LABELS = tuple(f"T{i:02}" for i in range(1, 8))
@@ -30,8 +34,16 @@ class EvidenceMismatch(ValueError):
     pass
 
 
-def verify(provider: EvidenceProvider | None, item: InferenceInput, result: Prediction,
-           html: str | None, deadline: float) -> tuple[list[dict], list[dict], list[str]]:
+def verify(provider: EvidenceProvider | Registry | None, item: InferenceInput, result: Prediction,
+           html: str | None, deadline: float):
+    if result.snapshot_id != item.snapshot_id or result.bundle != item.deployment.bundle:
+        raise EvidenceMismatch()
+    if isinstance(provider, Registry):
+        try:
+            return bounded_call(deadline, lambda: _explain(provider, item, result, html, deadline))
+        except TimeoutError:
+            return _missing(result, "XAI_TIMEOUT")
+
     def run():
         observations = provider.observe(item, result) if provider is not None else ()
         if not isinstance(observations, tuple) or len(observations) > 5:
@@ -63,7 +75,7 @@ def verify(provider: EvidenceProvider | None, item: InferenceInput, result: Pred
         if not verified:
             reasons.add("NO_VERIFIED_EVIDENCE")
         labels = _labels(result.labels, verified, reasons)
-        return list(verified.values()), labels, sorted(reasons)
+        return list(verified.values()), labels, sorted(reasons), None
 
     return bounded_call(deadline, run)
 
@@ -92,3 +104,89 @@ def _labels(scores: tuple[LabelScore, ...], verified: dict, reasons: set[str]) -
                            "state": "SUSPECTED" if score.score >= score.threshold else "BELOW_THRESHOLD",
                            "evidence_ids": [verified[k]["id"] for k in score.features]})
     return labels
+
+
+def _missing(result, code):
+    reasons = {code, "NO_VERIFIED_EVIDENCE"}
+    labels = _labels(result.labels, {}, reasons)
+    return [], labels, sorted(reasons), {"xai_unavailable": code}
+
+
+def _explain(registry, item, result, html, deadline):
+    # Same manifest as scoring, never the latest deployment in another request.
+    from .explain import decompose
+
+    loaded = registry.resolve(Identity.pinned(item.deployment))
+    full = item.deployment.mode == "B3"
+    try:
+        values = decompose(loaded, item, deadline)
+        top = values.ranked()
+    except TimeoutError:
+        raise
+    except Exception:
+        # SHAP library failures must not manufacture terms or change a valid score.
+        return _missing(result, "XAI_UNAVAILABLE")
+    if not isclose(result.score, values.score, rel_tol=0, abs_tol=1e-8):
+        raise EvidenceMismatch()
+
+    snapshot = Snapshot(item.url, html if full else None)
+    verified, terms, reasons = {}, [], set()
+
+    def ground(feature):
+        if feature in verified:
+            return verified[feature]["id"], None
+        if feature == audit.LEXICAL and not full:
+            return None, "HASHED_GROUP"
+        if feature not in item.features:
+            raise EvidenceMismatch()
+        observed = snapshot.locate(feature)
+        if observed is None:
+            if feature not in RATIOS:
+                return None, "LOCATOR_UNAVAILABLE"
+            if item.features[feature] != 0:
+                raise EvidenceMismatch()
+            return None, "NO_DENOMINATOR"
+        if not isclose(observed.value, item.features[feature], rel_tol=1e-9, abs_tol=1e-12):
+            raise EvidenceMismatch()
+        ref = f"E{len(verified) + 1:02}"
+        verified[feature] = {
+            "id": ref, "snapshot_id": str(item.snapshot_id),
+            "source": "URL" if feature in URL_FIELDS else "HTML",
+            "locator": observed.locator, "excerpt": observed.excerpt(feature),
+        }
+        return ref, None
+
+    for i in top:
+        feature = values.names[i]
+        ref, reason = ground(feature)
+        if reason:
+            reasons.add(reason)
+        terms.append(dict(feature=feature, contribution=float(values.terms[i]),
+                          evidence_id=ref, reason=reason))
+
+    # B0 observations reuse matching E-IDs but never take a place in the model ranking.
+    hits = rule_hits(item.features)
+    for feature, code in RULE_FEATURES.items():
+        if code in hits and not ground(feature)[0]:
+            raise EvidenceMismatch()
+
+    evidence = list(verified.values())
+    if not evidence:
+        reasons.add("NO_VERIFIED_EVIDENCE")
+    summary, components = values.audit(top)
+    cal = loaded.manifest.calibration
+    record = dict(
+        xai=dict(**summary, version=audit.VERSION, snapshot_id=str(item.snapshot_id), class_index=1,
+                 method="B3_TREE_SHAP" if full else "B1_REFERENCE",
+                 output_space="CATBOOST_RAW" if full else "LOGISTIC_MARGIN"),
+        attribution=terms, components=components, intercept=cal.intercept,
+        slope=cal.slope if full else None,
+    )
+    try:
+        audit.validate(record, mode=item.deployment.mode, snapshot_id=item.snapshot_id,
+                       score=result.score, evidence=evidence, hits=hits)
+    except audit.AdditivityError:
+        reasons.add("ADDITIVITY_FAILED")
+        record = {"xai_unavailable": "ADDITIVITY_FAILED"}
+    labels = _labels(result.labels, verified, reasons)
+    return evidence, labels, sorted(reasons), record

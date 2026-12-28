@@ -31,7 +31,8 @@ _REDACTED_FIELDS = {
     "idempotency_checked": {"operation", "claim"},
     "request_finished": {"operation", "http_status"},
 }
-_VALID_REASONS = {"OK", "ACCESS_DENIED", "INTERNAL_ERROR", *_REASONS.values(),
+_EVIDENCE_REASONS = {"OK", "NO_VERIFIED_EVIDENCE", "ADDITIVITY_FAILED", "XAI_TIMEOUT", "XAI_UNAVAILABLE"}
+_VALID_REASONS = {*_EVIDENCE_REASONS, "ACCESS_DENIED", "INTERNAL_ERROR", *_REASONS.values(),
                   *_ALTERNATIVES.values(), *_CLAIMS}
 _INSERT = text("""
     INSERT INTO app.trace_event (
@@ -215,6 +216,15 @@ class RequestTrace:
         with self._lock:
             status = "ERROR" if status_code >= 500 else "DENIED" if status_code >= 400 else "OK"
             self._event(name, status, _reason(status_code, None), {})
+
+    def evidence(self, duration_ms: int, reason: str) -> None:
+        """Log only a bounded vocabulary and elapsed time, never the observation or score."""
+        if (type(duration_ms) is not int or duration_ms < 0
+                or type(reason) is not str or reason not in _EVIDENCE_REASONS):
+            raise ValueError("Invalid evidence trace")
+        status = "OK" if reason in ("OK", "NO_VERIFIED_EVIDENCE") else "ERROR"
+        with self._lock:
+            self._event("evidence_checked", status, reason, {}, duration_ms)
 
     def committed(self, conn: Connection, assessment_id: UUID) -> None:
         """Write only in the assessment transaction. A rollback leaves a seq gap, never a log."""

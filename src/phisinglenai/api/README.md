@@ -1,10 +1,10 @@
-# HTTP API · M5
+# HTTP API · M6
 
 [Hợp đồng M0](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [PostgreSQL M1](../persistence/README.md) · [Giám sát M2](../observability/README.md) · [Cấu hình](../../../docs/CONFIGURATION.md)
 
 ## Khởi động và kiểm tra
 
-Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0005](../../../migrations/versions/0005_model_deployment.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
+Từ gốc repo, tạo môi trường bằng `python scripts/setup_env.py` và `uv sync --locked --group ml`. Trước khi cấp kết nối, dùng quyền migration chạy `uv run --locked alembic upgrade head` đến [0006](../../../migrations/versions/0006_snapshot_xai.py), rồi chạy lại [grant_runtime](../../../scripts/grant_runtime.py) cho role ứng dụng. Cấp `MIGRATION_DATABASE_URL` riêng cho hai lệnh này. Kiểm tra và lưu bản sao trước khi nâng cấp. Với DB 0002 đã có dữ liệu, các cột trace và audit mới cho phép giá trị trống trên dòng cũ. Khi phải quay lui, dừng ghi và khôi phục bản sao đã kiểm tra sang DB mới theo hướng dẫn M1.
 
 ```powershell
 uv run --locked --group ml --env-file .env uvicorn phisinglenai.api.main:app --no-access-log
@@ -19,7 +19,7 @@ uv run --locked --group ml --env-file .env uvicorn phisinglenai.api.main:app --n
 
 ## Ba thao tác yêu cầu quyền USER
 
-Dùng tiền tố `/api/v1/phishing` và Bearer token. Xem [route](routes/assessments.py) và [luồng xử lý M3](../orchestrator/README.md).
+Dùng tiền tố `/api/v1/phishing` và Bearer token. Xem [route](routes/assessments.py), [luồng xử lý M3](../orchestrator/README.md) và [các trường XAI từ M6](../evidence/README.md).
 
 | Thao tác | Kết quả |
 |---|---|

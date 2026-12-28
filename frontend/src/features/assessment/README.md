@@ -1,10 +1,10 @@
-# React và API Assessment · M4
+# React và API Assessment · M4–M6
 
 [T014](../../../../docs/specs/002-hax-postgresql-handover/tasks.md) · [Mục 5 của kế hoạch](../../../../docs/KE_HOACH_TICH_HOP.md) · [Cấu hình OIDC](../../../../docs/CONFIGURATION.md) · [API đang mở](../../../../src/phisinglenai/api/README.md)
 
 ## Dùng ứng dụng
 
-1. Chạy API với PostgreSQL đã nâng đến 0004, quyền runtime, JWKS và nhà cung cấp OIDC. Đặt biến công khai trong `frontend/.env`. Từ gốc dự án chạy `npm --prefix frontend ci` rồi `npm --prefix frontend run dev`. Trang `/` là React. Cấu hình phục vụ mặc định báo chưa sẵn sàng phân tích khi chưa có bộ nạp mô hình M5. Vẫn có thể đọc kết quả có sẵn theo quyền.
+1. Chạy API với PostgreSQL đã nâng đến 0006, quyền runtime, JWKS và nhà cung cấp OIDC. Đặt biến công khai trong `frontend/.env`. Từ gốc dự án chạy `npm --prefix frontend ci` rồi `npm --prefix frontend run dev`. Trang `/` là React. Cấu hình phục vụ mặc định báo chưa sẵn sàng phân tích khi chưa cấu hình gói M5 hợp lệ. Vẫn có thể đọc kết quả có sẵn theo quyền.
 2. Đăng nhập rồi chọn **Một URL** hoặc **Danh sách**. Từng URL phải bắt đầu bằng `http://` hoặc `https://`. Bỏ mật khẩu, mã xác thực và thông tin cá nhân trước khi gửi. Giao diện che truy vấn và phần sau dấu # khi rời ô nhập. Không mở trang đích. Có thể bổ sung HTML hoặc mã bản chụp của chính mình cho một URL. Nếu HTML vượt 2 MiB, mô hình chỉ dùng URL. Toàn bộ JSON giới hạn 4 MiB. Mỗi mục trong danh sách 1–100 URL tính một lượt.
 3. Xem mức rủi ro, phạm vi tính điểm và hành động gợi ý. Nhãn thiếu mô hình hoặc căn cứ được ghi **Chưa đủ căn cứ**. Mở từng E-ID để đối chiếu trích đoạn, nguồn, vị trí và mã bản chụp. Tất cả nội dung được hiển thị dưới dạng chữ. Hướng dẫn tĩnh không gọi Agent hoặc LLM.
 4. Lưu **Mã lượt kiểm tra** để tra trong mục **Xem lại** hoặc tải lại `/#/assessments/{id}`. Khi tải lại, ứng dụng xin lại quyền qua phiên SSO và đọc bằng GET. Nếu phiên SSO không còn, cần đăng nhập. Tài khoản khác nhận 404. Mã truy vết gốc thuộc lúc tạo kết quả. Mã của yêu cầu hiện tại thay đổi sau mỗi lần đọc.
@@ -46,4 +46,12 @@ uv run --locked --group ml pytest -q --show-capture=no frontend/tests/test_asses
 | Tra cứu 503, thử bằng USER và ngắt thu thập | SUPPORT thấy bước lỗi và mã audit. USER nhận 403. Mất dữ liệu hiện cảnh báo. [Kiểm thử riêng](../../../../tests/integration/test_trace_detail.py) bao gồm AUDITOR, thu hồi quyền, audit lỗi và trường lạ |
 | Trải nghiệm | Chromium và Firefox, 360/390/1024/1440 px, bàn phím, kiểm tra tự động bằng axe, trộn kết quả và lỗi trong danh sách, bản chụp, thiếu bằng chứng, sáu biên P1, 401, 429, dữ liệu sai hợp đồng |
 
-Phạm vi chỉ gồm T014 và tra cứu một trace phục vụ nghiệm thu. Các bài thử dùng mô hình và issuer cách ly. Chưa xác nhận SSO thật, chất lượng ML, XAI đầy đủ, phiên xác minh M7, lịch sử M10 hoặc dashboard M11. Số lượt HTTP trong báo cáo không đại diện cho 26 kịch bản nghiệm thu M12. Khi cần quay lui, dùng lại bản build và API trước M4. Mốc này không thay đổi lược đồ DB.
+Phạm vi M4 chỉ gồm T014 và tra cứu một trace phục vụ nghiệm thu. Các bài thử dùng mô hình và issuer cách ly. Chưa xác nhận SSO thật, chất lượng ML, XAI đầy đủ, phiên xác minh M7, lịch sử M10 hoặc dashboard M11. Số lượt HTTP trong báo cáo không đại diện cho 26 kịch bản nghiệm thu M12. Khi cần quay lui, dùng lại bản build và API trước M4. Mốc này không thay đổi lược đồ DB.
+
+## Đọc biểu đồ M6
+
+[Biểu đồ](Explanation.tsx) sắp tối đa năm dấu hiệu theo mức ảnh hưởng tuyệt đối, có chữ Tăng/Giảm và cùng trục 0 trong một lượt. Đơn vị là thang nội bộ trước khi quy đổi sang P1. Mở **Cách tính và mốc tham chiếu** để xem số gốc, thang đo và các phần chưa hiển thị. Mã E-ID đưa tiêu điểm bàn phím tới quan sát tương ứng, kể cả trong danh sách. Dấu hiệu thiếu vị trí có lý do riêng. Các mã luật hiện tách khỏi đóng góp của mô hình.
+
+[Kiểm tra dữ liệu](../../services/xai.ts) đối chiếu lược đồ, số đo, mã tham chiếu, tổng và thứ tự trước khi hiển thị. Lượt cũ không có XAI vẫn dùng được. Lượt bị lỗi XAI đã được máy chủ đánh dấu giữ P1. Phản hồi mâu thuẫn bị chặn. Không hiển thị HTML hay tạo liên kết đến trang đã kiểm tra.
+
+[Báo cáo và cách tái lập](../../../../reports/m6-xai.md) dùng hai worker và PostgreSQL tạm. CI bổ sung `M6_TEST_MODELS=1` riêng cho bộ test trình duyệt dùng gói tối giản. Khi kiểm tra riêng với trọng số 016, dùng `M5_REPLAY_ROOT` và có thể bật `M6_TIMING=1` để đo từ lúc bấm tới khi thấy biểu đồ. Các biến này chỉ phục vụ kiểm thử.

@@ -242,3 +242,17 @@ def test_marker_follows_business_transaction_only(engine, capsys, commit):
     assert all(row["stage"] != "assessment_committed" for row in logs)
     assert str(assessment) not in str(logs)
     assert telemetry.metrics.snapshot()["trace_failures"] == 0
+
+
+def test_evidence_trace_restricts_values_and_exposes_duration(capsys):
+    trace = Telemetry().start("analyze")
+    for duration, code in [(-1, "OK"), (True, "OK"), (1, "secret"), (1.2, "XAI_TIMEOUT")]:
+        with pytest.raises(ValueError):
+            trace.evidence(duration, code)
+    trace.evidence(9, "XAI_TIMEOUT")
+    trace.finish(200)
+    start, stage, end = records(capsys)
+    assert stage["data_redacted"] == {"operation": "analyze"}
+    assert stage["status"] == "ERROR" and stage["reason_code"] == "XAI_TIMEOUT"
+    assert stage["duration_ms"] == 9 and end["status"] == "OK"
+    assert "secret" not in str(stage)

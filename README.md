@@ -73,6 +73,7 @@ Các file HTML trong repository cần được mở bằng trình duyệt trên 
 | Bản thử Workbench | Có luồng nhập dữ liệu, cảnh báo, hỏi đáp, lời khuyên và quản trị bằng dữ liệu giả |
 | Tài liệu thiết kế v4.1 | Có yêu cầu sản phẩm, kiến trúc, quy trình xử lý và tiêu chí nghiệm thu |
 | Giao diện React | [M4](frontend/src/features/assessment/README.md) đăng nhập OIDC, gửi một URL hoặc danh sách, xem lại bằng mã và đối chiếu bằng chứng trên API |
+| Giải thích dự đoán | [M6](reports/m6-xai.md) hiển thị đóng góp có dấu của B1/B3, đối chiếu E-ID với bản chụp và đọc lại cùng P1 |
 | Phần xử lý FastAPI | Có [API assessment, probe, tra cứu trace và quản trị phiên bản](src/phisinglenai/api/README.md). [M5](src/phisinglenai/inference/README.md) đã kiểm chứng trọng số thật trên DB tạm. Mặc định chưa bật model |
 | Huấn luyện và đánh giá mô hình | Có cấu trúc thư mục và kế hoạch nghiên cứu; chưa có kết quả huấn luyện trong repository |
 | Lưu trữ, đăng nhập và kiểm tra quyền | Có [migration và pool PostgreSQL](src/phisinglenai/persistence/README.md), xác thực access token và kiểm quyền trên server. Cần cấu hình nhà cung cấp OIDC thật trước khi sử dụng |

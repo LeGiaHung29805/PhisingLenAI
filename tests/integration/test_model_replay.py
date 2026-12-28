@@ -1,5 +1,7 @@
 """Private acceptance run. Invoked explicitly with M5_REPLAY_ROOT on a disposable database."""
+from collections import Counter
 import json
+from math import fsum
 import os
 from pathlib import Path
 from time import perf_counter
@@ -8,6 +10,7 @@ import pytest
 
 from phisinglenai.assessment.policy import gate
 from phisinglenai.features.extractor import snapshot_features
+from phisinglenai.features.schema import NAMES
 from phisinglenai.inference.bundle import Manifest, digest, load
 from phisinglenai.snapshots.normalizer import normalize
 from tests.integration.test_orchestrator import ANALYZE, BASE, READ, case, identity, ok, request
@@ -71,16 +74,44 @@ if os.getenv("M5_REPLAY_ROOT"):
                          requests_per_minute=200) as client:
             assert client.get(BASE + "/ready").status_code == 200
             for mode, summary in results.items():
-                timings, errors = [], []
+                timings, errors, residuals = [], [], []
+                counts_by_type = Counter()
                 for ref in refs:
                     body = request(url=ref["url"])
                     if mode == "B3":
                         body["html"] = ref["html"]
                     start = perf_counter()
-                    result = ok(client.post(ANALYZE, json=body))
+                    response = client.post(ANALYZE, json=body)
                     timings.append((perf_counter() - start) * 1000)
+                    result = ok(response)
                     assert result["mode"] == mode and result["versions"]["bundle"] == f"run016-{mode}"
-                    assert result["status"] == "DEGRADED" and not result["evidence"]
+                    evidence, chart, top = result["evidence"], result["xai"], result["attribution"]
+                    assert result["status"] == ("OK" if evidence else "DEGRADED")
+                    assert chart["method"] == ("B1_REFERENCE" if mode == "B1" else "B3_TREE_SHAP")
+                    changes = [t["contribution"] for t in top]
+                    assert list(map(abs, changes)) == sorted(map(abs, changes), reverse=True)
+                    residuals.append(abs(fsum([chart["base_value"], *changes, chart["remainder"]])
+                                         - chart["raw_output"]))
+                    assert residuals[-1] < 0.001
+                    links = [t["evidence_id"] for t in top if t["evidence_id"]]
+                    assert links == [e["id"] for e in evidence[:len(links)]]
+                    assert set(links).union(result["rule_evidence"].values()) == {e["id"] for e in evidence}
+                    assert set(result["rule_evidence"]) == set(result["rule_hits"])
+                    for index, observed in enumerate(evidence, 1):
+                        name, number = observed["excerpt"].split(" = ")
+                        expected_value = ref["features"][NAMES.index(name)]
+                        assert observed["id"] == f"E{index:02}" and observed["locator"]
+                        assert float(number.split()[0]) == pytest.approx(expected_value, rel=1e-6, abs=1e-8)
+                    counts_by_type["verified"] += len(evidence)
+                    counts_by_type["rules"] += len(result["rule_hits"])
+                    assert all(e["snapshot_id"] == chart["snapshot_id"] for e in evidence)
+                    counts_by_type.update(t["reason"] or "linked" for t in top)
+                    counts_by_type["terms"] += len(top)
+                    counts_by_type["with_evidence"] += bool(evidence)
+                    if result["p1"]["level"] in ("HIGH", "CRITICAL"):
+                        counts_by_type["alerts"] += 1
+                        counts_by_type["grounded_alerts"] += bool(evidence)
+                        counts_by_type["alerts_with_linked_term"] += bool(links)
                     assert all(label["state"] == "ABSTAIN" for label in result["labels"])
                     expected = ref[mode.lower()]
                     errors.append(abs(result["p1"]["score"] - expected))
@@ -88,10 +119,17 @@ if os.getenv("M5_REPLAY_ROOT"):
                     assert ok(client.post(ANALYZE, json=body)) == result
                     assert ok(client.get(READ + result["assessment_id"])) == result
                     with case.db.owner.connect() as db:
-                        row = db.execute("""SELECT artifact_hash,versions FROM app.assessment_manifest
+                        row = db.execute("""SELECT artifact_hash,versions,xai FROM app.assessment_manifest
                                             WHERE assessment_id=%s""", (result["assessment_id"],)).fetchone()
-                        assert row == (summary["artifact_hash"], result["versions"])
+                        assert row[:2] == (summary["artifact_hash"], result["versions"])
+                        assert row[2]["xai"] == chart and row[2]["attribution"] == top
+                        assert len(row[2]["components"]) == (2 if mode == "B1" else 0)
+                assert counts_by_type["alerts_with_linked_term"] == counts_by_type["alerts"] > 0
+                assert counts_by_type["with_evidence"] == (11 if mode == "B1" else 12)
+                assert counts_by_type["linked"] == (44 if mode == "B1" else 54)
+                assert counts_by_type["verified"] == (44 if mode == "B1" else 64)
                 assert max(errors) <= 1e-6
-                summary.update(http_max=max(errors), p95_ms=float(np.percentile(timings, 95)), n=len(errors))
+                summary.update(counts_by_type, max_residual=max(residuals),
+                               http_max=max(errors), p95_ms=float(np.percentile(timings, 95)), n=len(errors))
             assert case.counts() == (24, 24, 24)
         print("M5_REAL", json.dumps(results, sort_keys=True))

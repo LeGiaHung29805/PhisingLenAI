@@ -15,6 +15,7 @@ Canonical field/type/nullability/constraint: [database/001_schema.sql](database/
 | `app.deployment.revision` | CAS + lock, đổi model/KB có quyền và audit; current_version cũ 409 |
 | `app.assessment.p1`, `app.assessment.route`, `app.assessment.turn_limit` | p1 hữu hạn [0,1], không UPDATE; route/limit từ policy biên ở HANDOVER §5.3; scoring error không tạo assessment |
 | `app.assessment.release_id`, `app.assessment.bundle_id`, `app.assessment.policy_version` | Ghim lúc tạo, không đổi khi deploy bản mới |
+| `app.assessment_manifest.xai` | [Migration 0006](../../../migrations/versions/0006_snapshot_xai.py) thêm JSONB cho phép NULL ở lượt cũ. Chốt cùng P1, chứa phép tính có phiên bản hoặc mã thiếu XAI. Chặn sửa sau giao dịch |
 | `app.evidence.snapshot_id`, `app.evidence.locator`, `app.evidence.source_hash` | Snapshot đúng assessment qua composite FK; locator đúng parser; excerpt chỉ dữ liệu đã che, không SELF_DECLARED |
 | `app.predicted_label.value`, `app.predicted_label.score` | YES/NO/UNKNOWN/ABSTAIN, ABSTAIN score null; UNKNOWN khác NO; nhãn nghi vấn không phải ground truth |
 | `app.verification_session.revision`, `app.verification_session.state`, `app.verification_session.turn_count` | Lock/CAS; ACTIVE→COMPLETED/EARLY_STOPPED/EXPIRED; không reopen cùng phiên đã kết thúc; limit từ assessment, tối đa 3 |

@@ -1,0 +1,41 @@
+{
+  "run_id": "016",
+  "version": "snapshot-xai-v1",
+  "dataset_revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "split_hash": "080de39e8d7bec7fd3bb0e507c21fcbc85fcb548d4b1f3142b20105f2c444d44",
+  "split": "pilot-validation",
+  "locator_coverage": null,
+  "B1": {
+    "n": 1554,
+    "tp_fp_tn_fn": [
+      490,
+      9,
+      932,
+      123
+    ],
+    "terms": 7763,
+    "threshold": 0.5768211260464604,
+    "score_error_max": 0.0,
+    "additivity_error_max": 7.105427357601002e-15,
+    "component_error_max": {
+      "linear_svc": 3.552713678800501e-15,
+      "extra_trees": 4.440892098500626e-16
+    },
+    "scoring_and_xai_p95_ms": 62.366
+  },
+  "B3": {
+    "n": 1543,
+    "tp_fp_tn_fn": [
+      501,
+      12,
+      920,
+      110
+    ],
+    "terms": 7715,
+    "threshold": 0.8097757217068369,
+    "score_error_max": 0.0,
+    "additivity_error_max": 1.1546319456101628e-14,
+    "component_error_max": {},
+    "scoring_and_xai_p95_ms": 17.722
+  }
+}

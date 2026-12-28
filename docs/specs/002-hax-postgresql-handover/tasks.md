@@ -31,9 +31,9 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 - [x] T009 [P] [US1] Khóa từ điển 28/24/10 theo Explorer tại `src/phisinglenai/features/schema.py`, dùng extractor chung `src/phisinglenai/features/extractor.py` cho train/serve; missing có mask.
 - [x] T010 [US1] Nạp bundle APPROVED/hash/schema/calibration tại `src/phisinglenai/inference/registry.py`; B3→B1 theo deadline; B0 không xác suất.
 - [x] T011 [US1] Commit P1/versions/evidence/nhãn đúng một lần trong `src/phisinglenai/assessment/service.py`, `src/phisinglenai/orchestrator/service.py`; Gate2 từ điểm chưa làm tròn.
-- [ ] T012 [US1] Liên kết locator/E-ID/SHAP base/output/top5/remainder trong `src/phisinglenai/evidence/service.py`; ABSTAIN không fake score.
+- [x] T012 [US1] Liên kết locator/E-ID/SHAP base/output/top5/remainder trong `src/phisinglenai/evidence/service.py`; ABSTAIN không fake score.
 - [x] T013 [US1] Expose analyze/batch/get assessment trong `src/phisinglenai/api/routes/assessments.py` theo OpenAPI; từng lỗi/owner/idempotency đúng contract.
-[Bằng chứng M3](../../../src/phisinglenai/orchestrator/README.md) · [Test phân tích HTTP và PostgreSQL](../../../tests/integration/test_orchestrator.py). T009 dùng lại extractor đã khóa với mặt nạ thiếu, T010 kiểm phiên bản và fallback bằng adapter cách ly. [M5](../../../reports/m5-inference.md) đã kiểm parity, nạp trọng số thật trong replay và chặn gói không hợp lệ. T012 đã kiểm locator và E-ID, M6 còn kiểm SHAP và sai số cộng tính.
+[Bằng chứng M3](../../../src/phisinglenai/orchestrator/README.md) · [Test phân tích HTTP và PostgreSQL](../../../tests/integration/test_orchestrator.py). T009 dùng lại extractor đã khóa với mặt nạ thiếu, T010 kiểm phiên bản và fallback bằng adapter cách ly. [M5](../../../reports/m5-inference.md) đã kiểm parity, nạp trọng số thật trong replay và chặn gói không hợp lệ. [T012 · M6](../../../reports/m6-xai.md) kiểm cả hai phần B1, TreeSHAP B3, E-ID theo bản chụp, P1 bất biến và đọc lịch sử.
 
 - [x] T014 [US1] Tạo input/result/evidence loading/empty/error/disabled UI trong `frontend/src/features/assessment/AssessmentPage.tsx`, client `frontend/src/services/assessment.ts`.
 
@@ -71,7 +71,7 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 - [x] T030 [US4] E01/E02/E03 + B2 ablation, train-only fit/calibration/validation threshold và manifest run tại `phisingml/training/train_baselines.py`, `phisingml/experiments/baselines.json`. [Kết quả lượt thử trên 6/56 tệp train](../../../reports/baseline.md) · chưa mở test.
 - [ ] T031 [US4] Đánh giá group CI95/FPR/PR-AUC/ECE/Brier/slices/coverage/p95/XAI trên artifact thật tại `eval/ml/evaluate.py`, `eval/xai/validate_evidence.py`; không dùng fixture score.
 
-[Nghiệm thu M5](../../../reports/m5-inference.md) · T027 kiểm nguồn PhreshPhish và kho cách ly. T028 kiểm nhóm bắc cầu, hash, AUTHOR_TEST trên dữ liệu tổng hợp và tính toàn vẹn của pilot phát triển. T029 có [hướng dẫn](../../../phisingml/datasets/annotation-handbook.md) và [kiểm thử](../../../tests/unit/test_m5_data.py), còn chờ 100 mẫu được người gán độc lập. T031 có [CSV](../../../reports/m5-pilot-016.csv) và p95 kiểm tra tích hợp, còn thiếu xác nhận độc lập, VN, XAI và đo tải nghiệm thu.
+[Nghiệm thu M5](../../../reports/m5-inference.md) · T027 kiểm nguồn PhreshPhish và kho cách ly. T028 kiểm nhóm bắc cầu, hash, AUTHOR_TEST trên dữ liệu tổng hợp và tính toàn vẹn của pilot phát triển. T029 có [hướng dẫn](../../../phisingml/datasets/annotation-handbook.md) và [kiểm thử](../../../tests/unit/test_m5_data.py), còn chờ 100 mẫu được người gán độc lập. T031 có [CSV](../../../reports/m5-pilot-016.csv) và p95 kiểm tra tích hợp, [M6](../../../reports/m6-xai.md) bổ sung XAI trên trọng số 016, độ phủ E-ID ở mẫu tổng hợp và thời gian tới giao diện. Còn thiếu xác nhận độc lập, dữ liệu VN, thẩm định lời giải thích và đo tải nghiệm thu.
 
 ## Phase 7: US5 — Hoàn thiện (Ưu tiên P2)
 

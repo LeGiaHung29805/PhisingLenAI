@@ -15,13 +15,15 @@ def gate(score: float) -> tuple[str, str, int]:
     return "CRITICAL", "EXPLAIN_ONLY", 0
 
 
+RULE_FEATURES = {
+    "has_raw_ip_host": "IP_HOST",
+    "non_standard_port": "NON_STANDARD_PORT",
+    "is_url_shortener": "SHORT_URL",
+    "has_cross_domain_form_action": "CROSS_DOMAIN_FORM",
+    "password_input_count": "PASSWORD_FIELD",
+    "otp_pin_input_count": "OTP_FIELD",
+}
+
+
 def rule_hits(features: Mapping[str, float]) -> list[str]:
-    flags = {
-        "has_raw_ip_host": "IP_HOST",
-        "non_standard_port": "NON_STANDARD_PORT",
-        "is_url_shortener": "SHORT_URL",
-        "has_cross_domain_form_action": "CROSS_DOMAIN_FORM",
-        "password_input_count": "PASSWORD_FIELD",
-        "otp_pin_input_count": "OTP_FIELD",
-    }
-    return [code for key, code in flags.items() if features.get(key, 0) > 0]
+    return [code for key, code in RULE_FEATURES.items() if features.get(key, 0) > 0]

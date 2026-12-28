@@ -2,6 +2,8 @@ import { useId, useState } from 'react'
 import { AlertCircle, Check, Clipboard, Eye, Info, Lightbulb, ScanSearch, ShieldAlert } from 'lucide-react'
 import { messageFor, type Assessment, type Report } from '../../services/assessment'
 import { masked } from './input'
+import { Explanation } from './Explanation'
+import { signals } from '../../services/xai'
 
 const levels = {
   LOW: ['thấp', 'Hãy kiểm tra lại tên miền và người gửi trước khi cung cấp thông tin. Điểm thấp vẫn có thể bỏ sót rủi ro.'],
@@ -23,13 +25,13 @@ const rules: Record<string, string> = {
   IP_HOST: 'Liên kết dùng địa chỉ IP thay cho tên miền.',
   NON_STANDARD_PORT: 'Liên kết dùng cổng khác cổng mặc định.',
   SHORT_URL: 'Liên kết đi qua dịch vụ rút gọn.',
-  CROSS_DOMAIN_FORM: 'Biểu mẫu gửi dữ liệu đến một tên miền khác.',
+  CROSS_DOMAIN_FORM: 'Đích của biểu mẫu là tên miền khác hoặc địa chỉ IP.',
   PASSWORD_FIELD: 'Trang có ô nhập mật khẩu.',
   OTP_FIELD: 'Trang có ô nhập mã OTP hoặc PIN.',
 }
 
 function describe(excerpt: string) {
-  const match = /^([a-z_]+) = (\d+)$/.exec(excerpt)
+  const match = /^([a-z0-9_]+) = (\d+(?:\.\d+)?(?:e[+-]?\d+)?)( \(\d+\/\d+\))?$/.exec(excerpt)
   if (!match) return masked(excerpt)
   const n = match[2]
   switch (match[1]) {
@@ -40,7 +42,8 @@ function describe(excerpt: string) {
     case 'query_length': return 'Chuỗi truy vấn dài ' + n + ' ký tự'
     case 'subdomain_count': return 'Có ' + n + ' tên miền phụ'
     case 'is_https': return n === '1' ? 'Dùng HTTPS' : 'Không dùng HTTPS'
-    default: return masked(excerpt)
+    default: return Object.hasOwn(signals, match[1])
+      ? signals[match[1]] + ' · ' + n.replace('.', ',') + (match[3] ?? '') : masked(excerpt)
   }
 }
 
@@ -124,7 +127,8 @@ function Score({ a }: { a: Assessment }) {
 
 function Facts({ a, trace }: { a: Assessment; trace: string }) {
   const prefix = useId()
-  const hits = a.rule_hits?.filter(code => Object.hasOwn(rules, code)) ?? []
+  const hits = a.rule_hits?.filter(code => Object.hasOwn(rules, code)
+    && (!a.rule_evidence || Object.hasOwn(a.rule_evidence, code))) ?? []
   function open(id: string) {
     const node = document.getElementById(prefix + id) as HTMLDetailsElement | null
     if (!node) return
@@ -134,10 +138,12 @@ function Facts({ a, trace }: { a: Assessment; trace: string }) {
   }
   return <>
     <Score a={a}/>
+    <Explanation a={a} open={open}/>
     <div className="findings">
       <section className="card block">
         <h3 className="row"><Eye size={20} aria-hidden="true"/>Dữ liệu quan sát được</h3>
         <p>{a.evidence.length ? 'Mở từng mục để đối chiếu nguồn và bản chụp.' : 'Chưa có bằng chứng để hiển thị.'}</p>
+        {a.snapshot_expired && <p>Bản HTML gốc đã hết hạn. Chỉ còn số liệu đã che và thông tin phiên bản.</p>}
         {a.evidence.map(e => <details key={e.id} id={prefix + e.id}>
           <summary><span className="tag">{e.id}</span> {e.source} · <bdi>{describe(e.excerpt)}</bdi></summary>
           <dl>
@@ -148,7 +154,12 @@ function Facts({ a, trace }: { a: Assessment; trace: string }) {
         </details>)}
         {hits.length > 0 && <div className="rule-hits">
           <strong>Ghi nhận từ quy tắc</strong>
-          <ul>{hits.map(code => <li key={code}>{rules[code]}</li>)}</ul>
+          <ul>{hits.map(code => {
+            const ref = a.rule_evidence?.[code]
+            return <li key={code}>{rules[code]} {ref &&
+              <button className="tag" aria-label={'Xem bằng chứng ' + ref + ' cho ' + rules[code]}
+                onClick={() => open(ref)}>{ref}</button>}</li>
+          })}</ul>
           <small>Riêng từng dấu hiệu chưa đủ để kết luận trang lừa đảo.</small>
         </div>}
       </section>

@@ -1920,6 +1920,28 @@ export interface components {
             trace_id: string;
             retryable: boolean;
         };
+        XaiSummary: {
+            /** @enum {string} */
+            version: "snapshot-xai-v1";
+            /** @enum {string} */
+            method: "B1_REFERENCE" | "B3_TREE_SHAP";
+            /** @enum {string} */
+            output_space: "LOGISTIC_MARGIN" | "CATBOOST_RAW";
+            /** @enum {integer} */
+            class_index: 1;
+            /** Format: uuid */
+            snapshot_id: string;
+            base_value: number;
+            raw_output: number;
+            remainder: number;
+        };
+        Attribution: {
+            feature: string;
+            contribution: number;
+            evidence_id: string | null;
+            /** @enum {string|null} */
+            reason: "HASHED_GROUP" | "NO_DENOMINATOR" | "LOCATOR_UNAVAILABLE" | null;
+        };
         Evidence: {
             id: string;
             source: string;
@@ -1983,7 +2005,14 @@ export interface components {
             /** @description Không công bố điểm thử nghiệm qua API người dùng. */
             p2_shadow: null;
             rule_hits?: string[];
-            attribution?: Record<string, never>[];
+            rule_evidence?: {
+                [key: string]: string;
+            };
+            snapshot_expired?: boolean;
+            xai?: components["schemas"]["XaiSummary"];
+            attribution?: components["schemas"]["Attribution"][];
+            /** @enum {string} */
+            xai_unavailable?: "ADDITIVITY_FAILED" | "XAI_TIMEOUT" | "XAI_UNAVAILABLE";
             advice?: string;
             citations?: string[];
             stop_reason?: string;

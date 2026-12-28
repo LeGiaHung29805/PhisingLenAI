@@ -208,6 +208,51 @@ async function main() {
   }
 }
 
+// Exercise the display guard with controlled reads after the genuine API round trip.
+async function checkXaiFallback(page, original, width) {
+  const readPath = base + '/assessments/' + original.assessment_id
+  async function show(data) {
+    await page.route('**' + readPath, route => route.fulfill({
+      status: 200, headers: { 'X-Trace-Id': crypto.randomUUID(), 'Cache-Control': 'no-store' }, json: data,
+    }), { times: 1 })
+    await page.reload()
+  }
+  const failed = { ...original, status: 'DEGRADED', xai_unavailable: 'ADDITIVITY_FAILED', snapshot_expired: true }
+  delete failed.xai
+  delete failed.attribution
+  await show(failed)
+  await heading(page, 'Chưa có biểu đồ giải thích')
+  assert((await body(page)).includes('Bản HTML gốc đã hết hạn'))
+  assert(await page.locator('.gauge').count() && !await page.locator('.signals').count())
+  assert.equal(await page.locator('.findings section:first-child details').count(), original.evidence.length)
+  await capture(page, 'observations-only-' + width)
+  await show({ ...original, xai: { ...original.xai, snapshot_id: crypto.randomUUID() } })
+  await page.getByText('Phản hồi không hợp lệ.', { exact: false }).waitFor()
+  assert(!await page.locator('.gauge, .signals, .findings').count())
+  await checkStorage(page)
+}
+
+// Optional local 016 measurement. Include browser interaction, TLS, two API workers,
+// authentication, PostgreSQL, XAI and the visible React report. Each run has a new key.
+const timings = []
+async function timeChart(page, mode, width) {
+  for (let i = 0; i < 10; i++) {
+    await single(page, mode === 'B3')
+    const response = page.waitForResponse(at(analyze))
+    const start = performance.now()
+    await button(page, 'Kiểm tra').click()
+    const reply = await response
+    assert.equal(reply.status(), 200)
+    const data = await reply.json()
+    await heading(page, 'Điều gì ảnh hưởng đến điểm?')
+    const elapsed = performance.now() - start
+    assert(data.xai && data.mode === mode && data.versions.bundle === 'run016-' + mode)
+    assert(!/secret-marker|parcel\.example/.test(JSON.stringify(data)))
+    timings.push({ mode, width, ms: Math.round(elapsed) })
+    await button(page, 'Kiểm tra mới').click()
+  }
+}
+
 async function realModels() {
   for (const [engine, width] of [[chromium, 1440], [firefox, 390]]) {
     const browser = await engine.launch()
@@ -216,23 +261,55 @@ async function realModels() {
       await login(page)
       for (const mode of ['B1', 'B3']) {
         if (mode === 'B3') await button(page, 'Kiểm tra mới').click()
+        if (process.env.M5_REPLAY_ROOT && process.env.M6_TIMING === '1') await timeChart(page, mode, width)
         await single(page, mode === 'B3')
         const data = await act(page, mode, analyze, 200, () => button(page, 'Kiểm tra').click())
         assert.equal(data.mode, mode)
-        assert.equal(data.versions.bundle, 'run016-' + mode)
-        assert.equal(data.status, 'DEGRADED')
+        assert(data.versions.bundle.startsWith((process.env.M5_REPLAY_ROOT ? 'run016-' : 'fixture-') + mode))
+        assert.equal(data.status, 'OK')
         assert(data.labels.every(item => item.state === 'ABSTAIN' && item.score === null))
-        await page.getByText('Chưa có bằng chứng để hiển thị.').waitFor()
+        await heading(page, 'Điều gì ảnh hưởng đến điểm?')
+        assert.equal(await page.locator('.signals li').count(), data.attribution.length)
+        assert.equal(await page.locator('.signals .increase').count(),
+          data.attribution.filter(t => t.contribution > 0).length)
+        assert.equal(await page.locator('.signals .decrease').count(),
+          data.attribution.filter(t => t.contribution < 0).length)
+        assert.equal(await page.locator('.signals button').count(), data.attribution.filter(t => t.evidence_id).length)
+        assert.equal(await page.locator('.signals small').count(), data.attribution.filter(t => t.reason).length)
+        const panel = page.locator('section.xai')
+        assert(!/secret-marker|parcel\.example|Bearer /.test(await panel.innerText()))
+        await page.evaluate(() => document.fonts.ready)
+        await panel.screenshot({ path: join(output, 'chart-' + mode + '-' + width + '.png'), animations: 'disabled' })
+        if (mode === 'B3') {
+          await page.locator('.rule-hits button').first().click()
+          const observation = page.locator('.findings details[open]')
+          assert((await observation.innerText()).includes('password_input_count = 1'))
+          assert((await observation.innerText()).includes(data.rule_evidence.PASSWORD_FIELD))
+          await observation.locator('summary').click()
+        }
+        const proof = data.evidence[0]
+        await page.locator('.signals button').first().click()
+        const details = page.locator('.findings details[open]')
+        assert.equal(await details.locator('summary').evaluate(node => node === document.activeElement), true)
+        assert((await details.innerText()).includes(proof.snapshot_id))
+        assert((await details.innerText()).includes(proof.excerpt))
+        await page.getByText('Cách tính và mốc tham chiếu').click()
+        assert((await body(page)).includes(data.xai.output_space))
         await page.getByText('Chưa đủ căn cứ để kết luận về từng dấu hiệu.').waitFor()
         assert(!(await body(page)).includes(data.coverage.reason))
         await page.getByText('Thông tin kỹ thuật').click()
         assert((await body(page)).includes(data.versions.bundle))
         assert((await body(page)).includes(data.coverage.reason))
+        const axes = await page.locator('.signals .track').evaluateAll(nodes =>
+          nodes.map(node => node.getBoundingClientRect().width))
+        assert(axes.length && axes.every(value => value > 0 && value === axes[0]))
         await capture(page, 'real-' + mode + '-' + width)
         const read = await act(page, 'read-' + mode, base + '/assessments/' + data.assessment_id,
           200, () => page.reload())
         assert.deepEqual(data, read)
-        await page.getByText('Chưa có bằng chứng để hiển thị.').waitFor()
+        await heading(page, 'Điều gì ảnh hưởng đến điểm?')
+        assert.equal(await page.locator('.signals button').count(), data.attribution.filter(t => t.evidence_id).length)
+        if (mode === 'B3') await checkXaiFallback(page, data, width)
       }
     } finally {
       await browser.close()
@@ -241,9 +318,9 @@ async function realModels() {
   assert.deepEqual(failures, [])
 }
 
-if (process.env.M5_REPLAY_ROOT) await realModels()
+if (process.env.M5_REPLAY_ROOT || process.env.M6_TEST_MODELS === '1') await realModels()
 else await main()
-await writeFile(join(output, 'browser.json'), JSON.stringify({ records, screens }, null, 2))
+await writeFile(join(output, 'browser.json'), JSON.stringify({ records, screens, timings }, null, 2))
 
 async function isolate(page, first) {
   await login(page)

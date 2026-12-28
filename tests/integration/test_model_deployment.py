@@ -44,12 +44,17 @@ def test_real_formats_replay_and_revoke(case, pair, tmp_path):
         body = request(html=HTML)
         first = ok(api.post(ANALYZE, json=body))
         assert first["versions"]["bundle"] == b3.bundle and first["mode"] == "B3"
-        assert first["status"] == "DEGRADED" and first["evidence"] == []
+        assert first["status"] == "OK" and first["xai"]["method"] == "B3_TREE_SHAP"
+        assert first["attribution"][0]["evidence_id"] == first["evidence"][0]["id"] == "E01"
+        assert first["evidence"][0]["snapshot_id"] == first["xai"]["snapshot_id"]
+        assert "components" not in first and "intercept" not in first
         assert first["p2_shadow"] is None and len(first["labels"]) == 7
         assert all(x["state"] == "ABSTAIN" and x["score"] is None for x in first["labels"])
         with case.db.owner.connect() as db:
             db.execute("UPDATE app.model_bundle SET state='REVOKED' WHERE id=%s", (b3.bundle,))
         other = ok(api.post(ANALYZE, json=request(html=HTML)))
+        assert other["xai"]["method"] == "B1_REFERENCE" and other["status"] == "DEGRADED"
+        assert {e["source"] for e in other["evidence"]} == {"URL"}
         assert other["coverage"]["reason"] == "B3_UNAVAILABLE" and other["versions"]["bundle"] == b1.bundle
         with case.db.owner.connect() as db:
             db.execute("UPDATE app.model_bundle SET state='DRAFT' WHERE id=%s", (b1.bundle,))
