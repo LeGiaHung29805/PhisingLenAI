@@ -1,5 +1,7 @@
 # Bài học từ các lần train
 
+**Sau 094** · [Lượt 094](2026-12-28-094-url-structure.md) · [Báo cáo](../../reports/kaggle-094.md)
+
 **Sau 093** · [Lượt 093](2026-12-28-093-temporal-controls.md) · [Báo cáo](../../reports/kaggle-093.md)
 
 **Sau 092** · [Lượt 092](2026-12-27-092-readiness.md) · [Báo cáo](../../reports/kaggle-092.md)

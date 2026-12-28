@@ -1,14 +1,14 @@
 import ast
-from collections import Counter
 import json
 import symtable
+from collections import Counter
 
 import numpy as np
 import pytest
 
+from phisingml.training import url_structure_094 as job
 from phisingml.training.leakage_guard import LeakageError
 from phisingml.training.stage_094 import build
-from phisingml.training import url_structure_094 as job
 
 
 def fixture():
@@ -88,3 +88,66 @@ def test_staged_runtime_is_complete_and_private(tmp_path):
             visit(sub)
 
     visit(top)
+
+
+def sample_policies():
+    early, donors, held, g, y, core = fixture()
+    plans = job.match94(early, donors, held, g, y, core, 47, 1, 1)
+    return {k[:-1]: {f: str(v) for f, v in meta.items()} for k, (_, _, meta) in plans.items()}
+
+
+def test_profile_validator_rejects_noncommon_slots_or_changed_label_cell():
+    from phisingml.training.report_094 import check_matches
+
+    policies = sample_policies()
+    check_matches(policies)
+    policies["FREE"]["slots_sha"] = "changed"
+    with pytest.raises(LeakageError, match="slots changed"):
+        check_matches(policies)
+    policies = sample_policies()
+    both = policies["BOTH"]
+    both["new_0"] = str(int(both["new_0"]) - 1)
+    both["new_1"] = str(int(both["new_1"]) + 1)
+    with pytest.raises(LeakageError, match="URL profile"):
+        check_matches(policies)
+
+
+def test_b3_and_w50_have_separate_historical_denominators():
+    from phisingml.training.report_094 import historic
+
+    observed = {(x["run"], x["route"]): int(x["n"]) for x in historic()}
+    assert observed["083", "W50"] == 10889
+    assert observed["083", "B3"] == 10787
+    assert observed["091/base", "B3"] == observed["091/base", "W50"] == 3704
+
+
+def test_shared_group_in_two_roles_is_rejected_even_with_unique_ids():
+    early, donors, held, g, y, core = fixture()
+    blocks, pop, _ = job.match94(early, donors, held, g, y, core, 47, 1, 3)["PATH3"]
+    ids = list(map(str, range(len(g))))
+    g[held[-1]] = g[blocks[0][0]]
+    with pytest.raises(LeakageError, match="group crosses roles"):
+        job.proof94(blocks, pop, ids, g, "revision", 47, 1)
+
+
+def test_094_offline_replay_and_manifest():
+    from phisingml.training.report_094 import check
+
+    check()
+
+
+def test_094_log_pins_cannot_be_swapped_across_arms():
+    from phisingml.training.report_094 import ROOT, audit_log
+
+    records = [json.loads(row) for row in (ROOT / "pins.jsonl").read_bytes().splitlines()]
+    pins = {(r["seed"], r["fold"], r["arm"]): r for r in records}
+    pins[47, 1, "BOTH1"]["pins"]["W50"] = pins[47, 1, "FREE1"]["pins"]["W50"]
+    with pytest.raises(LeakageError, match="log pin mismatch"):
+        audit_log(pins)
+
+
+def test_094_shared_fpr_limit_uses_exact_counts():
+    from phisingml.training.report_094 import bad
+
+    assert bad({"fp": "8", "negative": "400"})
+    assert not bad({"fp": "8", "negative": "401"})

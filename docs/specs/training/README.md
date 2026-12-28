@@ -67,3 +67,5 @@ Bắt đầu từ nhật ký liên quan và bài học cùng lượt. Khi thêm 
 [093 · Báo cáo B3 theo thời gian và cỡ mẫu](../../../reports/kaggle-093.md) · [Bàn giao](../../next_turn/2026-12-28-093-temporal-controls.md) · [Bài học](../../rut_kinh_nghiem/2026-12-28-093-temporal-controls.md).
 
 [094 · Cấu trúc URL và Recall B3](003-b1-b3-lock/spec.md#sc-094--cấu-trúc-url-và-recall-b3) · [Kế hoạch đối chiếu W50](003-b1-b3-lock/plan.md#sc-094) · [Checklist](003-b1-b3-lock/tasks.md#sc-094--kiểm-soát-cấu-trúc-url-và-đối-chiếu-w50).
+
+[094 · Báo cáo đối chứng B3 và W50](../../../reports/kaggle-094.md) · [Bàn giao](../../next_turn/2026-12-28-094-url-structure.md) · [Bài học](../../rut_kinh_nghiem/2026-12-28-094-url-structure.md).

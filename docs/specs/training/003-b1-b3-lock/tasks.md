@@ -679,7 +679,13 @@ Rà cục bộ, không có job huấn luyện 092. 370 kiểm thử đạt. Đã
 
 ### SC-094 · Kiểm soát cấu trúc URL và đối chiếu W50
 
-- [ ] F9401 Đọc đủ nhật ký và sổ rủi ro, chạy kiểm tra lịch sử, đăng ký so cặp trước khi chạy.
-- [ ] F9402 Kiểm bốn phương án trên các vị trí chung, tách nhóm, đối chiếu OOO 093 và pool 083 trên Kaggle.
-- [ ] F9403 Kiểm đủ 325 fit B3, 975 ngưỡng, độ phủ ghép, FPR, các lát cắt và độ nhạy nhóm lớn.
-- [ ] F9404 Báo song song B3 và W50 đúng mẫu số, ghi bằng chứng, giới hạn, nhật ký và bước sau.
+- [x] F9401 Đọc đủ nhật ký và sổ rủi ro, chạy kiểm tra lịch sử, đăng ký so cặp trước khi chạy.
+- [x] F9402 Kiểm bốn phương án trên các vị trí chung, tách nhóm, đối chiếu OOO 093 và pool 083 trên Kaggle.
+- [x] F9403 Kiểm đủ 325 fit B3, 975 ngưỡng, độ phủ ghép, FPR, các lát cắt và độ nhạy nhóm lớn.
+- [x] F9404 Báo song song B3 và W50 đúng mẫu số, ghi bằng chứng, giới hạn, nhật ký và bước sau.
+
+### Bằng chứng 094 · Cấu trúc URL và Recall
+
+[Kaggle 155746997 v1 COMPLETE](https://www.kaggle.com/code/thomastedison/phisinglenai-url-structure-094/versions/1) · [Báo cáo](../../../../reports/kaggle-094.md) · [So cặp](../../../../reports/kaggle-094/contrasts.csv) · [Bàn giao](../../../next_turn/2026-12-28-094-url-structure.md) · [Bài học](../../../rut_kinh_nghiem/2026-12-28-094-url-structure.md).
+
+Kế hoạch `8226bc6`, mã chạy `a3fac9a`. Kiểm đủ 94 cặp đến 093 và các lượt tiền đề. 325 fit B3, 975 ngưỡng, 25 fold OOO tái lập số đếm B3 của 093, 389 kiểm thử đạt. Trên 3.704 trang muộn, B3 FREE 66,38% / 1,10% và BOTH 66,21% / 1,03%. Δ Recall −0,17 điểm, khoảng 95% chứa 0. W50 FREE 76,01% / 1,31% và BOTH 75,40% / 1,26%. Δ Recall −0,61 điểm, khoảng 95% từ −0,90 đến −0,27. Không có mức tăng Recall W50 ổn định so OOO. Giữ mốc W50 86,27% / 1,40% toàn pilot riêng. Chưa xác minh thời gian pool B1. Giữ các khóa cũ, test và xác nhận đóng. Không dùng CompPhish. G2 chưa đạt.

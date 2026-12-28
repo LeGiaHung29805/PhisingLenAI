@@ -1,0 +1,31 @@
+{
+  "kernel": 155746997,
+  "version": 1,
+  "private": true,
+  "slug": "thomastedison/phisinglenai-url-structure-094",
+  "commit": "a3fac9afbbdfca31595dba65ec8581785a1dcdfa",
+  "script_lf": "ac32663e10bae7a98b750e7b3bb2978e15cc57042174ba8df58e4796cc5afe24",
+  "pull_windows": "98305c5149a64958b73adac824f936a963bc57f22054c932a4d4854217ff1058",
+  "files": {
+    "bootstrap.csv": "038c163fcce897a31fe64c8969050d83645fcd8f724651198bb6677b375b80b1",
+    "by_repeat.csv": "83331b4a3edd78186893b8427c8e0f501bae75d6d81afe98844f55a6b3394a5d",
+    "changes.csv": "9cb031e76796b30a280d0a376466c88c8d82acf5252549c2d6cafda219ae7b71",
+    "comparison.svg": "8ff822cc01068e5d4b60d1f662e0dd09031928e7629d196ebd028df95e864c55",
+    "config094.json": "84aa71fee4144b2d39c09c21bc5c48af108dc9926ee3e3a2cd6151fed1808936",
+    "contrasts.csv": "82260a8f3c7667422911d85ad061feda58d44601f204dcfe8790e5b8b8fa793c",
+    "cuts.json": "cf5433afc9b82474638b5b8e79ea3359d03c425f7649220e14d9dea9cd0a08de",
+    "effects.csv": "5c62697b6eb88e5187dd3dfaf64725a71dcf6ff9bfeed211a975603f646c6b12",
+    "folds.csv": "3bd00d2bedd1fd043157e226b8bef34d4fe3e60ad9300935cbee52ef2c15c6e2",
+    "historical.csv": "06b9f99dba4768c057a891393092673895c576e87a2b9f4b0e0e30d1e04b986f",
+    "history.csv": "4eb8eb3233d45e50fe2700fc9afc4ee15cfc6f20a5b6f76851e026571b29a2c5",
+    "kaggle-log.json": "b55f2efca5b595d7f906a16cd2e75e63814771dcab0d6d53aabd8c674ee8024c",
+    "loss.csv": "dab79892b1bc67498941d80075e1b01ce4f03f1332eda64e5e603c2275c3d3b5",
+    "matches.csv": "731bb475b061c73435de2d4de309d86bb30dabaa3221e0372cca8c85348191df",
+    "metrics.csv": "a34c80eb7560ab8671017b00cbaacbc447c9110a11e6403b977b0a6cbb08c114",
+    "pins.jsonl": "c24d7da9658863abef2def715406ea7cf50d6b71df88cff60d011031f3dc5ac8",
+    "roles.csv": "56f185254ba3d09875fdec58f80038bbb0744c77a238309b90ec15827b9ebf89",
+    "strata.csv": "9d515f3fd9e95f1600f66d77374d7cf51eee368856de1930a51c9096546d9a6d",
+    "summary.csv": "12075675ea0b7f9295fdc309901c28d2fc1d7e047a9b0390f2e6668bc08b26cc",
+    "support.csv": "33c0b6a9adb12dbcb79518b484471bd4c662713bcd9220a48812fb73b7f90711"
+  }
+}
