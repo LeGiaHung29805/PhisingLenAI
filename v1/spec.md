@@ -1,6 +1,6 @@
 # V1 · Hợp đồng ghép thử
 
-[Danh sách bản ghim](README.md) · [Kết quả P0](p0-guided-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
+[Danh sách bản ghim](README.md) · [Kết quả P0](p0-job-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
 
 ## Từ đầu vào đến hành động
 
@@ -112,3 +112,40 @@ Chỉ áp dụng cho release thử `v1-local-a137f3153d761def`, xác minh đang 
 Dùng 60 yêu cầu mỗi mức 1, 10, 30 sau 12 lượt khởi động. Ghi p50, p95 và p99 phía client cho từng B1, B3, số lỗi và kiểm kết quả. Không gộp lượt chạy có bộ đo vào kết quả nghiệm thu. Ghi tách biệt HTTP trên PG18 với nhiều tài khoản và HTTPS trên PG15 với các phiên cùng tài khoản. Không bỏ ghi trace, quyền, khóa, xác minh phiên bản hay đọc lại để đạt mục tiêu.
 
 Gemini có tối đa hai lượt EXPLAIN đang xử lý trên mỗi API. Phép thử tạo phiên và assessment độc lập, đồng ý riêng, chuẩn bị tới câu cuối rồi gửi đồng thời. So sánh số lượt giữ chỗ, đã gửi, thành công, bị hủy trước khi gửi với sổ DB. Không tự thử lại. Phải đọc lại cùng tư vấn và P1. Nếu không có chỗ, trả hướng dẫn chung không kèm căn cứ giả và không phát sinh token. Sau phép thử, trả tùy chọn tài khoản về tắt.
+
+## V1 · Câu có nhiều ý và cập nhật dữ kiện JOB
+
+[Báo cáo kiểm thử](p0-job-report.md) · [Bộ đọc cục bộ](overlay/src/phisinglenai/agents/local_input.py) · [Xác nhận trong React](overlay/frontend/src/features/verification/ContextPanel.tsx) · [Giao dịch B1](hotpath.py)
+
+### Đầu vào, trạng thái và quyền quyết định
+
+Đầu vào của worker gồm chủ đề người dùng chọn, câu tự do tối đa 500 ký tự, mã đã xác nhận của sự việc A và ID câu đang mở. Không lưu câu vào localStorage, gửi qua mạng hay đưa vào trace. Không gọi LLM. Nếu worker không tải được, dùng lựa chọn thủ công. Không cho phép đề xuất khi câu chứa dữ liệu riêng tư bị chặn, chỉ thị điều khiển hệ thống, đối tượng B, tình huống khác, lời kể của người ngoài hoặc trạng thái mâu thuẫn chưa có yêu cầu sửa.
+
+1. Kiểm tra ngữ cảnh trước khi bỏ dấu. Giữ đơn vị phân số và phần trăm. “50 nghìn” không có nghĩa là một nửa. “Chừ” chỉ thời điểm. “Y chang” mô tả sự giống nhau. Loại tình huống khác trước khi diễn giải tắt.
+2. Phân biệt yêu cầu rút thông tin với hành động rút tiền. Chỉ thay đổi trường được nêu trong yêu cầu. Giới hạn bằng các vế “còn”, “giữ nguyên”, “đừng xóa”. Không xóa khi người dùng nói chưa muốn rút, hoặc một câu rút cùng lúc cả hai trường. Nếu nhận ra đính chính, đề xuất giá trị mới kèm giá trị cũ. Không suy ra khoản cọc từ lời giục, hồ sơ, mã xác thực, số điện thoại hay tài khoản đăng nhập.
+3. So sánh giá trị xác định được với trạng thái hiện tại. Gặp cùng giá trị thì loại khỏi tập thay đổi. Trùng hết trả `known`. Có mâu thuẫn chưa xác định là sửa trả `conflict`. Đã nộp đủ trả `unsupported` nếu đọc được chắc chắn và không có mã tương ứng. Trường hợp thiếu chứng cứ trả `unclear`. Các trạng thái này đều có mảng thay đổi rỗng và không tạo đề xuất lên server.
+4. Với `preview`, trả một thay đổi hoặc hai thay đổi có thứ tự. Mỗi thay đổi gồm `topic`, `code`, `previous`, `retract`. Hai ý mới cùng sự việc mở phần cọc trước, bên nhận sau. Nếu đã xác nhận một ý, chỉ mở phần còn thiếu. Không tự động ghi, không tự động gửi xác nhận thứ hai. Giao diện chỉ gửi mã. Chữ tự do không trở thành lệnh gọi công cụ.
+5. Sau khi duyệt ý thứ nhất, đọc lại bản lưu. Chỉ đề xuất ý thứ hai khi revision tăng đúng một, thấy đúng mã vừa xác nhận và chưa có mã bên nhận. Nếu đã có thay đổi từ tab khác, quyền hết hạn, kết quả đọc sai hoặc không chắc lệnh trước có thành công, dừng và đọc lại. Hủy ý thứ hai vẫn giữ ý thứ nhất. Tải lại trang sẽ bỏ phần nháp chưa duyệt. Không cộng lượt rủi ro hoặc ghi câu trả lời giả.
+6. Khi đã đủ hai thông tin, chấm dứt hỏi thêm. Sau khi rút, dùng dấu rút ở đầu lịch sử để bỏ câu đã xử lý. Giữ quy tắc trên máy chủ cho nguồn đã thu hồi, câu hỏi rủi ro, lời khuyên và nhóm trộn. Phần kế hoạch đang áp dụng cho ba chủ đề, hai trường mỗi chủ đề, mã độc lập trên phiên của bản KB được ghim. Không ghép các sự việc khác nhau.
+
+| Người dùng nói | Đã lưu | Phản hồi cần kiểm |
+|---|---|---|
+| “Bên nhận vẫn như cũ, mình mới chuyển 50% tiền cọc.” | Chưa có | Hai đề xuất cần duyệt riêng. Khi đã đủ, hiện cả hai hướng dẫn cùng nguồn. |
+| “Tui nộp nửa cọc rồi, giờ họ đổi tài khoản.” | PART_PAID | Chỉ đề xuất CHANGED. |
+| “Mình chưa nộp hồ sơ ứng tuyển.” | SAME | Giữ nguyên. Không suy ra UNPAID. |
+| “Chưa nộp nốt phần còn lại.” | CHANGED | Không kết luận đã nộp bao nhiêu. |
+| “Đính chính, em chưa đặt cọc dù họ nhắc liên tục.” | PART_PAID và SAME | Chỉ đề xuất sửa PART_PAID thành UNPAID. |
+| “Xóa riêng ý về đầu mối thu tiền cọc, giữ phần đã ứng.” | PART_PAID và SAME | Chỉ rút SAME. Không hỏi lại bên nhận. |
+| “Đã đóng đủ tiền cọc.” | SAME | Báo giới hạn của kho mã. Không tự gán PART_PAID. |
+
+### Kiểm độ chính xác và độ trễ
+
+- Dùng [60 ca JOB có chủ đích](runtime/job_eval.py) để đo tập thay đổi có thứ tự, kể cả khi không nên đề xuất mã nào. Đo riêng [480 lượt thay đổi](runtime/job_replay.py) từ 240 cặp 8.2 cũ. Mỗi nhánh nhận đúng hai mã người dùng từng xác nhận, cùng câu sửa hoặc rút. Nhánh và nhãn đích chỉ phục vụ chấm. Một đề xuất đúng phải giữ nguyên trường còn lại. Kiểm câu hỏi kế tiếp sau khi giả lập duyệt. Đây là hồi quy đã dùng khi phát triển. Duy trì riêng phép [đọc toàn hội thoại không có xác nhận sẵn](runtime/rag_replay.py).
+- Phải xác thực hạn mức, chủ thể, thế hệ giữ chỗ, quyền giải thích, tính toàn vẹn nguồn, thời hạn, sự đồng nhất phiên bản và hash trước khi chấp nhận bản ghi. Quyền đã khóa chỉ có hiệu lực trong chính giao dịch và chính đối tượng claim. Luôn kiểm lại hạn giữ chỗ khi hoàn thành. Không đưa điểm hay kết quả đánh giá cũ vào bộ nhớ đệm dùng chung. Không gửi lại POST khi mất kết nối.
+- Đo lại M12 với 60 yêu cầu mỗi mức. Bổ sung [phép thử kết nối riêng](steady.py) cho mỗi người một danh tính, một kết nối HTTP, 20 yêu cầu nối tiếp, cùng xuất phát và không nghỉ giữa các yêu cầu. Chạy lần lượt 10, 20, 30 người. Tính p95 trên toàn bộ mẫu từng mức, gồm chi phí gửi và nhận, tính cả lượt đầu. Đo riêng thời gian từ trace. Đề xuất đạt khi từng mức đều dưới 150 ms, không mất mẫu, sai điểm, nhãn, tuyến, phiên bản, ID hoặc trace. Không lấy số trung bình qua các mức hay bỏ lượt chậm. Giữ riêng đường HTTPS trên PostgreSQL 15 có cùng tài khoản.
+
+### Điều kiện nghiệm thu B1
+
+- Hai lượt bắt buộc trên PG18 dùng sáu tiến trình, pool tám kết nối mỗi tiến trình, kế hoạch SQL tự động. Một lượt HTTP trực tiếp, một lượt HTTPS qua cùng mã gateway V1, kiểm chứng chỉ máy chủ và xác minh `fsync=on`, `synchronous_commit=on`. Cấp danh tính thử trước giờ đo. Phép thử PostgreSQL 15 có OIDC thực hiện riêng trên cụm thử ở máy cục bộ.
+- Với mỗi lượt mới, đối chiếu từng trace kết thúc có thời gian, đúng ID và biên nhận đầu vào cùng attempt. Không đưa lượt lỗi vào thay lượt hoàn tất. Ghi rõ mẫu thiếu, dừng khi mất trace hoặc sai kết quả. Chỉ ghi mã lỗi DB an toàn, không ghi câu lệnh, tham số, token hoặc hồ sơ người dùng.
+- [Bộ chấm](runtime/job_proof.py) phải phân biệt kiểm thử chức năng và điều kiện p95. Không thay kết quả thông thường bằng lượt có gắn bộ đo, ép kế hoạch SQL hay tăng số tiến trình. Khi xét phát hành dùng `--require-slo` và kiểm riêng các lượt dở dang. [Các bài kiểm biên](runtime/test_job_proof.py) xác nhận đúng 150 ms vẫn trượt, từ chối mẫu thiếu và cấu hình không ghi bền vững. [Kết quả thực đo](p0-job-report.md).

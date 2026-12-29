@@ -186,3 +186,7 @@ def apply(files):
             anchor
             + " as sql_text\nfrom functools import lru_cache\ntext = lru_cache(maxsize=32)(sql_text)",
         )
+
+    from hotpath import apply as optimize_transactions
+
+    optimize_transactions(files)

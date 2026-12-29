@@ -14,11 +14,12 @@ from assemble import DEST, ROOT, assemble
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=["api", "browser", "xai", "focus", "clock", "burst"])
+    parser.add_argument("stage", choices=["api", "browser", "xai", "focus", "clock", "burst", "steady"])
     parser.add_argument("--pg-bin", type=Path, required=True)
     parser.add_argument("--replay", type=Path)
+    parser.add_argument("--evidence-dir", type=Path)
     args = parser.parse_args()
-    if args.stage in {"xai", "api", "focus", "burst"} and not args.replay:
+    if args.stage in {"xai", "api", "focus", "burst", "steady"} and not args.replay:
         parser.error("--replay is required for the real research models")
     if args.replay and not (args.replay / "reference.json").is_file():
         parser.error("expected local replay root, no model download")
@@ -52,23 +53,26 @@ def main():
     env.update(PYTHONPATH=str(DEST / "src"), PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
     # Match stack.env on a single host. Spawning a BLAS thread pool per API
     # process consumes the Windows commit budget even on the native score path.
+    if args.stage == "steady":
+        env["PYTHONPATH"] += os.pathsep + str(Path(__file__).resolve().parent)
     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     python = DEST / ".venv/Scripts/python.exe"
     if not python.is_file():
         subprocess.run(["uv", "sync", "--locked", "--group", "ml"], cwd=DEST, env=env, check=True)
-    out = ROOT / "artifacts/runs/checks"
+    out = args.evidence_dir.resolve() if args.evidence_dir else ROOT / "artifacts/runs/checks"
     out.mkdir(exist_ok=True, parents=True)
     run = Path(tempfile.mkdtemp(prefix=args.stage + "-", dir=out))
     print("Evidence", run, flush=True)
     for key in ("M4_EVIDENCE_DIR", "M11_EVIDENCE_DIR", "M12_EVIDENCE_DIR"):
         env[key] = str(run)
-    if args.stage in {"xai", "api", "focus", "burst"}:
+    if args.stage in {"xai", "api", "focus", "burst", "steady"}:
         env["M5_REPLAY_ROOT"] = str(args.replay.resolve())
     if args.stage == "api":
         env.update(M12_BURST="1", M12_REVOKE_DRILL="1")
     if args.stage == "burst":
         env["M12_BURST"] = "1"
     targets = {
+        "steady": [str(Path(__file__).with_name("steady.py").resolve())],
         "burst": ["tests/integration/test_replay_burst.py"],
         "api": ["tests"],
         "browser": ["frontend/tests/test_assessment_browser.py", "frontend/tests/test_admin_browser.py"],
@@ -114,13 +118,14 @@ def main():
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
+        durable = args.stage == "steady" and env.get("PLA_STEADY_TLS") == "1"
         server(
             "pg_ctl",
             "-l",
             path / "server.log",
             "-w",
             "-o",
-            f"-F -h 127.0.0.1 -p {port} -c timezone=UTC -c jit=off",
+            ("" if durable else "-F ") + f"-h 127.0.0.1 -p {port} -c timezone=UTC -c jit=off",
             "start",
         )
         try:
@@ -149,6 +154,11 @@ def main():
                     "--show-capture=no",
                     "-p",
                     "no:cacheprovider",
+                    *(
+                        ["--import-mode=importlib", "--rootdir=.", "-c", "pyproject.toml"]
+                        if args.stage == "steady"
+                        else []
+                    ),
                     *targets[args.stage],
                 ],
                 "test.log",

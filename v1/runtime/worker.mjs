@@ -15,7 +15,7 @@ async function prepare() {
     py.FS.mkdirTree(path.slice(0, path.lastIndexOf('/')))
     py.FS.writeFile(path, contents)
   }
-  py.runPython('import json\nfrom agents.local_input import propose')
+  py.runPython('import json\nfrom agents.local_input import interpret')
   return py
 }
 let runtime
@@ -24,7 +24,7 @@ self.onmessage = async ({ data }) => {
     const py = await (runtime ??= prepare())
     py.globals.set('payload', JSON.stringify(data))
     try {
-      self.postMessage({ proposal: JSON.parse(py.runPython('json.dumps(propose(**json.loads(payload)))')) })
+      self.postMessage(JSON.parse(py.runPython('json.dumps(interpret(**json.loads(payload)))')))
     } finally {
       py.globals.delete('payload')
     }

@@ -29,7 +29,8 @@ from psycopg import sql
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 APP = ROOT / "artifacts/runs/app"
-HOME = Path(os.environ["LOCALAPPDATA"]) / "PhisingLenAI/v1-stack"
+ISOLATED = os.getenv("PLA_V1_JOB_STACK") == "1"
+HOME = Path(os.environ["LOCALAPPDATA"]) / "PhisingLenAI" / ("v1-job" if ISOLATED else "v1-stack")
 PG = Path(os.environ["ProgramFiles"]) / "PostgreSQL/15/bin"
 PY = APP / ".venv/Scripts/python.exe"
 HOST = "127.0.0.1"
@@ -42,6 +43,15 @@ PUBLIC = {
     "pg": 18447,
 }
 PORTS = [18445, 18446, 18448, 18449, 18450, 18451]
+if ISOLATED:
+    PORTS = [port + 1000 for port in PORTS]
+    PUBLIC.update(
+        origin="https://127.0.0.1:19443",
+        issuer="https://127.0.0.1:19444",
+        audience="https://127.0.0.1:19443/api",
+        ports=PORTS[:2],
+        pg=19447,
+    )
 if (HOME / "public.json").is_file():
     current = json.loads((HOME / "public.json").read_bytes())["ports"]
     if current not in (PORTS[:2], PORTS[:4], PORTS):
@@ -95,6 +105,7 @@ def env(**values):
         "PYTHONUTF8": "1",
         "PYTHONPATH": str(APP / "src"),
         "PLA_HOME": str(HOME),
+        "PLA_V1_JOB_STACK": str(int(ISOLATED)),
         "PYTHONDONTWRITEBYTECODE": "1",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
@@ -102,7 +113,7 @@ def env(**values):
     }
 
 
-def certificates():
+def certificates(folder=HOME):
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "PhisingLenAI loopback")])
     now = datetime.now(UTC)
@@ -120,8 +131,8 @@ def certificates():
         )
         .sign(key, hashes.SHA256())
     )
-    (HOME / "server.pem").write_bytes(cert.public_bytes(serialization.Encoding.PEM))
-    (HOME / "server.key").write_bytes(
+    (folder / "server.pem").write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    (folder / "server.key").write_bytes(
         key.private_bytes(
             serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
         )
@@ -156,7 +167,7 @@ def provision(model_dir):
             or digest((folder / WEIGHT_FILE[mode]).read_bytes()) != WEIGHTS[mode]
         ):
             raise ValueError("Unexpected research bundle")
-    for port in [18443, 18444, *PUBLIC["ports"], PUBLIC["pg"]]:
+    for port in [PUBLIC["pg"] - 4, PUBLIC["pg"] - 3, *PORTS, PUBLIC["pg"]]:
         with socket.socket() as sock:
             sock.bind((HOST, port))
     HOME.mkdir(parents=True)
@@ -218,7 +229,7 @@ def provision(model_dir):
         secret.unlink()
     with (HOME / "pg/postgresql.conf").open("a", encoding="utf8") as out:
         out.write(
-            "\nlisten_addresses='127.0.0.1'\nport=18447\njit=off\ntimezone='UTC'\nlog_min_error_statement=panic\nlog_parameter_max_length_on_error=0\n"
+            f"\nlisten_addresses='127.0.0.1'\nport={PUBLIC['pg']}\njit=off\ntimezone='UTC'\nlog_min_error_statement=panic\nlog_parameter_max_length_on_error=0\n"
         )
     start_pg()
     database()
@@ -565,6 +576,7 @@ def start(explain_key=None):
             **({"GEMINI_API_KEY": explain_key, "PLA_GEMINI_EXPLAIN": "1"} if explain_key else {}),
             PLA_REVIEW_ARCHIVE=str(ROOT / "data/raw/agent-vn/v1-sources"),
             PLA_PREFILL="1",
+            PLA_REPLAY_POOL="1",
             DB_POOL_SIZE="8",
             REQUESTS_PER_MINUTE="1200",
             **native(),

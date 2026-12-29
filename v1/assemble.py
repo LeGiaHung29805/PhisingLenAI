@@ -61,6 +61,11 @@ def assemble():
     replacement = (ROOT / "v1/cutoff.txt").read_text(encoding="utf8").rstrip()
     files[timing] = code.replace(previous_clock, replacement).encode()
 
+    def edit(source, old, new):
+        if source.count(old) != 1:
+            raise ValueError("unexpected assembly anchor")
+        return source.replace(old, new)
+
     def insert(name, anchor, value):
         source = files[name].decode().replace("\r\n", "\n")
         if source.count(anchor) != 1:
@@ -90,6 +95,16 @@ def assemble():
         "import { Feedback } from './Feedback'",
         "import { ContextPanel, contextPlan } from './ContextPanel'",
     )
+    insert(
+        page,
+        "  const [generation, reset] = useState(0)",
+        "  const [contextBusy, pauseQuestion] = useState(false)",
+    )
+    files[page] = edit(
+        files[page].decode(),
+        "<Question key={generation} session={session} busy={busy || !!error}",
+        "<Question key={generation} session={session} busy={busy || !!error || contextBusy}",
+    ).encode()
     # Preserve edits to prior generic turns. Hide the old unanswered risk
     # question while the focused, independently confirmed context is on screen.
     insert(
@@ -108,7 +123,7 @@ def assemble():
         '      <div className="actions footer-actions">',
         """      {active && <ContextPanel key={session.session_id + '-' + session.session_version}
         account={account} assessment={item.assessment_id} session={session}
-        locked={busy || !!error} refresh={reload} submit={change}/>}""",
+        locked={busy || !!error} pauseQuestion={pauseQuestion} refresh={reload} submit={change}/>}""",
     )
     insert(
         "frontend/tests/test_assessment_browser.py",
@@ -145,11 +160,6 @@ def assemble():
     if original.count(binding) != 1:
         raise ValueError("Unknown load test")
     original = original.replace(binding, "json=body, headers=users[i % total_users]")
-
-    def edit(source, old, new):
-        if source.count(old) != 1:
-            raise ValueError("unexpected burst test")
-        return source.replace(old, new)
 
     original = edit(
         original,

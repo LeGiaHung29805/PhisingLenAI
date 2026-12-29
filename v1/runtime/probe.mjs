@@ -615,6 +615,50 @@ async function userScreen() {
   await button('Hoàn tất tư vấn').click()
   await page.getByText(entries.find((e) => e.code === 'SAME').guide, { exact: false }).waitFor()
   report.shortReply = { initial: 'SAME', answer: 'PART_PAID', abstained: 2 }
+  for (const cancel of [true, false]) {
+    step('JOB two facts ' + (cancel ? 'cancel' : 'confirm'))
+    await button('Kiểm tra mới').click()
+    await page.locator('#address').fill(sample.url)
+    await button('Kiểm tra').click()
+    await button('Bắt đầu xác minh').click()
+    await open()
+    const start = proposed.length
+    await say('Mình chưa nộp hồ sơ ứng tuyển.')
+    await page.getByText('Chưa xác định được một thay đổi.', { exact: false }).waitFor()
+    check(proposed.length === start, 'file is not money')
+    await say('Bên nhận vẫn như cũ, mình mới chuyển 50% tiền cọc.')
+    await page.getByText('Có hai ý trong câu.', { exact: false }).waitFor()
+    check(proposed.length === start + 1 && proposed.at(-1).code === 'PART_PAID', 'amount only')
+    await button('Xác nhận dữ kiện').click()
+    await page.getByText('Đã lưu ý thứ nhất.', { exact: false }).waitFor()
+    await button('Hủy xem trước').waitFor()
+    check(proposed.length === start + 2 && proposed.at(-1).code === 'SAME' &&
+      proposed.at(-1).revision === 1, 'beneficiary requires next revision')
+    if (cancel) {
+      await button('Hủy xem trước').click()
+      await page.locator('[data-guidance="v1-JOB-1"]').waitFor()
+      await open()
+      await say('Tui đã chuyển một nửa cọc rồi.')
+      await page.getByText('Không cần xác nhận lại.', { exact: false }).waitFor()
+      check(proposed.length === start + 2, 'no duplicate preview')
+      await say('Tui nộp nửa cọc rồi, giờ họ đổi tài khoản.')
+      await button('Xác nhận dữ kiện').click()
+      check(proposed.length === start + 3 && proposed.at(-1).code === 'CHANGED' &&
+        proposed.at(-1).revision === 1, 'only new fact after cancellation')
+    } else {
+      await button('Xác nhận dữ kiện').click()
+    }
+    const end = page.locator('[data-guidance="v1-JOB-done"]')
+    await end.waitFor()
+    const payee = cancel ? 'CHANGED' : 'SAME'
+    for (const code of ['PART_PAID', payee])
+      await end.getByText(entries.find((e) => e.code === code).guide, { exact: false }).waitFor()
+    check(await end.getByRole('button').count() === 1, 'only finish remains')
+    await button('Hoàn tất tư vấn').click()
+    await page.getByText(entries.find((e) => e.code === payee).guide, { exact: false }).waitFor()
+  }
+  report.jobFlow = { distinctTurns: 2, rejectedUnrelated: 2, duplicateProposals: 0,
+    cancelledNext: 1, final: ['PART_PAID+CHANGED', 'PART_PAID+SAME'] }
 }
 let trace
 async function referenceCheck() {
