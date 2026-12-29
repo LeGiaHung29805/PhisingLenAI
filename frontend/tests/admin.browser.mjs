@@ -18,16 +18,23 @@ export async function adminScenarios({ actor, login, capture, heading, button, f
       assert(!p.url().includes('ticket') && !p.url().includes(process.env.M11_INCIDENT))
       await capture(p, 'm11-' + label)
     }
-    async function confirm(p, label, reason, endpoint, code = 200) {
+    async function prepareDialog(p, label, reason) {
       await button(p, label).first().click()
       const dialog = p.getByRole('dialog', { name: label })
       await dialog.getByLabel('Lý do').selectOption(reason)
-      const pending = p.waitForResponse(at(endpoint))
-      await dialog.getByRole('button', { name: 'Xác nhận' }).click()
-      const response = await pending
+      return dialog
+    }
+    async function submitDialog(p, dialog, label, endpoint, code) {
+      const [response] = await Promise.all([
+        p.waitForResponse(at(endpoint)),
+        dialog.getByRole('button', { name: 'Xác nhận' }).click(),
+      ])
       assert.equal(response.status(), code, label)
       await dialog.waitFor({ state: 'hidden' })
       return response
+    }
+    async function confirm(p, label, reason, endpoint, code = 200) {
+      return submitDialog(p, await prepareDialog(p, label, reason), label, endpoint, code)
     }
     await login(page, '#/admin')
     await heading(page, 'Lưu lượng API')
@@ -229,10 +236,14 @@ export async function adminScenarios({ actor, login, capture, heading, button, f
     await button(mobile, 'Xác thực phiếu').click()
     const prepared = await confirm(mobile,'Chuẩn bị JSON','QUALITY_AUDIT',monitor + '/exports',202)
     const receipt = await prepared.json()
-    const downloaded = mobile.waitForEvent('download')
-    await confirm(mobile,'Tải JSON','QUALITY_AUDIT',monitor + '/exports/' + receipt.export_id + '/download')
+    // Arm the download only after the reason is selected, just before the single-use request.
+    const exportDialog = await prepareDialog(mobile, 'Tải JSON', 'QUALITY_AUDIT')
+    const [downloaded] = await Promise.all([
+      mobile.waitForEvent('download'),
+      submitDialog(mobile, exportDialog, 'Tải JSON', monitor + '/exports/' + receipt.export_id + '/download', 200),
+    ])
     const hash = createHash('sha256')
-    for await (const buffer of await (await downloaded).createReadStream()) hash.update(buffer)
+    for await (const buffer of await downloaded.createReadStream()) hash.update(buffer)
     assert.equal(hash.digest('hex'), receipt.sha256)
     await mobile.getByText(/Đã xác minh SHA-256/).waitFor()
     await screen(mobile, '15-download')
