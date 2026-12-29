@@ -85,13 +85,30 @@ def assemble():
     )
 
     page = "frontend/src/features/verification/VerificationPage.tsx"
-    insert(page, "import { Feedback } from './Feedback'", "import { ContextPanel } from './ContextPanel'")
+    insert(
+        page,
+        "import { Feedback } from './Feedback'",
+        "import { ContextPanel, contextPlan } from './ContextPanel'",
+    )
+    # Preserve edits to prior generic turns. Hide the old unanswered risk
+    # question while the focused, independently confirmed context is on screen.
+    insert(
+        page,
+        '  return <fieldset className="question" disabled={busy}>',
+        "  if (contextPlan(s) && !s.answers?.length) return null",
+    )
+    insert(
+        page,
+        '    <div className="question-heading row between">',
+        "    {(!contextPlan(s) || editing) && <>",
+    )
+    insert(page, "  </fieldset>", "    </>}")
     insert(
         page,
         '      <div className="actions footer-actions">',
         """      {active && <ContextPanel key={session.session_id + '-' + session.session_version}
         account={account} assessment={item.assessment_id} session={session}
-        locked={busy || !!error} refresh={reload}/>}""",
+        locked={busy || !!error} refresh={reload} submit={change}/>}""",
     )
     insert(
         "frontend/tests/test_assessment_browser.py",
@@ -108,6 +125,73 @@ def assemble():
         "  await page.getByText('Nhập câu trả lời ngắn').click()",
         (ROOT / "v1/browser-flow.mjs").read_text(encoding="utf8").rstrip(),
     )
+    insert(
+        "frontend/tests/test_assessment_browser.py",
+        "        save = app.state.telemetry._save",
+        """        import os
+        if os.getenv("PLA_PROFILE_B1")=="1" and settings.model_root:
+            from tests.latency_probe import install
+            install(app,pool)""",
+    )
+    load_test = "tests/integration/test_replay_burst.py"
+    insert(
+        load_test,
+        "        report = []",
+        """        total_users = 30 if os.getenv("PLA_DISTINCT_USERS") == "1" else 1
+        users = [case.auth] + [grant(case, identity, "USER")[1] for _ in range(total_users-1)]""",
+    )
+    original = files[load_test].decode().replace("\r\n", "\n")
+    binding = "json=body, headers=case.auth"
+    if original.count(binding) != 1:
+        raise ValueError("Unknown load test")
+    original = original.replace(binding, "json=body, headers=users[i % total_users]")
+
+    def edit(source, old, new):
+        if source.count(old) != 1:
+            raise ValueError("unexpected burst test")
+        return source.replace(old, new)
+
+    original = edit(
+        original,
+        "with socket() as left, socket() as right:",
+        """from contextlib import ExitStack
+        count = int(os.getenv("PLA_TEST_WORKERS","2"))
+        assert count in {2,4,6}
+        with ExitStack() as stack:
+            endpoints = [stack.enter_context(socket()) for _ in range(count)]""",
+    )
+    original = edit(original, "for sock in (left, right):", "for sock in endpoints:")
+    original = edit(original, "for sock in (left, right)]", "for sock in endpoints]")
+    original = edit(
+        original, "case.settings, [left, right], tmp_path", "case.settings, endpoints, tmp_path"
+    )
+    original = edit(original, "(i + i // 12) % 2", "(i + i // 12) % count")
+    original = edit(original, "mode=mode,", "mode=mode, users=total_users, workers=count,")
+    # The test server closes idle sockets after one second. Retire them earlier
+    # on the client. A failed POST is never replayed by the harness.
+    original = edit(
+        original,
+        "httpx.Client(trust_env=False, timeout=20)",
+        "httpx.Client(trust_env=False, timeout=20, limits=httpx.Limits(max_keepalive_connections=40,keepalive_expiry=0.45))",
+    )
+    original = edit(
+        original,
+        "row, results = measure(analyze, concurrency, 60)",
+        "from tests.latency_probe import sample_database\n                        row, results = sample_database(case.db.owner, analyze, concurrency, 60, mode)",
+    )
+    files[load_test] = original.encode()
+    browser = "frontend/tests/test_assessment_browser.py"
+    source = files[browser].decode()
+    source = edit(
+        source,
+        "    pool = Database(dsn)",
+        """    import os
+    width=int(os.getenv("PLA_TEST_POOL","5"))
+    assert width in (4,5,8,10,16)
+    pool = Database(dsn,pool_size=width)""",
+    )
+    files[browser] = source.encode()
+
     from optimize import apply
 
     apply(files)
@@ -127,7 +211,12 @@ def assemble():
         "frontend/src/features/admin/ReferenceCheck.tsx",
         "frontend/src/features/verification/ContextPanel.tsx",
         "src/phisinglenai/inference/replay_native.py",
+        "src/phisinglenai/persistence/replay_warm.py",
+        "src/phisinglenai/agents/guided.py",
+        "src/phisinglenai/agents/v1_decisions.json",
+        "tests/latency_probe.py",
         "tests/unit/test_v1_gemini.py",
+        "tests/unit/test_v1_guided.py",
         "tests/unit/test_v1_input.py",
         "src/phisinglenai/agents/v1_review.json",
         "src/phisinglenai/agents/reference_review.py",

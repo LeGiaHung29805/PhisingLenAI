@@ -1,6 +1,6 @@
 # V1 · Hợp đồng ghép thử
 
-[Danh sách bản ghim](README.md) · [Kết quả P0](p0-app-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
+[Danh sách bản ghim](README.md) · [Kết quả P0](p0-guided-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
 
 ## Từ đầu vào đến hành động
 
@@ -39,7 +39,7 @@
 Bản thử có ba câu độc lập về thúc ép, yêu cầu mật khẩu hoặc mã xác thực, và yêu cầu cài ứng dụng. Mỗi câu có lời giải thích. Cả ba đặt `separate_event=false`. Một mã khai báo về tình trạng trả cọc, nhận khoản rút hay quyền điều khiển máy không đồng nghĩa với câu trả lời YES của ba câu đó. Bản thử để trống mappings cho cả 12 mã.
 
 - Nội dung gốc tổng hợp gồm mã, nhãn xác nhận, hành động và câu hỏi. Tính SHA-256 trên JSON chuẩn hóa, giữ bản gốc riêng tại máy. URI dưới tên miền `v1.test` là định danh thử. Không tải nội dung từ URI này. Một editor tạo nháp, tài khoản reviewer duyệt đúng hash, tài khoản release phát hành đúng phiên bản. Các tài khoản được tự động hóa trên cùng máy. Thời hạn bản thử 28 ngày.
-- [Quy tắc bổ sung](context_advice.txt) chỉ xét phiên đã hoàn thành, tuyến VERIFY, KB quản lý, RAG được bật và có câu trả lời cấu trúc toàn NO. Chỉ dùng một hoặc hai mục đang có hiệu lực của cùng nhóm, cùng sự việc A, chưa ánh xạ sang sự kiện rủi ro. Mã mục phải khớp `context-{topic}-{code}`. Mỗi mục có dẫn chiếu `ITEM:{release}:{item}`. Đọc lại từ bản đã ghim và giới hạn bởi hạn ngắn nhất. Rút dữ kiện thì không lấy hướng dẫn từ đầu cũ. P1 bất biến.
+- [Quy tắc bổ sung](context_advice.txt) chỉ xét phiên đã hoàn thành, tuyến VERIFY, KB quản lý, RAG được bật và có câu trả lời cấu trúc toàn NO. Bản V1 có câu hỏi theo dữ kiện ở dưới cho phép tập trả lời cấu trúc rỗng nếu đã xác nhận mã độc lập. Không thêm câu trả lời âm để đạt điều kiện này. Chỉ dùng một hoặc hai mục đang có hiệu lực của cùng nhóm, cùng sự việc A, chưa ánh xạ sang sự kiện rủi ro. Mã mục phải khớp `context-{topic}-{code}`. Mỗi mục có dẫn chiếu `ITEM:{release}:{item}`. Đọc lại từ bản đã ghim và giới hạn bởi hạn ngắn nhất. Rút dữ kiện thì không lấy hướng dẫn từ đầu cũ. P1 bất biến.
 - YES đi theo logic rủi ro đã có của M9. UNKNOWN, thiếu căn cứ hoặc ghép lẫn nhiều sự việc phải giữ đường an toàn, không gán căn cứ của một trường hợp khác. Mất hiệu lực nguồn thì không trả lại hướng dẫn cũ. Không tự phát hành nguồn cách ly, không dùng bản thử để khẳng định đã kiểm tra quyền tái sử dụng hay độ đúng ngoài thực tế.
 
 ### Đo tải và khôi phục
@@ -76,3 +76,39 @@ Tách kết quả tải ngắn với kết quả nghiệm thu trên máy đích.
 ### Hàng đợi và phục hồi
 
 [Worker hàng đợi](runtime/outbox.py) kiểm lịch sử, đối tượng và xử lý tối đa 100 sự kiện theo thứ tự ưu tiên của bộ dọn dữ liệu hiện hữu. Hiệu ứng và ACK trong một giao dịch. Bỏ qua revision cũ, giữ xử lý lại và giới hạn của hàng đợi. Lặp sau 30 giây hoặc một giây sau lô đầy xử lý thành công. Heartbeat quá 90 giây, tệp lỗi hoặc bản ghi bị chặn làm kiểm trạng thái thất bại. Bảo trì tổng hợp tiếp tục theo lịch 15 phút. Kiểm phục hồi bổ sung 29 tệp nghiên cứu, khóa nội dung hai sổ Gemini và đối chiếu với bản chính trong cửa sổ tĩnh. Không tự đóng incident.
+
+## V1 · Chọn câu hỏi sau khi xác nhận
+
+[Bộ chọn phía server](overlay/src/phisinglenai/agents/guided.py) · [Nội dung và đoạn nguồn](overlay/src/phisinglenai/agents/v1_decisions.json) · [Web Worker](overlay/src/phisinglenai/agents/local_input.py) · [Màn hình xác minh](overlay/frontend/src/features/verification/ContextPanel.tsx) · [Kiểm thử](overlay/tests/unit/test_v1_guided.py)
+
+### Điều kiện vào và dữ liệu
+
+Chỉ áp dụng cho release thử `v1-local-a137f3153d761def`, xác minh đang mở và đã có thay đổi. Sau khi lưu, cả thao tác xác nhận tay lẫn xác nhận đề xuất cục bộ đều tải lại assessment. Server dùng revision hiện tại, các đầu `context_head` đang trỏ tới `context_event` của cùng phiên và cùng release. Bản nháp, đoạn chat, nguồn hết hiệu lực và giá trị đã thay thế đều không được dùng làm chứng cứ.
+
+| Nhóm | Khi thiếu thông tin thứ nhất | Khi thiếu thông tin thứ hai |
+|---|---|---|
+| JOB | Chưa nộp cọc hoặc đã nộp một phần | Bên nhận ban đầu hoặc đã thay đổi |
+| INVEST | Số dư trên sàn hoặc đã kiểm tiền vào ngân hàng | Phí trừ trong khoản rút hoặc phải nộp riêng |
+| RECOVERY | Chưa trả hoặc đã trả phí cho dịch vụ lấy lại tiền | Chưa cho hoặc đã cho điều khiển máy |
+
+- Chỉ dùng các mục độc lập cùng nhóm và đối tượng A. Kiểm mã, trường thông tin, nội dung, mã mục, hash nguồn và ánh xạ sự kiện. Chủ đề lẫn nhau, đối tượng khác, rủi ro đã trả lời YES hoặc UNKNOWN tiếp tục qua M7/M9. Không suy ra đã lộ mã, đã chuyển tiền hay đã cài phần mềm từ một câu về phí.
+- Với một trường còn thiếu, trả câu hỏi kèm lý do, hai lựa chọn phù hợp và cách kết thúc nếu chưa rõ hoặc không có đáp án phù hợp. Khi đã đóng đủ tiền cọc, không gán `PART_PAID`. V1 chưa có mã khẳng định nộp đủ. Người dùng có thể kết thúc với phần đã biết.
+- Xem một trường vừa rút là đã xử lý trong cùng chủ đề. Không chọn lại trường đó, không dùng giá trị cũ. Rút hết thì bỏ tư vấn riêng và cho phép bổ sung hoặc kết thúc với hướng dẫn chung. Hai trường đủ thì chỉ còn hoàn tất, chỉnh sửa hoặc rút. Bổ sung lại bằng tay vẫn được.
+- Câu trả lời ngắn chỉ được diễn giải theo đúng mã câu hỏi khi có đúng một trường cùng nhóm, cùng đối tượng đã xác nhận. Ví dụ sau khi xác nhận bên nhận như cũ, “tui cọc phân nửa rồi á” có thể mở bản xem trước cho `PART_PAID`. Không lấy “có”, “không”, “chưa chuyển nốt” hoặc “chưa xác nhận là đã trả” làm câu khẳng định. Một thay đổi luôn cần người dùng đồng ý.
+
+### Giao thức phiên
+
+1. `session.context_plan` là phần mở rộng của bản lắp V1, không thay schema OpenAPI chính. Trả `topic`, `confirmed`, `options`, `question`, `prompt`, `why`. Trường `text` và `refs` chỉ xuất hiện nếu tra cứu qua kiểm soát M9 trả được mẫu. Có thể xem hướng dẫn ngay khi còn thiếu một ý. Không tạo bản ghi gửi LLM từ bản xem trước.
+2. Trên giao diện, thay bộ nút Có/Không của câu rủi ro chưa trả lời bằng lựa chọn có nhãn cụ thể. Vẫn có thể sửa câu rủi ro đã trả lời trước đó. Bấm một lựa chọn mới chỉ mở đề xuất. Mỗi lượt ghi có kiểm revision, mã yêu cầu và quyền sở hữu. Thông tin chữ tự do ở trong trình duyệt.
+3. Khi người dùng muốn kết thúc, gửi `skip=true`, `question_id` của kế hoạch hiện tại, `session_id`, `session_version` và khóa chống ghi lặp qua `/verify/answer`. Với câu hỏi V1, thao tác này bỏ qua **phần bổ sung tùy chọn**. Server tính lại kế hoạch trong giao dịch, khép phiên bằng `ENOUGH_FACTS`, không tạo `answer_revision` hoặc sự kiện YES/NO. Câu hỏi cũ, phiên cũ, gửi giá trị nhị phân vào câu V1 đều bị từ chối 409. Gửi lại đúng lệnh đã hoàn tất không tăng revision. Câu hỏi thông thường giữ nguyên ngữ nghĩa bỏ qua của M7.
+4. Đường quyết định, phiên bản và kiểm hạn nằm trên máy chủ. Không cộng lượt rủi ro khi sửa dữ kiện. Không cập nhật P1. Ép đổi release trong lúc đọc, dữ liệu khác chủ, đầu vào có chỉ thị hoặc dữ liệu riêng tư đều phải thất bại an toàn.
+
+### Kiểm nguồn và đánh giá
+
+Đối chiếu 24 bước theo tên hành động, mã nguồn, hash tệp, khối, khoảng câu và hash câu. Đối với 5 bước đổi nội dung, lưu riêng `basis`, `action`, `sha256` mới và `prior_level`, `prior_sha256`, `refs` của bản cũ. Trang duyệt hiển thị căn cứ mới trước phần lịch sử. `DIRECT_DRAFT` cho biết có đoạn trực tiếp chờ duyệt. Nguồn ngoài không tự được cấp quyền phát hành. Giữ nguyên cách chấm 8.2 theo hành động cũ và tách riêng số lượt người dùng xác nhận đúng mã khỏi kết quả đọc văn bản tự do.
+
+### Đo tải
+
+Dùng 60 yêu cầu mỗi mức 1, 10, 30 sau 12 lượt khởi động. Ghi p50, p95 và p99 phía client cho từng B1, B3, số lỗi và kiểm kết quả. Không gộp lượt chạy có bộ đo vào kết quả nghiệm thu. Ghi tách biệt HTTP trên PG18 với nhiều tài khoản và HTTPS trên PG15 với các phiên cùng tài khoản. Không bỏ ghi trace, quyền, khóa, xác minh phiên bản hay đọc lại để đạt mục tiêu.
+
+Gemini có tối đa hai lượt EXPLAIN đang xử lý trên mỗi API. Phép thử tạo phiên và assessment độc lập, đồng ý riêng, chuẩn bị tới câu cuối rồi gửi đồng thời. So sánh số lượt giữ chỗ, đã gửi, thành công, bị hủy trước khi gửi với sổ DB. Không tự thử lại. Phải đọc lại cùng tư vấn và P1. Nếu không có chỗ, trả hướng dẫn chung không kèm căn cứ giả và không phát sinh token. Sau phép thử, trả tùy chọn tài khoản về tắt.

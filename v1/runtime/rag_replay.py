@@ -104,7 +104,10 @@ def evaluate(items):
             for name in judge["CHECKS"][code]:
                 step = table[y["topic"], code, name]
                 required, level, digest = gold[code + "." + name]
-                if not required or (step["level"], step["sha256"]) != (level, digest):
+                if not required or (
+                    step.get("prior_level", step["level"]),
+                    step.get("prior_sha256", step["sha256"]),
+                ) != (level, digest):
                     raise ValueError("Action or scope mismatch")
                 matched = required & {locator(p) for p in step["refs"][:5]}
                 present = code in out["facts"] and out["topic"] == y["topic"] and out["mode"] == "ANSWER"

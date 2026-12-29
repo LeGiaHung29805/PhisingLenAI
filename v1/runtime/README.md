@@ -1,6 +1,6 @@
 # Chạy V1 trên máy Windows
 
-[Đặc tả kết nối](../spec.md) · [Báo cáo P0](../p0-app-report.md) · [Kết quả hệ thống](../p0-app-evidence.json) · [Kết quả HTTPS](../p0-live-evidence.json)
+[Đặc tả kết nối](../spec.md) · [Báo cáo P0](../p0-guided-report.md) · [Kết quả hệ thống](../p0-guided-evidence.json) · [Kết quả HTTPS](../p0-guided-live.json)
 
 ## Mở bản đã cài
 
@@ -106,4 +106,44 @@ Trong **Tùy chọn**, bật **Cho phép diễn giải bên ngoài**. Trong **Ki
 & $py $entry status
 ```
 
-Dùng [receipts.py](../receipts.py) với `--out v1/p0-app-evidence.json` trước khi chạy [application_proof.py](application_proof.py). Truyền hai thư mục burst đã đạt của PG18 theo thứ tự bản trước và hiện tại. Có thể thêm `--additional` rồi danh sách bản sao `capacity-2.json` của các lượt đo bổ sung. Chỉ tổng hợp trên cụm thử biệt lập đã đối chiếu đủ số lần gửi và nhận. Kết quả được ghi vào `v1/p0-live-evidence.json`. [proof.py](proof.py) dành cho so sánh ba cấu hình 2, 4 và 6 worker, không dùng để thay số đo của lần này.
+Để đối chiếu bản cũ ở commit `6e3eadf59965`, dùng [receipts.py](../receipts.py) với `--out v1/p0-app-evidence.json` trước khi chạy [application_proof.py](application_proof.py). Truyền hai thư mục burst đã đạt của PG18 theo thứ tự bản trước và hiện tại. Có thể thêm `--additional` rồi danh sách bản sao `capacity-2.json` của các lượt đo bổ sung. Chỉ tổng hợp trên cụm thử biệt lập đã đối chiếu đủ số lần gửi và nhận. Kết quả được ghi vào `v1/p0-live-evidence.json`. [proof.py](proof.py) dành cho so sánh ba cấu hình 2, 4 và 6 worker, không dùng để thay số đo của lần này.
+
+## Bản có câu hỏi theo dữ kiện
+
+[Hợp đồng](../spec.md) · [Biên bản](../p0-guided-report.md) · [Bộ thử HTTPS](probe.mjs) · [Tổng hợp tải](latency_summary.py)
+
+Luôn lắp trước bằng `python v1/assemble.py` từ gốc nhánh. Dịch vụ đang chạy không tự nạp Python mới. Chỉ trên cụm replay riêng, dùng `stop` rồi `bootstrap` khi cần nạp KB thử. Lệnh này chỉ cho tạo mới trên cấu hình rỗng hoặc chuyển từ đúng hash của KB thử cũ với con trỏ có epoch. Nó sử dụng các tài khoản thử khác vai trò. Không dùng lệnh này trên cụm dùng chung. Với bản đã cài chỉ cần `status` hoặc `start`. Khi đổi cấu hình Gemini cần dừng toàn cụm riêng rồi `start-gemini --workers 6` và nhập khóa ẩn. Cụm hiện dùng tám kết nối mỗi API và khởi tạo trước khi sẵn sàng.
+
+### Kiểm tải
+
+Chạy từng phép thử riêng, không để bộ khác dùng cùng tài khoản, đẩy thêm tư vấn hoặc làm thay đổi sổ gọi trong lúc đo. Lưu tệp kết quả bên ngoài Git ngay sau từng lượt vì lần sau có thể ghi đè. `probe` và `capacity` không được tăng sổ gửi. Các lệnh `gemini-*` gọi thật và có thể phát sinh phí. Chỉ dùng với sự cho phép và ngân sách phù hợp. Tệp `gemini-load.json` có kết quả từng đợt. `capacity-6.json` ghi một lượt HTTPS trên sáu API. Không đưa tệp đăng nhập, khóa, log thô hoặc dữ liệu phiên vào Git.
+
+```powershell
+& $py $entry probe
+& $py $entry capacity
+& $py v1/runtime/guided_eval.py
+& $py v1/runtime/live_waits.py
+& $py $entry gemini-load
+& $py $entry gemini-load --parallel 10
+& $py $entry gemini-probe
+& $py $entry gemini-load --parallel 30
+& $py v1/runtime/rag_check.py
+& $py v1/runtime/rag_replay.py
+& $py $entry restore
+```
+
+Đợt mặc định dùng 1, 1, 2, 2, 4, 4 phiên. Hai mức tùy chọn mỗi mức chỉ tạo một đợt. Không cộng lượt hủy trước gửi vào chi phí hoặc kết quả thành công của nhà cung cấp. Theo dõi riêng số yêu cầu được giải thích, số hướng dẫn chung và thời gian chờ theo loại. Mức 30 cố ý vượt số chỗ đồng thời của sáu API. Chạy trên tài khoản thử đang tắt giải thích. Sau lỗi phải kiểm tùy chọn đã tắt và đối chiếu sổ trước khi thử lại.
+
+Để đo thống kê truy vấn riêng, lưu kết quả `waits-6.json` lần đầu, chạy [plan_stats.py](plan_stats.py) rồi chạy lại `live_waits.py`. Bước này chỉ chạy ANALYZE trên bảng cục bộ chưa có thống kê. Tệp `plan-statistics.json` ghi cặp trước/sau khi có cập nhật. Có thể truyền `--initial-waits` kèm bản lưu lần đầu khi tổng hợp.
+
+Bài `capacity --warm-sockets` mở trước số kết nối tương ứng bằng GET health. Ghi riêng kết quả này, không dùng thay bài mặc định. Với cùng tài khoản thử, giữ trong hạn mức 1.200 yêu cầu mỗi phút và tách thời gian chạy giữa các đợt nếu cần. Trước mỗi bài tải, chương trình kiểm hạn mức tài khoản thử bằng đồng hồ DB. Nếu thiếu chỗ cho cả bài thì chờ một cửa sổ mới, không tăng hạn mức, không thử lại POST đã gửi. Không tính phần chờ trước bài vào p95. Đối chiếu `fresh` và `reused` theo số yêu cầu, thời gian từ trước khi gửi đến khi ghi xong và từ lúc ghi xong đến khi nhận header. Không cộng p95 của từng đoạn để tính p95 toàn tuyến. Mỗi kết quả vẫn tính tới lúc đọc hết JSON.
+
+[Kiểm thời gian phía server](latency_summary.py) ghép từng lượt tải HTTPS với một đoạn 192 trace B1 có đủ các mốc và khớp thời gian trung bình. Chạy tổng hợp khi dữ liệu còn trong 5.000 lượt B1 gần nhất. [Lấy mẫu chờ ở PG15](live_waits.py) dùng một bài B1 riêng, ghi số lần quan sát, nhóm lệnh và tuổi trạng thái, không xuất nội dung câu lệnh. Ghi riêng bài này để chi phí đo không lẫn vào các lượt mặc định.
+
+### PostgreSQL dùng một lần
+
+Đặt `PLA_TEST_WORKERS=6`, `PLA_TEST_POOL=8`, `PLA_PREFILL=1` và `PLA_DISTINCT_USERS=1` trong tiến trình PowerShell chạy `v1/verify.py api` hoặc `burst` cùng tham số `--pg-bin` và `--replay` trong hướng dẫn lắp. Dùng đúng mô-đun đã biên dịch và hash trong `native.json` theo hướng dẫn ở trên. Mỗi lượt chấm 30 danh tính thử phân bố trong 60 yêu cầu. Không mặc định rằng mọi danh tính đều hoạt động cùng một thời điểm.
+
+Bật thêm `PLA_PROFILE_B1=1` cho lượt riêng để thu các khoảng thời gian lồng nhau trong từng API và lấy mẫu trạng thái PostgreSQL. Thu thập có chi phí. Không cộng tổng các khoảng hoặc dùng nhóm này để chứng nhận SLO. Tắt đo chi tiết khi kiểm lại tải. Bộ kiểm thử giới hạn số luồng BLAS cho mỗi tiến trình giống cấu hình cụm. Cần đủ bộ nhớ cho trình duyệt, sáu API, cơ sở dữ liệu và các tiến trình thử tạm thời.
+
+Dùng `v1/receipts.py` với bốn thư mục kết quả PG16, PG18, browser và XAI cùng `--out v1/p0-guided-evidence.json`. Sau đó dùng `v1/runtime/application_proof.py` với hai thư mục burst PG18, `--guided`, `--profile` kèm các thư mục đo chi tiết, `--loads` kèm hai bản lưu tải mặc định và tải 10, `--additional` kèm các tệp HTTPS bổ sung. Tải 30 và lượt HTTPS cuối được đọc từ thư mục riêng của dịch vụ. Bộ tổng hợp kiểm đối chiếu bản lắp, sổ gửi, kết quả giao diện, quyền truy cập và bản phục hồi rồi ghi `v1/p0-guided-live.json`.

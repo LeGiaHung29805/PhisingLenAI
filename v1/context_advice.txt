@@ -1,6 +1,7 @@
     # A reviewed object-A scenario can have its own action without proving a
     # risk event. Never fabricate YES or make the risk score depend on it.
-    if facts and all(f.answer == "NO" for f in facts.values()):
+    from .guided import RELEASE
+    if (facts or s["release_id"] == RELEASE) and all(f.answer == "NO" for f in facts.values()):
         rows = cur.execute("""
             SELECT h.topic, e.object_key, e.code, i.id, i.guide, i.valid_until,
                    NOT EXISTS (

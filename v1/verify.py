@@ -50,6 +50,9 @@ def main():
         )
     }
     env.update(PYTHONPATH=str(DEST / "src"), PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+    # Match stack.env on a single host. Spawning a BLAS thread pool per API
+    # process consumes the Windows commit budget even on the native score path.
+    env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     python = DEST / ".venv/Scripts/python.exe"
     if not python.is_file():
         subprocess.run(["uv", "sync", "--locked", "--group", "ml"], cwd=DEST, env=env, check=True)

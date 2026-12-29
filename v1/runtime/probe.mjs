@@ -17,6 +17,7 @@ const b = '/api/v1/phishing',
   kb = admin + '/knowledge/'
 const report = { accounts: [], unauthorized: 0, networkLeaks: 0 }
 const browser = await chromium.launch({ args: ['--ignore-certificate-errors-spki-list=' + pin] })
+let transferSamples
 let stage = 'begin'
 function check(ok, what) {
   if (!ok) throw new Error('check ' + what)
@@ -56,7 +57,17 @@ function api(role, path, body, method = body ? 'POST' : 'GET', expected = 200, m
   if (tokens.has(role)) headers.authorization = 'Bearer ' + tokens.get(role)
   if (body) headers['Content-Type'] = 'application/json'
   return new Promise((resolve, reject) => {
+    const group = transferSamples
+    const started = group ? performance.now() : 0
+    let secured, written
     const req = request(origin + path, { method, headers, ca, timeout: 20000 }, (res) => {
+      if (group)
+        group.push({
+          fresh: !!secured,
+          tlsReady: secured ? secured - started : 0,
+          untilWritten: written - started,
+          afterWrite: performance.now() - written,
+        })
       let text = ''
       res
         .setEncoding('utf8')
@@ -83,6 +94,17 @@ function api(role, path, body, method = body ? 'POST' : 'GET', expected = 200, m
           }
         })
     })
+    if (group) {
+      req.once('socket', (socket) => {
+        if (socket.connecting)
+          socket.once('secureConnect', () => {
+            secured = performance.now()
+          })
+      })
+      req.once('finish', () => {
+        written = performance.now()
+      })
+    }
     req.on('timeout', () => req.destroy()).on('error', reject)
     req.end(body ? JSON.stringify(body) : undefined)
   })
@@ -99,12 +121,23 @@ const original = JSON.parse(
     new URL('../../artifacts/runs/app/src/phisinglenai/agents/vn_scope8/guides.vi.json', import.meta.url),
   ),
 )
+const decisions = JSON.parse(
+  readFileSync(
+    new URL('../../artifacts/runs/app/src/phisinglenai/agents/v1_decisions.json', import.meta.url),
+  ),
+)
+function checkedGuide(code, item) {
+  const revised = decisions.adaptations[code]
+  return revised
+    ? [revised.ack, ...Object.values(revised.steps).map((parts) => parts[0])].join(' ')
+    : item.ack + ' ' + item.action
+}
 const entries = Object.entries(original).flatMap(([topic, g]) =>
   Object.entries(g.states).map(([code, item]) => ({
     topic,
     code,
     slot: item.slot,
-    guide: item.ack + ' ' + item.action,
+    guide: checkedGuide(code, item),
     item_id: 'context-' + topic + '-' + code,
   })),
 )
@@ -131,7 +164,7 @@ const questions = [
 async function publish() {
   step('catalog')
   // Synthetic local source bytes only. These reference URIs are never fetched.
-  const sourceDoc = stable({ entries, questions })
+  const sourceDoc = stable({ entries, questions, decisions })
   const digest = sha(sourceDoc)
   const edition = 'v1-local-' + digest.slice(0, 16)
   const stateFile = 'catalog-' + digest + '.json'
@@ -152,7 +185,22 @@ async function publish() {
     check(current.split('@')[1] === setup.hash, 'published edition')
     return
   }
-  check(current === 'NONE@0', 'only bootstrap an empty stack')
+  const previous = jsonIfPresent()
+  const upgrade =
+    process.env.PLA_BOOTSTRAP === '1' &&
+    previous &&
+    current.startsWith('v1-local-f292724daac612fc@' + previous.hash + '@') &&
+    /^[0-9]{1,10}$/.test(current.split('@')[2]) &&
+    current.split('@').length === 3
+  check(current === 'NONE@0' || upgrade, 'only bootstrap known local fixtures')
+  function jsonIfPresent() {
+    try {
+      return json('catalog-f292724daac612fcacc42fe03848d4b9277fa23772de21dc77af2827794b27ca.json')
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err
+      return null
+    }
+  }
   const [a, b, c, d, e] = setup.keys
   const change = { reason: 'REVIEWED' }
   const src = await api('editor', admin + '/sources', {
@@ -256,6 +304,17 @@ async function exercise(entry, answer = 'NO') {
     aid = orig.assessment_id
   const read = b + '/assessments/' + aid
   let s = await api('member', b + '/verify/start', { assessment_id: aid, idempotency_key: key() })
+  const oldId = s.pending_question_id
+  if (answer === 'UNKNOWN') {
+    s = await api('member', b + '/verify/answer', {
+      session_id: s.session_id,
+      session_version: s.session_version,
+      question_id: oldId,
+      answer,
+      idempotency_key: key(),
+    })
+    check(s.state === 'ACTIVE', 'unknown before context')
+  }
   const path = read + '/sessions/' + s.session_id + '/context'
   await api('second', path, null, 'GET', 404)
   const before = await api('member', path)
@@ -276,12 +335,50 @@ async function exercise(entry, answer = 'NO') {
     'read back',
   )
   s = (await api('member', read)).session
+  if (answer === 'NO') {
+    const plan = s.context_plan
+    const missing = entries.filter((v) => v.topic === topic && v.slot !== entry.slot).map((v) => v.code)
+    check(
+      plan &&
+        stable(plan.confirmed) === stable([code]) &&
+        stable(plan.options) === stable(missing) &&
+        plan.text === guide &&
+        plan.refs.length === 1 &&
+        s.pending_question_id !== oldId &&
+        s.answers.length === 0,
+      'missing slot ' + code,
+    )
+    const command = {
+      session_id: s.session_id,
+      session_version: s.session_version,
+      question_id: s.pending_question_id,
+      idempotency_key: key(),
+      skip: true,
+    }
+    if (code === 'PART_PAID') {
+      for (const body of [{ question_id: oldId }, { skip: undefined, answer: 'NO' }, { session_version: 0 }])
+        await api(
+          'member',
+          b + '/verify/answer',
+          { ...command, ...body, idempotency_key: key() },
+          'POST',
+          409,
+        )
+    }
+    s = await api('member', b + '/verify/answer', command)
+    const repeated = await api('member', b + '/verify/answer', command)
+    check(
+      s.session_version === repeated.session_version && s.state === repeated.state && !s.answers.length,
+      'finish once',
+    )
+    report.guided[code] = plan.options
+  } else check(!s.context_plan, 'unknown preserved')
   for (let i = 0; i < 3 && s.state === 'ACTIVE'; i++) {
     s = await api('member', b + '/verify/answer', {
       session_id: s.session_id,
       session_version: s.session_version,
       question_id: s.pending_question_id,
-      answer,
+      ...(s.context_plan ? { skip: true } : { answer }),
       idempotency_key: key(),
     })
   }
@@ -344,12 +441,16 @@ async function revisionCases() {
       revision = receipt.revision
     }
     s = (await api('member', read)).session
+    if (['withdraw', 'sameTopic'].includes(test.name))
+      check(s.context_plan && !s.context_plan.options.length, 'no further slot')
+    if (test.name === 'edit') check(stable(s.context_plan?.confirmed) === stable(['UNPAID']), 'edit current')
+    if (['mixed', 'otherObject', 'disjointObject'].includes(test.name)) check(!s.context_plan, 'do not mix')
     for (let i = 0; i < 3 && s.state === 'ACTIVE'; i++) {
       s = await api('member', b + '/verify/answer', {
         session_id: s.session_id,
         session_version: s.session_version,
         question_id: s.pending_question_id,
-        answer: 'NO',
+        ...(s.context_plan ? { skip: true } : { answer: 'NO' }),
         idempotency_key: key(),
       })
     }
@@ -374,6 +475,7 @@ async function revisionCases() {
 async function contextTests() {
   step('managed guidance')
   report.guides = []
+  report.guided = {}
   for (const entry of entries) await exercise(entry)
   await exercise(entries[0], 'UNKNOWN')
 }
@@ -449,6 +551,7 @@ async function userScreen() {
       )),
     'local only',
   )
+  step('two manual confirmations')
   await page.route('**/local-agent/worker.mjs', (route) => route.abort())
   await say('Tôi ứng tuyển, tôi đã ứng một nửa tiền cọc. V1LOCAL')
   await page.getByText('Chưa tải được bộ đọc cục bộ.', { exact: false }).waitFor()
@@ -460,6 +563,58 @@ async function userScreen() {
   report.workerFailure = 'manual'
   report.widths = [1280, 390, 360]
   report.local = proposed.map((p) => (p.retract ? 'RETRACT' : p.code))
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  await button('Xem trước dữ kiện').click()
+  await button('Xác nhận dữ kiện').click()
+  const guidance = page.locator('[data-guidance="v1-JOB-1"]')
+  await guidance.getByText(decisions.questions.JOB[1][0]).waitFor()
+  check(
+    (await guidance.getByRole('button').count()) === 3 && !(await page.locator('fieldset.question').count()),
+    'focused options',
+  )
+  await button('Bên nhận cọc đã thay đổi').click()
+  await button('Xác nhận dữ kiện').click()
+  const done = page.locator('[data-guidance="v1-JOB-done"]')
+  await done.waitFor()
+  check(
+    (await done.getByRole('button').count()) === 1 && !(await page.locator('fieldset.question').count()),
+    'no re-ask',
+  )
+  await button('Hoàn tất tư vấn').click()
+  await page.getByText(entries.find((e) => e.code === 'PART_PAID').guide, { exact: false }).waitFor()
+  report.manual = proposed.slice(9).map((p) => p.code)
+  // A new assessment so the manual fallback and shorthand tests cannot
+  // inherit any withdrawn values or a pending proposal from each other.
+  step('new case with short reply')
+  await page.unroute('**/local-agent/worker.mjs')
+  await button('Kiểm tra mới').click()
+  await page.locator('#address').fill(sample.url)
+  await button('Kiểm tra').click()
+  await button('Bắt đầu xác minh').click()
+  await open()
+  await page.getByLabel('Dữ kiện của bạn').selectOption('SAME')
+  await button('Xem trước dữ kiện').click()
+  await button('Xác nhận dữ kiện').click()
+  await page.locator('[data-guidance="v1-JOB-0"]').waitFor()
+  await open()
+  step('decline ambiguous payment')
+  const count = proposed.length
+  for (const sentence of [
+    'Tôi chưa chuyển nốt phần còn lại của tiền cọc.',
+    'Tôi chưa xác nhận là đã trả nửa tiền cọc.',
+  ]) {
+    await say(sentence)
+    await page.getByText('Chưa xác định được một thay đổi.', { exact: false }).waitFor({ timeout: 30000 })
+    check(proposed.length === count, 'no inferred change')
+  }
+  step('local short reply')
+  await say('Tui cọc phân nửa rồi á.')
+  await button('Xác nhận dữ kiện').click()
+  await page.locator('[data-guidance="v1-JOB-done"]').waitFor()
+  check(proposed.length === count + 1 && proposed.at(-1).code === 'PART_PAID', 'local shorthand')
+  await button('Hoàn tất tư vấn').click()
+  await page.getByText(entries.find((e) => e.code === 'SAME').guide, { exact: false }).waitFor()
+  report.shortReply = { initial: 'SAME', answer: 'PART_PAID', abstained: 2 }
 }
 let trace
 async function referenceCheck() {
@@ -491,11 +646,18 @@ async function referenceCheck() {
           ),
         'source shape',
       )
+      if (piece.basis) sources.add(piece.basis.source)
       for (const r of piece.refs) sources.add(r.source)
     }
   }
   check(
-    coverage.size === 24 && levels.DIRECT_DRAFT === 19 && levels.CONDITIONAL === 1 && levels.SYNTHESIS === 4,
+    coverage.size === 24 &&
+      levels.DIRECT_DRAFT === 24 &&
+      data.items
+        .flatMap((r) => r.steps)
+        .filter(
+          (s) => s.prior_level && s.basis && s.basis.span_sha256.length === 64 && s.sha256 !== s.prior_sha256,
+        ).length === 5,
     'coverage',
   )
   for (const actor of ['member', 'support', 'audit']) await api(actor, path, null, 'GET', 403)
@@ -607,10 +769,15 @@ async function capacity() {
   report.transport = 'HTTPS loopback / PostgreSQL 15'
   report.workers = ports.length
   report.samples = []
-  for (const mode of ['B1', 'B3']) {
+  report.warmSockets = process.env.PLA_WARM_SOCKETS === '1'
+  const diagnostic = process.env.PLA_WAIT_DIAGNOSTIC === '1'
+  for (const mode of diagnostic ? ['B1'] : ['B1', 'B3']) {
     for (const ref of refs) await analyze(mode, ref)
     for (const parallel of [1, 10, 30]) {
       step('HTTPS ' + mode + ' ' + parallel)
+      if (report.warmSockets)
+        await Promise.all(Array.from({ length: parallel }, () => api('member', b + '/health')))
+      transferSamples = []
       const timings = [],
         replies = new Set()
       let next = 0
@@ -626,11 +793,32 @@ async function capacity() {
       }
       await Promise.all(Array.from({ length: parallel }, task))
       check(replies.size === 60, 'distinct requests')
+      const group = transferSamples
+      transferSamples = undefined
+      check(group.length === 60 && group.every((x) => Number.isFinite(x.afterWrite)), 'transport sample')
+      function transport(fresh) {
+        const rows = group.filter((r) => r.fresh === fresh)
+        const p95 = (k) =>
+          rows.length
+            ? +rows
+                .map((r) => r[k])
+                .sort((a, b) => a - b)
+                [Math.ceil(0.95 * rows.length) - 1].toFixed(2)
+            : null
+        return {
+          n: rows.length,
+          ready_ms: p95('tlsReady'),
+          written_ms: p95('untilWritten'),
+          after_write_ms: p95('afterWrite'),
+        }
+      }
       timings.sort((a, b) => a - b)
       report.samples.push({
         mode,
         parallel,
         n: timings.length,
+        fresh: transport(true),
+        reused: transport(false),
         elapsed_ms: Math.round(performance.now() - start),
         p50_ms: +timings[29].toFixed(2),
         p95_ms: +timings[56].toFixed(2),
@@ -766,6 +954,93 @@ async function explain() {
   check((await get()).allow_explain === initial, 'preference restored')
   report.restored = true
 }
+// Bounded real-provider check. One wave at a time. Never retry a failed send.
+async function geminiLoad() {
+  await login('member')
+  const pref = b + '/preferences'
+  const get = () => api('member', pref)
+  async function consent(value) {
+    const before = await get()
+    if (before.allow_explain === value) return
+    await api(
+      'member',
+      pref,
+      { expected_revision: before.revision, allow_explain: value, idempotency_key: key() },
+      'PATCH',
+    )
+  }
+  check(!(await get()).allow_explain, 'requires dedicated member with consent off')
+  const candidates = []
+  for (const r of refs) {
+    const a = await analyze('B1', r)
+    if (a.route === 'VERIFY' && a.evidence.length) candidates.push(r)
+  }
+  check(candidates.length, 'eligible examples')
+  report.waves = []
+  let index = 0
+  async function prepare() {
+    const i = index++
+    const ref = candidates[i % candidates.length]
+    const a = await api('member', b + '/analyze', {
+      url: ref.url,
+      idempotency_key: key(),
+      include_explanation: true,
+    })
+    let s = await api('member', b + '/verify/start', {
+      assessment_id: a.assessment_id,
+      idempotency_key: key(),
+    })
+    while (s.state === 'ACTIVE') {
+      const body = {
+        session_id: s.session_id,
+        session_version: s.session_version,
+        question_id: s.pending_question_id,
+        idempotency_key: key(),
+        answer: s.remaining_turns === 0 || i % 2 === 1 ? 'YES' : 'NO',
+      }
+      if (s.remaining_turns === 0) return { a, body }
+      s = await api('member', b + '/verify/answer', body)
+    }
+    throw Error('check unexpected early stop')
+  }
+  try {
+    await consent(true)
+    for (const size of ['10', '30'].includes(process.env.PLA_GEMINI_WAVE)
+      ? [Number(process.env.PLA_GEMINI_WAVE)]
+      : [1, 1, 2, 2, 4, 4]) {
+      const inputs = await Promise.all(Array.from({ length: size }, () => prepare()))
+      step('Gemini load ' + size)
+      const attempts = await Promise.allSettled(
+        inputs.map(async ({ a, body }) => {
+          const start = performance.now()
+          const s = await api('member', b + '/verify/answer', body)
+          const ms = Math.round(performance.now() - start)
+          check(s.state === 'COMPLETED', 'terminal result')
+          if (s.advice_mode === 'EXPLAIN')
+            check(
+              s.citations.length > 0 && s.citations.every((c) => a.evidence.some((e) => e.id === c)),
+              'citations',
+            )
+          else check(s.advice_mode === 'GENERAL' && !s.citations?.length, 'safe fallback')
+          const latest = await api('member', b + '/assessments/' + a.assessment_id)
+          check(stable(a.p1) === stable(latest.p1) && latest.session.advice === s.advice, 'readback')
+          return { mode: s.advice_mode, ms, reason: s.fallback_reason ?? null }
+        }),
+      )
+      check(
+        attempts.every((v) => v.status === 'fulfilled'),
+        'request or readback failure',
+      )
+      const rows = attempts.map((v) => v.value)
+      report.waves.push({ size, rows })
+      if (rows.every((r) => r.mode !== 'EXPLAIN')) break
+    }
+  } finally {
+    await consent(false)
+  }
+  report.restored = !(await get()).allow_explain
+  check(report.restored, 'consent restored')
+}
 async function run() {
   for (const role of ['release', 'review', 'editor', 'member', 'second', 'support', 'audit']) {
     if (process.env.PLA_BOOTSTRAP === '1' && !['editor', 'release', 'review'].includes(role)) continue
@@ -785,6 +1060,7 @@ async function run() {
 }
 try {
   if (process.env.PLA_LOAD === '1') await capacity()
+  else if (process.env.PLA_GEMINI_LOAD === '1') await geminiLoad()
   else if (process.env.PLA_GEMINI_TEST === '1') await explain()
   else await run()
   check(!report.networkLeaks, 'network egress')
@@ -793,10 +1069,12 @@ try {
       join(
         dir,
         process.env.PLA_LOAD === '1'
-          ? 'capacity-' + ports.length + '.json'
+          ? (process.env.PLA_WAIT_DIAGNOSTIC === '1' ? 'waits-' : 'capacity-') + ports.length + '.json'
           : process.env.PLA_GEMINI_TEST === '1'
             ? 'gemini.json'
-            : 'probe.json',
+            : process.env.PLA_GEMINI_LOAD === '1'
+              ? 'gemini-load.json'
+              : 'probe.json',
       ),
       JSON.stringify(report, null, 2),
     )

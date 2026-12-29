@@ -7,7 +7,7 @@ type Passage = {
 }
 type Step = {
   step: string, level: 'DIRECT_DRAFT' | 'SYNTHESIS' | 'CONDITIONAL',
-  scope: string, refs: Passage[]
+  scope: string, refs: Passage[], action?: string, basis?: Passage, prior_level?: 'SYNTHESIS' | 'CONDITIONAL'
 }
 type Review = {
   state: 'REVIEW_ONLY', release: string, release_hash: string, verified_files: number,
@@ -59,6 +59,12 @@ export function ReferenceCheck() {
           {x.steps.map(step =>
             <details key={step.step} style={{overflowWrap:'anywhere'}}>
               <summary>{labels[step.step] ?? step.step} <Badge tone={step.level === 'DIRECT_DRAFT' ? 'ok' : 'warn'}>{levels[step.level]}</Badge></summary>
+              {step.basis && step.prior_level && <>
+                <p>{step.action}</p>
+                <a href={step.basis.url} target="_blank" rel="noopener noreferrer">{step.basis.source} · {step.basis.title}</a>
+                <small>Đoạn {step.basis.block + 1}, câu {step.basis.begin + 1}–{step.basis.end} · SHA-256 <code>{step.basis.span_sha256}</code></small>
+                <p>Bản trước · {levels[step.prior_level]}</p>
+              </>}
               {step.scope && <p>{step.scope}</p>}
               <ol>{step.refs.map(r =>
                 <li key={[r.source,r.block,r.begin,r.end].join('-')}>

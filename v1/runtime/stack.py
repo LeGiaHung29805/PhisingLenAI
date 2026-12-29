@@ -564,7 +564,8 @@ def start(explain_key=None):
             SNAPSHOT_ROOT=str(HOME / "snapshots"),
             **({"GEMINI_API_KEY": explain_key, "PLA_GEMINI_EXPLAIN": "1"} if explain_key else {}),
             PLA_REVIEW_ARCHIVE=str(ROOT / "data/raw/agent-vn/v1-sources"),
-            DB_POOL_SIZE="10",
+            PLA_PREFILL="1",
+            DB_POOL_SIZE="8",
             REQUESTS_PER_MINUTE="1200",
             **native(),
         )
@@ -609,13 +610,45 @@ def start(explain_key=None):
         raise SystemExit("Some services are not ready.")
 
 
-def capacity():
+def capacity_delay(used, remaining, warm_sockets):
+    # 2 x (12 references + 3 x 60 analyses), optional health handshakes
+    # and headroom for the web login. Never bypass the runtime quota.
+    needed = 384 + 16 + (82 if warm_sockets else 0)
+    return min(61, max(0, float(remaining) + 0.1)) if used + needed > 1200 else 0
+
+
+def wait_for_capacity(warm_sockets):
+    for cycle in range(2):
+        with psycopg.connect(dsn("postgres")) as db:
+            quota = db.execute(
+                """
+              SELECT q.used,extract(epoch FROM q.window_start+interval '1 minute'-clock_timestamp())
+                FROM app.request_quota q JOIN app.principal p ON p.id=q.principal_id
+               WHERE p.subject=%s AND q.window_start>=date_trunc('minute',clock_timestamp())
+            """,
+                (read("issuer.json")["people"]["member"]["sub"],),
+            ).fetchone()
+        pause = capacity_delay(*quota, warm_sockets) if quota else 0
+        if not pause:
+            return
+        if cycle:
+            raise SystemExit("Test member is in use. No requests sent.")
+        print("Waiting for the test account quota before measurement", flush=True)
+        time.sleep(pause)
+
+
+def capacity(warm_sockets=False):
+    wait_for_capacity(warm_sockets)
     # HTTPS timings include network, queuing and JSON. Stage durations below
     # describe server-side work only and never include a URL, token or trace id.
     before = ledger()
     with psycopg.connect(dsn("postgres")) as db:
         since = db.execute("SELECT clock_timestamp()").fetchone()[0]
-    subprocess.run(["node", HERE / "probe.mjs"], env=env(PLA_LOAD="1"), check=True)
+    subprocess.run(
+        ["node", HERE / "probe.mjs"],
+        env=env(PLA_LOAD="1", PLA_WARM_SOCKETS=str(int(warm_sockets))),
+        check=True,
+    )
     if ledger() != before:
         raise ValueError("Unexpected dispatch during load")
     name = f"capacity-{len(PUBLIC['ports'])}.json"
@@ -746,6 +779,82 @@ def ledger():
         return db.execute(
             "SELECT count(*),coalesce(sum(sent_count),0) FROM app.llm_reservation"
         ).fetchone()
+
+
+def gemini_load(parallel=None):
+    from collections import Counter
+    from math import ceil
+
+    if not gemini_active() or not status():
+        raise SystemExit("Start the dedicated Gemini stack first")
+    before = ledger()
+    with psycopg.connect(dsn("postgres")) as db:
+        since = db.execute("SELECT clock_timestamp()").fetchone()[0]
+    if parallel not in (None, 10, 30):
+        raise ValueError("Unknown load")
+    subprocess.run(
+        ["node", HERE / "probe.mjs"],
+        env=env(PLA_GEMINI_LOAD="1", PLA_GEMINI_WAVE=str(parallel or 0)),
+        check=True,
+    )
+    result = read("gemini-load.json")
+    with psycopg.connect(dsn("postgres")) as db:
+        rows = db.execute(
+            """
+            SELECT status,sent_count,tokens,elapsed_ms,validated,late,model_version FROM app.llm_reservation
+            LEFT JOIN app.ops_delivery USING(assessment_id)
+            WHERE purpose='EXPLAIN' AND reserved_at>=%s ORDER BY reserved_at
+        """,
+            (since,),
+        ).fetchall()
+    sends = sum(x[1] for x in rows)
+    ok = sum(v["mode"] == "EXPLAIN" for wave in result["waves"] for v in wave["rows"])
+    count = sum(w["size"] for w in result["waves"])
+    if (
+        not 0 < count <= (parallel or 14)
+        or (parallel is not None and [w["size"] for w in result["waves"]] != [parallel])
+        or len(rows) != count
+        or ledger() != (before[0] + count, before[1] + sends)
+        or result["networkLeaks"]
+        or not result["restored"]
+        or ok != sum(r[0] == "SUCCESS" for r in rows)
+        or any(
+            r[1] > 1
+            or r[6] != "gemini-3.5-flash-lite"
+            or (r[0] == "SUCCESS" and not (r[1] == 1 and r[4] and not r[5]))
+            for r in rows
+        )
+    ):
+        raise ValueError("Unreconciled provider run")
+
+    def stats(samples):
+        values = sorted(samples)
+        return {
+            "n": len(values),
+            **{
+                f"p{n}_ms": values[ceil(n * len(values) / 100) - 1] if values else None
+                for n in (50, 95, 99)
+            },
+        }
+
+    result.update(
+        model="gemini-3.5-flash-lite",
+        sent=sends,
+        success=ok,
+        tokens=sum(x[2] or 0 for x in rows),
+        missing_tokens=sum(x[1] == 1 and x[2] is None for x in rows),
+        unsent=count - sends,
+        statuses=dict(Counter(x[0] for x in rows)),
+        gateway=stats(x[3] for x in rows if x[3] is not None),
+        client={
+            str(k): stats(r["ms"] for w in result["waves"] if w["size"] == k for r in w["rows"])
+            for k in sorted({w["size"] for w in result["waves"]})
+        },
+    )
+    result["workers"] = len(PUBLIC["ports"])
+    result["manifest"] = build_id()
+    write("gemini-load.json", result)
+    print(json.dumps(result))
 
 
 def gemini_probe():
@@ -1012,6 +1121,7 @@ if __name__ == "__main__":
             "probe",
             "restore",
             "start-gemini",
+            "gemini-load",
             "gemini-probe",
             "bootstrap",
             "maintain",
@@ -1025,6 +1135,8 @@ if __name__ == "__main__":
     )
     parser.add_argument("--models", type=Path)
     parser.add_argument("--workers", type=int, choices=(2, 4, 6))
+    parser.add_argument("--parallel", type=int, choices=(10, 30))
+    parser.add_argument("--warm-sockets", action="store_true")
     args = parser.parse_args()
     if args.cmd == "init":
         if not args.models:
@@ -1044,7 +1156,7 @@ if __name__ == "__main__":
     elif args.cmd == "scale":
         scale(args.workers)
     elif args.cmd == "capacity":
-        capacity()
+        capacity(args.warm_sockets)
     elif args.cmd in {"open", "admin"}:
         if not status():
             raise SystemExit("Start the local stack first")
@@ -1061,6 +1173,8 @@ if __name__ == "__main__":
         background()
     elif args.cmd == "start-gemini":
         start_gemini(args.workers)
+    elif args.cmd == "gemini-load":
+        gemini_load(args.parallel)
     elif args.cmd == "gemini-probe":
         gemini_probe()
     elif args.cmd == "probe":

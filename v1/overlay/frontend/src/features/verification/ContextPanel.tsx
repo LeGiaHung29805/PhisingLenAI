@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { createApiClient } from '../../services/api'
 import { validId } from '../../services/assessment'
-import type { Account, Session } from '../../services/history'
+import type { Account, Session, Answer } from '../../services/history'
 import type { components } from '../../services/api.generated'
 
 type Schema = components['schemas']
-type Props = { account: Account, assessment: string, session: Session, locked: boolean, refresh: () => void }
+type Props = { account: Account, assessment: string, session: Session, locked: boolean, refresh: () => void, submit: (body: Answer) => void }
 type Option = { topic: string, code: string, label: string }
 type Confirm = Schema['ContextConfirm']
 type Preview = { payload: Confirm, before: string | null, next: string, remove: boolean }
@@ -30,9 +30,28 @@ const describe = (status: number) => status === 409 ? 'Phiên đã thay đổi. 
   : status === 422 ? 'Kho tri thức của phiên này chưa hỗ trợ lựa chọn đó.'
   : 'Chưa xác nhận được kết quả. Hãy đọc lại phiên trước khi tiếp tục.'
 
-export function ContextPanel({ account, assessment, session, locked, refresh }: Props) {
+type Plan = {
+  topic: string | null, question: string, prompt: string, why: string, text?: string, refs?: string[],
+  confirmed: string[], options: string[]
+}
+
+export function contextPlan(session: Session) {
+  const p = (session as Session & {context_plan?: Plan}).context_plan
+  if (!p || session.state !== 'ACTIVE' || p.question !== session.pending_question_id ||
+    p.prompt !== session.next_question || typeof p.why !== 'string' ||
+    !Array.isArray(p.options) || !Array.isArray(p.confirmed) ||
+    ![...p.options, ...p.confirmed].every(code => choices.some(v => v.topic === p.topic && v.code === code)) ||
+    p.options.some(code => p.confirmed.includes(code)) ||
+    (p.text && (typeof p.text !== 'string' || !Array.isArray(p.refs) || !p.refs.length ||
+        !p.refs.every(ref => typeof ref === 'string' && ref.startsWith('ITEM:'))))) return
+  return p
+}
+
+export function ContextPanel({ account, assessment, session, locked, refresh, submit }: Props) {
+  const plan = contextPlan(session)
+  const details = useRef<HTMLDetailsElement>(null)
   const [selected, select] = useState('')
-  const [topic, setTopic] = useState('')
+  const [topic, setTopic] = useState(plan?.topic ?? '')
   const [line, setLine] = useState('')
   const worker = useRef<Worker | null>(null)
   useEffect(() => () => { worker.current?.terminate(); worker.current = null }, [])
@@ -61,25 +80,26 @@ export function ContextPanel({ account, assessment, session, locked, refresh }: 
     message(describe(status))
     show(undefined)
   }
-  const read = () => send(async signal => {
+  const read = (next?: Option) => send(async signal => {
     const { data, response } = await api.GET(path, { params, signal })
     if (signal.aborted) return
     if (!data || !Array.isArray(data.facts) || data.revision !== session.session_version) {
       return problem(data ? 409 : response.status)
     }
     show(data)
+    if (next) await propose(next, false, signal, null, data)
   })
-  const propose = async (option: Option, remove: boolean, signal: AbortSignal, expected?: string | null) => {
-    if (!state) return
+  const propose = async (option: Option, remove: boolean, signal: AbortSignal, expected?: string | null, snapshot = state) => {
+    if (!snapshot) return
     preview(undefined)
     const body: Schema['ContextProposal'] = { topic: option.topic, code: option.code, object_key: 'A',
-      revision: state.revision, retract: remove, idempotency_key: crypto.randomUUID() }
+      revision: snapshot.revision, retract: remove, idempotency_key: crypto.randomUUID() }
     const { data, response } = await api.POST('/api/v1/phishing/assessments/{assessment}/sessions/{session}/context/proposals',
       { params, signal, body })
     if (signal.aborted) return
-    if (!data || !validId(data.proposal_id) || data.revision !== state.revision ||
+    if (!data || !validId(data.proposal_id) || data.revision !== snapshot.revision ||
       (expected !== undefined && data.replaces !== expected) || (remove && data.replaces !== option.code) || (data.replaces !== null &&
-      !state.facts.some(v => v.topic === option.topic && v.object_key === 'A' && v.code === data.replaces && name(v.code)))) {
+      !snapshot.facts.some(v => v.topic === option.topic && v.object_key === 'A' && v.code === data.replaces && name(v.code)))) {
       return problem(response.status)
     }
     preview({ before: data.replaces, next: option.code, remove,
@@ -89,7 +109,7 @@ export function ContextPanel({ account, assessment, session, locked, refresh }: 
   const interpret = () => send(async signal => {
     if (!state || !topic || !line.trim()) return
     type Match = { topic: string; code: string; retract: boolean; previous: string | null }
-    const payload = { line, topic, facts: state.facts }
+    const payload = { line, topic, facts: state.facts, question: plan?.topic === topic ? plan.question : undefined }
     setLine('')
     let match: Match | null
     try {
@@ -132,7 +152,33 @@ export function ContextPanel({ account, assessment, session, locked, refresh }: 
   })
   const option = choices.find(v => v.code === selected)
   const facts = choices.filter(c => state?.facts.some(v => v.topic === c.topic && v.object_key === 'A' && v.code === c.code))
-  return <details className="supplement" onToggle={e => {
+  const suggest = (choice: Option) => {
+    if (details.current) details.current.open = true
+    if (!state) void read(choice)
+    else void prepare(choice, false)
+  }
+  return <>
+    {plan && <section className="question" aria-live="polite" data-guidance={plan.question}>
+      {plan.confirmed.length > 0 && <p>Đã xác nhận · {plan.confirmed.map(name).join(' · ')}</p>}
+      {plan.text && <>
+        <p>{plan.text}</p>
+        <small style={{overflowWrap:'anywhere'}}>Mục tham chiếu · {plan.refs?.join(' · ')}</small>
+      </>}
+      {!draft && <>
+        <h3>{plan.prompt}</h3>
+        <p>{plan.why}</p>
+        <div className="actions" style={{flexWrap:'wrap'}}>
+          {choices.filter(c => c.topic === plan.topic && plan.options.includes(c.code)).map(c =>
+            <button type="button" className="secondary" disabled={disabled} key={c.code}
+              onClick={() => suggest(c)}>{c.label}</button>)}
+          <button type="button" className="primary" disabled={disabled} onClick={() => submit({
+            skip:true, session_id:session.session_id, session_version:session.session_version,
+            question_id:plan.question, idempotency_key:crypto.randomUUID(),
+          })}>{plan.options.length ? 'Chưa rõ hoặc trường hợp khác · kết thúc tư vấn' : 'Hoàn tất tư vấn'}</button>
+        </div>
+      </>}
+    </section>}
+    <details ref={details} className="supplement" onToggle={e => {
     if (e.currentTarget.open && !state && !busy) void read()
   }}>
     <summary>Bổ sung hoặc rút dữ kiện</summary>
@@ -185,4 +231,5 @@ export function ContextPanel({ account, assessment, session, locked, refresh }: 
     <div aria-live="polite">{busy ? 'Đang kiểm tra dữ kiện…' : notice}</div>
     {!state && !busy && <button type="button" className="quiet" onClick={refresh}>Đọc lại thông tin phiên</button>}
   </details>
+  </>
 }

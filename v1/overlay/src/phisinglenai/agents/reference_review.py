@@ -14,12 +14,11 @@ from phisinglenai.api.dependencies import check_active
 from phisinglenai.api.errors import Failure
 from phisinglenai.api.routes.admin import SourceReader
 
+from .guided import BOOK, DECISIONS_SHA, RELEASE, SOURCE, guide
 from .vn_scope8.evidence import GUIDES, _read, digest
 from .vn_scope81.evidence import Index
 
 PIN = "5237696a171d3694a03a099f79258c7bc00dafcc9efc5c9fef739b0eef245989"
-SOURCE = "f292724daac612fcacc42fe03848d4b9277fa23772de21dc77af2827794b27ca"
-RELEASE = "v1-local-" + SOURCE[:16]
 PATH = "/api/v1/admin/knowledge/reference-check"
 
 
@@ -64,7 +63,7 @@ def review(folder, rows):
             raise ValueError("Unexpected item")
         keys.add(key)
         result = index.retrieve(*key)
-        if not result or result[0] != row["guide"]:
+        if not result or guide(topic, code) != row["guide"]:
             raise ValueError("Revoked or changed action")
         steps = []
         for claim, binding in zip(index.claims[key], result[1], strict=True):
@@ -100,11 +99,47 @@ def review(folder, rows):
                     "refs": refs,
                 }
             )
-        items.append({"topic": topic, "code": code, "item": item_id, "guide": result[0], "steps": steps})
+            if supplement:
+                # Preserve the old locators and their original judgement. A new
+                # sentence is a distinct claim with its own exact source span.
+                action, sid, i, j, k, bh, sh = BOOK["adaptations"][code]["steps"][claim["step"]]
+                meta = extra["sources"].get(sid) or index.sources[sid]
+                block = (blocks[sid] if sid in blocks else _read(meta, folder))[i]
+                sentences = re.split(r"(?<=[.?!])\s+", block)
+                if (
+                    action not in row["guide"]
+                    or digest(block) != bh
+                    or not 0 <= j < k <= len(sentences)
+                    or digest(" ".join(sentences[j:k])) != sh
+                ):
+                    raise ValueError("Current span drift")
+                basis = _ref(
+                    meta,
+                    {
+                        "source": sid,
+                        "block": i,
+                        "begin": j,
+                        "end": k,
+                        "block_sha256": bh,
+                        "span_sha256": sh,
+                    },
+                )
+                steps[-1].update(
+                    prior_level=binding["level"],
+                    prior_sha256=claim["action_sha256"],
+                    basis=basis,
+                    action=action,
+                    sha256=digest(action),
+                    level="DIRECT_DRAFT",
+                )
+        items.append(
+            {"topic": topic, "code": code, "item": item_id, "guide": row["guide"], "steps": steps}
+        )
     if keys != index.claims.keys() or checked != extra["steps"].keys():
         raise ValueError("Incomplete set")
     return {
         "edition": PIN,
+        "decisions": DECISIONS_SHA,
         "release": RELEASE,
         "items": items,
         "verified_files": len(index.verified) + len(blocks),
@@ -146,5 +181,12 @@ def install(app):
             if rows != conn.execute(query, {"release": RELEASE}).mappings().all():
                 raise Failure(409)
             result["release_hash"] = rows[0]["content_hash"]
-            record(conn, request, actor, "SOURCE_LIST", rows=len(rows), selection=[RELEASE, PIN])
+            record(
+                conn,
+                request,
+                actor,
+                "SOURCE_LIST",
+                rows=len(rows),
+                selection=[RELEASE, PIN, DECISIONS_SHA],
+            )
         return result
