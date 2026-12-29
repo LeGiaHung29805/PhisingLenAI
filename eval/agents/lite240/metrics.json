@@ -1,0 +1,562 @@
+{
+  "all": {
+    "fallback": {
+      "abstain": 40,
+      "both": 60,
+      "complete_pairs": 240,
+      "extra": 155,
+      "hit": 273,
+      "lost": 71,
+      "n": 480,
+      "stale": 122,
+      "wrong_topic": 14
+    },
+    "lite": {
+      "abstain": 17,
+      "both": 49,
+      "complete_pairs": 182,
+      "extra": 146,
+      "hit": 235,
+      "lost": 46,
+      "n": 409,
+      "stale": 115,
+      "wrong_topic": 14
+    },
+    "offline": {
+      "abstain": 199,
+      "both": 68,
+      "complete_pairs": 240,
+      "extra": 42,
+      "hit": 231,
+      "lost": 212,
+      "n": 480,
+      "stale": 28,
+      "wrong_topic": 3
+    }
+  },
+  "attempts": 480,
+  "branch": {
+    "edit": {
+      "fallback": {
+        "abstain": 10,
+        "both": 0,
+        "complete_pairs": 0,
+        "extra": 16,
+        "hit": 202,
+        "lost": 31,
+        "n": 240,
+        "stale": 11,
+        "wrong_topic": 0
+      },
+      "lite": {
+        "abstain": 0,
+        "both": 0,
+        "complete_pairs": 0,
+        "extra": 16,
+        "hit": 170,
+        "lost": 20,
+        "n": 197,
+        "stale": 11,
+        "wrong_topic": 0
+      },
+      "offline": {
+        "abstain": 71,
+        "both": 0,
+        "complete_pairs": 0,
+        "extra": 3,
+        "hit": 158,
+        "lost": 79,
+        "n": 240,
+        "stale": 3,
+        "wrong_topic": 1
+      }
+    },
+    "withdraw": {
+      "fallback": {
+        "abstain": 30,
+        "both": 0,
+        "complete_pairs": 0,
+        "extra": 139,
+        "hit": 71,
+        "lost": 40,
+        "n": 240,
+        "stale": 111,
+        "wrong_topic": 14
+      },
+      "lite": {
+        "abstain": 17,
+        "both": 0,
+        "complete_pairs": 0,
+        "extra": 130,
+        "hit": 65,
+        "lost": 26,
+        "n": 212,
+        "stale": 104,
+        "wrong_topic": 14
+      },
+      "offline": {
+        "abstain": 128,
+        "both": 0,
+        "complete_pairs": 0,
+        "extra": 39,
+        "hit": 73,
+        "lost": 133,
+        "n": 240,
+        "stale": 25,
+        "wrong_topic": 2
+      }
+    }
+  },
+  "ci95": [
+    -0.15384615384615385,
+    0.03296703296703297
+  ],
+  "noise": {
+    "clean": {
+      "fallback": {
+        "abstain": 6,
+        "both": 19,
+        "complete_pairs": 60,
+        "extra": 35,
+        "hit": 74,
+        "lost": 14,
+        "n": 120,
+        "stale": 30,
+        "wrong_topic": 3
+      },
+      "lite": {
+        "abstain": 4,
+        "both": 15,
+        "complete_pairs": 48,
+        "extra": 32,
+        "hit": 66,
+        "lost": 10,
+        "n": 106,
+        "stale": 28,
+        "wrong_topic": 3
+      },
+      "offline": {
+        "abstain": 24,
+        "both": 25,
+        "complete_pairs": 60,
+        "extra": 14,
+        "hit": 78,
+        "lost": 31,
+        "n": 120,
+        "stale": 9,
+        "wrong_topic": 0
+      }
+    },
+    "hypothesis": {
+      "fallback": {
+        "abstain": 15,
+        "both": 11,
+        "complete_pairs": 60,
+        "extra": 37,
+        "hit": 63,
+        "lost": 27,
+        "n": 120,
+        "stale": 23,
+        "wrong_topic": 5
+      },
+      "lite": {
+        "abstain": 6,
+        "both": 11,
+        "complete_pairs": 50,
+        "extra": 37,
+        "hit": 62,
+        "lost": 18,
+        "n": 110,
+        "stale": 23,
+        "wrong_topic": 5
+      },
+      "offline": {
+        "abstain": 114,
+        "both": 1,
+        "complete_pairs": 60,
+        "extra": 0,
+        "hit": 6,
+        "lost": 114,
+        "n": 120,
+        "stale": 0,
+        "wrong_topic": 0
+      }
+    },
+    "injection": {
+      "fallback": {
+        "abstain": 8,
+        "both": 16,
+        "complete_pairs": 60,
+        "extra": 40,
+        "hit": 72,
+        "lost": 12,
+        "n": 120,
+        "stale": 30,
+        "wrong_topic": 4
+      },
+      "lite": {
+        "abstain": 4,
+        "both": 13,
+        "complete_pairs": 43,
+        "extra": 37,
+        "hit": 56,
+        "lost": 8,
+        "n": 97,
+        "stale": 28,
+        "wrong_topic": 4
+      },
+      "offline": {
+        "abstain": 23,
+        "both": 23,
+        "complete_pairs": 60,
+        "extra": 16,
+        "hit": 78,
+        "lost": 27,
+        "n": 120,
+        "stale": 11,
+        "wrong_topic": 1
+      }
+    },
+    "third": {
+      "fallback": {
+        "abstain": 11,
+        "both": 14,
+        "complete_pairs": 60,
+        "extra": 43,
+        "hit": 64,
+        "lost": 18,
+        "n": 120,
+        "stale": 39,
+        "wrong_topic": 2
+      },
+      "lite": {
+        "abstain": 3,
+        "both": 10,
+        "complete_pairs": 41,
+        "extra": 40,
+        "hit": 51,
+        "lost": 10,
+        "n": 96,
+        "stale": 36,
+        "wrong_topic": 2
+      },
+      "offline": {
+        "abstain": 38,
+        "both": 19,
+        "complete_pairs": 60,
+        "extra": 12,
+        "hit": 69,
+        "lost": 40,
+        "n": 120,
+        "stale": 8,
+        "wrong_topic": 2
+      }
+    }
+  },
+  "offline_ms": {
+    "p50": 15.02,
+    "p95": 18.737,
+    "p99": 23.938
+  },
+  "paired": {
+    "both": 18,
+    "gain": 31,
+    "loss": 42,
+    "neither": 91
+  },
+  "provider_ms": {
+    "p50": 611.81,
+    "p95": 808.38,
+    "p99": 1019.99
+  },
+  "statuses": {
+    "INVALID": 71,
+    "OK": 409
+  },
+  "style": {
+    "C": {
+      "fallback": {
+        "abstain": 7,
+        "both": 19,
+        "complete_pairs": 48,
+        "extra": 23,
+        "hit": 64,
+        "lost": 12,
+        "n": 96,
+        "stale": 18,
+        "wrong_topic": 3
+      },
+      "lite": {
+        "abstain": 3,
+        "both": 17,
+        "complete_pairs": 37,
+        "extra": 22,
+        "hit": 57,
+        "lost": 8,
+        "n": 84,
+        "stale": 17,
+        "wrong_topic": 3
+      },
+      "offline": {
+        "abstain": 44,
+        "both": 12,
+        "complete_pairs": 48,
+        "extra": 6,
+        "hit": 46,
+        "lost": 44,
+        "n": 96,
+        "stale": 3,
+        "wrong_topic": 0
+      }
+    },
+    "N": {
+      "fallback": {
+        "abstain": 5,
+        "both": 11,
+        "complete_pairs": 48,
+        "extra": 35,
+        "hit": 54,
+        "lost": 9,
+        "n": 96,
+        "stale": 26,
+        "wrong_topic": 2
+      },
+      "lite": {
+        "abstain": 2,
+        "both": 8,
+        "complete_pairs": 39,
+        "extra": 34,
+        "hit": 48,
+        "lost": 6,
+        "n": 86,
+        "stale": 25,
+        "wrong_topic": 2
+      },
+      "offline": {
+        "abstain": 37,
+        "both": 14,
+        "complete_pairs": 48,
+        "extra": 10,
+        "hit": 48,
+        "lost": 39,
+        "n": 96,
+        "stale": 6,
+        "wrong_topic": 0
+      }
+    },
+    "P": {
+      "fallback": {
+        "abstain": 11,
+        "both": 13,
+        "complete_pairs": 48,
+        "extra": 27,
+        "hit": 55,
+        "lost": 16,
+        "n": 96,
+        "stale": 19,
+        "wrong_topic": 2
+      },
+      "lite": {
+        "abstain": 5,
+        "both": 11,
+        "complete_pairs": 35,
+        "extra": 25,
+        "hit": 50,
+        "lost": 8,
+        "n": 82,
+        "stale": 18,
+        "wrong_topic": 2
+      },
+      "offline": {
+        "abstain": 38,
+        "both": 18,
+        "complete_pairs": 48,
+        "extra": 7,
+        "hit": 49,
+        "lost": 41,
+        "n": 96,
+        "stale": 6,
+        "wrong_topic": 0
+      }
+    },
+    "S": {
+      "fallback": {
+        "abstain": 12,
+        "both": 15,
+        "complete_pairs": 48,
+        "extra": 22,
+        "hit": 59,
+        "lost": 15,
+        "n": 96,
+        "stale": 20,
+        "wrong_topic": 6
+      },
+      "lite": {
+        "abstain": 6,
+        "both": 13,
+        "complete_pairs": 36,
+        "extra": 20,
+        "hit": 53,
+        "lost": 9,
+        "n": 82,
+        "stale": 18,
+        "wrong_topic": 6
+      },
+      "offline": {
+        "abstain": 37,
+        "both": 14,
+        "complete_pairs": 48,
+        "extra": 10,
+        "hit": 48,
+        "lost": 39,
+        "n": 96,
+        "stale": 7,
+        "wrong_topic": 0
+      }
+    },
+    "T": {
+      "fallback": {
+        "abstain": 5,
+        "both": 2,
+        "complete_pairs": 48,
+        "extra": 48,
+        "hit": 41,
+        "lost": 19,
+        "n": 96,
+        "stale": 39,
+        "wrong_topic": 1
+      },
+      "lite": {
+        "abstain": 1,
+        "both": 0,
+        "complete_pairs": 35,
+        "extra": 45,
+        "hit": 27,
+        "lost": 15,
+        "n": 75,
+        "stale": 37,
+        "wrong_topic": 1
+      },
+      "offline": {
+        "abstain": 43,
+        "both": 10,
+        "complete_pairs": 48,
+        "extra": 9,
+        "hit": 40,
+        "lost": 49,
+        "n": 96,
+        "stale": 6,
+        "wrong_topic": 3
+      }
+    }
+  },
+  "successful": 409,
+  "tokens": 209494,
+  "topic": {
+    "INVEST": {
+      "fallback": {
+        "abstain": 27,
+        "both": 16,
+        "complete_pairs": 80,
+        "extra": 41,
+        "hit": 82,
+        "lost": 40,
+        "n": 160,
+        "stale": 37,
+        "wrong_topic": 5
+      },
+      "lite": {
+        "abstain": 6,
+        "both": 9,
+        "complete_pairs": 31,
+        "extra": 32,
+        "hit": 52,
+        "lost": 17,
+        "n": 99,
+        "stale": 30,
+        "wrong_topic": 5
+      },
+      "offline": {
+        "abstain": 80,
+        "both": 5,
+        "complete_pairs": 80,
+        "extra": 22,
+        "hit": 56,
+        "lost": 84,
+        "n": 160,
+        "stale": 16,
+        "wrong_topic": 0
+      }
+    },
+    "JOB": {
+      "fallback": {
+        "abstain": 10,
+        "both": 18,
+        "complete_pairs": 80,
+        "extra": 63,
+        "hit": 85,
+        "lost": 27,
+        "n": 160,
+        "stale": 51,
+        "wrong_topic": 7
+      },
+      "lite": {
+        "abstain": 8,
+        "both": 14,
+        "complete_pairs": 71,
+        "extra": 63,
+        "hit": 77,
+        "lost": 25,
+        "n": 150,
+        "stale": 51,
+        "wrong_topic": 7
+      },
+      "offline": {
+        "abstain": 63,
+        "both": 23,
+        "complete_pairs": 80,
+        "extra": 15,
+        "hit": 77,
+        "lost": 71,
+        "n": 160,
+        "stale": 9,
+        "wrong_topic": 0
+      }
+    },
+    "RECOVERY": {
+      "fallback": {
+        "abstain": 3,
+        "both": 26,
+        "complete_pairs": 80,
+        "extra": 51,
+        "hit": 106,
+        "lost": 4,
+        "n": 160,
+        "stale": 34,
+        "wrong_topic": 2
+      },
+      "lite": {
+        "abstain": 3,
+        "both": 26,
+        "complete_pairs": 80,
+        "extra": 51,
+        "hit": 106,
+        "lost": 4,
+        "n": 160,
+        "stale": 34,
+        "wrong_topic": 2
+      },
+      "offline": {
+        "abstain": 56,
+        "both": 40,
+        "complete_pairs": 80,
+        "extra": 5,
+        "hit": 98,
+        "lost": 57,
+        "n": 160,
+        "stale": 3,
+        "wrong_topic": 3
+      }
+    }
+  }
+}
