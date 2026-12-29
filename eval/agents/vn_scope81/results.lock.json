@@ -1,0 +1,19 @@
+{
+  "eval/agents/vn_scope81/after_review.json": "8fb92feb1114a901378373f44c58de7688f3df0fc5e679f12324025bfd3e20e5",
+  "eval/agents/vn_scope81/audit.py": "4f3048ef4c359f77ce243d829305b99d8a5793e06af339bd59bb25ee3d317cf8",
+  "eval/agents/vn_scope81/calls.jsonl": "994ca1f57d57f4c9a6ea01a614c356a7606de13be5080c999af07e3d9da87a78",
+  "eval/agents/vn_scope81/cases.py": "907e998d32ad5c807e3d654ded4d9fbce9989551164b7722dd44f0662fcea54c",
+  "eval/agents/vn_scope81/data.lock.json": "de2ff0c0b5cdea2f1133837c3fd4e9d6ab406d4e94929552db9bd3d5a39e0eff",
+  "eval/agents/vn_scope81/development.json": "be352ab40a0a81962ad0ae7c883b10bc5373e2c26c66f03f2de4712f779af8ec",
+  "eval/agents/vn_scope81/diagnose.py": "c012f7d9e09ce810ace843147d6827c2c05c934196f4c69f96e759e0c2ed05be",
+  "eval/agents/vn_scope81/diagnostics.json": "a9bb6faa3c1ccf1d933e19493aa9d347038f403d7df097fbeea7ef9e62904a35",
+  "eval/agents/vn_scope81/edition.lock.json": "802df29784025cb46bc47e7e2bcca8499da1a2e5784b1d4697559f70ae13b171",
+  "eval/agents/vn_scope81/metrics.json": "81363806f70c272a297f7cedaf9d9974b2eb89fe321d090341ca6957eead57ac",
+  "eval/agents/vn_scope81/pairs.json": "b63652d7fb8acd34f2d2a662d398a016957222892a30bf53c3cdc6d529133cdc",
+  "eval/agents/vn_scope81/prior-cases.md": "041ca90f30a25526da3192035ed1e77977b7ad8f6240bee480875cb9e0b556a4",
+  "eval/agents/vn_scope81/review.md": "d3bd74ce92dcc3303b787dc3cbeeb275219230c0e496166280c817876f9dbb35",
+  "eval/agents/vn_scope81/schedule.lock.json": "100f1b200eddd42d9a2fc46fb21b3a8bbeb8dbdba5bda9e3f77b1a2646f0b3a9",
+  "eval/agents/vn_scope81/selective.json": "c797fa40b163b4064aae9f088a062e7efba93e925f55ea445b285341bcaefd20",
+  "src/phisinglenai/agents/revision_scope.py": "255dd5c5027c3fcb05cafbd1c2587cf2a6a3c35ef46b4e97e3278ba3b7bcbd0f",
+  "tests/unit/test_revision_scope.py": "51719d65e6ccf03994592a37e1153d15d141043fa87a07dd8f31d49b1f9f2af3"
+}

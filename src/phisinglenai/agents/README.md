@@ -29,3 +29,5 @@ Dùng `uv run --locked alembic upgrade head` và cấp lại quyền theo [hư�
 ## Thử nghiệm xử lý hội thoại
 
 [VN-SCOPE-8](../../../docs/specs/vn-scope8/spec.md) xử lý dữ kiện tổng hợp theo từng trường cho INVEST, JOB và RECOVERY. [Đợt đo đã khóa](../../../eval/agents/vn_scope8/README.md) có một nhánh dùng Gemini chọn lọc. [Bản sửa sau đo](context_revision.py) chỉ chạy cục bộ. Hai đường thử tách khỏi API và sổ ngân sách M9.
+
+[VN-SCOPE-8.1](../../../docs/specs/vn-scope81/spec.md) có đường kiểm tra nguồn bổ sung, đối chiếu hai cấu hình và [bảng từng ca](../../../eval/agents/vn_scope81/review.md). Lớp `ScopedProposal` chỉ dành cho phân tích sau khi chấm.
