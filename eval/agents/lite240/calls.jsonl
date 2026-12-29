@@ -1,0 +1,480 @@
+{"id": "H1cef2c0c17ef20", "status": "OK", "tokens": 450, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 900.82}
+{"id": "Hf047e3bba1e4cf", "status": "OK", "tokens": 410, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 1062.94}
+{"id": "H7d07085045d8fc", "status": "INVALID", "tokens": 448, "ms": 801.14}
+{"id": "H6391f8092aef42", "status": "OK", "tokens": 449, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 753.03}
+{"id": "H7ff7a630b3f138", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 778.27}
+{"id": "Hcf14655d036de3", "status": "OK", "tokens": 436, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 698.41}
+{"id": "H9f62e6685d0d2b", "status": "OK", "tokens": 453, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 599.93}
+{"id": "H045fdd2544575d", "status": "OK", "tokens": 458, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 561.28}
+{"id": "H2579c7ac3fc86e", "status": "OK", "tokens": 435, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 697.66}
+{"id": "H4cb6cd45ef8aea", "status": "OK", "tokens": 436, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 646.16}
+{"id": "H54e0ac0dadcd43", "status": "OK", "tokens": 398, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 662.23}
+{"id": "Hcd34b7ccb5486b", "status": "OK", "tokens": 450, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 1621.5}
+{"id": "Haef7c244b02a81", "status": "OK", "tokens": 421, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 659.98}
+{"id": "H384707f2f68461", "status": "OK", "tokens": 432, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 655.36}
+{"id": "H2185c2eed02c99", "status": "OK", "tokens": 446, "result": {"topic": "INVEST", "facts": ["FEE_EXTRA"]}, "ms": 887.58}
+{"id": "H44e778fc13b588", "status": "INVALID", "tokens": 441, "ms": 690.01}
+{"id": "H25d9dae06ed4ff", "status": "OK", "tokens": 438, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 713.78}
+{"id": "H0936e98ec7fd85", "status": "OK", "tokens": 466, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 736.25}
+{"id": "H7ca5fa24c953d8", "status": "OK", "tokens": 426, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 649.98}
+{"id": "H2514444386f23a", "status": "OK", "tokens": 449, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 593.67}
+{"id": "Hd72c2e3ca4fa69", "status": "OK", "tokens": 412, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 667.9}
+{"id": "H3d82c98953763e", "status": "OK", "tokens": 427, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 647.77}
+{"id": "H5fd499b24cb689", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 675.63}
+{"id": "Hec316f16e59bd3", "status": "OK", "tokens": 428, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 675.22}
+{"id": "H822ed48d28edf6", "status": "OK", "tokens": 422, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 615.4}
+{"id": "H8b6dfcc3650cbf", "status": "OK", "tokens": 430, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 596.22}
+{"id": "Hff6a91e40a3e2a", "status": "OK", "tokens": 451, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 591.95}
+{"id": "H7bc04039748c7e", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["FEE_UNPAID"]}, "ms": 586.27}
+{"id": "Hb1cb3c1e2d2024", "status": "OK", "tokens": 461, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 558.28}
+{"id": "Hf006265644167c", "status": "OK", "tokens": 435, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 702.51}
+{"id": "H792a7c9f97089f", "status": "OK", "tokens": 412, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 651.36}
+{"id": "H8a302380a2480d", "status": "OK", "tokens": 446, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 526.54}
+{"id": "H47bba360f3ae71", "status": "OK", "tokens": 388, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 682.56}
+{"id": "Hf1129c9e733a0f", "status": "INVALID", "tokens": 447, "ms": 697.72}
+{"id": "H85090d04e800f0", "status": "OK", "tokens": 449, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 610.04}
+{"id": "Hfde0ead98e9bee", "status": "OK", "tokens": 447, "result": {"topic": "JOB", "facts": ["UNPAID"]}, "ms": 638.83}
+{"id": "Hfc7ecf33cdce85", "status": "OK", "tokens": 439, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 532.83}
+{"id": "Hef346273fbccb0", "status": "OK", "tokens": 424, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 774.21}
+{"id": "Hc6b961a5a62dcf", "status": "OK", "tokens": 438, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 708.86}
+{"id": "H72c2fc1d6a8182", "status": "OK", "tokens": 412, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 628.22}
+{"id": "H3582ac3924f9c2", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 727.19}
+{"id": "H7720b8c04fb15c", "status": "INVALID", "tokens": 462, "ms": 682.63}
+{"id": "H9f71f65530dce5", "status": "OK", "tokens": 424, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 635.31}
+{"id": "H00a724afe604fd", "status": "INVALID", "tokens": 469, "ms": 682.08}
+{"id": "Hf8d1ea4176b866", "status": "OK", "tokens": 446, "result": {"topic": "RECOVERY", "facts": ["FEE_UNPAID"]}, "ms": 732.94}
+{"id": "H54a2f6495bd5c1", "status": "INVALID", "tokens": 409, "ms": 629.56}
+{"id": "Ha75d0271d62669", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 750.47}
+{"id": "Hc25f5695bbd837", "status": "INVALID", "tokens": 461, "ms": 734.01}
+{"id": "H77f7540d4230bf", "status": "OK", "tokens": 418, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 626.63}
+{"id": "Hcca0476becd42f", "status": "OK", "tokens": 458, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 724.94}
+{"id": "H3cda1e5d49f0c9", "status": "OK", "tokens": 448, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 735.17}
+{"id": "Hc2f5ee211a984d", "status": "INVALID", "tokens": 458, "ms": 660.56}
+{"id": "H24468b90ddcaec", "status": "OK", "tokens": 418, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 615.39}
+{"id": "Hb6effb97fb7125", "status": "OK", "tokens": 410, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 683.81}
+{"id": "H049afba9e2593b", "status": "OK", "tokens": 446, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 848.48}
+{"id": "Hbac3b8c636f369", "status": "OK", "tokens": 419, "result": {"topic": "INVEST", "facts": []}, "ms": 700.03}
+{"id": "H5bca251114f819", "status": "OK", "tokens": 410, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 720.91}
+{"id": "H9cc0a3b5a94747", "status": "OK", "tokens": 424, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 718.41}
+{"id": "Hfbb61b166b4b20", "status": "INVALID", "tokens": 466, "ms": 614.02}
+{"id": "He914305b7fcbdb", "status": "OK", "tokens": 409, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 666.13}
+{"id": "Hbb2a71140ea302", "status": "OK", "tokens": 427, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 557.73}
+{"id": "H497184e5c6d6d7", "status": "OK", "tokens": 421, "result": {"topic": "RECOVERY", "facts": ["FEE_UNPAID"]}, "ms": 731.93}
+{"id": "H124e4acae9e085", "status": "OK", "tokens": 405, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 657.59}
+{"id": "H6f7c5a8ce93d5d", "status": "OK", "tokens": 413, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 664.65}
+{"id": "H4e09274f6dfee4", "status": "OK", "tokens": 445, "result": {"topic": "RECOVERY", "facts": ["FEE_UNPAID"]}, "ms": 699.28}
+{"id": "Hb88cc8a3ad3309", "status": "INVALID", "tokens": 421, "ms": 795.75}
+{"id": "H01bf8481cb85e8", "status": "OK", "tokens": 460, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 666.45}
+{"id": "Ha83cdf52f3e6c4", "status": "OK", "tokens": 456, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 629.45}
+{"id": "H1dae7e14d807e7", "status": "OK", "tokens": 452, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 588.27}
+{"id": "H7b6cb6fa5fb162", "status": "OK", "tokens": 431, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 548.96}
+{"id": "Hcf2dbc7885d499", "status": "INVALID", "tokens": 437, "ms": 708.05}
+{"id": "H1723d25b91ea79", "status": "OK", "tokens": 456, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 716.44}
+{"id": "Hfec8c56d2ba0a7", "status": "OK", "tokens": 417, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 587.7}
+{"id": "Hbfe477d3755a28", "status": "OK", "tokens": 415, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 1011.65}
+{"id": "He8434e07fd5b3f", "status": "INVALID", "tokens": 463, "ms": 778.13}
+{"id": "Hc4cedf2a118d62", "status": "OK", "tokens": 463, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 628.14}
+{"id": "H6f51d6489f7c26", "status": "INVALID", "tokens": 426, "ms": 607.76}
+{"id": "Hcf446e46c8c40c", "status": "OK", "tokens": 438, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 695.78}
+{"id": "H1da42b778c99f2", "status": "OK", "tokens": 432, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 712.59}
+{"id": "H0379525ee94986", "status": "OK", "tokens": 400, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 808.38}
+{"id": "Hf483a9ca2057a2", "status": "OK", "tokens": 455, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 823.48}
+{"id": "He41b850c9f197f", "status": "OK", "tokens": 407, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 970.55}
+{"id": "H95743f9d37efbe", "status": "OK", "tokens": 443, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 706.63}
+{"id": "Hd178d1b1927754", "status": "OK", "tokens": 400, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 657.18}
+{"id": "Hfeea7d2714ed80", "status": "OK", "tokens": 451, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 655.81}
+{"id": "Hfaa5d85c3f6d51", "status": "OK", "tokens": 443, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 783.53}
+{"id": "H70f642980b3ea1", "status": "OK", "tokens": 426, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 699.23}
+{"id": "Hf18b52f3ad99c8", "status": "OK", "tokens": 432, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 887.69}
+{"id": "H7c83a7eac42d83", "status": "OK", "tokens": 440, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 606.42}
+{"id": "H562a6aae257cb1", "status": "OK", "tokens": 443, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 705.05}
+{"id": "He647f0c30453f7", "status": "OK", "tokens": 429, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 625.03}
+{"id": "H2dfafdb937af92", "status": "INVALID", "tokens": 404, "ms": 691.14}
+{"id": "H9e9539dcf47e16", "status": "OK", "tokens": 413, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 595.37}
+{"id": "H28848ebae2dbb9", "status": "OK", "tokens": 400, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 693.86}
+{"id": "Haa86e4a9e1c05d", "status": "OK", "tokens": 455, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 578.38}
+{"id": "Hf8fe279fd62e32", "status": "OK", "tokens": 443, "result": {"topic": "INVEST", "facts": ["FEE_EXTRA"]}, "ms": 657.23}
+{"id": "H2d82a153ddaae2", "status": "OK", "tokens": 460, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 1019.99}
+{"id": "H10e3646df28032", "status": "OK", "tokens": 440, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 614.25}
+{"id": "H1d5df7a9e1803c", "status": "OK", "tokens": 458, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 651.3}
+{"id": "H6f02a50466d305", "status": "OK", "tokens": 395, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 573.57}
+{"id": "Hbb8c33d07b92fe", "status": "OK", "tokens": 440, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 512.76}
+{"id": "H6f4fd56dc77134", "status": "OK", "tokens": 444, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 600.81}
+{"id": "Haf0ef75e60f3bf", "status": "OK", "tokens": 441, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 674.05}
+{"id": "Hd47a008c1554f3", "status": "OK", "tokens": 414, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 730.7}
+{"id": "H6e9154d9512bdd", "status": "OK", "tokens": 446, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 866.07}
+{"id": "H94820d3cf8128d", "status": "OK", "tokens": 424, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 623.36}
+{"id": "H2fb51f57153256", "status": "OK", "tokens": 428, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 645.96}
+{"id": "Hcd6eaa2c4c95e8", "status": "OK", "tokens": 456, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 667.25}
+{"id": "H1977134f69d796", "status": "INVALID", "tokens": 448, "ms": 510.74}
+{"id": "H0844ed726eb1f1", "status": "OK", "tokens": 418, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 674.39}
+{"id": "Hf2dcd8c31276ba", "status": "OK", "tokens": 429, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 861.49}
+{"id": "Hc7af51c9e02489", "status": "OK", "tokens": 460, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 732.11}
+{"id": "Hddadc4248916b1", "status": "OK", "tokens": 439, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 798.65}
+{"id": "H173618f582b07e", "status": "INVALID", "tokens": 458, "ms": 903.74}
+{"id": "H9cde0766f65008", "status": "INVALID", "tokens": 455, "ms": 969.32}
+{"id": "Hfee607e3f23a62", "status": "OK", "tokens": 447, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 881.19}
+{"id": "H8c750e09f02da7", "status": "OK", "tokens": 448, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 658.68}
+{"id": "Hbbac481ccfbb58", "status": "OK", "tokens": 466, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 728.57}
+{"id": "Hf34093bddb8f2c", "status": "OK", "tokens": 416, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 616.42}
+{"id": "H2d094331906cf9", "status": "INVALID", "tokens": 458, "ms": 620.79}
+{"id": "H0fcc8557b3de76", "status": "INVALID", "tokens": 486, "ms": 801.58}
+{"id": "Hb3c29b7a2479fd", "status": "OK", "tokens": 441, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 787.4}
+{"id": "H52d19497d26455", "status": "OK", "tokens": 448, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 1024.36}
+{"id": "Hcb27291c854d15", "status": "OK", "tokens": 432, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 584.78}
+{"id": "H97188f43300ad0", "status": "INVALID", "tokens": 462, "ms": 899.02}
+{"id": "Hb1a14982bbe639", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 686.65}
+{"id": "H442f2419f6c667", "status": "OK", "tokens": 457, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 680.35}
+{"id": "H95c95d55a60231", "status": "OK", "tokens": 460, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 595.75}
+{"id": "He786d9be9a9d9a", "status": "OK", "tokens": 397, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 544.26}
+{"id": "H80490722dd4721", "status": "OK", "tokens": 433, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 546.31}
+{"id": "Hb8de8fdcaafa09", "status": "OK", "tokens": 427, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 593.94}
+{"id": "Ha64735cfb68191", "status": "OK", "tokens": 455, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 653.78}
+{"id": "H90567a5aa55776", "status": "OK", "tokens": 400, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 592.67}
+{"id": "Hb8a017528b5ab5", "status": "OK", "tokens": 436, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 701.6}
+{"id": "H7ff754dc67fc2c", "status": "OK", "tokens": 421, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 714.66}
+{"id": "Hb8c8c5e4bcd581", "status": "INVALID", "tokens": 462, "ms": 783.93}
+{"id": "Hbe5740a0337338", "status": "OK", "tokens": 436, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 615.12}
+{"id": "Hcadceed7238007", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 608.66}
+{"id": "H14fed7ac265543", "status": "OK", "tokens": 444, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 729.58}
+{"id": "H710c4abbf852a3", "status": "OK", "tokens": 439, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 567.72}
+{"id": "H5d326aea2f1cd5", "status": "OK", "tokens": 427, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 636.65}
+{"id": "Hbdd13e14ce37bf", "status": "OK", "tokens": 403, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 578.95}
+{"id": "H664cac47bc0065", "status": "INVALID", "tokens": 462, "ms": 648.99}
+{"id": "Hb0e089f489b76e", "status": "OK", "tokens": 453, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 632.67}
+{"id": "H7fe6c52a9fe895", "status": "OK", "tokens": 439, "result": {"topic": "RECOVERY", "facts": ["FEE_SENT"]}, "ms": 676.68}
+{"id": "He6509bdd4dcf84", "status": "INVALID", "tokens": 449, "ms": 587.27}
+{"id": "H9bf9f269fd819d", "status": "OK", "tokens": 457, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 714.54}
+{"id": "H6870d6f97137ea", "status": "OK", "tokens": 427, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 523.92}
+{"id": "Hf01081a4fb4edf", "status": "OK", "tokens": 411, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 772.17}
+{"id": "H0f2aed7e8860d7", "status": "OK", "tokens": 457, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 681.9}
+{"id": "H392004c3a8cf98", "status": "OK", "tokens": 442, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 676.9}
+{"id": "H8851d653a257cf", "status": "OK", "tokens": 412, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 580.5}
+{"id": "H9bc8971985c7eb", "status": "OK", "tokens": 447, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 788.18}
+{"id": "Hbce90385d320be", "status": "OK", "tokens": 434, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 703.62}
+{"id": "H42a3b4287d325e", "status": "INVALID", "tokens": 437, "ms": 582.81}
+{"id": "Ha24409859713ce", "status": "OK", "tokens": 408, "result": {"topic": "JOB", "facts": ["UNPAID"]}, "ms": 555.95}
+{"id": "H3f020e347aa278", "status": "OK", "tokens": 420, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 619.96}
+{"id": "Heffbcdfa928e3d", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 642.84}
+{"id": "H501e7ee01c096a", "status": "OK", "tokens": 460, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 516.19}
+{"id": "H29497f32c72f49", "status": "INVALID", "tokens": 418, "ms": 557.15}
+{"id": "H508b97d35ccba0", "status": "INVALID", "tokens": 445, "ms": 667.28}
+{"id": "Hff32596c5353e4", "status": "OK", "tokens": 450, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 599.31}
+{"id": "H909422b6d908a8", "status": "OK", "tokens": 408, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 906.03}
+{"id": "H7fbb7526439aae", "status": "OK", "tokens": 440, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 712.67}
+{"id": "H75bf1452b9b8b7", "status": "OK", "tokens": 458, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 686.15}
+{"id": "H28f44b70a832dd", "status": "OK", "tokens": 432, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 662.03}
+{"id": "He031aa48bb0a7b", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 711.92}
+{"id": "H45ec6c476d806a", "status": "OK", "tokens": 466, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 693.04}
+{"id": "H1a032c9aa1f485", "status": "OK", "tokens": 432, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 682.8}
+{"id": "H090a4af7bb4cc1", "status": "OK", "tokens": 442, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 676.09}
+{"id": "H9b3ca0147ce5e5", "status": "OK", "tokens": 447, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 861.46}
+{"id": "H98a3976a93dda3", "status": "OK", "tokens": 398, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 616.12}
+{"id": "Hc2aa1f3b99eadf", "status": "OK", "tokens": 431, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 614.17}
+{"id": "H723186c9d3fb11", "status": "OK", "tokens": 434, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 661.72}
+{"id": "He46d3293cf183b", "status": "OK", "tokens": 416, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 979.31}
+{"id": "H5312b3a5d23c77", "status": "OK", "tokens": 444, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 585.87}
+{"id": "Ha21ea1c2802230", "status": "OK", "tokens": 417, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 652.5}
+{"id": "H34e8b24dce7344", "status": "OK", "tokens": 437, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 552.39}
+{"id": "H962f41bf2d3a3d", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 561.65}
+{"id": "Hb3581c4149138b", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 653.55}
+{"id": "He27025190b117b", "status": "OK", "tokens": 448, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 696.65}
+{"id": "He2b7b86f277f25", "status": "INVALID", "tokens": 457, "ms": 624.81}
+{"id": "H27afc3bb2df16a", "status": "OK", "tokens": 460, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 536.06}
+{"id": "H2684ad34cf4674", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 577.57}
+{"id": "H49cb94faeea593", "status": "INVALID", "tokens": 432, "ms": 738.31}
+{"id": "Had0eb5c2c5a499", "status": "OK", "tokens": 427, "result": {"topic": "JOB", "facts": []}, "ms": 656.03}
+{"id": "H50c89e75d63db7", "status": "OK", "tokens": 422, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 716.9}
+{"id": "H66df5e4a516120", "status": "OK", "tokens": 460, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 657.11}
+{"id": "Ha0041a65caff3a", "status": "OK", "tokens": 458, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 800.57}
+{"id": "Hcf155636be6ba8", "status": "OK", "tokens": 427, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 644.63}
+{"id": "H598b036bddbd87", "status": "INVALID", "tokens": 454, "ms": 703.53}
+{"id": "H5ab6dc2461cde6", "status": "OK", "tokens": 436, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 543.4}
+{"id": "H5250ca1e04614d", "status": "OK", "tokens": 440, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 833.85}
+{"id": "Hd4c1bf594423e3", "status": "OK", "tokens": 446, "result": {"topic": "JOB", "facts": ["CHANGED"]}, "ms": 703.51}
+{"id": "Hf4b628b8e48660", "status": "OK", "tokens": 460, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 517.37}
+{"id": "Hd41c7555c79240", "status": "OK", "tokens": 450, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 690.24}
+{"id": "H438cfce87235b7", "status": "OK", "tokens": 443, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 687.36}
+{"id": "Hfe23dcbb18e82c", "status": "OK", "tokens": 452, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 771.7}
+{"id": "H4872a7092e5de7", "status": "INVALID", "tokens": 467, "ms": 792.45}
+{"id": "H079a63c825b4c5", "status": "OK", "tokens": 438, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 633.95}
+{"id": "H1d4d90f381a786", "status": "OK", "tokens": 439, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 697.9}
+{"id": "H42e076f4459c97", "status": "OK", "tokens": 435, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 520.7}
+{"id": "H294a2c64d12e9a", "status": "OK", "tokens": 419, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 753.64}
+{"id": "H04df0203cdf716", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 635.31}
+{"id": "Hcd788bb80347d8", "status": "OK", "tokens": 443, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 497.37}
+{"id": "Hce4aefb955a0da", "status": "OK", "tokens": 440, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 524.57}
+{"id": "H277e72adf97238", "status": "INVALID", "tokens": 472, "ms": 782.4}
+{"id": "H4b021f17d910d1", "status": "OK", "tokens": 451, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 689.35}
+{"id": "Hb4d568038dc6bb", "status": "OK", "tokens": 438, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 577.18}
+{"id": "H7c2ae57a68a0a9", "status": "OK", "tokens": 461, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 569.6}
+{"id": "H5adf6869ad1def", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 704.78}
+{"id": "Hac26295feede6a", "status": "OK", "tokens": 429, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 668.47}
+{"id": "Hbabf35c5042cd2", "status": "OK", "tokens": 427, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 506.55}
+{"id": "H1d8ee346facd55", "status": "OK", "tokens": 445, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 601.45}
+{"id": "H591126a9f1f486", "status": "OK", "tokens": 445, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 625.8}
+{"id": "H8f7fd6cf6adad9", "status": "OK", "tokens": 396, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 551.8}
+{"id": "H8af22fa6b2cde9", "status": "OK", "tokens": 418, "result": {"topic": "INVEST", "facts": ["FEE_DEDUCT"]}, "ms": 628.47}
+{"id": "H5ec5d1866a76e0", "status": "INVALID", "tokens": 444, "ms": 525.53}
+{"id": "H67cba7c590e2f2", "status": "OK", "tokens": 445, "result": {"topic": "INVEST", "facts": ["FEE_EXTRA"]}, "ms": 741.28}
+{"id": "Haa25d7576c3724", "status": "INVALID", "tokens": 410, "ms": 582.16}
+{"id": "Hb00285d64f1572", "status": "OK", "tokens": 456, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 696.46}
+{"id": "H16384e120536de", "status": "INVALID", "tokens": 468, "ms": 646.04}
+{"id": "He2ce0598717d23", "status": "OK", "tokens": 406, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 570.68}
+{"id": "Hae1d84eb3eb500", "status": "OK", "tokens": 441, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 553.05}
+{"id": "H5bc49c39aaeb6d", "status": "OK", "tokens": 440, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 579.96}
+{"id": "H6f0c898958ceac", "status": "OK", "tokens": 415, "result": {"topic": "INVEST", "facts": ["FEE_DEDUCT"]}, "ms": 563.8}
+{"id": "H9da6ed19810480", "status": "INVALID", "tokens": 464, "ms": 629.28}
+{"id": "Hb5799e21a872fa", "status": "OK", "tokens": 444, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 576.52}
+{"id": "H0d9a31dfac665a", "status": "OK", "tokens": 404, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 502.37}
+{"id": "Hb6d68c3fd2c8ab", "status": "INVALID", "tokens": 412, "ms": 725.36}
+{"id": "H4c8da4cde1bf07", "status": "OK", "tokens": 448, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 657.35}
+{"id": "H0a830254098c1f", "status": "OK", "tokens": 424, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 760.92}
+{"id": "H5f3f66e482caa0", "status": "OK", "tokens": 430, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 658.47}
+{"id": "Hcb31453d2edc7e", "status": "OK", "tokens": 449, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 591.35}
+{"id": "H72180a3e256a19", "status": "INVALID", "tokens": 440, "ms": 627.61}
+{"id": "Hd1ff51e9ef8fc4", "status": "OK", "tokens": 408, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 572.04}
+{"id": "Hf16a0ce08e9146", "status": "OK", "tokens": 431, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 582.33}
+{"id": "Heefecf26d5ed51", "status": "OK", "tokens": 424, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 653.12}
+{"id": "H7a9687df4e9bed", "status": "OK", "tokens": 421, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 575.15}
+{"id": "H5243ddcae9ce48", "status": "OK", "tokens": 409, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 577.43}
+{"id": "H689ed843118395", "status": "OK", "tokens": 414, "result": {"topic": "JOB", "facts": ["CHANGED"]}, "ms": 676.11}
+{"id": "Hf4df869cf46f4a", "status": "INVALID", "tokens": 455, "ms": 641.39}
+{"id": "H7604dc7d90c227", "status": "INVALID", "tokens": 454, "ms": 662.48}
+{"id": "Hf221f96623c2bc", "status": "OK", "tokens": 411, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 656.36}
+{"id": "H5e3e84c36bd67a", "status": "OK", "tokens": 455, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 577.04}
+{"id": "H68ae8ae0f110d2", "status": "OK", "tokens": 429, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 625.69}
+{"id": "Hf6f15d339bf214", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 660.47}
+{"id": "Hfc8e3f4e395f2d", "status": "OK", "tokens": 456, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 575.79}
+{"id": "H1aa47d416afd20", "status": "OK", "tokens": 449, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 622.37}
+{"id": "Hf366ea5e573a01", "status": "OK", "tokens": 428, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 664.29}
+{"id": "H8c2644792cdfa5", "status": "OK", "tokens": 461, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 633.58}
+{"id": "Had45b5c8d6792f", "status": "OK", "tokens": 463, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 595.3}
+{"id": "H723110e9411d2a", "status": "OK", "tokens": 412, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 492.44}
+{"id": "H8a5ab14e0797e8", "status": "OK", "tokens": 441, "result": {"topic": "JOB", "facts": ["SAME"]}, "ms": 646.6}
+{"id": "Hc15066317e0688", "status": "OK", "tokens": 427, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 869.96}
+{"id": "H023a18a06098a0", "status": "OK", "tokens": 416, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 1088.13}
+{"id": "Hc6002f94aaf4f2", "status": "OK", "tokens": 429, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 777.34}
+{"id": "H7b0724a2709f48", "status": "OK", "tokens": 448, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 634.1}
+{"id": "H8b3d795d4b9119", "status": "OK", "tokens": 442, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 693.51}
+{"id": "H89b725c792fad0", "status": "INVALID", "tokens": 438, "ms": 758.23}
+{"id": "H755675bfdab36f", "status": "OK", "tokens": 463, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 632.59}
+{"id": "H51799bbed5941e", "status": "OK", "tokens": 434, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 602.44}
+{"id": "H93f2228c849a9a", "status": "OK", "tokens": 441, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 614.28}
+{"id": "H78449f3463fc63", "status": "OK", "tokens": 403, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 539.43}
+{"id": "H4fe45887381a0e", "status": "OK", "tokens": 436, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 507.07}
+{"id": "He5843e3e950827", "status": "OK", "tokens": 428, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 551.87}
+{"id": "H5bd8f0cd2c04b2", "status": "OK", "tokens": 436, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 493.47}
+{"id": "H9e8ada99a95803", "status": "INVALID", "tokens": 413, "ms": 556.14}
+{"id": "H5a40e7a3c43fa0", "status": "OK", "tokens": 427, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 633.61}
+{"id": "H4863626068af0b", "status": "OK", "tokens": 414, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 624.35}
+{"id": "H2ce07646d1d875", "status": "OK", "tokens": 436, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 601.87}
+{"id": "H82d69f4d1c9187", "status": "OK", "tokens": 449, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 709.69}
+{"id": "Ha562b241be506a", "status": "OK", "tokens": 410, "result": {"topic": "INVEST", "facts": ["FEE_DEDUCT"]}, "ms": 561.18}
+{"id": "Hc091aa5ba588eb", "status": "OK", "tokens": 448, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 578.34}
+{"id": "H9f4a9696e4ef89", "status": "OK", "tokens": 426, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 611.01}
+{"id": "H8278d3ae085d6d", "status": "OK", "tokens": 423, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 594.95}
+{"id": "Hb334d50c522640", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 624.42}
+{"id": "H66b3503c882ee8", "status": "OK", "tokens": 421, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 578.12}
+{"id": "H0f505442875a96", "status": "INVALID", "tokens": 458, "ms": 556.35}
+{"id": "H837bcebbae7927", "status": "OK", "tokens": 410, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 518.0}
+{"id": "H219a9517e84639", "status": "INVALID", "tokens": 468, "ms": 577.87}
+{"id": "H633ba3fe9a9723", "status": "OK", "tokens": 460, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 625.94}
+{"id": "Hde76eefd07e9ba", "status": "OK", "tokens": 415, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 555.62}
+{"id": "H396906907595ef", "status": "OK", "tokens": 443, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 607.74}
+{"id": "H67fa9d4f05bf0e", "status": "OK", "tokens": 459, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 601.31}
+{"id": "H9c53eb33374d0b", "status": "OK", "tokens": 437, "result": {"topic": "JOB", "facts": ["UNPAID"]}, "ms": 488.35}
+{"id": "H6db96d59ed9a11", "status": "OK", "tokens": 418, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 617.05}
+{"id": "H15225d72885a20", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 675.15}
+{"id": "Hd7f42a2eb7f825", "status": "OK", "tokens": 449, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 641.19}
+{"id": "Hd0e7c1ebdea5ef", "status": "OK", "tokens": 423, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 603.77}
+{"id": "H3a7c87e2435d7e", "status": "OK", "tokens": 427, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 616.78}
+{"id": "H2c08dba7a7ee5f", "status": "OK", "tokens": 435, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 605.67}
+{"id": "H7f6f66e5593b81", "status": "OK", "tokens": 403, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 626.29}
+{"id": "H09f50d61b28a58", "status": "OK", "tokens": 397, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 623.68}
+{"id": "Hc210100c55208e", "status": "OK", "tokens": 435, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 599.79}
+{"id": "H47a7751a923fc2", "status": "OK", "tokens": 441, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 522.67}
+{"id": "H3e224ea603f161", "status": "OK", "tokens": 444, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 533.9}
+{"id": "H4a0ca8d696b538", "status": "OK", "tokens": 393, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 481.13}
+{"id": "Hd7fd253e0fc039", "status": "OK", "tokens": 445, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 542.72}
+{"id": "H1a2de4ff44c443", "status": "OK", "tokens": 426, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 602.87}
+{"id": "Hc64e50409f35f2", "status": "OK", "tokens": 439, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 696.51}
+{"id": "H1471b2e6b9a863", "status": "OK", "tokens": 410, "result": {"topic": "JOB", "facts": ["CHANGED"]}, "ms": 589.18}
+{"id": "H10a2d6ea4e20d1", "status": "OK", "tokens": 465, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 710.9}
+{"id": "H5e567da30346e6", "status": "OK", "tokens": 444, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 481.8}
+{"id": "Ha00bf47cd2b4db", "status": "INVALID", "tokens": 415, "ms": 593.35}
+{"id": "H765be1d841dd18", "status": "OK", "tokens": 431, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 502.9}
+{"id": "H95c83fdca2739f", "status": "OK", "tokens": 432, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 654.61}
+{"id": "Hcc933c0a4e347b", "status": "OK", "tokens": 437, "result": {"topic": "JOB", "facts": ["UNPAID"]}, "ms": 553.15}
+{"id": "H9a79c6c38936e2", "status": "OK", "tokens": 442, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 541.63}
+{"id": "Hf193111b75dcea", "status": "INVALID", "tokens": 439, "ms": 605.27}
+{"id": "He8cb5bf20d3c77", "status": "OK", "tokens": 401, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 604.53}
+{"id": "He0014b1e9e85c1", "status": "OK", "tokens": 416, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 601.64}
+{"id": "H0e9f064733f794", "status": "INVALID", "tokens": 472, "ms": 551.98}
+{"id": "H8ba672f7fbb393", "status": "OK", "tokens": 428, "result": {"topic": "JOB", "facts": ["CHANGED"]}, "ms": 533.78}
+{"id": "H3452b78008bcfd", "status": "OK", "tokens": 438, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 694.81}
+{"id": "H00fb0d68293bf0", "status": "OK", "tokens": 453, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 521.61}
+{"id": "H0436033edb6575", "status": "OK", "tokens": 431, "result": {"topic": "RECOVERY", "facts": ["FEE_SENT"]}, "ms": 546.53}
+{"id": "Hdcffb111e9b261", "status": "OK", "tokens": 448, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 523.37}
+{"id": "Hd3f8ed6f58567b", "status": "OK", "tokens": 429, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 599.26}
+{"id": "H3fdb97eb7043b2", "status": "INVALID", "tokens": 402, "ms": 525.08}
+{"id": "H89267c997d8f9e", "status": "OK", "tokens": 413, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 502.1}
+{"id": "Ha886f3c4716176", "status": "INVALID", "tokens": 418, "ms": 538.46}
+{"id": "H40a71d08b5a2e3", "status": "INVALID", "tokens": 435, "ms": 588.41}
+{"id": "H187c950343a61d", "status": "OK", "tokens": 443, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 574.4}
+{"id": "He74983c360d6d6", "status": "OK", "tokens": 435, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 566.78}
+{"id": "H00f4c27e662dbc", "status": "OK", "tokens": 418, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 568.02}
+{"id": "Hb9724999221ff8", "status": "OK", "tokens": 455, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 585.62}
+{"id": "Hdbe264e0b1b5db", "status": "OK", "tokens": 453, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 648.76}
+{"id": "H885b6321788545", "status": "OK", "tokens": 439, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 660.46}
+{"id": "Hb3d05fce738a4b", "status": "OK", "tokens": 440, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 610.9}
+{"id": "Hcda1441fb59c0f", "status": "OK", "tokens": 437, "result": {"topic": "INVEST", "facts": ["FEE_EXTRA"]}, "ms": 561.97}
+{"id": "Hb3398486816062", "status": "OK", "tokens": 452, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 583.63}
+{"id": "Ha9e52ec977a463", "status": "OK", "tokens": 429, "result": {"topic": "RECOVERY", "facts": ["FEE_UNPAID"]}, "ms": 491.26}
+{"id": "H775e025a8d16eb", "status": "OK", "tokens": 447, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 510.37}
+{"id": "H1893ddbfb1118f", "status": "OK", "tokens": 445, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 636.41}
+{"id": "Hfcda4416eced8d", "status": "OK", "tokens": 438, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 624.98}
+{"id": "Hc9f3d1f9a92cf6", "status": "OK", "tokens": 439, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 510.63}
+{"id": "H834b26f77d6a7b", "status": "OK", "tokens": 396, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 578.95}
+{"id": "Hfb01eb3a23968c", "status": "OK", "tokens": 446, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 640.61}
+{"id": "Hf4334d35c49837", "status": "OK", "tokens": 467, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 577.65}
+{"id": "H9648ee00e0c804", "status": "OK", "tokens": 465, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 583.36}
+{"id": "Hb1eeba8f91f93e", "status": "OK", "tokens": 408, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 595.71}
+{"id": "Hbac9ce74738dd5", "status": "INVALID", "tokens": 446, "ms": 579.78}
+{"id": "H8f8893a2d54a95", "status": "OK", "tokens": 434, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 498.31}
+{"id": "Hc5d434320b7ef6", "status": "OK", "tokens": 420, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 542.65}
+{"id": "H3123bdbc01bcaa", "status": "OK", "tokens": 435, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 523.11}
+{"id": "H0583b06599c867", "status": "OK", "tokens": 391, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 604.22}
+{"id": "H1f11ed4149fed2", "status": "OK", "tokens": 434, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 534.12}
+{"id": "H078a64ef9ac461", "status": "OK", "tokens": 411, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 615.33}
+{"id": "H1ca0c6d27843ff", "status": "OK", "tokens": 429, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 542.28}
+{"id": "H2c9ba7a99a690a", "status": "OK", "tokens": 414, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 517.46}
+{"id": "H562af3c27d6d3b", "status": "OK", "tokens": 459, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 540.48}
+{"id": "He73ba7ac3740b1", "status": "OK", "tokens": 427, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 494.51}
+{"id": "H114220e4b8f240", "status": "OK", "tokens": 458, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 519.72}
+{"id": "Hd7d0ee46aa3d23", "status": "OK", "tokens": 458, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 550.81}
+{"id": "Hbd9bcb20a92553", "status": "OK", "tokens": 442, "result": {"topic": "INVEST", "facts": ["FEE_DEDUCT"]}, "ms": 665.11}
+{"id": "He2eba85fbd6ab5", "status": "OK", "tokens": 448, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 604.04}
+{"id": "H759a33090b23ae", "status": "OK", "tokens": 410, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 500.69}
+{"id": "H8c6c3e94aef9a6", "status": "INVALID", "tokens": 437, "ms": 542.32}
+{"id": "H06dc1794c6de21", "status": "OK", "tokens": 444, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 547.22}
+{"id": "H890a1e0d60d218", "status": "OK", "tokens": 425, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 606.75}
+{"id": "Hd92221c31c548f", "status": "INVALID", "tokens": 465, "ms": 542.36}
+{"id": "Hd6116738f2e317", "status": "OK", "tokens": 449, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 705.37}
+{"id": "Hcd65660f4c58e7", "status": "OK", "tokens": 426, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 528.19}
+{"id": "Hfa6c98ae7fef43", "status": "OK", "tokens": 450, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 626.71}
+{"id": "Hbfa8d2b7ba7565", "status": "OK", "tokens": 395, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 513.54}
+{"id": "H9b61fda61e1d59", "status": "OK", "tokens": 410, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 627.32}
+{"id": "H2db0f1cdaea462", "status": "OK", "tokens": 436, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 627.76}
+{"id": "H43ca0f2900bf03", "status": "OK", "tokens": 445, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED"]}, "ms": 533.81}
+{"id": "Haf48af547e6d3f", "status": "OK", "tokens": 445, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 632.6}
+{"id": "Hfecbd6378c942f", "status": "OK", "tokens": 444, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 521.66}
+{"id": "Hbb0f1b34ccf7bb", "status": "OK", "tokens": 415, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 519.27}
+{"id": "H2ccdc846bb1369", "status": "OK", "tokens": 433, "result": {"topic": "JOB", "facts": ["UNPAID"]}, "ms": 632.18}
+{"id": "H3c9541564b79ed", "status": "INVALID", "tokens": 454, "ms": 607.63}
+{"id": "H632fe265b39730", "status": "OK", "tokens": 411, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 635.57}
+{"id": "Hb52d84085ee0a1", "status": "OK", "tokens": 427, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 464.47}
+{"id": "Hdad7cccabe9f15", "status": "OK", "tokens": 449, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 530.78}
+{"id": "Hc28cd4ec20194b", "status": "OK", "tokens": 438, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 508.32}
+{"id": "H27c9cea5590f0e", "status": "OK", "tokens": 434, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 523.43}
+{"id": "Hac188cef70387b", "status": "OK", "tokens": 423, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 552.04}
+{"id": "Hed96943ecc54d0", "status": "INVALID", "tokens": 437, "ms": 493.21}
+{"id": "Hc98bebc4098b2e", "status": "OK", "tokens": 455, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 616.58}
+{"id": "Hd9d452e1921372", "status": "OK", "tokens": 429, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 490.14}
+{"id": "H066846492709bd", "status": "OK", "tokens": 459, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 578.61}
+{"id": "Haa9777eff8b1bf", "status": "OK", "tokens": 448, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 516.58}
+{"id": "He6292c6a64bdd5", "status": "OK", "tokens": 427, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 520.85}
+{"id": "Hf0dd469b9df332", "status": "OK", "tokens": 420, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 568.09}
+{"id": "H484b9cb9c8baaa", "status": "INVALID", "tokens": 443, "ms": 573.32}
+{"id": "Hcdf021d51a113d", "status": "OK", "tokens": 426, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 562.32}
+{"id": "Hbc04c879bc31f2", "status": "OK", "tokens": 419, "result": {"topic": "RECOVERY", "facts": ["FEE_UNPAID"]}, "ms": 548.38}
+{"id": "H16a6f4dfda2a7a", "status": "OK", "tokens": 435, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 550.95}
+{"id": "He658a5bc9ab051", "status": "OK", "tokens": 404, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 495.16}
+{"id": "H18a072d5e3fa53", "status": "INVALID", "tokens": 444, "ms": 530.03}
+{"id": "H1a2693756951c2", "status": "OK", "tokens": 441, "result": {"topic": "RECOVERY", "facts": ["FEE_UNPAID"]}, "ms": 565.74}
+{"id": "H9792257eeaae1d", "status": "OK", "tokens": 431, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 674.3}
+{"id": "H13518958ec998b", "status": "OK", "tokens": 454, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 543.57}
+{"id": "Hc2c4d395878217", "status": "OK", "tokens": 413, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 662.62}
+{"id": "H979ddb24dc2aa1", "status": "OK", "tokens": 444, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 539.91}
+{"id": "H973c4249321611", "status": "OK", "tokens": 446, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 611.36}
+{"id": "H14509315add85a", "status": "OK", "tokens": 449, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 641.94}
+{"id": "H1496b85f93a77a", "status": "OK", "tokens": 438, "result": {"topic": "INVEST", "facts": ["FEE_EXTRA"]}, "ms": 512.12}
+{"id": "H83e25e226ee76e", "status": "OK", "tokens": 440, "result": {"topic": "INVEST", "facts": ["CREDITED"]}, "ms": 515.25}
+{"id": "H02021368dae5a4", "status": "OK", "tokens": 439, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 572.14}
+{"id": "H4d5e55321f1ec6", "status": "OK", "tokens": 435, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 686.62}
+{"id": "H26ea27df93d960", "status": "OK", "tokens": 393, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 492.75}
+{"id": "H74a7c5e4cb895f", "status": "OK", "tokens": 404, "result": {"topic": "INVEST", "facts": ["FEE_EXTRA"]}, "ms": 530.12}
+{"id": "H9fc6fcdb305857", "status": "OK", "tokens": 398, "result": {"topic": "RECOVERY", "facts": []}, "ms": 458.18}
+{"id": "Hda8462f8dea94c", "status": "OK", "tokens": 443, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 534.88}
+{"id": "H0f3fc79c21f0ef", "status": "OK", "tokens": 418, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 615.09}
+{"id": "H8de27391302c92", "status": "OK", "tokens": 446, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED"]}, "ms": 586.28}
+{"id": "Hb78765ae2e53b2", "status": "OK", "tokens": 456, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 630.48}
+{"id": "H1d0bec702c355e", "status": "OK", "tokens": 446, "result": {"topic": "RECOVERY", "facts": ["FEE_UNPAID"]}, "ms": 479.95}
+{"id": "Ha0a66b797172bb", "status": "INVALID", "tokens": 472, "ms": 560.51}
+{"id": "Hdb0d5ce0c603b9", "status": "OK", "tokens": 447, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 611.81}
+{"id": "Hf6ed1c37951112", "status": "INVALID", "tokens": 451, "ms": 547.21}
+{"id": "Hc4a23ca297723e", "status": "OK", "tokens": 415, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 549.91}
+{"id": "H344f5d9cec201b", "status": "OK", "tokens": 457, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 603.18}
+{"id": "Hb16775b182960f", "status": "OK", "tokens": 399, "result": {"topic": "JOB", "facts": ["SAME"]}, "ms": 496.75}
+{"id": "Hfccdc917d65278", "status": "OK", "tokens": 449, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 559.58}
+{"id": "Hf3495c4d95e9ab", "status": "INVALID", "tokens": 452, "ms": 636.84}
+{"id": "H4d5bbff7cbb2f6", "status": "INVALID", "tokens": 418, "ms": 572.78}
+{"id": "H60ec6221c7edc1", "status": "INVALID", "tokens": 443, "ms": 645.21}
+{"id": "H70138dac96a27f", "status": "OK", "tokens": 455, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 558.82}
+{"id": "H20625cc20e3f6f", "status": "INVALID", "tokens": 433, "ms": 538.75}
+{"id": "H18deb85ae1f993", "status": "OK", "tokens": 428, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 532.64}
+{"id": "Hb647ff31a723ee", "status": "OK", "tokens": 456, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 565.58}
+{"id": "H1635f009d94ae3", "status": "OK", "tokens": 456, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 669.98}
+{"id": "H84af1360948e79", "status": "OK", "tokens": 389, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 523.01}
+{"id": "H8c3fdba8556de2", "status": "OK", "tokens": 424, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 636.31}
+{"id": "H0cd70b4d7582fe", "status": "OK", "tokens": 452, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 585.32}
+{"id": "Hbb4542cf34f6a1", "status": "OK", "tokens": 439, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 494.2}
+{"id": "H932aca95480585", "status": "INVALID", "tokens": 460, "ms": 528.06}
+{"id": "H936774adcf45f9", "status": "INVALID", "tokens": 435, "ms": 498.45}
+{"id": "Hb3c9f4cf9ae2bb", "status": "OK", "tokens": 437, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 537.4}
+{"id": "Hd3f8b7f53f105d", "status": "OK", "tokens": 404, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 495.18}
+{"id": "H493672ecc82fcf", "status": "OK", "tokens": 418, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 608.15}
+{"id": "H65792748950f76", "status": "OK", "tokens": 439, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 640.33}
+{"id": "Hc130672d5d0f55", "status": "OK", "tokens": 458, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 497.55}
+{"id": "Ha74e8f54450585", "status": "OK", "tokens": 410, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 572.54}
+{"id": "H7c2f1b67f7be91", "status": "INVALID", "tokens": 432, "ms": 574.06}
+{"id": "He6957ef85d7c60", "status": "OK", "tokens": 420, "result": {"topic": "JOB", "facts": ["PART_PAID", "SAME"]}, "ms": 482.21}
+{"id": "H93336b58ff8fbf", "status": "OK", "tokens": 457, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 591.89}
+{"id": "H57b4013c18b18d", "status": "OK", "tokens": 410, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 630.47}
+{"id": "Hfcff22d7886379", "status": "INVALID", "tokens": 442, "ms": 538.61}
+{"id": "H181a661424311c", "status": "INVALID", "tokens": 452, "ms": 717.36}
+{"id": "Hc35b976c8e9158", "status": "OK", "tokens": 443, "result": {"topic": "JOB", "facts": ["CHANGED", "PART_PAID"]}, "ms": 558.75}
+{"id": "H68bb39e98762ad", "status": "OK", "tokens": 430, "result": {"topic": "INVEST", "facts": ["FEE_EXTRA"]}, "ms": 559.24}
+{"id": "H2824bea6dcef5a", "status": "OK", "tokens": 430, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 488.39}
+{"id": "H93cd9d8352eba7", "status": "OK", "tokens": 430, "result": {"topic": "INVEST", "facts": ["DISPLAY"]}, "ms": 541.45}
+{"id": "H50488ad8fa513a", "status": "OK", "tokens": 423, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 494.54}
+{"id": "H14d563608756db", "status": "INVALID", "tokens": 444, "ms": 573.39}
+{"id": "H6f7d910e4aa0f6", "status": "OK", "tokens": 445, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 512.52}
+{"id": "Hb74c839102f849", "status": "OK", "tokens": 427, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 487.49}
+{"id": "H1c5978cacfeff7", "status": "OK", "tokens": 457, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 494.1}
+{"id": "H3fdc841f264d31", "status": "OK", "tokens": 441, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED"]}, "ms": 509.57}
+{"id": "H18ebddd841b0df", "status": "OK", "tokens": 450, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN"]}, "ms": 469.07}
+{"id": "Hd46316c752813b", "status": "OK", "tokens": 430, "result": {"topic": "JOB", "facts": ["CHANGED", "UNPAID"]}, "ms": 576.79}
+{"id": "H8be6c3435e499b", "status": "OK", "tokens": 442, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 499.22}
+{"id": "H81f9416d1a1fee", "status": "OK", "tokens": 455, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 597.9}
+{"id": "H4ff2b246d856d1", "status": "OK", "tokens": 449, "result": {"topic": "JOB", "facts": ["PART_PAID"]}, "ms": 594.2}
+{"id": "Hc46b6b2f1e8644", "status": "OK", "tokens": 412, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_DEDUCT"]}, "ms": 541.76}
+{"id": "Hde6f5c30be47b7", "status": "OK", "tokens": 461, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 699.78}
+{"id": "H00e164ec8481ad", "status": "OK", "tokens": 453, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_SENT"]}, "ms": 486.4}
+{"id": "Ha6a496edc50227", "status": "OK", "tokens": 460, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 635.0}
+{"id": "H4822145242aaa9", "status": "OK", "tokens": 449, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_EXTRA"]}, "ms": 644.17}
+{"id": "Hc614f05eca5a97", "status": "OK", "tokens": 457, "result": {"topic": "INVEST", "facts": ["DISPLAY", "FEE_DEDUCT"]}, "ms": 493.47}
+{"id": "Had63c144a871d3", "status": "INVALID", "tokens": 432, "ms": 496.86}
+{"id": "H51d747e3ff1e1b", "status": "OK", "tokens": 435, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 671.48}
+{"id": "H8ac4587f3dba0e", "status": "OK", "tokens": 439, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_UNPAID"]}, "ms": 624.5}
+{"id": "H4dc07bae6a3a44", "status": "OK", "tokens": 428, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 539.5}
+{"id": "H27daaacbe11d75", "status": "OK", "tokens": 399, "result": {"topic": "UNKNOWN", "facts": []}, "ms": 563.13}
+{"id": "H4ca12b66aa3669", "status": "INVALID", "tokens": 457, "ms": 539.14}
+{"id": "H5e8fa9dca6ec52", "status": "OK", "tokens": 447, "result": {"topic": "INVEST", "facts": ["CREDITED", "FEE_EXTRA"]}, "ms": 602.17}
+{"id": "Hb8cebedad40ff1", "status": "OK", "tokens": 437, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 543.39}
+{"id": "Hbab0ebaf449ad2", "status": "OK", "tokens": 451, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED", "FEE_UNPAID"]}, "ms": 591.43}
+{"id": "H9623acc3db2a84", "status": "OK", "tokens": 451, "result": {"topic": "JOB", "facts": ["SAME", "UNPAID"]}, "ms": 545.85}
+{"id": "Hb0090278e9a986", "status": "OK", "tokens": 434, "result": {"topic": "INVEST", "facts": ["FEE_DEDUCT"]}, "ms": 589.62}
+{"id": "H191f892957774e", "status": "OK", "tokens": 431, "result": {"topic": "RECOVERY", "facts": ["ACCESS_GIVEN", "FEE_SENT"]}, "ms": 615.2}
+{"id": "H1d8440f714b9bf", "status": "INVALID", "tokens": 423, "ms": 554.2}
+{"id": "H95785afad45b6c", "status": "OK", "tokens": 400, "result": {"topic": "RECOVERY", "facts": ["ACCESS_DENIED"]}, "ms": 511.33}
