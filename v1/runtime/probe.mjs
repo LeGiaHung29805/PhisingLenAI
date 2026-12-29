@@ -49,10 +49,7 @@ async function login(role) {
   tokens.set(role, result.access_token)
   const claims = JSON.parse(Buffer.from(result.access_token.split('.')[1], 'base64url'))
   report.accounts.push(role)
-  check(
-    claims.iss === issuer && claims.aud === origin + '/api' && claims.client_id === 'pla-web',
-    'audience',
-  )
+  check(claims.iss === issuer && claims.aud === origin + '/api' && claims.client_id === 'pla-web', 'audience')
 }
 function api(role, path, body, method = body ? 'POST' : 'GET', expected = 200, more = {}) {
   const headers = { ...more }
@@ -112,11 +109,7 @@ const entries = Object.entries(original).flatMap(([topic, g]) =>
   })),
 )
 const questions = [
-  [
-    '01',
-    'Người gửi có thúc ép bạn quyết định ngay không?',
-    'Kiểm tra áp lực về thời gian bên ngoài trang.',
-  ],
+  ['01', 'Người gửi có thúc ép bạn quyết định ngay không?', 'Kiểm tra áp lực về thời gian bên ngoài trang.'],
   [
     '03',
     'Có người yêu cầu bạn cung cấp mật khẩu hoặc mã xác thực không?',
@@ -469,6 +462,78 @@ async function userScreen() {
   report.local = proposed.map((p) => (p.retract ? 'RETRACT' : p.code))
 }
 let trace
+async function referenceCheck() {
+  step('review dossier')
+  const path = kb + 'reference-check'
+  const data = await api('review', path)
+  check(
+    data.release === report.catalog.edition &&
+      data.state === 'REVIEW_ONLY' &&
+      data.verified_files === 29 &&
+      data.items.length === entries.length,
+    'review release',
+  )
+  const levels = {},
+    coverage = new Set(),
+    sources = new Set()
+  for (const row of data.items) {
+    const spec = entries.find((e) => e.code === row.code && e.topic === row.topic)
+    check(spec && spec.guide === row.guide && spec.item_id === row.item, 'item binding')
+    for (const piece of row.steps) {
+      levels[piece.level] = (levels[piece.level] ?? 0) + 1
+      coverage.add([row.topic, row.code, piece.step].join('/'))
+      check(
+        piece.refs.length &&
+          piece.refs.every(
+            (r) =>
+              /^https:/.test(r.url) &&
+              [r.span_sha256, r.block_sha256, r.payload].every((v) => /^[a-f0-9]{64}$/.test(v)),
+          ),
+        'source shape',
+      )
+      for (const r of piece.refs) sources.add(r.source)
+    }
+  }
+  check(
+    coverage.size === 24 && levels.DIRECT_DRAFT === 19 && levels.CONDITIONAL === 1 && levels.SYNTHESIS === 4,
+    'coverage',
+  )
+  for (const actor of ['member', 'support', 'audit']) await api(actor, path, null, 'GET', 403)
+  await api('', path, null, 'GET', 401)
+  const page = pages.get('review')
+  await page.goto(origin + '/#/admin/sources')
+  await page.getByRole('button', { name: 'Kiểm tra bản lưu' }).click()
+  await page.getByText('Đã kiểm tra 29 bản lưu · 12 mục · 24 bước').waitFor()
+  for (const [group, code, label, host] of [
+    ['JOB', 'SAME', 'Giới hạn kết luận', 'mps.gov.vn'],
+    ['INVEST', 'FEE_DEDUCT', 'Giới hạn kết luận', 'www.vcbf.com'],
+    ['RECOVERY', 'FEE_SENT', 'Hồ sơ từng khoản', 'vksbacninh.gov.vn'],
+  ]) {
+    await page.getByLabel('Nhóm tư vấn').selectOption(group)
+    const item = page.locator('li').filter({ has: page.getByText(code, { exact: true }) })
+    await item.locator('summary').filter({ hasText: label }).click()
+    await item
+      .locator('a[href^="https://' + host + '/"]')
+      .first()
+      .waitFor()
+    await page.setViewportSize({ width: 390, height: 844 })
+    check(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+      'review mobile',
+    )
+  }
+  report.review = {
+    files: data.verified_files,
+    linkedFiles: sources.size,
+    items: data.items.length,
+    steps: coverage.size,
+    levels,
+    mobile: true,
+    denials: 4,
+    releaseHash: data.release_hash,
+    edition: data.edition,
+  }
+}
 async function monitoring() {
   step('monitoring')
   const page = pages.get('support')
@@ -478,7 +543,14 @@ async function monitoring() {
   const summary = await api('support', admin + '/monitoring/summary' + query)
   const ops = await api('support', admin + '/agentops' + query)
   const llm = await api('audit', admin + '/llmops' + query)
-  check(summary.assessments > 0 && !summary.stale && ops.confirmed > 0 && llm.sent === 0, 'monitoring')
+  check(
+    summary.assessments > 0 &&
+      !summary.stale &&
+      ops.confirmed > 0 &&
+      Number.isInteger(llm.sent) &&
+      llm.sent >= 0,
+    'monitoring',
+  )
   await api('member', admin + '/agentops' + query, null, 'GET', 403)
   await page.getByRole('heading', { name: 'Lưu lượng API' }).waitFor()
   await page.getByRole('link', { name: 'AgentOps', exact: true }).click()
@@ -567,6 +639,133 @@ async function capacity() {
     }
   }
 }
+// Separate, explicitly authorized provider test. Keep the access token in this process.
+async function explain() {
+  await login('member')
+  const pref = b + '/preferences'
+  const get = () => api('member', pref)
+  const set = async (value) =>
+    api(
+      'member',
+      pref,
+      {
+        expected_revision: (await get()).revision,
+        allow_explain: value,
+        idempotency_key: key(),
+      },
+      'PATCH',
+    )
+  const initial = (await get()).allow_explain
+  check(!initial, 'requires dedicated test member with consent off')
+  let ref
+  for (const candidate of refs) {
+    const a = await analyze('B1', candidate)
+    if (a.route === 'VERIFY' && a.evidence.length) {
+      ref = candidate
+      break
+    }
+  }
+  check(ref, 'B1 with evidence')
+  const assess = (flag) =>
+    api('member', b + '/analyze', {
+      url: ref.url,
+      include_explanation: flag,
+      idempotency_key: key(),
+    })
+  const page = pages.get('member')
+  const press = (name) => page.getByRole('button', { name, exact: true }).click()
+  const capture = (path) =>
+    page.waitForResponse((r) => r.url() === origin + b + path && r.request().method() === 'POST')
+  async function fromForm() {
+    step('per-assessment consent')
+    await page.getByRole('link', { name: 'Kiểm tra liên kết', exact: true }).click()
+    await page.locator('#address').fill(ref.url)
+    await page.getByRole('checkbox', { name: /Yêu cầu diễn giải ngoài/ }).check()
+    const sent = capture('/analyze')
+    await press('Kiểm tra')
+    const response = await sent
+    check(response.request().postDataJSON().include_explanation, 'pinned consent')
+    return response.json()
+  }
+  async function viaScreen() {
+    step('EXPLAIN on screen')
+    let next = capture('/verify/start')
+    await press('Bắt đầu xác minh')
+    let s = await (await next).json(),
+      body
+    for (let i = 0; i < 3 && s.state === 'ACTIVE'; i++) {
+      await press('Có')
+      next = capture('/verify/answer')
+      await page.locator('fieldset.question button.primary').click()
+      const response = await next
+      body = response.request().postDataJSON()
+      s = await response.json()
+    }
+    check(s.advice_mode === 'EXPLAIN', 'screen returned ' + s.advice_mode + ' ' + s.fallback_reason)
+    await page.getByRole('heading', { name: 'Diễn giải theo dữ kiện' }).waitFor()
+    await page.getByText(s.advice, { exact: true }).waitFor()
+    report.react = true
+    return { s, body }
+  }
+  async function finish(a, want) {
+    let s, body
+    if (want === 'EXPLAIN') ({ s, body } = await viaScreen())
+    else
+      s = await api('member', b + '/verify/start', { assessment_id: a.assessment_id, idempotency_key: key() })
+    for (let i = 0; i < 3 && s.state === 'ACTIVE'; i++) {
+      body = {
+        session_id: s.session_id,
+        session_version: s.session_version,
+        question_id: s.pending_question_id,
+        answer: 'YES',
+        idempotency_key: key(),
+      }
+      s = await api('member', b + '/verify/answer', body)
+    }
+    check(s.state === 'COMPLETED', 'complete')
+    const replay = await api('member', b + '/verify/answer', body)
+    const latest = await api('member', b + '/assessments/' + a.assessment_id)
+    check(stable(latest.p1) === stable(a.p1), 'P1')
+    for (const r of [s, replay, latest.session]) {
+      check(
+        r.advice_mode === want && r.advice === s.advice,
+        'expected ' + want + ' got ' + r.advice_mode + ' ' + r.fallback_reason,
+      )
+    }
+    if (want === 'EXPLAIN') {
+      check(
+        s.citations.length > 0 && s.citations.every((c) => a.evidence.some((e) => c === e.id)),
+        'evidence citations',
+      )
+      report.explain = {
+        mode: s.advice_mode,
+        lookup: s.lookup,
+        citations: s.citations.length,
+        replay: true,
+        reread: true,
+        p1: true,
+      }
+    } else report.local = (report.local ?? 0) + 1
+  }
+  try {
+    const old = await assess(true)
+    step('account consent')
+    await page.getByRole('link', { name: 'Tùy chọn', exact: true }).click()
+    await page.getByRole('switch', { name: 'Cho phép diễn giải bên ngoài' }).click()
+    await page.getByText('Đã lưu tùy chọn.', { exact: true }).waitFor()
+    check((await get()).allow_explain, 'saved preference')
+    await finish(old, 'GENERAL')
+    await finish(await assess(false), 'GENERAL')
+    await finish(await fromForm(), 'EXPLAIN')
+    const revoked = await assess(true)
+    await set(false)
+    await finish(revoked, 'GENERAL')
+  } finally {
+    if ((await get()).allow_explain !== initial) await set(initial)
+  }
+  check((await get()).allow_explain === initial, 'preference restored')
+  report.restored = true
+}
 async function run() {
   for (const role of ['release', 'review', 'editor', 'member', 'second', 'support', 'audit']) {
     if (process.env.PLA_BOOTSTRAP === '1' && !['editor', 'release', 'review'].includes(role)) continue
@@ -581,15 +780,24 @@ async function run() {
   await contextTests()
   await revisionCases()
   await userScreen()
+  await referenceCheck()
   await monitoring()
 }
 try {
   if (process.env.PLA_LOAD === '1') await capacity()
+  else if (process.env.PLA_GEMINI_TEST === '1') await explain()
   else await run()
   check(!report.networkLeaks, 'network egress')
   if (tokens.has('member'))
     writeFileSync(
-      join(dir, process.env.PLA_LOAD === '1' ? 'capacity-' + ports.length + '.json' : 'probe.json'),
+      join(
+        dir,
+        process.env.PLA_LOAD === '1'
+          ? 'capacity-' + ports.length + '.json'
+          : process.env.PLA_GEMINI_TEST === '1'
+            ? 'gemini.json'
+            : 'probe.json',
+      ),
       JSON.stringify(report, null, 2),
     )
   console.log(JSON.stringify(report))

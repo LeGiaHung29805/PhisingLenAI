@@ -4,7 +4,7 @@
 
 Nhánh `feature/integration-v1` tạo từ `develop@3427da227d87`. Đích dự kiến là `develop`. Bản ghép tồn tại dưới `artifacts/runs/app`, được Git bỏ qua. Các thành phần giữ nguyên lịch sử. Không có thao tác merge, push hay phát hành.
 
-**Bản đang kiểm tra** · [Mở dịch vụ HTTPS, đăng nhập và chạy lại](runtime/README.md) · [Báo cáo P0 hiện tại](p0-report.md) · [Kết quả 16 và 18](p0-evidence.json) · [Bằng chứng hạ tầng](runtime-evidence.json)
+**Bản đang kiểm tra** · [Mở dịch vụ HTTPS, đăng nhập và chạy lại](runtime/README.md) · [B1, Gemini, RAG và vận hành](p0-app-report.md) · [Kết quả 16 và 18](p0-app-evidence.json) · [Bằng chứng hạ tầng](p0-live-evidence.json) · [Lượt trước](p0-report.md)
 
 ## Mã cần có trong Git cục bộ
 

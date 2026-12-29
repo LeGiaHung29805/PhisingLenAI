@@ -1,6 +1,6 @@
 # V1 · Hợp đồng ghép thử
 
-[Danh sách bản ghim](README.md) · [Kết quả P0](p0-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
+[Danh sách bản ghim](README.md) · [Kết quả P0](p0-app-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
 
 ## Từ đầu vào đến hành động
 
@@ -47,3 +47,32 @@ Bản thử có ba câu độc lập về thúc ép, yêu cầu mật khẩu ho�
 [Quy trình vận hành](runtime/README.md) mô tả dịch vụ và dữ liệu riêng. Lần chạy đầu tạo cặp model và KB rồi nạp trước cả hai mô hình. GET readiness kiểm tra B1, phép thử từng chế độ mới kết luận B3. Kiểm tra gói B1 bằng đối chứng NumPy trước khi sử dụng đường native. Tắt tăng tốc bằng cách dùng cấu hình mặc định chưa cấp thư viện. Có kiểm deadline, giới hạn chiều sâu, chỉ số nút và tính cộng của XAI. Không lưu cache ngữ cảnh giữa các chủ phiên.
 
 Tách kết quả tải ngắn với kết quả nghiệm thu trên máy đích. So p95 với 150 ms cho B1 và 500 ms cho B3. Dùng cùng dữ liệu khi so sánh, ghi số tiến trình, cỡ mẫu, phản hồi lỗi và sai khác điểm. Các vòng đời nguồn, vai trò, phiếu và khôi phục phải vượt các cổng riêng, bất kể tốc độ. Chỉ diễn tập tạo sự cố và làm sai lệch dữ liệu trong bản sao tạm.
+
+## Bổ sung V1 ngày 29/12/2026
+
+[Biên bản kiểm thử và giới hạn](p0-app-report.md) · [Mở ứng dụng và chạy lại](runtime/README.md#kiểm-tra-gemini-và-nguồn-rag)
+
+### B1 và tính nhất quán
+
+- [Trình lắp](optimize.py) chỉ sửa những điểm đã xác định trên cây ghim. Tái sử dụng cấu trúc câu lệnh SQL trong bộ nhớ tiến trình, tối đa 32 mẫu, hai cặp tên model cố định. Giữ kiểm kết nối khi lấy từ pool và ưu tiên kết nối vừa dùng. Mỗi lần chọn gói vẫn truy vấn PostgreSQL. Không giữ kết quả của truy vấn, nội dung người dùng, quyết định quyền hay trạng thái nguồn trong bộ nhớ đệm này.
+- [Lệnh ghi](assessment_write.txt) dùng các CTE ghi snapshot, assessment, evidence, nhãn và liên kết trên cùng kết nối trong giao dịch hiện hữu. ID dùng cho các nhánh con lấy qua `RETURNING`. Không dựa vào thứ tự chạy hai nhánh cùng cấp. Khóa ngoại kiểm tra cuối câu lệnh. Bằng chứng rỗng vẫn lưu được đánh giá có hạn chế. Đọc đồng ý, niêm phong manifest, ghi mốc commit, đối chiếu gói khi đã khóa, kiểm lại thời hạn và hoàn tất idempotency vẫn là các bước riêng. Lỗi phải rollback. Phản hồi đọc từ dữ liệu đã ghi như đường gửi lại.
+- [Đo cặp](runtime/measure.py) đảo thứ tự hai phiên bản trên một kết nối, kiểm cùng tuple gói cả ba lần đọc. [Đo HTTPS](runtime/probe.mjs) tính từ client, gồm thời gian chờ, mỗi ô 60 yêu cầu riêng. `capacity` so chênh lệch sổ gửi và tổng hợp riêng các mốc B1. Mốc `access_checked` bao gồm thời gian từ khi tiếp nhận, không đo riêng xác thực. Không cộng các p95 để ước tính toàn trình.
+
+### Giới hạn gọi Gemini
+
+1. API chỉ cấu hình [bộ kết nối](overlay/src/phisinglenai/agents/gemini_explain.py) khi được bật rõ ràng ở máy chủ. Sau OIDC, người dùng cần bật tùy chọn tài khoản và chọn thêm trên chính lần phân tích đó. Phải ghim được phiên bản đồng ý lúc lưu P1. Không cấp quyền hồi tố.
+2. Hoàn thành VERIFY, có tín hiệu dương đã xác nhận và bằng chứng đã kiểm tra. Ưu tiên hướng dẫn trong KB. Nếu không khớp, kiểm trạng thái điều khiển, quyền, phiên, KB, phiên bản đồng ý và giới hạn ngân sách của M9. Không gửi với thông tin chưa chắc chắn, thiếu bằng chứng, khóa tính năng hoặc thiếu một trong hai lựa chọn.
+3. Gateway giữ chỗ trước khi gửi. Riêng EXPLAIN tối đa **một lần gửi trên mỗi assessment**, hai tác vụ đồng thời mỗi tiến trình, thời hạn 4.500 ms. Không tự thử lại hoặc chuyển hướng. Đối chiếu mô hình, trạng thái hoàn tất, số ứng viên, kiểu JSON, khóa trùng, phần tử thừa và số token. Phản hồi quá hạn hoặc sai không được thay lời khuyên. Khi đọc lại kiểm quyền, release, revision, epoch và bằng chứng hiện tại.
+4. Nội dung ra ngoài chỉ gồm hướng dẫn cố định, mã hành động, danh sách cờ xác nhận và số lượng bằng chứng. ID chứng cứ, URL, HTML, câu trả lời gốc, người dùng và bản chụp ở lại máy. Gemini chọn `BRIEF` hoặc `STEPS`. Server dựng lời khuyên từ mã đã kiểm tra và gắn lại E-ID. Mô hình không được sửa P1, tạo sự kiện, gợi ý nguồn, quyết định chuyển tiền hoặc sinh lời khuyên tự do. [Ca kiểm tra biên](overlay/tests/unit/test_v1_gemini.py) chạy ngoại tuyến.
+5. `gemini-probe` dùng tài khoản thử chuyên biệt, bắt đầu khi đồng ý đang tắt. Kiểm trường hợp đã phân tích trước khi bật, thiếu xác nhận riêng, đồng ý đủ hai tầng, thu hồi trước gửi, thử lại lệnh cuối, đọc lại phiên và phục hồi lựa chọn tài khoản. Đối chiếu `llm_reservation` với `ops_delivery`. `probe` và `capacity` yêu cầu số bản ghi và số lần gửi không tăng. Các số hiển thị 15 phút ở Admin có thể khác tổng lịch sử.
+
+### Nguồn RAG và giới hạn truy cập
+
+- [Màn hình Nguồn dữ liệu](overlay/frontend/src/features/admin/ReferenceCheck.tsx) gọi `GET /api/v1/admin/knowledge/reference-check` trên replay có cấu hình kho. Chỉ ba quyền KB_EDITOR, KB_REVIEWER và RELEASER được đọc. Dùng cùng kiểm quyền, hạn mức và audit `SOURCE_LIST`, không thêm thao tác vào OpenAPI công khai. Đóng khi RAG bị cách ly, release không còn hoạt động hoặc không có đủ 12 mục.
+- [Bộ đọc](overlay/src/phisinglenai/agents/reference_review.py) đọc trạng thái live trước và sau xác minh. Khi trả dữ liệu phải khóa lại epoch và kiểm grant. Khớp digest nguồn thử, release, mã, slot và toàn bộ nội dung chỉ dẫn. Kiểm [bản bổ sung](overlay/src/phisinglenai/agents/v1_review.json) và hai bản ghim cũ, kích thước giải nén, SHA-256 nội dung, số khối, hash khối và hash câu. Bất kỳ tệp bị sửa, mất, trùng mã, sai hành động hoặc thiếu bước đều chặn hồ sơ. Không tự tải lại mạng. Bộ chỉ mục phân biệt `DIRECT_DRAFT`, `CONDITIONAL` và `SYNTHESIS`. Địa chỉ, tiêu đề, ngày chụp, digest và vị trí đủ để người duyệt đối chiếu, không nhúng nguyên văn trang.
+- Kho đối chiếu có trạng thái `REVIEW_ONLY`. Không dùng đường Admin để đưa trang công khai vào lời khuyên. Muốn áp dụng một nguồn cần hồ sơ quyền, thời hạn và phạm vi, editor và người duyệt độc lập, phát hành qua M8 và thử thu hồi. Lời khuyên hiện dùng ITEM của KB thử đang hiệu lực hoặc E-ID theo M9.
+- [Bộ kiểm nguồn](runtime/rag_check.py) đối chiếu 24 bước với mã nguồn kỳ vọng và gây sai lệch trên bản sao. [Hồi quy trên bộ 8.2 cũ](runtime/rag_replay.py) lấy input, nhãn và tiêu chí từ commit tách riêng. Với từng bước bắt buộc, kiểm năm vị trí đầu tiên, khớp chính xác mã nguồn, khối, đầu, cuối và digest câu. Báo riêng mức có mã đúng và mức ghép theo mã Agent tự dự đoán. Không coi một tham chiếu có điều kiện là trực tiếp.
+
+### Hàng đợi và phục hồi
+
+[Worker hàng đợi](runtime/outbox.py) kiểm lịch sử, đối tượng và xử lý tối đa 100 sự kiện theo thứ tự ưu tiên của bộ dọn dữ liệu hiện hữu. Hiệu ứng và ACK trong một giao dịch. Bỏ qua revision cũ, giữ xử lý lại và giới hạn của hàng đợi. Lặp sau 30 giây hoặc một giây sau lô đầy xử lý thành công. Heartbeat quá 90 giây, tệp lỗi hoặc bản ghi bị chặn làm kiểm trạng thái thất bại. Bảo trì tổng hợp tiếp tục theo lịch 15 phút. Kiểm phục hồi bổ sung 29 tệp nghiên cứu, khóa nội dung hai sổ Gemini và đối chiếu với bản chính trong cửa sổ tĩnh. Không tự đóng incident.

@@ -108,11 +108,30 @@ def assemble():
         "  await page.getByText('Nhập câu trả lời ngắn').click()",
         (ROOT / "v1/browser-flow.mjs").read_text(encoding="utf8").rstrip(),
     )
+    from optimize import apply
+
+    apply(files)
+    review_page = "frontend/src/features/admin/KnowledgeReview.tsx"
+    insert(
+        review_page,
+        "import { Schedule } from './Editorial'",
+        "import { ReferenceCheck } from './ReferenceCheck'",
+    )
+    insert(
+        review_page,
+        "    {has('KB_EDITOR') && <SourceForm key={epoch}/>}",
+        "    {import.meta.env.VITE_LOCAL_AGENT === '1' && <ReferenceCheck/>}",
+    )
     overlay = ROOT / "v1/overlay"
     for name in (
+        "frontend/src/features/admin/ReferenceCheck.tsx",
         "frontend/src/features/verification/ContextPanel.tsx",
         "src/phisinglenai/inference/replay_native.py",
+        "tests/unit/test_v1_gemini.py",
         "tests/unit/test_v1_input.py",
+        "src/phisinglenai/agents/v1_review.json",
+        "src/phisinglenai/agents/reference_review.py",
+        "src/phisinglenai/agents/gemini_explain.py",
         "src/phisinglenai/agents/context_bridge.py",
         "src/phisinglenai/agents/local_input.py",
         "tests/integration/test_v1_connected.py",

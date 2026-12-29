@@ -513,7 +513,26 @@ def grant_archiver():
         )
 
 
-def start():
+def gemini_active():
+    return (
+        (HOME / "api-profile.json").is_file()
+        and read("api-profile.json")["gemini"]
+        and any(name.startswith("api") for name in managed())
+    )
+
+
+def start(explain_key=None):
+    records = managed()
+    active = any(name.startswith("api") for name in records)
+    if not active:
+        write("api-profile.json", {"gemini": bool(explain_key)})
+    elif gemini_active() and not explain_key:
+        for port in PUBLIC["ports"]:
+            pid, tick = records.get("api" + str(port), (None, None))
+            if not pid or process_info(pid) != tick:
+                raise SystemExit(
+                    "Use stop then start-gemini to replace a worker. API keys are not saved."
+                )
     start_pg()
     if (
         not (HOME / "ui/index.html").is_file()
@@ -543,6 +562,8 @@ def start():
             OIDC_JWKS_FILE=str(HOME / "jwks.json"),
             MODEL_BUNDLE_ROOT=str(HOME / "models"),
             SNAPSHOT_ROOT=str(HOME / "snapshots"),
+            **({"GEMINI_API_KEY": explain_key, "PLA_GEMINI_EXPLAIN": "1"} if explain_key else {}),
+            PLA_REVIEW_ARCHIVE=str(ROOT / "data/raw/agent-vn/v1-sources"),
             DB_POOL_SIZE="10",
             REQUESTS_PER_MINUTE="1200",
             **native(),
@@ -573,6 +594,12 @@ def start():
         else:
             raise SystemExit("API did not bind")
     service("edge", ["node", HERE / "edge.mjs"])
+    service(
+        "queue",
+        [PY, HERE / "outbox.py"],
+        CLEANUP_DATABASE_URL=dsn("cleaner"),
+        SNAPSHOT_ROOT=str(HOME / "snapshots"),
+    )
     service("maintenance", [PY, HERE / "stack.py", "background"])
     for _ in range(25):
         if status(False, ready=False):
@@ -582,9 +609,62 @@ def start():
         raise SystemExit("Some services are not ready.")
 
 
+def capacity():
+    # HTTPS timings include network, queuing and JSON. Stage durations below
+    # describe server-side work only and never include a URL, token or trace id.
+    before = ledger()
+    with psycopg.connect(dsn("postgres")) as db:
+        since = db.execute("SELECT clock_timestamp()").fetchone()[0]
+    subprocess.run(["node", HERE / "probe.mjs"], env=env(PLA_LOAD="1"), check=True)
+    if ledger() != before:
+        raise ValueError("Unexpected dispatch during load")
+    name = f"capacity-{len(PUBLIC['ports'])}.json"
+    run = read(name)
+    with psycopg.connect(dsn("postgres")) as db:
+        rows = db.execute(
+            """
+           WITH stages AS (
+            SELECT t.stage,t.duration_ms,t.occurred_at,
+                   lag(t.occurred_at) OVER (PARTITION BY t.attempt_id ORDER BY t.seq) AS earlier
+            FROM app.trace_event t JOIN app.assessment a ON a.trace_id=t.trace_id
+            WHERE t.env='replay' AND t.occurred_at >= %s AND a.mode='B1'
+           )
+           SELECT stage,count(*),round(avg(duration_ms),2),
+                  round(avg(extract(epoch FROM occurred_at-earlier)*1000),2)
+           FROM stages GROUP BY stage ORDER BY stage
+        """,
+            (since,),
+        ).fetchall()
+    stages = {
+        k: {
+            "n": n,
+            "mean_duration_ms": float(d) if d is not None else None,
+            "mean_delta_ms": float(delta) if delta is not None else None,
+        }
+        for k, n, d, delta in rows
+    }
+    for stage in (
+        "request_received",
+        "access_checked",
+        "bundle_selected",
+        "inference_finished",
+        "evidence_checked",
+        "assessment_committed",
+        "request_finished",
+    ):
+        if stages.get(stage, {}).get("n") != 192:
+            raise ValueError("Incomplete B1 telemetry or concurrent traffic")
+    run.update(b1_stages=stages, extra_sends=0)
+    write(name, run)
+
+
 def scale(workers):
     if workers not in (2, 4, 6):
         raise SystemExit("Specify --workers 2, 4 or 6")
+    if gemini_active() and workers != len(PUBLIC["ports"]):
+        raise SystemExit(
+            "Use stop then start-gemini --workers N to configure the same provider on every API."
+        )
     config = read("public.json")
     previous = config["ports"]
     ports = PORTS[:workers]
@@ -653,10 +733,64 @@ def status(verbose=True, ready=True):
             "manifest"
         ] == build_id()
         job = read("work.json") if (HOME / "work.json").exists() else {}
+        queue = read("queue.json") if (HOME / "queue.json").is_file() else {}
+        checks["queue"] = bool(queue.get("ok") and time.time() - queue["at"] < 90)
         checks["maintenance"] = bool(job.get("ok") and time.time() - job["at"] < 1000)
     if verbose:
         print(json.dumps(checks))
     return all(checks.values())
+
+
+def ledger():
+    with psycopg.connect(dsn("postgres")) as db:
+        return db.execute(
+            "SELECT count(*),coalesce(sum(sent_count),0) FROM app.llm_reservation"
+        ).fetchone()
+
+
+def gemini_probe():
+    # Compare ledger deltas, never assume the database is empty between runs.
+    before = ledger()
+    with psycopg.connect(dsn("postgres")) as db:
+        cutoff = db.execute("SELECT clock_timestamp()").fetchone()[0]
+    subprocess.run(["node", HERE / "probe.mjs"], cwd=HERE, env=env(PLA_GEMINI_TEST="1"), check=True)
+    with psycopg.connect(dsn("postgres")) as db:
+        rows = db.execute(
+            """
+            SELECT l.model_version,l.status,l.sent_count,l.tokens,d.validated,d.late,d.elapsed_ms
+            FROM app.llm_reservation l LEFT JOIN app.ops_delivery d USING (assessment_id)
+            WHERE l.reserved_at >= %s AND l.purpose='EXPLAIN'
+        """,
+            (cutoff,),
+        ).fetchall()
+    if len(rows) != 1 or ledger() != (before[0] + 1, before[1] + 1):
+        raise ValueError("Unexpected provider ledger change")
+    model, state, sends, tokens, valid, late, ms = rows[0]
+    if (model, state, sends, valid, late) != ("gemini-3.5-flash-lite", "SUCCESS", 1, True, False):
+        raise ValueError("Check delivery status")
+    result = read("gemini.json")
+    if result["local"] != 3 or not result["react"] or not result["restored"] or result["networkLeaks"]:
+        raise ValueError("Check consent and browser egress")
+    result.update(
+        model=model, status=state, sends=sends, tokens=tokens, validated=valid, late=late, elapsed_ms=ms
+    )
+    write("gemini.json", result)
+    print("Verified one EXPLAIN delivery", model, state, ms, "ms", tokens, "tokens")
+
+
+def start_gemini(workers=None):
+    import getpass
+    import re
+
+    if any(name.startswith("api") for name in managed()):
+        raise SystemExit("Stop this dedicated stack before changing provider settings.")
+    key = os.environ.get("GEMINI_API_KEY") or getpass.getpass("Gemini key (hidden): ")
+    if not re.fullmatch(r"[A-Za-z0-9._~-]{20,256}", key):
+        raise SystemExit("Invalid key format")
+    if workers:
+        PUBLIC["ports"] = PORTS[:workers]
+        write("public.json", {**read("public.json"), "ports": PUBLIC["ports"]})
+    start(explain_key=key)
 
 
 def probe():
@@ -666,6 +800,7 @@ def probe():
 
     from phisinglenai.persistence import Database
 
+    previous_ledger = ledger()
     db = Database(dsn("postgres"), pool_size=1)
     try:
         with db.engine.begin() as conn:
@@ -686,8 +821,8 @@ def probe():
                     action='TRACE_READ' AND result='OK' AND actor_id=:actor"""),
                 {"key": ticket, "actor": actor},
             )
-            if not n or conn.scalar(text("SELECT count(*) FROM app.llm_reservation")):
-                raise ValueError("Missing trace audit or nonempty dispatch ledger")
+            if not n or ledger() != previous_ledger:
+                raise ValueError("Missing trace audit or unexpected dispatch ledger change")
             for table in ("trace_event", "audit_event", "context_event", "context_proposal"):
                 if conn.scalar(
                     text(
@@ -792,6 +927,12 @@ def restore():
             shutil.copytree(HOME / store, copy / store)
         for file in HOME.glob("source-*.json"):
             shutil.copyfile(file, copy / file.name)
+        from rag_check import ARCHIVE, verify
+
+        copies = copy / "research"
+        copies.mkdir()
+        for file in ARCHIVE.glob("*.html.gz"):
+            shutil.copyfile(file, copies / file.name)
         elapsed = time.perf_counter() - started
         primary.execute(sql.SQL("CREATE DATABASE {} TEMPLATE template0").format(dbname))
         try:
@@ -801,6 +942,15 @@ def restore():
             if result["result"] != "MATCH":
                 raise ValueError(result)
             with psycopg.connect(dsn("postgres", database_name)) as conn:
+                result["review_archive"] = verify(conn, copies)
+                for name in ("llm_reservation", "ops_delivery"):
+                    query = sql.SQL(
+                        "SELECT count(*),sha256(convert_to(coalesce(string_agg(to_json(t)::text,',' ORDER BY assessment_id),''),'UTF8')) FROM app.{} t"
+                    ).format(sql.Identifier(name))
+                    receipt = conn.execute(query).fetchone()
+                    if receipt != primary.execute(query).fetchone():
+                        raise ValueError("Ledger differs from primary")
+                    result[name] = receipt[0]
                 result.update(verify_files(conn, copy))
                 for table in ("trace_event", "audit_event", "context_event", "advice"):
                     query = sql.SQL("SELECT count(*) FROM app.{}").format(sql.Identifier(table))
@@ -861,6 +1011,8 @@ if __name__ == "__main__":
             "stop",
             "probe",
             "restore",
+            "start-gemini",
+            "gemini-probe",
             "bootstrap",
             "maintain",
             "background",
@@ -878,6 +1030,8 @@ if __name__ == "__main__":
         if not args.models:
             parser.error("--models is required")
         provision(args.models.resolve())
+    elif args.cmd == "bootstrap" and gemini_active():
+        raise SystemExit("Bootstrap restarts the APIs. Use stop, bootstrap, stop, start-gemini.")
     elif args.cmd == "bootstrap":
         start()
         subprocess.run(["node", HERE / "probe.mjs"], cwd=HERE, env=env(PLA_BOOTSTRAP="1"), check=True)
@@ -890,7 +1044,7 @@ if __name__ == "__main__":
     elif args.cmd == "scale":
         scale(args.workers)
     elif args.cmd == "capacity":
-        subprocess.run(["node", HERE / "probe.mjs"], env=env(PLA_LOAD="1"), check=True)
+        capacity()
     elif args.cmd in {"open", "admin"}:
         if not status():
             raise SystemExit("Start the local stack first")
@@ -905,6 +1059,10 @@ if __name__ == "__main__":
         sys.exit(0 if maintenance() else 1)
     elif args.cmd == "background":
         background()
+    elif args.cmd == "start-gemini":
+        start_gemini(args.workers)
+    elif args.cmd == "gemini-probe":
+        gemini_probe()
     elif args.cmd == "probe":
         probe()
     elif args.cmd == "status":

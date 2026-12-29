@@ -38,7 +38,7 @@ def main():
     check = stack.read("native.json")
     require(stack.native()["PLA_REPLAY_SHA256"] == check["module"])
     require(
-        len(set(probe["accounts"])) == 7 and probe["networkLeaks"] == 0 and probe["unauthorized"] == 18
+        len(set(probe["accounts"])) == 7 and probe["networkLeaks"] == 0 and probe["unauthorized"] == 22
     )
     require(
         probe["local"]

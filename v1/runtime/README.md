@@ -1,6 +1,6 @@
 # Chạy V1 trên máy Windows
 
-[Đặc tả kết nối](../spec.md) · [Báo cáo P0](../p0-report.md) · [Kết quả hệ thống](../p0-evidence.json) · [Kết quả HTTPS](../runtime-evidence.json)
+[Đặc tả kết nối](../spec.md) · [Báo cáo P0](../p0-app-report.md) · [Kết quả hệ thống](../p0-app-evidence.json) · [Kết quả HTTPS](../p0-live-evidence.json)
 
 ## Mở bản đã cài
 
@@ -56,14 +56,54 @@ Hai dòng cài Zig và biên dịch là tùy chọn. Nếu chưa biên dịch, �
 ```
 
 1. `probe` tạo dữ liệu kiểm thử mới qua HTTPS. Có kiểm quyền chéo, xem trước, ghi lại, nguồn khớp mã, tình huống không chắc, trace, audit, thu hồi phiếu và kiểm dấu thử trong bốn bảng. Tệp `probe.json` chỉ chứa số đếm và mã.
-2. `capacity` ghi kết quả theo số tiến trình vào `capacity-N.json`. Lệnh `& $py $entry scale --workers 4` chuyển cụm đang chạy sang bốn tiến trình. Có thể chọn 2, 4, 6 trên cùng máy. Gateway tạm dừng trong lúc đổi số tiến trình. Tránh đổi khi đang có phiên thao tác. Phép đo dùng tài khoản thử, mỗi mô hình làm nóng 12 lượt, sau đó chạy lần lượt 60 yêu cầu ở mức 1, 10 và 30 đồng thời. Đo từ client tới hết phản hồi qua HTTPS. Mỗi yêu cầu có khóa mới. Kiểm đủ 60 assessment khác nhau và sai số P1 tối đa 0,000001 ở từng mức. Không dùng lúc người khác đang thử nghiệm trên cùng máy.
-3. `restore` chạy bảo trì, dùng `pg_dump` và `pg_restore` trên database tạm có tên ngẫu nhiên cùng cụm. Chạy lúc không có người thao tác. So hai DB, đọc lại từng đối tượng qua hàm kiểm digest, nạp hai bundle, kiểm nguồn KB và số dòng trace, audit, ngữ cảnh, tư vấn. Sau khi so khớp, bản sao nhận hai tín hiệu P0 trùng, kiểm còn một incident. Thêm sai lệch trong bản sao và yêu cầu cổng phục hồi chặn. Kết thúc sẽ xóa riêng DB cùng thư mục tạm của lần thử. Không có bản sao dự phòng lưu ngoài máy. SQLite của issuer, khóa ký và bí mật không nằm trong bài phục hồi.
+2. `capacity` ghi kết quả theo số tiến trình vào `capacity-N.json`. Khi chạy cục bộ, lệnh `& $py $entry scale --workers 4` chuyển cụm đang chạy sang bốn tiến trình. Có thể chọn 2, 4, 6 trên cùng máy. Gateway tạm dừng trong lúc đổi số tiến trình. Tránh đổi khi đang có phiên thao tác. Phép đo dùng tài khoản thử, mỗi mô hình làm nóng 12 lượt, sau đó chạy lần lượt 60 yêu cầu ở mức 1, 10 và 30 đồng thời. Đo từ client tới hết phản hồi qua HTTPS. Mỗi yêu cầu có khóa mới. Kiểm đủ 60 assessment khác nhau và sai số P1 tối đa 0,000001 ở từng mức. Ghi thêm thời gian của 192 trace B1 tính cả khởi động. Không dùng lúc người khác đang thử nghiệm trên cùng máy.
+3. `restore` chạy bảo trì, dùng `pg_dump` và `pg_restore` trên database tạm có tên ngẫu nhiên cùng cụm. Chạy lúc không có người thao tác. So hai DB, đọc lại từng đối tượng qua hàm kiểm digest, nạp hai bundle, kiểm nguồn KB và số dòng trace, audit, ngữ cảnh, tư vấn. Kiểm lại tệp nghiên cứu và digest sổ giữ chỗ, sổ nhận kết quả Gemini. Sau khi so khớp, bản sao nhận hai tín hiệu P0 trùng, kiểm còn một incident. Thêm sai lệch trong bản sao và yêu cầu cổng phục hồi chặn. Kết thúc sẽ xóa riêng DB cùng thư mục tạm của lần thử. Không có bản sao dự phòng lưu ngoài máy. SQLite của issuer, khóa ký và bí mật không nằm trong bài phục hồi.
 4. `maintain` chạy ngay một vòng bảo trì theo chính sách thời hạn. `work.json` ghi số bản đã áp dụng, sự kiện cũ bị bỏ qua, lỗi và số chờ. Xem `observer.log` trong thư mục riêng để chẩn đoán. Khi thiếu mẫu hoặc không có chi phí thực, giữ trạng thái `INSUFFICIENT`.
 
-Các lệnh trên chỉ dành cho cụm thử được tạo bởi [stack.py](stack.py). Chúng không đọc DSN hay khóa Gemini từ phiên làm việc. Cần cấu hình môi trường đích riêng, quy trình duyệt nguồn và mô hình phù hợp trước khi triển khai bên ngoài máy.
+Các lệnh trên chỉ dành cho cụm thử được tạo bởi [stack.py](stack.py). Lệnh `start` từ trạng thái đã dừng chạy cục bộ. Chỉ `start-gemini` đọc khóa nhà cung cấp. Cần cấu hình môi trường đích riêng, quy trình duyệt nguồn và mô hình phù hợp trước khi triển khai bên ngoài máy.
 
 ## Lưu bằng chứng
 
 Dùng [trình tổng hợp kiểm thử](../receipts.py) với bốn thư mục `api` PG16, `api` PG18, `browser` và `xai`, thêm `--out v1/p0-evidence.json` để giữ bằng chứng cũ. [Trình tổng hợp hạ tầng](proof.py) đọc các kết quả `probe`, `restore`, `capacity` của ba cấu hình trong hồ sơ máy. Chạy thêm `v1/verify.py burst` với cùng các tham số như `api` ở [hướng dẫn ghép](../README.md). Thu lần lượt ba thư mục của đường NumPy PG18, native PG18, native PG16, rồi truyền theo đúng thứ tự cho `v1/runtime/proof.py`. Mỗi lượt phải có `suite.json` báo đạt và đủ sáu tải phân tích cộng một tải SUPPORT.
 
 Để bật thử native cho `verify.py`, đặt `PLA_REPLAY_TREES` thành đường dẫn tuyệt đối tới `trees.dll` đã biên dịch trong hồ sơ máy, `PLA_REPLAY_SHA256` bằng trường `module` của `native.json` cùng hồ sơ. Chỉ dùng thư viện do chính máy biên dịch từ [trees.c](trees.c). Mở PowerShell mới không có hai biến này khi đo đường NumPy. `stack.py` đọc hai giá trị từ cấu hình riêng, không cần đặt biến thủ công khi mở ứng dụng.
+
+## Kiểm tra Gemini và nguồn RAG
+
+### Đầu vào riêng của V1
+
+- Worktree thử nghiệm này đã có `data/raw/agent-vn/v1-sources/`, gồm các tệp `<mã nguồn>.html.gz`. Đây là dữ liệu máy cục bộ được Git bỏ qua. Khi tái lập trên máy được phép sử dụng bản lưu, chép đúng 16 tệp A01–A16 từ kho vn5-sources, 6 tệp VN81 từ vn81-sources và 7 tệp theo [manifest bổ sung](../overlay/src/phisinglenai/agents/v1_review.json). Không tự thay bằng trang tải lại. Nội dung thay đổi cần bản mới được kiểm tra. Bản sao của kho chỉ được dùng để đối chiếu. Không đặt trong thư mục web.
+- Cần có hai đối tượng Git `32b8faa59da048ebacffa666d399790c35f1a0cf` và `23dcd5a71ec0c7dac19531d7ca630dfa03164b1b` để kiểm bộ hồi quy lịch sử. [Trình đo ba truy vấn](measure.py) dùng bản ghim LATENCY của trình lắp.
+- `status` nay kiểm cả `queue.json`. Sau khi mở cụm lần đầu cần chờ heartbeat đầu của worker hàng đợi và bảo trì. `queue.log` chứa số lượng đã áp dụng, revision cũ, số lỗi và số còn chờ.
+
+### Chạy phiên có nhà cung cấp
+
+Cụm đang phục vụ không đổi cấu hình khi gõ `start` lần nữa. Để đổi chế độ, dừng cụm thử rồi bật lại trong khoảng không có người thao tác. `start-gemini` nhận `GEMINI_API_KEY` từ môi trường tiến trình hoặc hỏi bằng ô nhập ẩn. Không đưa khóa vào dòng lệnh, tệp trong repo, trình duyệt hay tin nhắn. Chỉ các API nhận biến nhà cung cấp. `api-profile.json` lưu cờ bật tắt, không lưu khóa. Đổi số tiến trình ở chế độ Gemini bằng `stop` rồi `start-gemini --workers 2`, 4 hoặc 6 để giữ cùng cấu hình. Sau khi dừng, `start` khởi động lại ở chế độ cục bộ.
+
+```powershell
+$py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
+$entry = 'v1/runtime/stack.py'
+& $py $entry stop
+& $py $entry start-gemini --workers 2
+& $py $entry status
+& $py $entry open
+```
+
+Trong **Tùy chọn**, bật **Cho phép diễn giải bên ngoài**. Trong **Kiểm tra liên kết**, nhập URL tổng hợp có tuyến VERIFY kèm chứng cứ và đánh dấu **Yêu cầu diễn giải ngoài cho lượt này**. Bắt đầu xác minh, trả lời và xác nhận. Khi không có mẫu và đủ điều kiện, mục **Diễn giải theo dữ kiện** hiện hướng dẫn kèm mã E-ID. Tắt đồng ý sau khi thử. Với tài khoản quản trị phù hợp, mở **Nguồn dữ liệu → Đối chiếu nguồn RAG → Kiểm tra bản lưu**.
+
+### Đo và đối soát
+
+`gemini-probe` thực hiện một lần gửi có thể tính phí với mẫu tổng hợp. Dùng tài khoản thử `member` có đồng ý đang tắt, không chạy hai phép thử đồng thời. Nếu đã có lần gửi, đọc ledger trước khi bắt đầu một phép thử mới. Lệnh `probe` kiểm tra đường cục bộ và chênh lệch sổ gửi. Mọi phép đo sau đây chạy từ gốc worktree sau khi đã lắp và khởi động.
+
+```powershell
+& $py $entry gemini-probe
+& $py v1/runtime/rag_check.py
+& $py v1/runtime/rag_replay.py
+& $py v1/runtime/measure.py
+& $py $entry capacity
+& $py $entry probe
+& $py $entry restore
+& $py $entry status
+```
+
+Dùng [receipts.py](../receipts.py) với `--out v1/p0-app-evidence.json` trước khi chạy [application_proof.py](application_proof.py). Truyền hai thư mục burst đã đạt của PG18 theo thứ tự bản trước và hiện tại. Có thể thêm `--additional` rồi danh sách bản sao `capacity-2.json` của các lượt đo bổ sung. Chỉ tổng hợp trên cụm thử biệt lập đã đối chiếu đủ số lần gửi và nhận. Kết quả được ghi vào `v1/p0-live-evidence.json`. [proof.py](proof.py) dành cho so sánh ba cấu hình 2, 4 và 6 worker, không dùng để thay số đo của lần này.
