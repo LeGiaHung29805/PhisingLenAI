@@ -1,0 +1,50 @@
+    # One statement per new immutable set. FK checks see all rows of the
+    # statement. Keep the seal, consent lock and final fences separate.
+    conn.execute(text("""
+        WITH snapshot_row AS (
+            INSERT INTO app.snapshot
+                (id, owner_id, display_url, hostname, input_hash, html_hash, object_uri,
+                 captured_at, expires_at, coverage, parser_version)
+            VALUES (:sid, :owner, :url, :host, :digest, :html, :uri,
+                    clock_timestamp(), :expires, CAST(:coverage AS jsonb), :parser)
+            RETURNING id
+        ), assessment_row AS (
+            INSERT INTO app.assessment
+                (id, owner_id, snapshot_id, trace_id, bundle_id, release_id,
+                 policy_version, p1, mode, route, turn_limit)
+            SELECT :aid, :owner, id, :trace, :bundle, :kb, :policy, :score, :mode, :route, :turns
+              FROM snapshot_row
+            RETURNING id, snapshot_id
+        ), evidence_rows AS (
+            INSERT INTO app.evidence
+                (assessment_id, snapshot_id, id, source, locator, excerpt_redacted, source_hash)
+            SELECT a.id, a.snapshot_id, e.id, e.source, e.locator, e.excerpt,
+                   CASE WHEN e.source='HTML' THEN :html ELSE :digest END
+              FROM assessment_row a CROSS JOIN jsonb_to_recordset(CAST(:observed AS jsonb))
+                   AS e(id text, source text, locator text, excerpt text)
+        ), predicted_rows AS (
+            INSERT INTO app.predicted_label
+                (assessment_id, label, value, score, threshold, taxonomy, model)
+            SELECT a.id, l.id, l.value, l.score, l.threshold, :taxonomy, l.model
+              FROM assessment_row a CROSS JOIN jsonb_to_recordset(CAST(:predicted AS jsonb))
+                   AS l(id text, value text, score numeric, threshold numeric, model text)
+        )
+        INSERT INTO app.label_evidence (assessment_id, label, evidence_id, ordinal)
+        SELECT a.id, l.label, l.eid, l.ordinal
+          FROM assessment_row a CROSS JOIN jsonb_to_recordset(CAST(:links AS jsonb))
+               AS l(label text, eid text, ordinal int)
+    """), {
+        "sid": snapshot.id, "owner": owner, "url": snapshot.display_url,
+        "host": snapshot.hostname, "digest": snapshot.input_hash, "html": snapshot.html_hash,
+        "uri": snapshot.object_uri, "expires": snapshot.expires_at,
+        "coverage": json.dumps(dto["coverage"]), "parser": snapshot.parser_version,
+        "aid": aid, "trace": trace.trace_id, "bundle": deployment.bundle,
+        "kb": deployment.kb, "policy": versions["policy"], "score": dto["p1"]["score"],
+        "mode": deployment.mode, "route": dto["route"], "turns": dto["max_turns"],
+        "taxonomy": versions["taxonomy"], "observed": json.dumps(dto["evidence"], allow_nan=False),
+        "predicted": json.dumps([dict(label, value=_TO_DB[label["state"]])
+                                 for label in dto["labels"]], allow_nan=False),
+        "links": json.dumps([{"label": label["id"], "eid": eid, "ordinal": ordinal}
+                             for label in dto["labels"]
+                             for ordinal, eid in enumerate(label["evidence_ids"])]),
+    })
