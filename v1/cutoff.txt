@@ -1,0 +1,8 @@
+    from datetime import timedelta as interval
+    closed = datetime.now(UTC)
+    deadline = monotonic() + 2
+    while datetime.now(UTC) <= closed:
+        assert monotonic() < deadline, "wall clock did not advance"
+        sleep(0.001)
+    cutoff = (closed + interval(microseconds=1)).isoformat()
+    confirm(api, path, current)

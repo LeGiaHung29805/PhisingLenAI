@@ -1,0 +1,149 @@
+# Chạy V1 trên máy Windows
+
+[Đặc tả kết nối](../spec.md) · [Báo cáo P0](../p0-guided-report.md) · [Kết quả hệ thống](../p0-guided-evidence.json) · [Kết quả HTTPS](../p0-guided-live.json)
+
+## Mở bản đã cài
+
+Chạy từ gốc worktree `feature/integration-v1`. Bản trên máy này dùng `%LOCALAPPDATA%\PhisingLenAI\v1-stack`. Chỉ dùng dữ liệu tổng hợp. Hai mô hình B1, B3 chỉ được phép chạy replay. Không nhập thông tin cá nhân, khóa, mật khẩu thật hoặc HTML của người dùng.
+
+```powershell
+$py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
+$entry = 'v1/runtime/stack.py'
+& $py $entry status
+& $py $entry open
+```
+
+- Nếu máy vừa khởi động lại, dùng `& $py $entry start` rồi kiểm tra `status`. Muốn mở quản trị, dùng `& $py $entry admin`. Hai lệnh mở trình duyệt kết thúc khi đóng cửa sổ.
+- Tài khoản thử được tạo riêng trên từng máy. Xem `logins.json` trong thư mục riêng nói trên. `member` và `second` có quyền người dùng. `support` xem giám sát. `audit` xem kiểm toán. `editor`, `review`, `release` đảm nhiệm ba bước quản lý KB. Cùng chủ máy quản lý các tài khoản thử này, nên chưa có phê duyệt độc lập của con người.
+- Dùng `open` hoặc `admin` để Chromium tin đúng khóa chứng thư của máy thử trong một hồ sơ tạm. Không cài CA vào Windows. Trình duyệt thông thường có thể báo chứng thư tự ký khi truy cập trực tiếp. Thời hạn chứng thư là 60 ngày.
+- Dừng bằng `& $py $entry stop`. Lệnh dừng các tiến trình đã lưu đúng PID và thời điểm tạo, sau đó đóng cụm PostgreSQL riêng. Dữ liệu và tài khoản vẫn ở trên đĩa. Không đưa thư mục riêng, log, tệp sao lưu hoặc ảnh phiên thật vào Git.
+- Thử giao diện theo đường `probe` trong [bài HTTPS](probe.mjs). Mở một URL trong `models/reference.json` có tuyến VERIFY. Chọn **Bắt đầu xác minh**, **Bổ sung hoặc rút dữ kiện**, **Tuyển dụng**. Thử “Tôi ứng tuyển, tôi đã ứng một nửa tiền cọc.”, “Đính chính, tôi chưa chuyển tiền cọc.”, “Xin xóa phần tiền đặt cọc đã chuyển.”. Xem kỹ mã và xác nhận từng lượt. Quyền xem trace chi tiết cần phiếu từ bàn cấp quyền riêng. `probe` tự cấp phiếu thử ngắn hạn và thu hồi khi kết thúc.
+
+## Cài mới trên máy thử trống
+
+Đọc [bản ghim và cách tạo ứng dụng](../README.md) để lắp mã nguồn, cài Python, frontend và đúng Chromium trước. Cần PostgreSQL 15 trong `%ProgramFiles%\PostgreSQL\15\bin`, Node 22.19 và Python 3.12. Dùng `$models` trỏ đến thư mục replay 016 có đủ hai gói nghiên cứu cùng `calibration.json`, `reference.json`. Không chạy `init` vào thư mục đã có dữ liệu.
+
+```powershell
+Push-Location -LiteralPath v1/runtime
+npm ci --ignore-scripts
+Pop-Location
+$py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
+$entry = 'v1/runtime/stack.py'
+& $py $entry init --models $models
+uv pip install --target artifacts/runs/p0/compiler ziglang==0.13.0
+& $py $entry compile
+& $py $entry bootstrap
+& $py $entry status
+```
+
+Hai dòng cài Zig và biên dịch là tùy chọn. Nếu chưa biên dịch, đường NumPy được giữ nguyên. Khi đã bật, bản chạy kiểm SHA-256 của tệp C và thư viện. Dừng trước khi biên dịch lại. `bootstrap` dùng trình duyệt đăng nhập qua OIDC, tạo bản KB thử khi môi trường chưa có phiên bản hiện hành và làm nóng cả hai tiến trình API. Khi chạy lại, yêu cầu khớp bản đã cấp. Nếu đã có một bản khác, công cụ dừng. Không thay đổi con trỏ phát hành hiện hữu. Khi thay mã, dừng, lắp lại, chạy `build` rồi `start`.
+
+| Cổng trên 127.0.0.1 | Vai trò | Cách kiểm |
+|---|---|---|
+| 18443 | React đã build, TLS, proxy cùng nguồn, luân phiên hai API | `open`, `admin` và `probe` |
+| 18444 | Issuer OIDC nội bộ, code và PKCE, ký RS256, lưu phiên trong SQLite | Đăng nhập qua trang của issuer, kiểm issuer, audience, client và API từ chối sai quyền |
+| 18445, 18446 và tùy chọn 18448–18451 | Hai đến sáu tiến trình Uvicorn, HTTP nội bộ, cùng DB và kho snapshot | `status` đọc readiness riêng, `probe` đọc lại từ gateway |
+| 18447 | PostgreSQL riêng, SCRAM, schema 0012 | Kiểm thư mục dữ liệu, revision và heartbeat |
+
+`webapp` phục vụ HTTP. `observer` thu số liệu mỗi 30 giây. `cleaner` xử lý hết hạn, xóa lịch sử và hàng đợi. `archiver` chỉ có quyền trên các cột cần cho việc dọn snapshot. `editorial` chạy tạo đề xuất thẻ và kiểm lịch nguồn. Vòng bảo trì chạy khi khởi động và mỗi 15 phút, thử lại sau 60 giây nếu lỗi. Danh sách cho phép thu thập công khai đang rỗng. `status` kiểm phiên bản build, trạng thái API, issuer, DB, heartbeat dưới 90 giây và kết quả bảo trì gần nhất. Khi lập cụm mới, cần chờ vòng bảo trì đầu hoàn thành.
+
+## Kiểm thử vận hành
+
+```powershell
+& $py $entry probe
+& $py $entry capacity
+& $py $entry restore
+```
+
+1. `probe` tạo dữ liệu kiểm thử mới qua HTTPS. Có kiểm quyền chéo, xem trước, ghi lại, nguồn khớp mã, tình huống không chắc, trace, audit, thu hồi phiếu và kiểm dấu thử trong bốn bảng. Tệp `probe.json` chỉ chứa số đếm và mã.
+2. `capacity` ghi kết quả theo số tiến trình vào `capacity-N.json`. Khi chạy cục bộ, lệnh `& $py $entry scale --workers 4` chuyển cụm đang chạy sang bốn tiến trình. Có thể chọn 2, 4, 6 trên cùng máy. Gateway tạm dừng trong lúc đổi số tiến trình. Tránh đổi khi đang có phiên thao tác. Phép đo dùng tài khoản thử, mỗi mô hình làm nóng 12 lượt, sau đó chạy lần lượt 60 yêu cầu ở mức 1, 10 và 30 đồng thời. Đo từ client tới hết phản hồi qua HTTPS. Mỗi yêu cầu có khóa mới. Kiểm đủ 60 assessment khác nhau và sai số P1 tối đa 0,000001 ở từng mức. Ghi thêm thời gian của 192 trace B1 tính cả khởi động. Không dùng lúc người khác đang thử nghiệm trên cùng máy.
+3. `restore` chạy bảo trì, dùng `pg_dump` và `pg_restore` trên database tạm có tên ngẫu nhiên cùng cụm. Chạy lúc không có người thao tác. So hai DB, đọc lại từng đối tượng qua hàm kiểm digest, nạp hai bundle, kiểm nguồn KB và số dòng trace, audit, ngữ cảnh, tư vấn. Kiểm lại tệp nghiên cứu và digest sổ giữ chỗ, sổ nhận kết quả Gemini. Sau khi so khớp, bản sao nhận hai tín hiệu P0 trùng, kiểm còn một incident. Thêm sai lệch trong bản sao và yêu cầu cổng phục hồi chặn. Kết thúc sẽ xóa riêng DB cùng thư mục tạm của lần thử. Không có bản sao dự phòng lưu ngoài máy. SQLite của issuer, khóa ký và bí mật không nằm trong bài phục hồi.
+4. `maintain` chạy ngay một vòng bảo trì theo chính sách thời hạn. `work.json` ghi số bản đã áp dụng, sự kiện cũ bị bỏ qua, lỗi và số chờ. Xem `observer.log` trong thư mục riêng để chẩn đoán. Khi thiếu mẫu hoặc không có chi phí thực, giữ trạng thái `INSUFFICIENT`.
+
+Các lệnh trên chỉ dành cho cụm thử được tạo bởi [stack.py](stack.py). Lệnh `start` từ trạng thái đã dừng chạy cục bộ. Chỉ `start-gemini` đọc khóa nhà cung cấp. Cần cấu hình môi trường đích riêng, quy trình duyệt nguồn và mô hình phù hợp trước khi triển khai bên ngoài máy.
+
+## Lưu bằng chứng
+
+Dùng [trình tổng hợp kiểm thử](../receipts.py) với bốn thư mục `api` PG16, `api` PG18, `browser` và `xai`, thêm `--out v1/p0-evidence.json` để giữ bằng chứng cũ. [Trình tổng hợp hạ tầng](proof.py) đọc các kết quả `probe`, `restore`, `capacity` của ba cấu hình trong hồ sơ máy. Chạy thêm `v1/verify.py burst` với cùng các tham số như `api` ở [hướng dẫn ghép](../README.md). Thu lần lượt ba thư mục của đường NumPy PG18, native PG18, native PG16, rồi truyền theo đúng thứ tự cho `v1/runtime/proof.py`. Mỗi lượt phải có `suite.json` báo đạt và đủ sáu tải phân tích cộng một tải SUPPORT.
+
+Để bật thử native cho `verify.py`, đặt `PLA_REPLAY_TREES` thành đường dẫn tuyệt đối tới `trees.dll` đã biên dịch trong hồ sơ máy, `PLA_REPLAY_SHA256` bằng trường `module` của `native.json` cùng hồ sơ. Chỉ dùng thư viện do chính máy biên dịch từ [trees.c](trees.c). Mở PowerShell mới không có hai biến này khi đo đường NumPy. `stack.py` đọc hai giá trị từ cấu hình riêng, không cần đặt biến thủ công khi mở ứng dụng.
+
+## Kiểm tra Gemini và nguồn RAG
+
+### Đầu vào riêng của V1
+
+- Worktree thử nghiệm này đã có `data/raw/agent-vn/v1-sources/`, gồm các tệp `<mã nguồn>.html.gz`. Đây là dữ liệu máy cục bộ được Git bỏ qua. Khi tái lập trên máy được phép sử dụng bản lưu, chép đúng 16 tệp A01–A16 từ kho vn5-sources, 6 tệp VN81 từ vn81-sources và 7 tệp theo [manifest bổ sung](../overlay/src/phisinglenai/agents/v1_review.json). Không tự thay bằng trang tải lại. Nội dung thay đổi cần bản mới được kiểm tra. Bản sao của kho chỉ được dùng để đối chiếu. Không đặt trong thư mục web.
+- Cần có hai đối tượng Git `32b8faa59da048ebacffa666d399790c35f1a0cf` và `23dcd5a71ec0c7dac19531d7ca630dfa03164b1b` để kiểm bộ hồi quy lịch sử. [Trình đo ba truy vấn](measure.py) dùng bản ghim LATENCY của trình lắp.
+- `status` nay kiểm cả `queue.json`. Sau khi mở cụm lần đầu cần chờ heartbeat đầu của worker hàng đợi và bảo trì. `queue.log` chứa số lượng đã áp dụng, revision cũ, số lỗi và số còn chờ.
+
+### Chạy phiên có nhà cung cấp
+
+Cụm đang phục vụ không đổi cấu hình khi gõ `start` lần nữa. Để đổi chế độ, dừng cụm thử rồi bật lại trong khoảng không có người thao tác. `start-gemini` nhận `GEMINI_API_KEY` từ môi trường tiến trình hoặc hỏi bằng ô nhập ẩn. Không đưa khóa vào dòng lệnh, tệp trong repo, trình duyệt hay tin nhắn. Chỉ các API nhận biến nhà cung cấp. `api-profile.json` lưu cờ bật tắt, không lưu khóa. Đổi số tiến trình ở chế độ Gemini bằng `stop` rồi `start-gemini --workers 2`, 4 hoặc 6 để giữ cùng cấu hình. Sau khi dừng, `start` khởi động lại ở chế độ cục bộ.
+
+```powershell
+$py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
+$entry = 'v1/runtime/stack.py'
+& $py $entry stop
+& $py $entry start-gemini --workers 2
+& $py $entry status
+& $py $entry open
+```
+
+Trong **Tùy chọn**, bật **Cho phép diễn giải bên ngoài**. Trong **Kiểm tra liên kết**, nhập URL tổng hợp có tuyến VERIFY kèm chứng cứ và đánh dấu **Yêu cầu diễn giải ngoài cho lượt này**. Bắt đầu xác minh, trả lời và xác nhận. Khi không có mẫu và đủ điều kiện, mục **Diễn giải theo dữ kiện** hiện hướng dẫn kèm mã E-ID. Tắt đồng ý sau khi thử. Với tài khoản quản trị phù hợp, mở **Nguồn dữ liệu → Đối chiếu nguồn RAG → Kiểm tra bản lưu**.
+
+### Đo và đối soát
+
+`gemini-probe` thực hiện một lần gửi có thể tính phí với mẫu tổng hợp. Dùng tài khoản thử `member` có đồng ý đang tắt, không chạy hai phép thử đồng thời. Nếu đã có lần gửi, đọc ledger trước khi bắt đầu một phép thử mới. Lệnh `probe` kiểm tra đường cục bộ và chênh lệch sổ gửi. Mọi phép đo sau đây chạy từ gốc worktree sau khi đã lắp và khởi động.
+
+```powershell
+& $py $entry gemini-probe
+& $py v1/runtime/rag_check.py
+& $py v1/runtime/rag_replay.py
+& $py v1/runtime/measure.py
+& $py $entry capacity
+& $py $entry probe
+& $py $entry restore
+& $py $entry status
+```
+
+Để đối chiếu bản cũ ở commit `6e3eadf59965`, dùng [receipts.py](../receipts.py) với `--out v1/p0-app-evidence.json` trước khi chạy [application_proof.py](application_proof.py). Truyền hai thư mục burst đã đạt của PG18 theo thứ tự bản trước và hiện tại. Có thể thêm `--additional` rồi danh sách bản sao `capacity-2.json` của các lượt đo bổ sung. Chỉ tổng hợp trên cụm thử biệt lập đã đối chiếu đủ số lần gửi và nhận. Kết quả được ghi vào `v1/p0-live-evidence.json`. [proof.py](proof.py) dành cho so sánh ba cấu hình 2, 4 và 6 worker, không dùng để thay số đo của lần này.
+
+## Bản có câu hỏi theo dữ kiện
+
+[Hợp đồng](../spec.md) · [Biên bản](../p0-guided-report.md) · [Bộ thử HTTPS](probe.mjs) · [Tổng hợp tải](latency_summary.py)
+
+Luôn lắp trước bằng `python v1/assemble.py` từ gốc nhánh. Dịch vụ đang chạy không tự nạp Python mới. Chỉ trên cụm replay riêng, dùng `stop` rồi `bootstrap` khi cần nạp KB thử. Lệnh này chỉ cho tạo mới trên cấu hình rỗng hoặc chuyển từ đúng hash của KB thử cũ với con trỏ có epoch. Nó sử dụng các tài khoản thử khác vai trò. Không dùng lệnh này trên cụm dùng chung. Với bản đã cài chỉ cần `status` hoặc `start`. Khi đổi cấu hình Gemini cần dừng toàn cụm riêng rồi `start-gemini --workers 6` và nhập khóa ẩn. Cụm hiện dùng tám kết nối mỗi API và khởi tạo trước khi sẵn sàng.
+
+### Kiểm tải
+
+Chạy từng phép thử riêng, không để bộ khác dùng cùng tài khoản, đẩy thêm tư vấn hoặc làm thay đổi sổ gọi trong lúc đo. Lưu tệp kết quả bên ngoài Git ngay sau từng lượt vì lần sau có thể ghi đè. `probe` và `capacity` không được tăng sổ gửi. Các lệnh `gemini-*` gọi thật và có thể phát sinh phí. Chỉ dùng với sự cho phép và ngân sách phù hợp. Tệp `gemini-load.json` có kết quả từng đợt. `capacity-6.json` ghi một lượt HTTPS trên sáu API. Không đưa tệp đăng nhập, khóa, log thô hoặc dữ liệu phiên vào Git.
+
+```powershell
+& $py $entry probe
+& $py $entry capacity
+& $py v1/runtime/guided_eval.py
+& $py v1/runtime/live_waits.py
+& $py $entry gemini-load
+& $py $entry gemini-load --parallel 10
+& $py $entry gemini-probe
+& $py $entry gemini-load --parallel 30
+& $py v1/runtime/rag_check.py
+& $py v1/runtime/rag_replay.py
+& $py $entry restore
+```
+
+Đợt mặc định dùng 1, 1, 2, 2, 4, 4 phiên. Hai mức tùy chọn mỗi mức chỉ tạo một đợt. Không cộng lượt hủy trước gửi vào chi phí hoặc kết quả thành công của nhà cung cấp. Theo dõi riêng số yêu cầu được giải thích, số hướng dẫn chung và thời gian chờ theo loại. Mức 30 cố ý vượt số chỗ đồng thời của sáu API. Chạy trên tài khoản thử đang tắt giải thích. Sau lỗi phải kiểm tùy chọn đã tắt và đối chiếu sổ trước khi thử lại.
+
+Để đo thống kê truy vấn riêng, lưu kết quả `waits-6.json` lần đầu, chạy [plan_stats.py](plan_stats.py) rồi chạy lại `live_waits.py`. Bước này chỉ chạy ANALYZE trên bảng cục bộ chưa có thống kê. Tệp `plan-statistics.json` ghi cặp trước/sau khi có cập nhật. Có thể truyền `--initial-waits` kèm bản lưu lần đầu khi tổng hợp.
+
+Bài `capacity --warm-sockets` mở trước số kết nối tương ứng bằng GET health. Ghi riêng kết quả này, không dùng thay bài mặc định. Với cùng tài khoản thử, giữ trong hạn mức 1.200 yêu cầu mỗi phút và tách thời gian chạy giữa các đợt nếu cần. Trước mỗi bài tải, chương trình kiểm hạn mức tài khoản thử bằng đồng hồ DB. Nếu thiếu chỗ cho cả bài thì chờ một cửa sổ mới, không tăng hạn mức, không thử lại POST đã gửi. Không tính phần chờ trước bài vào p95. Đối chiếu `fresh` và `reused` theo số yêu cầu, thời gian từ trước khi gửi đến khi ghi xong và từ lúc ghi xong đến khi nhận header. Không cộng p95 của từng đoạn để tính p95 toàn tuyến. Mỗi kết quả vẫn tính tới lúc đọc hết JSON.
+
+[Kiểm thời gian phía server](latency_summary.py) ghép từng lượt tải HTTPS với một đoạn 192 trace B1 có đủ các mốc và khớp thời gian trung bình. Chạy tổng hợp khi dữ liệu còn trong 5.000 lượt B1 gần nhất. [Lấy mẫu chờ ở PG15](live_waits.py) dùng một bài B1 riêng, ghi số lần quan sát, nhóm lệnh và tuổi trạng thái, không xuất nội dung câu lệnh. Ghi riêng bài này để chi phí đo không lẫn vào các lượt mặc định.
+
+### PostgreSQL dùng một lần
+
+Đặt `PLA_TEST_WORKERS=6`, `PLA_TEST_POOL=8`, `PLA_PREFILL=1` và `PLA_DISTINCT_USERS=1` trong tiến trình PowerShell chạy `v1/verify.py api` hoặc `burst` cùng tham số `--pg-bin` và `--replay` trong hướng dẫn lắp. Dùng đúng mô-đun đã biên dịch và hash trong `native.json` theo hướng dẫn ở trên. Mỗi lượt chấm 30 danh tính thử phân bố trong 60 yêu cầu. Không mặc định rằng mọi danh tính đều hoạt động cùng một thời điểm.
+
+Bật thêm `PLA_PROFILE_B1=1` cho lượt riêng để thu các khoảng thời gian lồng nhau trong từng API và lấy mẫu trạng thái PostgreSQL. Thu thập có chi phí. Không cộng tổng các khoảng hoặc dùng nhóm này để chứng nhận SLO. Tắt đo chi tiết khi kiểm lại tải. Bộ kiểm thử giới hạn số luồng BLAS cho mỗi tiến trình giống cấu hình cụm. Cần đủ bộ nhớ cho trình duyệt, sáu API, cơ sở dữ liệu và các tiến trình thử tạm thời.
+
+Dùng `v1/receipts.py` với bốn thư mục kết quả PG16, PG18, browser và XAI cùng `--out v1/p0-guided-evidence.json`. Sau đó dùng `v1/runtime/application_proof.py` với hai thư mục burst PG18, `--guided`, `--profile` kèm các thư mục đo chi tiết, `--loads` kèm hai bản lưu tải mặc định và tải 10, `--additional` kèm các tệp HTTPS bổ sung. Tải 30 và lượt HTTPS cuối được đọc từ thư mục riêng của dịch vụ. Bộ tổng hợp kiểm đối chiếu bản lắp, sổ gửi, kết quả giao diện, quyền truy cập và bản phục hồi rồi ghi `v1/p0-guided-live.json`.

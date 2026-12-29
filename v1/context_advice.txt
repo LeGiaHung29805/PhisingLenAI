@@ -1,0 +1,26 @@
+    # A reviewed object-A scenario can have its own action without proving a
+    # risk event. Never fabricate YES or make the risk score depend on it.
+    from .guided import RELEASE
+    if (facts or s["release_id"] == RELEASE) and all(f.answer == "NO" for f in facts.values()):
+        rows = cur.execute("""
+            SELECT h.topic, e.object_key, e.code, i.id, i.guide, i.valid_until,
+                   NOT EXISTS (
+                       SELECT FROM app.context_mapping m WHERE
+                       (m.release_id,m.topic,m.slot,m.code)=(e.release_id,e.topic,e.slot,e.code)
+                   ) AS independent
+            FROM app.context_head h JOIN app.context_event e USING(event_id)
+            LEFT JOIN app.context_code c ON (c.release_id,c.topic,c.code,c.slot)=
+                (e.release_id,e.topic,e.code,e.slot)
+            LEFT JOIN app.live_item i ON (i.release_id,i.id)=(c.release_id,c.item_id)
+            WHERE h.session_id=%s AND e.release_id=%s AND e.code IS NOT NULL
+            ORDER BY e.slot
+        """, (s["id"], s["release_id"])).fetchall()
+        if (0 < len(rows) <= 2 and len({r["topic"] for r in rows}) == 1
+                and all(r["independent"] and r["object_key"] == "A"
+                        and r["id"] == "context-" + r["topic"] + "-" + r["code"] for r in rows)):
+            s["item_expiry"] = min(s.get("item_expiry", s["release_expiry"]), *(r["valid_until"] for r in rows))
+            refs = [_source_refs(s, r["id"])[0] for r in rows]
+            body = " ".join(r["guide"] for r in rows)
+            if remember:
+                _save(cur, s, "CONTEXT", body, refs)
+            return dict(advice=body, citations=_render_citations(refs), advice_mode="TEMPLATE", lookup="MATCH")
