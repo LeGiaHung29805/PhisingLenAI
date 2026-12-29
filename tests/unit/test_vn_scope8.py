@@ -164,7 +164,7 @@ def test_slot_contract_and_budget(index):
         {0: None},
     ]:
         a = agent(index, OPEN, JOB[1])
-        out = a.respond(lambda _: result)
+        out = a.respond(lambda _, value=result: value)
         assert out["calls"] == 1 and out["mode"] == "CLARIFY"
         assert local(a)["facts"] == ["CHANGED"]
     a = agent(index, OPEN, JOB[1])
