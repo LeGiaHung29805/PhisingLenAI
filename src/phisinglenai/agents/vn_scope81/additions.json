@@ -1,0 +1,276 @@
+{
+  "edition": "VN81-EVIDENCE-1",
+  "status": "QUARANTINE",
+  "sources": [
+    {
+      "id": "VN81-C0",
+      "url": "https://congan.cantho.gov.vn/phong-chong-toi-pham/canh-giac-voi-thu-doan-lua-dao-dau-tu-truc-tuyen-va-chieu-tro-lua-dao-lan-hai-11348.html",
+      "retrieved_utc": "2026-12-29T02:32:41.589225+00:00",
+      "status": 200,
+      "payload_sha256": "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e",
+      "size": 74843,
+      "blocks": 69,
+      "title": "Cảnh giác với thủ đoạn lừa đảo đầu tư trực tuyến và chiêu trò “lừa đảo lần hai”"
+    },
+    {
+      "id": "VN81-D4",
+      "url": "https://conganthanhhoa.gov.vn/phong-chong-toi-pham/thong-bao-tim-chu-so-huu-phuong-tien/canh-bao-thu-doan-lua-dao-lam-gia-hinh-anh-tin-nhan-chuyen-khoan-thanh-cong-de-lua-dao.html",
+      "retrieved_utc": "2026-12-29T02:32:41.818590+00:00",
+      "status": 200,
+      "payload_sha256": "10cfe4ddd69ec0ec564d973b472b3cc2701bb9402c8bde4ab258f02c61aa93a6",
+      "size": 109922,
+      "blocks": 122,
+      "title": "Cảnh báo thủ đoạn làm giả hình ảnh/tin nhắn “chuyển khoản thành công” để lừa đảo chiếm đoạt tài sản."
+    },
+    {
+      "id": "VN81-G3",
+      "url": "https://www.mbs.com.vn/bieu-phi-khac/",
+      "retrieved_utc": "2026-12-29T02:33:45.888826+00:00",
+      "status": 200,
+      "payload_sha256": "ad608c1fc0fdc83396513bbb6a2965a6360b429f347dc2c7a0610736f11e306b",
+      "size": 121915,
+      "blocks": 182,
+      "title": "Biểu phí khác - MBS"
+    },
+    {
+      "id": "VN81-D0",
+      "url": "https://congan.phutho.gov.vn/article/CANH-GIAC-NGUY-CO-DANH-TRAO-THONG-TIN-TAI-KHOAN-36620-34",
+      "retrieved_utc": "2026-12-29T02:33:08.761669+00:00",
+      "status": 200,
+      "payload_sha256": "e6c8dc2f324882303c0bfb120931400592549314ae5b6102169f44ab4f4dce9e",
+      "size": 46330,
+      "blocks": 21,
+      "title": "Công an tỉnh Phú Thọ - CẢNH GIÁC NGUY CƠ ĐÁNH TRÁO THÔNG TIN TÀI KHOẢN NGÂN HÀNG"
+    },
+    {
+      "id": "VN81-S2",
+      "url": "https://congan.cantho.gov.vn/phong-chong-toi-pham/canh-giac-voi-thu-doan-lua-dao-nup-bong-tuyen-dung-chay-viec-11350.html",
+      "retrieved_utc": "2026-12-29T02:32:41.578126+00:00",
+      "status": 200,
+      "payload_sha256": "9edd0b8b52b8957e0077b85f89c664718a333fee02ec9a79a78ba40ee4dc837a",
+      "size": 75662,
+      "blocks": 69,
+      "title": "Cảnh giác với thủ đoạn lừa đảo núp bóng  tuyển dụng, “chạy việc”"
+    },
+    {
+      "id": "VN81-B2",
+      "url": "https://www.ic3.gov/PSA/2024/PSA240624",
+      "retrieved_utc": "2026-12-29T02:33:08.936484+00:00",
+      "status": 200,
+      "payload_sha256": "36cf2a0575d02f712b48fa2ad8f2841612822c0447bf2485e84dc439cadbdf0e",
+      "size": 6256,
+      "blocks": 28,
+      "title": "Internet Crime Complaint Center (IC3) | Fictitious Law Firms Targeting Cryptocurrency Scam Victims Offering to Recover Funds"
+    }
+  ],
+  "claims": [
+    {
+      "topic": "INVEST",
+      "code": "DISPLAY",
+      "step": "compare",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "78d8a0b9cf1a741b3f347eb3a8848b2805622fb9d165fcfc2652b606ebb3f0b0",
+      "locators": [
+        {
+          "source": "VN81-D4",
+          "block": 94,
+          "begin": 0,
+          "end": 2,
+          "block_sha256": "53a67f21a181bb1043cb077a1fd5306fd41332bd2358b2682abf95ebf1b0c7bd",
+          "span_sha256": "65dcffa99e7286d7fe3a3c4896476d18d46c7fb63a15c39a3844f8194586186e"
+        },
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 10,
+          "end": 11,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "285eab12f622da87523a4b3f94cae6cbf552e0270a04a2172bd6c8a06a1d2998"
+        }
+      ],
+      "note": "Kiểm tiền thật trên ứng dụng ngân hàng, không chỉ nhìn số trên sàn."
+    },
+    {
+      "topic": "INVEST",
+      "code": "CREDITED",
+      "step": "limit",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "45649dfabd3ca5059abc99c07826cd505ae43f940650fee022cbea9a1635ba72",
+      "locators": [
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 10,
+          "end": 11,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "285eab12f622da87523a4b3f94cae6cbf552e0270a04a2172bd6c8a06a1d2998"
+        },
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 6,
+          "end": 8,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "e65c91eeda78614bb98fd24eec96341526415a5e9bf0114d6c390218045962f7"
+        }
+      ],
+      "note": "Rút tiền ban đầu không xác nhận độ an toàn của lời đề nghị tiếp theo."
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_DEDUCT",
+      "step": "terms",
+      "level": "CONDITIONAL",
+      "action_sha256": "c846b497b76f9e98bde997d33714ba1b18fbf179a295a02ca252fc7209f432ab",
+      "locators": [
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 11,
+          "end": 12,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "7658e21288326a7e1dfe69dcdf12a30059e8b2f4c324129dca7e81e0e90ca362"
+        },
+        {
+          "source": "VN81-G3",
+          "block": 155,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "3c96ce36b30f7f57357e7348c5ed8b1a374ae9085a1f934ad60f03c53723752f",
+          "span_sha256": "3c96ce36b30f7f57357e7348c5ed8b1a374ae9085a1f934ad60f03c53723752f"
+        }
+      ],
+      "note": "Cần xác định tổ chức, dịch vụ, thời kỳ và biểu phí. Ví dụ MBS chỉ cho dịch vụ tương ứng. Chưa xác minh mức phí cụ thể."
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_DEDUCT",
+      "step": "limit",
+      "level": "SYNTHESIS",
+      "action_sha256": "c846b497b76f9e98bde997d33714ba1b18fbf179a295a02ca252fc7209f432ab",
+      "locators": [
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 16,
+          "end": 17,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "15d1443f49dae8539a6db45779721c34d76b29c73ecad1da21be218172a06502"
+        },
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 7,
+          "end": 8,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "08f01defa60c69ea979e50a25f20462738037958443b88a6ec8d9fa27b67ccb3"
+        }
+      ],
+      "note": "Yêu cầu nộp thêm cần được xác minh riêng. Không suy từ khoản khấu trừ ra nghĩa vụ chuyển thêm."
+    },
+    {
+      "topic": "JOB",
+      "code": "CHANGED",
+      "step": "stop",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "2b81b5b2228f3ba6681953474bdd135e0640895dd5f1626a02729fca22c43fd5",
+      "locators": [
+        {
+          "source": "VN81-D0",
+          "block": 0,
+          "begin": 11,
+          "end": 12,
+          "block_sha256": "a41b6b7987cfb810c3c4edaf8c23ae843e3c70fe2fe1be2437e89ff93c7b0ca5",
+          "span_sha256": "b52fc1d7f90494be37971e5f3db020ab88ecede9fafe35680701441e78aa0b86"
+        },
+        {
+          "source": "VN81-S2",
+          "block": 0,
+          "begin": 20,
+          "end": 21,
+          "block_sha256": "451d90c9957ec1b6103ff4d54c23d4ac12d9b4dfa8490007bc0ba4057e1dcc95",
+          "span_sha256": "32f5bf97a18268bf1d95ef51ecf0db3db774be3ef8e049411846de13c3ebe6f2"
+        }
+      ],
+      "note": "Xác minh độc lập khi đổi tài khoản. Dừng chuyển khi chưa rõ bên tuyển và khoản thu."
+    },
+    {
+      "topic": "JOB",
+      "code": "SAME",
+      "step": "limit",
+      "level": "SYNTHESIS",
+      "action_sha256": "d5510ac50defdd6123426dfcbdc603f3d9f0e33ef830bce8dd46260d4bdfcaac",
+      "locators": [
+        {
+          "source": "VN81-S2",
+          "block": 0,
+          "begin": 18,
+          "end": 19,
+          "block_sha256": "451d90c9957ec1b6103ff4d54c23d4ac12d9b4dfa8490007bc0ba4057e1dcc95",
+          "span_sha256": "d9ce6f46c24a01e4a1b66c3580377849d1ce101c8f47973afced95ac40319100"
+        },
+        {
+          "source": "VN81-D0",
+          "block": 0,
+          "begin": 17,
+          "end": 18,
+          "block_sha256": "a41b6b7987cfb810c3c4edaf8c23ae843e3c70fe2fe1be2437e89ff93c7b0ca5",
+          "span_sha256": "7cd40fe8f80a5d03433063b4a43a23dd822383a05dc72447b7a308a7d8921dae"
+        }
+      ],
+      "note": "Vẫn phải kiểm tra người tuyển độc lập. Việc tài khoản nhận chưa đổi không phải bằng chứng xác thực."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_UNPAID",
+      "step": "separate",
+      "level": "SYNTHESIS",
+      "action_sha256": "58deb330bb1d1181573387b2ca45d9a5f98f8fb3832f7e7a59bb7005929d9b11",
+      "locators": [
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 12,
+          "end": 15,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "96b373cfbbac799ab158aeb45cd5415f4ef2ace675ff0a039cff202bd7b5fd72"
+        },
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 15,
+          "end": 16,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "2b43ecc809faeac63590c29d95f7f4708659d480c39789b6e5dff1e6de406e15"
+        }
+      ],
+      "note": "Nguy cơ lần hai phát sinh sau tổn thất gốc. Tách hai khoản là bước xử lý của hệ thống."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_SENT",
+      "step": "records",
+      "level": "SYNTHESIS",
+      "action_sha256": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+      "locators": [
+        {
+          "source": "VN81-C0",
+          "block": 0,
+          "begin": 21,
+          "end": 22,
+          "block_sha256": "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "span_sha256": "ca1ba01262db91c40b81f59d4613a519fdd5e58ee361d830e4515a5313d5d76e"
+        },
+        {
+          "source": "VN81-B2",
+          "block": 0,
+          "begin": 15,
+          "end": 16,
+          "block_sha256": "9c8879e30c36c1be60482de7859b83f433d7007deb2224dac47f17247283fc68",
+          "span_sha256": "a62c5ec329a4593f74bdeaba726fbc27c0a7fd0cfd014b6714e156310230a449"
+        }
+      ],
+      "note": "Lưu bằng chứng giao dịch và chi tiết từng khoản. Tách hồ sơ hai lần là khuyến nghị tổng hợp. Không áp quy trình báo cáo của Mỹ cho Việt Nam."
+    }
+  ]
+}
