@@ -1,5 +1,6 @@
 """Read-only B1 weights. No Python object deserialization or estimator fitting."""
 from dataclasses import dataclass
+from functools import cached_property
 from urllib.parse import urlsplit
 import struct
 
@@ -10,8 +11,9 @@ from sklearn.feature_extraction.text import HashingVectorizer
 from sklearn.preprocessing import normalize as l2_normalize
 
 from phisinglenai.features.schema import A
-from phisinglenai.features.web import normalize
+from phisinglenai.features.web import normalize, url_features
 
+REFERENCE = "https://example.org/"
 HASH_SIZE = 2**21
 TREES = 400
 HEADER = struct.Struct("<4sII")
@@ -91,21 +93,44 @@ class B1:
         scaled /= self.scale
         return row, np.clip(scaled, -5, 5) * .12
 
+    def components(self, row, numeric):
+        """Reuse the same sparse transform for the margin and its signed terms."""
+        row, scaled = self.vector(row, numeric)
+        lexical = row.data @ self.linear[row.indices]
+        numeric_weights = self.linear[-len(A):]
+        svm = lexical + scaled @ numeric_weights + self.bias
+        return float(svm), np.append(scaled * numeric_weights, lexical)
+
+    def forest(self, numeric):
+        # Index just the required fields. Finished leaves are never traversed again.
+        features, values = self.nodes["feature"], self.nodes["value"]
+        left, right = self.nodes["left"], self.nodes["right"]
+        active = np.arange(len(self.roots))
+        at = self.roots.copy()
+        for _ in range(257):
+            feature = features[at[active]]
+            branch = feature != -1
+            if not branch.any():
+                return float(values[at].mean())
+            active = active[branch]
+            nodes = at[active]
+            at[active] = np.where(numeric[feature[branch]] <= values[nodes], left[nodes], right[nodes])
+        raise ValueError("Excessive tree depth")
+
+    @cached_property
+    def reference(self):
+        # Constant public reference only. Its lifetime is exactly this loaded bundle.
+        url = REFERENCE
+        numeric = np.asarray(url_features(url), dtype=np.float32)
+        svm, terms = self.components(counts(url), numeric)
+        numeric.flags.writeable = terms.flags.writeable = False
+        return numeric, svm, self.forest(numeric), terms
+
     def margins(self, row, numeric):
         row, scaled = self.vector(row, numeric)
         svm = (row.data @ self.linear[row.indices]
                + scaled @ self.linear[-len(A):] + self.bias)
-        at = self.roots
-        for _ in range(257):
-            nodes = self.nodes[at]
-            branch = nodes["feature"] != -1
-            if not branch.any():
-                return float(svm), float(nodes["value"].mean())
-            active = nodes[branch]
-            at = at.copy()
-            at[branch] = np.where(numeric[active["feature"]] <= active["value"],
-                                  active["left"], active["right"])
-        raise ValueError("Excessive tree depth")
+        return float(svm), self.forest(numeric)
 
     def score(self, url, numeric, calibration):
         return self.score_counts(counts(url), numeric, calibration)

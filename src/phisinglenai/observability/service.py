@@ -75,6 +75,21 @@ _EVENT_SQL = """
 # Only re-deliverable telemetry tolerates duplicate event IDs. The P1 commit
 # marker is mandatory in the business transaction and must fail on conflict.
 _INSERT = text(_EVENT_SQL + " ON CONFLICT (event_id) DO NOTHING")
+# Keep the receipt, terminal and required P1 commit separate. Batch only the
+# redacted spans from one attempt, preserving the same column allowlist.
+_BATCH = text("""
+    INSERT INTO app.trace_event (
+        schema_version, env, event_id, trace_id, root_trace_id, attempt_id, seq, assessment_id,
+        span_id, parent_span_id, stage, status, reason_code, duration_ms, occurred_at, data_redacted
+    )
+    SELECT 1, env, event_id, trace_id, root_trace_id, attempt_id, seq, NULL,
+           span_id, parent_span_id, stage, status, reason_code, duration_ms, occurred_at, data_redacted
+    FROM jsonb_to_recordset(CAST(:batch AS jsonb)) AS r(
+        env text, event_id uuid, trace_id uuid, root_trace_id uuid, attempt_id uuid, seq int,
+        span_id text, parent_span_id text, stage text, status text, reason_code text, duration_ms int,
+        occurred_at timestamptz, data_redacted jsonb
+    ) ORDER BY seq ON CONFLICT (event_id) DO NOTHING
+""")
 _COMMIT_MARKER = text(_EVENT_SQL)
 _SELECT = text("""
     SELECT schema_version, env, event_id, trace_id, root_trace_id, attempt_id, seq,
@@ -172,8 +187,8 @@ class Telemetry:
             return
         try:
             with self._engine.begin() as conn:
-                conn.exec_driver_sql("SET LOCAL lock_timeout='100ms'")
-                conn.exec_driver_sql("SET LOCAL statement_timeout='300ms'")
+                conn.exec_driver_sql("SELECT set_config('lock_timeout','100ms',true),"
+                                     " set_config('statement_timeout','300ms',true)")
                 conn.execute(text("""
                     INSERT INTO app.ops_ingress(attempt_id,env,operation,received_at)
                     VALUES (:attempt,:env,:operation,:at) ON CONFLICT DO NOTHING
@@ -191,12 +206,14 @@ class Telemetry:
             # can still be diagnosed. Business commit markers belong in that
             # transaction itself and are deliberately not emitted here.
             with self._engine.begin() as connection:
-                connection.exec_driver_sql("SET LOCAL lock_timeout = '100ms'")
-                connection.exec_driver_sql("SET LOCAL statement_timeout = '500ms'")
-                connection.execute(_INSERT, [
-                    {**event, "assessment_id": None, "data_redacted": json.dumps(event["data_redacted"])}
-                    for event in events
-                ])
+                connection.exec_driver_sql("SELECT set_config('lock_timeout','100ms',true),"
+                                           " set_config('statement_timeout','500ms',true)")
+                if len(events) == 1:
+                    event = events[0]
+                    connection.execute(_INSERT, {**event, "assessment_id": None,
+                                                 "data_redacted": json.dumps(event["data_redacted"])})
+                elif events:
+                    connection.execute(_BATCH, {"batch": json.dumps(events, default=str)})
                 if decision:
                     # Keep the terminal even if concurrent erasure wins the race.
                     try:

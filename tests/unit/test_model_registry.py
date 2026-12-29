@@ -137,3 +137,17 @@ def test_vectorizer_ignores_query_and_fragment():
     base = counts("https://Example.org/path")
     assert not (base != counts("https://example.org/path?token=test#fragment")).nnz
     assert (base != counts("https://example.org/other")).nnz
+
+def test_b1_reference_is_read_only_model_scoped_and_matches_original_margin(tmp_path):
+    from phisinglenai.inference.b1 import counts
+
+    entry = make(tmp_path, "B1")
+    model = load(tmp_path, entry, "replay").model
+    reference, svm, forest, terms = model.reference
+    assert (svm, forest) == model.margins(counts("https://example.org/"), reference)
+    assert model.reference is model.reference
+    assert not reference.flags.writeable and not terms.flags.writeable
+    assert load(tmp_path, entry, "replay").model.reference is not model.reference
+    row = counts("https://fixture.example/second")
+    x = reference + 1
+    assert model.components(row, x)[0] == model.margins(row, x)[0]

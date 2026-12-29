@@ -240,18 +240,21 @@ def save_assessment(conn: Connection, *, claim: Claim, deployment: Deployment,
         conn.execute(text("""
             INSERT INTO app.evidence
                 (assessment_id, snapshot_id, id, source, locator, excerpt_redacted, source_hash)
-            VALUES (:aid, :sid, :id, :source, :locator, :excerpt, :digest)
-        """), [
-            dict(e, aid=aid, sid=snapshot.id, digest=snapshot.html_hash
-                 if e["source"] == "HTML" else snapshot.input_hash)
-            for e in dto["evidence"]
-        ])
+            SELECT :aid, :sid, id, source, locator, excerpt,
+                   CASE WHEN source='HTML' THEN :html ELSE :url END
+            FROM jsonb_to_recordset(CAST(:entries AS jsonb))
+                 AS e(id text, source text, locator text, excerpt text)
+        """), dict(aid=aid, sid=snapshot.id, html=snapshot.html_hash, url=snapshot.input_hash,
+                   entries=json.dumps(dto["evidence"], allow_nan=False)))
     conn.execute(text("""
         INSERT INTO app.predicted_label
             (assessment_id, label, value, score, threshold, taxonomy, model)
-        VALUES (:aid, :id, :value, :score, :threshold, :taxonomy, :model)
-    """), [dict(label, aid=aid, value=_TO_DB[label["state"]], taxonomy=versions["taxonomy"])
-           for label in dto["labels"]])
+        SELECT :aid, id, value, score, threshold, :taxonomy, model
+        FROM jsonb_to_recordset(CAST(:entries AS jsonb))
+             AS l(id text, value text, score numeric, threshold numeric, model text)
+    """), dict(aid=aid, taxonomy=versions["taxonomy"], entries=json.dumps([
+        dict(label, value=_TO_DB[label["state"]]) for label in dto["labels"]
+    ], allow_nan=False)))
     links = [
         {"aid": aid, "label": label["id"], "eid": eid, "ordinal": ordinal}
         for label in dto["labels"] for ordinal, eid in enumerate(label["evidence_ids"])
