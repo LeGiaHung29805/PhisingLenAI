@@ -10,7 +10,7 @@ import psycopg
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-from phisinglenai.api.dependencies import Principal, check_active
+from phisinglenai.api.dependencies import Principal
 from phisinglenai.api.errors import Failure
 from phisinglenai.api.settings import Settings
 from phisinglenai.assessment.policy import POLICY, TAXONOMY, gate, rule_hits
@@ -64,7 +64,7 @@ class AssessmentService:
         if self.engine is None:
             raise Failure(503)
         with self.engine.begin() as conn:
-            check_active(conn, principal)
+            # read_assessment checks and holds the user grant until this transaction ends.
             result = read_assessment(conn, principal, assessment_id)
             trace.link_root(UUID(result["trace_id"]))
             attach_session(conn, principal.id, assessment_id, result, trace)

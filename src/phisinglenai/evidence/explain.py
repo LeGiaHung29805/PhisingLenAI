@@ -8,10 +8,8 @@ from scipy.special import expit, logit
 
 from phisinglenai.evidence.audit import LEXICAL
 from phisinglenai.features.schema import A, NAMES
-from phisinglenai.features.web import url_features
-from phisinglenai.inference.b1 import counts
+from phisinglenai.inference.b1 import REFERENCE as REFERENCE, counts
 
-REFERENCE = "https://example.org/"
 # Weight of a leaf in the single-reference interventional Shapley game.
 # U must use the sample and V must use the reference to reach this leaf.
 _WEIGHTS = np.array([[1 / (u * comb(u + v, u)) if u else 0.0
@@ -37,18 +35,22 @@ def tree_shap(model, x, reference, deadline):
         visited += len(at)
         if visited > len(model.nodes):
             raise ValueError("Unexpected shared or cyclic tree nodes")
-        nodes = model.nodes[at]
-        end = nodes["feature"] == -1
+        feature = model.nodes["feature"][at]
+        end = feature == -1
         if end.any():
-            leaves.append((present[end], absent[end], nodes["value"][end]))
-        if end.all():
-            break
-        split = nodes[~end]
-        u, v = present[~end], absent[~end]
-        feature = split["feature"]
+            leaves.append((present[end], absent[end], model.nodes["value"][at[end]]))
+            if end.all():
+                break
+            split = ~end
+            at, feature = at[split], feature[split]
+            u, v = present[split], absent[split]
+        else:
+            u, v = present, absent
         bit = np.left_shift(np.uint32(1), feature.astype(np.uint32))
-        sample = np.where(x[feature] <= split["value"], split["left"], split["right"])
-        base = np.where(reference[feature] <= split["value"], split["left"], split["right"])
+        values = model.nodes["value"][at]
+        left, right = model.nodes["left"][at], model.nodes["right"][at]
+        sample = np.where(x[feature] <= values, left, right)
+        base = np.where(reference[feature] <= values, left, right)
         different = sample != base
         take_sample = ~different | ((v & bit) == 0)
         take_base = different & ((u & bit) == 0)
@@ -60,8 +62,11 @@ def tree_shap(model, x, reference, deadline):
     u, v, values = (np.concatenate(chunk) for chunk in zip(*leaves, strict=True))
     a, b = np.bitwise_count(u), np.bitwise_count(v)
     positive, negative = values * _WEIGHTS[a, b], values * _WEIGHTS[b, a]
-    contributions = np.array([positive[(u & (1 << i)) != 0].sum()
-                              - negative[(v & (1 << i)) != 0].sum() for i in range(len(A))])
+    contributions = np.zeros(len(A))
+    # Only features with distinct sample/reference values can enter a split mask.
+    for index in np.flatnonzero(x != reference):
+        bit = 1 << int(index)
+        contributions[index] = positive[(u & bit) != 0].sum() - negative[(v & bit) != 0].sum()
     return contributions / len(model.roots)
 
 
@@ -94,18 +99,11 @@ class Decomposition:
         return audit, parts
 
 
-def _linear(model, row, x):
-    vector, scaled = model.vector(row, x)
-    # The whole hashed block is one group. A column does not identify a substring.
-    return np.append(scaled * model.linear[-len(A):], vector.data @ model.linear[vector.indices])
-
-
 def explain_b1(model, cal, x, row, deadline):
-    ref = np.asarray(url_features(REFERENCE), dtype=np.float32)
-    ref_row = counts(REFERENCE)
-    svm0, forest0 = model.margins(ref_row, ref)
-    svm, forest = model.margins(row, x)
-    linear = _linear(model, row, x) - _linear(model, ref_row, ref)
+    ref, svm0, forest0, baseline = model.reference
+    svm, terms = model.components(row, x)
+    forest = model.forest(x)
+    linear = terms - baseline
     trees = np.append(tree_shap(model, x, ref, deadline), 0.)
     terms = cal.linear * linear + cal.forest * trees
     raw = cal.linear * svm + cal.forest * forest + cal.intercept
