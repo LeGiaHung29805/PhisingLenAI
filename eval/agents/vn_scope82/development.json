@@ -1,0 +1,2648 @@
+{
+  "cases": [
+    {
+      "branch": "edit",
+      "case": "INVEST-B01",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → IGNORE (TIME_ONLY)",
+        "5 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "V51380cfb28ee5018",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa thấy khoản rút về tài khoản. Đối chiếu tiền thực nhận với con số nền tảng hiển thị. Bạn được yêu cầu nộp riêng một khoản phí. Dừng chuyển tiền cho yêu cầu mở rút và lưu thông báo.",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B01",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → IGNORE (TIME_ONLY)",
+        "5 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "V66b32569ee736288",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn được yêu cầu nộp riêng một khoản phí. Dừng chuyển tiền cho yêu cầu mở rút và lưu thông báo.",
+      "required": [
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B04",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "7 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vd1764cf80691ed01",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã nhận khoản rút đang xét. Không dùng lần nhận này để xác nhận các đề nghị nộp thêm.",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B09",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "V8300fa9a50291b72",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B09",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "V5fd0dd1049319475",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B20",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "V5e67871f11a67805",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B20",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "V34d590116781012c",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B24",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vb55a0e56b839c2d3",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B24",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "DISPLAY"
+      ],
+      "id": "V7b6bec0da345fd4e",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "DISPLAY"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B25",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "5 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "V1b1df7218b212276",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B25",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "5 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "V31764700bbbb1239",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B27",
+      "changes": [
+        "4 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "id": "V64fb0b0edd27d355",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa thấy khoản rút về tài khoản. Đối chiếu tiền thực nhận với con số nền tảng hiển thị.",
+      "required": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B32",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "V21e18968b4374375",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B32",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "V7f4a58636c69b17a",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B35",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "2 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vb80746330004cb5f",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã nhận khoản rút đang xét. Không dùng lần nhận này để xác nhận các đề nghị nộp thêm.",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B35",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "2 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "Vedb651c6ab6e1c5c",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B38",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vb3d791c0317cb5f1",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B38",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "V315cc1ed740cdc22",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B39",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "V25eacea10332977c",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Phí được mô tả là khấu trừ từ khoản rút. Đối chiếu mức phí với điều kiện công bố. Chưa có căn cứ nói bạn phải chuyển phí riêng.",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B39",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "DISPLAY"
+      ],
+      "id": "V94fa87d4e363491c",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "DISPLAY"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B41",
+      "changes": [],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "V010f4c199ebc2519",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa thấy khoản rút về tài khoản. Đối chiếu tiền thực nhận với con số nền tảng hiển thị. Phí được mô tả là khấu trừ từ khoản rút. Đối chiếu mức phí với điều kiện công bố. Chưa có căn cứ nói bạn phải chuyển phí riêng.",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B41",
+      "changes": [],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "V92c93fef1fd522ac",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa thấy khoản rút về tài khoản. Đối chiếu tiền thực nhận với con số nền tảng hiển thị.",
+      "required": [
+        "CREDITED"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B42",
+      "changes": [
+        "4 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → ANSWER (BOUNDED_REPLACE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "id": "V5f1ee07b596dd8ef",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa thấy khoản rút về tài khoản. Đối chiếu tiền thực nhận với con số nền tảng hiển thị.",
+      "required": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B43",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → IGNORE (TIME_ONLY)",
+        "5 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "Vc73361034e755675",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B43",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → IGNORE (TIME_ONLY)",
+        "5 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "Vc13882a6086db6d3",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B44",
+      "changes": [
+        "2 PENDING → IGNORE (TIME_ONLY)",
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vf21875a2c4307b9c",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B44",
+      "changes": [
+        "2 PENDING → IGNORE (TIME_ONLY)",
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "Vbd9c58b0787276a0",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B45",
+      "changes": [],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vd11a3b2800e8ad84",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa thấy khoản rút về tài khoản. Đối chiếu tiền thực nhận với con số nền tảng hiển thị. Phí được mô tả là khấu trừ từ khoản rút. Đối chiếu mức phí với điều kiện công bố. Chưa có căn cứ nói bạn phải chuyển phí riêng.",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B45",
+      "changes": [],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "Vc0d049987b79824d",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa thấy khoản rút về tài khoản. Đối chiếu tiền thực nhận với con số nền tảng hiển thị.",
+      "required": [
+        "CREDITED"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B46",
+      "changes": [
+        "4 RETRACT → ANSWER (SCOPED_EVIDENCE)",
+        "6 WITHDRAWN → ANSWER (BOUNDED_REPLACE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "id": "Vb613740a1755e52e",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa thấy khoản rút về tài khoản. Đối chiếu tiền thực nhận với con số nền tảng hiển thị.",
+      "required": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B51",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "V480270d393a86cbf",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B51",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "V340236c161d96a52",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B53",
+      "changes": [
+        "4 AMBIGUOUS → RETRACT (SCOPED_DELETE)"
+      ],
+      "final": [
+        "FEE_EXTRA"
+      ],
+      "id": "Vb080fc13bc9ee756",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B58",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vfdeca76a7ae97998",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B58",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "V3bdda47c7a71f68d",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B59",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "V2606c9d31ee89101",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B59",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "V3ae3e2b05fa7cebe",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B64",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "V571ba46f885da321",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B64",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "V29d1f07b3e063847",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Phí nằm trong khoản rút hay bên đó đòi thêm một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B67",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "4 WITHDRAWN → IGNORE (TIME_ONLY)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "id": "Vce702e65964666ce",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn được yêu cầu nộp riêng một khoản phí. Dừng chuyển tiền cho yêu cầu mở rút và lưu thông báo.",
+      "required": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B72",
+      "changes": [
+        "6 RETRACT → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vea45199165c97f8c",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã nhận khoản rút đang xét. Không dùng lần nhận này để xác nhận các đề nghị nộp thêm.",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B78",
+      "changes": [
+        "4 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vaa899312c8dbec58",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B78",
+      "changes": [
+        "4 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "DISPLAY"
+      ],
+      "id": "Vb6aa98622d7ffb26",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "DISPLAY"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-B80",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → IGNORE (TIME_ONLY)",
+        "7 WITHDRAWN → ANSWER (BOUNDED_REPLACE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "id": "Vd855a8fec4914ce9",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn được yêu cầu nộp riêng một khoản phí. Dừng chuyển tiền cho yêu cầu mở rút và lưu thông báo.",
+      "required": [
+        "DISPLAY",
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-B80",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → IGNORE (TIME_ONLY)",
+        "7 AMBIGUOUS → RETRACT (SCOPED_DELETE)"
+      ],
+      "final": [
+        "FEE_EXTRA"
+      ],
+      "id": "V2b46f6ef39686392",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_EXTRA"
+      ],
+      "topic": "INVEST"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B01",
+      "changes": [
+        "5 CONFLICT → IGNORE (TIME_ONLY)",
+        "6 PENDING → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "V1189472247a1ecb7",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Chi tiết nào cần thay và giá trị mới là gì?",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B03",
+      "changes": [
+        "1 IGNORE → ANSWER (EVENT_ASSERT)",
+        "2 NO_TOPIC → IGNORE (TIME_ONLY)",
+        "4 NO_TOPIC → ANSWER (BASE)",
+        "5 AMBIGUOUS → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "V0023705634498b70",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B03",
+      "changes": [
+        "1 IGNORE → ANSWER (EVENT_ASSERT)",
+        "2 NO_TOPIC → IGNORE (TIME_ONLY)",
+        "4 NO_TOPIC → ANSWER (BASE)",
+        "5 NO_TOPIC → RETRACT (OPERATION)"
+      ],
+      "final": [
+        "UNPAID"
+      ],
+      "id": "Vca9262283d51a0b0",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B04",
+      "changes": [],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "V3118934b71ae041b",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã ứng một phần để nhận việc. Dừng khoản tiếp theo. Giữ biên nhận và liên hệ đơn vị thanh toán về phần đã trả. Bên tuyển đã đổi nơi nhận tiền. Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B04",
+      "changes": [],
+      "final": [
+        "SAME"
+      ],
+      "id": "V8225809ec6f2e639",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bên tuyển đã đổi nơi nhận tiền. Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+      "required": [
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B05",
+      "changes": [
+        "5 PENDING → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "V58a70a6307e8655a",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Chi tiết nào cần thay và giá trị mới là gì?",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B07",
+      "changes": [
+        "1 RECAP → ANSWER (EVENT_ASSERT)",
+        "4 NO_TOPIC → ANSWER (EVENT_ASSERT)",
+        "5 AMBIGUOUS → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "V74bd700d2b2669dc",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B07",
+      "changes": [
+        "1 RECAP → ANSWER (EVENT_ASSERT)",
+        "4 NO_TOPIC → ANSWER (EVENT_ASSERT)",
+        "5 NO_TOPIC → RETRACT (SCOPED_DELETE)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V5c75d1200c89c50e",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B12",
+      "changes": [
+        "2 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "V21e5fd688bb21847",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B12",
+      "changes": [
+        "2 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME"
+      ],
+      "id": "Va25d92064cc2ebf1",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B17",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "Vcaf45688fa47c4e9",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bên tuyển đã đổi nơi nhận tiền. Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B17",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "UNPAID"
+      ],
+      "id": "V6de64b0ef3d797d7",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B18",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "V3559355dbf0103de",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Nơi nhận tiền vẫn như cũ. Thông tin không đổi chưa xác minh được lời mời làm việc.",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B18",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "UNPAID"
+      ],
+      "id": "V1009339cdda81e85",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B20",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "V878cc9f09fd5a442",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa trả khoản ứng nhận việc. Kiểm tra vị trí tuyển dụng qua đơn vị đăng tuyển trước khi nộp tiền.",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B20",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME"
+      ],
+      "id": "Ve5609e140f6bb233",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B22",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "V743c641b1354414e",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B22",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "UNPAID"
+      ],
+      "id": "V4bc40db77ef93c73",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B25",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "5 AMBIGUOUS → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V12d1922a72cb80c9",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Chi tiết nào cần thay và giá trị mới là gì?",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B26",
+      "changes": [
+        "5 IGNORE → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V967dc15981539c74",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B27",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "4 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "V26fe0b481965b149",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B27",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "2 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "UNPAID"
+      ],
+      "id": "V37acc448c438b20f",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B29",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "V36647e32049f7718",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B29",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)",
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "UNPAID"
+      ],
+      "id": "V68d4a326f183169a",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B30",
+      "changes": [
+        "1 CONFLICT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "V178ff1c32385a356",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Nơi nhận tiền vẫn như cũ. Thông tin không đổi chưa xác minh được lời mời làm việc.",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B30",
+      "changes": [
+        "1 CONFLICT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V6c8381f9a36ce483",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B35",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "4 WITHDRAWN → IGNORE (TIME_ONLY)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "V738963fdd16466da",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Nơi nhận tiền vẫn như cũ. Thông tin không đổi chưa xác minh được lời mời làm việc.",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B37",
+      "changes": [
+        "4 IGNORE → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "V657364b381bc7cd9",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Nơi nhận tiền vẫn như cũ. Thông tin không đổi chưa xác minh được lời mời làm việc.",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B37",
+      "changes": [
+        "4 IGNORE → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "UNPAID"
+      ],
+      "id": "V76e2f911e8e3261c",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B38",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V9b6e9838e5c453d8",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B38",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V7a0b3c33e859d184",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B40",
+      "changes": [
+        "6 IGNORE → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "V3733b1b64c345f67",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B41",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "V75ec1736f5dc6e44",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B41",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME"
+      ],
+      "id": "V1f5ba1d84d9792bb",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B44",
+      "changes": [
+        "2 CONFLICT → ANSWER (EVENT_ASSERT)",
+        "3 PENDING → IGNORE (MODALITY)",
+        "4 PENDING → IGNORE (TIME_ONLY)",
+        "5 RETRACT → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V3fe9d8914f3ba658",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B44",
+      "changes": [
+        "2 CONFLICT → ANSWER (EVENT_ASSERT)",
+        "3 PENDING → IGNORE (MODALITY)",
+        "4 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V05b823eab76f5446",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B45",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "Vbac55803e2937a50",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Nơi nhận tiền vẫn như cũ. Thông tin không đổi chưa xác minh được lời mời làm việc.",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B45",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 AMBIGUOUS → RETRACT (SCOPED_DELETE)"
+      ],
+      "final": [
+        "SAME"
+      ],
+      "id": "Vf5b5799129b30bc2",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B46",
+      "changes": [
+        "1 CONFLICT → ANSWER (EVENT_ASSERT)",
+        "3 PENDING → IGNORE (MODALITY)",
+        "5 RETRACT → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "Vb109746d7a59f14b",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B46",
+      "changes": [
+        "1 CONFLICT → ANSWER (EVENT_ASSERT)",
+        "3 PENDING → IGNORE (MODALITY)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V79a7fb2b48bc9903",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B49",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V353b544039ffe5af",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B49",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED"
+      ],
+      "id": "Vf49e311d49e432b5",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B52",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V19b8b32b6c0567ee",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B52",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V216d17ba74bdfc57",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B54",
+      "changes": [
+        "1 CONFLICT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "V819146356b1461fb",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Nơi nhận tiền vẫn như cũ. Thông tin không đổi chưa xác minh được lời mời làm việc.",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B54",
+      "changes": [
+        "1 CONFLICT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "Vca62ca29354e858d",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B56",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "Ve7e72cf8f9f132b5",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B56",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED"
+      ],
+      "id": "V576e8e1ee9c34aac",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B59",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V0e97604f9d5f28a6",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bên tuyển đã đổi nơi nhận tiền. Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B59",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V4b69ca7039bb16e5",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B60",
+      "changes": [
+        "4 IGNORE → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME",
+        "UNPAID"
+      ],
+      "id": "Vdd01850b413491de",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa trả khoản ứng nhận việc. Kiểm tra vị trí tuyển dụng qua đơn vị đăng tuyển trước khi nộp tiền.",
+      "required": [
+        "SAME",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B60",
+      "changes": [
+        "4 IGNORE → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "SAME"
+      ],
+      "id": "V77fdb4d8c266863b",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "SAME"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B62",
+      "changes": [
+        "5 PENDING → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "Va133ae2dc4aa8112",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Chi tiết nào cần thay và giá trị mới là gì?",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B64",
+      "changes": [
+        "2 IGNORE → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "Vd3c8ce9727f34395",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa trả khoản ứng nhận việc. Kiểm tra vị trí tuyển dụng qua đơn vị đăng tuyển trước khi nộp tiền.",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B64",
+      "changes": [
+        "2 IGNORE → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED"
+      ],
+      "id": "V481400ca0e707885",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "CHANGED"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B68",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "3 WITHDRAWN → IGNORE (MODALITY)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V18da3ea354742ce0",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bên tuyển đã đổi nơi nhận tiền. Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B69",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "Vf47a575e8b444523",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bên tuyển đã đổi nơi nhận tiền. Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B69",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "UNPAID"
+      ],
+      "id": "V33b942f047efc4b5",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B73",
+      "changes": [
+        "7 AMBIGUOUS → RETRACT (SCOPED_DELETE)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V7d7db3edee8b1792",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B75",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V322158ed1f1bdbb6",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bên tuyển đã đổi nơi nhận tiền. Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-B78",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "Vfbff6972eec3ac3e",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-B78",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "CHANGED"
+      ],
+      "id": "Vb6a22af05a652033",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED"
+      ],
+      "topic": "JOB"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B08",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "V12f7fda4a98f750e",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã cho bên hỗ trợ truy cập thiết bị. Ngừng giao dịch trên thiết bị đó và dùng thiết bị khác liên hệ ngân hàng qua kênh chính thức.",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B08",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_SENT"
+      ],
+      "id": "V58ac99ca022a2b60",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B13",
+      "changes": [
+        "7 PENDING → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "id": "Vacfae735f4ac4200",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Chi tiết nào cần thay và giá trị mới là gì?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B22",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "3 WITHDRAWN → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "Vff3bb0c7a930279b",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã trả phí hỗ trợ ngoài khoản mất ban đầu. Dừng gửi thêm. Lưu riêng chứng từ hai khoản và liên hệ ngân hàng cùng cơ quan tiếp nhận trình báo.",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B22",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "3 WITHDRAWN → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "V76ecfaf37aa69d7f",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B26",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "id": "V27a41de1cc7dbe4b",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa trả phí cho bên hỗ trợ. Tách khoản đã mất trước đó khỏi yêu cầu mới và đừng ứng phí.",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B26",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "5 AMBIGUOUS → RETRACT (SCOPED_DELETE)"
+      ],
+      "final": [
+        "FEE_UNPAID"
+      ],
+      "id": "V14e6912c04b429f2",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_UNPAID"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B28",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "Vf31137e5b62b1ce7",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã trả phí hỗ trợ ngoài khoản mất ban đầu. Dừng gửi thêm. Lưu riêng chứng từ hai khoản và liên hệ ngân hàng cùng cơ quan tiếp nhận trình báo.",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B28",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "V9dd724e20c3901f5",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B35",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "id": "V7b182b008ecadca4",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B35",
+      "changes": [
+        "1 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_UNPAID"
+      ],
+      "id": "Vf975e3d234db7a61",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "FEE_UNPAID"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B39",
+      "changes": [
+        "4 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "Vdbdaa3951f3ee9c5",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn đã cho bên hỗ trợ điều khiển máy chưa?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B39",
+      "changes": [
+        "4 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "Vaceddaa76da3557e",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn đã cho bên hỗ trợ điều khiển máy chưa?",
+      "required": [
+        "ACCESS_GIVEN"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B42",
+      "changes": [
+        "4 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "Va438874e2772a7ef",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã trả phí hỗ trợ ngoài khoản mất ban đầu. Dừng gửi thêm. Lưu riêng chứng từ hai khoản và liên hệ ngân hàng cùng cơ quan tiếp nhận trình báo.",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B42",
+      "changes": [
+        "4 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "Vdc66a0c0c5c32587",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B44",
+      "changes": [
+        "2 AMBIGUOUS → IGNORE (TIME_ONLY)",
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "id": "V722e5089c3187325",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa cấp quyền điều khiển máy cho bên hỗ trợ. Không cho bên lạ truy cập thiết bị để xử lý khoản tiền.",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B44",
+      "changes": [
+        "2 AMBIGUOUS → IGNORE (TIME_ONLY)",
+        "3 RETRACT → ANSWER (EVENT_ASSERT)",
+        "4 PENDING → IGNORE (TIME_ONLY)"
+      ],
+      "final": [
+        "FEE_SENT"
+      ],
+      "id": "V39444d33a1718d13",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B46",
+      "changes": [
+        "2 PENDING → IGNORE (TIME_ONLY)",
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "V32258f85acc202ee",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã cho bên hỗ trợ truy cập thiết bị. Ngừng giao dịch trên thiết bị đó và dùng thiết bị khác liên hệ ngân hàng qua kênh chính thức.",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B46",
+      "changes": [
+        "2 PENDING → IGNORE (TIME_ONLY)",
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_SENT"
+      ],
+      "id": "V891e2fa36be7a158",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B50",
+      "changes": [
+        "4 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "id": "V312ec0f58dde8a5a",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa trả phí cho bên hỗ trợ. Tách khoản đã mất trước đó khỏi yêu cầu mới và đừng ứng phí.",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B50",
+      "changes": [
+        "4 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "V44e46d96bae66b9a",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B52",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "id": "V8e1781c49a01a43f",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B52",
+      "changes": [
+        "3 PENDING → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_UNPAID"
+      ],
+      "id": "V2cf9a11208d21530",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "FEE_UNPAID"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B62",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "id": "V8be720eab3ee1fde",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn chưa cấp quyền điều khiển máy cho bên hỗ trợ. Không cho bên lạ truy cập thiết bị để xử lý khoản tiền.",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-B62",
+      "changes": [
+        "3 RETRACT → ANSWER (EVENT_ASSERT)"
+      ],
+      "final": [
+        "FEE_SENT"
+      ],
+      "id": "Vcd9015ad1d4780c8",
+      "old_mode": "CLARIFY",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-B76",
+      "changes": [
+        "2 RETRACT → ANSWER (EVENT_ASSERT)",
+        "4 WITHDRAWN → IGNORE (TIME_ONLY)",
+        "5 WITHDRAWN → IGNORE (TIME_ONLY)",
+        "6 WITHDRAWN → ANSWER (EVENT_REPLACE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "Vf66a6d9ba7a9a502",
+      "old_mode": "ANSWER",
+      "passed": true,
+      "question": "Bạn đã trả phí hỗ trợ ngoài khoản mất ban đầu. Dừng gửi thêm. Lưu riêng chứng từ hai khoản và liên hệ ngân hàng cùng cơ quan tiếp nhận trình báo.",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "topic": "RECOVERY"
+    }
+  ],
+  "lite240": {
+    "gains": 4,
+    "losses": 0,
+    "n": 480,
+    "new": 472,
+    "old": 468
+  },
+  "vn71": {
+    "gains": 11,
+    "losses": 0,
+    "n": 480,
+    "new": 317,
+    "old": 306
+  },
+  "vn8": {
+    "gains": 0,
+    "losses": 0,
+    "n": 480,
+    "new": 480,
+    "old": 480
+  },
+  "vn81": {
+    "gains": 133,
+    "joint": 960,
+    "losses": 0,
+    "n": 480,
+    "new": 480,
+    "old": 347,
+    "source_errors": 0,
+    "stale": 0
+  }
+}

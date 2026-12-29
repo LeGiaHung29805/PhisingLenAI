@@ -1,0 +1,14 @@
+{
+  "eval/agents/vn_scope8/run.py": "b85db9ad931d2e7e5497caf830925e3fb583296bd038f0b9ba6cbda71d02da5e",
+  "eval/agents/vn_scope8/protocol.md": "877e1c039f1d13849a6554ac32f198091f708abcf58e19036294e83e718bee36",
+  "eval/agents/vn_scope8/score.py": "445a13ea8fa4353caccc252ff4f6401ff7fb5d7f9ddada572dfb43f2eb8821fc",
+  "eval/agents/vn_scope8/rubric.py": "732e5c691b97cb00c01e29f604a29815b265cbce7f51c71dc48276c3b729f1ad",
+  "eval/agents/vn_scope8/verify.py": "0adf6ccc7af16b70aff3f5d545d1f28e392139f47d978906cda2112dc1f9de7c",
+  "src/phisinglenai/agents/vn_scope8/__init__.py": "e2248bdd0b58aaef6991e1d862174ca9ab7c3c4bcd7d4ef7555f65ab14dddf05",
+  "src/phisinglenai/agents/vn_scope8/evidence.py": "d6768b65530f953bba638e73f10dd39a77318f60435546e9e505f275959d9aa2",
+  "src/phisinglenai/agents/vn_scope8/gemini.py": "a3f5a71c0a6f70566baa219901c989fbd6f0f0d1709caf0bcd0975dadef220f4",
+  "src/phisinglenai/agents/vn_scope8/guides.vi.json": "537d9868540496ad55a0193da9aaba87a9921798f4dcfd23a775e08048fcb369",
+  "src/phisinglenai/agents/vn_scope8/language.py": "2605e2666813ce05c544838b6bf163e993eb8fb997c8172693a34793f6f9cfc3",
+  "src/phisinglenai/agents/vn_scope8/sources.json": "46ab2e36d0e874badadf821593ce1f389a9813851d8335877a6889a126861969",
+  "src/phisinglenai/agents/vn_scope8/vocabulary.json": "1a8a3d916faac3f7af6995506bb0ddc2300223216b6daf801a8220077b30c8c7"
+}

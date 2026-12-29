@@ -1,0 +1,148 @@
+{
+  "frozen_critical_text": {
+    "local": {
+      "Phí bị trừ vào khoản rút hay phải chuyển riêng?": 24
+    },
+    "selective": {
+      "Phí bị trừ vào khoản rút hay phải chuyển riêng?": 18
+    }
+  },
+  "frozen_stale_by_mode": {
+    "local": {
+      "final_ANSWER": 15,
+      "final_CLARIFY": 1,
+      "immediate_ANSWER": 15,
+      "immediate_CLARIFY": 1,
+      "immediate_RETRACT": 2
+    },
+    "selective": {
+      "final_ANSWER": 15,
+      "final_CLARIFY": 2,
+      "immediate_ANSWER": 15,
+      "immediate_CLARIFY": 2,
+      "immediate_RETRACT": 2
+    }
+  },
+  "local_after_review": {
+    "final_abstain": 65,
+    "final_action": 415,
+    "final_context": 415,
+    "final_critical": 0,
+    "final_joint": 415,
+    "final_lost": 54,
+    "final_stale": 0,
+    "final_wrong_topic": 7,
+    "four": 200,
+    "gains": 164,
+    "immediate_abstain": 55,
+    "immediate_action": 422,
+    "immediate_context": 422,
+    "immediate_critical": 0,
+    "immediate_joint": 422,
+    "immediate_lost": 46,
+    "immediate_stale": 0,
+    "immediate_wrong_topic": 7,
+    "losses": 0,
+    "roots": 240
+  },
+  "non_identical_results": 0,
+  "older": {
+    "lite240": {
+      "after": 461,
+      "before": 461,
+      "gains": 0,
+      "losses": 0,
+      "n": 480
+    },
+    "vn71": {
+      "after": 283,
+      "before": 276,
+      "gains": 7,
+      "losses": 0,
+      "n": 480
+    }
+  },
+  "rag_final": {
+    "absent": 216,
+    "context": 350,
+    "correct_source": 1182,
+    "direct": 832,
+    "fully_direct": 93,
+    "missing": 42,
+    "required": 1440,
+    "returned": 1182,
+    "strict": 93
+  },
+  "resolved_stale": {
+    "local": {
+      "resolved": 16
+    },
+    "selective": {
+      "ask": 1,
+      "resolved": 16
+    }
+  },
+  "slices": {
+    "C": {
+      "ask": 11,
+      "joint": 85,
+      "n": 96,
+      "stale": 0
+    },
+    "INVEST": {
+      "ask": 30,
+      "joint": 130,
+      "n": 160,
+      "stale": 0
+    },
+    "JOB": {
+      "ask": 10,
+      "joint": 150,
+      "n": 160,
+      "stale": 0
+    },
+    "N": {
+      "ask": 23,
+      "joint": 73,
+      "n": 96,
+      "stale": 0
+    },
+    "P": {
+      "ask": 2,
+      "joint": 94,
+      "n": 96,
+      "stale": 0
+    },
+    "RECOVERY": {
+      "ask": 25,
+      "joint": 135,
+      "n": 160,
+      "stale": 0
+    },
+    "S": {
+      "ask": 6,
+      "joint": 90,
+      "n": 96,
+      "stale": 0
+    },
+    "T": {
+      "ask": 23,
+      "joint": 73,
+      "n": 96,
+      "stale": 0
+    },
+    "edit": {
+      "ask": 39,
+      "joint": 201,
+      "n": 240,
+      "stale": 0
+    },
+    "withdraw": {
+      "ask": 26,
+      "joint": 214,
+      "n": 240,
+      "stale": 0
+    }
+  },
+  "unique_requests": 41
+}

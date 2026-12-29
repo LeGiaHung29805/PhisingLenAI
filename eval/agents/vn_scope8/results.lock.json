@@ -1,0 +1,22 @@
+{
+  "eval/agents/vn_scope8/calls.jsonl": "713f05086376754a0fabc2d09510196edb06260e0d8ba23538fc66ff1b53836b",
+  "eval/agents/vn_scope8/coverage.json": "f8ad8a9b1b6c77827799da584270275c28068e06648429a49489495f191f4031",
+  "eval/agents/vn_scope8/coverage_review.py": "82d942f94f85e638ee4b8ec3e46f92e6fab9e486d8bcd3bc919756ac43975930",
+  "eval/agents/vn_scope8/data.lock.json": "36b4f11ba7db3d19ab9c185411a047f386463c1215b964e6b1f3a6c5cec00195",
+  "eval/agents/vn_scope8/diagnostics.json": "0a14576216548ac2398905572733e86661df37e2d4d52c558e6e4ff5cf90a3d3",
+  "eval/agents/vn_scope8/freeze.json": "87c633f748ced9cc16153df23b6cdaa39c4ab16417f719587fcffafae3664b00",
+  "eval/agents/vn_scope8/local.json": "6bdc0551440da3528151f8a43c1f60ae7dff2ca0ac875f5b1274b0de48b5e216",
+  "eval/agents/vn_scope8/metrics.json": "9ca6d7df5ccf02675bab2eca55e4140dfc6e46c3e081872ecfbeec62cbc5fe4a",
+  "eval/agents/vn_scope8/pairs.json": "314253d0ed103e81e43eb080675749d891b47b24aac5fcc250f4610a88129452",
+  "eval/agents/vn_scope8/recheck.py": "f4a50c2d91a9f234d76818cf42b7219c7ad2f40431f3886f9b977918442dc136",
+  "eval/agents/vn_scope8/regress.py": "464858cfe195038e7963c2591a9960de1837a9bb4ca4a84ee86c303859fe1a24",
+  "eval/agents/vn_scope8/regression.json": "af1b1831317e90f95e049b3d8c194cc95be1d4a823df76da4dc048b8472b7a50",
+  "eval/agents/vn_scope8/review.md": "ed517faa94048c186e477480bb77b9547c37829a070e35226b5154be4f9645ae",
+  "eval/agents/vn_scope8/route.json": "c479dacaedb3cf75c030648d6bd0f37e4a2c5aadc9f20b7a2df80da762595282",
+  "eval/agents/vn_scope8/score_timing.py": "7f5ea63076b19246c75a8231f98c8f9c7be0cafdbec4c5fe6c76c8c66cc7dfcc",
+  "eval/agents/vn_scope8/selective.json": "a258ba957fab867070ece2d1886ba9cbd26c3ba6c853c952d3014765c34bb9f0",
+  "eval/agents/vn_scope8/vn71.json": "1b0e837ad2b3a14837f2e7f72f419b968ff7243a4fa594320d070dbefa1fab86",
+  "src/phisinglenai/agents/context_revision.py": "a207cc01fc00167f8f69a5431ffadf3edd3fe907bf8065cfd38aef58574c20da",
+  "tests/unit/test_context_revision.py": "b5b2aebed646f9b4af8553438c09d29e7d9c78bfacca3837daeddeedd68bc210",
+  "tests/unit/test_vn_scope8.py": "7deb7b85927b16d51eb8343fdc44c4439f98af09d0defc139be1ca02e750e188"
+}

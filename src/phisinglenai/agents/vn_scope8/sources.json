@@ -1,0 +1,797 @@
+{
+  "edition": "VN5-EVIDENCE-1",
+  "status": "QUARANTINE",
+  "rights": "UNREVIEWED",
+  "source_kind": "PUBLIC_HTML",
+  "extractor": "guides-lexbor-sentence-v1",
+  "sources": [
+    {
+      "id": "A01",
+      "url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-du-do-tham-gia-dau-tu-tai-chinh-san-chung-khoan-tien-ao-tren-khong-gian-mang-d22-t44828",
+      "retrieved_utc": "2026-12-27T03:24:34+00:00",
+      "status": 200,
+      "payload_sha256": "88b97aaa09ccbaa91e7df745426edc11444e8e26eaef0300b474376082522985",
+      "size": 428872,
+      "blocks": 98,
+      "title": "Cảnh báo dụ dỗ đầu tư trên mạng"
+    },
+    {
+      "id": "A02",
+      "url": "https://bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-thong-qua-cac-hoi-nhom-nhom-chat-dau-tu-chung-khoan-d2-t38878",
+      "retrieved_utc": "2026-12-27T03:24:34+00:00",
+      "status": 200,
+      "payload_sha256": "eb98994c61ca005db72ac8f79fbfad56e0739dd5202c2ec230363e149b11bf64",
+      "size": 431345,
+      "blocks": 92,
+      "title": "Nhóm chat đầu tư chứng khoán"
+    },
+    {
+      "id": "A03",
+      "url": "https://tphcm.chinhphu.vn/cong-an-tphcm-canh-bao-thu-doan-lua-dao-nguoi-xin-viec-101231125204657204.htm",
+      "retrieved_utc": "2026-12-27T03:24:34+00:00",
+      "status": 200,
+      "payload_sha256": "2fa641ed9b51754508e92993d49893983bab1816288b18b06193465d8b3fa4ef",
+      "size": 40147,
+      "blocks": 30,
+      "title": "Giả doanh nghiệp tuyển người ở TP.HCM"
+    },
+    {
+      "id": "A04",
+      "url": "https://xaydungchinhsach.chinhphu.vn/canh-bao-thu-doan-gia-mao-cac-tap-doan-doanh-nghiep-lon-tuyen-dung-nhan-su-de-lua-dao-119230623130448204.htm",
+      "retrieved_utc": "2026-12-27T03:24:34+00:00",
+      "status": 200,
+      "payload_sha256": "e2e1c6f4cefea522ad9cc57615be4673076e719aeb90a08d567c5328b2d0c104",
+      "size": 530515,
+      "blocks": 62,
+      "title": "Giả tập đoàn tuyển dụng ở Đà Nẵng"
+    },
+    {
+      "id": "A05",
+      "url": "https://bocongan.gov.vn/bai-viet/kip-thoi-ngan-chan-nguoi-dan-chuyen-hon-100-trieu-dong-cho-doi-tuong-lua-dao-1792405693",
+      "retrieved_utc": "2026-12-27T03:24:36+00:00",
+      "status": 200,
+      "payload_sha256": "a9087235323d9642bc50fd4d113da920439611759ffaff36bf5bb1ffdfafd878",
+      "size": 425422,
+      "blocks": 97,
+      "title": "Ngăn chặn nộp thêm tiền làm nhiệm vụ"
+    },
+    {
+      "id": "A06",
+      "url": "https://www.bocongan.gov.vn/bai-viet/canh-giac-voi-thu-doan-ho-tro-lay-lai-tien-bi-lua-dao-1758700973",
+      "retrieved_utc": "2026-12-27T03:24:35+00:00",
+      "status": 200,
+      "payload_sha256": "7254fc6c858db9079f596e7bf0ecf6716a0326e465df0b1947f7a3470ac3a2bc",
+      "size": 424477,
+      "blocks": 97,
+      "title": "Cảnh giác với lời mời hỗ trợ thu hồi tiền"
+    },
+    {
+      "id": "A07",
+      "url": "https://congan.khanhhoa.gov.vn/vi/canh-giac-thu-doan-lua-dao-tuyen-dung-viec-lam-dip-cuoi-nam",
+      "retrieved_utc": "2026-12-27T03:24:49+00:00",
+      "status": 200,
+      "payload_sha256": "cfdc5188a91fd8c12e8e324da69339ec7bbe31ce2d5d3d9233129c0bb8df4cb3",
+      "size": 258157,
+      "blocks": 57,
+      "title": "Cảnh giác tuyển dụng dịp cuối năm"
+    },
+    {
+      "id": "A08",
+      "url": "https://www.vietcombank.com.vn/vi-VN/KHCN/Danh-sach-nguyen-tac-GDAT/khcn---cam-nang-pc-lua-dao",
+      "retrieved_utc": "2026-12-27T03:24:36+00:00",
+      "status": 200,
+      "payload_sha256": "dd9879389864663b0b7a860acb00a399fda9f7cd4190867a0f8befd22767f406",
+      "size": 271851,
+      "blocks": 57,
+      "title": "Cẩm nang phòng chống lừa đảo của Vietcombank"
+    },
+    {
+      "id": "A09",
+      "url": "https://tphcm.chinhphu.vn/nang-cao-canh-giac-de-cac-giao-dich-ngan-hang-an-toan-tren-khong-gian-mang-101260308143123001.htm",
+      "retrieved_utc": "2026-12-27T03:24:49+00:00",
+      "status": 200,
+      "payload_sha256": "3b85c72f55fd7b3b5233a2717298290f70db3c80626408055ef170a5f541f4a9",
+      "size": 44376,
+      "blocks": 37,
+      "title": "Giao dịch ngân hàng an toàn trên mạng"
+    },
+    {
+      "id": "A10",
+      "url": "https://xaydungchinhsach.chinhphu.vn/canh-giac-voi-dich-vu-lay-lai-tien-dang-bi-treo-tren-mang-de-khong-bi-lua-dao-lan-2-119231223140919045.htm",
+      "retrieved_utc": "2026-12-27T03:24:49+00:00",
+      "status": 200,
+      "payload_sha256": "6e380c55d6d0b9b8736344d94edcd5fa11d6466b335445da076d9b6a64f773e7",
+      "size": 538492,
+      "blocks": 72,
+      "title": "Cảnh báo lần lừa thứ hai khi muốn lấy lại tiền"
+    },
+    {
+      "id": "A11",
+      "url": "https://www.mbbank.com.vn/nguyen-tac-giao-dich-an-toan/canh-bao-rui-ro/canh-bao-ma-doc-coruna-darksword-tren-thiet-bi-su-dung-ios",
+      "retrieved_utc": "2026-12-27T03:24:50+00:00",
+      "status": 200,
+      "payload_sha256": "43328aad5dd934856ab095bfd0ae14936d079974ab4eab7bbdadc5bd4c960f4b",
+      "size": 596757,
+      "blocks": 51,
+      "title": "Cảnh báo thiết bị iOS không an toàn của MB"
+    },
+    {
+      "id": "A12",
+      "url": "https://congan.vinhlong.gov.vn/canh-bao-phuong-thuc-thu-doan-cua-toi-pham/canh-giac-lua-dao-voi-thu-doan-tuyen-cong-tac-vien-online-1622.html",
+      "retrieved_utc": "2026-12-27T03:24:50+00:00",
+      "status": 200,
+      "payload_sha256": "128c70c3622bf046f2465f3760749b0a3106a7e6dbd315abf6008aff18e02b0a",
+      "size": 83883,
+      "blocks": 122,
+      "title": "Cảnh báo tuyển cộng tác viên trực tuyến"
+    },
+    {
+      "id": "A13",
+      "url": "https://congan.tayninh.gov.vn/vi/chi-tiet-tin-tuc?Id=290623",
+      "retrieved_utc": "2026-12-27T03:25:42+00:00",
+      "status": 200,
+      "payload_sha256": "a9743dbea8961fe0d0983b3a047fa90d328530e73e7e573e2b4078cd515e6c85",
+      "size": 211831,
+      "blocks": 212,
+      "title": "Xử lý rủi ro từ tài khoản bị chiếm"
+    },
+    {
+      "id": "A14",
+      "url": "https://congan.phutho.gov.vn/article/KHONG-CHIA-SE-MAN-HINH-CHO-NGUOI-LA-THU-DOAN-GIA-36304-34",
+      "retrieved_utc": "2026-12-27T03:25:42+00:00",
+      "status": 200,
+      "payload_sha256": "7754c7449ef233e5ff82dbf96cc71697dbba52fbfac8c03f6861fccafb394920",
+      "size": 41636,
+      "blocks": 21,
+      "title": "Mạo danh hỗ trợ kỹ thuật và chia sẻ màn hình"
+    },
+    {
+      "id": "A15",
+      "url": "https://congan.angiang.gov.vn/canh-giac-bay-dau-tu-online-von-nho-loi-to",
+      "retrieved_utc": "2026-12-27T03:25:42+00:00",
+      "status": 200,
+      "payload_sha256": "55a363f4aa3061003bc5141928f49fdaa11dcb2b23be57c42209f6648fbbc9f0",
+      "size": 52484,
+      "blocks": 38,
+      "title": "Bẫy đầu tư vốn nhỏ lời to"
+    },
+    {
+      "id": "A16",
+      "url": "https://congan.phutho.gov.vn/article/Canh-giac-voi-thu-doan-lua-dao-ru-re-dau-tu-qua-32419-34",
+      "retrieved_utc": "2026-12-27T03:25:42+00:00",
+      "status": 200,
+      "payload_sha256": "774dadb93daf67dc3ef929c00e3fd315951a054f1827302e9cae0d730d840c06",
+      "size": 45857,
+      "blocks": 21,
+      "title": "Cảnh giác lời mời đầu tư trên mạng"
+    }
+  ],
+  "claims": [
+    {
+      "topic": "INVEST",
+      "code": "DISPLAY",
+      "step": "compare",
+      "level": "CONTEXT",
+      "action_sha256": "78d8a0b9cf1a741b3f347eb3a8848b2805622fb9d165fcfc2652b606ebb3f0b0",
+      "locators": [
+        {
+          "source": "A02",
+          "block": 4,
+          "begin": 11,
+          "end": 13,
+          "block_sha256": "eba6a6889823df890c6390d02a1f7eab7231845a1ef84502088912aedfa29c66",
+          "span_sha256": "29d62aae22e2e5fb0b99a28233ad5fa6668d6bdc8df17e896af31712a2bbe6ff"
+        },
+        {
+          "source": "A01",
+          "block": 12,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "dd192c4b90775708afc719cc63d3ba1e6d484f5c5ef93f059ef9ccddf73ca480",
+          "span_sha256": "77b56a531a163c407287a61c9a123fdf83b23e52106d7953cf556342e6a46605"
+        }
+      ],
+      "note": "Số hiển thị có thể là giao dịch ảo. Chưa tìm thấy hướng dẫn cụ thể về cách đối chiếu trong hai đoạn này."
+    },
+    {
+      "topic": "INVEST",
+      "code": "CREDITED",
+      "step": "limit",
+      "level": "CONTEXT",
+      "action_sha256": "45649dfabd3ca5059abc99c07826cd505ae43f940650fee022cbea9a1635ba72",
+      "locators": [
+        {
+          "source": "A01",
+          "block": 12,
+          "begin": 0,
+          "end": 2,
+          "block_sha256": "dd192c4b90775708afc719cc63d3ba1e6d484f5c5ef93f059ef9ccddf73ca480",
+          "span_sha256": "8cacc771ffc69171cb73fbe9a5e6c7f604b5f6d30cb7412931519b147b6fcc0a"
+        },
+        {
+          "source": "A15",
+          "block": 24,
+          "begin": 2,
+          "end": 4,
+          "block_sha256": "7b3eb7c0f113af50bcc087038a04a656edcd754e84499259c62cce945bf33055",
+          "span_sha256": "08efd7dddd7942443a75e4b33ba0bb9b43e463337dc3fc624af2539fb5cf511b"
+        },
+        {
+          "source": "A16",
+          "block": 6,
+          "begin": 5,
+          "end": 7,
+          "block_sha256": "afa3030884e4c176851689e95848b2a7338631fe7838ad4096d0ef7be6c70c68",
+          "span_sha256": "928971b344b0d17e48967eefa560ac1a46d4936c1f42a8a7ea10e767a8f049a9"
+        }
+      ],
+      "note": "Cho rút sớm để tạo lòng tin là tình huống được mô tả. Giới hạn suy luận do nhóm thiết kế rút ra."
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_EXTRA",
+      "step": "stop",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "6f0c8cc4ee38a378fd1bbb61452b389cba144ad6b162fbe3b871cddd560f0b9a",
+      "locators": [
+        {
+          "source": "A15",
+          "block": 24,
+          "begin": 9,
+          "end": 10,
+          "block_sha256": "7b3eb7c0f113af50bcc087038a04a656edcd754e84499259c62cce945bf33055",
+          "span_sha256": "8279dabecb5d6be0f4fe31e5cab66aa03b8948ff755b43262aed05d13a479dab"
+        },
+        {
+          "source": "A16",
+          "block": 6,
+          "begin": 25,
+          "end": 26,
+          "block_sha256": "afa3030884e4c176851689e95848b2a7338631fe7838ad4096d0ef7be6c70c68",
+          "span_sha256": "eb603c7549d0270fe640cf36215be75d2e825e7c8caea099a6208f8e4c1929b9"
+        }
+      ],
+      "note": "Dừng giao dịch trước yêu cầu nộp thêm để rút vốn."
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_EXTRA",
+      "step": "notice",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "6f0c8cc4ee38a378fd1bbb61452b389cba144ad6b162fbe3b871cddd560f0b9a",
+      "locators": [
+        {
+          "source": "A16",
+          "block": 6,
+          "begin": 26,
+          "end": 27,
+          "block_sha256": "afa3030884e4c176851689e95848b2a7338631fe7838ad4096d0ef7be6c70c68",
+          "span_sha256": "c7eead46ba03d379636bb83b01bde24a8c2d9f56242e4492d938c3af889196bc"
+        },
+        {
+          "source": "A15",
+          "block": 24,
+          "begin": 10,
+          "end": 11,
+          "block_sha256": "7b3eb7c0f113af50bcc087038a04a656edcd754e84499259c62cce945bf33055",
+          "span_sha256": "53761bb7356e6842b8b8d1416868d21189ce94c1243e32c495cb5cf31330c2c1"
+        }
+      ],
+      "note": "Giữ tin nhắn và chứng từ liên quan khi có dấu hiệu lừa đảo."
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_DEDUCT",
+      "step": "terms",
+      "level": "GAP",
+      "action_sha256": "c846b497b76f9e98bde997d33714ba1b18fbf179a295a02ca252fc7209f432ab",
+      "locators": [],
+      "note": "Thiếu biểu phí áp dụng của đúng đơn vị, sản phẩm và thời điểm."
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_DEDUCT",
+      "step": "limit",
+      "level": "CONTEXT",
+      "action_sha256": "c846b497b76f9e98bde997d33714ba1b18fbf179a295a02ca252fc7209f432ab",
+      "locators": [
+        {
+          "source": "A02",
+          "block": 4,
+          "begin": 13,
+          "end": 15,
+          "block_sha256": "eba6a6889823df890c6390d02a1f7eab7231845a1ef84502088912aedfa29c66",
+          "span_sha256": "07afc2c98019ff1383cbe4dc42e1328410256f393bfd7c87a943be93786258f3"
+        }
+      ],
+      "note": "Đoạn nói về đòi nộp thêm. Không dùng để xác nhận khấu trừ hay mức phí."
+    },
+    {
+      "topic": "JOB",
+      "code": "UNPAID",
+      "step": "verify",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "7d23d26279ee7f812e3c321da75c6f4f853522fca02fe9092cdbbc8d288897e9",
+      "locators": [
+        {
+          "source": "A03",
+          "block": 19,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "180d31ed94438142ca95952f25144cb5ddf8e86f91a04e1664e2f26f0573c371",
+          "span_sha256": "180d31ed94438142ca95952f25144cb5ddf8e86f91a04e1664e2f26f0573c371"
+        },
+        {
+          "source": "A04",
+          "block": 13,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "5eab2c32b700d97388811583b10f16accec373370646578994fbf501127b9c64",
+          "span_sha256": "5eab2c32b700d97388811583b10f16accec373370646578994fbf501127b9c64"
+        },
+        {
+          "source": "A12",
+          "block": 48,
+          "begin": 0,
+          "end": 2,
+          "block_sha256": "f9b10f2a5552c92e46761a5905aaf87c1647af1e0778d5a2776b476881c231a2",
+          "span_sha256": "697d7f371ab8058b5c9b80c0d4e4805194fe0273a854c317e18b19f180654ecb"
+        }
+      ],
+      "note": "Xác minh thông tin tuyển dụng trực tiếp với đơn vị qua kênh chính thức."
+    },
+    {
+      "topic": "JOB",
+      "code": "UNPAID",
+      "step": "before",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "7d23d26279ee7f812e3c321da75c6f4f853522fca02fe9092cdbbc8d288897e9",
+      "locators": [
+        {
+          "source": "A07",
+          "block": 45,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "d9e1d964b443226259154775edeeeb9d21284a09cd87726ecdb89e27278a9945",
+          "span_sha256": "d9e1d964b443226259154775edeeeb9d21284a09cd87726ecdb89e27278a9945"
+        },
+        {
+          "source": "A05",
+          "block": 11,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "e819c167674ba69dd815a7165141c06346288b055cf1b2cb9071839bd8d931d6",
+          "span_sha256": "ee76972b239ff61c73506fa958667952b0ba14bcbddf58465150d1f35ef52e03"
+        }
+      ],
+      "note": "Ngừng chuyển khoản cọc cho bên tuyển chưa xác minh. Việc xác minh không đồng nghĩa được nộp phí."
+    },
+    {
+      "topic": "JOB",
+      "code": "PART_PAID",
+      "step": "stop",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "cf141e6da45aa7d546947bf4e34bacd6315d7008fe9cf46544ee02acea55c7be",
+      "locators": [
+        {
+          "source": "A05",
+          "block": 11,
+          "begin": 0,
+          "end": 3,
+          "block_sha256": "e819c167674ba69dd815a7165141c06346288b055cf1b2cb9071839bd8d931d6",
+          "span_sha256": "e819c167674ba69dd815a7165141c06346288b055cf1b2cb9071839bd8d931d6"
+        },
+        {
+          "source": "A12",
+          "block": 51,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "a130de8deb7d613d318a35b1d1d2458a559d70f028efff92e8b744daf6f36d34",
+          "span_sha256": "a130de8deb7d613d318a35b1d1d2458a559d70f028efff92e8b744daf6f36d34"
+        }
+      ],
+      "note": "Dừng khoản tiếp trong trường hợp công việc đáng ngờ."
+    },
+    {
+      "topic": "JOB",
+      "code": "PART_PAID",
+      "step": "receipt",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "cf141e6da45aa7d546947bf4e34bacd6315d7008fe9cf46544ee02acea55c7be",
+      "locators": [
+        {
+          "source": "A13",
+          "block": 126,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "cb0b761179fad15d1a96ac4183ccf51d032999644a8e56cd7ea4a8d29b9ebe66",
+          "span_sha256": "264ac76f5da5dcc93d1feaddb03cf69853c899b3ac744a1f84cf52327099a36d"
+        },
+        {
+          "source": "A12",
+          "block": 51,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "a130de8deb7d613d318a35b1d1d2458a559d70f028efff92e8b744daf6f36d34",
+          "span_sha256": "a130de8deb7d613d318a35b1d1d2458a559d70f028efff92e8b744daf6f36d34"
+        }
+      ],
+      "note": "Giữ chứng từ sau giao dịch nghi bị lừa."
+    },
+    {
+      "topic": "JOB",
+      "code": "PART_PAID",
+      "step": "provider",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "cf141e6da45aa7d546947bf4e34bacd6315d7008fe9cf46544ee02acea55c7be",
+      "locators": [
+        {
+          "source": "A05",
+          "block": 11,
+          "begin": 2,
+          "end": 3,
+          "block_sha256": "e819c167674ba69dd815a7165141c06346288b055cf1b2cb9071839bd8d931d6",
+          "span_sha256": "58627526d58e47702c5de2498876c183029b6c356ae2ce08d74566f7e9b65ddf"
+        },
+        {
+          "source": "A13",
+          "block": 111,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "bf39223abe13b4bb8600da71377df57c19b82f3de9b775a959fa86c28b05dd2c",
+          "span_sha256": "bf39223abe13b4bb8600da71377df57c19b82f3de9b775a959fa86c28b05dd2c"
+        }
+      ],
+      "note": "Liên hệ ngân hàng hoặc nhà cung cấp thanh toán có liên quan. Không đảm bảo hoàn tiền."
+    },
+    {
+      "topic": "JOB",
+      "code": "CHANGED",
+      "step": "verify",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "2b81b5b2228f3ba6681953474bdd135e0640895dd5f1626a02729fca22c43fd5",
+      "locators": [
+        {
+          "source": "A04",
+          "block": 13,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "5eab2c32b700d97388811583b10f16accec373370646578994fbf501127b9c64",
+          "span_sha256": "5eab2c32b700d97388811583b10f16accec373370646578994fbf501127b9c64"
+        },
+        {
+          "source": "A03",
+          "block": 19,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "180d31ed94438142ca95952f25144cb5ddf8e86f91a04e1664e2f26f0573c371",
+          "span_sha256": "180d31ed94438142ca95952f25144cb5ddf8e86f91a04e1664e2f26f0573c371"
+        },
+        {
+          "source": "A09",
+          "block": 20,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "723df95661668814cc329d927f2adc95a51ebb635963a1682709bd215a84024e",
+          "span_sha256": "39e257bb1e6ee63312a3a20962ed1385ca408ed7ee82c34eda520ea4d7387f3e"
+        }
+      ],
+      "note": "Xác minh lại với doanh nghiệp qua kênh độc lập."
+    },
+    {
+      "topic": "JOB",
+      "code": "CHANGED",
+      "step": "stop",
+      "level": "CONTEXT",
+      "action_sha256": "2b81b5b2228f3ba6681953474bdd135e0640895dd5f1626a02729fca22c43fd5",
+      "locators": [
+        {
+          "source": "A07",
+          "block": 45,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "d9e1d964b443226259154775edeeeb9d21284a09cd87726ecdb89e27278a9945",
+          "span_sha256": "d9e1d964b443226259154775edeeeb9d21284a09cd87726ecdb89e27278a9945"
+        },
+        {
+          "source": "A05",
+          "block": 11,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "e819c167674ba69dd815a7165141c06346288b055cf1b2cb9071839bd8d931d6",
+          "span_sha256": "ee76972b239ff61c73506fa958667952b0ba14bcbddf58465150d1f35ef52e03"
+        }
+      ],
+      "note": "Nguồn đề cập bên chưa xác minh. Chưa nêu đích danh việc đổi tài khoản qua tin nhắn."
+    },
+    {
+      "topic": "JOB",
+      "code": "SAME",
+      "step": "limit",
+      "level": "CONTEXT",
+      "action_sha256": "d5510ac50defdd6123426dfcbdc603f3d9f0e33ef830bce8dd46260d4bdfcaac",
+      "locators": [
+        {
+          "source": "A03",
+          "block": 19,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "180d31ed94438142ca95952f25144cb5ddf8e86f91a04e1664e2f26f0573c371",
+          "span_sha256": "180d31ed94438142ca95952f25144cb5ddf8e86f91a04e1664e2f26f0573c371"
+        },
+        {
+          "source": "A12",
+          "block": 48,
+          "begin": 0,
+          "end": 2,
+          "block_sha256": "f9b10f2a5552c92e46761a5905aaf87c1647af1e0778d5a2776b476881c231a2",
+          "span_sha256": "697d7f371ab8058b5c9b80c0d4e4805194fe0273a854c317e18b19f180654ecb"
+        }
+      ],
+      "note": "Đối chiếu đơn vị tuyển là cần thiết. Không nguồn nào ở đây chứng nhận tài khoản cũ."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_UNPAID",
+      "step": "separate",
+      "level": "CONTEXT",
+      "action_sha256": "58deb330bb1d1181573387b2ca45d9a5f98f8fb3832f7e7a59bb7005929d9b11",
+      "locators": [
+        {
+          "source": "A06",
+          "block": 10,
+          "begin": 0,
+          "end": 3,
+          "block_sha256": "3af7f7b36da22381483f46928cd46a6f2a88e3cde00caa1740d661b0325e0e87",
+          "span_sha256": "3af7f7b36da22381483f46928cd46a6f2a88e3cde00caa1740d661b0325e0e87"
+        },
+        {
+          "source": "A10",
+          "block": 21,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "2fec15453f158abfd3fbfeafeef78a757976da27aebb4becb4c1c951feff214e",
+          "span_sha256": "267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c"
+        }
+      ],
+      "note": "Nguồn tách lần bị lừa và lời đề nghị tiếp theo, chưa yêu cầu tách dữ kiện trong sản phẩm."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_UNPAID",
+      "step": "stop",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "58deb330bb1d1181573387b2ca45d9a5f98f8fb3832f7e7a59bb7005929d9b11",
+      "locators": [
+        {
+          "source": "A06",
+          "block": 10,
+          "begin": 2,
+          "end": 3,
+          "block_sha256": "3af7f7b36da22381483f46928cd46a6f2a88e3cde00caa1740d661b0325e0e87",
+          "span_sha256": "b61015645292ffd6b714c4d4333be71e87f6613d67a0d3dca3c3328bec6c6fb2"
+        },
+        {
+          "source": "A10",
+          "block": 20,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "d314be126d40fd6daad2c4a734e25bff1225ce34840bd5ccfa40ee69ba6ad3e6",
+          "span_sha256": "6bc54f13bea593dc5e1c8e6b16249e669d1ce99cbeac65f2a10f36e1d86f1fd4"
+        }
+      ],
+      "note": "Không ứng phí cho dịch vụ lấy lại tiền được quảng cáo trên mạng."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_SENT",
+      "step": "stop",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+      "locators": [
+        {
+          "source": "A13",
+          "block": 126,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "cb0b761179fad15d1a96ac4183ccf51d032999644a8e56cd7ea4a8d29b9ebe66",
+          "span_sha256": "fe01a6b2befc42247bd64ad052bd8cc0d5e378a7165644e58e6f8b130e2a34bd"
+        },
+        {
+          "source": "A06",
+          "block": 10,
+          "begin": 2,
+          "end": 3,
+          "block_sha256": "3af7f7b36da22381483f46928cd46a6f2a88e3cde00caa1740d661b0325e0e87",
+          "span_sha256": "b61015645292ffd6b714c4d4333be71e87f6613d67a0d3dca3c3328bec6c6fb2"
+        }
+      ],
+      "note": "Dừng chuyển thêm theo lời hứa thu phí để hoàn lại tiền."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_SENT",
+      "step": "records",
+      "level": "CONTEXT",
+      "action_sha256": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+      "locators": [
+        {
+          "source": "A13",
+          "block": 126,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "cb0b761179fad15d1a96ac4183ccf51d032999644a8e56cd7ea4a8d29b9ebe66",
+          "span_sha256": "264ac76f5da5dcc93d1feaddb03cf69853c899b3ac744a1f84cf52327099a36d"
+        },
+        {
+          "source": "A16",
+          "block": 6,
+          "begin": 26,
+          "end": 27,
+          "block_sha256": "afa3030884e4c176851689e95848b2a7338631fe7838ad4096d0ef7be6c70c68",
+          "span_sha256": "c7eead46ba03d379636bb83b01bde24a8c2d9f56242e4492d938c3af889196bc"
+        }
+      ],
+      "note": "Nguồn khuyên lưu chứng từ. Chưa quy định tách chứng từ của hai lần mất tiền."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_SENT",
+      "step": "bank",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+      "locators": [
+        {
+          "source": "A13",
+          "block": 126,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "cb0b761179fad15d1a96ac4183ccf51d032999644a8e56cd7ea4a8d29b9ebe66",
+          "span_sha256": "264ac76f5da5dcc93d1feaddb03cf69853c899b3ac744a1f84cf52327099a36d"
+        },
+        {
+          "source": "A01",
+          "block": 13,
+          "begin": 7,
+          "end": 8,
+          "block_sha256": "f5779aebd096b097a31b829999a633a14a4f39e3839a6f3e0a3941aed2065df6",
+          "span_sha256": "8b21bb24724abcf637e72ee7756aa13100dd97cd9fdf3eca3f1681ffd75d0525"
+        }
+      ],
+      "note": "Liên hệ ngân hàng ngay khi đã chuyển tiền có dấu hiệu lừa đảo."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_SENT",
+      "step": "report",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+      "locators": [
+        {
+          "source": "A06",
+          "block": 11,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "786d7e4cdf292cd22bdc31b1098532b09746c1477f170e19864752fda27a2666",
+          "span_sha256": "786d7e4cdf292cd22bdc31b1098532b09746c1477f170e19864752fda27a2666"
+        },
+        {
+          "source": "A10",
+          "block": 21,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "2fec15453f158abfd3fbfeafeef78a757976da27aebb4becb4c1c951feff214e",
+          "span_sha256": "267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c"
+        },
+        {
+          "source": "A13",
+          "block": 126,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "cb0b761179fad15d1a96ac4183ccf51d032999644a8e56cd7ea4a8d29b9ebe66",
+          "span_sha256": "264ac76f5da5dcc93d1feaddb03cf69853c899b3ac744a1f84cf52327099a36d"
+        }
+      ],
+      "note": "Trình báo cơ quan Công an khi phát hiện bị lừa đảo."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "ACCESS_DENIED",
+      "step": "refuse",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "4b3a872982d1bcbbbc651b80092db7c486b6b92eaa8b4170eb9211b1d101da76",
+      "locators": [
+        {
+          "source": "A14",
+          "block": 6,
+          "begin": 11,
+          "end": 12,
+          "block_sha256": "95c38618486fe40d6c2eb466c9ff51996da0c57b0b1f3dd6d6d734c3e5aeff60",
+          "span_sha256": "453a0ad3c19c9b8deff41c46b1f640f3d8d047cc05ed348f2efb606891edac4d"
+        },
+        {
+          "source": "A08",
+          "block": 31,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "d3d63b39cbd005d180d652ac2b9283bd65054115b117fe7cdc3d81313e4371b7",
+          "span_sha256": "cd2ec4048ec040634098793a163b93ebbaac8f4f95c0b408742455632840591a"
+        }
+      ],
+      "note": "Không cấp quyền điều khiển cho người lạ. Đoạn Vietcombank giới hạn ở quyền đọc và kiểm soát tin nhắn, ứng dụng ngân hàng."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "ACCESS_GIVEN",
+      "step": "stop",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "e3f8554ca4dde1cb076f0184ce8822ca0c1edd30332295f7851de8d395bd4cb4",
+      "locators": [
+        {
+          "source": "A13",
+          "block": 125,
+          "begin": 2,
+          "end": 3,
+          "block_sha256": "904bbc933756abdb0c29baec669763c065c9ca7a4d7074efcb3348d49c4d114a",
+          "span_sha256": "feddc149f72453d3d3f26fea8e183f5e2d30879c468f5030e64923572b7954f9"
+        },
+        {
+          "source": "A13",
+          "block": 94,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "5ed0389016881bb999dfa6da763f9bd6f116a317b8c14dcc54786027cd917c91",
+          "span_sha256": "5ed0389016881bb999dfa6da763f9bd6f116a317b8c14dcc54786027cd917c91"
+        }
+      ],
+      "note": "Dừng giao dịch trên thiết bị khi đã cấp quyền điều khiển hoặc cài ứng dụng lạ."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "ACCESS_GIVEN",
+      "step": "other_device",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "e3f8554ca4dde1cb076f0184ce8822ca0c1edd30332295f7851de8d395bd4cb4",
+      "locators": [
+        {
+          "source": "A14",
+          "block": 6,
+          "begin": 16,
+          "end": 17,
+          "block_sha256": "95c38618486fe40d6c2eb466c9ff51996da0c57b0b1f3dd6d6d734c3e5aeff60",
+          "span_sha256": "3468b35662078c357f5b462fcf45bd962cf8466d18b02030d7ea7afc440c8973"
+        }
+      ],
+      "note": "Dùng thiết bị khác để liên hệ ngân hàng. Không dùng khuyến cáo chỉ dành cho một phiên bản iOS để suy rộng."
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "ACCESS_GIVEN",
+      "step": "channel",
+      "level": "DIRECT_DRAFT",
+      "action_sha256": "e3f8554ca4dde1cb076f0184ce8822ca0c1edd30332295f7851de8d395bd4cb4",
+      "locators": [
+        {
+          "source": "A14",
+          "block": 6,
+          "begin": 13,
+          "end": 14,
+          "block_sha256": "95c38618486fe40d6c2eb466c9ff51996da0c57b0b1f3dd6d6d734c3e5aeff60",
+          "span_sha256": "dd962b4847b48e0269d123202ff50e3f60e108c51568a23b49bec66d6464e824"
+        }
+      ],
+      "note": "Liên hệ đơn vị liên quan qua kênh chính thức."
+    }
+  ],
+  "context_only_exclusions": [
+    {
+      "source": "A11",
+      "block": 22,
+      "begin": 0,
+      "end": 1,
+      "block_sha256": "28bfc7c011de02bbe87f219e820f11264daf2072f84443ec29d821849f68ece7",
+      "span_sha256": "6ff11a12a8d10fd077ff6cca0fd74f15fdeeefce76dc2d87ff2d299ae45b1751",
+      "note": "Quy trình riêng cho ứng dụng MB khi gặp cảnh báo iOS. Không áp dụng chung cho truy cập từ xa."
+    }
+  ]
+}

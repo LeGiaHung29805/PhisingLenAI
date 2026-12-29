@@ -1,0 +1,11 @@
+{
+ "distinct": 1593,
+ "duplicates": 0,
+ "normalized_prior": 24895,
+ "opener_trigram_jaccard": {
+  "max": 0.3103448275862069,
+  "median": 0.08108108108108109,
+  "p95": 0.16666666666666666
+ },
+ "title_overlap": 0
+}
