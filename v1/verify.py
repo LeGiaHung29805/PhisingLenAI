@@ -14,11 +14,11 @@ from assemble import DEST, ROOT, assemble
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=["api", "browser", "xai", "focus", "clock"])
+    parser.add_argument("stage", choices=["api", "browser", "xai", "focus", "clock", "burst"])
     parser.add_argument("--pg-bin", type=Path, required=True)
     parser.add_argument("--replay", type=Path)
     args = parser.parse_args()
-    if args.stage in {"xai", "api", "focus"} and not args.replay:
+    if args.stage in {"xai", "api", "focus", "burst"} and not args.replay:
         parser.error("--replay is required for the real research models")
     if args.replay and not (args.replay / "reference.json").is_file():
         parser.error("expected local replay root, no model download")
@@ -59,11 +59,14 @@ def main():
     print("Evidence", run, flush=True)
     for key in ("M4_EVIDENCE_DIR", "M11_EVIDENCE_DIR", "M12_EVIDENCE_DIR"):
         env[key] = str(run)
-    if args.stage in {"xai", "api", "focus"}:
+    if args.stage in {"xai", "api", "focus", "burst"}:
         env["M5_REPLAY_ROOT"] = str(args.replay.resolve())
     if args.stage == "api":
         env.update(M12_BURST="1", M12_REVOKE_DRILL="1")
+    if args.stage == "burst":
+        env["M12_BURST"] = "1"
     targets = {
+        "burst": ["tests/integration/test_replay_burst.py"],
         "api": ["tests"],
         "browser": ["frontend/tests/test_assessment_browser.py", "frontend/tests/test_admin_browser.py"],
         "xai": ["frontend/tests/test_assessment_browser.py"],

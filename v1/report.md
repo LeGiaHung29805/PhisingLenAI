@@ -4,6 +4,8 @@
 
 **Bản chạy cục bộ đã qua kiểm thử tích hợp.** Chưa merge, chưa triển khai công khai. Không đổi trọng số hay điều kiện mở tập kiểm thử ML. Trạng thái này cho phép dùng bản ghép để rà luồng V1. Chưa có quyết định phát hành.
 
+Báo cáo này lưu kết quả trước khi bật hạ tầng cục bộ lâu dài. Đọc [báo cáo P0 mới](p0-report.md) để biết thay đổi, giới hạn còn lại và kết quả chạy lại.
+
 ## Kết quả có thể kiểm lại
 
 | Hạng mục | Kết quả |

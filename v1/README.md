@@ -4,6 +4,8 @@
 
 Nhánh `feature/integration-v1` tạo từ `develop@3427da227d87`. Đích dự kiến là `develop`. Bản ghép tồn tại dưới `artifacts/runs/app`, được Git bỏ qua. Các thành phần giữ nguyên lịch sử. Không có thao tác merge, push hay phát hành.
 
+**Bản đang kiểm tra** · [Mở dịch vụ HTTPS, đăng nhập và chạy lại](runtime/README.md) · [Báo cáo P0 hiện tại](p0-report.md) · [Kết quả 16 và 18](p0-evidence.json) · [Bằng chứng hạ tầng](runtime-evidence.json)
+
 ## Mã cần có trong Git cục bộ
 
 | Phần | Nhánh nguồn | Bản ghim |
@@ -15,7 +17,7 @@ Nhánh `feature/integration-v1` tạo từ `develop@3427da227d87`. Đích dự k
 | Tối ưu độ trễ | `fix/backend-assessment-latency` | `28f5741` |
 | Agent đóng băng | `feature/agent-vn-scope8` | `1e0294e` |
 
-M10–M12 có trong lịch sử T032–T033. Script kiểm tra quan hệ commit, áp phần thay đổi `src` và `tests` theo từng mốc, dừng khi trùng đường dẫn hoặc bản ghép có tệp quản lý bị sửa. Script chỉ chỉnh tệp đã có ở giao diện xác minh, fixture, bài trình duyệt và ranh giới đồng hồ trong bài AgentOps. Các tệp bổ sung nằm trong [overlay](overlay). Script không tải commit hoặc model. Khi chuyển sang máy khác cần chuyển cả các đối tượng Git được ghim và dữ liệu replay riêng.
+M10–M12 có trong lịch sử T032–T033. Script kiểm tra quan hệ commit, áp phần thay đổi `src` và `tests` theo từng mốc, dừng khi trùng đường dẫn hoặc bản ghép có tệp quản lý bị sửa. Trình lắp kiểm điểm chèn ở giao diện xác minh, dữ liệu và bài kiểm thử, đường tư vấn RAG độc lập và hai hàm tính B1, TreeSHAP tùy chọn. Các tệp bổ sung nằm trong [overlay](overlay). Script không tải commit hoặc model. Khi chuyển sang máy khác cần chuyển cả các đối tượng Git được ghim và dữ liệu replay riêng.
 
 ## Chạy lại trên Windows
 

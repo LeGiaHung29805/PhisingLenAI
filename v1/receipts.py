@@ -64,6 +64,7 @@ if __name__ == "__main__":
     parser.add_argument("pg18", type=Path)
     parser.add_argument("browser", type=Path)
     parser.add_argument("xai", type=Path)
+    parser.add_argument("--out", type=Path, default=Path(__file__).with_name("evidence.json"))
     args = parser.parse_args()
     verify(read(args.pg18, "suite.json") == {"stage": "api", "passed": True})
     verify(read(args.xai, "suite.json") == {"stage": "xai", "passed": True})
@@ -79,6 +80,6 @@ if __name__ == "__main__":
         "admin": browser(args.browser / "admin"),
         "xai": browser(args.xai),
     }
-    Path(__file__).with_name("evidence.json").write_text(
+    args.out.write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf8", newline="\n"
     )

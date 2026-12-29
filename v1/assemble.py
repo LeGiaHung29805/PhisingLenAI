@@ -67,6 +67,23 @@ def assemble():
             raise ValueError(f"Unknown anchor in {name}")
         files[name] = source.replace(anchor, value + "\n" + anchor).encode()
 
+    insert(
+        "src/phisinglenai/agents/advice.py",
+        '    if not known or any(f.answer == "UNKNOWN" for f in facts.values()):',
+        (ROOT / "v1/context_advice.txt").read_text(encoding="utf8").rstrip(),
+    )
+
+    insert(
+        "src/phisinglenai/inference/b1.py",
+        "        # Index just the required fields.",
+        "        from .replay_native import forest\n        value = forest(self, numeric)\n        if value is not None:\n            return value",
+    )
+    insert(
+        "src/phisinglenai/evidence/explain.py",
+        "    at = model.roots",
+        "    from phisinglenai.inference.replay_native import contributions as accelerated\n    value = accelerated(model, x, reference, _WEIGHTS, deadline)\n    if value is not None:\n        return value",
+    )
+
     page = "frontend/src/features/verification/VerificationPage.tsx"
     insert(page, "import { Feedback } from './Feedback'", "import { ContextPanel } from './ContextPanel'")
     insert(
@@ -94,7 +111,10 @@ def assemble():
     overlay = ROOT / "v1/overlay"
     for name in (
         "frontend/src/features/verification/ContextPanel.tsx",
+        "src/phisinglenai/inference/replay_native.py",
+        "tests/unit/test_v1_input.py",
         "src/phisinglenai/agents/context_bridge.py",
+        "src/phisinglenai/agents/local_input.py",
         "tests/integration/test_v1_connected.py",
         "tests/integration/test_v1_model.py",
     ):
