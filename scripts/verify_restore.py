@@ -17,7 +17,7 @@ CHECKS = {
     "budget": """SELECT assessment_id,owner_hash,status,sent_count,model_version,prompt_version
                  FROM app.llm_reservation ORDER BY 1""",
     "consent": """SELECT principal_id,revision,allow_explain,contribute_context,remember_presentation,
-                  explain_generation,concise,invite_verify FROM app.preference ORDER BY 1""",
+                  explain_generation,concise,invite_verify,contribution_since FROM app.preference ORDER BY 1""",
     "principals": "SELECT id,state,revision,privileges_changed_at FROM app.principal ORDER BY 1",
     "roles": "SELECT principal_id,role FROM app.role_grant ORDER BY 1,2",
     "tickets": """SELECT id,actor_id,actor_revision,actor_role,env,purpose,root_trace_id,subject_id,
@@ -28,6 +28,15 @@ CHECKS = {
                   expires_at,generation,lease_until,proposal_id FROM app.idempotency ORDER BY 1,2,3""",
     "sources": """SELECT id,content_hash,expires_at,state,revision FROM app.source ORDER BY 1""",
     "items": """SELECT release_id,id,source_hash,expires_at,revoked_at FROM app.knowledge_item ORDER BY 1,2""",
+    "cards": """SELECT id,signature,scope,positive_codes,guide_release,guide_id,state,support_count,
+                    reviewer_id,author_id,expires_at FROM app.context_card ORDER BY 1""",
+    "collection": """SELECT id,source_id,state,revision,source_revision,content_hash,enabled,
+                     schedule,next_run_at,last_run_at,reason_code,failures,duplicates
+                     FROM app.collection_job ORDER BY 1""",
+    "attempts": """SELECT job_id,started_at,finished_at,outcome,content_hash FROM app.collection_attempt
+                   ORDER BY 1,2,3,4,5""",
+    "guide_numbers": "SELECT number,release_id,item FROM app.guide_number ORDER BY 1",
+    "collected": "SELECT content_hash FROM app.collection_digest ORDER BY 1",
     "kb": "SELECT id,state,content_hash,question_version,valid_until FROM app.knowledge_release ORDER BY 1",
     "epoch": "SELECT epoch FROM app.knowledge_control ORDER BY 1",
     "deployment": "SELECT scope,bundle_id,release_id FROM app.deployment ORDER BY scope",
@@ -36,6 +45,7 @@ CHECKS = {
 BLOCKERS = {
     "unprocessed_deletions": """SELECT EXISTS(SELECT FROM app.deletion_target)
                             OR EXISTS(SELECT FROM app.deletion_job WHERE state<>'COMPLETE' OR pending_count<>0)""",
+    "active_leases": "SELECT EXISTS(SELECT FROM app.collection_job WHERE lease_id IS NOT NULL)",
     "pending_objects": "SELECT EXISTS(SELECT FROM app.object_purge)",
     "resurrected": "SELECT EXISTS(SELECT FROM app.assessment a JOIN app.history_tombstone t ON t.assessment_id=a.id)",
     "pending_commands": "SELECT EXISTS(SELECT FROM app.idempotency WHERE status='PENDING')",
@@ -60,7 +70,7 @@ def compare(reference, restored):
                     "SELECT current_database(),inet_server_addr(),inet_server_port()"
                 ).fetchone()
             )
-            if conn.execute("SELECT version_num FROM public.alembic_version").fetchall() != [("0011",)]:
+            if conn.execute("SELECT version_num FROM public.alembic_version").fetchall() != [("0012",)]:
                 raise ValueError("Unexpected revision")
         if identities[0] == identities[1]:
             raise ValueError("Use a distinct restore")

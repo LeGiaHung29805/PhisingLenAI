@@ -1,5 +1,7 @@
 # Kế hoạch kết nối PhisingLenAI
 
+[Bổ sung sau M12](../reports/cards-collection.md) · T032 và T033 có bằng chứng cục bộ trên nhánh riêng, chưa tích hợp vào develop.
+
 **Mốc kiểm kê** · 27/12/2026 · [develop@57a3b49](https://github.com/LeGiaHung29805/PhisingLenAI/tree/57a3b49f7cfe69efd9f0294c7f2dc3ba2dd469a7) · **Trạng thái** · Đề xuất triển khai, chưa cấp phép chạy mô hình hay tư vấn thật.
 
 **Mốc đầu tiên cần chứng minh** là người dùng đăng nhập, nhập URL, nhận kết quả từ API, tải lại vẫn thấy đúng kết quả của mình. Người vận hành tra được cả lượt thành công lẫn lỗi trước khi có điểm. Hai yêu cầu trùng chỉ ghi một lần. Mốc M4 dùng PostgreSQL thật, tài khoản thử và mô hình giả lập cách ly. Mốc M6 nối mô hình và XAI khi đủ điều kiện. Khi chưa có gói ML được duyệt, môi trường phục vụ phải trả “chưa đánh giá được”.
@@ -131,7 +133,7 @@ Mỗi dòng là một gói việc kiểm thử riêng. M0–M12 là mốc tích 
 
 **Quản trị đi cùng từng mốc.** M2 kiểm tra quyền tài khoản và audit. M5 cho ML_ENGINEER xem phiên bản, RELEASER đổi gói có lý do và kiểm revision. M8 tách KB_EDITOR, KB_REVIEWER và RELEASER, bắt duyệt lại khi hash đổi. M10 chuyển phản hồi vào hàng chờ thẩm định, không tự gán nhãn. M11 nối màn hình tổng quan, tìm trace, quản trị tài khoản, nguồn, bản phát hành, phản hồi, model và AgentOps với API tương ứng A01–A08. Bắt lỗi quyền ở server ngay cả khi nút đã ẩn trên UI.
 
-**Để sau luồng chính** gồm T032–034 cho mẫu đóng góp, thu thập định kỳ và tùy biến nâng cao, T037 cho mô hình shadow sau điều kiện ML. Không tự đưa feedback, câu hội thoại, dữ liệu kiểm thử hoặc tài liệu lớp học vào train hay RAG.
+**Sau luồng chính** đã có T032–034 cho mẫu đóng góp, thu thập định kỳ và tùy biến nâng cao trên các nhánh làm việc. T037 chờ điều kiện ML. Không tự đưa feedback, câu hội thoại, dữ liệu kiểm thử hoặc tài liệu lớp học vào train hay RAG.
 
 ## 5. Kiểm thử và quyết định cho chạy
 

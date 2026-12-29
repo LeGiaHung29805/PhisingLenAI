@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
 import {
-  Activity, BookOpenCheck, Boxes, ChartNoAxesCombined, ChevronRight, Database, Fingerprint,
+  Activity, CalendarClock, Layers, BookOpenCheck, Boxes, ChartNoAxesCombined, ChevronRight, Database, Fingerprint,
   Gauge, History, KeyRound, MessagesSquare, RefreshCw, ShieldCheck, Siren, UsersRound,
 } from 'lucide-react'
 import { createApiClient } from '../../services/api'
@@ -10,6 +10,7 @@ import { TraceView } from './TraceView'
 import { Users, Feedback } from './Accounts'
 import { Incidents, AuditLog } from './Incidents'
 import { KnowledgeReview, Models, Sources } from './KnowledgeReview'
+import { Cards, Jobs } from './Editorial'
 import { Reports } from './Reports'
 import './admin.css'
 
@@ -21,6 +22,8 @@ const sections = [
   ['users', 'Tài khoản', UsersRound, ['RELEASER', 'SUPPORT'], Users],
   ['sources', 'Nguồn dữ liệu', Database, ['KB_EDITOR', 'KB_REVIEWER', 'RELEASER'], Sources],
   ['knowledge', 'Kho tri thức', BookOpenCheck, ['KB_EDITOR', 'KB_REVIEWER', 'RELEASER', 'AUDITOR'], KnowledgeReview],
+  ['cards', 'Mẫu ngữ cảnh', Layers, ['KB_REVIEWER', 'RELEASER'], Cards],
+  ['jobs', 'Thu thập định kỳ', CalendarClock, ['RELEASER'], Jobs],
   ['feedback', 'Góp ý', MessagesSquare, ['SUPPORT', 'KB_REVIEWER'], Feedback],
   ['models', 'Mô hình', Boxes, ['RELEASER', 'ML_ENGINEER', 'AUDITOR'], Models],
   ['reports', 'Chất lượng', ChartNoAxesCombined, ['ML_ENGINEER', 'AUDITOR'], Reports],

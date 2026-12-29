@@ -91,7 +91,8 @@ def test_public_routes_and_config():
             "/assessments/{assessment}/sessions/{session}/context/proposals",
             "/assessments/{assessment}/sessions/{session}/context/confirm",
         )
-    } | {"/api/v1/admin/monitoring/traces/{id}", "/api/v1/admin/models",
+    } | {"/api/v1/context/cards", "/api/v1/context/decision",
+         "/api/v1/admin/monitoring/traces/{id}", "/api/v1/admin/models",
          "/api/v1/admin/models/promote", "/api/v1/admin/rollback"} | {
         "/api/v1/admin/" + path for path in (
             "access",
@@ -115,6 +116,7 @@ def test_public_routes_and_config():
             "monitoring/exports",
             "monitoring/exports/{id}",
             "monitoring/exports/{id}/download",
+            "collection/jobs", "collection/jobs/{id}/stop",
             "sources", "sources/{id}", "knowledge/releases", "knowledge/gaps",
             "knowledge/drafts", "knowledge/review", "knowledge/publish", "knowledge/revoke")
     }

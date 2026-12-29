@@ -83,8 +83,8 @@ Không expose nghiệp vụ khi chưa xong identity, persistence và redaction.
 
 Độc lập trên nền P1: đủ ngưỡng/published mới retrieval; opt-out và revoked hiệu lực; báo HAX đúng bằng chứng.
 
-- [ ] T032 [US5] Tổng hợp opt-in card mã sorted unique/signature/support chống retry; review/hash/guide/expiry/publish/revoke tại `src/phisinglenai/knowledge/context_cards.py`.
-- [ ] T033 [P] [US5] Scheduler allowlist/source/job lease/dedupe/limited retry/stop/audit tại `src/phisinglenai/knowledge/collection.py`; bổ sung migration lịch sử job nếu cần.
+- [x] T032 [US5] [Mẫu ngữ cảnh có đồng ý](../../../src/phisinglenai/knowledge/context_cards.py) với ngưỡng theo người, chữ ký, duyệt, phát hành và thu hồi. [Luồng và kiểm thử A09](../../../reports/cards-collection.md#t032).
+- [x] T033 [P] [US5] [Lịch kiểm tra nguồn](../../../src/phisinglenai/knowledge/collection.py) có danh sách cho phép, khóa lượt, băm, thử lại, dừng và audit. [Luồng và kiểm thử A10](../../../reports/cards-collection.md#t033).
 - [x] T034 [US5] [Ghi nhớ ngắn gọn khi có đồng ý](../../../src/phisinglenai/feedback/service.py), [góp ý](../../../frontend/src/features/verification/Feedback.tsx), [thông báo bản mới và thu hồi](../../../frontend/src/features/assessment/AssessmentPage.tsx). [Ca kiểm consent, replay, phiên ghim](../../../tests/integration/test_handover.py).
 - [x] T035 [US5] [Phát lại V0–V3](../../../eval/agents/evaluate.py), Recall@5, nguồn cấm, cặp đổi tên người gửi và ngôn ngữ. [Kế hoạch HAX](../../../reports/hax-study-protocol.md) tách riêng nghiên cứu người thật. V1 dùng giả lập. Chưa nghiệm thu với người dùng.
 - [x] T036 [P] [US5] [Nhãn đến trễ, drift, CI95 và xuất có audit](../../../reports/m11-monitoring.md#bao-cao) tại `src/phisinglenai/observability/reports.py`, `frontend/src/features/admin/Reports.tsx`.

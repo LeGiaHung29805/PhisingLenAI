@@ -35,6 +35,11 @@ def test_block_stale_restore_after_owner_erasure(case, cluster):
             compare(origin, origin)
         assert compare(origin, restored)["result"] == "MATCH"
         with psycopg.connect(restored) as conn:
+            conn.execute("INSERT INTO app.collection_digest(content_hash) VALUES (repeat('9',64))")
+        assert compare(origin, restored)["mismatches"] == ["collected"]
+        with psycopg.connect(restored) as conn:
+            conn.execute("DELETE FROM app.collection_digest WHERE content_hash=repeat('9',64)")
+        with psycopg.connect(restored) as conn:
             conn.execute("UPDATE app.idempotency SET status='PENDING' WHERE resource_id=%s", (aid,))
         pending = compare(origin, restored)
         assert "pending_commands" in pending["blockers"] and "replays" in pending["mismatches"]

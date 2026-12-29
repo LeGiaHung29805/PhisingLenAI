@@ -107,7 +107,7 @@ def charge(conn: Connection, owner: UUID, limit: int, units: int = 1) -> None:
 
 def _check_admin_query(request: Request) -> None:
     """The route and its dependencies declare all scalar filters, including their aliases."""
-    if not request.url.path.startswith("/api/v1/admin/") or not request.query_params:
+    if not request.url.path.startswith(("/api/v1/admin/", "/api/v1/context/")) or not request.query_params:
         return
     fields = set()
     pending = [request.scope["route"].dependant]
@@ -139,7 +139,7 @@ def require_role(*accepted: str):
                     ORDER BY g.role LIMIT 1
                 """), {"sub": subject, "roles": list(accepted)}).first()
                 if row is None:
-                    if request.url.path.startswith("/api/v1/admin/"):
+                    if request.url.path.startswith(("/api/v1/admin/", "/api/v1/context/")):
                         request.state.denied_id = conn.scalar(text(
                             "SELECT id FROM app.principal WHERE subject=:sub"
                         ), {"sub": subject})

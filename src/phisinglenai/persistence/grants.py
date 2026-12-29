@@ -114,6 +114,11 @@ def grant_runtime(connection: psycopg.Connection, role: str) -> None:
                 "SELECT ON app.releaser_proposal",
                 "SELECT (queued_at) ON app.object_purge",
             )
+        if connection.execute("SELECT to_regclass('app.card_console')").fetchone()[0]:
+            grants += (
+                "SELECT ON app.card_console,app.job_console",
+                "EXECUTE ON FUNCTION app.card_decide,app.job_command",
+            )
         for grant in grants:
             connection.execute(
                 sql.SQL("GRANT {} TO {}").format(sql.SQL(grant), sql.Identifier(role))
@@ -161,7 +166,7 @@ def _protect_history(connection):
     """)
 
 
-def _check_role(connection, role):
+def _check_role(connection, role, *, collection=False):
     eligible = connection.execute(
         """
         SELECT 1 FROM pg_catalog.pg_roles AS r
@@ -179,6 +184,12 @@ def _check_role(connection, role):
         """,
         (role,),
     ).fetchone()
+    if (eligible and connection.execute("SELECT to_regclass('app.card_console')").fetchone()[0]):
+        _protect_collection(connection)
+        if not collection and connection.execute(
+            "SELECT has_function_privilege(%s,'app.take_collection(text)','EXECUTE')", (role,)
+        ).fetchone()[0]:
+            raise ValueError("Use a dedicated collection login")
     if not eligible:
         raise ValueError("Expected an existing dedicated, unprivileged runtime role")
 
@@ -214,4 +225,26 @@ def grant_observer(connection: psycopg.Connection, role: str) -> None:
         """, (role,role)).fetchone()[0]:
             raise ValueError("Use a dedicated observer login")
         for grant in grants:
+            connection.execute(sql.SQL("GRANT {} TO {}").format(sql.SQL(grant),sql.Identifier(role)))
+
+
+def _protect_collection(connection):
+    connection.execute("""
+        REVOKE ALL ON FUNCTION app.take_collection,app.finish_collection,app.job_command,
+            app.propose_cards,app.card_decide,app.number_guide FROM PUBLIC
+    """)
+
+
+def grant_collection(connection: psycopg.Connection, role: str):
+    """No direct reads, no authority to publish or change knowledge."""
+    with connection.transaction():
+        _check_role(connection, role, collection=True)
+        if connection.execute("""
+            SELECT has_table_privilege(%s,'app.principal','SELECT')
+                OR has_table_privilege(%s,'app.ops_heartbeat','UPDATE')
+                OR has_table_privilege(%s,'app.context_watermark','UPDATE')
+        """,(role, role, role)).fetchone()[0]:
+            raise ValueError("Use a dedicated collection login")
+        for grant in ("USAGE ON SCHEMA app",
+                      "EXECUTE ON FUNCTION app.propose_cards,app.take_collection,app.finish_collection"):
             connection.execute(sql.SQL("GRANT {} TO {}").format(sql.SQL(grant),sql.Identifier(role)))

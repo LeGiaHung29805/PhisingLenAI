@@ -1,6 +1,6 @@
 """Synthetic gateway and managed packages. No credentials, external network, model training or P2."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from threading import Event
 from time import monotonic, sleep
 from uuid import uuid4
@@ -378,7 +378,10 @@ def test_context_confirmation_claims_one_reply_across_reads_and_purge(
     start = datetime.now(UTC).isoformat()
 
     def ops(**params):
-        query = window(**{"from": start, "release": bank["id"], **params})
+        # The reporting window is half-open. A fast request can start and finish
+        # on one Windows clock tick. Include that tick at datetime precision.
+        end = (datetime.now(UTC) + timedelta(microseconds=1)).isoformat()
+        query = window(**{"from": start, "to": end, "release": bank["id"], **params})
         return ok(api.get(ADMIN + "/agentops", headers=support, params=query))
 
     original, session = begin(api)

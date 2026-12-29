@@ -2764,13 +2764,17 @@ export interface components {
             state: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED" | "PUBLISHED";
             /** Format: date-time */
             expires_at: string;
+            guide_key: string;
+            guide_release: string;
+            current_version: string;
         };
         Cards: components["schemas"]["Card"][];
         Decision: {
             card_id: number;
             /** @enum {string} */
             action: "approve" | "reject" | "revoke" | "publish";
-            reason: string;
+            /** @enum {string} */
+            reason: "REVIEWED" | "QUALITY" | "EXPIRED" | "INCIDENT" | "RECOVERY" | "LICENSE" | "SOURCE_REVOKED" | "OUTDATED" | "CORRECTION";
             idempotency_key: string;
             current_version: string;
         };
@@ -3242,18 +3246,25 @@ export interface components {
             duplicates: number;
             error_code: string | null;
             revision: number;
+            schedule: ("HOURLY" | "DAILY" | "WEEKLY") | null;
+            next_run_at: string | null;
+            last_run_at: string | null;
+            failures: number;
+            changed: boolean | null;
+            last_outcome: string | null;
         };
         NewCollectionJob: {
             /** Format: uuid */
             source_id: string;
-            schedule: string | null;
-            reason: string;
+            schedule: ("HOURLY" | "DAILY" | "WEEKLY") | null;
+            /** @enum {string} */
+            reason: "REVIEWED" | "QUALITY" | "EXPIRED" | "INCIDENT" | "RECOVERY" | "LICENSE" | "SOURCE_REVOKED" | "OUTDATED" | "CORRECTION";
             idempotency_key: string;
         };
         StopCollectionJob: {
             expected_revision: number;
-            /** @description Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit. */
-            reason: string;
+            /** @enum {string} */
+            reason: "REVIEWED" | "QUALITY" | "EXPIRED" | "INCIDENT" | "RECOVERY" | "LICENSE" | "SOURCE_REVOKED" | "OUTDATED" | "CORRECTION";
             idempotency_key: string;
         };
         JobEntryPage: {

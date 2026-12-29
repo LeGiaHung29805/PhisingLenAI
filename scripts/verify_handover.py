@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from tests.api.test_handover_contract import DECLARED, DEFERRED
+from tests.api.test_handover_contract import DECLARED
 from tests.integration.test_handover import CASES
 
 
@@ -20,7 +20,7 @@ def verify(directory):
     positive = {
         k for k, v in rows.items() if any(200 <= int(code) < 300 and n > 0 for code, n in v.items())
     }
-    required = {operation(pair) for pair in DECLARED - set(DEFERRED)}
+    required = {operation(pair) for pair in DECLARED}
     if set(rows) != {operation(pair) for pair in DECLARED} or positive != required:
         raise ValueError("M12 endpoint matrix incomplete or deferred scope changed")
     if {f.stem for f in (directory / "scenarios").glob("*.json")} != set(CASES):
@@ -48,7 +48,7 @@ def verify(directory):
         positive=len(positive),
         declared=len(DECLARED),
         scenarios=len(CASES),
-        deferred={operation(pair): task for pair, task in DEFERRED.items()},
+        deferred={},
     )
 
 
