@@ -56,6 +56,7 @@ def _critical(conn, env, start, end):
                 *ADMIN.values(),
                 "read_trace",
                 "read_sources",
+                "read_cards", "decide_card", "read_jobs", "queue_job", "stop_job",
                 "register_source",
                 "change_source",
                 "draft_knowledge",

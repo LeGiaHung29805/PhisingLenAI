@@ -13,6 +13,8 @@
 | [agentops](Dashboard.tsx) | SUPPORT, AUDITOR | Chuyển Agent & RAG / LLMOps, lọc bộ chọn câu, KB, tuyến, model và prompt |
 | [incidents](Incidents.tsx) | SUPPORT, RELEASER, AUDITOR | SUPPORT nhận xử lý. RELEASER giảm thiểu, cô lập, mở lại và kết luận. Mỗi lệnh cần phiếu INCIDENT đúng vai |
 | [users](Accounts.tsx) | SUPPORT có phiếu theo tài khoản, RELEASER | SUPPORT tra UUID chính xác. RELEASER đổi trạng thái, quyền và duyệt đề xuất theo revision |
+| [cards](Editorial.tsx) | KB_REVIEWER, RELEASER | Duyệt hoặc từ chối, phát hành hoặc thu hồi theo vai và phiên bản |
+| [jobs](Editorial.tsx) | RELEASER | Đặt lịch trong Nguồn dữ liệu, xem lần chạy, lỗi, hash trùng, thay đổi và dừng lịch |
 | [sources](KnowledgeReview.tsx) | KB_EDITOR, KB_REVIEWER, RELEASER | Editor đăng ký tham chiếu HTTPS và hash. Reviewer tra cứu. Releaser đổi trạng thái theo M8 |
 | [knowledge](KnowledgeReview.tsx) | Ba vai ở dòng trên và AUDITOR đọc lịch sử | Editor gửi gói. Reviewer khác tác giả duyệt hash. Releaser đủ điều kiện phát hành, thu hồi và quay lui. Chỉ các vai làm KB được đọc tài liệu gói và xem khoảng trống đã che |
 | [feedback](Accounts.tsx) | SUPPORT, KB_REVIEWER | Duyệt hoặc từ chối góp ý theo lý do. Không biến góp ý thành nhãn |
@@ -20,7 +22,7 @@
 | [reports](Reports.tsx) | ML_ENGINEER, AUDITOR | Xem chất lượng và hồ sơ run. AUDITOR có phiếu AUDIT tạo và tải tổng hợp |
 | [audit](Incidents.tsx) | AUDITOR có phiếu AUDIT | Lọc thao tác, kết quả, mã thao tác và tham chiếu đã che. Chỉ đọc |
 
-USER chỉ dùng khu vực của chính mình. Nhiều vai vẫn phải tách tác giả, người duyệt và người phát hành khi nghiệp vụ yêu cầu. Thêm RELEASER cần người thứ hai duyệt đúng tập vai trong 24 giờ. Cấm tự thay đổi quyền, vô hiệu người phát hành cuối hoặc sửa P1. A09 và A10 thuộc T032–033.
+USER chỉ dùng khu vực của chính mình. Nhiều vai vẫn phải tách tác giả, người duyệt và người phát hành khi nghiệp vụ yêu cầu. Thêm RELEASER cần người thứ hai duyệt đúng tập vai trong 24 giờ. Cấm tự thay đổi quyền, vô hiệu người phát hành cuối hoặc sửa P1. [A09 và A10](../../../../reports/cards-collection.md) cần schema 0012 và worker riêng.
 
 ## Điều tra từ một mã lỗi
 

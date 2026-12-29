@@ -29,6 +29,7 @@ INTERNAL = {
     "read_trace",
     "register_source",
     "read_sources",
+    "read_cards", "decide_card", "read_jobs", "queue_job", "stop_job",
     "change_source",
     "draft_knowledge",
     "read_knowledge",

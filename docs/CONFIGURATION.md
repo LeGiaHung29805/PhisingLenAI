@@ -72,3 +72,7 @@ Trong [frontend/.env.example](../frontend/.env.example) có ba biến công khai
 2. Dùng migration 0010 và cấp quyền runtime. Ánh xạ `sub` vào `app.principal.subject` của tài khoản ACTIVE. Cấp USER để dùng Assessment, SUPPORT hoặc AUDITOR để truy vấn một trace tại `/#/support`. Không suy ra vai trò từ tham số trình duyệt.
 3. Phục vụ React qua HTTPS hoặc localhost. Cấu hình reverse proxy cùng origin cho `/api` và chuyển tiếp `Authorization`, `Retry-After`, `X-Trace-Id`, `X-Audit-Result`. Tắt cache API và lọc log ở cả ứng dụng, IdP và proxy, kể cả query callback, mã xác thực, body và thông tin đăng nhập. Vite chỉ dùng `API_PROXY_TARGET` trong môi trường phát triển.
 4. [Bộ kiểm thử M4](../frontend/src/features/assessment/README.md) có issuer và predictor tạm riêng. Không có cấu hình chọn fixture khi khởi chạy ứng dụng. Khi triển khai, xác nhận đăng nhập, đăng xuất cục bộ và quyền trên nhà cung cấp thực trước khi mở dịch vụ.
+
+## Tiến trình thu thập độc lập
+
+Cấp `COLLECTION_DATABASE_URL` dạng DSN psycopg của login riêng được cấp `--collection`, chỉ ở worker. `COLLECTION_ALLOWLIST_JSON` là mảng JSON địa chỉ HTTPS đầy đủ được duyệt. Mặc định `[]` chặn mọi lượt tải. Thiếu địa chỉ làm tác vụ thất bại với mã POLICY. Không gắn DSN, allowlist hoặc khóa provider vào frontend. [Cách chạy và dừng](../reports/cards-collection.md#t033).

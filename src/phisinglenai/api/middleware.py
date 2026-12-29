@@ -18,7 +18,12 @@ BASE = "/api/v1/phishing"
 TRACE_BASE = "/api/v1/admin/monitoring/traces"
 _TRACE_PATH = re.compile(TRACE_BASE + "/[^/]+")
 _SOURCE_PATH = re.compile("/api/v1/admin/sources/[^/]+")
+_JOB_STOP = re.compile("/api/v1/admin/collection/jobs/[^/]+/stop")
 ROUTES = {
+    ("GET", "/api/v1/context/cards"): "read_cards",
+    ("POST", "/api/v1/context/decision"): "decide_card",
+    ("GET", "/api/v1/admin/collection/jobs"): "read_jobs",
+    ("POST", "/api/v1/admin/collection/jobs"): "queue_job",
     ("GET", BASE + "/releases/current"): "current_knowledge",
     ("GET", "/api/v1/admin/sources"): "read_sources",
     ("POST", "/api/v1/admin/sources"): "register_source",
@@ -112,13 +117,15 @@ class RequestBoundary:
             operation = "deletion_progress"
         elif scope["method"] == "GET" and _TRACE_PATH.fullmatch(scope["path"]):
             operation = "read_trace"
+        elif scope["method"] == "POST" and _JOB_STOP.fullmatch(scope["path"]):
+            operation = "stop_job"
         elif scope["method"] == "PATCH" and _SOURCE_PATH.fullmatch(scope["path"]):
             operation = "change_source"
         elif scope["method"] == "DELETE" and _VERIFY_PATH.fullmatch(scope["path"]):
             operation = "verify_delete"
         elif match := _CONTEXT_PATH.fullmatch(scope["path"]):
             operation = _CONTEXT_OPERATIONS.get((scope["method"], match[1]), "unknown")
-        private = scope["path"].startswith("/api/v1/admin/")
+        private = scope["path"].startswith(("/api/v1/admin/", "/api/v1/context/"))
         if private and operation == "unknown":
             operation = operation_for(scope["method"], scope["path"])
         trace = self.telemetry.start(operation)

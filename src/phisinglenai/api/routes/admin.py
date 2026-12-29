@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request
 
-from phisinglenai.knowledge import service
+from phisinglenai.knowledge import collection, context_cards, service
 from phisinglenai.knowledge.contracts import (
     Draft,
     Identifier,
@@ -21,7 +21,7 @@ from phisinglenai.observability.reports import knowledge_gaps
 from ..dependencies import Principal, check_active, require_role
 from ..errors import Failure
 from ..middleware import BASE
-from ..permissions import clock
+from ..permissions import clock, mutate
 
 router = APIRouter()
 ADMIN = "/api/v1/admin"
@@ -127,3 +127,60 @@ def revoke(request: Request, actor: Releaser, body: Revoke):
 @router.get(BASE + "/releases/current")
 def current(request: Request, actor: Principal = Depends(require_role("USER"))):
     return service.current(request.app.state.database, actor)
+
+
+CardReader = Annotated[Principal, Depends(require_role("KB_REVIEWER", "RELEASER"))]
+JOBS = ADMIN + "/collection/jobs"
+
+
+@router.get("/api/v1/context/cards")
+def read_cards(request: Request, actor: CardReader):
+    with request.app.state.database.engine.begin() as conn:
+        check_active(conn, actor)
+        result = context_cards.cards(conn)
+        record(conn, request, actor, "CARD_LIST", rows=len(result))
+        return result
+
+
+@router.post("/api/v1/context/decision")
+def decide_card(request: Request, actor: CardReader, body: context_cards.Decision):
+    role = "KB_REVIEWER" if body.action in ("approve", "reject") else "RELEASER"
+    actor = Principal(actor.id, role)
+    with request.app.state.database.engine.begin() as conn:
+        conn.exec_driver_sql("SET LOCAL lock_timeout='2s'")
+        check_active(conn, actor)
+        request.state.principal = actor
+        context_cards.require_visible(conn, body.card_id)
+        return mutate(
+            conn, request, actor, "CARD_" + body.action.upper(), body.card_id, body,
+            lambda: context_cards.decide(conn, actor, body),
+        )
+
+
+@router.get(JOBS)
+def read_jobs(request: Request, actor: Releaser, cursor: UUID | None = None, limit: Limit = 20):
+    with request.app.state.database.engine.begin() as conn:
+        check_active(conn, actor)
+        result = collection.jobs(conn, cursor, limit)
+        record(conn, request, actor, "JOB_LIST", rows=len(result["items"]))
+        return result
+
+
+def _job(request, actor, body, job=None):
+    with request.app.state.database.engine.begin() as conn:
+        conn.exec_driver_sql("SET LOCAL lock_timeout='2s'")
+        check_active(conn, actor)
+        return mutate(
+            conn, request, actor, "JOB_STOP" if job else "JOB_CREATE", job or body.source_id, body,
+            lambda: collection.command(conn, actor, body, job),
+        )
+
+
+@router.post(JOBS)
+def queue_job(request: Request, actor: Releaser, body: collection.NewJob):
+    return _job(request, actor, body)
+
+
+@router.post(JOBS + "/{id}/stop")
+def stop_job(request: Request, actor: Releaser, id: UUID, body: collection.StopJob):
+    return _job(request, actor, body, id)

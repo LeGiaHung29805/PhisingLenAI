@@ -52,7 +52,7 @@ uv run --locked --group ml python -m scripts.verify_handover $env:M12_EVIDENCE_D
 uv run --locked --group ml python -m eval.agents.evaluate
 ```
 
-[Kiểm bằng chứng](../../../scripts/verify_handover.py) đòi đủ 26 ca, 55 thao tác có 2xx, cửa sổ trace và tra cứu đúng phạm vi. Năm thao tác chờ T032–T033 có kiểm tra 404. Chỉ dùng bằng chứng của lượt pytest đã qua toàn bộ. Cụm thử thiếu quyền hoặc bị skip không đủ căn cứ nghiệm thu.
+[Kiểm bằng chứng](../../../scripts/verify_handover.py) đòi đủ 26 ca, 60 thao tác có 2xx, cửa sổ trace và tra cứu đúng phạm vi. [T032–T033](../../../reports/cards-collection.md) có kiểm tra vai, đồng ý, thu hồi và lịch thu thập. Chỉ dùng bằng chứng của lượt pytest đã qua toàn bộ. Cụm thử thiếu quyền hoặc bị skip không đủ căn cứ nghiệm thu.
 
 ## Giao diện qua hai tiến trình API
 
@@ -83,4 +83,4 @@ Trong shell thử riêng có `CONTEXT_TEST_DSN`, đặt `M12_EVIDENCE_DIR` vào 
 
 ## Chạy ứng dụng
 
-Theo [quy trình triển khai](../../OPERATIONS.md) cho DB riêng đã migrate tới 0011 với runtime hạn chế. Mở `npm --prefix frontend run dev` khi đã có cấu hình đăng nhập. Xem [luồng React](../../../frontend/src/features/assessment/README.md) và [giám sát](../../../src/phisinglenai/observability/README.md). Để kiểm prototype độc lập, dùng `npm --prefix frontend run dev:demo` và mở `http://127.0.0.1:5174/ENG02_Workbench_Demo_2026-12-17.html`. Dữ liệu demo độc lập với API.
+Theo [quy trình triển khai](../../OPERATIONS.md) cho DB riêng đã migrate tới 0012 với runtime hạn chế. Mở `npm --prefix frontend run dev` khi đã có cấu hình đăng nhập. Xem [luồng React](../../../frontend/src/features/assessment/README.md) và [giám sát](../../../src/phisinglenai/observability/README.md). Để kiểm prototype độc lập, dùng `npm --prefix frontend run dev:demo` và mở `http://127.0.0.1:5174/ENG02_Workbench_Demo_2026-12-17.html`. Dữ liệu demo độc lập với API.

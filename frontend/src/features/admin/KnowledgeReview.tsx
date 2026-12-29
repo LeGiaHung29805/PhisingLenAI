@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { FileDiff, FilePlus2 } from 'lucide-react'
+import { Schedule } from './Editorial'
 import { knowledgeDiff, type Change } from './knowledgeDiff'
 import { validId } from '../../services/assessment'
 import { Badge, Confirm, Empty, Panel, percent, resolve, sha256, short, time, useAdmin, usePages, useRead, type S } from './shared'
@@ -61,6 +62,7 @@ export function Sources() {
               run={cmd => api.PATCH('/api/v1/admin/sources/{id}', { params: { path: { id: row.id } },
                 body: { ...cmd, expected_revision: row.revision, state } })} onDone={(_, trace) => setLast(trace)}/>
           )}</div>}
+          <Schedule source={row} done={setLast}/>
         </li>
       })}</ul>
       {page.nav(value.next_cursor)}

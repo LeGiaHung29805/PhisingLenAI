@@ -12,13 +12,6 @@ from phisinglenai.api.main import app
 from tests.api.test_integration_contract import API, PROBES, routes, schema_for
 from tests.integration.test_database import FIXTURES
 
-DEFERRED = {
-    ("get", "/api/v1/context/cards"): "T032",
-    ("post", "/api/v1/context/decision"): "T032",
-    ("get", "/api/v1/admin/collection/jobs"): "T033",
-    ("post", "/api/v1/admin/collection/jobs"): "T033",
-    ("post", "/api/v1/admin/collection/jobs/{id}/stop"): "T033",
-}
 DECLARED = {(verb, path) for path, operations in API["paths"].items() for verb in operations}
 
 
@@ -29,9 +22,8 @@ def test_manifest_and_deployment_scope():
     seed = (FIXTURES / "002_seed.sql").read_text(encoding="utf8")
     assert sha256(seed.encode()).hexdigest() == spec["seed_sql_sha256"]
     mounted = routes(app)
-    assert len(DECLARED) == 60 and DECLARED - mounted == set(DEFERRED)
-    assert not mounted - DECLARED
-    assert len([p for _, p in mounted if p.startswith("/api/v1/admin/")]) == 35
+    assert len(DECLARED) == 60 and DECLARED == mounted
+    assert len([p for _, p in mounted if p.startswith("/api/v1/admin/")]) == 38
 
 
 @pytest.mark.parametrize("verb,path", sorted(DECLARED))
@@ -40,9 +32,7 @@ def test_anonymous_contract_boundary(verb, path):
     spec = API["paths"][path][verb]
     with TestClient(app) as client:
         response = client.request(verb, url)
-    if (verb, path) in DEFERRED:
-        assert response.status_code == 404 and (verb, path) not in routes(app)
-    elif (verb, path) in PROBES:
+    if (verb, path) in PROBES:
         assert response.status_code in ((200,) if path.endswith("/health") else (200, 503))
     else:
         assert spec["x-roles"] and response.status_code == 401

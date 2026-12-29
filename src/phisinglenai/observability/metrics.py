@@ -12,7 +12,8 @@ OPERATIONS = frozenset({
     "verify_delete", "context_read", "context_propose", "context_confirm", "context_delete",
     "history", "delete_assessment", "delete_history", "deletion_progress", "feedback",
     "read_preferences", "patch_preferences",
-    "current_knowledge", "register_source", "read_sources", "change_source", "draft_knowledge",
+    "current_knowledge", "register_source", "read_sources",
+    "read_cards", "decide_card", "read_jobs", "queue_job", "stop_job", "change_source", "draft_knowledge",
     "read_knowledge", "review_knowledge", "publish_knowledge", "revoke_knowledge",
     "read_models", "promote_model", "rollback_model", "rollback",
 })

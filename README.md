@@ -1,5 +1,7 @@
 <h1 align="center">PhisingLenAI</h1>
 
+[Bổ sung T032 và T033 sau M12](reports/cards-collection.md) · [Tiến độ và kiểm thử](docs/specs/002-hax-postgresql-handover/tasks.md)
+
 <p align="center">
   Nhận diện website giả mạo · Giải thích căn cứ · Hướng dẫn kiểm tra an toàn
 </p>

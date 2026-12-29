@@ -18,16 +18,23 @@ export async function adminScenarios({ actor, login, capture, heading, button, f
       assert(!p.url().includes('ticket') && !p.url().includes(process.env.M11_INCIDENT))
       await capture(p, 'm11-' + label)
     }
-    async function confirm(p, label, reason, endpoint, code = 200) {
+    async function prepareDialog(p, label, reason) {
       await button(p, label).first().click()
       const dialog = p.getByRole('dialog', { name: label })
       await dialog.getByLabel('Lý do').selectOption(reason)
-      const pending = p.waitForResponse(at(endpoint))
-      await dialog.getByRole('button', { name: 'Xác nhận' }).click()
-      const response = await pending
+      return dialog
+    }
+    async function submitDialog(p, dialog, label, endpoint, code) {
+      const [response] = await Promise.all([
+        p.waitForResponse(at(endpoint)),
+        dialog.getByRole('button', { name: 'Xác nhận' }).click(),
+      ])
       assert.equal(response.status(), code, label)
       await dialog.waitFor({ state: 'hidden' })
       return response
+    }
+    async function confirm(p, label, reason, endpoint, code = 200) {
+      return submitDialog(p, await prepareDialog(p, label, reason), label, endpoint, code)
     }
     await login(page, '#/admin')
     await heading(page, 'Lưu lượng API')
@@ -131,6 +138,35 @@ export async function adminScenarios({ actor, login, capture, heading, button, f
       await link(page, section).click()
       await heading(page, title)
     }
+    await link(page, 'Nguồn dữ liệu').click()
+    const small = await actor(phone, 'release', 360)
+    await login(small, '#/admin/jobs')
+    await small.getByText('Chưa có lịch kiểm tra nào.').waitFor()
+    await screen(small, '20-jobs-empty')
+    const job = await (await confirm(page, 'Lên lịch kiểm tra', 'REVIEWED', admin + '/collection/jobs')).json()
+    await button(page, 'Lên lịch kiểm tra').first().click()
+    const duplicate = page.getByRole('dialog', { name: 'Lên lịch kiểm tra' })
+    await duplicate.getByLabel('Lý do').selectOption('REVIEWED')
+    const conflict = page.waitForResponse(at(admin + '/collection/jobs'))
+    await duplicate.getByRole('button', { name: 'Xác nhận' }).click()
+    assert.equal((await conflict).status(), 409)
+    await duplicate.getByRole('alert').waitFor()
+    await duplicate.getByRole('button', { name: 'Đóng' }).click()
+    await link(page, 'Thu thập định kỳ').click()
+    await page.getByText(job.id, { exact: true }).waitFor()
+    await screen(page, '18-collection')
+    await confirm(page, 'Dừng lịch', 'REVIEWED', admin + '/collection/jobs/' + job.id + '/stop')
+    await page.getByText('STOPPED', { exact: true }).waitFor()
+    await link(page, 'Mẫu ngữ cảnh').click()
+    await page.getByText('CTX_R01', { exact: true }).waitFor()
+    await screen(page, '19-cards')
+    await link(small, 'Mẫu ngữ cảnh').click()
+    await button(small, 'Thu hồi mẫu').waitFor()
+    assert.equal(await button(small, 'Duyệt mẫu').count(), 0)
+    await screen(small, '21-cards-mobile')
+    await confirm(page, 'Thu hồi mẫu', 'INCIDENT', '/api/v1/context/decision')
+    await page.getByText('REVOKED', { exact: true }).waitFor()
+    await link(page, 'Kho tri thức').click()
     const managed = page.locator('.ops-rows > li').filter({ hasText: 'bank-review' })
     await managed.getByRole('button', { name: 'Đối chiếu' }).click()
     await managed.getByText('Sửa · Hướng dẫn · guard', { exact: true }).click()
@@ -200,10 +236,14 @@ export async function adminScenarios({ actor, login, capture, heading, button, f
     await button(mobile, 'Xác thực phiếu').click()
     const prepared = await confirm(mobile,'Chuẩn bị JSON','QUALITY_AUDIT',monitor + '/exports',202)
     const receipt = await prepared.json()
-    const downloaded = mobile.waitForEvent('download')
-    await confirm(mobile,'Tải JSON','QUALITY_AUDIT',monitor + '/exports/' + receipt.export_id + '/download')
+    // Arm the download only after the reason is selected, just before the single-use request.
+    const exportDialog = await prepareDialog(mobile, 'Tải JSON', 'QUALITY_AUDIT')
+    const [downloaded] = await Promise.all([
+      mobile.waitForEvent('download'),
+      submitDialog(mobile, exportDialog, 'Tải JSON', monitor + '/exports/' + receipt.export_id + '/download', 200),
+    ])
     const hash = createHash('sha256')
-    for await (const buffer of await (await downloaded).createReadStream()) hash.update(buffer)
+    for await (const buffer of await downloaded.createReadStream()) hash.update(buffer)
     assert.equal(hash.digest('hex'), receipt.sha256)
     await mobile.getByText(/Đã xác minh SHA-256/).waitFor()
     await screen(mobile, '15-download')

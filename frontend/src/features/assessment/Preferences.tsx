@@ -8,7 +8,7 @@ const options = [
   ['allow_explain', 'Cho phép diễn giải bên ngoài', 'Mỗi lượt cần xác nhận riêng. Chỉ gửi mã bằng chứng và dữ kiện đã xác nhận khi đủ điều kiện. Tắt để chặn lần gửi tiếp theo. Dữ liệu đã gửi không thể thu hồi.'],
   ['concise', 'Hiển thị ngắn gọn', 'Thu gọn phần chi tiết khi xem kết quả. Bạn vẫn có thể mở từng căn cứ.'],
   ['remember_presentation', 'Ghi nhớ cách trình bày', 'Cho phép dùng góp ý để điều chỉnh cách hiển thị về sau. Bạn luôn có thể tự chọn chế độ ngắn gọn.'],
-  ['contribute_context', 'Đóng góp dữ kiện', 'Cho phép tổng hợp các mã đã xác nhận để cải thiện hướng dẫn sau khi duyệt. Tùy chọn này độc lập với ghi nhớ cách trình bày.'],
+  ['contribute_context', 'Đóng góp dữ kiện', 'Tổng hợp mã đã xác nhận từ lần kiểm tra mới cùng ít nhất 4 người khác. Khi tắt, dữ kiện của bạn ngừng đóng góp cho mẫu chưa phát hành. Mẫu đã phát hành vẫn được sử dụng đến khi hết hạn hoặc thu hồi.'],
 ] as const
 
 export function Preferences(account: Account) {

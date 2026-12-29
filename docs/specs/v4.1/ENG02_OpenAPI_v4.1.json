@@ -5007,6 +5007,16 @@
           "expires_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "guide_key": {
+            "type": "string"
+          },
+          "guide_release": {
+            "type": "string"
+          },
+          "current_version": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "required": [
@@ -5015,7 +5025,10 @@
           "positive",
           "guide_id",
           "state",
-          "expires_at"
+          "expires_at",
+          "guide_key",
+          "guide_release",
+          "current_version"
         ],
         "additionalProperties": false
       },
@@ -5043,7 +5056,17 @@
           },
           "reason": {
             "type": "string",
-            "minLength": 1
+            "enum": [
+              "REVIEWED",
+              "QUALITY",
+              "EXPIRED",
+              "INCIDENT",
+              "RECOVERY",
+              "LICENSE",
+              "SOURCE_REVOKED",
+              "OUTDATED",
+              "CORRECTION"
+            ]
           },
           "idempotency_key": {
             "type": "string",
@@ -5052,7 +5075,7 @@
           },
           "current_version": {
             "type": "string",
-            "minLength": 1
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "required": [
@@ -7622,6 +7645,68 @@
           "revision": {
             "type": "integer",
             "minimum": 0
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "HOURLY",
+                  "DAILY",
+                  "WEEKLY"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_run_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_run_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failures": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "changed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -7631,7 +7716,13 @@
           "content_hash",
           "duplicates",
           "error_code",
-          "revision"
+          "revision",
+          "schedule",
+          "next_run_at",
+          "last_run_at",
+          "failures",
+          "changed",
+          "last_outcome"
         ],
         "additionalProperties": false
       },
@@ -7646,7 +7737,11 @@
             "anyOf": [
               {
                 "type": "string",
-                "minLength": 1
+                "enum": [
+                  "HOURLY",
+                  "DAILY",
+                  "WEEKLY"
+                ]
               },
               {
                 "type": "null"
@@ -7655,7 +7750,17 @@
           },
           "reason": {
             "type": "string",
-            "minLength": 1
+            "enum": [
+              "REVIEWED",
+              "QUALITY",
+              "EXPIRED",
+              "INCIDENT",
+              "RECOVERY",
+              "LICENSE",
+              "SOURCE_REVOKED",
+              "OUTDATED",
+              "CORRECTION"
+            ]
           },
           "idempotency_key": {
             "type": "string",
@@ -7680,8 +7785,17 @@
           },
           "reason": {
             "type": "string",
-            "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
-            "description": "Mã lý do từ danh sách được phép. Không ghi nội dung tự do vào audit."
+            "enum": [
+              "REVIEWED",
+              "QUALITY",
+              "EXPIRED",
+              "INCIDENT",
+              "RECOVERY",
+              "LICENSE",
+              "SOURCE_REVOKED",
+              "OUTDATED",
+              "CORRECTION"
+            ]
           },
           "idempotency_key": {
             "type": "string",

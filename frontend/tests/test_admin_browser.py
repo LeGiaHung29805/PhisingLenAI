@@ -1,4 +1,4 @@
-"""A01–A08, A11 and A12 in the React build, through HTTPS/OIDC and two restricted API workers."""
+"""A01–A12 in the React build, through HTTPS/OIDC and two restricted API workers."""
 
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
@@ -119,6 +119,7 @@ def test_admin_browser(case, identity, tmp_path, admin):
         ).fetchone() == ("APPROVED",)
         actions = {r[0] for r in db.execute("SELECT DISTINCT action FROM app.audit_event")}
         assert {
+            "CARD_REVOKE", "JOB_CREATE", "JOB_STOP",
             "KB_REVIEW",
             "TRACE_SEARCH",
             "TRACE_READ",
