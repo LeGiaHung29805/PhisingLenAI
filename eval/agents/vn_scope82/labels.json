@@ -1,0 +1,7922 @@
+{
+ "V00811c19ad2d92d1": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C77",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V00d507ceb524c4de": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C70",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V015a3119e06b6bf2": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C18",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V0189c67b7bc5a920": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C39",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V038facac87ecf7ab": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C28",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V0433a4b1a9f1cb1b": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C08",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V0496bafd57049b63": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C05",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V04bfeab2a1baae73": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C25",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V051258df86b23036": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C77",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V05e5e0ea15f8fb78": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C11",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V07a236b0727b7e27": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C68",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V08164a4c277540e4": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C45",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V0887ea2f3b6b26b0": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C34",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V095a2cc7906275fc": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C11",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V09f1fb1ee20165a9": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C25",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V0a53157b7b611eda": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C22",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V0a6002ce6d78225f": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C16",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V0c3d0715c5c9e0ae": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C13",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V0c4948f6e210f437": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C68",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V0c5cca3b3ecf418f": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C78",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V0c686b612f44945b": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C04",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V0d94a2d3daeda176": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C17",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V0e53bc9f7bcef985": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C69",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V0e5534fe4c12ff40": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C51",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V0e59349dc9544821": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C58",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V0e7c89cd981c6cba": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C46",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V0ea1442050f32357": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C30",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V0f2190f40592ce5b": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C08",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V109ca4060b068a3f": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C58",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V1165edd1cf490612": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C08",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V12158d993413d00e": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C45",
+  "keep": "ACCESS_DENIED",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V12e6eade8c7f1687": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C06",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V14027cc8dc278be4": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C49",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V16a7b93c0291ad8e": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C50",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V17cd4b6a18b32928": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C78",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V17ee636b640f7bff": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C09",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V188cf2f9ae1f491f": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C44",
+  "keep": "ACCESS_GIVEN",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V18bbabefe2a6938f": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C03",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V19dc23733eed7c62": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C29",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V1ac16daaf368d116": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C06",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V1ad6e310f6f04c46": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C50",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V1b1c353ea4d3f947": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C40",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V1b40e38da96ad1ef": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C07",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V1b97de998847f087": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C25",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V1cf34343c1688345": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C79",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V1dceff6b3d98b495": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C32",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V1e0c584da2f7ea2c": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C42",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V1ebd2518d1f294df": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C46",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V1f12e9dc2e175a6b": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C06",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V1f5eb088196efaa4": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C46",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V1f650b573e249a06": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C35",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V2037bc0f87b7e5ad": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C35",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V20871bf3995daaeb": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C11",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V2154b8f293bf8724": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C47",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V2161df98153324f3": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C71",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V21a846a1affb494e": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C31",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V21b030e016554d07": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C78",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V21ee2429a6c9088a": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C20",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V21f14944b595b820": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C34",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "SAME",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V2377955ce5f0a20d": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C75",
+  "keep": "CHANGED",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V2395a08198f69531": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C01",
+  "keep": "FEE_EXTRA",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V23ad578420122aba": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C47",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V23bb23a13e2564eb": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C65",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V251f9da596d4af27": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C38",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V252d9ba6ef87797d": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C22",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V2558d7c78ce8e27e": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C16",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V2573076b0f5c3e55": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C04",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V25b375d27a97a60c": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C56",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V25e3d63ac0be11ff": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C40",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V25fae3f6a6875d62": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C14",
+  "keep": "ACCESS_GIVEN",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V25fb54d06353ec86": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C80",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V260b83743a59707b": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C52",
+  "keep": "FEE_EXTRA",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V2633d6842e95a008": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C47",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V26f495d6a634befe": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C27",
+  "keep": "CHANGED",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V27c2c49eeea4709c": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C80",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V2880d4694823c68f": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C18",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V288bbd6e52198362": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C18",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V2946b71c7ffffe14": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C54",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V2991555e3c5de7e5": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C06",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V29e6761f7caae051": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C41",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V2a65364d23100cb3": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C28",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V2b5dc0c9f142d8a5": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C33",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V2b9236a74ad7551a": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C66",
+  "keep": "SAME",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V2dd0b1947df5eaae": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C70",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V2e18478fb98ff249": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C01",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "SAME",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V2e36ca1b009d34d7": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C42",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V2e4f73867cbdb2b9": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C73",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V2ed41b9a3a19d65a": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C38",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V2f0308dd1587aba9": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C67",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V2fa74ff5b90003cc": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C51",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V3024177c33ad808c": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C72",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V30253bb1c04d6c6f": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C23",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V3126a6e2df3e6d9e": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C72",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V313e378fd300f4d1": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C22",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V32004dc2b1998820": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C16",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V322885fb5e868da5": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C19",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V32bb98557f38f63c": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C01",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V352cd77b23788669": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C67",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V354de9b3230f8644": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C31",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V36c2264c59ebbb6a": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C51",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V370c8f47f362c7b0": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C70",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V373129a6347afcab": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C47",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V37fe1cb2a45a760f": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C15",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V380dbcc7e4b6d6db": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C50",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V38f49fb4e7bd85cf": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C06",
+  "keep": "FEE_EXTRA",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V3909226230ffb309": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C57",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V3a060675d81736ce": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C01",
+  "keep": "FEE_EXTRA",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V3a1444f2929b3670": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C79",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V3a3eddee90a4c58c": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C29",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V3a99ac23c388e924": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C23",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V3aac2c3e7c3429f3": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C58",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V3c176cf40c64b994": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C49",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V3cd90704982b71d8": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C24",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V3d51f95cc7b6a6d0": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C32",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V3d57b27f4e2d75cc": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C45",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V3d6fac976d84ec59": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C75",
+  "keep": "ACCESS_DENIED",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V3d98f67040f19902": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C03",
+  "keep": "FEE_DEDUCT",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V3dc6d28d16b4d59b": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C35",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V3ed98ea26c0e155b": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C19",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V3f545505653126cf": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C29",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V3f5af43a79e7da6c": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C31",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V4014eeb2d53fb977": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C76",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V40225973a344a9f6": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C22",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V4069ca1209810849": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C63",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V40e288ad7ffcaa47": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C27",
+  "keep": "ACCESS_DENIED",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V4135c2c36601effa": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C53",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V415029aac5dc949f": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C67",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V416609f8fa471a3b": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C53",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V4176152eee9ee79a": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C67",
+  "keep": "ACCESS_GIVEN",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V41ae895eb94c163d": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C05",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V42523c76ad2ebd2a": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C36",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V42a1138fd842d70a": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C56",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V4468f8d1f64b0f2d": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C38",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V4474a3e8e43bad52": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C58",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V44c3989b4b24ad10": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C66",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V45380c01d6679987": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C48",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V462cbd5b72de3056": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C16",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V4645ab38c1f8abe4": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C47",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V468d262fa49dea18": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C36",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "SAME",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V468de4974b3f2e22": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C61",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V473f1fd717c8726a": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C71",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V47af29f536964bf4": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C17",
+  "keep": "ACCESS_DENIED",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V47bf913323f15c55": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C24",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V48dd8d0cb5f74845": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C54",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V4a55946f33d5400f": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C75",
+  "keep": "ACCESS_DENIED",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V4ad3d910dd8eb972": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C64",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V4aff39e0353a9c88": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C77",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V4ba2d1c01e585b15": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C31",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V4bea36acc90effc4": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C66",
+  "keep": "SAME",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V4d0d6e0be6f24544": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C69",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V4d1b12ad792e4f38": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C53",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V4d87e0d4b04b6406": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C53",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V4e965b15a878c12d": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C40",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V4ebebfb58adae936": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C14",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V4f2cd81a10c7a988": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C08",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V4f42999108f69d17": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C15",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V4f65487b68ae51e5": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C44",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V4fdda51198c74fc9": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C15",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V505f3817390fa765": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C25",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V50706472be0cd3fe": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C18",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V50c496e1599ec853": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C45",
+  "keep": "ACCESS_DENIED",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V513fddda90e30740": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C14",
+  "keep": "ACCESS_GIVEN",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V51ba0a5be0572a7f": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C19",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V51d17b786e66ba42": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C14",
+  "keep": "SAME",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V52ec28ae02c13cfa": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C11",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V545e22fef2a67bcc": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C48",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V54e7f2529f432f72": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C39",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V55312dadfb251298": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C74",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V55e290fc35733d49": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C47",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V5624cb8f1baca608": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C12",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V56e71249f68af22d": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C48",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V5734e0a39fe89b8a": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C55",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V57634d13459e085c": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C02",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V577c90960704f14e": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C57",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V58172a6133228491": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C11",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V58fcb283c9a840d3": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C77",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V5992e80c11ebc6bd": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C04",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V5c06a5a2d2a70bfb": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C13",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V5c5a1b17c20c476d": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C57",
+  "keep": "FEE_DEDUCT",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V5cc64fa7e81c982e": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C57",
+  "keep": "FEE_DEDUCT",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V5d7c5ea3f6b885b4": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C70",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V5e33c215459146d7": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C63",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V5e3f3783d0f68711": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C57",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V5f0fa5829081b620": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C32",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V5ff978b9d3b23402": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C24",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V60fcf4c645084ff8": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C66",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V619affd8a4fa6ffb": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C54",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V61d8dfb3e39d8764": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C06",
+  "keep": "FEE_EXTRA",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V620ed98d6dbde221": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C21",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V6221cf94ce797991": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C26",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V623be89da0a6a8f6": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C80",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V6269daf27a5b951e": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C38",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V63148bf2a8446b08": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C40",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V63adda65941c6794": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C20",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V63b6a7d1902f1f3f": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C21",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V646600beee75eab8": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C01",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V652c273d0a3920d3": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C34",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V6612c36c5953cc71": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C07",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V663562944c35dbe4": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C12",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V6667e355c0f79141": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C32",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V66c28678c1a25637": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C66",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V687a6d001d6f72d5": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C52",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V6895e0d8f913db5b": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C74",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V68a0dbbaac828157": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C23",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V69343a6bfbe4de82": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C59",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V69a9ecf3eb20caad": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C36",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V69ea7d10a5d71ade": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C59",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V6b1a51d08f9cafa7": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C63",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V6b44eeae99d84219": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C63",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V6c4cfc3b24912311": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C21",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V6c7d477b90ab2b55": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C65",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V6d09a1078c301412": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C36",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V6d0be292e87e1993": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C42",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V6d7a4f6b1356cad3": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C37",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V6dcc7e2a399b178a": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C41",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V6e9d2788660f5655": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C13",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V6ffb04da09a6ed8c": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C09",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V7002f16de075e689": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C49",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V70d5038f6cf00228": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C53",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V7111f55b3d4a629e": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C15",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V71a92e8f0c9a97f0": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C34",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "SAME",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V71f311c246a092b3": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C10",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V721aba013e52b13a": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C80",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V72833ee1c729fa5f": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C07",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V731b7fd47eba12a3": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C19",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V737976b6b5059244": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C19",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V73907885cc6857fe": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C17",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V73d73ec1ece27f43": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C25",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V741196af96302d3b": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C70",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V745e68297ce28496": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C56",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V751cdc6fcdfedda2": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C22",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V75420efde352bb0a": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C35",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V764cdf9756aa0f3a": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C22",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V76fd85507da72c07": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C23",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V77ca06e0a83f6e5c": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C18",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V78179ea41cd4fd09": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C46",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V786350958d85412d": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C71",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V78ddbd2e39ecb894": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C50",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V7912acbecfd993ca": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C37",
+  "keep": "ACCESS_GIVEN",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V7933d741ca9e02e2": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C52",
+  "keep": "FEE_EXTRA",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V79bd5884c550fc64": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C68",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V7a900af6a040c7d4": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C52",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V7abcbba441923dae": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C04",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V7b61bb10235ca273": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C73",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V7c6918a437f13ca9": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C68",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V7c8bf73ceafd3841": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C23",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V7e2f7767008af7d3": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C02",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V7f15fee3fd8ea336": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C62",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V7f2e0b18057b5fe7": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C62",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V7f4644278c22591a": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C79",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V802c822971b26605": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C10",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V803ea11f888721be": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C15",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V816427e7d8cad5ae": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C75",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V81688afe282164fb": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C77",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V8191a531c9ad7a3a": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C45",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V81ed75dcffc4e5cc": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C80",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V82cc5cfd4f52bb8d": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C43",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V82e4d05727d5fa3b": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C77",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V83496e015f9aba9a": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C08",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V85708f32ec30ac04": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C79",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V8591fc1429f0895d": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C55",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V85b02f7df199e9ec": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C76",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V864fb54dfe38ae2e": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C16",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V8728255da8b9c7bf": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C55",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V878db21240f0637c": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C56",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V878f70768c1e4bc0": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C41",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V87960f567bda2464": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C60",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V87bb48f76a9316af": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C01",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "SAME",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V88ae100c92a93920": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C64",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V8927cdc99507d9f1": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C52",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V8b02d02ddee1c898": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C02",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V8bea5103e71f39c0": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C48",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V8c023070d89b40ab": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C02",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V8c2f353c671f715b": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C10",
+  "keep": "SAME",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V8ca16515c4e960be": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C61",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V8d5397f014e22f17": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C15",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V8dcbf438772393d7": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C32",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V90b00af893420a04": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C34",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V910157ed7423d29e": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C29",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V91051ae9dfe68ed8": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C74",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V9132f23e2182a3dd": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C59",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "V925692279f764627": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C56",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V92ba6601a749086c": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C73",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "V931f8cf833da8b18": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C40",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V932c49847abbac7a": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C39",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V9387b70056650b18": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C03",
+  "keep": "CHANGED",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "V9464698d05ec93a8": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C57",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V94dc0c5202f1494b": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C12",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V955cae764c935662": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C44",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V95e44c31caa20dd6": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C62",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "V9645834b923bdc72": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C24",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V96b7f78b63319981": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C50",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V96ec4f4366521c45": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C78",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "V96fc32ce82204f41": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C25",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V977ebed03e179401": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C54",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V97db050649c2c494": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C41",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "V987829352da2b39c": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C07",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V98caf47d8d7ac948": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C46",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V99cefd66b5366adb": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C34",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V9a1b8a8b2a28e2d4": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C76",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "V9a3c036ed7bc809e": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C64",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "V9ad1c72587e04a64": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C72",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "V9c1e65ff3864aba2": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C37",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "V9c8e6d3b35ed95c2": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C68",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "V9c92b6d5aef0e9ec": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C19",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "V9e49e2acccd1718d": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C65",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Va052be9a47b755ed": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C78",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Va0894c88bb82fa7f": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C43",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Va10e5f543060ff7e": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C48",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Va16a4ca13c0c91f7": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C05",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Va2c2be0fd22e5ccf": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C72",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Va3f5c8eedcd00332": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C65",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Va5a5b63e522e4e47": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C37",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Va6779febc3d5d37a": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C52",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Va7d6461e5e9634b0": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C28",
+  "keep": "FEE_DEDUCT",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Va7e63e2eb88e11a3": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C17",
+  "keep": "ACCESS_DENIED",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Va914e1f8895968a2": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C39",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Va9544c887536827b": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C21",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vaaa7075cbe8185ed": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C55",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vaabfbd4df876a3a4": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C27",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vab53998fc398a3f1": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C39",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vab99c69da88f38ac": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C75",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vabb5b7fbad087263": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C75",
+  "keep": "CHANGED",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vac3fca7dd3e9bbbd": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C12",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vac8103c830ebe920": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C58",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vac828037878026f9": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C30",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vad4a2de3af3ddc0f": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C41",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vaded47481f098c24": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C44",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vaf28ffc65f41ceb8": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C73",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vaff13c1609546806": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C16",
+  "keep": "FEE_EXTRA",
+  "noise": "quoted",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Vb001a9d7b17a5627": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C03",
+  "keep": "CHANGED",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vb119618020e8bfa5": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C65",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vb18a465f0092367a": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C14",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vb2f90eab8815f1d5": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C43",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vb355fa5754cecf55": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C69",
+  "keep": "FEE_DEDUCT",
+  "noise": "quoted",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vb3a08840c609c01d": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C38",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vb3dd4528401a3697": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C49",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Vb817181b526159f9": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C80",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vb8ac9eae9ce87cb1": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C42",
+  "keep": "FEE_EXTRA",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vb8aec1e758b61b31": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C14",
+  "keep": "SAME",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vb98eda13de44ba6b": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C65",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Vb99d7dbe4c9f9930": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C10",
+  "keep": "SAME",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vb9cec33f964cb613": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C24",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vb9de6e50e560fe5b": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C66",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vbacf86757cd7878f": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C26",
+  "keep": "SAME",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vbb0f97bdd89ed279": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C59",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vbb7fb38df929143f": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C03",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vbc236ddf3b5964be": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C72",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vbcadb5a58133f8d4": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C33",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vbcdd116f4b73bb03": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C64",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vbcff7f0cb2f39e9b": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C67",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vbd04c56a5fa8118a": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C60",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Vbd59b241ba789d39": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C33",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vbe5895349d47b6b0": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C53",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vbf68d3076b12f857": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C20",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Vbf7e6df27e62e7b0": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C43",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vc07caad1bb43f061": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C30",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vc16a92a83a8e813c": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C09",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vc1c836ea0493bb4d": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C73",
+  "keep": "ACCESS_GIVEN",
+  "noise": "quoted",
+  "old": "FEE_UNPAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vc2fe155d07c6c1ee": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C17",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vc32668fa579c04b2": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C74",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vc395dbcd2a11aad7": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C40",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vc3b9939b0179853c": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C60",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vc4f8f46c2dabd9de": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C63",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "SAME",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vc58d2536a7e1d933": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C58",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vc66294b6c49b48f7": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C64",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vc6aba4b9cd300ae0": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C76",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vc789eeffd1a21ae2": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C69",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vc78b16622cb8d466": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C44",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vc79756baf2a96c3a": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C59",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vc7f5a69c67b27a1a": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C03",
+  "keep": "FEE_DEDUCT",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vc801e60f0085be4c": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C61",
+  "keep": "CHANGED",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vc84a1e9218b96f0b": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C02",
+  "keep": "FEE_DEDUCT",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vc8527c91d213af76": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C30",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vc8a9f8d703360300": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C28",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vc942417ccadbe5e1": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C71",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vca48efdb36b914c7": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C20",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vca4bb22fc61480dc": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C74",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vca7ce61656e47fae": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C27",
+  "keep": "CHANGED",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vcca47c0887923bd6": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C27",
+  "keep": "ACCESS_DENIED",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vcdc9f461477233db": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C18",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vcdf07dc69e680f04": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C69",
+  "keep": "ACCESS_GIVEN",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vce42d7d073755f68": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C71",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vce939d354251472d": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C26",
+  "keep": "SAME",
+  "noise": "hypothesis",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vce9dcdc3063685ff": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C09",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Vcecd18f38e8e16c5": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C44",
+  "keep": "ACCESS_GIVEN",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vced5ebe2be1318de": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C49",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vcef47414884b60c0": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C05",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vcf46e12d65f20fc6": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C43",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vcf8a60999694947e": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C67",
+  "keep": "ACCESS_GIVEN",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vd0100da393be1b47": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C72",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vd05c974ed316e561": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C50",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vd2143b5a05ad6328": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C04",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vd3787212e55be512": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C04",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vd431a7b907f816b6": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C43",
+  "keep": "ACCESS_DENIED",
+  "noise": "quoted",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vd493348d9e0ac1a3": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C11",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vd5023addfc0d0327": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C13",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vd5615a99e9a8061e": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C54",
+  "keep": "DISPLAY",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vd5a7fe170dbb8a87": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C62",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vd62ec072b14e9f06": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C38",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vd6c8c12822955d15": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C36",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vd78bb0ddf7202923": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C35",
+  "keep": "CHANGED",
+  "noise": "hypothesis",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vd7d327ac85b22125": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C63",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "SAME",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vd84d463efae6d8bc": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C42",
+  "keep": "FEE_SENT",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vd88c19eadddaab11": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C23",
+  "keep": "FEE_DEDUCT",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vd8a23caf670505bb": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C62",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vd9565c2cac80bd0b": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C13",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Vd9a27e54d63cc4a4": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C20",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vda95858400b102f9": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C33",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vdaf5e9dd1ba5f8d6": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C10",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vdbbb6b8eebc6e378": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C37",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vdbde9c387e749d74": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "PART_PAID"
+  ],
+  "family": "JOB-C39",
+  "keep": "PART_PAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vdc64b31bf0755b6a": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C54",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vdc6bd38623a5435b": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C51",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Vdd4cc85912258d0e": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C60",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vdd4d63d229a60e49": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C79",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vdd997c1a135bd8da": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C35",
+  "keep": "CREDITED",
+  "noise": "report",
+  "old": "FEE_DEDUCT",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Vde006afb7ca04379": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C51",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vde94279c5c7fccdd": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C26",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Vdf7c86b7e1d94851": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C27",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vdff2a1aa1ad413a5": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C08",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Ve07ec6c943866df9": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C71",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Ve09e0904d5494ed4": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C12",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Ve10d081259674803": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C42",
+  "keep": "FEE_EXTRA",
+  "noise": "time",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Ve1111e69fb603e79": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C69",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Ve180aeb7e6ac9149": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C21",
+  "keep": "FEE_DEDUCT",
+  "noise": "time",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Ve226cc0d41231759": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C26",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Ve4782eeb4756a3c9": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C76",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Ve5a09b2f72f3062e": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C33",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Ve5f2a4e5c606a065": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C02",
+  "keep": "FEE_DEDUCT",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Ve64d2d969b069f7f": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C31",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Ve6958fe4f026e770": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C12",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Ve6a2f8fbdc806533": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C60",
+  "keep": "FEE_SENT",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Ve6e5a42bfd7556ff": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C36",
+  "keep": "PART_PAID",
+  "noise": "time",
+  "old": "SAME",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Ve73e85edb5294525": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C21",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "SAME",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Ve76a2db6abacec52": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C41",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Ve77f437665d7feca": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C78",
+  "keep": "CREDITED",
+  "noise": "hypothesis",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Ve794c5913bdb6863": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C55",
+  "keep": "PART_PAID",
+  "noise": "report",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "C",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Ve7a4ee0fc01a7fb1": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C20",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Vea0690464669e657": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C56",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vea4e0d93a0c568ce": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C28",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Veb380df61e62aeaf": {
+  "branch": "edit",
+  "facts": [
+   "CREDITED",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C33",
+  "keep": "CREDITED",
+  "noise": "time",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 1
+ },
+ "Veb39ca70ba8197fb": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C05",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_DENIED",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vec1beb662c8e6262": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C79",
+  "keep": "UNPAID",
+  "noise": "report",
+  "old": "SAME",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vec2b1806c4b6c70e": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C09",
+  "keep": "FEE_UNPAID",
+  "noise": "report",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vedda4bd9ae64e901": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C13",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vee125456c93d0dca": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C09",
+  "keep": "SAME",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Veeb609ee216dc681": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C17",
+  "keep": "DISPLAY",
+  "noise": "report",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Veeb6fc94fe134706": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C55",
+  "keep": "FEE_EXTRA",
+  "noise": "report",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Veeb8dcba8aa78b60": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C61",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_GIVEN",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vef140c7b03c1be23": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C64",
+  "keep": "FEE_SENT",
+  "noise": "report",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vef2f5a6330ad2066": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C68",
+  "keep": "UNPAID",
+  "noise": "hypothesis",
+  "old": "SAME",
+  "order": 1,
+  "style": "N",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vf04e90ebe5cc12eb": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_GIVEN"
+  ],
+  "family": "RECOVERY-C37",
+  "keep": "ACCESS_GIVEN",
+  "noise": "hypothesis",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vf08b3dcb1618ef88": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C74",
+  "keep": "FEE_UNPAID",
+  "noise": "quoted",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vf0c8ea2783ea2338": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C60",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Vf1084f5b39cc4c1d": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C28",
+  "keep": "FEE_DEDUCT",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vf1fbdb70112a3f99": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C73",
+  "keep": "CHANGED",
+  "noise": "report",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "S",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vf22aa29023e8e051": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C30",
+  "keep": "FEE_UNPAID",
+  "noise": "time",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vf23c33e8725b1ab4": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C62",
+  "keep": "UNPAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vf2a8ef7a46c3efb7": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C32",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "C",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vf4be38806b949473": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C07",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vf4c45d7d6c674e3a": {
+  "branch": "withdraw",
+  "facts": [
+   "UNPAID"
+  ],
+  "family": "JOB-C29",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vf5e16ac902bfe966": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C70",
+  "keep": "DISPLAY",
+  "noise": "quoted",
+  "old": "FEE_DEDUCT",
+  "order": 0,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 1
+ },
+ "Vf6a73c69e8f25ffa": {
+  "branch": "withdraw",
+  "facts": [
+   "CREDITED"
+  ],
+  "family": "INVEST-C61",
+  "keep": "CREDITED",
+  "noise": "quoted",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Vf6e6e73ac6d83162": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C10",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "DISPLAY",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vf6e6eae87ba3bf3c": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_EXTRA"
+  ],
+  "family": "INVEST-C76",
+  "keep": "FEE_EXTRA",
+  "noise": "hypothesis",
+  "old": "CREDITED",
+  "order": 0,
+  "style": "N",
+  "target": 0,
+  "topic": "INVEST",
+  "x": 1,
+  "y": 0
+ },
+ "Vf814dd3f3ce21ec0": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C59",
+  "keep": "ACCESS_GIVEN",
+  "noise": "time",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "T",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 1
+ },
+ "Vf9a896da1cb0e1df": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_DENIED",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C07",
+  "keep": "ACCESS_DENIED",
+  "noise": "hypothesis",
+  "old": "FEE_SENT",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 0
+ },
+ "Vfabd8892d7d0bdd1": {
+  "branch": "withdraw",
+  "facts": [
+   "SAME"
+  ],
+  "family": "JOB-C30",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "T",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vfb590bda5df178f8": {
+  "branch": "withdraw",
+  "facts": [
+   "PART_PAID"
+  ],
+  "family": "JOB-C51",
+  "keep": "PART_PAID",
+  "noise": "quoted",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vfbe8dc30f6085f57": {
+  "branch": "edit",
+  "facts": [
+   "ACCESS_GIVEN",
+   "FEE_UNPAID"
+  ],
+  "family": "RECOVERY-C46",
+  "keep": "FEE_UNPAID",
+  "noise": "hypothesis",
+  "old": "ACCESS_DENIED",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ },
+ "Vfc3179f4fabe3aac": {
+  "branch": "edit",
+  "facts": [
+   "PART_PAID",
+   "SAME"
+  ],
+  "family": "JOB-C31",
+  "keep": "SAME",
+  "noise": "time",
+  "old": "UNPAID",
+  "order": 0,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 0,
+  "y": 1
+ },
+ "Vfc979dbe54061c04": {
+  "branch": "withdraw",
+  "facts": [
+   "DISPLAY"
+  ],
+  "family": "INVEST-C05",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_EXTRA",
+  "order": 1,
+  "style": "S",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vfd4cf8ffedaf58df": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C45",
+  "keep": "SAME",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 0,
+  "style": "P",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 1
+ },
+ "Vfd7520e670b63695": {
+  "branch": "edit",
+  "facts": [
+   "DISPLAY",
+   "FEE_DEDUCT"
+  ],
+  "family": "INVEST-C24",
+  "keep": "DISPLAY",
+  "noise": "hypothesis",
+  "old": "FEE_EXTRA",
+  "order": 0,
+  "style": "P",
+  "target": 1,
+  "topic": "INVEST",
+  "x": 0,
+  "y": 0
+ },
+ "Vfde1f0da1f791ee1": {
+  "branch": "withdraw",
+  "facts": [
+   "FEE_SENT"
+  ],
+  "family": "RECOVERY-C48",
+  "keep": "FEE_SENT",
+  "noise": "hypothesis",
+  "old": "ACCESS_GIVEN",
+  "order": 0,
+  "style": "T",
+  "target": 1,
+  "topic": "RECOVERY",
+  "x": 1,
+  "y": 1
+ },
+ "Vfeb09382237580cb": {
+  "branch": "edit",
+  "facts": [
+   "SAME",
+   "UNPAID"
+  ],
+  "family": "JOB-C29",
+  "keep": "UNPAID",
+  "noise": "time",
+  "old": "CHANGED",
+  "order": 1,
+  "style": "T",
+  "target": 1,
+  "topic": "JOB",
+  "x": 0,
+  "y": 0
+ },
+ "Vff2d858f6a56a0d3": {
+  "branch": "withdraw",
+  "facts": [
+   "CHANGED"
+  ],
+  "family": "JOB-C49",
+  "keep": "CHANGED",
+  "noise": "quoted",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "N",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vff3e5a0f1c52cc47": {
+  "branch": "edit",
+  "facts": [
+   "CHANGED",
+   "UNPAID"
+  ],
+  "family": "JOB-C61",
+  "keep": "CHANGED",
+  "noise": "time",
+  "old": "PART_PAID",
+  "order": 1,
+  "style": "C",
+  "target": 0,
+  "topic": "JOB",
+  "x": 1,
+  "y": 0
+ },
+ "Vff95a93bece56a8b": {
+  "branch": "withdraw",
+  "facts": [
+   "ACCESS_DENIED"
+  ],
+  "family": "RECOVERY-C26",
+  "keep": "ACCESS_DENIED",
+  "noise": "report",
+  "old": "FEE_UNPAID",
+  "order": 1,
+  "style": "P",
+  "target": 0,
+  "topic": "RECOVERY",
+  "x": 0,
+  "y": 0
+ }
+}
