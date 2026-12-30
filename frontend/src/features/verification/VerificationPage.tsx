@@ -123,6 +123,7 @@ export function VerificationPage({ account, item, reload, open }: Props) {
   const { busy, notice, run, error } = useCommand(account)
   const active = session?.state === 'ACTIVE'
   const invite = item.invite_verify !== false && item.route === 'VERIFY' && !dismissed
+  const [contextBusy, pauseQuestion] = useState(false)
   const [generation, reset] = useState(0)
 
   useEffect(() => {
@@ -183,7 +184,7 @@ export function VerificationPage({ account, item, reload, open }: Props) {
     <div aria-live="polite">{busy ? 'Đang cập nhật phiên…' : noticeText}</div>
     <MiraGuide item={item} session={session} open={open}/>
     {session ? <>
-      {active ? <Question key={generation} session={session} busy={busy || !!error}
+      {active ? <Question key={generation} session={session} busy={busy || !!error || contextBusy}
         submit={change}/> : <>
         <Advice session={session} open={open}/>
         {!!session.answers?.length && <details>
@@ -193,7 +194,7 @@ export function VerificationPage({ account, item, reload, open }: Props) {
       </>}
       {active && <ContextPanel key={session.session_id + '-' + session.session_version}
         account={account} assessment={item.assessment_id} session={session}
-        locked={busy || !!error} refresh={reload} submit={change}/>}
+        locked={busy || !!error} pauseQuestion={pauseQuestion} refresh={reload} submit={change}/>}
       <div className="actions footer-actions">
         <small>Thông tin tự khai được lưu tối đa 24 giờ từ khi mở phiên. Điểm ban đầu không thay đổi.</small>
         {session.state !== 'EXPIRED' && <button className="quiet red" disabled={busy} onClick={() => setDeleting(true)}>

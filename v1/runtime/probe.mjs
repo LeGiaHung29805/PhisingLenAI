@@ -618,6 +618,102 @@ async function userScreen() {
   await button('Hoàn tất tư vấn').click()
   await page.getByText(entries.find((e) => e.code === 'SAME').guide, { exact: false }).waitFor()
   report.shortReply = { initial: 'SAME', answer: 'PART_PAID', abstained: 2 }
+  for (const cancel of [true, false]) {
+    step('JOB two facts ' + (cancel ? 'cancel' : 'confirm'))
+    await button('Kiểm tra mới').click()
+    await page.locator('#address').fill(sample.url)
+    await button('Kiểm tra').click()
+    await button('Bắt đầu xác minh').click()
+    await open()
+    const start = proposed.length
+    await say('Mình chưa nộp hồ sơ ứng tuyển.')
+    await page.getByText('Chưa xác định được một thay đổi.', { exact: false }).waitFor()
+    check(proposed.length === start, 'file is not money')
+    await say('Bên nhận vẫn như cũ, mình mới chuyển 50% tiền cọc.')
+    await page.getByText('Có hai ý trong câu.', { exact: false }).waitFor()
+    check(proposed.length === start + 1 && proposed.at(-1).code === 'PART_PAID', 'amount only')
+    await button('Xác nhận dữ kiện').click()
+    await page.getByText('Đã lưu ý thứ nhất.', { exact: false }).waitFor()
+    await button('Hủy xem trước').waitFor()
+    check(proposed.length === start + 2 && proposed.at(-1).code === 'SAME' &&
+      proposed.at(-1).revision === 1, 'beneficiary requires next revision')
+    if (cancel) {
+      await button('Hủy xem trước').click()
+      await page.locator('[data-guidance="v1-JOB-1"]').waitFor()
+      await open()
+      await say('Tui đã chuyển một nửa cọc rồi.')
+      await page.getByText('Không cần xác nhận lại.', { exact: false }).waitFor()
+      check(proposed.length === start + 2, 'no duplicate preview')
+      await say('Tui nộp nửa cọc rồi, giờ họ đổi tài khoản.')
+      await button('Xác nhận dữ kiện').click()
+      check(proposed.length === start + 3 && proposed.at(-1).code === 'CHANGED' &&
+        proposed.at(-1).revision === 1, 'only new fact after cancellation')
+    } else {
+      await button('Xác nhận dữ kiện').click()
+    }
+    const end = page.locator('[data-guidance="v1-JOB-done"]')
+    await end.waitFor()
+    const payee = cancel ? 'CHANGED' : 'SAME'
+    for (const code of ['PART_PAID', payee])
+      await end.getByText(entries.find((e) => e.code === code).guide, { exact: false }).waitFor()
+    check(await end.getByRole('button').count() === 1, 'only finish remains')
+    await button('Hoàn tất tư vấn').click()
+    await page.getByText(entries.find((e) => e.code === payee).guide, { exact: false }).waitFor()
+  }
+  report.financial = []
+  for (const [topic, start, keep, change, edit, drop] of [
+    ['INVEST', 'FEE_DEDUCT', 'DISPLAY', 'FEE_EXTRA',
+     'Đính chính, họ yêu cầu nộp thêm tiền ký quỹ mới cho rút. V1LOCAL',
+     'Xin xóa ý về việc phải nộp phí riêng. V1LOCAL'],
+    ['RECOVERY', 'ACCESS_GIVEN', 'FEE_UNPAID', 'ACCESS_DENIED',
+     'Đính chính, tôi đã chặn yêu cầu điều khiển từ xa. V1LOCAL',
+     'Cứ giữ nguyên ý về phí, tôi xin rút lại thông tin về quyền vào máy. V1LOCAL'],
+  ]) {
+    step('scoped edit and withdrawal ' + topic)
+    await button('Kiểm tra mới').click()
+    await page.locator('#address').fill(sample.url)
+    await button('Kiểm tra').click()
+    await button('Bắt đầu xác minh').click()
+    const first = proposed.length
+    for (const choice of [start, keep]) {
+      await open(topic)
+      await page.getByLabel('Dữ kiện của bạn').selectOption(choice)
+      await button('Xem trước dữ kiện').click()
+      await button('Xác nhận dữ kiện').click()
+      await page.locator('details.supplement:not([open])').waitFor()
+    }
+    const panel = page.locator('[data-guidance="v1-' + topic + '-done"]')
+    await panel.waitFor()
+    for (const sentence of [edit, drop]) {
+      await open(topic)
+      await say(sentence)
+      await button('Xác nhận dữ kiện').waitFor({timeout:30000})
+      const intent = proposed.at(-1)
+      check(intent.topic === topic && intent.code === change && intent.retract === (sentence === drop)
+        && intent.revision === (sentence === drop ? 3 : 2), 'scoped preview')
+      await button('Xác nhận dữ kiện').click()
+      await page.locator('details.supplement:not([open])').waitFor()
+      await panel.getByText(entries.find(e => e.code === keep).guide, {exact:false}).waitFor()
+      check(await panel.getByRole('button').count() === 1 && !(await page.locator('fieldset.question').count()), 'no repeated field')
+      if (sentence === edit) {
+        await panel.getByText(entries.find(e => e.code === change).guide, {exact:false}).waitFor()
+        await open(topic)
+        await say(edit)
+        await page.getByText('Bạn đã xác nhận thông tin này.', {exact:false}).waitFor()
+        check(proposed.length === first + 3, 'no duplicate financial edit')
+        await page.getByText('Bổ sung hoặc rút dữ kiện', { exact: true }).click()
+      }
+    }
+    check(proposed.length === first + 4, 'financial confirmations')
+    await button('Hoàn tất tư vấn').click()
+    await page.getByText(entries.find(e => e.code === keep).guide, {exact:false}).waitFor()
+    for (const stale of [start, change]) {
+      check(!(await page.getByText(entries.find(e => e.code === stale).guide, {exact:false}).count()), 'old advice removed')
+    }
+    report.financial.push({ topic, start, keep, change, confirmations: 4, duplicate: 0, withdrawn: true })
+  }
+  report.jobFlow = { distinctTurns: 2, rejectedUnrelated: 2, duplicateProposals: 0,
+    cancelledNext: 1, final: ['PART_PAID+CHANGED', 'PART_PAID+SAME'] }
 }
 let trace
 async function referenceCheck() {
@@ -669,13 +765,15 @@ async function referenceCheck() {
   await page.goto(origin + '/#/admin/sources')
   await page.getByRole('button', { name: 'Kiểm tra bản lưu' }).click()
   await page.getByText('Đã kiểm tra 29 bản lưu · 12 mục · 24 bước').waitFor()
-  for (const [group, code, label, host] of [
-    ['JOB', 'SAME', 'Giới hạn kết luận', 'mps.gov.vn'],
-    ['INVEST', 'FEE_DEDUCT', 'Giới hạn kết luận', 'www.vcbf.com'],
-    ['RECOVERY', 'FEE_SENT', 'Hồ sơ từng khoản', 'vksbacninh.gov.vn'],
+  for (const [group, code, description, label, host] of [
+    ['JOB', 'SAME', 'Bên nhận cọc vẫn như cũ', 'Giới hạn kết luận', 'mps.gov.vn'],
+    ['INVEST', 'FEE_DEDUCT', 'Phí trừ vào khoản rút', 'Giới hạn kết luận', 'www.vcbf.com'],
+    ['RECOVERY', 'FEE_SENT', 'Đã trả phí dịch vụ', 'Hồ sơ từng khoản', 'vksbacninh.gov.vn'],
   ]) {
     await page.getByLabel('Nhóm tư vấn').selectOption(group)
-    const item = page.locator('li').filter({ has: page.getByText(code, { exact: true }) })
+    const item = page.locator('li').filter({ has: page.getByText(description, { exact: true }) })
+    check((await item.locator('strong').first().getAttribute('title')) === code, 'Vietnamese context label')
+    await item.getByText('Có nguồn trực tiếp, chờ duyệt', { exact: true }).first().waitFor()
     await item.locator('summary').filter({ hasText: label }).click()
     await item
       .locator('a[href^="https://' + host + '/"]')
@@ -718,7 +816,7 @@ async function monitoring() {
   )
   await api('member', admin + '/agentops' + query, null, 'GET', 403)
   await page.getByRole('heading', { name: 'Lưu lượng API' }).waitFor()
-  await page.getByRole('link', { name: 'AgentOps', exact: true }).click()
+  await page.getByRole('link', { name: 'Hoạt động trợ lý', exact: true }).click()
   await page.getByRole('heading', { name: 'Phiên xác minh' }).waitFor()
   const ticket = process.env.PLA_TICKET
   check(ticket && trace, 'ticket')
@@ -747,7 +845,7 @@ async function monitoring() {
   await page.getByRole('link', { name: 'Sự cố', exact: true }).click()
   await page.getByRole('heading', { name: 'Theo dõi sự cố' }).waitFor()
   if (incidents.items.some((i) => i.rule === 'P95_B1')) {
-    await page.locator('.ops-rows').getByText('B1 quá 150 ms', { exact: true }).first().waitFor()
+    await page.locator('.ops-rows').getByText('B1 vượt ngưỡng 150 ms ở p95', { exact: true }).first().waitFor()
   }
   report.incidents = incidents.items.map(({ rule, state, severity, owner_role, sample, observed }) => ({
     rule,
@@ -1063,7 +1161,10 @@ async function run() {
   await monitoring()
 }
 try {
-  if (process.env.PLA_LOAD === '1') await capacity()
+  if (process.env.PLA_FINANCIAL_CASES === '1') {
+    const { exerciseFinancial } = await import('./financial_replay.mjs')
+    await exerciseFinancial({ api, b, check, login, pages, analyze, refs, entries, key, stable, report, step })
+  } else if (process.env.PLA_LOAD === '1') await capacity()
   else if (process.env.PLA_GEMINI_LOAD === '1') await geminiLoad()
   else if (process.env.PLA_GEMINI_TEST === '1') await explain()
   else await run()
@@ -1078,7 +1179,7 @@ try {
             ? 'gemini.json'
             : process.env.PLA_GEMINI_LOAD === '1'
               ? 'gemini-load.json'
-              : 'probe.json',
+              : process.env.PLA_FINANCIAL_CASES === '1' ? 'financial-cases.json' : 'probe.json',
       ),
       JSON.stringify(report, null, 2),
     )

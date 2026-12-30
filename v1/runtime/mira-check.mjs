@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 
-const home = join(process.env.LOCALAPPDATA, 'PhisingLenAI', 'v1-stack')
+const isolated = process.env.PLA_V1_JOB_STACK === '1'
+const home = join(process.env.LOCALAPPDATA, 'PhisingLenAI', isolated ? 'v1-job' : 'v1-stack')
 const read = name => JSON.parse(readFileSync(join(home, name)))
 const { origin, issuer, pin } = read('public.json')
-assert.equal(origin, 'https://127.0.0.1:18443')
-assert.equal(issuer, 'https://127.0.0.1:18444')
+assert.equal(origin, isolated ? 'https://127.0.0.1:19443' : 'https://127.0.0.1:18443')
+assert.equal(issuer, isolated ? 'https://127.0.0.1:19444' : 'https://127.0.0.1:18444')
 assert.match(pin, /^[A-Za-z0-9+/]{43}=$/)
 const samples = read('models/reference.json')
 const show = process.argv[2] === 'open'

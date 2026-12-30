@@ -62,6 +62,8 @@ def assemble():
         "frontend/src/features/admin/Reports.tsx",
         "frontend/src/features/verification/ContextPanel.tsx",
         "frontend/src/services/history.ts",
+        "frontend/src/services/statusVi.ts",
+        "frontend/tests/status-vi.test.mjs",
         "frontend/tests/assessment.test.mjs",
         "frontend/tests/admin.browser.mjs",
         "frontend/tests/test_admin_browser.py",
@@ -105,6 +107,11 @@ def assemble():
         "tests/unit/test_snapshots.py",
     ):
         files[name] = (ROOT / name).read_bytes()
+
+    def edit(source, old, new):
+        if source.count(old) != 1:
+            raise ValueError("unexpected assembly anchor")
+        return source.replace(old, new)
 
     def insert(name, anchor, value):
         source = files[name].decode().replace("\r\n", "\n")
@@ -165,11 +172,6 @@ def assemble():
         raise ValueError("Unknown load test")
     original = original.replace(binding, "json=body, headers=users[i % total_users]")
 
-    def edit(source, old, new):
-        if source.count(old) != 1:
-            raise ValueError("unexpected burst test")
-        return source.replace(old, new)
-
     original = edit(
         original,
         "with socket() as left, socket() as right:",
@@ -209,6 +211,13 @@ def assemble():
     assert width in (4,5,8,10,16)
     pool = Database(dsn,pool_size=width)""",
     )
+    source = edit(
+        source,
+        "    pool = Database(dsn,pool_size=width)",
+        """    if settings.env == 'replay':
+        os.environ["PLA_TRACE_SPOOL"] = str(log_path.with_suffix(".sqlite3").resolve())
+    pool = Database(dsn,pool_size=width)""",
+    )
     files[browser] = source.encode()
 
     from optimize import apply
@@ -218,23 +227,32 @@ def assemble():
     for name in (
         "src/phisinglenai/inference/replay_native.py",
         "src/phisinglenai/persistence/replay_warm.py",
+        "src/phisinglenai/observability/durable.py",
+        "src/phisinglenai/persistence/wire.py",
         "src/phisinglenai/agents/guided.py",
         "src/phisinglenai/agents/v1_decisions.json",
         "tests/latency_probe.py",
         "tests/unit/test_v1_gemini.py",
         "tests/unit/test_v1_guided.py",
         "tests/unit/test_v1_input.py",
+        "tests/unit/test_v1_admission.py",
+        "tests/unit/test_v1_features.py",
         "src/phisinglenai/agents/v1_review.json",
         "src/phisinglenai/agents/reference_review.py",
         "src/phisinglenai/agents/gemini_explain.py",
         "src/phisinglenai/agents/context_bridge.py",
         "src/phisinglenai/agents/local_input.py",
+        "tests/integration/test_v1_journal.py",
+        "tests/integration/test_v1_trace.py",
         "tests/integration/test_v1_connected.py",
         "tests/integration/test_v1_model.py",
     ):
         if name in files:
             raise ValueError(name)
         files[name] = (overlay / name).read_bytes()
+    from status_vi import apply as vietnamese_status
+
+    vietnamese_status(files)
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())}
     if not DEST.resolve().is_relative_to(ROOT.resolve()):
         raise ValueError("Destination must be inside the integration worktree")

@@ -26,11 +26,15 @@ class Composition(unittest.TestCase):
             for module in (
                 "features/verification/ContextPanel.tsx",
                 "features/admin/ReferenceCheck.tsx",
-                "features/admin/Reports.tsx",
+                "services/statusVi.ts",
                 "services/history.ts",
             ):
                 relative = Path("frontend/src") / module
                 self.assertEqual((Path(folder) / relative).read_bytes(), (assemble.ROOT / relative).read_bytes())
+            reports = (Path(folder) / "frontend/src/features/admin/Reports.tsx").read_bytes()
+            self.assertIn(b"current.sha256 !== receipt.sha256", reports)
+            self.assertIn(b"services/statusVi", reports)
+            self.assertIn(b"pauseQuestion={pauseQuestion}", source)
             page.unlink()
             assemble.assemble()
             self.assertEqual(page.read_bytes(), source)

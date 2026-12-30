@@ -1,6 +1,6 @@
 # Chạy V1 trên máy Windows
 
-[Đặc tả kết nối](../spec.md) · [Báo cáo P0](../p0-guided-report.md) · [Kết quả hệ thống](../p0-guided-evidence.json) · [Kết quả HTTPS](../p0-guided-live.json)
+[Bản INVEST, RECOVERY và trace](../p0-financial-report.md) · [Bản JOB và B1](../p0-job-report.md) · [Cụm cổng 19443](#hồi-quy-job-và-phép-thử-tải-từng-người) · [Đặc tả kết nối](../spec.md) · [Báo cáo P0 trước](../p0-guided-report.md) · [Kết quả hệ thống](../p0-guided-evidence.json) · [Kết quả HTTPS](../p0-guided-live.json)
 
 ## Mira trên V1 đã cài
 
@@ -169,3 +169,137 @@ Bài `capacity --warm-sockets` mở trước số kết nối tương ứng bằ
 Bật thêm `PLA_PROFILE_B1=1` cho lượt riêng để thu các khoảng thời gian lồng nhau trong từng API và lấy mẫu trạng thái PostgreSQL. Thu thập có chi phí. Không cộng tổng các khoảng hoặc dùng nhóm này để chứng nhận SLO. Tắt đo chi tiết khi kiểm lại tải. Bộ kiểm thử giới hạn số luồng BLAS cho mỗi tiến trình giống cấu hình cụm. Cần đủ bộ nhớ cho trình duyệt, sáu API, cơ sở dữ liệu và các tiến trình thử tạm thời.
 
 Dùng `v1/receipts.py` với bốn thư mục kết quả PG16, PG18, browser và XAI cùng `--out v1/p0-guided-evidence.json`. Sau đó dùng `v1/runtime/application_proof.py` với hai thư mục burst PG18, `--guided`, `--profile` kèm các thư mục đo chi tiết, `--loads` kèm hai bản lưu tải mặc định và tải 10, `--additional` kèm các tệp HTTPS bổ sung. Tải 30 và lượt HTTPS cuối được đọc từ thư mục riêng của dịch vụ. Bộ tổng hợp kiểm đối chiếu bản lắp, sổ gửi, kết quả giao diện, quyền truy cập và bản phục hồi rồi ghi `v1/p0-guided-live.json`.
+
+## Hồi quy JOB và phép thử tải từng người
+
+Xem [đặc tả](../spec.md) và [kết quả](../p0-job-report.md). Đợt kiểm này sử dụng cụm riêng để không thay đổi cụm đang chạy trên 18443. Đặt `$env:PLA_V1_JOB_STACK = '1'` trước mọi lệnh `stack.py`, kiểm RAG và tổng hợp. Địa chỉ riêng là [https://127.0.0.1:19443](https://127.0.0.1:19443), DB ở 19447, dữ liệu trong `%LOCALAPPDATA%/PhisingLenAI/v1-job`. Bỏ biến để trở về cụm mặc định. Không chép khóa, tài khoản, phiên đăng nhập hoặc tệp dữ liệu PostgreSQL giữa hai cụm. Dùng `init --models` và bản mô hình đã kiểm hash nếu chưa có cụm riêng. Dùng `compile` hoặc mô-đun native đã đối chiếu cả nguồn và tệp nhị phân. Chỉ `bootstrap` với cơ sở dữ liệu tạm mới hoặc bản KB thử được phép cập nhật. Sau đó chạy `scale --workers 6`. Khi hết nhu cầu, dùng `stop` trong chính môi trường có biến trên.
+
+Dùng thư mục gốc của worktree V1. Giữ đúng mô-đun native, replay và biến môi trường của mục trên. Chọn vị trí lưu bằng `--evidence-dir` nếu muốn tách tệp đo khỏi ổ mã nguồn. Dữ liệu của mỗi lượt nằm trong thư mục con độc lập. Không ghi đường dẫn bí mật, câu bổ sung hoặc danh tính vào báo cáo.
+
+```powershell
+$py = 'artifacts/runs/app/.venv/Scripts/python.exe'
+$env:PYTHONPATH = (Resolve-Path 'artifacts/runs/app/src').Path
+$env:PLA_PREFILL = '1'
+$env:PLA_DISTINCT_USERS = '1'
+$env:PLA_TEST_WORKERS = '6'
+$env:PLA_TEST_POOL = '8'
+$env:PLA_REPLAY_POOL = '1'
+$env:PLA_V1_JOB_STACK = '1'
+$checks = Join-Path $env:LOCALAPPDATA 'PhisingLenAI/v1-job/job-checks'
+& $py v1/runtime/guided_eval.py
+& $py v1/runtime/job_eval.py
+& $py v1/runtime/job_replay.py
+& $py v1/runtime/test_job_proof.py
+$env:PLA_STEADY_GENERIC = '0'
+$env:PLA_STEADY_TLS = '0'
+& $py v1/verify.py steady --pg-bin $pg18 --replay $replay --evidence-dir $checks
+if ($LASTEXITCODE) { throw 'Kiểm tra lại thư mục Evidence của lượt HTTP' }
+$env:PLA_STEADY_TLS = '1'
+& $py v1/verify.py steady --pg-bin $pg18 --replay $replay --evidence-dir $checks
+if ($LASTEXITCODE) { throw 'Kiểm tra lại thư mục Evidence của lượt HTTPS' }
+$env:PLA_STEADY_TLS = '0'
+```
+
+- `$pg18` là thư mục bin chứa PostgreSQL 18. `$replay` là thư mục cha của `reference.json` và hai bộ mô hình. Chạy `api` lần lượt trên PG16 và 18, `browser` trên PG16, `xai` và `burst` trên PG18 như phần trước. Dùng `PLA_PROFILE_B1=1` cho lượt chẩn đoán riêng. Phép đo `steady` khởi động từng tiến trình và chỉ bắt đầu sau khi đủ sáu API. Mỗi người dùng một kết nối và có tối đa một yêu cầu đang xử lý. Đo cả lượt đầu, không thử lại POST. Lượt HTTP dùng PG tạm với `-F`. Lượt `PLA_STEADY_TLS=1` khởi động [gateway](edge.mjs) và DB riêng có `fsync`, `synchronous_commit` bật. Chứng chỉ cục bộ chỉ tồn tại trong lúc đo. Dùng danh tính từ fixture đã xác thực. Không tính thời gian đăng nhập trong p95. Kết quả HTTPS cùng tài khoản trên PG15 lưu riêng.
+- Chẩn đoán tùy chọn cho `steady` trên cụm tạm gồm `PLA_STEADY_GENERIC=1` để thử kế hoạch SQL chung hoặc `PLA_TEST_WORKERS=10` với `PLA_TEST_POOL=4` để thử cách chia tài nguyên. Mỗi thay đổi đo một lượt riêng, sau đó trả lại mặc định. Bộ chấm không cho dùng hai cấu hình này thay các lượt sáu API. Khi lỗi DB, kiểm tệp `db-errors-*.jsonl` bên cạnh `steady.json`. Mỗi dòng chỉ có nhóm bảng, SQLSTATE hoặc `unknown` và cờ mất kết nối.
+- Với `PLA_REPLAY_POOL=1` và host chính xác `127.0.0.1`, luôn kiểm tra trạng thái đóng và lỗi ở driver. Chỉ gửi ping khi kết nối được mượn sau ít nhất 250 ms từ lúc kết nối hoặc ping trước. Nếu socket hỏng trong khoảng này, thao tác đầu tiên có thể báo lỗi. Để khôi phục ping mỗi lượt mượn, bỏ biến này khỏi môi trường chạy thử và khỏi tham số `service` của launcher, khởi động lại API. Không áp dụng cho máy đích mặc định.
+- Mở cụm bằng `stack.py start` cho đợt không gọi Gemini. Chạy lần lượt `probe`, `rag_check.py`, `rag_replay.py`, `capacity`, sao chép riêng mỗi `capacity-6.json` rồi chạy `restore` khi không còn ghi dữ liệu. So sánh cùng bản lắp, mỗi đợt cách nhau hơn hai giây để tách 192 trace B1. Giữ thư mục có lượt đo PG18 HTTPS trước khi sửa và bản tái hiện sự cố. Lượt burst trước lấy từ hồ sơ đã khóa của đợt JOB.
+- Dùng `v1/receipts.py` với bốn thư mục API PG16, PG18, trình duyệt và XAI theo thứ tự, thêm `--out v1/p0-financial-evidence.json`. [Bộ tổng hợp](job_proof.py) luôn nhận burst PG18 mới từ kết quả tích hợp. Truyền thư mục đo `steady` HTTPS của bản JOB ngay trước thay đổi, `--old-faults` cho thư mục tái hiện lỗi ghi trace trên bản cũ, `--after` nếu có lượt bổ sung, `--profile` cho chẩn đoán, `--steady` cho kết nối riêng và `--https` cho các tệp tải PG15. Chạy khi dịch vụ và bộ quan sát còn hoạt động. Tệp kết quả là `v1/p0-financial-live.json`.
+- Với `--steady` truyền ít nhất hai thư mục có `suite.json` đạt, gồm HTTP thường và HTTPS bền vững của PG18. Ghi rõ thứ tự các lượt trong báo cáo. Thêm `--incomplete-steady` nếu có thư mục bài cũ dừng trước khi lưu mức bị thiếu trace, có `test.log` ghi so sánh số trace. Đợt mới luôn lưu số đếm trước khi dừng. Không dùng lượt thiếu thay lượt đầy đủ. Đọc `b1_latency` và `incomplete_steady`. Dùng `--require-slo` khi xét phát hành. Mã thoát 2 cho biết p95 có mức ≥ 150 ms hoặc còn lượt thiếu trace. Mã 0 khi bỏ cờ chỉ xác nhận đã tổng hợp được bằng chứng.
+
+## V1 · Kiểm lại 33 lượt INVEST và RECOVERY, B1 và trace
+
+[Đặc tả](../spec.md) · [Báo cáo](../p0-financial-report.md) · [Bảy tình huống lỗi](../overlay/tests/integration/test_v1_trace.py) · [Kiểm tra trình duyệt qua HTTPS](financial_replay.mjs)
+
+Dùng cấu hình ở mục trên. Chọn đúng `PLA_V1_JOB_STACK=1` trong từng cửa sổ PowerShell. Không đưa khóa Gemini vào môi trường thử. `PLA_REPLAY_POOL=1` với PostgreSQL trên 127.0.0.1 bật nhóm lệnh ghi trong replay khi driver hỗ trợ. Đặt `PLA_WIRE_BATCH=0` trước khi chạy máy chủ đo để đối chứng riêng với lệnh tuần tự. Launcher không kế thừa biến tùy ý của shell. Khi cần đổi cấu hình cụm đang phục vụ, truyền biến đó tường minh ở `service` và khởi động lại. Không thay đổi độ bền hoặc hạn chờ của DB.
+
+Cấu hình đo mặc định gồm `PLA_V1_JOB_STACK=1`, `PLA_REPLAY_POOL=1`, `PLA_PREFILL=1`, `PLA_TEST_WORKERS=6`, `PLA_TEST_POOL=8` và `PLA_DISTINCT_USERS=1`. Bật mô-đun native như hướng dẫn phía trên. Cả sáu API replay đều nhận tối đa hai lượt xử lý `POST /analyze` cùng lúc trong mỗi tiến trình. Bắt đầu tính thời gian trace trước khi xếp hàng. Không chiếm lượt xử lý khi chờ tải thân yêu cầu. Sau khi lắp bản mới, chạy `stop` rồi `start` trên cụm thử riêng nếu còn tiến trình của bản cũ. Chỉ khởi động lại đúng cụm thử này. Giữ nguyên bộ kiểm soát truy cập, hạn mức và cơ chế tính thời gian từ client.
+
+Dùng `verify.py api` riêng cho PG16 và PG18, `browser` trên PG16 và `xai` trên PG18. Lệnh `receipts.py` so SHA-256 trong bốn tệp `build.json` với bản đã lắp. Kết quả cũ không có tệp phiên bản được lưu để đọc đối chiếu, không truyền lẫn cho bộ tổng hợp mới. `job_proof.py` kiểm thêm phiên bản khi khởi động API, probe, ca tài chính và tải PG15. Nếu mã thay đổi, cần đo lại.
+
+`verify.py trace` chỉ chạy trên DB mới dùng một lần. Phép thử có tạo trigger tạm, khóa bảng và mô phỏng lỗi sau commit. Không gọi trực tiếp tệp kiểm thử với DSN thật. Cả hai lượt `api` cũng chạy bảy ca này. `--old-faults` cần thư mục kết quả lỗi đo trước sửa. `--steady` cần thư mục từ cả HTTP và HTTPS của cùng bản. `--https` chỉ nhận các tệp PG15 đo trong đợt này. Cờ `--profile` dành cho các lần phân tích tùy chọn. Giữ kết quả trước và sau ở thư mục khác nhau để so sánh.
+
+`financial_cases.py` dùng 33 lượt mà bộ đọc tại `e60e5109eb3e` không đề xuất. Chỉ đưa hai mã ban đầu vào phiên tổng hợp. Câu sửa được xử lý tại worker trên trình duyệt qua pipe cục bộ. Sau khi đọc lại mã từ DB, đối chiếu với nhãn ở tiến trình chấm. Mỗi xác nhận cuối được gửi lặp có chủ đích với cùng request_id để kiểm tính lặp an toàn. Không bật hoặc gửi yêu cầu tới nhà cung cấp. Đợi hạn mức tài khoản thử làm mới nếu vừa chạy nhiều lượt. Không chạy các bài tải hoặc khôi phục song song với bài này.
+
+```powershell
+$env:PLA_V1_JOB_STACK = '1'
+$env:PYTHONPATH = (Resolve-Path 'artifacts/runs/app/src').Path
+$py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
+$entry = 'v1/runtime/stack.py'
+& $py $entry status
+& $py $entry probe
+& $py v1/runtime/financial_cases.py
+& $py v1/runtime/guided_eval.py
+& $py v1/runtime/job_eval.py
+& $py v1/runtime/job_replay.py
+& $py v1/runtime/rag_check.py
+& $py v1/runtime/rag_replay.py
+```
+
+Sau mỗi lệnh chỉ tiếp tục nếu lệnh thành công. Mở lại bằng `start` và kiểm `status` nếu máy vừa khởi động. Đợi heartbeat đầu của observer và maintenance. Để tổng hợp, đặt các biến đường dẫn theo thư mục Evidence của từng lần đo. `$before` chỉ lượt HTTPS 30 danh tính trước thay đổi. `$faults` là bài tái hiện lỗi trước thay đổi. `$capacity` là đường dẫn bản sao tệp tải PG15 sau `capacity`. Dùng `restore` sau khi đo và không còn lưu lượng.
+
+```powershell
+& $py v1/receipts.py $api16 $api18 $browser $xai --out v1/p0-financial-evidence.json
+& $py v1/runtime/job_proof.py $before --old-faults $faults --steady $http $tls --https $capacity --require-slo
+```
+
+Bộ chấm giữ `p0-job-evidence.json` và `p0-job-live.json` làm mốc cũ. `--require-slo` trả mã 2 khi có mức p95 chưa đạt hoặc bài thiếu trace được truyền vào. Không dựa vào mã thoát của bài kiểm chức năng để quyết định phát hành.
+
+Để đo tách phần chờ khi chạy `verify.py steady` trên PG18 với HTTPS, đặt `PLA_DIAG_QUEUE=1` cho riêng tiến trình đo. [Bộ đo](../queue_probe.py) bọc hai lần chờ semaphore, kiểm số lần lấy lượt khớp từng cửa sổ rồi xuất `admission.json` trong thư mục Evidence. Sử dụng thời gian trung bình của từng bước. Tệp `resources.json` bổ sung thời gian CPU của sáu API và trạng thái chờ của các phiên PostgreSQL trong DB thử. Một phiên có thể xuất hiện trong nhiều mẫu, không suy ra tỷ lệ thời gian từ số lượt quan sát. Các hàm lồng nhau có thời gian chồng lấp. Tách các tệp tạm theo tiến trình, không đưa chúng vào Git. Bỏ biến này khi đo chính thức. Không truyền lượt chẩn đoán cho `job_proof.py --steady`. [Kết quả đối chứng](../p0-financial-study.json) tách bản thử bên ngoài ứng dụng và phép đo trên bản tích hợp.
+
+## Hàng đợi B1 và nhật ký trace của V1
+
+[Đặc tả](../spec.md) · [Báo cáo](../p0-queue-report.md) · [Bằng chứng](../p0-queue-live.json)
+
+Cụm kiểm thử dùng `PLA_V1_JOB_STACK=1` và thư mục riêng `v1-job`. Sau khi lắp bản mới, khởi động lại bằng launcher để sáu API cùng nhận đường dẫn `PLA_TRACE_SPOOL` trong cụm. Đặt trên đĩa cục bộ, giới hạn quyền truy cập cho tài khoản dịch vụ. Không dùng chung giữa các cụm. Không xóa hoặc ghi đè tệp trong khi khởi động lại. Khi chuyển DB, kiểm tra hết mục chờ trước.
+
+```powershell
+$env:PLA_V1_JOB_STACK = '1'
+$py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
+$entry = 'v1/runtime/stack.py'
+& $py $entry status
+& $py $entry journal
+```
+
+Nếu còn mục chờ, kiểm tra khả năng ghi DB, dung lượng đĩa và quyền thư mục. Theo dõi số mục, tuổi và số lần thử. Cảnh báo khi có mục cách ly, không đọc được tệp hoặc còn tồn từ 90 giây. Kiểm tra các mã `TRACE_JOURNAL_RETRY`, `TRACE_JOURNAL_BLOCKED` và `TRACE_JOURNAL_EXPIRED` trong log vận hành. Đối soát với DB bằng công cụ quản trị được cấp quyền. Không đưa nội dung tệp vào ticket, không sửa bản ghi cách ly bằng tay, không phát lại POST của người dùng. Chỉ xác nhận đã phục hồi khi hàng đợi hết và đã kiểm tra các mốc gốc.
+
+### Diễn tập, đo tải và chấm
+
+Dùng cùng thư mục replay, DLL, mã kiểm và biến môi trường như bài kiểm tích hợp ở trên. Biến `$runner` là Python chạy bộ lắp, `$pg16` và `$pg18` là đường dẫn thư mục bin, `$replay` là bộ tham chiếu và `$evidence` là thư mục riêng ngoài repo. Bài `restart` chỉ dừng cưỡng bức tiến trình con của chính nó trong môi trường thử tạm. Không thực hiện trên DB đang phục vụ.
+
+```powershell
+$env:PLA_TEST_POOL = '8'
+$env:PLA_TEST_WORKERS = '6'
+$env:PLA_REPLAY_POOL = '1'
+$env:PLA_DISTINCT_USERS = '1'
+$env:PLA_PREFILL = '1'
+foreach ($db in $pg16, $pg18) {
+    & $runner v1/verify.py restart --pg-bin $db --replay $replay --evidence-dir $evidence
+    if ($LASTEXITCODE) { throw 'restart' }
+}
+$env:PLA_STEADY_TLS = '1'
+$env:PLA_DIAG_QUEUE = '1'
+& $runner v1/verify.py steady --pg-bin $pg18 --replay $replay --evidence-dir $evidence
+Remove-Item Env:PLA_DIAG_QUEUE
+if ($LASTEXITCODE) { throw 'diagnostic' }
+foreach ($tls in '0', '1', '1', '1') {
+    $env:PLA_STEADY_TLS = $tls
+    & $runner v1/verify.py steady --pg-bin $pg18 --replay $replay --evidence-dir $evidence
+    if ($LASTEXITCODE) { throw 'steady' }
+}
+```
+
+Chạy tuần tự. Mỗi lượt HTTPS dùng 10/20/30 tài khoản độc lập. Ghi lại đường dẫn Evidence của từng lệnh. Không khởi động cùng lúc hai nhóm worker của bài M12 trên một máy thiếu tài nguyên. Khi một worker chưa sẵn sàng sau 40 giây, lưu kết quả và chạy lại nguyên bộ với cùng timeout. Không thay một lần đo chậm đã hoàn thành bằng lượt đo lại. Với cụm PG15, chạy lại `probe`, các bộ Agent và RAG ở trên, sau đó `capacity` hai lần. Sao chép `capacity-6.json` ra hai tệp riêng sau từng lần. Cuối cùng chạy `restore` và `status`. Chấm ngay khi dữ liệu đo còn trong DB. Các biến dưới đây trỏ tới từng thư mục Evidence hoặc tệp đo tương ứng. Giữ mẫu trước sửa, bao gồm hai bài khởi động lại đã tái hiện được lỗi. Giữ mọi lần đo tải chính thức của cùng cấu hình trong `--steady`.
+
+```powershell
+& $py v1/receipts.py $api16 $api18 $browser $xai --out v1/p0-queue-evidence.json
+if ($LASTEXITCODE) { throw 'receipts' }
+& $py v1/runtime/queue_proof.py $before --old-faults $faults `
+    --old-restart $oldCrash --restart $restart16 $restart18 `
+    --waits $oldDiag $newDiag --steady $http $tls1 $tls2 $tls3 `
+    --https $capacity1 $capacity2
+```
+
+Mã 0 cần đủ bằng chứng và mọi mức tải yêu cầu đều dưới 150 ms. Mã 2 ghi kết quả có mức chưa đạt. Lỗi kiểm tra dữ liệu cần điều tra trước khi kết luận. Không lấy kết quả lần trước nếu lệnh hiện tại dừng sớm.
+
+Nếu cần đối chứng PG15, lưu bản sao của cả hai tệp đo bình thường trước. Chạy `& $py v1/runtime/live_waits.py` cho B1 rồi lưu `waits-6.json`. Chạy `& $py $entry capacity --warm-sockets` hai lần, mỗi lần lưu một bản sao `capacity-6.json`. Chừa ít nhất bốn giây giữa các lần đo và để script chờ hạn mức nếu cần. Chạy lại `restore` và `status`. Bổ sung `--pg-waits $waits --warmed $warm1 $warm2` cho `queue_proof.py`. Hai tùy chọn đi cùng nhau. Phép chấm không lấy các mẫu chẩn đoán vào tập đo chính thức.

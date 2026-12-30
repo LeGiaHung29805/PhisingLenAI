@@ -29,7 +29,7 @@ def profile(folder):
             "parallel": p,
             "p95_ms": header["p95_ms"],
             "mean": {
-                key: round(mean(r[key] for r in batch), 2)
+                key: round(mean(r.get(key, 0) if key == "ping" else r[key] for r in batch), 2)
                 for key in (
                     "checkout_n",
                     "statements_n",

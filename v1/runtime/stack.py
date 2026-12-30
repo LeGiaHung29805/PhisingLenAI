@@ -29,7 +29,8 @@ from psycopg import sql
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 APP = ROOT / "artifacts/runs/app"
-HOME = Path(os.environ["LOCALAPPDATA"]) / "PhisingLenAI/v1-stack"
+ISOLATED = os.getenv("PLA_V1_JOB_STACK") == "1"
+HOME = Path(os.environ["LOCALAPPDATA"]) / "PhisingLenAI" / ("v1-job" if ISOLATED else "v1-stack")
 PG = Path(os.environ["ProgramFiles"]) / "PostgreSQL/15/bin"
 PY = APP / ".venv/Scripts/python.exe"
 HOST = "127.0.0.1"
@@ -42,6 +43,15 @@ PUBLIC = {
     "pg": 18447,
 }
 PORTS = [18445, 18446, 18448, 18449, 18450, 18451]
+if ISOLATED:
+    PORTS = [port + 1000 for port in PORTS]
+    PUBLIC.update(
+        origin="https://127.0.0.1:19443",
+        issuer="https://127.0.0.1:19444",
+        audience="https://127.0.0.1:19443/api",
+        ports=PORTS[:2],
+        pg=19447,
+    )
 if (HOME / "public.json").is_file():
     current = json.loads((HOME / "public.json").read_bytes())["ports"]
     if current not in (PORTS[:2], PORTS[:4], PORTS):
@@ -95,6 +105,7 @@ def env(**values):
         "PYTHONUTF8": "1",
         "PYTHONPATH": str(APP / "src"),
         "PLA_HOME": str(HOME),
+        "PLA_V1_JOB_STACK": str(int(ISOLATED)),
         "PYTHONDONTWRITEBYTECODE": "1",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
@@ -102,7 +113,7 @@ def env(**values):
     }
 
 
-def certificates():
+def certificates(folder=HOME):
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "PhisingLenAI loopback")])
     now = datetime.now(UTC)
@@ -120,8 +131,8 @@ def certificates():
         )
         .sign(key, hashes.SHA256())
     )
-    (HOME / "server.pem").write_bytes(cert.public_bytes(serialization.Encoding.PEM))
-    (HOME / "server.key").write_bytes(
+    (folder / "server.pem").write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    (folder / "server.key").write_bytes(
         key.private_bytes(
             serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
         )
@@ -156,7 +167,7 @@ def provision(model_dir):
             or digest((folder / WEIGHT_FILE[mode]).read_bytes()) != WEIGHTS[mode]
         ):
             raise ValueError("Unexpected research bundle")
-    for port in [18443, 18444, *PUBLIC["ports"], PUBLIC["pg"]]:
+    for port in [PUBLIC["pg"] - 4, PUBLIC["pg"] - 3, *PORTS, PUBLIC["pg"]]:
         with socket.socket() as sock:
             sock.bind((HOST, port))
     HOME.mkdir(parents=True)
@@ -218,7 +229,7 @@ def provision(model_dir):
         secret.unlink()
     with (HOME / "pg/postgresql.conf").open("a", encoding="utf8") as out:
         out.write(
-            "\nlisten_addresses='127.0.0.1'\nport=18447\njit=off\ntimezone='UTC'\nlog_min_error_statement=panic\nlog_parameter_max_length_on_error=0\n"
+            f"\nlisten_addresses='127.0.0.1'\nport={PUBLIC['pg']}\njit=off\ntimezone='UTC'\nlog_min_error_statement=panic\nlog_parameter_max_length_on_error=0\n"
         )
     start_pg()
     database()
@@ -577,7 +588,7 @@ def start(explain_key=None):
     records = managed()
     active = any(name.startswith("api") for name in records)
     if not active:
-        write("api-profile.json", {"gemini": bool(explain_key)})
+        write("api-profile.json", {"gemini": bool(explain_key), "build": build_id()})
     elif gemini_active() and not explain_key:
         for port in PUBLIC["ports"]:
             pid, tick = records.get("api" + str(port), (None, None))
@@ -612,7 +623,9 @@ def start(explain_key=None):
             SNAPSHOT_ROOT=str(HOME / "snapshots"),
             **({"GEMINI_API_KEY": explain_key, "PLA_GEMINI_EXPLAIN": "1"} if explain_key else {}),
             PLA_REVIEW_ARCHIVE=str(review_archive()),
+            PLA_TRACE_SPOOL=str(HOME / "trace-journal" / "events.sqlite3"),
             PLA_PREFILL="1",
+            PLA_REPLAY_POOL="1",
             DB_POOL_SIZE="8",
             REQUESTS_PER_MINUTE="1200",
             **native(),
@@ -736,6 +749,8 @@ def capacity(warm_sockets=False):
         if stages.get(stage, {}).get("n") != 192:
             raise ValueError("Incomplete B1 telemetry or concurrent traffic")
     run.update(b1_stages=stages, extra_sends=0)
+    if ISOLATED:
+        run["build"] = read("api-profile.json").get("build")
     write(name, run)
 
 
@@ -775,6 +790,26 @@ def stop():
     write("process.json", {})
     if not pg("pg_ctl", "status", check=False).returncode:
         pg("pg_ctl", "-m", "fast", "-w", "stop")
+
+
+def journal_counts():
+    """Read aggregates only. Missing or unreadable storage is not an empty queue."""
+    import sqlite3
+    from contextlib import closing
+
+    path = HOME / "trace-journal" / "events.sqlite3"
+    try:
+        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            count, blocked, retries, created = db.execute("""
+                SELECT count(*),coalesce(sum(blocked),0),coalesce(sum(tries),0),min(created)
+                FROM pending
+            """).fetchone()
+        return {
+            "pending": count - blocked, "blocked": blocked, "retries": retries,
+            "oldest_seconds": max(0, int(time.time() - created)) if count else 0,
+        }
+    except (sqlite3.Error, OSError):
+        return None
 
 
 def status(verbose=True, ready=True):
@@ -819,6 +854,8 @@ def status(verbose=True, ready=True):
         job = read("work.json") if (HOME / "work.json").exists() else {}
         queue = read("queue.json") if (HOME / "queue.json").is_file() else {}
         checks["queue"] = bool(queue.get("ok") and time.time() - queue["at"] < 90)
+        journal = journal_counts()
+        checks["trace_journal"] = bool(journal and not journal["blocked"] and journal["oldest_seconds"] < 90)
         checks["maintenance"] = bool(job.get("ok") and time.time() - job["at"] < 1000)
     if verbose:
         print(json.dumps(checks))
@@ -992,6 +1029,8 @@ def probe():
                     raise ValueError("Raw marker in storage")
         result = read("probe.json")
         result.update(trace_audited=n, revoked_ticket=True, marker_tables=4, dispatch_ledger=0)
+        if ISOLATED:
+            result["build"] = read("api-profile.json").get("build")
         write("probe.json", result)
         print("Access audited, ticket revoked, marker absent.")
     finally:
@@ -1168,6 +1207,7 @@ if __name__ == "__main__":
             "install-review",
             "build",
             "start",
+            "journal",
             "status",
             "stop",
             "probe",
@@ -1244,6 +1284,10 @@ if __name__ == "__main__":
             raise SystemExit("Local services changed during the test.")
     elif args.cmd == "probe":
         probe()
+    elif args.cmd == "journal":
+        stats = journal_counts()
+        print(json.dumps(stats))
+        sys.exit(0 if stats and not stats["blocked"] and not stats["pending"] else 1)
     elif args.cmd == "status":
         sys.exit(0 if status() else 1)
     elif args.cmd == "restore":

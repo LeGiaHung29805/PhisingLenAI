@@ -186,3 +186,19 @@ def apply(files):
             anchor
             + " as sql_text\nfrom functools import lru_cache\ntext = lru_cache(maxsize=32)(sql_text)",
         )
+
+    from hotpath import apply as optimize_transactions
+
+    optimize_transactions(files)
+
+    from trace_delivery import apply as enable_trace_delivery
+
+    enable_trace_delivery(files)
+
+    from replay_io import apply as optimize_wire
+
+    optimize_wire(files)
+
+    from replay_features import apply as optimize_features
+
+    optimize_features(files)

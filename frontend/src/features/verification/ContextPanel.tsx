@@ -5,10 +5,18 @@ import type { Account, Session, Answer } from '../../services/history'
 import type { components } from '../../services/api.generated'
 
 type Schema = components['schemas']
-type Props = { account: Account, assessment: string, session: Session, locked: boolean, refresh: () => void, submit: (body: Answer) => void }
+type Props = { account: Account, assessment: string, session: Session, locked: boolean, pauseQuestion: (paused: boolean) => void, refresh: () => void, submit: (body: Answer) => void }
 type Option = { topic: string, code: string, label: string }
 type Confirm = Schema['ContextConfirm']
-type Preview = { payload: Confirm, before: string | null, next: string, remove: boolean }
+type Preview = { payload: Confirm, before: string | null, next: string, remove: boolean, follow?: Option }
+type Match = { topic: string; code: string; retract: boolean; previous: string | null }
+type Interpretation = { status: string; changes: Match[] }
+const notices: Record<string, string> = {
+  known: 'Bạn đã xác nhận thông tin này. Không cần xác nhận lại.',
+  unsupported: 'Chưa có lựa chọn cho trường hợp đã nộp đủ. Bạn có thể kết thúc với các dữ kiện đã xác nhận.',
+  conflict: 'Ý mới khác với dữ kiện đã xác nhận. Để thay đổi, hãy nói rõ “đính chính” hoặc sửa lựa chọn bên dưới.',
+}
+const jobSlot = (code: string) => ['PART_PAID','UNPAID'].includes(code) ? 0 : 1
 const groups = [
   ['JOB', 'Tuyển dụng', [
     ['UNPAID', 'Tôi chưa nộp cọc'], ['PART_PAID', 'Tôi đã nộp một phần tiền cọc'],
@@ -47,7 +55,7 @@ export function contextPlan(session: Session) {
   return p
 }
 
-export function ContextPanel({ account, assessment, session, locked, refresh, submit }: Props) {
+export function ContextPanel({ account, assessment, session, locked, pauseQuestion, refresh, submit }: Props) {
   const plan = contextPlan(session)
   const details = useRef<HTMLDetailsElement>(null)
   const [selected, select] = useState('')
@@ -59,6 +67,11 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
   const [draft, preview] = useState<Preview>()
   const [notice, message] = useState('')
   const [busy, setBusy] = useState(false)
+  const [firstSaved, setFirstSaved] = useState(false)
+  useEffect(() => {
+    pauseQuestion(!!draft || busy || firstSaved)
+    return () => pauseQuestion(false)
+  }, [draft, busy, firstSaved, pauseQuestion])
   const current = useRef<AbortController | null>(null)
   const api = createApiClient(() => account.access)
   const params = { path: { assessment, session: session.session_id } }
@@ -89,7 +102,7 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
     show(data)
     if (next) await propose(next, false, signal, null, data)
   })
-  const propose = async (option: Option, remove: boolean, signal: AbortSignal, expected?: string | null, snapshot = state) => {
+  const propose = async (option: Option, remove: boolean, signal: AbortSignal, expected?: string | null, snapshot = state, follow?: Option) => {
     if (!snapshot) return
     preview(undefined)
     const body: Schema['ContextProposal'] = { topic: option.topic, code: option.code, object_key: 'A',
@@ -102,19 +115,18 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
       !snapshot.facts.some(v => v.topic === option.topic && v.object_key === 'A' && v.code === data.replaces && name(v.code)))) {
       return problem(response.status)
     }
-    preview({ before: data.replaces, next: option.code, remove,
+    preview({ before: data.replaces, next: option.code, remove, follow,
       payload: { revision: data.revision, proposal_id: data.proposal_id, request_id: crypto.randomUUID() } })
   }
   const prepare = (option: Option, remove: boolean) => send(signal => propose(option, remove, signal))
   const interpret = () => send(async signal => {
     if (!state || !topic || !line.trim()) return
-    type Match = { topic: string; code: string; retract: boolean; previous: string | null }
     const payload = { line, topic, facts: state.facts, question: plan?.topic === topic ? plan.question : undefined }
     setLine('')
-    let match: Match | null
+    let result: Interpretation
     try {
       const w = worker.current ??= new Worker('/local-agent/worker.mjs', { type: 'module' })
-      match = await new Promise<Match | null>((resolve, reject) => {
+      result = await new Promise<Interpretation>((resolve, reject) => {
         const stop = () => reject(new Error('local input unavailable'))
         signal.addEventListener('abort', stop, { once: true })
         w.onerror = stop
@@ -123,7 +135,7 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
           w.onmessage = null
           w.onerror = null
           if (e.data?.unavailable) stop()
-          else resolve(e.data?.proposal ?? null)
+          else resolve(e.data)
         }
         w.postMessage(payload)
       })
@@ -133,12 +145,23 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
       return message('Chưa tải được bộ đọc cục bộ. Bạn có thể chọn dữ kiện bên dưới.')
     }
     if (signal.aborted) return
-    const choice = choices.find(v => v.topic === topic && v.code === match?.code)
-    if (!match || !choice || match.topic !== topic || typeof match.retract !== 'boolean' ||
-      !(match.previous === null || choices.some(v => v.topic === topic && v.code === match.previous))) {
-      return message('Chưa xác định được một thay đổi. Hãy nói một ý của bạn hoặc chọn dữ kiện bên dưới.')
+    const fallback = 'Chưa xác định được một thay đổi. Hãy nói một ý của bạn hoặc chọn dữ kiện bên dưới.'
+    if (!result || !Array.isArray(result.changes) || result.changes.length > 2) return message(fallback)
+    if (!result.changes.length) {
+      return message(Object.hasOwn(notices, result.status) ? notices[result.status] : fallback)
     }
-    await propose(choice, match.retract, signal, match.previous)
+    const [match, second] = result.changes
+    const choice = choices.find(v => v.topic === topic && v.code === match?.code)
+    const follow = choices.find(v => v.topic === topic && v.code === second?.code)
+    if (result.status !== 'preview' || !match || !choice || match.topic !== topic ||
+      typeof match.retract !== 'boolean' ||
+      !(match.previous === null || choices.some(v => v.topic === topic && v.code === match.previous)) ||
+      (!match.retract && state.facts.some(f => f.topic === topic && f.object_key === 'A' && f.code === match.code)) ||
+      (result.changes.length === 2 && (!second || !follow || topic !== 'JOB' || second.topic !== topic ||
+        second.retract !== false || match.retract || second.previous !== null ||
+        jobSlot(second.code) !== 1 || jobSlot(match.code) !== 0 ||
+        state.facts.some(f => f.topic === topic && jobSlot(f.code) === 1)))) return message(fallback)
+    await propose(choice, match.retract, signal, match.previous, state, follow)
   })
   const confirm = (p: Preview) => send(async signal => {
     const { data, response } = await api.POST('/api/v1/phishing/assessments/{assessment}/sessions/{session}/context/confirm',
@@ -148,6 +171,20 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
     preview(undefined)
     show(undefined)
     select('')
+    if (p.follow) {
+      // Keep only a candidate code. Re-read the exact revision after the
+      // first explicit approval. A changed head invalidates the second draft.
+      setFirstSaved(true)
+      const fresh = await api.GET(path, { params, signal })
+      if (signal.aborted) return
+      const view = fresh.data
+      if (!view || view.revision !== data.revision || !Array.isArray(view.facts) ||
+        !view.facts.some(f => f.topic === 'JOB' && f.object_key === 'A' && f.code === p.next) ||
+        view.facts.some(f => f.topic !== 'JOB' || f.object_key !== 'A' || jobSlot(f.code) === 1)) {
+        return problem(view ? 409 : fresh.response.status)
+      }
+      return propose(p.follow, false, signal, null, view)
+    }
     refresh()
   })
   const option = choices.find(v => v.code === selected)
@@ -158,7 +195,7 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
     else void prepare(choice, false)
   }
   return <>
-    {plan && <section className="question" aria-live="polite" data-guidance={plan.question}>
+    {plan && !firstSaved && <section className="question" aria-live="polite" data-guidance={plan.question}>
       {plan.confirmed.length > 0 && <p>Đã xác nhận · {plan.confirmed.map(name).join(' · ')}</p>}
       {plan.text && <>
         <p>{plan.text}</p>
@@ -179,7 +216,7 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
       </>}
     </section>}
     <details ref={details} className="supplement" onToggle={e => {
-    if (e.currentTarget.open && !state && !busy) void read()
+    if (e.currentTarget.open && !state && !busy && !firstSaved) void read()
   }}>
     <summary>Bổ sung hoặc rút dữ kiện</summary>
     <p>Chọn từng ý của cùng một sự việc. Chỉ mã lựa chọn được gửi để xem trước. Điểm ban đầu giữ nguyên.</p>
@@ -221,15 +258,17 @@ export function ContextPanel({ account, assessment, session, locked, refresh, su
       <button className="secondary" disabled={!option || disabled} type="button"
         onClick={() => option && void prepare(option, false)}>Xem trước dữ kiện</button>
     </>}
+    {firstSaved && <p>Đã lưu ý thứ nhất. Ý thứ hai chỉ được lưu nếu bạn xác nhận riêng.</p>}
     {draft && <div className="preview" role="status">
+      {draft.follow && <p>Có hai ý trong câu. Hãy kiểm tra từng ý. Ý tiếp theo là “{draft.follow.label}”.</p>}
       <p>{draft.remove ? 'Rút thông tin' : draft.before ? 'Thay “' + name(draft.before) + '” bằng' : 'Bổ sung'} <b>{name(draft.next)}</b></p>
       <div className="actions">
         <button type="button" className="primary" disabled={disabled} onClick={() => void confirm(draft)}>Xác nhận dữ kiện</button>
-        <button type="button" className="quiet" disabled={disabled} onClick={() => preview(undefined)}>Hủy xem trước</button>
+        <button type="button" className="quiet" disabled={disabled} onClick={() => firstSaved ? refresh() : preview(undefined)}>Hủy xem trước</button>
       </div>
     </div>}
     <div aria-live="polite">{busy ? 'Đang kiểm tra dữ kiện…' : notice}</div>
-    {!state && !busy && <button type="button" className="quiet" onClick={refresh}>Đọc lại thông tin phiên</button>}
+    {!state && !draft && !busy && <button type="button" className="quiet" onClick={refresh}>Đọc lại thông tin phiên</button>}
   </details>
   </>
 }
