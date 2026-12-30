@@ -45,7 +45,7 @@ Sử dụng mã [gemini-3.5-flash-lite](https://ai.google.dev/gemini-api/docs/mo
 
 ## 3. Kho nguồn và kiểm theo từng bước
 
-[Hồ sơ duyệt ở Admin](overlay/frontend/src/features/admin/ReferenceCheck.tsx) · [Đọc và kiểm lại](overlay/src/phisinglenai/agents/reference_review.py) · [Manifest mới](overlay/src/phisinglenai/agents/v1_review.json) · [Ca sai lệch](runtime/rag_check.py)
+[Hồ sơ duyệt ở Admin](../frontend/src/features/admin/ReferenceCheck.tsx) · [Đọc và kiểm lại](overlay/src/phisinglenai/agents/reference_review.py) · [Manifest mới](overlay/src/phisinglenai/agents/v1_review.json) · [Ca sai lệch](runtime/rag_check.py)
 
 Đã kiểm 16 tệp VN5, 6 tệp VN8.1 và 7 tệp mới. Trong **29 bản lưu**, 27 tệp được liên kết với ít nhất một bước hiện hành. Có 12 mã, 24 bước, 19 bước có căn cứ trực tiếp ở trạng thái nháp, 1 có điều kiện, 4 tổng hợp. Mỗi bước có vị trí và digest. Không nâng mức chỉ dựa vào số lượng tài liệu.
 

@@ -238,10 +238,13 @@ export async function adminScenarios({ actor, login, capture, heading, button, f
     const receipt = await prepared.json()
     // Arm the download only after the reason is selected, just before the single-use request.
     const exportDialog = await prepareDialog(mobile, 'Tải JSON', 'QUALITY_AUDIT')
-    const [downloaded] = await Promise.all([
+    const [downloaded, checked] = await Promise.all([
       mobile.waitForEvent('download'),
+      mobile.waitForResponse(r => r.url().endsWith(monitor + '/exports/' + receipt.export_id)),
       submitDialog(mobile, exportDialog, 'Tải JSON', monitor + '/exports/' + receipt.export_id + '/download', 200),
     ])
+    assert.equal(checked.status(), 200)
+    assert.equal((await checked.json()).sha256, receipt.sha256)
     const hash = createHash('sha256')
     for await (const buffer of await downloaded.createReadStream()) hash.update(buffer)
     assert.equal(hash.digest('hex'), receipt.sha256)

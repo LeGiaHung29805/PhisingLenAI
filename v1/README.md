@@ -46,7 +46,7 @@ $python = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
 
 ## Đọc và sửa mã
 
-- [React](overlay/frontend/src/features/verification/ContextPanel.tsx) bổ sung dữ kiện cho sự việc A trong phiên đang mở. [Bài kiểm trình duyệt](browser-flow.mjs) chạy ở màn hình lớn và nhỏ.
+- [React](../frontend/src/features/verification/ContextPanel.tsx) bổ sung dữ kiện cho sự việc A trong phiên đang mở. [Bài kiểm trình duyệt](browser-flow.mjs) chạy ở màn hình lớn và nhỏ.
 - [Bộ nối cục bộ](overlay/src/phisinglenai/agents/context_bridge.py) nhận câu tiếng Việt và một client đã xác thực, gửi đề xuất chỉ gồm mã. [Kiểm tra ba miền](overlay/tests/integration/test_v1_connected.py) và [thử với B1, B3](overlay/tests/integration/test_v1_model.py) xác nhận hợp đồng với API thật.
 - Sửa tệp gốc trong `v1` hoặc đúng nhánh nguồn, sau đó ghim phiên bản mới và chạy lại. Bản sao trong `artifacts/runs/app` chỉ để chạy. Muốn quay lại, dừng ứng dụng thử và chọn lại cây nguồn trước đó. Không thay đổi database hay cờ dịch vụ thật.
 - Kết quả Agent và phép đo Gemini nằm ở `feature/agent-vn-scope8@b8692be`, mục `docs/specs/vn-scope82`. Mã sau khóa chỉ thêm hồ sơ đo và công cụ kiểm lại.

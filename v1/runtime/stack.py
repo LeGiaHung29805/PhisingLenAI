@@ -349,7 +349,16 @@ def build():
         {p.relative_to(agents).as_posix(): p.read_text(encoding="utf8") for p in paths},
     )
 
-    write("built.json", {"manifest": build_id()})
+    write("built.json", {"manifest": build_id(), "entry": hashlib.sha256((ui / "index.html").read_bytes()).hexdigest()})
+
+
+def ui_matches():
+    entry = HOME / "ui/index.html"
+    if not entry.is_file() or not (HOME / "built.json").is_file():
+        return False
+    built = read("built.json")
+    return (built.get("manifest") == build_id()
+            and built.get("entry") == hashlib.sha256(entry.read_bytes()).hexdigest())
 
 
 def build_id():
@@ -521,6 +530,49 @@ def gemini_active():
     )
 
 
+def review_archive():
+    shared = HOME / "review-sources"
+    return shared if shared.exists() else ROOT / "data/raw/agent-vn/v1-sources"
+
+
+def verify_archive(folder):
+    from phisinglenai.agents.reference_review import GUIDES, SOURCE, Index, guide, review
+
+    rows = [
+        dict(topic=topic, code=code, id=f"context-{topic}-{code}",
+             slot=GUIDES[topic]["states"][code]["slot"], source_hash=SOURCE, guide=guide(topic, code))
+        for topic, code in Index().claims
+    ]
+    dossier = review(folder, rows)
+    if (dossier["verified_files"], len(dossier["items"]),
+            sum(len(item["steps"]) for item in dossier["items"])) != (29, 12, 24):
+        raise ValueError("Incomplete local review archive")
+
+
+def install_review(source):
+    """Keep a verified copy outside disposable checkouts and the public UI."""
+    import tempfile
+
+    if not (HOME / "public.json").is_file():
+        raise SystemExit("Initialize the local V1 stack first.")
+    dest = HOME / "review-sources"
+    if dest.exists():
+        verify_archive(dest)
+        print("Existing review archive verified. No files replaced.")
+        return
+    with tempfile.TemporaryDirectory(dir=HOME) as work:
+        stage = Path(work) / "archive"
+        stage.mkdir()
+        files = list(source.glob("*.html.gz"))
+        if len(files) != 29 or any(f.is_symlink() or not f.is_file() for f in files):
+            raise ValueError("Expected exactly 29 local review documents")
+        for file in files:
+            shutil.copyfile(file, stage / file.name)
+        verify_archive(stage)
+        stage.rename(dest)
+    print("Verified 29 documents, 12 items and 24 steps. Restart existing API workers to apply.")
+
+
 def start(explain_key=None):
     records = managed()
     active = any(name.startswith("api") for name in records)
@@ -534,11 +586,7 @@ def start(explain_key=None):
                     "Use stop then start-gemini to replace a worker. API keys are not saved."
                 )
     start_pg()
-    if (
-        not (HOME / "ui/index.html").is_file()
-        or not (HOME / "built.json").exists()
-        or read("built.json")["manifest"] != build_id()
-    ):
+    if not ui_matches():
         build()
     service("issuer", ["node", HERE / "identity.mjs"])
     for port in PUBLIC["ports"]:
@@ -563,7 +611,7 @@ def start(explain_key=None):
             MODEL_BUNDLE_ROOT=str(HOME / "models"),
             SNAPSHOT_ROOT=str(HOME / "snapshots"),
             **({"GEMINI_API_KEY": explain_key, "PLA_GEMINI_EXPLAIN": "1"} if explain_key else {}),
-            PLA_REVIEW_ARCHIVE=str(ROOT / "data/raw/agent-vn/v1-sources"),
+            PLA_REVIEW_ARCHIVE=str(review_archive()),
             PLA_PREFILL="1",
             DB_POOL_SIZE="8",
             REQUESTS_PER_MINUTE="1200",
@@ -762,9 +810,12 @@ def status(verbose=True, ready=True):
     except psycopg.Error:
         checks["database"] = False
     if ready:
-        checks["ui_matches"] = (HOME / "built.json").exists() and read("built.json")[
-            "manifest"
-        ] == build_id()
+        try:
+            verify_archive(review_archive())
+            checks["review_archive"] = True
+        except (OSError, KeyError, IndexError, ValueError, EOFError):
+            checks["review_archive"] = False
+        checks["ui_matches"] = ui_matches()
         job = read("work.json") if (HOME / "work.json").exists() else {}
         queue = read("queue.json") if (HOME / "queue.json").is_file() else {}
         checks["queue"] = bool(queue.get("ok") and time.time() - queue["at"] < 90)
@@ -1114,11 +1165,13 @@ if __name__ == "__main__":
         "cmd",
         choices=[
             "init",
+            "install-review",
             "build",
             "start",
             "status",
             "stop",
             "probe",
+            "e2e",
             "restore",
             "start-gemini",
             "gemini-load",
@@ -1134,6 +1187,7 @@ if __name__ == "__main__":
         ],
     )
     parser.add_argument("--models", type=Path)
+    parser.add_argument("--archive", type=Path)
     parser.add_argument("--workers", type=int, choices=(2, 4, 6))
     parser.add_argument("--parallel", type=int, choices=(10, 30))
     parser.add_argument("--warm-sockets", action="store_true")
@@ -1142,6 +1196,10 @@ if __name__ == "__main__":
         if not args.models:
             parser.error("--models is required")
         provision(args.models.resolve())
+    elif args.cmd == "install-review":
+        if not args.archive:
+            parser.error("--archive is required")
+        install_review(args.archive.resolve(strict=True))
     elif args.cmd == "bootstrap" and gemini_active():
         raise SystemExit("Bootstrap restarts the APIs. Use stop, bootstrap, stop, start-gemini.")
     elif args.cmd == "bootstrap":
@@ -1177,6 +1235,13 @@ if __name__ == "__main__":
         gemini_load(args.parallel)
     elif args.cmd == "gemini-probe":
         gemini_probe()
+    elif args.cmd == "e2e":
+        if gemini_active() or not status():
+            raise SystemExit("Requires a healthy local replay stack with external explanation off.")
+        probe()
+        subprocess.run(["node", HERE / "mira-check.mjs"], cwd=HERE, env=env(), check=True)
+        if not status():
+            raise SystemExit("Local services changed during the test.")
     elif args.cmd == "probe":
         probe()
     elif args.cmd == "status":

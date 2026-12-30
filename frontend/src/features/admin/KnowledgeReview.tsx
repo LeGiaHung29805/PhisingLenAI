@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { FileDiff, FilePlus2 } from 'lucide-react'
+import { ReferenceCheck } from './ReferenceCheck'
 import { Schedule } from './Editorial'
 import { knowledgeDiff, type Change } from './knowledgeDiff'
 import { validId } from '../../services/assessment'
@@ -42,6 +43,7 @@ export function Sources() {
   const { value, status } = useRead(page.cursor || '', async signal =>
     (await resolve(api.GET('/api/v1/admin/sources', { params: { query: { cursor: page.cursor } }, signal }))).data)
   return <>
+    {import.meta.env.VITE_LOCAL_AGENT === '1' && <ReferenceCheck/>}
     {has('KB_EDITOR') && <SourceForm key={epoch}/>}
     {last && <p className="ops-note" role="status">Mã kiểm chứng <code>{last}</code></p>}
     {status}

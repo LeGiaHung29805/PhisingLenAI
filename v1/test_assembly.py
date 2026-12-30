@@ -21,6 +21,16 @@ class Composition(unittest.TestCase):
             page = Path(folder) / "frontend/src/features/verification/VerificationPage.tsx"
             source = page.read_bytes()
             self.assertEqual(source.count(b"<ContextPanel "), 1)
+            self.assertIn(b"<MiraGuide ", source)
+            self.assertTrue((Path(folder) / "docs/specs/v4.1/mira.webp").is_file())
+            for module in (
+                "features/verification/ContextPanel.tsx",
+                "features/admin/ReferenceCheck.tsx",
+                "features/admin/Reports.tsx",
+                "services/history.ts",
+            ):
+                relative = Path("frontend/src") / module
+                self.assertEqual((Path(folder) / relative).read_bytes(), (assemble.ROOT / relative).read_bytes())
             page.unlink()
             assemble.assemble()
             self.assertEqual(page.read_bytes(), source)

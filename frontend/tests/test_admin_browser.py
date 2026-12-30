@@ -131,5 +131,6 @@ def test_admin_browser(case, identity, tmp_path, admin):
             "AGENTOPS_READ",
             "LLMOPS_READ",
             "EXPORT_PREPARE",
+            "EXPORT_STATUS",
             "EXPORT_DOWNLOAD",
         } <= actions
