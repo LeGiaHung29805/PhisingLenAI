@@ -63,7 +63,7 @@ def watch_collections():
     return stop
 
 
-def serve(sock, dsn, settings, store, ready, stop, output, width):
+def serve(sock, dsn, settings, store, ready, stop, output, width, arm=None):
     assert settings.env == "replay" and settings.model_root
     if os.getenv("PLA_STEADY_GENERIC") == "1":
         # Disposable workers only. The migration role and persistent replay
@@ -102,6 +102,10 @@ def serve(sock, dsn, settings, store, ready, stop, output, width):
 
                     save_timings = install(app)
                     save_cpu = cost_probe()
+                if os.getenv("PLA_ACCOUNT_DIAG") == "1":
+                    from account_meter import install as measure_account
+
+                    save_account = measure_account(app, output.parent, arm)
                 ready.set()
                 while not stop.wait(1):
                     if not thread.is_alive():
@@ -112,6 +116,8 @@ def serve(sock, dsn, settings, store, ready, stop, output, width):
                 server.should_exit = True
                 thread.join(10)
                 assert not thread.is_alive()
+                if "save_account" in locals():
+                    save_account()
                 if "save_timings" in locals():
                     save_timings()
                     save_cpu()
@@ -120,13 +126,13 @@ def serve(sock, dsn, settings, store, ready, stop, output, width):
 
 
 @contextmanager
-def listener(sample, settings, sock, folder, width):
+def listener(sample, settings, sock, folder, width, *, arm=None):
     ctx = get_context("spawn")
     ready, stop = ctx.Event(), ctx.Event()
     output = folder / "worker.log"
     proc = ctx.Process(
         target=serve,
-        args=(sock, sample.db.runtime_dsn, settings, sample.store, ready, stop, output, width),
+        args=(sock, sample.db.runtime_dsn, settings, sample.store, ready, stop, output, width, arm),
         daemon=True,
     )
     start = monotonic()
@@ -147,7 +153,7 @@ def listener(sample, settings, sock, folder, width):
 
 
 @contextmanager
-def https_gateway(ports):
+def https_gateway(ports, *, certificate=None):
     """Use the same HTTPS reverse proxy with an ephemeral local certificate."""
     import ssl
     import subprocess
@@ -160,6 +166,8 @@ def https_gateway(ports):
     with TemporaryDirectory(prefix="pla-test-edge-") as temp:
         home = Path(temp)
         certificates(home)
+        if certificate is not None:
+            certificate.write_bytes((home / "server.pem").read_bytes())
         with socket() as probe:
             probe.bind((host, 0))
             port = probe.getsockname()[1]
@@ -173,8 +181,13 @@ def https_gateway(ports):
             if k.upper() in {"SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP"}
         }
         edge = Path(__file__).with_name("runtime") / "edge.mjs"
+        args = ["node"]
+        if os.getenv("PLA_ACCOUNT_DIAG") == "1":
+            args.extend(["--import", Path(__file__).with_name("account_edge.mjs").as_uri()])
+            for name in ("PLA_STUDY_SALT", "PLA_STUDY_EDGE"):
+                environment[name] = os.environ[name]
         proc = subprocess.Popen(
-            ["node", edge],
+            [*args, edge],
             env={**environment, "PLA_HOME": temp},
             creationflags=subprocess.CREATE_NO_WINDOW,
             stdin=subprocess.DEVNULL,

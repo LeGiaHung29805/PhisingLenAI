@@ -146,6 +146,8 @@ def summarize(args, *, durable=False):
     root = stack.HERE.parent
     digest = hashlib.sha256((stack.APP / ".v1-files.json").read_bytes()).hexdigest()
     name = "p0-queue-evidence.json" if durable else "p0-financial-evidence.json"
+    if durable and getattr(args, "shared", False):
+        name = "p0-shared-evidence.json"
     evidence = json.loads((root / name).read_bytes())
     require(stack.status() and stack.read("built.json")["manifest"] == stack.build_id())
     require(digest == evidence["build_sha256"])

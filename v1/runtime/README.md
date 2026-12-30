@@ -281,3 +281,55 @@ if ($LASTEXITCODE) { throw 'receipts' }
 Mã 0 cần đủ bằng chứng và mọi mức tải yêu cầu đều dưới 150 ms. Mã 2 ghi kết quả có mức chưa đạt. Lỗi kiểm tra dữ liệu cần điều tra trước khi kết luận. Không lấy kết quả lần trước nếu lệnh hiện tại dừng sớm.
 
 Nếu cần đối chứng PG15, lưu bản sao của cả hai tệp đo bình thường trước. Chạy `& $py v1/runtime/live_waits.py` cho B1 rồi lưu `waits-6.json`. Chạy `& $py $entry capacity --warm-sockets` hai lần, mỗi lần lưu một bản sao `capacity-6.json`. Chừa ít nhất bốn giây giữa các lần đo và để script chờ hạn mức nếu cần. Chạy lại `restore` và `status`. Bổ sung `--pg-waits $waits --warmed $warm1 $warm2` cho `queue_proof.py`. Hai tùy chọn đi cùng nhau. Phép chấm không lấy các mẫu chẩn đoán vào tập đo chính thức.
+
+## B1 qua HTTPS với một tài khoản
+
+[Đặc tả](../spec.md#p0-v1--30-người-dùng-chung-một-tài-khoản-qua-https) · [Báo cáo](../p0-shared-report.md) · [Mã đo](../account_study.py) · [Mã tổng hợp](../account_summary.py)
+
+Giữ các biến ở mục hàng đợi và nhật ký. Dùng `$pg15` trỏ tới thư mục `bin` của PostgreSQL 15. Chỉ dùng cụm thử riêng với `PLA_V1_JOB_STACK=1`. Không chạy hai bài tải cùng lúc. Lưu bản sao `capacity-6.json` sau mỗi lượt đầy đủ trước và sau thay đổi. Đặt `$base1`, `$base2`, `$base3` trỏ đến ba bản lưu ban đầu. Dùng `$capacity1` đến `$capacity4` cho bốn bản sau thay đổi. Đặt `$extra18` cho lần `verify.py burst` chạy riêng trên PG18. Đặt `$pgWait` và `$warm1`, `$warm2` cho phép đo DB và hai lượt mở trước kết nối như ở mục trên. Bỏ đúng các đối số tùy chọn này nếu không thực hiện các thử nghiệm phụ. Tắt mọi chế độ mở kết nối trước khi chấm.
+
+Chạy lệnh sau một lần trên bản đối chứng rồi một lần trên bản đã sửa. Ghi lại hai thư mục Evidence thành `$accountsBefore` và `$accountsAfter`. Không sửa thư mục ứng dụng sinh tự động. Cùng mã đo có thể chạy ở cây làm việc riêng ghim bản trước bằng cách đưa các tệp `account_*`, `steady_service.py` và `verify.py` của đợt này vào cây đó, giữ nguyên bước tối ưu bản trước. Kiểm tra mã băm ở `build.json`. Hai lần dùng cùng gateway và phiên bản PostgreSQL.
+
+```powershell
+& $runner v1/verify.py account --pg-bin $pg15 --replay $replay --evidence-dir $evidence
+if ($LASTEXITCODE) { throw 'account' }
+```
+
+Lệnh tạo cụm tạm với `fsync`, `synchronous_commit` và `track_wal_io_timing`. Danh tính thử và chứng chỉ cục bộ truyền qua đầu vào chuẩn cho client. Không đưa dữ liệu thô của phép đo vào Git. Bảng `account.json` chỉ có thống kê thời gian, tải CPU và bộ đếm WAL. `means` là trung bình 60 lượt tại mức 30, `slowest_six` là trung bình 6 lượt lâu nhất. `fresh_means` và `reused_means` chia cùng 60 lượt theo kết nối. `sql_other` chỉ bao gồm thời gian giữa các sự kiện SQLAlchemy. Truy vấn trực tiếp qua driver được tính trong công đoạn bao ngoài. Không dùng số câu lệnh của SQLAlchemy làm số lần đồng bộ mạng.
+
+Chạy các bài tích hợp, kiểm tra phục hồi, chẩn đoán, tải kéo dài và cụm PG15 theo các mục trước. Truyền đầy đủ các thư mục tải kéo dài không gắn bộ đếm vào `--steady`. Thay tên biến theo số lượt đã chạy. Giữ nguyên mốc lịch sử của bài phục hồi sau sự cố. Chạy `restore` trước khi tổng hợp.
+
+`PLA_COMPARE_WIRE` chỉ áp dụng cho cụm tạm của `verify.py account`. Không có cờ chuyển giao thức trong HTTP. Một biến chia sẻ giữa các tiến trình thử được cập nhật giữa các đợt khi client trước đã thoát. Chế độ `separate` dùng các lệnh tách riêng, `writes` chỉ gộp lệnh ghi và kiểm phiên bản, `combined` gộp thêm mở giao dịch với lần đọc đầu. Mỗi chế độ được đo bốn lần xen kẽ trên cùng 6 API. Giữ tất cả 12 đợt, bao gồm số lần bắt tay TLS thực tế. Các số này chỉ dùng phân tích.
+
+`PLA_PIN_DETAILS` đo thêm thời gian tường ở giao dịch P1. Cờ này chạy riêng với `PLA_COMPARE_WIRE`. Chỉ lưu giá trị tổng hợp. Bộ chấm kiểm thứ tự các mốc và đối chiếu tổng sáu khoảng với thời gian lưu P1 trong sai số làm tròn. `driver_commit` tính từ khi vào đến khi ra lời gọi DBAPI. `checks_and_sync` gồm xếp các truy vấn khóa, đồng bộ, nhận kết quả. Không suy ra thời gian ghi đĩa từ các khoảng này.
+
+```powershell
+$env:PLA_COMPARE_WIRE = '1'
+try {
+    & $runner v1/verify.py account --pg-bin $pg15 --replay $replay --evidence-dir $evidence
+    if ($LASTEXITCODE) { throw 'protocol' }
+} finally {
+    Remove-Item Env:PLA_COMPARE_WIRE
+}
+# Đặt $protocol trỏ đến thư mục Evidence vừa tạo.
+$env:PLA_PIN_DETAILS = '1'
+try {
+    & $runner v1/verify.py account --pg-bin $pg15 --replay $replay --evidence-dir $evidence
+    if ($LASTEXITCODE) { throw 'transaction detail' }
+} finally {
+    Remove-Item Env:PLA_PIN_DETAILS
+}
+# Đặt $detail trỏ đến thư mục vừa tạo có detail.json.
+& $py v1/account_summary.py $accountsBefore $accountsAfter --protocol $protocol `
+    --detail $detail --baseline $base1 $base2 $base3
+if ($LASTEXITCODE) { throw 'account summary' }
+& $py v1/receipts.py $api16 $api18 $browser $xai --out v1/p0-shared-evidence.json
+if ($LASTEXITCODE) { throw 'receipts' }
+& $py v1/runtime/queue_proof.py $before --shared --old-faults $faults `
+    --old-restart $oldCrash --restart $restart16 $restart18 `
+    --waits $oldDiag $newDiag --steady $http $tls1 $tls2 `
+    --extra-burst $extra18 --pg-waits $pgWait --warmed $warm1 $warm2 `
+    --https $capacity1 $capacity2 $capacity3 $capacity4
+```
+
+`--shared` ghi riêng `p0-shared-live.json`. Trong `latency_gates`, `https_30_ms` là các lượt đo kéo dài PG18, `pg15_same_account_30_ms` là các đợt 60 POST trên cụm dùng một tài khoản. Xác minh `$faults` là đợt lịch sử có đủ bốn lỗi trước khi sửa trace, gồm khóa tạm, câu lệnh chậm, khóa kéo dài và vi phạm ràng buộc. Không dùng đợt một lỗi của thí nghiệm khác. Cần có ít nhất hai đợt khác nhau, đúng một tài khoản, mỗi đợt có 20 lần mở mới và 40 lượt dùng lại kết nối ở mức 30. Bản tổng hợp kiểm tra mã băm ứng dụng và gateway. Giữ nguyên cách hiểu mã trả về 0 và 2 ở mục trước.

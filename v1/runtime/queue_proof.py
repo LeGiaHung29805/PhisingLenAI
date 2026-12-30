@@ -95,6 +95,14 @@ def single_account_controls(waits, warmed, build):
     return {"waits": diagnostic, "warmed": controls}
 
 
+def validate_shared(runs):
+    require(len(runs) >= 2)
+    for run in runs:
+        require(run.get("warmSockets") is False and run["accounts"] == ["member"])
+        load = run["samples"][2]
+        require(load["fresh"]["n"] == 20 and load["reused"]["n"] == 40)
+
+
 def collect(args):
     distinct_runs(args.steady, args.https)
     base = stack.HERE.parent
@@ -115,6 +123,19 @@ def collect(args):
     require(sum(batch[0]["transport"] == "HTTPS edge" for batch in trials) >= 2)
     stats = stack.journal_counts()
     require(stats is not None and all(v == 0 for v in stats.values()))
+    if args.shared:
+        for folder in args.after:
+            meta = read(folder, "build")
+            require(meta["build"] == digest and meta["edge"] == result["edge_sha256"])
+            require(meta["db"] == "pg18")
+        validate_shared(result["https"])
+        study = read(base, "p0-shared-study")
+        require(study["transaction_detail"]["build"] == digest)
+        require(study["transaction_detail"]["edge"] == result["edge_sha256"])
+        require(study["diagnostic_only"] is True and study["after"]["build"] == digest)
+        require(
+            study["before"]["edge"] == study["after"]["edge"] == result["edge_sha256"]
+        )
     result["journal"] = stats
     result["restart_before"] = drill(args.old_restart, "pg18", original, False)
     result["restart_after"] = {
@@ -150,6 +171,10 @@ def collect(args):
             r["paired_ingress"] for batch in result["pg18_steady"] for r in batch
         ),
     }
+    if args.shared:
+        result["latency_gates"]["pg15_same_account_30_ms"] = [
+            trial["samples"][2]["p95_ms"] for trial in result["https"]
+        ]
     return result
 
 
@@ -167,9 +192,13 @@ if __name__ == "__main__":
             nargs=2 if key in ("restart", "waits") else "+",
             required=True,
         )
-    parser.set_defaults(profile=[], after=[], incomplete_steady=[])
-    result = collect(parser.parse_args())
-    (stack.HERE.parent / "p0-queue-live.json").write_text(
+    parser.set_defaults(profile=[], incomplete_steady=[])
+    parser.add_argument("--extra-burst", type=Path, dest="after", nargs="+", default=[])
+    parser.add_argument("--shared", action="store_true")
+    args = parser.parse_args()
+    result = collect(args)
+    name = "p0-shared-live.json" if args.shared else "p0-queue-live.json"
+    (stack.HERE.parent / name).write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + "\n",
         encoding="utf8",
         newline="\n",

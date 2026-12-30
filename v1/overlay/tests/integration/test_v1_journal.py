@@ -218,3 +218,75 @@ def test_b1_pinned_reads_and_expiry(case):  # noqa: F811
                 conn.info.pop("replay_batch", None)
             else:
                 conn.info["replay_batch"] = original
+
+
+@pytest.mark.parametrize("changed", ["expired", "kb_revision", "model_revision"])
+def test_batched_pin_failure_rolls_back(case, changed):  # noqa: F811
+    from dataclasses import replace
+    from datetime import UTC, datetime, timedelta
+
+    from phisinglenai.persistence.wire import assessment_writes
+    from sqlalchemy import text
+
+    from phisinglenai.api.errors import Failure
+    from phisinglenai.assessment.service import (
+        _confirm_pinned,
+        _pin_sql,
+        select_deployment,
+    )
+
+    with case.db.runtime.engine.connect() as conn:
+        original = conn.info.get("replay_batch")
+        conn.info["replay_batch"] = True
+        try:
+            with pytest.raises(Failure) as exc, conn.begin():
+                pin = select_deployment(conn, "B1")
+                assert pin is not None
+                expires = datetime.now(UTC) + timedelta(minutes=2)
+                with assessment_writes(conn, True, _pin_sql()) as queued:
+                    assert not queued
+                    conn.execute(text("SELECT set_config('pla.test_pin', 'dirty', false)"))
+                assert len(queued) == 1
+                assert conn.scalar(text("SELECT current_setting('pla.test_pin')")) == "dirty"
+                assert _confirm_pinned(conn, pin, expires, queued)
+                if changed == "expired":
+                    expires = datetime.now(UTC) - timedelta(seconds=1)
+                else:
+                    pin = replace(pin, **{changed: getattr(pin, changed) + 1})
+                _confirm_pinned(conn, pin, expires, queued)
+            assert exc.value.status == 503
+            assert not conn.scalar(text("SELECT current_setting('pla.test_pin', true)"))
+        finally:
+            if original is None:
+                conn.info.pop("replay_batch", None)
+            else:
+                conn.info["replay_batch"] = original
+
+
+def test_first_read_does_not_share_parameters_or_commit(case):  # noqa: F811
+    from phisinglenai.persistence.wire import first_read
+    from sqlalchemy import text
+    from sqlalchemy.exc import MultipleResultsFound, NoResultFound
+
+    with case.db.runtime.engine.connect() as conn:
+        original = conn.info.get("replay_batch")
+        stmt = text("SELECT CAST(:owner AS uuid) AS owner FOR SHARE")
+        try:
+            for enabled in (True, False):
+                conn.info["replay_batch"] = enabled
+                for owner in (case.owner, uuid4()):
+                    with conn.begin():
+                        row = first_read(conn, stmt, {"owner": owner}, enabled=True, named=True)
+                        assert row.owner == owner
+                        assert conn.in_transaction()
+                with conn.begin():
+                    assert first_read(conn, text("SELECT 1 WHERE false"), {}, enabled=True, named=True) is None
+                with pytest.raises(NoResultFound), conn.begin():
+                    first_read(conn, text("SELECT 1 WHERE false"), {}, enabled=True)
+                with pytest.raises(MultipleResultsFound), conn.begin():
+                    first_read(conn, text("SELECT generate_series(1, 2)"), {}, enabled=True)
+        finally:
+            if original is None:
+                conn.info.pop("replay_batch", None)
+            else:
+                conn.info["replay_batch"] = original
