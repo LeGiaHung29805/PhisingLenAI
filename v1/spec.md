@@ -2,6 +2,8 @@
 
 [Danh sách bản ghim](README.md) · [B1 và phục hồi trace](p0-queue-report.md) · [P0 INVEST, RECOVERY](p0-financial-report.md) · [P0 JOB](p0-job-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
 
+[Trạng thái dễ hiểu trên giao diện](trang-thai.md) · [Bảng lọc theo mã](trang-thai.csv) · [Kiểm thử tiếng Việt](kiem-thu-tieng-viet.md)
+
 ## Từ đầu vào đến hành động
 
 1. Người dùng qua OIDC mở lượt đánh giá. Backend kiểm quyền, chống ghi lặp và tách URL với snapshot. Tải B1 cho URL hoặc B3 cho URL kèm HTML khi ở chế độ replay. Khớp hash và phiên bản gói. Lưu P1 một lần, cùng nhãn, bằng chứng, XAI, câu hỏi, phiên bản KB và định tuyến.
@@ -216,3 +218,25 @@ Phần này cập nhật cách điều tiết và ghi trace của `83ab641`. Ph�
 ### Các tình huống bắt buộc
 
 [Diễn tập với tiến trình riêng](restart_check.py) dùng PostgreSQL tạm có ghi bền vững. Dừng cưỡng bức khi gửi body, giữ khóa trên cả hai bảng đến khi worker thoát, rồi mở lại hai lần. Trong hai bài này, bộ phục hồi chạy tự động khi mở. Cần đúng một biên nhận, đúng ba mốc theo thứ tự và không còn mục chờ. Bài thứ ba mô phỏng dung lượng một mục và tiến trình bị dừng sau khi nhận việc. Trước hạn khóa, worker mới phải đợi. Khi đầy, không được ghi đè. Sau hạn, chỉ có một lần ghi vào DB. [Kiểm thử bổ sung](overlay/tests/integration/test_v1_journal.py) bao gồm mất ACK, hai consumer, cách ly mục bị sửa, hết hạn, trục trặc đồng thời DB và nhật ký, dừng sau biên nhận, lọc quyết định và kiểm quyền khi đọc lại. Giữ nguyên bảy bài ghi trace cũ.
+
+## V1 · Trạng thái dễ hiểu trên giao diện
+
+[Bảng đối chiếu đầy đủ](trang-thai.md) · [Bảng tra theo mã](trang-thai.csv) · [Biên bản kiểm thử](kiem-thu-tieng-viet.md)
+
+Áp dụng cho bản ghép V1 trên `feature/integration-v1`, tiếp nối `8d5daf85c40d`. Đích dự kiến là `develop`. Mọi thay đổi ở lớp trình bày và kiểm thử. Không thay giao thức, dữ liệu lưu, phép tính điểm, ngưỡng cảnh báo, quyền truy cập, dữ kiện đã xác nhận hay số lần gọi mô hình.
+
+### Quy ước hiển thị
+
+1. Chọn nhãn theo **phạm vi và mã** trong [từ điển dùng chung](overlay/frontend/src/services/statusVi.ts). Sử dụng cùng chữ trên thẻ, bộ lọc và hộp xác nhận của cùng một nghiệp vụ. Các bộ lọc tiếp tục gửi mã gốc qua `value`. Giữ nguyên mã truy vết, mã bằng chứng, phiên bản, mã băm và mã HTTP.
+2. Mỗi trạng thái chỉ diễn đạt điều đã biết. Nếu dữ liệu chậm cập nhật, không báo bình thường dựa trên lần đo cũ. Nếu thiếu mẫu, báo chưa đủ mẫu. Nếu chỉ xử lý một phần, phân biệt với chưa có đủ nhật ký. Đạt dưới ngưỡng cảnh báo không bảo đảm an toàn.
+3. Ở trang người dùng, hiển thị lời giải thích trước. Chỉ hiện mã tình trạng đầu vào khi mở **Thông tin kỹ thuật**. Trang nhật ký quản trị có phần **Liên kết và phiên bản** để tra mã gốc. Hiển thị “—” khi không có giá trị, “Chưa xác định” hoặc thông báo tương ứng khi chưa nhận diện mã, “Đã ẩn thông tin” với dữ liệu bị che.
+4. Ở trang sự cố, tiếp nhận, giảm ảnh hưởng và đóng sự cố là các mốc riêng. Mức P1 ở đây là ưu tiên cao. Ở trang đánh giá, điểm P1 là điểm ban đầu. Không đồng nhất xác nhận nhận việc với phản hồi hợp lệ của nhà cung cấp.
+5. Ở kho tri thức, ưu tiên trạng thái phát hành hoặc thu hồi hơn quyết định phê duyệt trước đó. Chỉ dùng quyết định để làm rõ trạng thái của bản thảo. Xác định “Đang dùng” theo phiên bản hiện hành. Nguồn đối chiếu trong bản nghiên cứu vẫn cần thẩm định.
+6. Nhật ký thay đổi phân biệt mã trạng thái và tên phiên bản theo loại thao tác. Ví dụ, với `KB_REVIEW` có thể diễn giải tiền tố `APPROVED@`. Giữ nguyên cả chuỗi nếu đó là mã phiên bản dùng cho `MODEL_PROMOTE`. Không đưa dữ liệu thô từ log vào nhãn.
+
+### Kiểm tra khi bổ sung trạng thái
+
+- Bổ sung vào đúng nhóm và thêm ca kiểm tra trong [bài thử nhãn](overlay/frontend/tests/status-vi.test.mjs). Đối chiếu các tập giá trị với OpenAPI. Nếu thêm nhóm, cập nhật danh sách nhóm của [công cụ lập bảng](status_report.mjs). Điền chữ cũ khi vị trí đó từng có nhãn riêng.
+- Trong [bước ghép giao diện](status_vi.py), xác nhận mỗi vị trí chỉnh sửa xuất hiện đúng số lần trên bản ghim. Chỉ sửa nguồn ở `v1`. Chạy lại `v1/assemble.py` để tạo thư mục ứng dụng.
+- Tạo lại bảng bằng `node --experimental-strip-types v1/status_report.mjs`. Dùng thêm `--check` để so sánh nội dung hai bảng với từ điển mà không ghi lại tệp.
+- Kiểm thử màn hình hẹp với tên nhãn dài, tên truy cập của ô lọc, nội dung trước và sau thao tác, trạng thái lỗi, dữ liệu trống, thông tin đã che và mã gửi qua API. Xác minh phiên bản đã chạy trên HTTPS trùng với bản dựng.

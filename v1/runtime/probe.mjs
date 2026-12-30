@@ -762,13 +762,15 @@ async function referenceCheck() {
   await page.goto(origin + '/#/admin/sources')
   await page.getByRole('button', { name: 'Kiểm tra bản lưu' }).click()
   await page.getByText('Đã kiểm tra 29 bản lưu · 12 mục · 24 bước').waitFor()
-  for (const [group, code, label, host] of [
-    ['JOB', 'SAME', 'Giới hạn kết luận', 'mps.gov.vn'],
-    ['INVEST', 'FEE_DEDUCT', 'Giới hạn kết luận', 'www.vcbf.com'],
-    ['RECOVERY', 'FEE_SENT', 'Hồ sơ từng khoản', 'vksbacninh.gov.vn'],
+  for (const [group, code, description, label, host] of [
+    ['JOB', 'SAME', 'Bên nhận cọc vẫn như cũ', 'Giới hạn kết luận', 'mps.gov.vn'],
+    ['INVEST', 'FEE_DEDUCT', 'Phí trừ vào khoản rút', 'Giới hạn kết luận', 'www.vcbf.com'],
+    ['RECOVERY', 'FEE_SENT', 'Đã trả phí dịch vụ', 'Hồ sơ từng khoản', 'vksbacninh.gov.vn'],
   ]) {
     await page.getByLabel('Nhóm tư vấn').selectOption(group)
-    const item = page.locator('li').filter({ has: page.getByText(code, { exact: true }) })
+    const item = page.locator('li').filter({ has: page.getByText(description, { exact: true }) })
+    check((await item.locator('strong').first().getAttribute('title')) === code, 'Vietnamese context label')
+    await item.getByText('Có nguồn trực tiếp, chờ duyệt', { exact: true }).first().waitFor()
     await item.locator('summary').filter({ hasText: label }).click()
     await item
       .locator('a[href^="https://' + host + '/"]')
@@ -811,7 +813,7 @@ async function monitoring() {
   )
   await api('member', admin + '/agentops' + query, null, 'GET', 403)
   await page.getByRole('heading', { name: 'Lưu lượng API' }).waitFor()
-  await page.getByRole('link', { name: 'AgentOps', exact: true }).click()
+  await page.getByRole('link', { name: 'Hoạt động trợ lý', exact: true }).click()
   await page.getByRole('heading', { name: 'Phiên xác minh' }).waitFor()
   const ticket = process.env.PLA_TICKET
   check(ticket && trace, 'ticket')
@@ -840,7 +842,7 @@ async function monitoring() {
   await page.getByRole('link', { name: 'Sự cố', exact: true }).click()
   await page.getByRole('heading', { name: 'Theo dõi sự cố' }).waitFor()
   if (incidents.items.some((i) => i.rule === 'P95_B1')) {
-    await page.locator('.ops-rows').getByText('B1 quá 150 ms', { exact: true }).first().waitFor()
+    await page.locator('.ops-rows').getByText('B1 vượt ngưỡng 150 ms ở p95', { exact: true }).first().waitFor()
   }
   report.incidents = incidents.items.map(({ rule, state, severity, owner_role, sample, observed }) => ({
     rule,

@@ -4,6 +4,8 @@
 
 Nhánh `feature/integration-v1` tạo từ `develop@3427da227d87`. Đích dự kiến là `develop`. Bản ghép tồn tại dưới `artifacts/runs/app`, được Git bỏ qua. Các thành phần giữ nguyên lịch sử. Không có thao tác merge, push hay phát hành.
 
+**Tiếng Việt trên giao diện** · [Bảng đối chiếu](trang-thai.md) · [Tệp CSV](trang-thai.csv) · [Kiểm thử](kiem-thu-tieng-viet.md)
+
 **Bản đang kiểm tra** · [B1 và phục hồi trace](p0-queue-report.md) · [API, web và XAI](p0-queue-evidence.json) · [Tải và diễn tập sự cố](p0-queue-live.json) · [Cách chạy](runtime/README.md)
 
 **Các lần trước** · [INVEST, RECOVERY và trace](p0-financial-report.md) · [Bộ tích hợp INVEST](p0-financial-evidence.json) · [Phép đo INVEST](p0-financial-live.json) · [Mở dịch vụ HTTPS, đăng nhập và chạy lại](runtime/README.md) · [Ngữ nghĩa JOB và độ trễ B1](p0-job-report.md) · [Kết quả 16 và 18](p0-job-evidence.json) · [Bằng chứng hạ tầng](p0-job-live.json) · [Câu hỏi sau xác nhận, nguồn và tải Gemini lượt trước](p0-guided-report.md)
@@ -46,8 +48,13 @@ $python = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
 
 `focus` kiểm bốn bài nối mới. `api` chạy toàn bộ pytest, đo tải, diễn tập thu hồi và kiểm đủ biên nhận. `browser` khởi động React, OIDC tổng hợp, HTTPS loopback và hai worker ở môi trường test. `xai` chạy trình duyệt với mô hình nghiên cứu ở môi trường replay riêng. `clock` kiểm riêng ranh giới AgentOps. Mỗi lần tạo cụm PostgreSQL tạm trên 127.0.0.1 có SCRAM, đóng sau khi chạy và lưu bằng chứng vào `artifacts/runs/checks`. Không cần khóa Gemini. Không đặt biến xác thực sản xuất.
 
+## Kiểm tra bảng trạng thái
+
+Từ gốc nhánh V1, chạy `node --experimental-strip-types v1/status_report.mjs --check`. Bỏ `--check` khi cần cập nhật hai bảng. Sau khi ghép, `npm --prefix artifacts/runs/app/frontend run test:api` chạy cả kiểm thử nhãn tiếng Việt.
+
 ## Đọc và sửa mã
 
+- [Từ điển](overlay/frontend/src/services/statusVi.ts) và [bước áp dụng vào giao diện](status_vi.py) giữ mã gốc cho bộ lọc, chỉ đổi nhãn hiển thị.
 - [React](overlay/frontend/src/features/verification/ContextPanel.tsx) bổ sung dữ kiện cho sự việc A trong phiên đang mở. [Bài kiểm trình duyệt](browser-flow.mjs) chạy ở màn hình lớn và nhỏ.
 - [Bộ nối cục bộ](overlay/src/phisinglenai/agents/context_bridge.py) nhận câu tiếng Việt và một client đã xác thực, gửi đề xuất chỉ gồm mã. [Kiểm tra ba miền](overlay/tests/integration/test_v1_connected.py) và [thử với B1, B3](overlay/tests/integration/test_v1_model.py) xác nhận hợp đồng với API thật.
 - Sửa tệp gốc trong `v1` hoặc đúng nhánh nguồn, sau đó ghim phiên bản mới và chạy lại. Bản sao trong `artifacts/runs/app` chỉ để chạy. Muốn quay lại, dừng ứng dụng thử và chọn lại cây nguồn trước đó. Không thay đổi database hay cờ dịch vụ thật.

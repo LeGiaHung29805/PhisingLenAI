@@ -225,6 +225,8 @@ def assemble():
     )
     overlay = ROOT / "v1/overlay"
     for name in (
+        "frontend/src/services/statusVi.ts",
+        "frontend/tests/status-vi.test.mjs",
         "frontend/src/features/admin/ReferenceCheck.tsx",
         "frontend/src/features/verification/ContextPanel.tsx",
         "src/phisinglenai/inference/replay_native.py",
@@ -252,6 +254,9 @@ def assemble():
         if name in files:
             raise ValueError(name)
         files[name] = (overlay / name).read_bytes()
+    from status_vi import apply as vietnamese_status
+
+    vietnamese_status(files)
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())}
     if not DEST.resolve().is_relative_to(ROOT.resolve()):
         raise ValueError("Destination must be inside the integration worktree")
