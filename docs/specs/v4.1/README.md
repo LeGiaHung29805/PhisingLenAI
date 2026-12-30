@@ -1,12 +1,14 @@
 # Bản thử mới và hướng dẫn dễ đọc
 
-Mở [bản thử mới ngày 17/12/2026](ENG02_Workbench_Demo_2026-12-17.html). File mới nằm ngay cùng thư mục với Workbench cũ. Trên trang chọn **Các phần mới** để xem các thay đổi.
+Mở [Workbench có Vee](ENG02_Workbench_Demo_2026-12-17.html). Bản thử chạy tại máy, dùng sáu tình huống mẫu và không gọi mô hình thật. Chọn **Phí giao hàng** để xem căn cứ, trả lời, sửa hoặc bỏ qua. Chọn **Xác thực tài khoản** để xem cảnh báo dừng sớm. Với URL tự nhập, Vee không đưa ra điểm minh họa.
+
+Chạy `npm --prefix frontend run dev:demo` rồi mở đường dẫn trên ở cổng 5174. Khi đã cài Chromium của Playwright, chạy `node frontend/tests/vee-workbench.mjs` để kiểm tra bảy trạng thái ở hai chiều rộng. Khi sao chép bản demo, giữ hai trang người dùng và quản trị cùng thư mục với `phishlens-theme.css`, `vee.css` và `vee.webp`. Ứng dụng React chỉ dùng chung kiểu hiển thị và ảnh Vee. Căn cứ và phiên xác minh của React đến từ API.
 
 - [Chức năng người dùng](CHUC_NANG_NGUOI_DUNG.md)
 - [Chức năng quản trị viên](CHUC_NANG_QUAN_TRI.md)
 - [Kết quả kiểm tra trên trình duyệt](KET_QUA_KIEM_TRA_BAN_MOI.md)
 
-Bản mới được tạo từ Workbench gốc bằng `node scripts/create_workbench_demo.cjs`. Khi sửa cách hoạt động, sửa bản gốc rồi tạo lại bản mới để hai bản không lệch nhau. Dưới đây là hướng dẫn chi tiết của bản gốc.
+Bản giao diện hiện tại được duy trì trong `ENG02_Workbench_Demo_2026-12-17.html`. Sau khi sửa, chạy `node scripts/sync_admin_page.cjs` để đồng bộ trang quản trị. Script `create_workbench_demo.cjs` dành cho bản cũ và có thể ghi đè giao diện mới. Phần dưới đây mô tả bản gốc.
 
 # ENG-02 v4.1 · Ưu tiên ML và XAI
 Mở ENG02_Workbench_v4.1.html. Chọn mẫu có HTML để xem phạm vi và căn cứ. Link rút gọn minh họa B1. Dữ liệu tự nhập chỉ chạy quy tắc cục bộ.

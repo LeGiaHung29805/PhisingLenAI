@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Activity, ArrowLeft, FileSearch, LoaderCircle, RefreshCw, ShieldAlert } from 'lucide-react'
 import { createApiClient } from '../../services/api'
-import { ShieldArt } from '../../app/ShieldArt'
+import { Vee } from '../../app/Vee'
 import { requestAssessment, type Operation, type Problem, type Report } from '../../services/assessment'
 import { setDestination, type Destination } from '../../services/session'
 import { usePreferences } from './useAccount'
@@ -172,11 +172,11 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
       <section ref={result} tabIndex={-1} className={'card placeholder' + (problem ? ' problem' : '')}
         aria-label="Phản hồi" aria-busy={busy}>
         {busy ? <div role="status">
-          <LoaderCircle className="spin" size={44} aria-hidden="true"/>
+          {support ? <LoaderCircle className="spin" size={44} aria-hidden="true"/> : <Vee pose="processing"/>}
           <h2>{read ? 'Đang tra cứu…' : 'Đang kiểm tra…'}</h2>
           <p>{read ? 'Đang lấy dữ liệu theo quyền của bạn.' : 'Hãy giữ thẻ này mở cho đến khi nhận được phản hồi.'}</p>
         </div> : problem ? <>
-          <ShieldAlert size={44} aria-hidden="true"/>
+          {support ? <ShieldAlert size={44} aria-hidden="true"/> : <Vee pose="insufficient"/>}
           <h2>{read ? 'Chưa thể tra cứu' : 'Chưa có kết quả'}</h2>
           <p role="alert">{problem.status > 0 && <strong>{problem.status} · </strong>}{problem.message}</p>
           {problem.trace && <CopyId title="Mã truy vết" value={problem.trace}/>}
@@ -186,11 +186,11 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
               </button>
             : <button className="secondary" onClick={() => reset(support ? 'support' : 'single')}>Bắt đầu lại</button>}
         </> : <>
-          {support ? <Activity size={50} aria-hidden="true"/> : read ? <FileSearch size={50} aria-hidden="true"/> : <ShieldArt/>}
+          {support ? <Activity size={50} aria-hidden="true"/> : read ? <FileSearch size={50} aria-hidden="true"/> : <Vee pose="idle"/>}
           <h2>{support ? 'Chờ mã truy vết' : read ? 'Tìm kết quả đã lưu' : 'Chưa có kết quả'}</h2>
           <p>{support ? 'Chỉ các bước xử lý đã được che dữ liệu mới hiển thị ở đây.'
             : read ? 'Nhập mã lượt kiểm tra của bạn để đọc lại mà không cần phân tích lần nữa.'
-            : 'Mức rủi ro, dấu hiệu và cách xử lý sẽ xuất hiện ở đây.'}</p>
+            : 'Mình là Vee, trợ lý AI. Mình sẽ giúp bạn đọc kết quả và đối chiếu căn cứ. Hệ thống vẫn có thể bỏ sót rủi ro.'}</p>
         </>}
       </section>
     </div>

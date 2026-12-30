@@ -9,6 +9,7 @@ const { issuer, origin, ports } = JSON.parse(read('public.json'))
 const type = {
   '.js': 'text/javascript',
   '.mjs': 'text/javascript',
+  '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.html': 'text/html; charset=utf-8',

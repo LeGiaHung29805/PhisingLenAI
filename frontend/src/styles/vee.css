@@ -1,0 +1,24 @@
+.welcome:has(.vee-stage) {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 90% 20%, #e5dfff, transparent 50%), linear-gradient(120deg, white 45%, #e7f2ff);
+}
+.placeholder .vee { width: min(100%, 248px); margin: 0 auto; }
+.vee-guide { border-bottom: 1px solid #e4e0fa; padding-bottom: 16px; margin-bottom: 20px; }
+.vee-guide > .row { flex-wrap: wrap; gap: 12px; }
+.vee-guide details { margin: 14px 0 0; }
+.vee-guide summary { color: #4b3aa6; cursor: pointer; font-weight: 600; }
+.vee-guide .vee-answer { margin-bottom: 0; }
+.question .vee-answer h2 { margin-top: 0; }
+.question .vee-answer p { margin: 6px 0 0; color: #494a68; }
+.question .past b {
+  display: inline-block;
+  padding: 3px 10px;
+  margin-left: 5px;
+  border-radius: 11px 11px 2px;
+  background: #5345ba;
+  color: white;
+}
+@media (max-width: 760px) {
+  .placeholder .vee { width: 145px; }
+  .welcome .vee-stage { width: min(92%, 245px); }
+}
