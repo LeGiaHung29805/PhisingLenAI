@@ -52,11 +52,19 @@ def assemble():
                 if not entry.endswith("/"):
                     files[entry] = archive.read(entry)
     # The API and agent remain pinned. Take the integrated Mira client from this
-    # checkout before adding the V1-only context controls and browser scenarios.
+    # checkout including context and review controls before adding browser scenarios.
     # Keep the demo assets out of the runtime except for the shared CSS and image.
     for name in (
         "frontend/src/app/App.tsx",
         "frontend/src/app/Mira.tsx",
+        "frontend/src/features/admin/ReferenceCheck.tsx",
+        "frontend/src/features/admin/KnowledgeReview.tsx",
+        "frontend/src/features/admin/Reports.tsx",
+        "frontend/src/features/verification/ContextPanel.tsx",
+        "frontend/src/services/history.ts",
+        "frontend/tests/assessment.test.mjs",
+        "frontend/tests/admin.browser.mjs",
+        "frontend/tests/test_admin_browser.py",
         "frontend/src/features/assessment/AssessmentPage.tsx",
         "frontend/src/features/verification/VerificationPage.tsx",
         "frontend/src/features/verification/MiraGuide.tsx",
@@ -107,32 +115,6 @@ def assemble():
         "    from phisinglenai.inference.replay_native import contributions as accelerated\n    value = accelerated(model, x, reference, _WEIGHTS, deadline)\n    if value is not None:\n        return value",
     )
 
-    page = "frontend/src/features/verification/VerificationPage.tsx"
-    insert(
-        page,
-        "import { Feedback } from './Feedback'",
-        "import { ContextPanel, contextPlan } from './ContextPanel'",
-    )
-    # Preserve edits to prior generic turns. Hide the old unanswered risk
-    # question while the focused, independently confirmed context is on screen.
-    insert(
-        page,
-        '  return <fieldset className="question" disabled={busy}>',
-        "  if (contextPlan(s) && !s.answers?.length) return null",
-    )
-    insert(
-        page,
-        '    <div className="question-heading row between">',
-        "    {(!contextPlan(s) || editing) && <>",
-    )
-    insert(page, "  </fieldset>", "    </>}")
-    insert(
-        page,
-        '      <div className="actions footer-actions">',
-        """      {active && <ContextPanel key={session.session_id + '-' + session.session_version}
-        account={account} assessment={item.assessment_id} session={session}
-        locked={busy || !!error} refresh={reload} submit={change}/>}""",
-    )
     insert(
         "frontend/tests/test_assessment_browser.py",
         "                for num, prompt, why in (",
@@ -218,21 +200,8 @@ def assemble():
     from optimize import apply
 
     apply(files)
-    review_page = "frontend/src/features/admin/KnowledgeReview.tsx"
-    insert(
-        review_page,
-        "import { Schedule } from './Editorial'",
-        "import { ReferenceCheck } from './ReferenceCheck'",
-    )
-    insert(
-        review_page,
-        "    {has('KB_EDITOR') && <SourceForm key={epoch}/>}",
-        "    {import.meta.env.VITE_LOCAL_AGENT === '1' && <ReferenceCheck/>}",
-    )
     overlay = ROOT / "v1/overlay"
     for name in (
-        "frontend/src/features/admin/ReferenceCheck.tsx",
-        "frontend/src/features/verification/ContextPanel.tsx",
         "src/phisinglenai/inference/replay_native.py",
         "src/phisinglenai/persistence/replay_warm.py",
         "src/phisinglenai/agents/guided.py",

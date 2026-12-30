@@ -67,6 +67,13 @@ export function historyApi(token: string, cancel: AbortSignal) {
       return receive(await api.GET('/api/v1/phishing/assessments', { signal,
         params: { query: { limit: 20, cursor } } }), 200, validPage)
     },
+    async eraseContext(assessment: string, session: Session, key: string) {
+      const body = { revision: session.session_version }
+      const params = { path: { assessment, session: session.session_id }, header: { 'Idempotency-Key': key } }
+      return receive(await api.DELETE('/api/v1/phishing/assessments/{assessment}/sessions/{session}/context',
+        { signal, params, body }), 200,
+        value => value.revision === body.revision + 1 && typeof value.replayed === 'boolean')
+    },
     async remove(id: string, key: string, session = false) {
       const params = { path: { id }, header: { 'Idempotency-Key': key } }
       const { response } = session

@@ -19,8 +19,13 @@ function Export({ range }: { range: { start: string; end: string } }) {
       <small>Hết hạn {time(receipt.expires_at)} UTC · SHA-256 <code>{receipt.sha256}</code></small>
       <Confirm title="Tải JSON" resource={receipt.sha256} before="Sẵn sàng" after="Hết quyền tải" choices={['QUALITY_AUDIT'] as const}
         run={async () => {
+          const params = { path: { id: receipt.export_id }, header }
+          const current = (await resolve(api.GET('/api/v1/admin/monitoring/exports/{id}', { params }))).data
+          if (current.status !== 'READY' || current.export_id !== receipt.export_id ||
+            current.sha256 !== receipt.sha256 || Date.parse(current.expires_at) !== Date.parse(receipt.expires_at))
+            throw Error('Export receipt mismatch')
           const { data, response } = await api.GET('/api/v1/admin/monitoring/exports/{id}/download', {
-            params: { path: { id: receipt.export_id }, header }, parseAs: 'text',
+            params, parseAs: 'text',
           })
           if (!response.ok) throw response
           if (!data || await sha256(data) !== receipt.sha256) throw Error('Checksum mismatch')

@@ -6,6 +6,7 @@ import { previewChoice } from '../../services/verification'
 import { ConfirmDelete } from '../assessment/HistoryPage'
 import { useCommand } from '../assessment/useAccount'
 import { MiraGuide } from './MiraGuide'
+import { ContextPanel, contextPlan } from './ContextPanel'
 import { Feedback } from './Feedback'
 
 const labels = { YES: 'Có', NO: 'Không', UNKNOWN: 'Không rõ' }
@@ -55,6 +56,7 @@ function Question({ session: s, busy, submit }: {
     if (skip) submit({ ...command, skip: true })
     else if (choice) submit({ ...command, answer: choice, ...(editing ? { replaces_turn_id: editing.turn_id } : {}) })
   }
+  if (contextPlan(s) && !s.answers?.length) return null
   return <fieldset className="question" disabled={busy}>
     <legend className="sr-only">Xác minh theo ngữ cảnh</legend>
     {!!s.answers?.length && <div className="past">
@@ -66,6 +68,7 @@ function Question({ session: s, busy, submit }: {
         </button>
       </div>)}
     </div>}
+    {(!contextPlan(s) || editing) && <>
     <div className="question-heading row between">
       <span className="row"><CircleHelp size={18}/>{editing ? 'Sửa câu trả lời' : 'Xác minh thêm'}</span>
       <small>{editing ? 'Không tốn lượt hỏi' : last ? 'Câu cuối' : 'Còn tối đa ' + (s.remaining_turns + 1) + ' câu'}</small>
@@ -107,6 +110,7 @@ function Question({ session: s, busy, submit }: {
       {editing || skip ? <button className="quiet" onClick={() => reset()}>Hủy</button>
         : <button className="quiet" onClick={() => { reset(); setSkip(true) }}>Bỏ qua</button>}
     </div>
+    </>}
   </fieldset>
 }
 
@@ -157,9 +161,19 @@ export function VerificationPage({ account, item, reload, open }: Props) {
     const key = crypto.randomUUID()
     setDeleting(false)
     void run(async api => {
-      try { await api.remove(session.session_id, key, true) }
+      try { await api.eraseContext(item.assessment_id, session, key) }
       catch (e) {
-        if (e instanceof RequestError && [404, 410].includes(e.status)) return reload
+        if (e instanceof RequestError && [403, 404, 410].includes(e.status)) return reload
+        if (e instanceof RequestError && e.status === 409) {
+          const latest = await requestAssessment(account.access, { kind: 'review', id: item.assessment_id },
+            AbortSignal.timeout(35000))
+          if (latest.kind !== 'result' || !latest.data.session) return reload
+          return () => {
+            setSession(latest.data.session ?? undefined)
+            reset(n => n + 1)
+            setNotice('Phiên đã thay đổi. Chưa xóa dữ kiện. Hãy kiểm tra phiên mới trước khi xác nhận lại.')
+          }
+        }
         throw e
       }
       return () => { setSession(undefined); setClosed(true); setNotice('Đã xóa phần xác minh. Kết quả ban đầu vẫn còn.') }
@@ -177,6 +191,9 @@ export function VerificationPage({ account, item, reload, open }: Props) {
           {session.answers.map(a => <p key={a.turn_id}>{a.prompt ?? a.question_id} <b>{labels[a.answer]}</b></p>)}
         </details>}
       </>}
+      {active && <ContextPanel key={session.session_id + '-' + session.session_version}
+        account={account} assessment={item.assessment_id} session={session}
+        locked={busy || !!error} refresh={reload} submit={change}/>}
       <div className="actions footer-actions">
         <small>Thông tin tự khai được lưu tối đa 24 giờ từ khi mở phiên. Điểm ban đầu không thay đổi.</small>
         {session.state !== 'EXPIRED' && <button className="quiet red" disabled={busy} onClick={() => setDeleting(true)}>

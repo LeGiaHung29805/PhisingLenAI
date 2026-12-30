@@ -10,7 +10,7 @@ Ngày 29/12/2026 theo đồng hồ máy. Nhánh `feature/integration-v1` tiếp 
 
 Lỗi cũ nằm giữa hai phần của hệ thống. Context P0 lưu mã trong DB. M7 vẫn chỉ chọn trong ba câu hỏi rủi ro và giữ câu cũ nếu chưa có câu trả lời có cấu trúc. Các mã độc lập không tạo ra câu trả lời rủi ro nên M7 không biết khi nào phải đổi câu. M9 còn yêu cầu toàn bộ câu cấu trúc đã trả lời NO mới dùng được hướng dẫn riêng.
 
-[Bộ chọn](overlay/src/phisinglenai/agents/guided.py) đọc lại thông tin đã xác nhận trên đúng phiên và release. [Giao diện](overlay/frontend/src/features/verification/ContextPanel.tsx) hiển thị tư vấn ngay nếu đủ căn cứ. Câu bổ sung chỉ dành cho phần còn thiếu. Chọn một đáp án là mở xem trước. Chỉ sau khi đồng ý mới ghi vào DB. Có thể sửa, rút hoặc dừng mà không tạo câu trả lời rủi ro giả.
+[Bộ chọn](overlay/src/phisinglenai/agents/guided.py) đọc lại thông tin đã xác nhận trên đúng phiên và release. [Giao diện](../frontend/src/features/verification/ContextPanel.tsx) hiển thị tư vấn ngay nếu đủ căn cứ. Câu bổ sung chỉ dành cho phần còn thiếu. Chọn một đáp án là mở xem trước. Chỉ sau khi đồng ý mới ghi vào DB. Có thể sửa, rút hoặc dừng mà không tạo câu trả lời rủi ro giả.
 
 | Đã xác nhận | Hỏi điều gì tiếp theo | Lựa chọn cụ thể |
 |---|---|---|
@@ -42,7 +42,7 @@ Trên HTTPS, 12/12 mã trả đúng cặp lựa chọn còn thiếu, hướng d�
 
 ## 2. Năm bước RAG được sửa
 
-[Hồ sơ từng câu](overlay/src/phisinglenai/agents/v1_decisions.json) · [Kiểm tra bản lưu](runtime/rag_check.py) · [Trang duyệt nguồn](overlay/frontend/src/features/admin/ReferenceCheck.tsx)
+[Hồ sơ từng câu](overlay/src/phisinglenai/agents/v1_decisions.json) · [Kiểm tra bản lưu](runtime/rag_check.py) · [Trang duyệt nguồn](../frontend/src/features/admin/ReferenceCheck.tsx)
 
 Nội dung cũ có 19 bước được hỗ trợ trực tiếp, bốn bước tổng hợp và một bước có điều kiện. Đã viết lại năm câu ở bốn mã, giữ các đoạn cũ và cách chấm cũ. Bản mới `v1-local-a137f3153d761def` ghim nội dung theo hash. Reviewer xem được câu mới, đường dẫn, khối, khoảng câu và SHA-256. Chỉ số câu trong bảng dưới bắt đầu từ 1 như giao diện. Đối chiếu cụ thể theo các nguồn sau.
 

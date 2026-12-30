@@ -350,3 +350,22 @@ test('M10 request paths, deletion headers, CAS conflicts and acknowledgments sta
   response = Response.json({ feedback_id: id, state: 'PENDING' }, { status: 202, headers })
   assert.equal((await api.feedback(fixtures.Feedback)).feedback_id, id)
 })
+
+test('session deletion checks the revision and never retries a stale confirmation', async t => {
+  let response
+  const requests = transport(t, () => response)
+  const api = historyApi('in-memory', new AbortController().signal)
+  const session = { session_id: crypto.randomUUID(), session_version: 7 }
+  const key = crypto.randomUUID()
+  response = Response.json({ revision: 8, replayed: false }, { headers })
+  await api.eraseContext(id, session, key)
+  assert.equal(requests[0].method, 'DELETE')
+  assert(requests[0].url.endsWith('/assessments/' + id + '/sessions/' + session.session_id + '/context'))
+  assert.equal(requests[0].headers.get('Idempotency-Key'), key)
+  assert.deepEqual(await requests[0].json(), { revision: 7 })
+  response = Response.json({ revision: 7, replayed: true }, { headers })
+  await assert.rejects(api.eraseContext(id, session, key))
+  response = Response.json({}, { status: 409, headers })
+  await assert.rejects(api.eraseContext(id, session, key), e => e.status === 409)
+  assert.equal(requests.length, 3)
+})

@@ -4,24 +4,28 @@
 
 ## Mira trên V1 đã cài
 
-Trên máy đã có V1 đang chạy và đã cấp tài khoản thử, dùng các lệnh sau từ gốc repo. Bản ghép dùng React của Mira cùng các phần xác minh theo ngữ cảnh của V1. Trang Workbench cổng 15178 vẫn là bản minh họa độc lập.
+Dùng [Mở Mira](open-mira.cmd) trong bản đã lắp để khởi động dịch vụ và đăng nhập Chromium với tài khoản thử `member`. Cần có môi trường Python, frontend, Chromium, tài khoản và mô hình replay đã cài. Cổng 15178 chỉ chạy Workbench minh họa. [Kết quả kiểm tra Mira](../mira-e2e.md).
+
+Để cập nhật, dùng cây mã có cả giao diện Mira và bản sửa độ phủ HTML B3. Dừng bản cũ trước khi đổi mã API hoặc đường dẫn kho nguồn. Lắp lại theo [hướng dẫn V1](../README.md). Lệnh `start` giữ lại các tiến trình đã chạy. Với V1 đã khởi tạo, chỉ cần cài kho nguồn một lần. Đặt `$archive` trỏ tới thư mục riêng chứa 29 tệp HTML nén đã ghim.
 
 ```powershell
-python v1/assemble.py
-npm --prefix artifacts/runs/app/frontend ci
-npm --prefix artifacts/runs/app/frontend run typecheck
-node v1/runtime/mira-ui.mjs install
-node v1/runtime/mira-check.mjs
+$py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
+$entry = 'v1/runtime/stack.py'
+& $py $entry install-review --archive $archive
+& $py $entry build
+& $py $entry start
+& $py $entry status
+& $py $entry e2e
 node v1/runtime/mira-check.mjs open
 ```
 
-Lệnh `install` dùng cấu hình OIDC của V1 và giữ các tệp cũ cho thẻ đang mở. Ảnh Mira được nhúng vào CSS để tương thích với gateway đã cài. Dùng `node v1/runtime/mira-ui.mjs restore` để quay lại giao diện đã sao lưu trước lần cài Mira đầu tiên. Hai lệnh này chỉ đổi giao diện trên máy.
+`install-review` kiểm 29 tệp, 12 mục và 24 bước trước khi đưa bản sao vào `%LOCALAPPDATA%\PhisingLenAI\v1-stack\review-sources`. Kho có sẵn được kiểm lại và giữ nguyên. Nếu chưa cài, V1 tìm trong `data/raw/agent-vn/v1-sources` của worktree. Khi `ui_matches` sai sau khi thay giao diện riêng, dùng `build` để đồng bộ lại trang vào và bản ghép.
 
-Lệnh kiểm tra dùng tài khoản thử `member`, tạo các lượt trong lịch sử với dữ liệu tổng hợp từ bộ tham chiếu và không yêu cầu diễn giải bên ngoài. Lệnh `open` mở Chromium với chứng thư đã ghim, đăng nhập cùng tài khoản và chờ đến khi đóng thẻ. Không dùng tài khoản hoặc dữ liệu thật. Để mở màn hình đăng nhập không điền sẵn, dùng lệnh `open` của stack bên dưới.
+Chạy `e2e` khi mọi mục trong `status` đã đạt và Gemini đã tắt. Lệnh tạo lịch sử tổng hợp, kiểm thử quyền và kho nguồn, cấp phiếu đọc trace 5 phút rồi thu hồi, gửi và duyệt một góp ý thử, xóa phần xác minh và lượt thử tương ứng. Một số lượt phân tích khác vẫn còn trong lịch sử. Lệnh `open` của Mira giữ cửa sổ Chromium cho đến khi đóng thẻ. Dùng lệnh `open` của stack bên dưới để đăng nhập thủ công.
 
 ## Mở bản đã cài
 
-Chạy từ gốc worktree `feature/integration-v1`. Bản trên máy này dùng `%LOCALAPPDATA%\PhisingLenAI\v1-stack`. Chỉ dùng dữ liệu tổng hợp. Hai mô hình B1, B3 chỉ được phép chạy replay. Không nhập thông tin cá nhân, khóa, mật khẩu thật hoặc HTML của người dùng.
+Chạy từ gốc bản V1 đã lắp. Bản trên máy này dùng `%LOCALAPPDATA%\PhisingLenAI\v1-stack`. Chỉ dùng dữ liệu tổng hợp. Hai mô hình B1, B3 chỉ được phép chạy replay. Không nhập thông tin cá nhân, khóa, mật khẩu thật hoặc HTML của người dùng.
 
 ```powershell
 $py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
@@ -47,6 +51,7 @@ Pop-Location
 $py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
 $entry = 'v1/runtime/stack.py'
 & $py $entry init --models $models
+& $py $entry install-review --archive $archive
 uv pip install --target artifacts/runs/p0/compiler ziglang==0.13.0
 & $py $entry compile
 & $py $entry bootstrap

@@ -148,6 +148,8 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
         <ArrowLeft size={17} aria-hidden="true"/>{support ? 'Tra mã khác' : 'Kiểm tra mới'}
       </button>
     </div>
+    {import.meta.env.VITE_LOCAL_AGENT === '1' && !support &&
+      <p className="replay-note">Bản nghiên cứu trên máy này · Chỉ dùng dữ liệu tổng hợp.</p>}
     {mode === 'review' && report.kind === 'result' &&
       <VersionNotice key={report.data.assessment_id} access={access} report={report}/>}
     <AssessmentReport account={account} concise={!!preferences.value?.concise}

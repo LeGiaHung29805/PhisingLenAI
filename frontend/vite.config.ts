@@ -9,9 +9,13 @@ export default defineConfig(({ command, isPreview, mode }) => {
       server: { host: '127.0.0.1', port: 5174, strictPort: true },
     }
   }
-  const { API_PROXY_TARGET } = loadEnv(mode, '.', 'API_PROXY_TARGET')
+  const { API_PROXY_TARGET, VITE_LOCAL_AGENT } = loadEnv(mode, '.', ['API_PROXY_TARGET', 'VITE_LOCAL_AGENT'])
   return {
     plugins: [react()],
+    // Keep the local client compatible with V1 gateways predating WebP support.
+    build: VITE_LOCAL_AGENT === '1'
+      ? { assetsInlineLimit: (path: string) => path.endsWith('mira.webp') ? true : undefined }
+      : {},
     publicDir: false,
     server: {
       strictPort: true,

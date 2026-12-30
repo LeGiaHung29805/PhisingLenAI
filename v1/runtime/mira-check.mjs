@@ -96,6 +96,122 @@ async function checkContext(item) {
   }
 }
 
+async function loginTab(role, route, apiPath) {
+  const tab = await browser.newPage({ locale: 'vi-VN' })
+  tab.setDefaultTimeout(18000)
+  tab.on('pageerror', e => errors.push(e.name))
+  tab.on('request', req => {
+    if (![origin, issuer].includes(new URL(req.url()).origin)) errors.push('unexpected origin')
+  })
+  await tab.goto(origin + '/#/' + route)
+  await tab.getByRole('button', { name: 'Đăng nhập để tiếp tục' }).click()
+  await tab.locator('input[name=login]').waitFor()
+  assert(tab.url().startsWith(issuer + '/session/'))
+  await tab.locator('input[name=login]').fill(role)
+  await tab.locator('input[name=password]').fill(read('logins.json')[role])
+  const pending = apiPath && tab.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/' + apiPath)
+  await tab.locator('form button').click()
+  if (pending) assert.equal((await pending).status(), 200)
+  return tab
+}
+
+async function staff(role, section, apiPath) {
+  const tab = await loginTab(role, 'admin/' + section, apiPath)
+  await tab.locator('a[href="#/admin/' + section + '"]').waitFor()
+  return tab
+}
+
+async function editDuringDelete(saved) {
+  const other = await loginTab('member', 'assessments/' + saved.assessment_id)
+  const buttonOnOther = name => other.getByRole('button', { name, exact: true })
+  await buttonOnOther('Xóa phần xác minh').click()
+  await checkContext(saved)
+  const [stale] = await Promise.all([
+    other.waitForResponse(r => r.request().method() === 'DELETE' && r.url().endsWith('/context')),
+    buttonOnOther('Xác nhận xóa').click(),
+  ])
+  assert.equal(stale.status(), 409)
+  await other.getByText(/Chưa xóa dữ kiện/).waitFor()
+  await other.locator('[data-guidance="v1-withdrawn"]').waitFor()
+  assert.equal(await other.locator('.gauge strong').innerText(), await page.locator('.gauge strong').innerText())
+  await other.close()
+  console.log('PASS stale deletion rejected, latest revision and score restored')
+}
+
+async function feedbackAndRemoval(item, end) {
+  const aid = item.assessment_id
+  await page.locator('.feedback summary').click()
+  await page.getByLabel('Mục cần góp ý').selectOption(item.evidence[0].id)
+  await page.getByLabel('Loại góp ý').selectOption('FALSE_POSITIVE')
+  const feedback = await capture('/feedback', () => click('Gửi góp ý'), 202)
+  assert.equal(feedback.state, 'PENDING')
+  await page.getByText(/Đã nhận góp ý/).waitFor()
+  const support = await staff('support', 'feedback', 'admin/feedback')
+  const row = support.locator('li').filter({ has: support.locator('code', { hasText: feedback.feedback_id }) })
+  await row.getByRole('button', { name: 'Đã xem xét' }).click()
+  const dialog = support.getByRole('dialog', { name: 'Đã xem xét' })
+  await dialog.getByLabel('Lý do').selectOption('REVIEWED')
+  const [review] = await Promise.all([
+    support.waitForResponse(r => r.url() === origin + '/api/v1/admin/feedback/' + feedback.feedback_id + '/review'),
+    dialog.getByRole('button', { name: 'Xác nhận' }).click(),
+  ])
+  assert(review.ok())
+  await support.getByLabel('Trạng thái phản hồi').selectOption('REVIEWED')
+  await row.waitFor()
+  await support.close()
+  console.log('PASS evidence feedback, support queue and reviewed state')
+
+  const remove = () => click('Xóa phần xác minh')
+  await remove()
+  await page.getByRole('dialog').getByRole('button', { name: 'Hủy' }).click()
+  await page.locator('.advice').waitFor()
+  await remove()
+  const [deleted] = await Promise.all([
+    page.waitForResponse(r => r.request().method() === 'DELETE' &&
+      r.url() === origin + path + '/assessments/' + aid + '/sessions/' + end.session_id + '/context'),
+    click('Xác nhận xóa'),
+  ])
+  assert.equal(deleted.status(), 200)
+  assert.equal(deleted.request().postDataJSON().revision, end.session_version)
+  assert.equal((await deleted.json()).revision, end.session_version + 1)
+  await page.getByText(/Đã xóa phần xác minh/).waitFor()
+  await page.getByRole('link', { name: 'Lịch sử' }).click()
+  const current = await capture('/assessments/' + aid, () => page.locator('a[href="#/assessments/' + aid + '"]').click())
+  assert.equal(current.verification_closed, true)
+  assert(!current.session)
+  assert.deepEqual(current.p1, item.p1)
+  assert.deepEqual(current.evidence, item.evidence)
+  await page.getByRole('link', { name: 'Lịch sử' }).click()
+  await click('Xóa lượt ' + aid.slice(0, 8))
+  const [erased] = await Promise.all([
+    page.waitForResponse(r => r.request().method() === 'DELETE' && r.url() === origin + path + '/assessments/' + aid),
+    click('Xác nhận xóa'),
+  ])
+  assert.equal(erased.status(), 204)
+  await page.getByText('Đã xóa lượt kiểm tra.').waitFor()
+  const [gone] = await Promise.all([
+    page.waitForResponse(r => r.url() === origin + path + '/assessments/' + aid),
+    page.goto(origin + '/#/assessments/' + aid),
+  ])
+  assert([404,410].includes(gone.status()))
+  assert.equal(await page.locator('.gauge').count(), 0)
+  console.log('PASS cancel, erase context with revision, keep P1 and evidence, delete only test assessment')
+  await page.goto(origin + '/#/')
+  await field.waitFor()
+}
+
+async function editorial() {
+  const review = await staff('review', 'cards', 'context/cards')
+  await review.getByText('Duyệt mẫu tổng hợp', { exact: true }).waitFor()
+  await review.locator('.ops-rows, .ops-empty').first().waitFor()
+  assert.equal(await review.locator('a[href="#/admin/jobs"]').count(), 0)
+  await review.close()
+  const release = await staff('release', 'jobs', 'admin/collection/jobs')
+  await release.locator('.ops-rows, .ops-empty').first().waitFor()
+  await release.close()
+  console.log('PASS context cards and source schedule by role')
+}
+
 async function checkFlows() {
   await field.fill('invalid')
   await click('Kiểm tra')
@@ -125,7 +241,7 @@ async function checkFlows() {
   assert.equal(requests, 1)
   console.log('PASS answer and resume from history without reanalysis')
   assert.equal(updated.state, 'ACTIVE')
-  await checkContext(saved)
+  await editDuringDelete(saved)
   await page.locator('[data-guidance="v1-withdrawn"]').waitFor()
   assert.equal(await button('Không rõ').count(), 0)
   const end = await capture('/verify/answer', () => click('Hoàn tất tư vấn'))
@@ -133,7 +249,9 @@ async function checkFlows() {
   await page.locator('.advice').waitFor()
   assert.equal(await page.locator('.gauge strong').innerText(), score)
   console.log('PASS advice, original score preserved')
-  await click('Kiểm tra mới')
+  await page.locator('.replay-note').waitFor()
+  await feedbackAndRemoval(item, end)
+  await editorial()
   await page.setViewportSize({ width: 390, height: 844 })
   await field.waitFor()
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -149,11 +267,15 @@ async function checkFlows() {
   assert.equal(await page.locator('.mira-guide [data-pose=warning]').count(), 0)
   console.log('PASS limited HTML, URL-only explanation')
   await click('Kiểm tra mới')
+  const navigation = await scan({ ...samples[0], html: '<html><head><title>Example</title></head><body><main><p>News</p><a href="/">Home</a></main><footer>Example</footer></body></html>' }, 'B1', true)
+  assert.deepEqual(navigation.p1, fragment.p1)
+  assert.equal(navigation.coverage.reason, 'HTML_INSUFFICIENT')
+  await click('Kiểm tra mới')
   const html = await scan(samples[1], 'B3')
   assert(html.coverage.dom || html.coverage.text)
   await page.locator('.mira-guide [data-pose=warning]').waitFor()
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  assert.equal(requests, 3)
+  assert.equal(requests, 4)
   assert.deepEqual(errors, [])
   console.log('PASS mobile HTML and warning')
   await click('Kiểm tra mới')

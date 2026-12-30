@@ -22,7 +22,7 @@ Không tìm thấy DSN, issuer, địa chỉ staging, đường dẫn gói phụ
 
 ## 2. Agent, ngữ cảnh và căn cứ
 
-[ContextPanel](overlay/frontend/src/features/verification/ContextPanel.tsx) dùng [Web Worker](runtime/worker.mjs) để chạy [bộ đọc cục bộ](overlay/src/phisinglenai/agents/local_input.py). Người dùng chọn nhóm trước. Mỗi câu chỉ tạo tối đa một thay đổi dựa trên trạng thái vừa đọc. Trình duyệt hiển thị đề xuất và giá trị cũ. Chỉ xác nhận mới thay đổi dữ kiện. Dữ kiện chưa ánh xạ không được tính như sự kiện rủi ro. Trường hợp không chắc, hết hạn hoặc không nạp được worker có đường chọn thủ công.
+[ContextPanel](../frontend/src/features/verification/ContextPanel.tsx) dùng [Web Worker](runtime/worker.mjs) để chạy [bộ đọc cục bộ](overlay/src/phisinglenai/agents/local_input.py). Người dùng chọn nhóm trước. Mỗi câu chỉ tạo tối đa một thay đổi dựa trên trạng thái vừa đọc. Trình duyệt hiển thị đề xuất và giá trị cũ. Chỉ xác nhận mới thay đổi dữ kiện. Dữ kiện chưa ánh xạ không được tính như sự kiện rủi ro. Trường hợp không chắc, hết hạn hoặc không nạp được worker có đường chọn thủ công.
 
 [Kiểm tra qua HTTPS](runtime/probe.mjs) đã xác nhận chín lượt liên tiếp. Câu chứa chỉ thị bỏ qua quy tắc kèm mã thử bị chặn trước khi tạo đề xuất. Không phát hiện dấu thử trong request đã theo dõi, localStorage, sessionStorage hoặc bốn bảng trace, audit, event, proposal. Lỗi tải worker được tạo chủ động, giao diện giữ được đường chọn tay. Độ rộng đã kiểm là 1.280, 390 và 360 px. Không dùng kết quả này để đảm bảo mọi kiểu câu hoặc mọi trường hợp lộ dữ liệu đều đã được nhận diện.
 
