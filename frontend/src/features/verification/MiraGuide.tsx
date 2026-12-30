@@ -1,4 +1,4 @@
-import { VeeIdentity, type VeePose } from '../../app/Vee'
+import { MiraIdentity, type MiraPose } from '../../app/Mira'
 import type { Assessment } from '../../services/assessment'
 import type { Session } from '../../services/history'
 import { signals } from '../../services/xai'
@@ -9,7 +9,7 @@ type Props = {
   open: (id: string) => void
 }
 
-function poseFor(item: Assessment, session?: Session): VeePose {
+function poseFor(item: Assessment, session?: Session): MiraPose {
   if (session?.state === 'ACTIVE') return 'clarifying'
   if (item.p1.level === 'CRITICAL' || item.p1.level === 'HIGH') return 'warning'
   if (item.status === 'DEGRADED' || !item.evidence.length) return 'insufficient'
@@ -17,19 +17,19 @@ function poseFor(item: Assessment, session?: Session): VeePose {
   return 'explaining'
 }
 
-export function VeeGuide({ item, session, open }: Props) {
+export function MiraGuide({ item, session, open }: Props) {
   const pose = poseFor(item, session)
   const signal = item.attribution?.find(t => t.evidence_id && t.contribution !== 0
     && item.evidence.some(e => e.id === t.evidence_id))
   const evidence = signal?.evidence_id ?? item.evidence[0]?.id
-  return <div className="vee-guide">
+  return <div className="mira-guide">
     <div className="row between">
-      <VeeIdentity pose={pose}/>
+      <MiraIdentity pose={pose}/>
       {evidence && <button className="secondary" onClick={() => open(evidence)}>Xem căn cứ {evidence}</button>}
     </div>
     {!session && <details>
       <summary>Tôi nên kiểm tra thêm gì?</summary>
-      <div className="vee-answer">
+      <div className="mira-answer">
         {pose === 'warning' && <strong>Hãy dừng thao tác và giữ kín mã xác thực. </strong>}
         {signal && <>Dấu hiệu “{signals[signal.feature]}” làm {signal.contribution > 0 ? 'tăng' : 'giảm'} điểm so với mốc tham chiếu.
           Bạn có thể đối chiếu ở mục {evidence}. </>}

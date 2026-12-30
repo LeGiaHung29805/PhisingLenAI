@@ -5,7 +5,7 @@ import { Preferences } from '../features/assessment/Preferences'
 import { AssessmentPage } from '../features/assessment/AssessmentPage'
 import { checkHealth, type Availability } from '../services/health'
 import { configured, destination, resume, setDestination, signIn, type Session } from '../services/session'
-import { VeeWelcome } from './Vee'
+import { MiraWelcome } from './Mira'
 import { ShieldArt } from './ShieldArt'
 
 const AdminPage = lazy(() => import('../features/admin/AdminPage'))
@@ -185,7 +185,7 @@ export function App() {
               </> : <p className="notice row"><Info size={20} aria-hidden="true"/>
                 Chưa cấu hình đăng nhập. Hãy liên hệ quản trị viên để kết nối tài khoản tổ chức.</p>}
             </div>
-            {route.support || route.view === 'admin' ? <ShieldArt/> : <VeeWelcome/>}
+            {route.support || route.view === 'admin' ? <ShieldArt/> : <MiraWelcome/>}
           </section>}
     </main>
     <footer className="wrap row between">

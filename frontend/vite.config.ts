@@ -15,7 +15,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
     publicDir: false,
     server: {
       strictPort: true,
-      fs: { allow: ['.', '../docs/specs/v4.1/vee.css', '../docs/specs/v4.1/vee.webp'] },
+      fs: { allow: ['.', '../docs/specs/v4.1/mira.css', '../docs/specs/v4.1/mira.webp'] },
       proxy: { '/api': API_PROXY_TARGET || 'http://127.0.0.1:8000' },
     },
   }

@@ -5,7 +5,7 @@ import { RequestError, type Account, type Answer, type Session } from '../../ser
 import { previewChoice } from '../../services/verification'
 import { ConfirmDelete } from '../assessment/HistoryPage'
 import { useCommand } from '../assessment/useAccount'
-import { VeeGuide } from './VeeGuide'
+import { MiraGuide } from './MiraGuide'
 import { Feedback } from './Feedback'
 
 const labels = { YES: 'Có', NO: 'Không', UNKNOWN: 'Không rõ' }
@@ -70,7 +70,7 @@ function Question({ session: s, busy, submit }: {
       <span className="row"><CircleHelp size={18}/>{editing ? 'Sửa câu trả lời' : 'Xác minh thêm'}</span>
       <small>{editing ? 'Không tốn lượt hỏi' : last ? 'Câu cuối' : 'Còn tối đa ' + (s.remaining_turns + 1) + ' câu'}</small>
     </div>
-    <div className="vee-answer">
+    <div className="mira-answer">
       <h2>{question}</h2>
       {!editing && s.why && <p>{s.why}</p>}
     </div>
@@ -167,7 +167,7 @@ export function VerificationPage({ account, item, reload, open }: Props) {
   }
   return <section className="card block verify" aria-label="Xác minh và góp ý">
     <div aria-live="polite">{busy ? 'Đang cập nhật phiên…' : noticeText}</div>
-    <VeeGuide item={item} session={session} open={open}/>
+    <MiraGuide item={item} session={session} open={open}/>
     {session ? <>
       {active ? <Question key={generation} session={session} busy={busy || !!error}
         submit={change}/> : <>

@@ -1,4 +1,4 @@
-// Run against the isolated demo server with node tests/vee-workbench.mjs [origin].
+// Run against the isolated demo server with node tests/mira-workbench.mjs [origin].
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
@@ -13,13 +13,14 @@ try {
     page.on('pageerror', e => errors.push(e.message))
     const button = name => page.getByRole('button', { name, exact: true })
     const pose = async name => {
-      await page.locator('.vee[data-pose="' + name + '"]:visible').waitFor()
+      await page.locator('.mira[data-pose="' + name + '"]:visible').waitFor()
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name)
     }
-    const image = page.waitForResponse(r => r.url().endsWith('/vee.webp') && r.ok())
+    const image = page.waitForResponse(r => r.url().endsWith('/mira.webp') && r.ok())
     await page.goto(url.href)
     await image
     await pose('idle')
+    assert.equal(await page.locator('.mira-signature b').innerText(), 'Mira')
     await page.locator('#url').fill('invalid')
     await page.locator('#url').press('Enter')
     await page.locator('#url[aria-invalid=true]').waitFor()
@@ -29,6 +30,7 @@ try {
       await page.locator('.tile').nth(index).click()
       if (index === 0) await pose('processing')
       await pose(state)
+      assert.equal(await page.locator('.mira-identity:visible strong').innerText(), 'Mira · Trợ lý AI')
       await button('Xem căn cứ').click()
       await page.locator('.result-evidence-detail[open] summary:focus').waitFor()
       if (index === 1) {
@@ -58,7 +60,7 @@ try {
     await page.locator('.result-unrated').waitFor()
     assert.deepEqual(errors, [])
     await page.close()
-    console.log('Vee passed at', width, 'px')
+    console.log('Mira passed at', width, 'px')
   }
 } finally {
   await browser.close()

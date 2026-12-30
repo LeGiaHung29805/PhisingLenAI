@@ -1,0 +1,24 @@
+.welcome:has(.mira-stage) {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 90% 20%, #e5dfff, transparent 50%), linear-gradient(120deg, white 45%, #e7f2ff);
+}
+.placeholder .mira { width: min(100%, 248px); margin: 0 auto; }
+.mira-guide { border-bottom: 1px solid #e4e0fa; padding-bottom: 16px; margin-bottom: 20px; }
+.mira-guide > .row { flex-wrap: wrap; gap: 12px; }
+.mira-guide details { margin: 14px 0 0; }
+.mira-guide summary { color: #4b3aa6; cursor: pointer; font-weight: 600; }
+.mira-guide .mira-answer { margin-bottom: 0; }
+.question .mira-answer h2 { margin-top: 0; }
+.question .mira-answer p { margin: 6px 0 0; color: #494a68; }
+.question .past b {
+  display: inline-block;
+  padding: 3px 10px;
+  margin-left: 5px;
+  border-radius: 11px 11px 2px;
+  background: #5345ba;
+  color: white;
+}
+@media (max-width: 760px) {
+  .placeholder .mira { width: 145px; }
+  .welcome .mira-stage { width: min(92%, 245px); }
+}

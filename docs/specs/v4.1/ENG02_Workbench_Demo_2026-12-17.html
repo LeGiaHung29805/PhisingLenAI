@@ -13,12 +13,12 @@ main:focus{outline:none}dialog{border:1px solid #dce5f0;border-radius:20px;max-h
 .context summary{color:#096b60;font-size:14px}.context p{margin:10px 0 0}.context svg{margin-right:4px}.context{border-top:1px solid #e4eaf1}.admin h3{overflow-wrap:anywhere}@media(max-width:680px){.checkrow.step2 .note{background:#edf3fa;color:#26405e}.ask .bubble{margin:10px 0}.ask .item{padding:7px 0}.ask .item small{font-size:13px}.ask .item>div{max-width:78%}}
 
 .historyPage h2{margin:0}.historyItem{gap:14px}.historyItem strong{font-size:16px;letter-spacing:0}.historyItem>div:first-child{min-width:0;overflow-wrap:anywhere}.emptyHistory{text-align:center;padding:28px 10px}.emptyHistory .badge{margin:0 auto 16px}.emptyHistory p{max-width:430px;margin:8px auto 18px}.del{color:#a03237;border-color:#ecd7d7}.del:hover{background:#fff1f0;color:#982b32;border-color:#deb7b7}.danger,.danger:hover{background:#ae3038;color:white;border-color:#ae3038}.historyPage .item:last-child{padding-bottom:0}
-</style><link rel="stylesheet" href="phishlens-theme.css?v=20261229"><link rel="stylesheet" href="vee.css"></head><body><div id="root"></div><dialog id="pop" aria-labelledby="dialog-title"></dialog>
+</style><link rel="stylesheet" href="phishlens-theme.css?v=20261229"><link rel="stylesheet" href="mira.css"></head><body><div id="root"></div><dialog id="pop" aria-labelledby="dialog-title"></dialog>
 <script>
 const icons={shield:'M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6Z M8 12l3 3 5-6',scan:'M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20',history:'M4 5v5h5M4 10a8 8 0 1 1 1 7M12 7v5l3 2',bot:'M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10ZM20 2v5m-2.5-2.5h5',dash:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',arrow:'M4 12h16m-6-6 6 6-6 6',box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',bank:'M2 9l10-6 10 6H2zm3 3v6m7-6v6m7-6v6M2 21h20',job:'M3 7h18v13H3zm5 0V4h8v3M3 12q9 5 18 0m-9 0v4',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',line:'M3 4v16h18M6 15l5-6 4 3 6-8',flow:'M3 3h6v6H3zm12 12h6v6h-6zM9 6h9v9M6 9v9h9',msg:'M3 4h18v13H9l-6 4zM7 9h10M7 13h6',send:'M3 3l19 9-19 9 3-9zM6 12h16'}
 const I=n=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),pill=(x,c='')=>'<span class="pill '+c+'">'+x+'</span>',btn=(x,act,c='',ic='')=>'<button type="button" class="'+c+'" onclick="'+act+'">'+(ic?I(ic):'')+x+'</button>',brand='<div class="brand"><b>'+I('shield')+'</b><span><strong>PhisingLen<em>AI</em></strong><small>Human-centered security</small></span></div>',bar=(x,c='#12b092')=>'<div class="meter"><div style="width:'+x+'%;background:'+c+'"></div></div>',by=id=>document.getElementById(id)
-const art=`<div class="vee-stage"><span class="vee" data-pose="idle" aria-hidden="true"></span>
-  <div class="vee-signature"><b>Vee</b>Trợ lý AI kiểm chứng</div></div>`
+const art=`<div class="mira-stage"><span class="mira" data-pose="idle" aria-hidden="true"></span>
+  <div class="mira-signature"><b>Mira</b>Trợ lý AI kiểm chứng</div></div>`
 const samples=[
 ['Phí giao hàng','Tin nhắn thu phí giao lại','box','parcel-check.example/retry','<title>Giao lại đơn hàng</title><h1>Thanh toán phí giao lại 15.000đ</h1><p>Đơn hàng sẽ hết hạn sau 15 phút.</p>',58,['T03'],[3,1,5]],
 ['Xác thực tài khoản','Trang yêu cầu nhập OTP','bank','id-check.example/login','<title>Ngân hàng Mây</title><h1>Nhập mã OTP để mở khóa</h1><form action="https://other.example"><input type="password"></form>',94,['T01'],[]],
@@ -37,7 +37,7 @@ const WORKBENCH_PAGE='ENG02_Workbench_Demo_2026-12-17.html',ADMIN_PAGE='ENG02_Ad
 function openAdminPage(){persistShared();location.href=ADMIN_PAGE}
 function openWorkbenchPage(){persistShared();location.href=WORKBENCH_PAGE}
 function loadSample(i){if(!samples[i])return;if(tab===3&&document.body?.dataset?.view==='admin'){persistShared();location.href=WORKBENCH_PAGE+'?sample='+i;return}demoPick=true;inputURL='https://'+samples[i][3];inputHTML=samples[i][4];start()}
-function entry(){return `<div class="hero"><small>PHISINGLENAI　/　BẢN THỬ KIỂM TRA WEBSITE</small><h1>Kiểm tra trước khi tin.</h1><p>Mình là Vee. Cùng xem dấu hiệu đáng ngờ và kiểm tra căn cứ trước khi mở liên kết nhé!</p>${art}</div>
+function entry(){return `<div class="hero"><small>PHISINGLENAI　/　BẢN THỬ KIỂM TRA WEBSITE</small><h1>Kiểm tra trước khi tin.</h1><p>Mình là Mira. Cùng xem dấu hiệu đáng ngờ và kiểm tra căn cứ trước khi mở liên kết nhé!</p>${art}</div>
 <section class="entry"><div class="entry-head"><div><span class="section-label">Phân tích mới</span><label for="url">Kiểm tra địa chỉ website</label></div>${pill('Bảo vệ dữ liệu','cyan')}</div>
 <form onsubmit="event.preventDefault();start()"><div class="row url">${I('link')}<input id="url" class="link" autocomplete="off" value="${esc(inputURL)}" placeholder="https://ten-mien-can-kiem-tra.vn" aria-describedby="analysis-scope error" required oninput="inputURL=this.value;this.removeAttribute('aria-invalid');by('error').textContent=''"><button class="primary">Phân tích rủi ro ${I('arrow')}</button></div>
 <p id="analysis-scope" class="security-note">${I('shield')} Chỉ đọc địa chỉ và HTML bạn cung cấp. Điểm minh họa chỉ có ở tình huống mẫu; dữ liệu thực có thể thiếu dấu hiệu.</p><div class="entry-options"><details class="html-option" ${inputHTML?'open':''}><summary><span class="html-option-icon" aria-hidden="true">&lt;/&gt;</span><span class="html-summary-title">Thêm mã HTML</span><span class="html-option-badge">Tùy chọn</span><span class="html-chevron" aria-hidden="true"></span></summary><div class="html-field"><div class="html-field-head"><label for="html-source">Mã nguồn HTML</label><span>Tối đa 2 MiB</span></div><p>Thêm mã nguồn tĩnh để hệ thống phân tích nội dung, biểu mẫu và các dấu hiệu đáng ngờ trên trang.</p><textarea id="html-source" aria-label="HTML" class="source" placeholder="Dán mã HTML tĩnh vào đây…" oninput="inputHTML=this.value">${esc(inputHTML)}</textarea><small class="html-field-hint">Chỉ đọc nội dung tĩnh · Không thực thi mã JavaScript</small></div></details><p class="security-note">${I('shield')} Không nhập dữ liệu cá nhân, mật khẩu, mã OTP hoặc thông tin thanh toán.</p></div><div id="error" role="alert" class="err"></div></form></section>
@@ -249,10 +249,10 @@ const stories=[
 function story(c){if(c.sample>=0)return stories[c.sample];let clues={T01:'thông tin đăng nhập hoặc mã xác thực',T03:'khoản phí',T04:'nạp tiền hoặc hoa hồng',T05:'cài đặt ứng dụng',T06:'quà tặng',T07:'quét mã QR'}
 return ['Chưa thể kết luận về website',c.types.length?'Bản sao có nhắc đến '+c.types.map(x=>clues[x]).join(', ')+'. Các từ này cũng có thể xuất hiện trong hướng dẫn hợp lệ.':c.ev.length>1?'Chưa thấy cụm từ cần lưu ý trong phần chữ đọc được.':'Chưa có nội dung trang để kiểm tra. '+(c.coverage.startsWith('Quá')?'Bản sao lớn hơn 2 MiB.':''),'Hệ thống mới nhận được một phần dữ liệu và chưa đủ căn cứ để đưa ra đánh giá tự động.','Tự tìm kênh liên hệ của đơn vị tự xưng và kiểm tra yêu cầu trước khi làm theo.']}
 function promptBox(c){let i=edit>=0?edit:c.a.length,id=c.q[i]
-if(!id)return `<h2>Kiểm tra lại câu trả lời</h2><p>Mình sẽ dựa vào những câu bạn đã xác nhận để đưa ra lời khuyên. Bạn có thể sửa từng câu.</p>${c.a.map(([j,v],k)=>row('<small>'+esc(questions[j][0])+'</small><br><b class="vee-reply">'+labels[v]+'</b>',B('Sửa','revise('+k+')','ghost'))).join('')}<hr>${B('Xác nhận và xem lời khuyên',"finish('Đã hoàn tất câu hỏi')",'primary','arrow')}`
+if(!id)return `<h2>Kiểm tra lại câu trả lời</h2><p>Mình sẽ dựa vào những câu bạn đã xác nhận để đưa ra lời khuyên. Bạn có thể sửa từng câu.</p>${c.a.map(([j,v],k)=>row('<small>'+esc(questions[j][0])+'</small><br><b class="mira-reply">'+labels[v]+'</b>',B('Sửa','revise('+k+')','ghost'))).join('')}<hr>${B('Xác nhận và xem lời khuyên',"finish('Đã hoàn tất câu hỏi')",'primary','arrow')}`
 return `<div class="spread"><h2>Làm rõ tình huống</h2>${P((edit>=0?'Sửa câu ':'Câu ')+(i+1)+' / '+c.q.length,'blue')}</div>
-${c.a.map(([j,v],k)=>row('<small>'+esc(questions[j][0])+'</small><br><b class="vee-reply">'+labels[v]+'</b>',B('Sửa', 'revise('+k+')','ghost'))).join('')}
-<div class="bubble result-question"><strong class="vee-author">Vee hỏi</strong><h3>${questions[id][0]}</h3><p><strong>Vì sao hỏi?</strong> ${whyQ[id]}</p></div>
+${c.a.map(([j,v],k)=>row('<small>'+esc(questions[j][0])+'</small><br><b class="mira-reply">'+labels[v]+'</b>',B('Sửa', 'revise('+k+')','ghost'))).join('')}
+<div class="bubble result-question"><strong class="mira-author">Mira hỏi</strong><h3>${questions[id][0]}</h3><p><strong>Vì sao hỏi?</strong> ${whyQ[id]}</p></div>
 ${pending==='secret'?'<p role="alert" class="err">Mình đã bỏ nội dung có thể chứa dữ liệu riêng tư. Bạn chỉ cần chọn một phương án.</p>':pending!==''?'<p role="status">Mình hiểu là <b>'+labels[pending]+'</b>. Chọn lại bên dưới để xác nhận hoặc sửa.</p>':''}
 <div class="row result-answer-options">${[1,0,2].map(y=>B(labels[y],'commit('+y+')',pending===y?'primary':'')).join('')}</div>
 <form class="row chatbox" onsubmit="event.preventDefault();confirmText(this.elements[0].value)"><input maxlength="220" required aria-label="Diễn đạt bằng lời" placeholder="Hoặc trả lời bằng lời của bạn…"><button class="primary" aria-label="Gửi để xác nhận">${I('send')}</button></form>
@@ -267,7 +267,7 @@ let pair=[
 ['Tôi có cần mở trang để kiểm tra không?','Không cần mở liên kết. Hãy xem thông báo trong ứng dụng chính thức hoặc xác minh bằng kênh liên hệ đã biết.'],
 ['Vì sao cần chú ý yêu cầu quét mã?','Lời mời nói về quà tặng nhưng hành động lại là liên kết thiết bị. Hai việc khác nhau, nên hãy xác minh mục đích qua kênh chính thức trước.']
 ][c.sample]||['Vì sao chưa có kết luận?','Dữ liệu hiện có chưa đủ để xác định đầy đủ bối cảnh. Bạn có thể bổ sung mã HTML đã loại bỏ thông tin riêng tư hoặc trả lời câu hỏi về người gửi.']
-return '<details class="evi context"><summary>'+I('bot')+' '+pair[0]+'</summary><div class="vee-answer"><strong>Vee</strong><p>'+pair[1]+'</p></div></details>'}
+return '<details class="evi context"><summary>'+I('bot')+' '+pair[0]+'</summary><div class="mira-answer"><strong>Mira</strong><p>'+pair[1]+'</p></div></details>'}
 function technical(c){return `<div class="row">${P(['B1','B3'].includes(c.mode)?'XGBoost · '+c.mode:c.mode,'blue')}${P('KB'+c.kb)}${P('P1 '+(c.p??'—'))}${P('P2 '+(shadow(c)??'—'))}</div>
 <p class="muted">Thang điểm rủi ro 100. Điểm ban đầu (P1) được giữ nguyên; chỉ số theo câu trả lời (P2) chỉ hỗ trợ lựa chọn hướng dẫn và không phải xác suất.</p>${explain(c)}<p>Nhãn phát hiện · ${c.labels.map(t=>tags[t]).join(', ')||'Chưa có'}</p>`}
 function reasons(c,guidance=''){
@@ -351,20 +351,20 @@ function simpler(c){
 let plain=['Có đơn hàng thật hay không vẫn chưa rõ. Chỉ trả phí sau khi kiểm tra trong ứng dụng đặt hàng.','Trang muốn bạn nhập mã bí mật. Hãy đóng trang và tự liên hệ ngân hàng.','Bạn đang được yêu cầu trả tiền để nhận việc. Hãy dừng lại và hỏi trực tiếp nơi tuyển dụng.','Trang nhắc bạn giữ kín mã. Trang không yêu cầu bạn gửi mã.','Chỉ nhìn đường dẫn này thì chưa biết nó dẫn tới đâu. Hãy tự mở ứng dụng chính thức.','Trang mời nhận quà nhưng lại yêu cầu kết nối thiết bị. Đừng quét mã khi chưa rõ mục đích.']
 return '<div class="note" role="status"><b>Giải thích ngắn gọn</b><div>'+(plain[c.sample]||'Chưa đủ dữ liệu để xác định website. Bạn nên xác minh với đơn vị liên quan qua kênh chính thức.')+'</div><small>Đánh giá ban đầu được giữ nguyên.</small></div>'}
 function sendFeedback(){if(!current||!current.done||current.sent)return;let target=$('fbTarget').value;if(!['RESULT','ADVICE','QUESTION',...current.ev.map((e,i)=>'E'+String(i+1).padStart(2,'0'))].includes(target)||!['Báo nhầm','Bỏ sót dấu hiệu','Lý do khó hiểu','Câu hỏi không phù hợp','Lời khuyên chưa hữu ích'].includes($('fb').value))return;if($('fb').value==='Lý do khó hiểu')current.simple=true;if($('fb').value==='Lý do khó hiểu'&&userSettings.remember)userSettings.simple=true;feedback.unshift({id:current.id,kind:$('fb').value,target:$('fbTarget').value});current.sent=true;eventLog('Gửi góp ý cho '+current.id,'Phản hồi');render()}
-function veeGuide(c){
+function miraGuide(c){
   const [pose,title]=step===3||step===4?['clarifying','Cần làm rõ']
     :c.p>=65?['warning','Cảnh báo rủi ro']
     :c.p===null||c.ev.length===1?['insufficient','Chưa đủ dữ liệu']
     :step===5?['completed','Đã kết thúc xác minh']
     :['explaining','Giải thích kết quả']
   return `<div class="result-guide-heading">
-    <div class="vee-identity"><span class="vee" data-pose="${pose}" aria-hidden="true"></span>
-      <span><strong>Vee · Trợ lý AI</strong><small>${title}</small></span>
+    <div class="mira-identity"><span class="mira" data-pose="${pose}" aria-hidden="true"></span>
+      <span><strong>Mira · Trợ lý AI</strong><small>${title}</small></span>
     </div>
-    <div class="vee-identity vee-progress"><span class="vee" data-pose="processing" aria-hidden="true"></span>
-      <span><strong>Vee · Trợ lý AI</strong><small>Đang phân tích…</small></span>
+    <div class="mira-identity mira-progress"><span class="mira" data-pose="processing" aria-hidden="true"></span>
+      <span><strong>Mira · Trợ lý AI</strong><small>Đang phân tích…</small></span>
     </div>
-    ${step===2?B('Xem căn cứ','showEvidence()','vee-evidence','book'):''}
+    ${step===2?B('Xem căn cứ','showEvidence()','mira-evidence','book'):''}
   </div>`
 }
 function showEvidence(){
@@ -379,7 +379,7 @@ ${c.limit?'<p>Trang web không cho biết bạn nhận tin trong hoàn cảnh n�
 <div class="row result-guide-actions">${c.limit?B(opt?'Bổ sung tình huống':'Xem cách xác minh','move(3)',opt?'':'primary','arrow'):''}${B('Xem lời khuyên',c.limit?'stop()':"finish('Dừng sớm')",opt||!c.limit?'primary':'ghost')}</div>
 `:
 step===3?`<h2>Bạn muốn kiểm tra thêm?</h2><div class="bubble">${whyQ[c.q[0]]} Mình có thể hỏi tối đa ${c.q.length} câu ngắn để làm rõ tình huống.</div><p>Bạn có thể bỏ qua bất cứ lúc nào. Trả lời chỉ giúp bổ sung lời khuyên, không làm thay đổi đánh giá ban đầu.</p><div class="row result-guide-actions">${B('Trả lời câu hỏi','move(4)','primary','msg')}${B('Bỏ qua','stop()','ghost')}</div>`:step===4?promptBox(c):outcome(c)
-const guidance=`<section class="ask result-card result-guide" aria-label="Hướng dẫn cho bạn">${veeGuide(c)}${content}</section>`
+const guidance=`<section class="ask result-card result-guide" aria-label="Hướng dẫn cho bạn">${miraGuide(c)}${content}</section>`
 const date=Number.isFinite(c.at)?new Date(c.at).toLocaleDateString('vi-VN'):'';
 return `<div class="result-heading">
   <div class="result-heading-main">

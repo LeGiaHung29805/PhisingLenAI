@@ -1,8 +1,8 @@
 # Bản thử mới và hướng dẫn dễ đọc
 
-Mở [Workbench có Vee](ENG02_Workbench_Demo_2026-12-17.html). Bản thử chạy tại máy, dùng sáu tình huống mẫu và không gọi mô hình thật. Chọn **Phí giao hàng** để xem căn cứ, trả lời, sửa hoặc bỏ qua. Chọn **Xác thực tài khoản** để xem cảnh báo dừng sớm. Với URL tự nhập, Vee không đưa ra điểm minh họa.
+Mở [Workbench có Mira](ENG02_Workbench_Demo_2026-12-17.html). Bản thử chạy tại máy, dùng sáu tình huống mẫu và không gọi mô hình thật. Chọn **Phí giao hàng** để xem căn cứ, trả lời, sửa hoặc bỏ qua. Chọn **Xác thực tài khoản** để xem cảnh báo dừng sớm. Với URL tự nhập, Mira không đưa ra điểm minh họa.
 
-Chạy `npm --prefix frontend run dev:demo` rồi mở đường dẫn trên ở cổng 5174. Khi đã cài Chromium của Playwright, chạy `node frontend/tests/vee-workbench.mjs` để kiểm tra bảy trạng thái ở hai chiều rộng. Khi sao chép bản demo, giữ hai trang người dùng và quản trị cùng thư mục với `phishlens-theme.css`, `vee.css` và `vee.webp`. Ứng dụng React chỉ dùng chung kiểu hiển thị và ảnh Vee. Căn cứ và phiên xác minh của React đến từ API.
+Chạy `npm --prefix frontend run dev:demo` rồi mở đường dẫn trên ở cổng 5174. Khi đã cài Chromium của Playwright, chạy `node frontend/tests/mira-workbench.mjs` để kiểm tra bảy trạng thái ở hai chiều rộng. Khi sao chép bản demo, giữ hai trang người dùng và quản trị cùng thư mục với `phishlens-theme.css`, `mira.css` và `mira.webp`. Ứng dụng React chỉ dùng chung kiểu hiển thị và ảnh Mira. Căn cứ và phiên xác minh của React đến từ API.
 
 - [Chức năng người dùng](CHUC_NANG_NGUOI_DUNG.md)
 - [Chức năng quản trị viên](CHUC_NANG_QUAN_TRI.md)

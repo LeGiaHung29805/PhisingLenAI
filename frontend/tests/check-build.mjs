@@ -9,7 +9,7 @@ assert.equal(demo.root, resolve('../docs/specs/v4.1').replaceAll('\\', '/'))
 assert.equal(demo.server.port, 5174)
 assert.equal(demo.server.proxy, undefined)
 assert.equal(demo.envDir, false)
-for (const name of ['ENG02_Workbench_Demo_2026-12-17.html', 'ENG02_Admin_Dashboard_2026-12-17.html', 'phishlens-theme.css', 'vee.css', 'vee.webp']) {
+for (const name of ['ENG02_Workbench_Demo_2026-12-17.html', 'ENG02_Admin_Dashboard_2026-12-17.html', 'phishlens-theme.css', 'mira.css', 'mira.webp']) {
   assert((await readFile(resolve(demo.root, name))).length)
 }
 for (const [command, mode] of [['serve', 'development'], ['build', 'production'], ['build', 'demo']]) {
@@ -18,13 +18,13 @@ for (const [command, mode] of [['serve', 'development'], ['build', 'production']
   assert.notEqual(config.root, demo.root)
 }
 assert.deepEqual((await readdir('dist')).sort(), ['assets', 'index.html'])
-let veeFound = false
+let miraFound = false
 for (const name of await readdir('dist', { recursive: true })) {
   if (name === 'assets') continue
-  if (/^assets[/\\]vee-[\w-]+\.webp$/.test(name)) {
-    veeFound = true
+  if (/^assets[/\\]mira-[\w-]+\.webp$/.test(name)) {
+    miraFound = true
     const asset = await readFile(resolve('dist', name))
-    assert(asset.equals(await readFile(resolve(demo.root, 'vee.webp'))))
+    assert(asset.equals(await readFile(resolve(demo.root, 'mira.webp'))))
     continue
   }
   assert(name === 'index.html' || /^assets[/\\][\w.-]+\.(js|css|woff2)$/.test(name), name)
@@ -33,5 +33,5 @@ for (const name of await readdir('dist', { recursive: true })) {
     assert(!/http-equiv=.refresh|Workbench_Demo|Admin_Dashboard|ENG02_|fixture-b1|parcel\.example|\/_lab\//i.test(content), name)
   }
 }
-assert(veeFound, 'Vee artwork is missing from the build')
+assert(miraFound, 'Mira artwork is missing from the build')
 console.log('React build and isolated demo verified.')
