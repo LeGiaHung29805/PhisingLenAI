@@ -51,9 +51,9 @@ async function enter() {
   console.log('PASS member login, OIDC and API readiness')
 }
 
-async function scan(ref, mode) {
+async function scan(ref, mode, withHtml = mode === 'B3') {
   await field.fill(ref.url)
-  if (mode === 'B3') {
+  if (withHtml) {
     await page.getByText('HTML', { exact: true }).click()
     await page.locator('#extra').fill(ref.html)
   }
@@ -137,11 +137,23 @@ async function checkFlows() {
   await page.setViewportSize({ width: 390, height: 844 })
   await field.waitFor()
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  const html = await scan(samples[0], 'B3')
+  // Sparse text is URL-only on the coverage-aware backend. Keep a separate
+  // password form as a positive control even though it is only 36 bytes.
+  const fragment = await scan(samples[0], 'B1', true)
+  assert.equal(fragment.coverage.reason, 'HTML_INSUFFICIENT')
+  assert.equal(fragment.status, 'DEGRADED')
+  assert.equal(fragment.coverage.source, 'HTML')
+  assert(fragment.evidence.every(e => e.source === 'URL'))
+  await page.getByText('HTML chưa đủ', { exact: true }).waitFor()
+  await page.getByText(/Đoạn HTML chưa đủ cấu trúc/).first().waitFor()
+  assert.equal(await page.locator('.mira-guide [data-pose=warning]').count(), 0)
+  console.log('PASS limited HTML, URL-only explanation')
+  await click('Kiểm tra mới')
+  const html = await scan(samples[1], 'B3')
   assert(html.coverage.dom || html.coverage.text)
   await page.locator('.mira-guide [data-pose=warning]').waitFor()
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  assert.equal(requests, 2)
+  assert.equal(requests, 3)
   assert.deepEqual(errors, [])
   console.log('PASS mobile HTML and warning')
   await click('Kiểm tra mới')
@@ -150,6 +162,7 @@ async function checkFlows() {
   await field.fill(batch.map(r => r.url).join('\n'))
   const { results } = await capture('/analyze/batch', () => click('Kiểm tra danh sách'))
   assert.equal(results.length, batch.length)
+  assert.deepEqual(results[0].result.p1, fragment.p1)
   results.forEach(({ index, result }, i) => {
     assert.equal(index, i)
     assert(Math.abs(result.p1.score - batch[i].b1) < 1e-6)
