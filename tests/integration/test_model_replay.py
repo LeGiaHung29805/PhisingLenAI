@@ -94,9 +94,9 @@ if os.getenv("M5_REPLAY_ROOT"):
                     response = client.post(ANALYZE, json=body)
                     timings.append((perf_counter() - start) * 1000)
                     result = ok(response)
-                    # These three synthetic run016 rows are text-only. Keep the
+                    # Six run016 rows contain only text or home navigation. Keep the
                     # raw 62-feature parity check above independent of HTTP routing.
-                    fallback = mode == "B3" and ref["html"].startswith("<p>")
+                    fallback = mode == "B3" and ref["html"].startswith(("<p>", "<title>"))
                     actual = "B1" if fallback else mode
                     if fallback:
                         assert result["coverage"]["reason"] == "HTML_INSUFFICIENT"
@@ -144,11 +144,11 @@ if os.getenv("M5_REPLAY_ROOT"):
                         assert row[:2] == (results[actual]["artifact_hash"], result["versions"])
                         assert row[2]["xai"] == chart and row[2]["attribution"] == top
                         assert len(row[2]["components"]) == (2 if actual == "B1" else 0)
-                assert counts_by_type["fallback"] == (0 if mode == "B1" else 3)
+                assert counts_by_type["fallback"] == (0 if mode == "B1" else 6)
                 assert counts_by_type["alerts_with_linked_term"] == counts_by_type["alerts"] > 0
                 assert counts_by_type["with_evidence"] == 11
-                assert counts_by_type["linked"] == (44 if mode == "B1" else 50)
-                assert counts_by_type["verified"] == (44 if mode == "B1" else 60)
+                assert counts_by_type["linked"] == (44 if mode == "B1" else 46)
+                assert counts_by_type["verified"] == (44 if mode == "B1" else 54)
                 assert max(errors) <= 1e-6
                 summary.update(counts_by_type, max_residual=max(residuals),
                                http_max=max(errors), p95_ms=float(np.percentile(timings, 95)), n=len(errors))
@@ -187,7 +187,7 @@ if os.getenv("M5_REPLAY_ROOT"):
                     assert session["stop_reason"] == "EXPLAIN_ONLY"
                 assert session["p2_shadow"] is None
                 assert ok(client.get(READ+aid)) == dict(original, session=session)
-            assert matched == {"B1": 4, "B3": 2}
+            assert matched == {"B1": 6, "B3": 2}
             assert case.counts()[:2] == (24, 24)
             with case.db.owner.connect() as db:
                 assert not db.execute("SELECT 1 FROM app.llm_reservation").fetchone()
@@ -220,8 +220,8 @@ if os.getenv("M5_REPLAY_ROOT"):
         assert health["url_only"] == health["full_requests"] == 12
         assert health["invalid_links"] == health["xai_unavailable"] == 0
         assert health["signals"] == sum(len(item["attribution"]) for item in originals)
-        assert health["grounded"] == 44 + 50
-        for mode, count in (("B1", 15), ("B3", 9)):
+        assert health["grounded"] == 44 + 46
+        for mode, count in (("B1", 18), ("B3", 6)):
             terms = [term for row in originals if row["mode"] == mode for term in row["attribution"]]
             linked = sum(bool(term["evidence_id"]) for term in terms)
             sliced = checked(client.get(MON + "/summary", params={**query, "mode": mode},
@@ -234,10 +234,10 @@ if os.getenv("M5_REPLAY_ROOT"):
         ops = checked(client.get(ADMIN + "/agentops", params=query, headers=headers))
         assert ops["n"] == ops["zero"] == 24
         assert ops["sent"] == ops["reserved"] == 0
-        assert ops["context"]["proposed"] == ops["context"]["accepted"] == 6
+        assert ops["context"]["proposed"] == ops["context"]["accepted"] == 8
         assert ops["context"]["missing"] == ops["context"]["write_failures"] == 0
-        assert sum(x["n"] for x in ops["advice"] if x["code"] == "TEMPLATE") == 6
-        assert sum(x["n"] for x in ops["lookup"] if x["code"] == "MATCH") == 6
+        assert sum(x["n"] for x in ops["advice"] if x["code"] == "TEMPLATE") == 8
+        assert sum(x["n"] for x in ops["lookup"] if x["code"] == "MATCH") == 8
         for original in originals:
             detail = checked(client.get(LIST + "/" + original["trace_id"], headers=headers))
             attempt = detail["attempt"]

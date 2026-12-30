@@ -85,6 +85,10 @@ def test_fallback_discards_html(html, reason):
 
 
 @pytest.mark.parametrize("html", [
+    '<html><head><title>Example</title></head><body><main><p>News</p><a href="/">Home</a></main><footer>Example</footer></body></html>',
+    '<div><!-- comment --><a href="/">Home</a></div>',
+    '<nav><a href="#intro">Intro</a><a href="/">Home</a></nav>',
+    '<a class="home" href="&#47;">Home</a>',
     "ordinary text", "<p>Chính sách bảo mật</p>", "<div><b>Chào</b></div>",
     "<html><head><title>Example</title></head><body><p>News</p></body></html>",
     "<p>Chào" + " " * 4096, "<!-- <form> -->", "<div></div>",
@@ -96,7 +100,12 @@ def test_sparse_text_preserved_but_ineligible_for_b3(html):
 
 @pytest.mark.parametrize("html", [
     "<form></form>", '<input type="password">', "<iframe></iframe>", "<script></script>",
-    '<meta http-equiv="refresh">', '<a href="/">Home</a>', "<img src=x>",
+    '<meta http-equiv="refresh">', '<a href="/help">Guide</a>', "<img src=x>",
+    '<a href="//other.example">Go</a>', '<a href="https://other.example/">Go</a>',
+    '<a href="/?next=1">More</a>', '<a href="/" download>Get</a>',
+    '<a href="/" ping="/event">Go</a>', '<a href="#" onclick="return false">Go</a>',
+    '<base href="https://other.example"><a href="/">Home</a>',
+    '<a href="/">Verify OTP</a>', '<p>Khóa tài khoản</p>', '<title>PayPal</title>',
     '<p onclick="return false">Test</p>', "<p>Section</p>" * 7,
 ])
 def test_structured_or_active_html_still_eligible_for_b3(html):

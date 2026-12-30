@@ -453,9 +453,13 @@ def test_recheck_source_during_inference(case):
         assert case.counts()[:2] == (0, 0)
 
 
-def test_sparse_snapshot_is_preserved_and_rerouted_on_reuse(case):
+@pytest.mark.parametrize("html", [
+    "<p>Thông tin chung</p>",
+    '<html><head><title>Example</title></head><body><main><p>News</p><a href="/">Home</a></main><footer>Example</footer></body></html>',
+])
+def test_sparse_snapshot_is_preserved_and_rerouted_on_reuse(case, html):
     with case.client() as client:
-        body = request(html="<p>Thông tin chung</p>")
+        body = request(html=html)
         result = ok(client.post(ANALYZE, json=body))
         assert ok(client.post(ANALYZE, json=body)) == result
         sid = result["evidence"][0]["snapshot_id"]

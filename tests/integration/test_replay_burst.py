@@ -70,10 +70,10 @@ if os.getenv("M5_REPLAY_ROOT") and os.getenv("M12_BURST") == "1":
             ):
                 for mode in ("B1", "B3"):
 
-                    # Keep the B3 load probe on B3 even when three text-only
+                    # Keep the B3 load probe on B3 even when six passive
                     # fixtures would now correctly fall back to B1.
-                    pool = refs if mode == "B1" else [r for r in refs if not r["html"].startswith("<p>")]
-                    assert len(pool) == (12 if mode == "B1" else 9)
+                    pool = refs if mode == "B1" else [r for r in refs if r["html"].startswith("<form>")]
+                    assert len(pool) == (12 if mode == "B1" else 6)
 
                     def analyze(i):
                         ref = pool[(i % 12) % len(pool)]
