@@ -10,6 +10,7 @@
 | [VN-SCOPE-8](vn-scope8/spec.md) | Thử sửa và rút ngữ cảnh, phân luồng Gemini, hành động và bằng chứng | Khi xem kết quả 240 nhóm hoặc sửa lỗi P0 của Agent |
 | [VN-SCOPE-8.1](vn-scope81/spec.md) | Xử lý 65 ca, tám bước RAG, đối chứng Gemini và rà lỗi theo nguyên nhân | Khi kiểm tra phiên bản mới hoặc đọc phân tích 240 nhóm |
 | [v4.1](v4.1/README.md) | Bộ thiết kế gốc, kiến trúc, prototype, dữ liệu và quy trình nghiệm thu | Khi muốn xem bản thử hoặc tra tài liệu thiết kế chi tiết |
+| [006-mira-kb-hax](006-mira-kb-hax/spec.md) | Mira chọn câu hỏi và lựa chọn từ kho tri thức, giải thích theo 18 HAX, vòng eval đối chứng FIN19 và Vetra | Khi bàn giao sửa Agent, tách trace khỏi giao diện hoặc [chạy eval](006-mira-kb-hax/spec.md#eval) |
 | [Training](training/README.md) | Đặc tả theo mốc huấn luyện và các báo cáo thực nghiệm | Khi tiếp tục train, kiểm tra bằng chứng hoặc đánh giá ứng viên |
 
 Người tiếp nhận dự án nên bắt đầu từ [file đọc đầu tiên của bộ bàn giao](../BAN_GIAO_PHISINGLENAI_2026-12-17/00_DOC_DAU_TIEN.md), rồi theo [thứ tự làm P1/P2](../BAN_GIAO_PHISINGLENAI_2026-12-17/01_THU_TU_LAM_P1_P2.md).

@@ -5,9 +5,14 @@ URGENT = frozenset({"ACCESS_GIVEN", "READ", "ENTERED"})
 
 def project(s, option):
     card = option["card"]
-    if card not in s["available"]:
+    if not card or card not in s["available"]:
         return None
-    return s["overrides"].get(card, card)
+    effective = s["overrides"].get(card, card)
+    return (
+        effective
+        if effective in s["available"] or effective == s["current_card"]
+        else None
+    )
 
 
 def choose(s, bank, policy):
@@ -44,8 +49,9 @@ def choose(s, bank, policy):
         if policy == "first":
             return q
         projected = {project(s, option) for option in q["options"]}
-        if any(o["card"] and o["card"] not in s["available"] for o in q["options"]):
-            continue
+        # Rights on the question itself are mandatory. Individual missing advice
+        # cards resolve to the approved general fallback. Never hide a true answer
+        # or lose another answer that leads to useful, permitted guidance.
         if projected - {None, s["current_card"]}:
             candidates.append(q)
     return min(
