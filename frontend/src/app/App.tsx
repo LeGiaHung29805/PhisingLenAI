@@ -5,6 +5,7 @@ import { Preferences } from '../features/assessment/Preferences'
 import { AssessmentPage } from '../features/assessment/AssessmentPage'
 import { checkHealth, type Availability } from '../services/health'
 import { configured, destination, resume, setDestination, signIn, type Session } from '../services/session'
+import { MiraMemory } from '../features/verification/MiraChat'
 import { MiraWelcome } from './Mira'
 import { ShieldArt } from './ShieldArt'
 
@@ -163,11 +164,11 @@ export function App() {
     </header>
     <main id="content" tabIndex={-1} className={session && route.view === 'admin' ? 'ops-wrap' : 'wrap'}>
       {session
-        ? route.view === 'admin' ? <Suspense fallback={<p role="status">Đang mở khu vực vận hành…</p>}>
+        ? <MiraMemory>{route.view === 'admin' ? <Suspense fallback={<p role="status">Đang mở khu vực vận hành…</p>}>
           <AdminPage access={session.access} section={route.section} logout={logout}/>
         </Suspense> : route.view === 'history' ? <HistoryPage access={session.access} logout={logout}/>
         : route.view === 'preferences' ? <Preferences access={session.access} logout={logout}/>
-        : <AssessmentPage access={session.access} route={route} logout={logout} refresh={refresh}/>
+        : <AssessmentPage access={session.access} route={route} logout={logout} refresh={refresh}/>}</MiraMemory>
         : <section className="welcome card" aria-labelledby="welcome-title">
             <div className="welcome-copy">
               <p className="eyebrow"><KeyRound size={17} aria-hidden="true"/> {route.support ? 'Dành cho bộ phận hỗ trợ' : 'Phòng tránh lừa đảo'}</p>

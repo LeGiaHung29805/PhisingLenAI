@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useImperativeHandle, type Ref, useRef, useState } from 'react'
 import { createApiClient } from '../../services/api'
 import { validId } from '../../services/assessment'
 import type { Account, Session, Answer } from '../../services/history'
 import type { components } from '../../services/api.generated'
 
 type Schema = components['schemas']
-type Props = { account: Account, assessment: string, session: Session, locked: boolean, pauseQuestion: (paused: boolean) => void, refresh: () => void, submit: (body: Answer) => void }
+export type ContextInput = { review: (topic: string, line: string) => void }
+type Props = { input?: Ref<ContextInput>, account: Account, assessment: string, session: Session, locked: boolean, pauseQuestion: (paused: boolean) => void, refresh: () => void, submit: (body: Answer) => void }
 type Option = { topic: string, code: string, label: string }
 type Confirm = Schema['ContextConfirm']
 type Preview = { payload: Confirm, before: string | null, next: string, remove: boolean, follow?: Option }
@@ -55,7 +56,7 @@ export function contextPlan(session: Session) {
   return p
 }
 
-export function ContextPanel({ account, assessment, session, locked, pauseQuestion, refresh, submit }: Props) {
+export function ContextPanel({ input, account, assessment, session, locked, pauseQuestion, refresh, submit }: Props) {
   const plan = contextPlan(session)
   const details = useRef<HTMLDetailsElement>(null)
   const [selected, select] = useState('')
@@ -119,9 +120,29 @@ export function ContextPanel({ account, assessment, session, locked, pauseQuesti
       payload: { revision: data.revision, proposal_id: data.proposal_id, request_id: crypto.randomUUID() } })
   }
   const prepare = (option: Option, remove: boolean) => send(signal => propose(option, remove, signal))
-  const interpret = () => send(async signal => {
-    if (!state || !topic || !line.trim()) return
-    const payload = { line, topic, facts: state.facts, question: plan?.topic === topic ? plan.question : undefined }
+  useImperativeHandle(input, () => ({
+    review(topic, line) {
+      if (!details.current || disabled || draft || firstSaved) return
+      details.current.open = true
+      setTopic(topic)
+      void interpret(topic, line)
+      details.current.scrollIntoView({block: 'nearest'})
+    },
+  }))
+  const interpret = (topic: string, line: string) => send(async signal => {
+    if (!topic || !line.trim()) return
+    let snapshot = state
+    if (!snapshot) {
+      const { data, response } = await api.GET(path, { params, signal })
+      if (signal.aborted) return
+      if (!data || !Array.isArray(data.facts) || data.revision !== session.session_version) {
+        return problem(data ? 409 : response.status)
+      }
+      snapshot = data
+      show(data)
+    }
+    const facts = snapshot.facts
+    const payload = { line, topic, facts, question: plan?.topic === topic ? plan.question : undefined }
     setLine('')
     let result: Interpretation
     try {
@@ -156,12 +177,12 @@ export function ContextPanel({ account, assessment, session, locked, pauseQuesti
     if (result.status !== 'preview' || !match || !choice || match.topic !== topic ||
       typeof match.retract !== 'boolean' ||
       !(match.previous === null || choices.some(v => v.topic === topic && v.code === match.previous)) ||
-      (!match.retract && state.facts.some(f => f.topic === topic && f.object_key === 'A' && f.code === match.code)) ||
+      (!match.retract && facts.some(f => f.topic === topic && f.object_key === 'A' && f.code === match.code)) ||
       (result.changes.length === 2 && (!second || !follow || topic !== 'JOB' || second.topic !== topic ||
         second.retract !== false || match.retract || second.previous !== null ||
         jobSlot(second.code) !== 1 || jobSlot(match.code) !== 0 ||
-        state.facts.some(f => f.topic === topic && jobSlot(f.code) === 1)))) return message(fallback)
-    await propose(choice, match.retract, signal, match.previous, state, follow)
+        facts.some(f => f.topic === topic && jobSlot(f.code) === 1)))) return message(fallback)
+    await propose(choice, match.retract, signal, match.previous, snapshot, follow)
   })
   const confirm = (p: Preview) => send(async signal => {
     const { data, response } = await api.POST('/api/v1/phishing/assessments/{assessment}/sessions/{session}/context/confirm',
@@ -243,7 +264,7 @@ export function ContextPanel({ account, assessment, session, locked, pauseQuesti
             disabled={!topic || disabled} onChange={e => setLine(e.target.value)}/>
         </label>
         <button className="secondary" type="button" disabled={!topic || !line.trim() || disabled}
-          onClick={() => void interpret()}>Tìm mã và xem trước</button>
+          onClick={() => void interpret(topic, line)}>Tìm mã và xem trước</button>
       </fieldset>}
       <label>Dữ kiện của bạn
         <select style={{width:'100%',maxWidth:'100%'}} value={selected} disabled={disabled}
@@ -259,7 +280,8 @@ export function ContextPanel({ account, assessment, session, locked, pauseQuesti
         onClick={() => option && void prepare(option, false)}>Xem trước dữ kiện</button>
     </>}
     {firstSaved && <p>Đã lưu ý thứ nhất. Ý thứ hai chỉ được lưu nếu bạn xác nhận riêng.</p>}
-    {draft && <div className="preview" role="status">
+    {draft && <div className="preview mira-answer" role="status">
+      <strong>Mình hiểu như thế này</strong>
       {draft.follow && <p>Có hai ý trong câu. Hãy kiểm tra từng ý. Ý tiếp theo là “{draft.follow.label}”.</p>}
       <p>{draft.remove ? 'Rút thông tin' : draft.before ? 'Thay “' + name(draft.before) + '” bằng' : 'Bổ sung'} <b>{name(draft.next)}</b></p>
       <div className="actions">

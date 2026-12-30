@@ -2,6 +2,10 @@
 
 [Bản INVEST, RECOVERY và trace](../p0-financial-report.md) · [Bản JOB và B1](../p0-job-report.md) · [Cụm cổng 19443](#hồi-quy-job-và-phép-thử-tải-từng-người) · [Đặc tả kết nối](../spec.md) · [Báo cáo P0 trước](../p0-guided-report.md) · [Kết quả hệ thống](../p0-guided-evidence.json) · [Kết quả HTTPS](../p0-guided-live.json)
 
+## Mira trong quy trình kiểm chứng
+
+[Mở giao diện tích hợp](open-mira-chat.cmd) dùng hồ sơ riêng trên cổng 20443. Xem [các bước kiểm thử và cách quản lý dữ liệu](../mira-flow.md). Cụm này có tài khoản, dữ liệu tổng hợp và sổ gửi riêng.
+
 ## Mira trên V1 đã cài
 
 Dùng [Mở Mira](open-mira.cmd) trong bản đã lắp để khởi động dịch vụ và đăng nhập Chromium với tài khoản thử `member`. Cần có môi trường Python, frontend, Chromium, tài khoản và mô hình replay đã cài. Cổng 15178 chỉ chạy Workbench minh họa. [Kết quả kiểm tra Mira](../mira-e2e.md).
@@ -82,7 +86,7 @@ Hai dòng cài Zig và biên dịch là tùy chọn. Nếu chưa biên dịch, �
 3. `restore` chạy bảo trì, dùng `pg_dump` và `pg_restore` trên database tạm có tên ngẫu nhiên cùng cụm. Chạy lúc không có người thao tác. So hai DB, đọc lại từng đối tượng qua hàm kiểm digest, nạp hai bundle, kiểm nguồn KB và số dòng trace, audit, ngữ cảnh, tư vấn. Kiểm lại tệp nghiên cứu và digest sổ giữ chỗ, sổ nhận kết quả Gemini. Sau khi so khớp, bản sao nhận hai tín hiệu P0 trùng, kiểm còn một incident. Thêm sai lệch trong bản sao và yêu cầu cổng phục hồi chặn. Kết thúc sẽ xóa riêng DB cùng thư mục tạm của lần thử. Không có bản sao dự phòng lưu ngoài máy. SQLite của issuer, khóa ký và bí mật không nằm trong bài phục hồi.
 4. `maintain` chạy ngay một vòng bảo trì theo chính sách thời hạn. `work.json` ghi số bản đã áp dụng, sự kiện cũ bị bỏ qua, lỗi và số chờ. Xem `observer.log` trong thư mục riêng để chẩn đoán. Khi thiếu mẫu hoặc không có chi phí thực, giữ trạng thái `INSUFFICIENT`.
 
-Các lệnh trên chỉ dành cho cụm thử được tạo bởi [stack.py](stack.py). Lệnh `start` từ trạng thái đã dừng chạy cục bộ. Chỉ `start-gemini` đọc khóa nhà cung cấp. Cần cấu hình môi trường đích riêng, quy trình duyệt nguồn và mô hình phù hợp trước khi triển khai bên ngoài máy.
+Các lệnh trên chỉ dành cho cụm thử được tạo bởi [stack.py](stack.py). Lệnh `start` từ trạng thái đã dừng chạy cục bộ. Lệnh `start-gemini` đọc khóa nhà cung cấp. Hồ sơ Mira còn hỗ trợ `start-mira` để dùng khóa của worktree khi khởi động nguội. Cần cấu hình môi trường đích riêng, quy trình duyệt nguồn và mô hình phù hợp trước khi triển khai bên ngoài máy.
 
 ## Lưu bằng chứng
 
@@ -100,7 +104,7 @@ Dùng [trình tổng hợp kiểm thử](../receipts.py) với bốn thư mục 
 
 ### Chạy phiên có nhà cung cấp
 
-Cụm đang phục vụ không đổi cấu hình khi gõ `start` lần nữa. Để đổi chế độ, dừng cụm thử rồi bật lại trong khoảng không có người thao tác. `start-gemini` nhận `GEMINI_API_KEY` từ môi trường tiến trình hoặc hỏi bằng ô nhập ẩn. Không đưa khóa vào dòng lệnh, tệp trong repo, trình duyệt hay tin nhắn. Chỉ các API nhận biến nhà cung cấp. `api-profile.json` lưu cờ bật tắt, không lưu khóa. Đổi số tiến trình ở chế độ Gemini bằng `stop` rồi `start-gemini --workers 2`, 4 hoặc 6 để giữ cùng cấu hình. Sau khi dừng, `start` khởi động lại ở chế độ cục bộ.
+Cụm đang phục vụ không đổi cấu hình khi gõ `start` lần nữa. Để đổi chế độ, dừng cụm thử rồi bật lại trong khoảng không có người thao tác. `start-gemini` nhận `GEMINI_API_KEY` từ môi trường tiến trình, sau đó xét `.env` ở gốc worktree nếu dùng hồ sơ Mira, cuối cùng mới hỏi bằng ô nhập ẩn. Không đưa khóa vào dòng lệnh, tệp trong repo, trình duyệt hay tin nhắn. Chỉ các API nhận biến nhà cung cấp. `api-profile.json` lưu cờ bật tắt, không lưu khóa. Đổi số tiến trình ở chế độ Gemini bằng `stop` rồi `start-gemini --workers 2`, 4 hoặc 6 để giữ cùng cấu hình. Sau khi dừng, `start` khởi động lại ở chế độ cục bộ.
 
 ```powershell
 $py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path

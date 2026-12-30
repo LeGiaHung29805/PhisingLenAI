@@ -31,6 +31,7 @@ from .routes.feedback import router as feedback_router
 from .routes.models import router as model_router
 from .routes.preferences import router as preferences_router
 from .routes.traces import router as trace_router
+from phisinglenai.agents.mira import router as mira_router
 from .routes.verification import router as verification_router
 from .settings import Settings
 
@@ -87,6 +88,7 @@ def create_app(settings: Settings | None = None, *, database: Database | None = 
     api.include_router(monitoring_router)
     api.include_router(incident_router)
     api.include_router(export_router)
+    api.include_router(mira_router)
     api.include_router(verification_router)
     api.include_router(preferences_router)
 

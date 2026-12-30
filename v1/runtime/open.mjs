@@ -3,7 +3,7 @@ import { chromium } from '../../artifacts/runs/app/frontend/node_modules/playwri
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 const { origin, pin } = JSON.parse(readFileSync(join(process.env.PLA_HOME, 'public.json')))
-if (origin !== (process.env.PLA_V1_JOB_STACK === '1' ? 'https://127.0.0.1:19443' : 'https://127.0.0.1:18443') || !/^[A-Za-z0-9+/]{43}=$/.test(pin))
+if (origin !== (process.env.PLA_MIRA_STACK === '1' ? 'https://127.0.0.1:20443' : process.env.PLA_V1_JOB_STACK === '1' ? 'https://127.0.0.1:19443' : 'https://127.0.0.1:18443') || !/^[A-Za-z0-9+/]{43}=$/.test(pin))
   throw Error('Invalid local profile')
 const browser = await chromium.launch({
   headless: process.env.PLA_OPEN_CHECK === '1',

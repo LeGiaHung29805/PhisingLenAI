@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Activity, ArrowLeft, FileSearch, LoaderCircle, RefreshCw, ShieldAlert } from 'lucide-react'
 import { createApiClient } from '../../services/api'
-import { Mira, MiraWelcome } from '../../app/Mira'
+import { Mira } from '../../app/Mira'
 import { requestAssessment, type Operation, type Problem, type Report } from '../../services/assessment'
 import { setDestination, type Destination } from '../../services/session'
 import { usePreferences } from './useAccount'
+import { MiraChat, MiraSteps, useMiraHistory } from '../verification/MiraChat'
 import { AssessmentForm } from './AssessmentForm'
 import { AssessmentReport, CopyId } from './AssessmentReport'
 import type { FormMode } from './input'
@@ -53,6 +54,7 @@ function useCountdown(until: number) {
 
 export function AssessmentPage({ access, route, logout, refresh }: Props) {
   const account = { access, logout }
+  const history = useMiraHistory()
   const preferences = usePreferences(account, !route.support)
   const [formVersion, resetForm] = useReducer(n => n + 1, 0)
   const unavailable = useRef(false)
@@ -108,9 +110,14 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
     }
     // Keep keys in memory only while there are retryable batch items.
     if (reply.kind !== 'results' || !reply.data.some(row => row.error?.retryable)) last.current = undefined
+    if (reply.kind === 'result' && op.kind !== 'review') {
+      const intro = history.get('home')
+      if (intro?.length && !history.has(reply.data.assessment_id)) history.set(reply.data.assessment_id, intro)
+      history.delete('home')
+    }
     setReport(reply)
     if (reply.kind === 'result') setDestination({ support: false, assessment: reply.data.assessment_id })
-  }, [access, logout, refresh])
+  }, [access, logout, refresh, history])
 
   useEffect(() => {
     clear(route.support ? 'support' : route.assessment ? 'review' : 'single')
@@ -152,27 +159,24 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
       <p className="replay-note">Bản nghiên cứu trên máy này · Chỉ dùng dữ liệu tổng hợp.</p>}
     {mode === 'review' && report.kind === 'result' &&
       <VersionNotice key={report.data.assessment_id} access={access} report={report}/>}
+    {report.kind === 'results' && <><MiraSteps step={1}/>
+      <p className="mira-answer">Mira · Mở từng liên kết rồi chọn “Mở lượt để xác minh và góp ý” để mình đối chiếu đúng căn cứ.</p>
+    </>}
     <AssessmentReport account={account} concise={!!preferences.value?.concise}
       reload={() => { if (report.kind === 'result') void run({ kind: 'review', id: report.data.assessment_id }) }}
       report={report} retryBatch={last.current?.kind === 'batch' ? retry : undefined}/>
   </section>
 
-  const connectedEntry = import.meta.env.VITE_LOCAL_AGENT === '1' && !support && !read
+  const connectedEntry = !support && !read
   return <>
-    {connectedEntry ? <section className="card mira-hero" aria-labelledby="mira-title">
-      <div>
-        <p className="eyebrow">PhisingLenAI · Mô hình nghiên cứu B1 / B3</p>
-        <h1 id="mira-title">Kiểm tra <br/>trước khi tin.</h1>
-        <p>Mình là Mira. Cùng kiểm tra dấu hiệu đáng ngờ và xem căn cứ trước khi mở liên kết nhé!</p>
-        <small>Chỉ dùng dữ liệu tổng hợp. Kết quả được lưu theo tài khoản thử.</small>
-      </div>
-      <MiraWelcome pose={busy ? 'processing' : problem ? 'insufficient' : 'idle'}/>
-    </section> : <div className="intro">
+    <div className="intro">
       <h1>{support ? 'Tra cứu mã truy vết' : 'Kiểm tra liên kết'}</h1>
       <p>{support ? 'Dành cho hỗ trợ và kiểm toán. Mỗi lần tra cứu đều được ghi nhật ký.'
+        : import.meta.env.VITE_LOCAL_AGENT === '1' ? 'Bản nghiên cứu · Chỉ dùng dữ liệu tổng hợp. Kết quả được lưu theo tài khoản thử.'
         : 'Nhận diện dấu hiệu lừa đảo mà không cần mở trang đích.'}</p>
-    </div>}
-    <div className={connectedEntry ? 'workspace mira-workspace' : 'workspace'}>
+    </div>
+    {connectedEntry && <MiraSteps step={0}/>}
+    <div className={connectedEntry ? 'workspace mira-entry' : 'workspace'}>
       <div ref={form} className="card entry">
         <AssessmentForm allowExplain={preferences.value?.allow_explain} key={formVersion} mode={mode} change={reset} disabled={busy} wait={wait}
           previous={last.current} submit={run} dismiss={() => {
@@ -180,7 +184,14 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
             setDestination({ support })
           }}/>
       </div>
-      <section ref={result} tabIndex={-1} className={connectedEntry && !problem && !busy
+      {connectedEntry && <section className="card mira-panel placeholder" aria-label="Cùng Mira kiểm chứng">
+        <MiraChat account={account} locked={busy} pose={busy ? 'processing' : problem ? 'insufficient' : 'idle'}
+          greeting={busy ? 'Mình đang đối chiếu dữ liệu. Bạn hãy giữ thẻ này mở nhé.'
+            : problem ? 'Mình chưa có kết quả. Hãy kiểm tra lại thông tin hoặc thử lại khi có kết nối.'
+            : mode === 'batch' ? 'Dán mỗi liên kết trên một dòng. Sau khi kiểm tra, mình sẽ cùng bạn xem từng kết quả.'
+            : 'Bạn cứ dán liên kết, đừng mở thử nhé. Mình sẽ cùng bạn xem dấu hiệu đáng ngờ và cách xử lý.'}/>
+      </section>}
+      <section ref={result} tabIndex={-1} className={connectedEntry && !problem
         ? 'sr-only' : 'card placeholder' + (problem ? ' problem' : '')}
         aria-label="Phản hồi" aria-busy={busy}>
         {busy ? <div role="status">

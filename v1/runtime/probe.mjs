@@ -992,8 +992,19 @@ async function explain() {
       s = await response.json()
     }
     check(s.advice_mode === 'EXPLAIN', 'screen returned ' + s.advice_mode + ' ' + s.fallback_reason)
+    if (process.env.PLA_MIRA_STACK === '1') {
+      const panel = page.getByRole('region', {name:'Cùng Mira kiểm chứng'})
+      await panel.locator('.advice').getByText(s.advice, { exact: true }).waitFor()
+      const answer = page.waitForResponse(r => new URL(r.url()).pathname === b + '/mira/chat')
+      await panel.getByLabel('Nhắn Mira').fill('Bước tiếp theo?')
+      await panel.getByLabel('Nhắn Mira').press('Enter')
+      const ret = await (await answer).json()
+      check(ret.source === 'GEMINI' && ret.message === s.advice, 'Mira reread')
+      await panel.locator('.mc-attribution').filter({ hasText: 'Diễn giải qua Gemini' }).waitFor()
+      report.mira = true
+    }
     await page.getByRole('heading', { name: 'Diễn giải theo dữ kiện' }).waitFor()
-    await page.getByText(s.advice, { exact: true }).waitFor()
+    await page.locator('.advice').getByText(s.advice, { exact: true }).waitFor()
     report.react = true
     return { s, body }
   }

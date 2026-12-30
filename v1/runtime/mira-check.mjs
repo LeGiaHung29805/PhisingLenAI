@@ -4,15 +4,16 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 
+const mira = process.env.PLA_MIRA_STACK === '1'
 const isolated = process.env.PLA_V1_JOB_STACK === '1'
-const home = join(process.env.LOCALAPPDATA, 'PhisingLenAI', isolated ? 'v1-job' : 'v1-stack')
+const home = join(process.env.LOCALAPPDATA, 'PhisingLenAI', mira ? 'mira-chat' : isolated ? 'v1-job' : 'v1-stack')
 const read = name => JSON.parse(readFileSync(join(home, name)))
 const { origin, issuer, pin } = read('public.json')
-assert.equal(origin, isolated ? 'https://127.0.0.1:19443' : 'https://127.0.0.1:18443')
-assert.equal(issuer, isolated ? 'https://127.0.0.1:19444' : 'https://127.0.0.1:18444')
+assert.equal(origin, mira ? 'https://127.0.0.1:20443' : isolated ? 'https://127.0.0.1:19443' : 'https://127.0.0.1:18443')
+assert.equal(issuer, mira ? 'https://127.0.0.1:20444' : isolated ? 'https://127.0.0.1:19444' : 'https://127.0.0.1:18444')
 assert.match(pin, /^[A-Za-z0-9+/]{43}=$/)
 const samples = read('models/reference.json')
-const show = process.argv[2] === 'open'
+const show = ['open', 'open-chat', 'open-example'].includes(process.argv[2])
 const browser = await chromium.launch({ headless: !show, args: ['--ignore-certificate-errors-spki-list=' + pin] })
 const page = await browser.newPage({ locale: 'vi-VN', viewport: show ? null : { width: 1280, height: 900 } })
 page.setDefaultTimeout(12000)
@@ -77,11 +78,17 @@ async function checkContext(item) {
     ['Xin xóa phần tiền đặt cọc đã chuyển.', 'UNPAID', true],
   ]
   for (const [revision, [line, code, retract]] of edits.entries()) {
-    await page.locator('.supplement summary').click()
-    await page.getByLabel('Nhóm tình huống').selectOption('JOB')
-    await page.getByLabel('Câu bổ sung hoặc đính chính').fill(line)
     const proposal = page.waitForResponse(r => r.url().endsWith('/context/proposals'), { timeout: 35000 })
-    await click('Tìm mã và xem trước')
+    if (!revision) {
+      const composer = page.getByLabel('Trả lời Mira')
+      await composer.fill(line)
+      await composer.press('Enter')
+    } else {
+      await page.locator('.supplement summary').click()
+      await page.getByLabel('Nhóm tình huống').selectOption('JOB')
+      await page.getByLabel('Câu bổ sung hoặc đính chính').fill(line)
+      await click('Tìm mã và xem trước')
+    }
     const reply = await proposal
     assert.equal(reply.status(), 201)
     const body = reply.request().postDataJSON()
@@ -213,6 +220,106 @@ async function editorial() {
   console.log('PASS context cards and source schedule by role')
 }
 
+async function checkChat() {
+  const box = page.getByRole('region', { name: 'Cùng Mira kiểm chứng' })
+  const press = name => box.getByRole('button', {name, exact:true}).click()
+  async function stage(title) {
+    await page.locator('.mira-steps [aria-current=step]').filter({hasText:title}).waitFor()
+    assert.equal(await page.locator('dialog[open], .mc-launch').count(), 0)
+    assert.equal(await page.locator('.mira-panel').count(),1)
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  const input = box.getByLabel('Nhắn Mira')
+  const seen = []
+  page.on('request', r => {
+    const url = new URL(r.url())
+    if (![issuer,origin].includes(url.origin)) errors.push('outside app')
+    if (decodeURIComponent(r.url()).includes('private-marker') || r.postData()?.includes('private-marker'))
+      errors.push('raw chat transmitted')
+    if (url.pathname.endsWith('/mira/chat')) seen.push(url)
+  })
+  async function ask(text, intent) {
+    const count = await box.locator('.mc-attribution').count()
+    await input.fill(text)
+    const [result] = await Promise.all([
+      page.waitForResponse(r => new URL(r.url()).pathname === path + '/mira/chat'),
+      input.press('Enter'),
+    ])
+    assert.equal(result.status(), 200, intent)
+    assert.equal(seen.at(-1).searchParams.get('intent'),intent)
+    const data = await result.json()
+    await box.locator('.mc-attribution').nth(count).waitFor()
+    return data
+  }
+  await stage('Kiểm tra')
+  await page.evaluate(() => document.fonts.ready)
+  await page.screenshot({path:join(home,'chat-desktop.png')})
+  const kb = await ask('private-marker Nhà tuyển dụng đòi tiền cọc thì sao?', 'JOB')
+  assert.equal(kb.source, 'RAG')
+  assert(kb.references[0].endsWith(':context-JOB-UNPAID'))
+  assert.equal(seen[0].searchParams.size,1)
+  assert.equal((await ask('Nếu họ hỏi mã OTP?', 'OTP')).source,'LOCAL')
+  await ask('Tôi lỡ đọc rồi thì sao?', 'LEAK')
+  assert.equal(await box.locator('.mc-mine').count(),3)
+  await press('Xóa trao đổi trong thẻ')
+  assert.equal(await box.locator('.mc-mine').count(),0)
+  await page.route('**/mira/chat?*', route => route.abort(), {times:1})
+  await input.fill('OTP là gì?')
+  await input.press('Enter')
+  await press('Thử lại')
+  await box.locator('.mc-attribution').waitFor()
+  assert.equal(await box.locator('.mc-mine').count(),1)
+  console.log('PASS retry after disconnect')
+  console.log('PASS chat, conditional JOB retrieval, privacy, follow-up and history')
+  seen.length=0
+  const item=await scan(samples[11],'B1')
+  await stage('Đối chiếu')
+  assert.equal(await box.locator('.mc-mine').count(),1)
+  await press('Xóa trao đổi trong thẻ')
+  const score = await ask('Vì sao có điểm này?', 'SCORE')
+  assert.equal(score.source,'ASSESSMENT')
+  assert.equal(seen[0].searchParams.get('assessment_id'),item.assessment_id)
+  assert(score.evidence.length)
+  await box.locator('.mc-proof').first().click()
+  assert.equal(await page.locator('.findings details[open] summary:focus .tag').innerText(),score.evidence[0])
+  await page.setViewportSize({width:390,height:844})
+  await ask('Xem căn cứ ' + score.evidence[0], 'EVIDENCE')
+  assert.equal(seen.at(-1).searchParams.get('evidence_id'),score.evidence[0])
+  await press('Xóa trao đổi trong thẻ')
+  const start=await capture('/verify/start',()=>press('Bắt đầu xác minh'))
+  await stage('Xác minh')
+  const reply = box.getByLabel('Trả lời Mira')
+  await reply.waitFor()
+  await box.evaluate(el => el.scrollIntoView({block:'start'}))
+  await page.screenshot({path:join(home,'chat-mobile.png')})
+  await page.setViewportSize({width:1280,height:900})
+  await page.evaluate(()=>window.scrollTo(0,0))
+  await page.screenshot({path:join(home,'chat-case.png')})
+  await page.setViewportSize({width:360,height:800})
+  let s=start
+  for(let i=0;i<3 && s.state==='ACTIVE';i++) {
+    await reply.fill('có')
+    await reply.press('Enter')
+    assert(await box.locator('.question button.primary').evaluate(el=>el===document.activeElement))
+    const next=await capture('/verify/answer',()=>box.locator('.question button.primary').click())
+    assert(next.session_version>s.session_version)
+    s=next
+  }
+  assert.notEqual(s.state,'ACTIVE')
+  assert(s.advice)
+  await stage('Hướng dẫn')
+  const guide=await ask('Bước tiếp theo?', 'NEXT')
+  assert.equal(requests,1)
+  assert.equal(await box.evaluate(el=>el.scrollWidth<=el.clientWidth),true)
+  assert(await page.evaluate(()=> !localStorage.length && !sessionStorage.length))
+  console.log('PASS evidence, immutable score, mobile verification, advice',s.advice_mode,guide.source)
+  await click('Đăng xuất')
+  await button('Đăng nhập để tiếp tục').waitFor()
+  assert.equal(await box.count(),0)
+  assert.deepEqual(errors,[])
+  console.log('PASS logout and no off-origin calls')
+}
+
 async function checkFlows() {
   await field.fill('invalid')
   await click('Kiểm tra')
@@ -228,7 +335,7 @@ async function checkFlows() {
   assert.equal(item.route, 'VERIFY')
   const session = await capture('/verify/start', () => page.locator('.invite button').first().click())
   assert.equal(session.state, 'ACTIVE')
-  await page.locator('[data-pose=clarifying]').waitFor()
+  await page.locator('.mira-guide [data-pose=clarifying]').waitFor()
   await click('Không')
   const updated = await capture('/verify/answer', () => page.locator('.question button.primary').click())
   assert(updated.session_version > session.session_version)
@@ -300,7 +407,17 @@ async function checkFlows() {
 
 try {
   await enter()
+  if (process.argv[2] === 'open-chat') await page.locator('.mira-entry .mira-panel').waitFor()
+  if (process.argv[2] === 'open-example') {
+    assert(mira, 'Example requires the dedicated Mira replay stack')
+    await scan(samples[11], 'B1')
+    await capture('/verify/start', () => click('Bắt đầu xác minh'))
+    await page.getByLabel('Trả lời Mira').waitFor()
+    await page.locator('.mira-steps').evaluate(el => el.scrollIntoView({block:'start'}))
+    console.log('Mira example ready for the user')
+  }
   if (show) await page.waitForEvent('close', { timeout: 0 })
+  else if (process.argv[2] === 'chat') await checkChat()
   else await checkFlows()
 } finally {
   await browser.close()

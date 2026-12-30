@@ -70,6 +70,7 @@ def test_runtime_exposes_probes_assessments_trace_detail_and_models():
     # Opening any business route needs an explicit acceptance test.
     mounted = routes(app)
     assert mounted == PROBES | {
+        ("get", BASE + "/mira/chat"),
         ("post", BASE + "/analyze"), ("post", BASE + "/analyze/batch"),
         ("get", BASE + "/assessments/{id}"), ("delete", BASE + "/assessments/{id}"),
         ("get", BASE + "/assessments"), ("delete", BASE + "/assessments"),

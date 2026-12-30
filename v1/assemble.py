@@ -51,10 +51,23 @@ def assemble():
             for entry in archive.namelist():
                 if not entry.endswith("/"):
                     files[entry] = archive.read(entry)
-    # The API and agent remain pinned. Take the integrated Mira client from this
+    # Overlay the Mira endpoint, API contract and integrated client from this
     # checkout including context and review controls before adding browser scenarios.
     # Keep the demo assets out of the runtime except for the shared CSS and image.
     for name in (
+        "src/phisinglenai/agents/mira.py",
+        "src/phisinglenai/api/main.py",
+        "src/phisinglenai/api/middleware.py",
+        "src/phisinglenai/observability/metrics.py",
+        "tests/api/test_handover_contract.py",
+        "tests/api/test_integration_contract.py",
+        "tests/integration/test_mira_chat.py",
+        "tests/integration/test_access.py",
+        "docs/specs/v4.1/ENG02_OpenAPI_v4.1.json",
+        "frontend/src/services/api.generated.d.ts",
+        "frontend/src/features/verification/MiraChat.tsx",
+        "frontend/src/services/mira.ts",
+        "frontend/src/styles/mira-chat.css",
         "frontend/src/app/App.tsx",
         "frontend/src/app/Mira.tsx",
         "frontend/src/features/admin/ReferenceCheck.tsx",
@@ -68,6 +81,7 @@ def assemble():
         "frontend/tests/admin.browser.mjs",
         "frontend/tests/test_admin_browser.py",
         "frontend/src/features/assessment/AssessmentPage.tsx",
+        "frontend/src/features/assessment/HistoryPage.tsx",
         "frontend/src/features/verification/VerificationPage.tsx",
         "frontend/src/features/verification/MiraGuide.tsx",
         "frontend/src/main.tsx",

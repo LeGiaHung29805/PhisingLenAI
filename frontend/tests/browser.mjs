@@ -153,7 +153,7 @@ async function lostResponse(page) {
   })
   await page.keyboard.press('Enter')
   await sent
-  const submit = page.locator('button[type=submit]')
+  const submit = page.locator('.entry button[type=submit]')
   assert(await submit.isDisabled())
   await submit.evaluate(node => { node.click(); node.form.requestSubmit() })
   await heading(page, 'Đang kiểm tra…')
@@ -375,7 +375,7 @@ async function unavailable(page) {
   await page.getByText(error.trace_id).waitFor()
   assert(!await page.locator('.gauge').count())
   // Never capture a form that contains the raw HTML or a sensitive URL.
-  await page.locator('.placeholder').screenshot({ path: join(output, '09-unavailable.png') })
+  await page.locator('.placeholder.problem').screenshot({ path: join(output, '09-unavailable.png') })
   await checkStorage(page)
   return error.trace_id
 }
@@ -530,7 +530,7 @@ async function errorsAndExpiry(page, own) {
   await button(page, 'Kiểm tra').click()
   await page.getByText(id).waitFor()
   assert(await page.locator('.placeholder button.secondary').isDisabled())
-  assert(await page.locator('button[type=submit]').isDisabled())
+  assert(await page.locator('.entry button[type=submit]').isDisabled())
   assert(!(await body(page)).includes('secret-marker'))
   await button(page, 'Thử lại').waitFor()
   assert.equal(calls, 1)

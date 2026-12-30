@@ -8,7 +8,7 @@ from .operations import ADMIN
 OPERATIONS = frozenset({
     *ADMIN.values(),
     "health", "ready", "analyze", "analyze_batch", "analyze_item", "verify_start", "verify_answer",
-    "read_assessment", "read_trace", "admin_roles", "admin_state", "unknown",
+    "mira_chat", "read_assessment", "read_trace", "admin_roles", "admin_state", "unknown",
     "verify_delete", "context_read", "context_propose", "context_confirm", "context_delete",
     "history", "delete_assessment", "delete_history", "deletion_progress", "feedback",
     "read_preferences", "patch_preferences",

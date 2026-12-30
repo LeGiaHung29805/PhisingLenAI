@@ -148,10 +148,7 @@ function Facts({ a, trace, controls }: { a: Assessment; trace: string; controls?
     node.querySelector('summary')?.focus()
     node.scrollIntoView({ block: 'nearest' })
   }
-  return <>
-    <Score a={a}/>
-    {controls ? <VerificationPage item={a} account={controls.account} reload={controls.reload} open={open}/>
-      : <a className="back" href={'#/assessments/'+a.assessment_id}>Mở lượt để xác minh và góp ý</a>}
+  const details = <>
     {controls?.concise && <button className="secondary" aria-expanded={!hidden} onClick={() => setExpanded(!expanded)}>
       {hidden ? 'Xem bằng chứng và chi tiết' : 'Thu gọn chi tiết'}
     </button>}
@@ -221,6 +218,13 @@ function Facts({ a, trace, controls }: { a: Assessment; trace: string; controls?
         </div>
       </details>
     </div>
+  </>
+  if (controls) return <VerificationPage item={a} account={controls.account} reload={controls.reload}
+    open={open} score={<Score a={a}/>}>{details}</VerificationPage>
+  return <>
+    <Score a={a}/>
+    <a className="back" href={'#/assessments/'+a.assessment_id}>Mở lượt để xác minh và góp ý</a>
+    {details}
   </>
 }
 

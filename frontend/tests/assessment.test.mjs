@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { masked, prepare, validAddress } from '../src/features/assessment/input.ts'
 import { checkedSession, historyApi, validPage, validPreferences } from '../src/services/history.ts'
+import { classify, factTopic } from '../src/services/mira.ts'
 import { previewChoice } from '../src/services/verification.ts'
 import { requestAssessment, validAssessment, validId } from '../src/services/assessment.ts'
 
@@ -368,4 +369,24 @@ test('session deletion checks the revision and never retries a stale confirmatio
   response = Response.json({}, { status: 409, headers })
   await assert.rejects(api.eraseContext(id, session, key), e => e.status === 409)
   assert.equal(requests.length, 3)
+})
+
+test('Mira limits questions to topic codes and scoped evidence IDs', () => {
+  assert.deepEqual(classify('Có nên cung cấp mã OTP 123456?'), { intent: 'OTP' })
+  assert.deepEqual(classify('Tôi lỡ đọc rồi thì sao?', 'OTP'), { intent: 'LEAK' })
+  assert.deepEqual(classify('toi chua chuyen tien coc', 'JOB'), { intent: 'JOB' })
+  assert.deepEqual(classify('Toi da chuyen tien roi thi sao?', 'JOB'), { intent: 'PAID' })
+  assert.deepEqual(classify('E01 là gì?'), { intent: 'EVIDENCE' })
+  assert.deepEqual(classify('e01 là gì?', undefined, true), { intent: 'EVIDENCE', evidence_id: 'E01' })
+  assert.deepEqual(classify('Xem https://example.invalid/foo?private=marker'), { intent: 'LINK' })
+  assert.deepEqual(classify('Hôm nay thời tiết ra sao?'), { intent: 'UNKNOWN' })
+})
+
+test('Mira distinguishes self-declarations from questions before local review', () => {
+  assert.equal(factTopic('Tôi ứng tuyển, tôi đã ứng một nửa tiền cọc.'), 'JOB')
+  assert.equal(factTopic('Tôi mới thấy tiền trên sàn giao dịch.'), 'INVEST')
+  assert.equal(factTopic('Tôi chưa cho họ điều khiển thiết bị.'), 'RECOVERY')
+  assert.equal(factTopic('Tôi chưa nộp cọc thì sao?'), undefined)
+  assert.equal(factTopic('Nếu tôi chuyển tiền cọc'), undefined)
+  assert.equal(factTopic('Tôi đã lộ OTP', 'JOB'), undefined)
 })

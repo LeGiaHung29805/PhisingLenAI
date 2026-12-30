@@ -84,7 +84,7 @@ def test_public_routes_and_config():
     api = create_app(Settings.load({}))
     assert set(api.openapi()["paths"]) == {
         BASE + path for path in (
-            "/releases/current", "/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}",
+            "/mira/chat", "/releases/current", "/health", "/ready", "/analyze", "/analyze/batch", "/assessments/{id}",
             "/assessments", "/deletions/{id}", "/feedback",
             "/verify/start", "/verify/answer", "/verify/sessions/{id}", "/preferences",
             "/assessments/{assessment}/sessions/{session}/context",

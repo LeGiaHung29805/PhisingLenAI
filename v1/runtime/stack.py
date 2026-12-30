@@ -30,7 +30,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 APP = ROOT / "artifacts/runs/app"
 ISOLATED = os.getenv("PLA_V1_JOB_STACK") == "1"
-HOME = Path(os.environ["LOCALAPPDATA"]) / "PhisingLenAI" / ("v1-job" if ISOLATED else "v1-stack")
+MIRA = os.getenv("PLA_MIRA_STACK") == "1"
+if MIRA and ISOLATED:
+    raise SystemExit("Choose a single local stack")
+HOME = Path(os.environ["LOCALAPPDATA"]) / "PhisingLenAI" / (
+    "mira-chat" if MIRA else "v1-job" if ISOLATED else "v1-stack"
+)
 PG = Path(os.environ["ProgramFiles"]) / "PostgreSQL/15/bin"
 PY = APP / ".venv/Scripts/python.exe"
 HOST = "127.0.0.1"
@@ -51,6 +56,15 @@ if ISOLATED:
         audience="https://127.0.0.1:19443/api",
         ports=PORTS[:2],
         pg=19447,
+    )
+if MIRA:
+    PORTS = [port + 2000 for port in PORTS]
+    PUBLIC.update(
+        origin="https://127.0.0.1:20443",
+        issuer="https://127.0.0.1:20444",
+        audience="https://127.0.0.1:20443/api",
+        ports=PORTS[:2],
+        pg=20447,
     )
 if (HOME / "public.json").is_file():
     current = json.loads((HOME / "public.json").read_bytes())["ports"]
@@ -106,6 +120,7 @@ def env(**values):
         "PYTHONPATH": str(APP / "src"),
         "PLA_HOME": str(HOME),
         "PLA_V1_JOB_STACK": str(int(ISOLATED)),
+        "PLA_MIRA_STACK": str(int(MIRA)),
         "PYTHONDONTWRITEBYTECODE": "1",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
@@ -594,7 +609,7 @@ def start(explain_key=None):
             pid, tick = records.get("api" + str(port), (None, None))
             if not pid or process_info(pid) != tick:
                 raise SystemExit(
-                    "Use stop then start-gemini to replace a worker. API keys are not saved."
+                    "Use stop then start-gemini to replace a worker with the configured provider."
                 )
     start_pg()
     if not ui_matches():
@@ -966,6 +981,8 @@ def gemini_probe():
     if (model, state, sends, valid, late) != ("gemini-3.5-flash-lite", "SUCCESS", 1, True, False):
         raise ValueError("Check delivery status")
     result = read("gemini.json")
+    if MIRA and not result.get("mira"):
+        raise ValueError("Missing inline Mira confirmation")
     if result["local"] != 3 or not result["react"] or not result["restored"] or result["networkLeaks"]:
         raise ValueError("Check consent and browser egress")
     result.update(
@@ -975,13 +992,23 @@ def gemini_probe():
     print("Verified one EXPLAIN delivery", model, state, ms, "ms", tokens, "tokens")
 
 
+def mira_key():
+    if not MIRA:
+        return None
+    from dotenv import dotenv_values
+
+    return os.environ.get("GEMINI_API_KEY") or dotenv_values(
+        ROOT / ".env", interpolate=False, encoding="utf-8-sig"
+    ).get("GEMINI_API_KEY")
+
+
 def start_gemini(workers=None):
     import getpass
     import re
 
     if any(name.startswith("api") for name in managed()):
         raise SystemExit("Stop this dedicated stack before changing provider settings.")
-    key = os.environ.get("GEMINI_API_KEY") or getpass.getpass("Gemini key (hidden): ")
+    key = os.environ.get("GEMINI_API_KEY") or mira_key() or getpass.getpass("Gemini key (hidden): ")
     if not re.fullmatch(r"[A-Za-z0-9._~-]{20,256}", key):
         raise SystemExit("Invalid key format")
     if workers:
@@ -1214,6 +1241,7 @@ if __name__ == "__main__":
             "e2e",
             "restore",
             "start-gemini",
+            "start-mira",
             "gemini-load",
             "gemini-probe",
             "bootstrap",
@@ -1269,6 +1297,13 @@ if __name__ == "__main__":
         sys.exit(0 if maintenance() else 1)
     elif args.cmd == "background":
         background()
+    elif args.cmd == "start-mira":
+        if not MIRA:
+            raise SystemExit("Requires PLA_MIRA_STACK=1")
+        if not any(name.startswith("api") for name in managed()) and mira_key():
+            start_gemini()
+        else:
+            start()
     elif args.cmd == "start-gemini":
         start_gemini(args.workers)
     elif args.cmd == "gemini-load":
@@ -1280,6 +1315,8 @@ if __name__ == "__main__":
             raise SystemExit("Requires a healthy local replay stack with external explanation off.")
         probe()
         subprocess.run(["node", HERE / "mira-check.mjs"], cwd=HERE, env=env(), check=True)
+        if MIRA:
+            subprocess.run(["node", HERE / "mira-check.mjs", "chat"], cwd=HERE, env=env(), check=True)
         if not status():
             raise SystemExit("Local services changed during the test.")
     elif args.cmd == "probe":

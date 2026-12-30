@@ -1,18 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, ChevronRight, CircleHelp, ListChecks, Pencil, ShieldCheck, Trash2 } from 'lucide-react'
 import { requestAssessment, type Assessment } from '../../services/assessment'
 import { RequestError, type Account, type Answer, type Session } from '../../services/history'
 import { previewChoice } from '../../services/verification'
 import { ConfirmDelete } from '../assessment/HistoryPage'
 import { useCommand } from '../assessment/useAccount'
+import { MiraChat, MiraComposer, MiraSteps } from './MiraChat'
 import { MiraGuide } from './MiraGuide'
-import { ContextPanel, contextPlan } from './ContextPanel'
+import { factTopic } from '../../services/mira'
+import { ContextPanel, contextPlan, type ContextInput } from './ContextPanel'
 import { Feedback } from './Feedback'
 
 const labels = { YES: 'Có', NO: 'Không', UNKNOWN: 'Không rõ' }
 type Choice = keyof typeof labels
 type Past = NonNullable<Session['answers']>[number]
-type Props = { item: Assessment; account: Account; reload: () => void; open: (id: string) => void }
+type Props = { item: Assessment; account: Account; reload: () => void; open: (id: string) => void; score: ReactNode; children: ReactNode }
 
 function Advice({ session: s, open }: { session: Session; open: Props['open'] }) {
   const reason = s.stop_reason === 'SKIPPED' ? 'Bạn đã bỏ qua phần còn lại.'
@@ -24,6 +26,7 @@ function Advice({ session: s, open }: { session: Session; open: Props['open'] })
   return <div className="advice">
     <h2 className="row"><ShieldCheck size={21}/>{s.advice_mode === 'EXPLAIN' ? 'Diễn giải theo dữ kiện'
       : s.advice_mode === 'TEMPLATE' ? 'Hướng dẫn theo dữ kiện' : 'Hướng dẫn chung'}</h2>
+    {s.advice_mode === 'EXPLAIN' && <small>Diễn giải qua Gemini</small>}
     <p>{s.advice || 'Hãy làm theo hướng dẫn trong kết quả kiểm tra phía trên.'}</p>
     {s.citations?.length ? <div className="sources-used">Nguồn đối chiếu
       {s.citations.map(id => /^E\d/.test(id)
@@ -36,6 +39,7 @@ function Advice({ session: s, open }: { session: Session; open: Props['open'] })
 function Question({ session: s, busy, submit }: {
   session: Session; busy: boolean; submit: (body: Answer) => void
 }) {
+  const confirmButton = useRef<HTMLButtonElement>(null)
   const [editing, setEditing] = useState<Past>()
   const [choice, setChoice] = useState<Choice>()
   const [draft, setDraft] = useState('')
@@ -75,7 +79,7 @@ function Question({ session: s, busy, submit }: {
     </div>
     <div className="mira-answer">
       <h2>{question}</h2>
-      {!editing && s.why && <p>{s.why}</p>}
+      {!editing && s.why && <details><summary>Vì sao Mira hỏi?</summary><p>{s.why}</p></details>}
     </div>
     <div className="choices" role="group" aria-label="Chọn câu trả lời">
       {(Object.keys(labels) as Choice[]).map(value => <button className="secondary" key={value}
@@ -83,28 +87,21 @@ function Question({ session: s, busy, submit }: {
         {choice === value && <Check size={16}/>}{labels[value]}
       </button>)}
     </div>
-    <details>
-      <summary>Nhập câu trả lời ngắn</summary>
-      <label>Trả lời trên thiết bị này
-        <input autoComplete="off" spellCheck={false} maxLength={64} value={draft} placeholder="Ví dụ, tôi không biết"
-          onChange={e => {
-            const text = e.target.value
-            setDraft(text)
-            setChoice(previewChoice(text)?.candidate)
-            setSkip(false)
-          }}/>
-      </label>
-      <small>Không nhập mật khẩu, mã xác thực hoặc thông tin cá nhân. Văn bản này không được gửi đi.</small>
-    </details>
+    <label className="mc-label" htmlFor="mira-answer">Nhập câu trả lời ngắn</label>
+    <MiraComposer value={draft} update={text => {
+      setDraft(text)
+      setChoice(previewChoice(text)?.candidate)
+      setSkip(false)
+    }} preview={choice ? () => confirmButton.current?.focus() : undefined}/>
     <div aria-live="polite" className="preview">
       {skip ? 'Kết thúc ngay với thông tin đã xác nhận. Bạn sẽ không thể sửa thêm.'
         : choice ? <>{editing ? 'Thay “' + labels[editing.answer] + '” bằng ' : 'Bạn chọn '}<strong>{labels[choice]}</strong>.
           {last ? ' Đây là câu cuối. Hãy kiểm tra các câu trước khi kết thúc.'
             : !editing && ' Phiên có thể kết thúc khi đã đủ thông tin.'}</>
-        : draft ? 'Chưa xác định được ý của bạn. Hãy chọn một trong ba câu trả lời.' : 'Chỉ lưu lựa chọn sau khi bạn xác nhận.'}
+        : draft ? 'Gửi để hỏi thêm hoặc chọn một câu trả lời ở trên.' : 'Chỉ lưu lựa chọn sau khi bạn xác nhận.'}
     </div>
     <div className="actions">
-      <button className="primary" disabled={!choice && !skip} onClick={confirm}>
+      <button ref={confirmButton} className="primary" disabled={!choice && !skip} onClick={confirm}>
         {skip ? 'Xác nhận bỏ qua' : editing ? 'Xác nhận sửa' : last ? 'Xác nhận và kết thúc' : 'Xác nhận'}
       </button>
       {editing || skip ? <button className="quiet" onClick={() => reset()}>Hủy</button>
@@ -114,7 +111,7 @@ function Question({ session: s, busy, submit }: {
   </fieldset>
 }
 
-export function VerificationPage({ account, item, reload, open }: Props) {
+export function VerificationPage({ account, item, reload, open, score, children }: Props) {
   const [session, setSession] = useState(item.session ?? undefined)
   const [closed, setClosed] = useState(!!item.verification_closed)
   const [dismissed, setDismissed] = useState(false)
@@ -123,6 +120,7 @@ export function VerificationPage({ account, item, reload, open }: Props) {
   const { busy, notice, run, error } = useCommand(account)
   const active = session?.state === 'ACTIVE'
   const invite = item.invite_verify !== false && item.route === 'VERIFY' && !dismissed
+  const contextInput = useRef<ContextInput>(null)
   const [contextBusy, pauseQuestion] = useState(false)
   const [generation, reset] = useState(0)
 
@@ -180,41 +178,62 @@ export function VerificationPage({ account, item, reload, open }: Props) {
       return () => { setSession(undefined); setClosed(true); setNotice('Đã xóa phần xác minh. Kết quả ban đầu vẫn còn.') }
     })
   }
-  return <section className="card block verify" aria-label="Xác minh và góp ý">
-    <div aria-live="polite">{busy ? 'Đang cập nhật phiên…' : noticeText}</div>
-    <MiraGuide item={item} session={session} open={open}/>
-    {session ? <>
-      {active ? <Question key={generation} session={session} busy={busy || !!error || contextBusy}
-        submit={change}/> : <>
-        <Advice session={session} open={open}/>
-        {!!session.answers?.length && <details>
-          <summary>Thông tin bạn đã xác nhận</summary>
-          {session.answers.map(a => <p key={a.turn_id}>{a.prompt ?? a.question_id} <b>{labels[a.answer]}</b></p>)}
-        </details>}
-      </>}
-      {active && <ContextPanel key={session.session_id + '-' + session.session_version}
-        account={account} assessment={item.assessment_id} session={session}
-        locked={busy || !!error} pauseQuestion={pauseQuestion} refresh={reload} submit={change}/>}
-      <div className="actions footer-actions">
-        <small>Thông tin tự khai được lưu tối đa 24 giờ từ khi mở phiên. Điểm ban đầu không thay đổi.</small>
-        {session.state !== 'EXPIRED' && <button className="quiet red" disabled={busy} onClick={() => setDeleting(true)}>
-          <Trash2 size={15}/>Xóa phần xác minh</button>}
-      </div>
-    </> : !closed && item.route !== 'EXPLAIN_ONLY' && <div className="invite">
-      {invite && <div><h2 className="row"><ListChecks size={21}/>Xác minh thêm</h2>
-        <p>Trả lời tối đa {item.max_turns} câu để nhận hướng dẫn phù hợp. Bạn có thể bỏ qua mà vẫn giữ kết quả.</p>
-        <small>Chỉ lưu lựa chọn đã xác nhận trong phiên tối đa 24 giờ.</small>
-      </div>}
-      <div className="actions">
-        <button className={invite ? 'primary' : 'quiet'} onClick={() => change()} disabled={busy || !!error}>
-          {invite ? 'Bắt đầu xác minh' : 'Tự kiểm tra thêm'}<ChevronRight size={17}/>
-        </button>
-        {invite && <button className="quiet" disabled={busy} onClick={() => setDismissed(true)}>Để sau</button>}
-      </div>
-    </div>}
-    {notice}
-    {error && <button className="quiet" onClick={reload}>Đọc lại phiên</button>}
-    <Feedback account={account} item={item} session={session}/>
+  function reviewStatement(text: string) {
+    if (import.meta.env.VITE_LOCAL_AGENT !== '1' || !active || !contextInput.current) return false
+    const topic = factTopic(text, contextPlan(session)?.topic)
+    if (!topic) return false
+    contextInput.current.review(topic, text)
+    return true
+  }
+  const limited = !session && (closed || item.route === 'EXPLAIN_ONLY')
+  const step = active ? 2 : session ? 3 : limited ? 2 : 1
+  return <>
+    <MiraSteps step={step} limited={limited}/>
+    <div className="mira-case">
+      {score}
+      <section className="card verify mira-panel" aria-label="Cùng Mira kiểm chứng">
+        <MiraChat review={reviewStatement} account={account} item={item} open={open} closed={closed}
+          header={<MiraGuide item={item} session={session} open={open}/>}
+          answering={active && !contextPlan(session)} locked={busy || !!error || contextBusy}>
+          <div aria-live="polite">{busy ? 'Đang cập nhật phiên…' : noticeText}</div>
+          {session ? <>
+            {active ? <Question key={generation} session={session} busy={busy || !!error || contextBusy}
+              submit={change}/> : <>
+              <Advice session={session} open={open}/>
+              {!!session.answers?.length && <details>
+                <summary>Thông tin bạn đã xác nhận</summary>
+                {session.answers.map(a => <p key={a.turn_id}>{a.prompt ?? a.question_id} <b>{labels[a.answer]}</b></p>)}
+              </details>}
+            </>}
+            {active && <ContextPanel input={contextInput} key={session.session_id + '-' + session.session_version}
+              account={account} assessment={item.assessment_id} session={session}
+              locked={busy || !!error} pauseQuestion={pauseQuestion} refresh={reload} submit={change}/>}
+          </> : !closed && item.route !== 'EXPLAIN_ONLY' && <div className="invite">
+            {invite && <div><h2 className="row"><ListChecks size={21}/>Xác minh thêm</h2>
+              <p>Trả lời tối đa {item.max_turns} câu để nhận hướng dẫn phù hợp. Bạn có thể bỏ qua mà vẫn giữ kết quả.</p>
+              <small>Chỉ lưu lựa chọn đã xác nhận trong phiên tối đa 24 giờ.</small>
+            </div>}
+            <div className="actions">
+              <button className={invite ? 'primary' : 'quiet'} onClick={() => change()} disabled={busy || !!error}>
+                {invite ? 'Bắt đầu xác minh' : 'Tự kiểm tra thêm'}<ChevronRight size={17}/>
+              </button>
+              {invite && <button className="quiet" disabled={busy} onClick={() => setDismissed(true)}>Để sau</button>}
+            </div>
+          </div>}
+          {notice}
+          {error && <button className="quiet" onClick={reload}>Đọc lại phiên</button>}
+        </MiraChat>
+        <div className="mc-management">
+          {session && <div className="actions footer-actions">
+            <small>Thông tin tự khai được lưu tối đa 24 giờ từ khi mở phiên. Điểm ban đầu không thay đổi.</small>
+            {session.state !== 'EXPIRED' && <button className="quiet red" disabled={busy} onClick={() => setDeleting(true)}>
+              <Trash2 size={15}/>Xóa phần xác minh</button>}
+          </div>}
+          <Feedback account={account} item={item} session={session}/>
+        </div>
+      </section>
+      <div className="mira-data">{children}</div>
+    </div>
     {deleting && <ConfirmDelete scope="session" accept={erase} cancel={() => setDeleting(false)}/>}
-  </section>
+  </>
 }

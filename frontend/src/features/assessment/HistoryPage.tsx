@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, History, RefreshCw, Trash2 } from 'lucide-react'
 import { RequestError, type Account, type Entry, type Job } from '../../services/history'
+import { useMiraHistory } from '../verification/MiraChat'
 import { useCommand } from './useAccount'
 
 const risks = { LOW: 'Thấp', MEDIUM: 'Trung bình', HIGH: 'Cao', CRITICAL: 'Rất cao' }
@@ -32,6 +33,7 @@ export function ConfirmDelete({ scope, accept, cancel }: {
 }
 
 export function HistoryPage(account: Account) {
+  const chats = useMiraHistory()
   const { run, busy, notice, error } = useCommand(account)
   const [rows, setRows] = useState<Entry[]>()
   const [cursor, setCursor] = useState<string | null>()
@@ -64,11 +66,12 @@ export function HistoryPage(account: Account) {
     void run(async api => {
       if (id === 'all') {
         const receipt = await api.clear(key)
-        return () => setJob({ id: receipt })
+        return () => { chats.clear(); setJob({ id: receipt }) }
       }
       try { await api.remove(id, key) }
       catch (e) { if (!(e instanceof RequestError && e.status === 410)) throw e }
       return () => {
+        chats.delete(id)
         setRows(prev => prev?.filter(entry => entry.assessment_id !== id))
         setMessage('Đã xóa lượt kiểm tra.')
       }

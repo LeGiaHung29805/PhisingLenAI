@@ -20,6 +20,7 @@ _TRACE_PATH = re.compile(TRACE_BASE + "/[^/]+")
 _SOURCE_PATH = re.compile("/api/v1/admin/sources/[^/]+")
 _JOB_STOP = re.compile("/api/v1/admin/collection/jobs/[^/]+/stop")
 ROUTES = {
+    ("GET", BASE + "/mira/chat"): "mira_chat",
     ("GET", "/api/v1/context/cards"): "read_cards",
     ("POST", "/api/v1/context/decision"): "decide_card",
     ("GET", "/api/v1/admin/collection/jobs"): "read_jobs",

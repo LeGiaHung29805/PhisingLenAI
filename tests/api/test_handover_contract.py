@@ -22,7 +22,7 @@ def test_manifest_and_deployment_scope():
     seed = (FIXTURES / "002_seed.sql").read_text(encoding="utf8")
     assert sha256(seed.encode()).hexdigest() == spec["seed_sql_sha256"]
     mounted = routes(app)
-    assert len(DECLARED) == 60 and DECLARED == mounted
+    assert len(DECLARED) == 61 and DECLARED == mounted
     assert len([p for _, p in mounted if p.startswith("/api/v1/admin/")]) == 38
 
 
