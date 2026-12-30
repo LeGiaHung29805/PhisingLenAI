@@ -1,6 +1,6 @@
 # V1 · Hợp đồng ghép thử
 
-[Danh sách bản ghim](README.md) · [Kết quả P0](p0-financial-report.md) · [P0 JOB](p0-job-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
+[Danh sách bản ghim](README.md) · [B1 và phục hồi trace](p0-queue-report.md) · [P0 INVEST, RECOVERY](p0-financial-report.md) · [P0 JOB](p0-job-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
 
 ## Từ đầu vào đến hành động
 
@@ -178,9 +178,41 @@ Chạy lại 240 nhóm ghép cặp có hai dữ kiện ban đầu đúng, thốn
 - [Diễn tập riêng](overlay/tests/integration/test_v1_trace.py) trên PostgreSQL tạm. Mô phỏng khóa thoáng qua và kéo dài, chậm vượt giới hạn câu lệnh, vi phạm ràng buộc và ba vị trí mất xác nhận sau commit. Kiểm cả dữ liệu cuối trong DB, bộ đếm, không trùng và không lộ dấu văn bản thử.
 - [Đo tải](steady.py) đối chiếu đủ 11 mốc theo đúng thứ tự và một biên nhận cho mỗi đánh giá. Báo riêng trung bình của từng khoảng trong 5% yêu cầu chậm nhất theo phía client. Không cộng phân vị các khoảng. Ghi tỷ lệ CPU chung của máy ngay trước và trong mỗi mức. Giữ ngưỡng nghiêm ngặt dưới 150 ms ở cả 20 và 30 người.
 
-### Điều tiết yêu cầu phân tích trong replay
+### Điều tiết yêu cầu phân tích trong replay ở bản `83ab641`
 
 - Chỉ áp dụng cho `POST /api/v1/phishing/analyze` khi môi trường là `replay` và `PLA_REPLAY_POOL=1`. Sáu tiến trình mỗi tiến trình cho phép tối đa hai tác vụ xử lý đồng thời ở đường này. Dùng cùng giới hạn cho B1 và B3 theo route. Không giảm mức tải thực của client. Nhận đủ 20 hoặc 30 người đồng thời và không thử lại POST.
 - [Giới hạn phía máy chủ](replay_io.py) lấy mốc bắt đầu trace trước khi đợi lượt ghi biên nhận. Trả lượt rồi mới chờ tải nội dung, xin lại lượt trước khi vào FastAPI và trả lượt sau ghi mốc cuối, kể cả khi gặp ngoại lệ. Không giữ kết nối DB trong khi xếp hàng. Không chiếm lượt của health, các API quản trị hoặc xác nhận ngữ cảnh. Không áp dụng cho môi trường khác.
 - [Kiểm hủy và tách luồng](overlay/tests/unit/test_v1_admission.py) chặn một lượt đang tải lên, làm đầy hai lượt xử lý, kiểm health vẫn phản hồi, hủy một lượt đang xử lý và kiểm tất cả lượt được giải phóng. Kiểm cả khi không bật biến replay.
 - Chấm độ trễ p95 tại client, tính cả hàng đợi, lần kết nối đầu và đọc JSON. Điều kiện nghiêm ngặt là `< 150 ms`, giữ nguyên cả các kết quả vượt ngưỡng. [Chạy chẩn đoán](p0-financial-study.json) trước khi tích hợp không dùng để xét đạt. [Biên bản](p0-financial-report.md) ghi riêng kết quả kéo dài với mỗi người một tài khoản và trường hợp dùng chung một tài khoản. Các số từ [bản mới](p0-financial-live.json) phải khớp mã lắp, biên nhận, trace cuối và thứ tự 11 mốc cho từng đánh giá trong bài tải kéo dài.
+
+## P0 V1 · Hàng đợi và ghi trace bền vững
+
+[Đo trước và sau](p0-queue-report.md) · [Dịch vụ và cách diễn tập](runtime/README.md) · [Mã kiểm chứng](runtime/queue_proof.py)
+
+Phần này cập nhật cách điều tiết và ghi trace của `83ab641`. Phạm vi kích hoạt gồm cụm V1 replay do launcher quản lý và các tiến trình thử tương ứng được cấp đường dẫn riêng. Không thay thiết lập máy chủ khác và không bật nhà cung cấp LLM.
+
+### Vòng đời yêu cầu
+
+1. [RequestBoundary](replay_io.py) mở trace trước khi xếp hàng. Với `PLA_REPLAY_POOL=1`, mỗi API replay có một vị trí ghi biên nhận và hai vị trí xử lý `POST /api/v1/phishing/analyze`, dùng cho cả B1 và B3. Nhả vị trí đầu trước khi đọc nội dung. Không chiếm vị trí xử lý trong lúc chờ tải lên. Ghi biên nhận cho cả yêu cầu thất bại, trừ health như trước.
+2. [Đường ghi](overlay/src/phisinglenai/persistence/wire.py) ghép việc gửi hai giao dịch trên một kết nối khi driver hỗ trợ pipeline. Bản ghi `ops_ingress` và `request_received` có hai COMMIT riêng. Nếu xác nhận không rõ, ghi từng phần bằng khóa cũ. Chỉ ghi bù thành phần thiếu. Từng kết nối phải trở về trạng thái ban đầu hoặc bị loại. Chỉ thay đường PostgreSQL replay đã bật hỗ trợ này.
+3. Khi đã đọc đủ nội dung, đợi vị trí xử lý. Giữ xác thực, hạn mức, chống trùng, chọn model và kiểm phiên bản. Không giữ kết nối DB khi chờ vị trí. Với POST URL mới, đọc lại kết quả đã commit qua một câu lệnh kiểm lại quyền đang hiệu lực, chủ sở hữu và sự tồn tại của phiên. Nếu có phiên, tiếp tục kiểm phiên như khi đọc lại. Quyền bị thu hồi phải trả 403. Chủ khác không thể đọc kết quả.
+4. Khi ứng dụng đã chọn phản hồi, nhả vị trí xử lý. Trước khi chuyển header cho máy chủ HTTP, chờ PostgreSQL xác nhận lô cuối hoặc [nhật ký dự phòng](overlay/src/phisinglenai/observability/durable.py) xác nhận đã commit trên đĩa. Khi cả hai không ghi được, không gửi 2xx. Không tự phát lại thao tác người dùng. Khóa chống trùng ban đầu vẫn là căn cứ để đọc lại thao tác có thể đã commit.
+5. `request_finished` biểu thị trạng thái ứng dụng đã chọn trước khi gửi. Không dùng mốc này để chứng minh thiết bị đã nhận đủ phản hồi. Một tiến trình dừng giữa chừng có thể chỉ có biên nhận và mốc nghiệp vụ. Báo PARTIAL, không tự dựng mốc kết thúc. Mốc `assessment_committed` luôn nằm trong giao dịch P1, không vào nhật ký dự phòng.
+6. Mục tiêu p95 được chấm từ phía client, gồm thời gian chờ vào API, ghi trace cuối, TLS và đọc JSON. Mốc phía máy chủ không bao gồm thời gian ghi chính nó. Không dùng mẫu chẩn đoán thay lần đo chính thức.
+
+### Điều kiện ghi đánh giá B1
+
+Áp dụng cho replay khi đang giữ đúng khóa của yêu cầu, giao dịch nghiệp vụ đang mở và driver hỗ trợ pipeline. Trên cùng kết nối READ COMMITTED, gửi tuần tự ba lệnh kiểm tra gồm khóa hàng điều phối kho tri thức, chọn và khóa phiên bản đang áp dụng, rồi đọc lại phiên bản bằng ảnh chụp dữ liệu mới sau khi đã khóa. So cả hai kết quả với cặp model và KB đã ghim khi suy luận. Yêu cầu đúng một hàng mỗi lần đọc, đúng revision và snapshot còn hạn theo giờ DB ở lần đọc cuối. Nếu sai, dừng với 503 và rollback cả đánh giá lẫn mốc giao dịch P1. Luôn kiểm lại thế hệ và hạn thuê trước COMMIT. Không xếp COMMIT vào cùng pipeline. Khi thiếu điều kiện, dùng các câu lệnh gốc. Không lưu kết quả truy vấn giữa các yêu cầu. [Kiểm sai phiên bản và hết hạn](overlay/tests/integration/test_v1_journal.py).
+
+### Quy tắc lưu và phát lại
+
+- PostgreSQL là nơi ghi chính. Nhật ký SQLite riêng nằm ngoài web root, tách theo cụm. Mỗi cụm dùng một tệp chia sẻ cho các worker có cùng DB và cùng môi trường. Không trỏ nhiều DB vào cùng một tệp. Dùng `synchronous=FULL`, xóa an toàn trong SQLite, đường dẫn tuyệt đối và phân quyền tài khoản chạy dịch vụ. Không tự tạo SQLite nếu thiếu cấu hình đường dẫn. Launcher V1 đặt cấu hình khi khởi động.
+- Mỗi mục chứa loại giao, định danh sự kiện, môi trường, thời điểm, số lần thử, thời hạn khóa, trạng thái cách ly, lô sự kiện theo schema đóng và mã tham chiếu quyết định nếu có. Kiểm danh sách trường, UUID, thời gian, thứ tự, loại mốc và tham chiếu cả trước khi ghi lẫn khi đọc. Không lưu câu nói, URL, HTML, token, DSN, thông báo lỗi DB, P1 hoặc đầu ra LLM. Không dùng lại tham chiếu khi phiên không còn hợp lệ.
+- Tối đa 8.192 mục, mỗi nội dung tối đa 128 KiB và 128 sự kiện. Không xóa mục cũ còn hạn để nhận mục mới. Từ chối khi đầy. Hết hạn 30 ngày thì loại và báo lỗi. DB và tệp cùng không ghi được là lỗi vận hành cần xử lý ngay.
+- Khi mở ứng dụng và mỗi ba giây, mỗi worker nhận tối đa 32 mục đến hạn. Đặt khóa có thời hạn 30 giây trong SQLite rồi nhả khóa tệp trước khi giao cho PostgreSQL. Chỉ xóa bằng đúng khóa sau khi DB xác nhận. Nếu worker chết, worker khác lấy lại sau hạn. Khi mất xác nhận, khóa chống trùng DB ngăn tạo sự kiện thứ hai. Lỗi tạm thời chờ tăng dần từ 2 đến 300 giây. Mục sai schema hoặc SQLSTATE nhóm 22 và 23 chuyển cách ly. Phần còn lại tiếp tục được giao.
+- `stack.py journal` chỉ in số mục chờ, bị chặn, tổng lần thử lại của các mục còn lại và tuổi lớn nhất. `status` không đạt nếu tệp không đọc được, có mục bị chặn hoặc còn mục từ 90 giây. Khi nghiệm thu phải hết cả mục chờ và mục bị chặn. Bản sao lưu DB không bao gồm phần còn tồn trong SQLite.
+- Giới hạn bảo vệ gồm hỏng cả hai kho, mất đĩa cục bộ và lỗi tiến trình trước khi có mốc cuối. Không dùng bản sao từ cụm khác để tự bù. Quy trình này không thay thế sao lưu, phục hồi máy hoặc đối soát độc lập.
+
+### Các tình huống bắt buộc
+
+[Diễn tập với tiến trình riêng](restart_check.py) dùng PostgreSQL tạm có ghi bền vững. Dừng cưỡng bức khi gửi body, giữ khóa trên cả hai bảng đến khi worker thoát, rồi mở lại hai lần. Trong hai bài này, bộ phục hồi chạy tự động khi mở. Cần đúng một biên nhận, đúng ba mốc theo thứ tự và không còn mục chờ. Bài thứ ba mô phỏng dung lượng một mục và tiến trình bị dừng sau khi nhận việc. Trước hạn khóa, worker mới phải đợi. Khi đầy, không được ghi đè. Sau hạn, chỉ có một lần ghi vào DB. [Kiểm thử bổ sung](overlay/tests/integration/test_v1_journal.py) bao gồm mất ACK, hai consumer, cách ly mục bị sửa, hết hạn, trục trặc đồng thời DB và nhật ký, dừng sau biên nhận, lọc quyết định và kiểm quyền khi đọc lại. Giữ nguyên bảy bài ghi trace cũ.

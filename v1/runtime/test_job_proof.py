@@ -1,14 +1,23 @@
 """Offline regression tests for release checks. Run with the assembled interpreter."""
 
+import json
+import sqlite3
 import unittest
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
+import stack
 from job_proof import latency_gate, trace_evidence
+from queue_proof import distinct_runs, drill
 
 
 class LatencyGate(unittest.TestCase):
     def setUp(self):
-        self.burst = [{"mode": "B1", "concurrency": n, "p95_ms": 149.99} for n in (10, 30)]
+        self.burst = [
+            {"mode": "B1", "concurrency": n, "p95_ms": 149.99} for n in (10, 30)
+        ]
         self.http = [
             {
                 "users": n,
@@ -24,7 +33,9 @@ class LatencyGate(unittest.TestCase):
             dict(r, transport="HTTPS edge", fsync="on", synchronous_commit="on")
             for r in deepcopy(self.http)
         ]
-        self.same = [{"samples": [dict(r, parallel=r["concurrency"]) for r in self.burst]}]
+        self.same = [
+            {"samples": [dict(r, parallel=r["concurrency"]) for r in self.burst]}
+        ]
 
     def check(self, *groups):
         return latency_gate(self.burst, [self.burst], list(groups), self.same)
@@ -35,18 +46,43 @@ class LatencyGate(unittest.TestCase):
         result = self.check(self.http, self.tls)
         self.assertFalse(result["passed"])
         self.assertEqual(
-            result["failed_levels"], [{"run": "pg18-steady-2", "parallel": 20, "p95_ms": 150.0}]
+            result["failed_levels"],
+            [{"run": "pg18-steady-2", "parallel": 20, "p95_ms": 150.0}],
         )
 
+    def test_requiring_separate_captures(self):
+        with TemporaryDirectory() as folder:
+            paths = [Path(folder) / key for key in ("first", "second")]
+            for p in paths:
+                p.mkdir()
+                (p / "steady.json").write_text(p.name, encoding="ascii")
+            copies = [p / "steady.json" for p in paths]
+            distinct_runs(paths, copies)
+            with self.assertRaises(ValueError):
+                distinct_runs(paths, copies[:1])
+            with self.assertRaises(ValueError):
+                distinct_runs([paths[0], paths[0]], copies)
+            copies[1].write_bytes(copies[0].read_bytes())
+            with self.assertRaises(ValueError):
+                distinct_runs(paths, copies)
+
     def test_mandatory_durable_tls_and_receipts(self):
-        for key, bad in (("fsync", "off"), ("synchronous_commit", "off"), ("paired_ingress", 599)):
+        for key, bad in (
+            ("fsync", "off"),
+            ("synchronous_commit", "off"),
+            ("paired_ingress", 599),
+        ):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 data = deepcopy(self.tls)
                 data[-1][key] = bad
                 self.check(self.http, data)
 
     def test_cannot_substitute_diagnostic_or_omit_slow_level(self):
-        for changes in ({"plan": "generic"}, {"workers": 10, "pool": 4}, {"admission_probe": 1}):
+        for changes in (
+            {"plan": "generic"},
+            {"workers": 10, "pool": 4},
+            {"admission_probe": 1},
+        ):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.check(self.http, [dict(r, **changes) for r in self.tls])
         with self.assertRaises(ValueError):
@@ -57,6 +93,69 @@ class LatencyGate(unittest.TestCase):
 
 
 class DeliveryGate(unittest.TestCase):
+    def test_durable_requires_empty_replay_and_delivery_once(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "test.log").write_text("3 passed", encoding="ascii")
+            result = [["request_received", "access_checked", "request_finished"]]
+            evidence = {
+                "build": {"db": "pg18", "build": "checked"},
+                "suite": {"stage": "restart", "passed": True},
+                "crash": result,
+                "outage": result,
+                "crash-pending": [0, 0, 0],
+                "outage-pending": [3, 0, 0],
+                "lease": {"refused_overflow": True, "delivered": 1, "duplicates": 0},
+            }
+            for name, data in evidence.items():
+                (folder / (name + ".json")).write_text(
+                    json.dumps(data), encoding="ascii"
+                )
+            self.assertEqual(drill(folder, "pg18", "checked", True)["crash"], result)
+            for key, bad in (
+                ("crash", result * 2),
+                ("outage", [["request_received"]]),
+                ("outage-pending", [3, 0, 1]),
+                ("lease", dict(evidence["lease"], duplicates=1)),
+            ):
+                file = folder / (key + ".json")
+                file.write_text(json.dumps(bad), encoding="ascii")
+                with self.subTest(field=key), self.assertRaises(ValueError):
+                    drill(folder, "pg18", "checked", True)
+                file.write_text(json.dumps(evidence[key]), encoding="ascii")
+
+    def test_read_only_journal_health(self):
+        with TemporaryDirectory() as tmp, patch.object(stack, "HOME", Path(tmp)):
+            directory = Path(tmp) / "trace-journal"
+            directory.mkdir()
+            path = directory / "events.sqlite3"
+            self.assertIsNone(stack.journal_counts())
+            self.assertFalse(path.exists())
+            db = sqlite3.connect(path)
+            try:
+                db.execute(
+                    "CREATE TABLE pending(blocked INTEGER, tries INTEGER, created REAL)"
+                )
+                db.executemany(
+                    "INSERT INTO pending VALUES (?,?,?)", [(0, 1, 30), (1, 3, 55)]
+                )
+                db.commit()
+                with patch.object(stack.time, "time", return_value=120):
+                    self.assertEqual(
+                        stack.journal_counts(),
+                        {
+                            "pending": 1,
+                            "blocked": 1,
+                            "retries": 4,
+                            "oldest_seconds": 90,
+                        },
+                    )
+                self.assertEqual(
+                    db.execute("SELECT count(*) FROM pending").fetchone(), (2,)
+                )
+            finally:
+                db.close()
+
     def test_no_false_recovery_and_duplicate_commit(self):
         failed = {
             "states": ["23514"],

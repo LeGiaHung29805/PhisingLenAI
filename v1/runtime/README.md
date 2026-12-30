@@ -223,4 +223,61 @@ Sau mỗi lệnh chỉ tiếp tục nếu lệnh thành công. Mở lại bằng
 
 Bộ chấm giữ `p0-job-evidence.json` và `p0-job-live.json` làm mốc cũ. `--require-slo` trả mã 2 khi có mức p95 chưa đạt hoặc bài thiếu trace được truyền vào. Không dựa vào mã thoát của bài kiểm chức năng để quyết định phát hành.
 
-Để đo tách phần chờ khi chạy `verify.py steady` trên PG18 với HTTPS, đặt `PLA_DIAG_QUEUE=1` cho riêng tiến trình đo. [Bộ đo](../queue_probe.py) bọc hai lần chờ semaphore, kiểm số lần lấy lượt khớp từng cửa sổ rồi xuất `admission.json` trong thư mục Evidence. Chỉ lấy số trung bình đưa vào báo cáo. Bỏ biến này khi đo chính thức. Không truyền lượt chẩn đoán cho `job_proof.py --steady`. [Kết quả đối chứng](../p0-financial-study.json) tách bản thử bên ngoài ứng dụng và phép đo trên bản tích hợp.
+Để đo tách phần chờ khi chạy `verify.py steady` trên PG18 với HTTPS, đặt `PLA_DIAG_QUEUE=1` cho riêng tiến trình đo. [Bộ đo](../queue_probe.py) bọc hai lần chờ semaphore, kiểm số lần lấy lượt khớp từng cửa sổ rồi xuất `admission.json` trong thư mục Evidence. Sử dụng thời gian trung bình của từng bước. Tệp `resources.json` bổ sung thời gian CPU của sáu API và trạng thái chờ của các phiên PostgreSQL trong DB thử. Một phiên có thể xuất hiện trong nhiều mẫu, không suy ra tỷ lệ thời gian từ số lượt quan sát. Các hàm lồng nhau có thời gian chồng lấp. Tách các tệp tạm theo tiến trình, không đưa chúng vào Git. Bỏ biến này khi đo chính thức. Không truyền lượt chẩn đoán cho `job_proof.py --steady`. [Kết quả đối chứng](../p0-financial-study.json) tách bản thử bên ngoài ứng dụng và phép đo trên bản tích hợp.
+
+## Hàng đợi B1 và nhật ký trace của V1
+
+[Đặc tả](../spec.md) · [Báo cáo](../p0-queue-report.md) · [Bằng chứng](../p0-queue-live.json)
+
+Cụm kiểm thử dùng `PLA_V1_JOB_STACK=1` và thư mục riêng `v1-job`. Sau khi lắp bản mới, khởi động lại bằng launcher để sáu API cùng nhận đường dẫn `PLA_TRACE_SPOOL` trong cụm. Đặt trên đĩa cục bộ, giới hạn quyền truy cập cho tài khoản dịch vụ. Không dùng chung giữa các cụm. Không xóa hoặc ghi đè tệp trong khi khởi động lại. Khi chuyển DB, kiểm tra hết mục chờ trước.
+
+```powershell
+$env:PLA_V1_JOB_STACK = '1'
+$py = (Resolve-Path 'artifacts/runs/app/.venv/Scripts/python.exe').Path
+$entry = 'v1/runtime/stack.py'
+& $py $entry status
+& $py $entry journal
+```
+
+Nếu còn mục chờ, kiểm tra khả năng ghi DB, dung lượng đĩa và quyền thư mục. Theo dõi số mục, tuổi và số lần thử. Cảnh báo khi có mục cách ly, không đọc được tệp hoặc còn tồn từ 90 giây. Kiểm tra các mã `TRACE_JOURNAL_RETRY`, `TRACE_JOURNAL_BLOCKED` và `TRACE_JOURNAL_EXPIRED` trong log vận hành. Đối soát với DB bằng công cụ quản trị được cấp quyền. Không đưa nội dung tệp vào ticket, không sửa bản ghi cách ly bằng tay, không phát lại POST của người dùng. Chỉ xác nhận đã phục hồi khi hàng đợi hết và đã kiểm tra các mốc gốc.
+
+### Diễn tập, đo tải và chấm
+
+Dùng cùng thư mục replay, DLL, mã kiểm và biến môi trường như bài kiểm tích hợp ở trên. Biến `$runner` là Python chạy bộ lắp, `$pg16` và `$pg18` là đường dẫn thư mục bin, `$replay` là bộ tham chiếu và `$evidence` là thư mục riêng ngoài repo. Bài `restart` chỉ dừng cưỡng bức tiến trình con của chính nó trong môi trường thử tạm. Không thực hiện trên DB đang phục vụ.
+
+```powershell
+$env:PLA_TEST_POOL = '8'
+$env:PLA_TEST_WORKERS = '6'
+$env:PLA_REPLAY_POOL = '1'
+$env:PLA_DISTINCT_USERS = '1'
+$env:PLA_PREFILL = '1'
+foreach ($db in $pg16, $pg18) {
+    & $runner v1/verify.py restart --pg-bin $db --replay $replay --evidence-dir $evidence
+    if ($LASTEXITCODE) { throw 'restart' }
+}
+$env:PLA_STEADY_TLS = '1'
+$env:PLA_DIAG_QUEUE = '1'
+& $runner v1/verify.py steady --pg-bin $pg18 --replay $replay --evidence-dir $evidence
+Remove-Item Env:PLA_DIAG_QUEUE
+if ($LASTEXITCODE) { throw 'diagnostic' }
+foreach ($tls in '0', '1', '1', '1') {
+    $env:PLA_STEADY_TLS = $tls
+    & $runner v1/verify.py steady --pg-bin $pg18 --replay $replay --evidence-dir $evidence
+    if ($LASTEXITCODE) { throw 'steady' }
+}
+```
+
+Chạy tuần tự. Mỗi lượt HTTPS dùng 10/20/30 tài khoản độc lập. Ghi lại đường dẫn Evidence của từng lệnh. Không khởi động cùng lúc hai nhóm worker của bài M12 trên một máy thiếu tài nguyên. Khi một worker chưa sẵn sàng sau 40 giây, lưu kết quả và chạy lại nguyên bộ với cùng timeout. Không thay một lần đo chậm đã hoàn thành bằng lượt đo lại. Với cụm PG15, chạy lại `probe`, các bộ Agent và RAG ở trên, sau đó `capacity` hai lần. Sao chép `capacity-6.json` ra hai tệp riêng sau từng lần. Cuối cùng chạy `restore` và `status`. Chấm ngay khi dữ liệu đo còn trong DB. Các biến dưới đây trỏ tới từng thư mục Evidence hoặc tệp đo tương ứng. Giữ mẫu trước sửa, bao gồm hai bài khởi động lại đã tái hiện được lỗi. Giữ mọi lần đo tải chính thức của cùng cấu hình trong `--steady`.
+
+```powershell
+& $py v1/receipts.py $api16 $api18 $browser $xai --out v1/p0-queue-evidence.json
+if ($LASTEXITCODE) { throw 'receipts' }
+& $py v1/runtime/queue_proof.py $before --old-faults $faults `
+    --old-restart $oldCrash --restart $restart16 $restart18 `
+    --waits $oldDiag $newDiag --steady $http $tls1 $tls2 $tls3 `
+    --https $capacity1 $capacity2
+```
+
+Mã 0 cần đủ bằng chứng và mọi mức tải yêu cầu đều dưới 150 ms. Mã 2 ghi kết quả có mức chưa đạt. Lỗi kiểm tra dữ liệu cần điều tra trước khi kết luận. Không lấy kết quả lần trước nếu lệnh hiện tại dừng sớm.
+
+Nếu cần đối chứng PG15, lưu bản sao của cả hai tệp đo bình thường trước. Chạy `& $py v1/runtime/live_waits.py` cho B1 rồi lưu `waits-6.json`. Chạy `& $py $entry capacity --warm-sockets` hai lần, mỗi lần lưu một bản sao `capacity-6.json`. Chừa ít nhất bốn giây giữa các lần đo và để script chờ hạn mức nếu cần. Chạy lại `restore` và `status`. Bổ sung `--pg-waits $waits --warmed $warm1 $warm2` cho `queue_proof.py`. Hai tùy chọn đi cùng nhau. Phép chấm không lấy các mẫu chẩn đoán vào tập đo chính thức.

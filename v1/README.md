@@ -4,7 +4,9 @@
 
 Nhánh `feature/integration-v1` tạo từ `develop@3427da227d87`. Đích dự kiến là `develop`. Bản ghép tồn tại dưới `artifacts/runs/app`, được Git bỏ qua. Các thành phần giữ nguyên lịch sử. Không có thao tác merge, push hay phát hành.
 
-**Bản đang kiểm tra** · [INVEST, RECOVERY và trace](p0-financial-report.md) · [Bộ tích hợp mới](p0-financial-evidence.json) · [Phép đo mới](p0-financial-live.json) · [Mở dịch vụ HTTPS, đăng nhập và chạy lại](runtime/README.md) · [Ngữ nghĩa JOB và độ trễ B1](p0-job-report.md) · [Kết quả 16 và 18](p0-job-evidence.json) · [Bằng chứng hạ tầng](p0-job-live.json) · [Câu hỏi sau xác nhận, nguồn và tải Gemini lượt trước](p0-guided-report.md)
+**Bản đang kiểm tra** · [B1 và phục hồi trace](p0-queue-report.md) · [API, web và XAI](p0-queue-evidence.json) · [Tải và diễn tập sự cố](p0-queue-live.json) · [Cách chạy](runtime/README.md)
+
+**Các lần trước** · [INVEST, RECOVERY và trace](p0-financial-report.md) · [Bộ tích hợp INVEST](p0-financial-evidence.json) · [Phép đo INVEST](p0-financial-live.json) · [Mở dịch vụ HTTPS, đăng nhập và chạy lại](runtime/README.md) · [Ngữ nghĩa JOB và độ trễ B1](p0-job-report.md) · [Kết quả 16 và 18](p0-job-evidence.json) · [Bằng chứng hạ tầng](p0-job-live.json) · [Câu hỏi sau xác nhận, nguồn và tải Gemini lượt trước](p0-guided-report.md)
 
 ## Mã cần có trong Git cục bộ
 

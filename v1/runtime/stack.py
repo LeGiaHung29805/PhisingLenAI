@@ -575,6 +575,7 @@ def start(explain_key=None):
             SNAPSHOT_ROOT=str(HOME / "snapshots"),
             **({"GEMINI_API_KEY": explain_key, "PLA_GEMINI_EXPLAIN": "1"} if explain_key else {}),
             PLA_REVIEW_ARCHIVE=str(ROOT / "data/raw/agent-vn/v1-sources"),
+            PLA_TRACE_SPOOL=str(HOME / "trace-journal" / "events.sqlite3"),
             PLA_PREFILL="1",
             PLA_REPLAY_POOL="1",
             DB_POOL_SIZE="8",
@@ -743,6 +744,26 @@ def stop():
         pg("pg_ctl", "-m", "fast", "-w", "stop")
 
 
+def journal_counts():
+    """Read aggregates only. Missing or unreadable storage is not an empty queue."""
+    import sqlite3
+    from contextlib import closing
+
+    path = HOME / "trace-journal" / "events.sqlite3"
+    try:
+        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            count, blocked, retries, created = db.execute("""
+                SELECT count(*),coalesce(sum(blocked),0),coalesce(sum(tries),0),min(created)
+                FROM pending
+            """).fetchone()
+        return {
+            "pending": count - blocked, "blocked": blocked, "retries": retries,
+            "oldest_seconds": max(0, int(time.time() - created)) if count else 0,
+        }
+    except (sqlite3.Error, OSError):
+        return None
+
+
 def status(verbose=True, ready=True):
     check = "ready" if ready else "health"
     ctx = ssl.create_default_context(cafile=str(HOME / "server.pem"))
@@ -782,6 +803,8 @@ def status(verbose=True, ready=True):
         job = read("work.json") if (HOME / "work.json").exists() else {}
         queue = read("queue.json") if (HOME / "queue.json").is_file() else {}
         checks["queue"] = bool(queue.get("ok") and time.time() - queue["at"] < 90)
+        journal = journal_counts()
+        checks["trace_journal"] = bool(journal and not journal["blocked"] and journal["oldest_seconds"] < 90)
         checks["maintenance"] = bool(job.get("ok") and time.time() - job["at"] < 1000)
     if verbose:
         print(json.dumps(checks))
@@ -1132,6 +1155,7 @@ if __name__ == "__main__":
             "init",
             "build",
             "start",
+            "journal",
             "status",
             "stop",
             "probe",
@@ -1195,6 +1219,10 @@ if __name__ == "__main__":
         gemini_probe()
     elif args.cmd == "probe":
         probe()
+    elif args.cmd == "journal":
+        stats = journal_counts()
+        print(json.dumps(stats))
+        sys.exit(0 if stats and not stats["blocked"] and not stats["pending"] else 1)
     elif args.cmd == "status":
         sys.exit(0 if status() else 1)
     elif args.cmd == "restore":

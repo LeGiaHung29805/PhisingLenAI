@@ -141,11 +141,12 @@ def trace_evidence(folder, after):
     return results
 
 
-def summarize(args):
+def summarize(args, *, durable=False):
     require(stack.ISOLATED)
     root = stack.HERE.parent
     digest = hashlib.sha256((stack.APP / ".v1-files.json").read_bytes()).hexdigest()
-    evidence = json.loads((root / "p0-financial-evidence.json").read_bytes())
+    name = "p0-queue-evidence.json" if durable else "p0-financial-evidence.json"
+    evidence = json.loads((root / name).read_bytes())
     require(stack.status() and stack.read("built.json")["manifest"] == stack.build_id())
     require(digest == evidence["build_sha256"])
     require(evidence["browser_db"] == "pg16" and evidence["xai_db"] == "pg18")
@@ -256,6 +257,8 @@ def summarize(args):
         require(all(r["users"] * 20 == r["correct"] == r["terminal"] == r["n"] for r in data))
         require(all(r["trace"]["complete"] == r["paired_ingress"] == r["n"] for r in data))
         require(not any(r.get("admission_probe", False) for r in data))
+        if durable:
+            require(all(r.get("durable_journal") is True for r in data))
         require(all(r["analysis_per_worker"] == 2 for r in data))
         require(not list(path.glob("db-errors-*.jsonl")))
         steady.append(data)
@@ -313,7 +316,9 @@ def summarize(args):
         "edge_sha256": edge,
         "mode": "local synthetic replay, no external generation",
         "b1_latency": latency_gate(evidence["pg16"]["burst"], baselines, steady, https),
-        "pg18_before": json.loads((root / "p0-job-evidence.json").read_bytes())["pg18"]["burst"],
+        "pg18_before": json.loads(
+            (root / ("p0-financial-evidence.json" if durable else "p0-job-evidence.json")).read_bytes()
+        )["pg18"]["burst"],
         "previous_steady": read_steady(args.before),
         "trace_faults_before": trace_evidence(args.old_faults, False),
         "trace_faults_after": {

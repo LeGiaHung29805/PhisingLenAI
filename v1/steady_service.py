@@ -75,6 +75,7 @@ def serve(sock, dsn, settings, store, ready, stop, output, width):
             with pool.engine.connect() as conn:
                 assert conn.exec_driver_sql("SHOW plan_cache_mode").scalar_one() == "force_generic_plan"
         inspect_errors(pool.engine)
+        os.environ["PLA_TRACE_SPOOL"] = str(output.with_suffix(".sqlite3").resolve())
         app = create_app(settings, database=pool, store=store)
         with output.open("w", encoding="utf8") as log, redirect_stdout(log):
             server = uvicorn.Server(
@@ -93,12 +94,14 @@ def serve(sock, dsn, settings, store, ready, stop, output, width):
                     if not thread.is_alive() or stop.is_set():
                         raise RuntimeError("API startup failed")
                     sleep(0.05)
+                assert app.state.telemetry.durable and app.state.telemetry._wire
                 if os.getenv("PLA_DIAG_GC") == "1":
                     end_gc = watch_collections()
                 if os.getenv("PLA_DIAG_QUEUE") == "1":
-                    from queue_probe import install
+                    from queue_probe import cost_probe, install
 
                     save_timings = install(app)
+                    save_cpu = cost_probe()
                 ready.set()
                 while not stop.wait(1):
                     if not thread.is_alive():
@@ -111,6 +114,7 @@ def serve(sock, dsn, settings, store, ready, stop, output, width):
                 assert not thread.is_alive()
                 if "save_timings" in locals():
                     save_timings()
+                    save_cpu()
     finally:
         pool.close()
 

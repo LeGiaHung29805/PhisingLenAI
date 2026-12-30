@@ -200,6 +200,13 @@ def assemble():
     assert width in (4,5,8,10,16)
     pool = Database(dsn,pool_size=width)""",
     )
+    source = edit(
+        source,
+        "    pool = Database(dsn,pool_size=width)",
+        """    if settings.env == 'replay':
+        os.environ["PLA_TRACE_SPOOL"] = str(log_path.with_suffix(".sqlite3").resolve())
+    pool = Database(dsn,pool_size=width)""",
+    )
     files[browser] = source.encode()
 
     from optimize import apply
@@ -222,6 +229,7 @@ def assemble():
         "frontend/src/features/verification/ContextPanel.tsx",
         "src/phisinglenai/inference/replay_native.py",
         "src/phisinglenai/persistence/replay_warm.py",
+        "src/phisinglenai/observability/durable.py",
         "src/phisinglenai/persistence/wire.py",
         "src/phisinglenai/agents/guided.py",
         "src/phisinglenai/agents/v1_decisions.json",
@@ -236,6 +244,7 @@ def assemble():
         "src/phisinglenai/agents/gemini_explain.py",
         "src/phisinglenai/agents/context_bridge.py",
         "src/phisinglenai/agents/local_input.py",
+        "tests/integration/test_v1_journal.py",
         "tests/integration/test_v1_trace.py",
         "tests/integration/test_v1_connected.py",
         "tests/integration/test_v1_model.py",

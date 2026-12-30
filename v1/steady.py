@@ -137,7 +137,7 @@ def test_individual_connections(case, admin, identity, tmp_path):
     subjects = [case.owner] + [grant(case, identity, "USER")[0] for _ in range(29)]
     assert len(set(subjects)) == 30
     measure_wait = os.getenv("PLA_DIAG_QUEUE") == "1"
-    windows = []
+    windows, probes = [], []
     report = []
     count = int(os.environ.get("PLA_TEST_WORKERS", "6"))
     assert count in (2, 4, 6, 10)
@@ -209,6 +209,10 @@ def test_individual_connections(case, admin, identity, tmp_path):
             idle_window = system_time()
             sleep(1)
             previous_load = busy_since(idle_window)
+            if measure_wait:
+                from queue_probe import db_probe
+
+                db_result = db_probe(case.db.owner)
             with ThreadPoolExecutor(level) as pool:
                 counter = system_time()
                 started = perf_counter()
@@ -217,6 +221,8 @@ def test_individual_connections(case, admin, identity, tmp_path):
                 took = done - started
                 windows.append((started, done))
                 host_load = busy_since(counter)
+            if measure_wait:
+                probes.append(db_result())
             rows = [r for group in parts for r in group]
             n = 20 * level
             assert n == len(rows) == len({r[0] for r in rows}) == len({r[1] for r in rows})
@@ -244,6 +250,7 @@ def test_individual_connections(case, admin, identity, tmp_path):
                     "trace": stage_stats,
                     "host_busy_pct": host_load,
                     "admission_probe": measure_wait,
+                    "durable_journal": True,
                     "analysis_per_worker": 2,
                     "before_busy_pct": previous_load,
                     "users": level,
@@ -273,6 +280,7 @@ def test_individual_connections(case, admin, identity, tmp_path):
             assert len(traces) == n and verified == {r[1] for r in rows}
 
     if measure_wait:
-        from queue_probe import summarize
+        from queue_probe import resources, summarize
 
         summarize(out.parent, windows, report)
+        resources(out.parent, windows, report, probes)

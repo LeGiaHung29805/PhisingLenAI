@@ -40,6 +40,34 @@ def apply(files):
         + events
         + """
 
+    _spool = None
+
+    @property
+    def durable(self):
+        return self._spool is not None
+
+    def enable_spool(self, path):
+        from .durable import Journal
+        self._spool = Journal(path, self)
+
+    def drain_spool(self):
+        return self._spool.drain()
+
+    def _defer(self, event, args, ingress, state):
+        from .durable import Unavailable
+        kind = "ingress" if ingress else "events"
+        try:
+            if ingress:
+                self._spool.enqueue(kind, [event])
+            else:
+                self._spool.enqueue(kind, *args)
+        except Exception:
+            self.metrics.ingress_failed() if ingress else self.metrics.trace_failed()
+            self._log({"reason_code": "TRACE_JOURNAL_UNAVAILABLE", "env": self.env})
+            raise Unavailable from None
+        self._log({"reason_code": "TRACE_JOURNAL_STORED", "db_state": state, "env": self.env})
+        return True
+
     @staticmethod
     def _cause(error):
         # Only a closed classification can enter logs. A cancelled query can
@@ -52,6 +80,8 @@ def apply(files):
 
     def _deliver(self, event, insert, args, *, ingress=False, receipt=False):
         if self._engine is None:
+            if self.durable:
+                return self._defer(event, args, ingress, "NO_ENGINE")
             return False
         # Never retry a handler, assessment_committed, decision computation,
         # or provider. The first receipt is retained on failure and included
@@ -62,12 +92,16 @@ def apply(files):
             except Exception as error:
                 state = self._cause(error)
                 if receipt:
+                    if self.durable:
+                        return self._defer(event, args, ingress, state)
                     return False
                 transient = state in {"55P03", "57014", "40P01", "40001", "DISCONNECT",
                                       "08000", "08003", "08006", "08007", "08001"}
                 if transient and attempt == 0:
                     first = state
                     continue
+                if self.durable:
+                    return self._defer(event, args, ingress, state)
                 if ingress:
                     self.metrics.ingress_failed()
                 else:
