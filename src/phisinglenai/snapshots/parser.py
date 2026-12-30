@@ -9,7 +9,7 @@ from phisinglenai.features.schema import HTML_LIMIT
 
 
 PARSER_VERSION = (
-    f"static-v1/idna-{version('idna')}/psl-tldextract-{version('tldextract')}"
+    f"static-v2/idna-{version('idna')}/psl-tldextract-{version('tldextract')}"
     f"/selectolax-{version('selectolax')}"
 )
 
@@ -22,6 +22,27 @@ class Parsed:
     html: str | None = field(default=None, repr=False)
     # Do not turn user-provided titles into public excerpts.
     title: None = None
+
+
+# F07 counts html/head/body synthesized by Lexbor. On small, text-only
+# fragments, missing resources are not observations about an actual page.
+# Limit the new fallback to passive markup. Even a single form, link, script,
+# embedded resource or handler must still reach the existing HTML pipeline.
+_PASSIVE = frozenset("""
+    html head body title main article section header footer aside nav div span
+    h1 h2 h3 h4 h5 h6 p br hr strong b i em small blockquote pre code ul li ol
+""".split())
+
+
+def _text_fragment(tree: LexborHTMLParser) -> bool:
+    # Same DOM size boundary as F07's completeness feature. Stop early on
+    # ordinary pages and inspect the original tree before stripping scripts.
+    for count, node in enumerate(tree.root.traverse(), 1):
+        if count >= 10 or node.tag not in _PASSIVE:
+            return False
+        if any(key.startswith("on") or key in {"style", "contenteditable"} for key in node.attributes):
+            return False
+    return True
 
 
 def parse(html: str | None) -> Parsed:
@@ -37,10 +58,11 @@ def parse(html: str | None) -> Parsed:
         if "\x00" in html:
             return Parsed(False, False, "HTML_INVALID")
         tree = LexborHTMLParser(html)
+        fragment = _text_fragment(tree)
         # Count text on a disposable parse. The original, not a serialization of
         # this stripped tree, must feed the extractor, hash and private object.
         tree.strip_tags(["script", "style", "noscript", "template"], recursive=True)
         has_text = bool(tree.text(separator=" ", strip=True).strip())
     except (ValueError, RuntimeError, OverflowError):
         return Parsed(False, False, "HTML_INVALID")
-    return Parsed(True, has_text, "HTML_OK", html)
+    return Parsed(True, has_text, "HTML_INSUFFICIENT" if fragment else "HTML_OK", html)

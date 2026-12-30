@@ -131,9 +131,10 @@ class AssessmentService:
 
     def _score(self, trace, snapshot_id, url, parsed, deadline):
         selected_at = perf_counter()
+        eligible = parsed.reason == "HTML_OK"
         # Reserve the last fifth of the remaining budget for verification and commit.
         with self.engine.connect() as conn:
-            b3 = select_deployment(conn, "B3") if parsed.dom else None
+            b3 = select_deployment(conn, "B3") if eligible else None
             b1 = select_deployment(conn, "B1")
         if self.predictor is None or (b3 is None and b1 is None):
             trace.stage("bundle_selected", 503, duration_ms=round((perf_counter()-selected_at)*1000))
@@ -141,7 +142,7 @@ class AssessmentService:
         trace.stage("bundle_selected", duration_ms=round((perf_counter()-selected_at)*1000))
         infer_at = perf_counter()
         inference_end = deadline - remaining(deadline) * 0.2 / 1000
-        reason = "B3_UNAVAILABLE" if parsed.dom else parsed.reason
+        reason = "B3_UNAVAILABLE" if eligible else parsed.reason
         for deployment in (b3, b1):
             if not deployment:
                 continue

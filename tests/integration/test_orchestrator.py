@@ -207,12 +207,14 @@ def test_html_commit_get_and_replay_after_disconnect(case, capsys):
 
 
 @pytest.mark.parametrize("kind,reason", [
-    ("empty", "HTML_EMPTY"), ("oversize", "HTML_TOO_LARGE"),
+    ("fragment", "HTML_INSUFFICIENT"), ("empty", "HTML_EMPTY"), ("oversize", "HTML_TOO_LARGE"),
     ("unavailable", "B3_UNAVAILABLE"), ("timeout", "B3_TIMEOUT"),
     ("bad_hash", "B3_FAILED"),
 ])
 def test_gate_one_fallback(case, kind, reason):
     html = HTML
+    if kind == "fragment":
+        html = "<p>Thông tin chung</p>"
     if kind == "empty":
         html = " "
     if kind == "oversize":
@@ -451,9 +453,22 @@ def test_recheck_source_during_inference(case):
         assert case.counts()[:2] == (0, 0)
 
 
+def test_sparse_snapshot_is_preserved_and_rerouted_on_reuse(case):
+    with case.client() as client:
+        body = request(html="<p>Thông tin chung</p>")
+        result = ok(client.post(ANALYZE, json=body))
+        assert ok(client.post(ANALYZE, json=body)) == result
+        sid = result["evidence"][0]["snapshot_id"]
+        linked = ok(client.post(ANALYZE, json=request(snapshot_ref=sid)))
+        assert linked["coverage"] == dict(result["coverage"], source="SNAPSHOT_REF")
+        assert linked["coverage"]["reason"] == "HTML_INSUFFICIENT"
+        assert linked["status"] == "DEGRADED" and linked["mode"] == "B1"
+        assert case.stub.calls == ["B1", "B1"]
+
+
 def test_request_and_html_byte_boundaries(case):
     with case.client() as client:
-        prefix = "<p>ê</p>"
+        prefix = "<form><input><p>ê</p></form>"
         html = prefix + " " * (2097152 - len(prefix.encode()))
         result = ok(client.post(ANALYZE, json=request(html=html)))
         assert result["mode"] == "B3"

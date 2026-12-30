@@ -17,6 +17,7 @@ const reasons: Record<string, string> = {
   URL_ONLY: 'Bạn chỉ gửi địa chỉ. Hệ thống chưa đọc nội dung trang.',
   HTML_OK: 'Mô hình sử dụng địa chỉ và bản chụp HTML.',
   HTML_TOO_LARGE: 'Mã HTML vượt 2 MiB.',
+  HTML_INSUFFICIENT: 'Đoạn HTML chưa đủ cấu trúc để đánh giá cả trang. Hãy bổ sung bản chụp đầy đủ.',
   HTML_EMPTY: 'Mã HTML trống.',
   HTML_INVALID: 'Không thể đọc mã HTML.',
   B3_TIMEOUT: 'Phân tích HTML quá thời gian chờ.',
@@ -111,7 +112,7 @@ function Score({ a }: { a: Assessment }) {
         <p>{scope} {a.mode === 'B1' && reason !== 'URL_ONLY' && 'Điểm chỉ dựa trên URL.'}</p>
         <div className="coverage row">
           <span>URL</span>
-          <span className={dom ? '' : 'missing'}>{dom ? 'Có cấu trúc trang' : 'Thiếu cấu trúc trang'}</span>
+          <span className={dom && reason !== 'HTML_INSUFFICIENT' ? '' : 'missing'}>{reason === 'HTML_INSUFFICIENT' ? 'HTML chưa đủ' : dom ? 'Có cấu trúc trang' : 'Thiếu cấu trúc trang'}</span>
           <span className={text ? '' : 'missing'}>{text ? 'Có văn bản' : 'Thiếu văn bản'}</span>
         </div>
       </div>

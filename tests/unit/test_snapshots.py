@@ -84,6 +84,25 @@ def test_fallback_discards_html(html, reason):
     assert len(snapshot_features("https://example.org", parsed.html)[0]) == 28
 
 
+@pytest.mark.parametrize("html", [
+    "ordinary text", "<p>Chính sách bảo mật</p>", "<div><b>Chào</b></div>",
+    "<html><head><title>Example</title></head><body><p>News</p></body></html>",
+    "<p>Chào" + " " * 4096, "<!-- <form> -->", "<div></div>",
+])
+def test_sparse_text_preserved_but_ineligible_for_b3(html):
+    parsed = parse(html)
+    assert parsed.reason == "HTML_INSUFFICIENT" and parsed.dom and parsed.html == html
+
+
+@pytest.mark.parametrize("html", [
+    "<form></form>", '<input type="password">', "<iframe></iframe>", "<script></script>",
+    '<meta http-equiv="refresh">', '<a href="/">Home</a>', "<img src=x>",
+    '<p onclick="return false">Test</p>', "<p>Section</p>" * 7,
+])
+def test_structured_or_active_html_still_eligible_for_b3(html):
+    assert parse(html).reason == "HTML_OK"
+
+
 def test_static_text_and_exact_utf8_boundary():
     parsed = parse("<script>alert(1)</script><style>p{}</style><template>hidden</template>")
     assert parsed.dom and not parsed.text

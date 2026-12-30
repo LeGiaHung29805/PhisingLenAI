@@ -48,7 +48,10 @@ if os.getenv("M5_REPLAY_ROOT"):
                     if mode == "B3":
                         body["html"] = ref["html"]
                     first = ok(client.post(ANALYZE, json=body))
-                    assert first["mode"] == mode and abs(first["p1"]["score"] - ref[mode.lower()]) <= 1e-6
+                    actual = "B1" if mode == "B3" and ref["html"].startswith("<p>") else mode
+                    assert first["mode"] == actual and abs(first["p1"]["score"] - ref[actual.lower()]) <= 1e-6
+                    if actual != mode:
+                        assert first["coverage"]["reason"] == "HTML_INSUFFICIENT"
                     if first["route"] != "VERIFY":
                         continue
                     aid = first["assessment_id"]
@@ -66,7 +69,7 @@ if os.getenv("M5_REPLAY_ROOT"):
                     assert complete["advice_mode"] == "TEMPLATE" and complete["lookup"] == "MATCH"
                     assert complete["citations"] == ["ITEM:" + kb["id"] + ":guard"]
                     assert complete["p2_shadow"] is None
-                    count[mode] += 1
-        assert count == {"B1": 4, "B3": 3}
+                    count[actual] += 1
+        assert count == {"B1": 4, "B3": 2}
         with case.db.owner.connect() as db:
             assert not db.execute("SELECT 1 FROM app.llm_reservation").fetchone()

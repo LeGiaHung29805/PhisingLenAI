@@ -61,6 +61,20 @@ def assemble():
     replacement = (ROOT / "v1/cutoff.txt").read_text(encoding="utf8").rstrip()
     files[timing] = code.replace(previous_clock, replacement).encode()
 
+    # Match the serving coverage policy, UI reason and routed replay assertions
+    # before applying the V1-specific optimizations to the pinned service.
+    for name in (
+        "src/phisinglenai/snapshots/parser.py",
+        "src/phisinglenai/orchestrator/service.py",
+        "frontend/src/features/assessment/AssessmentReport.tsx",
+        "tests/integration/test_handover.py",
+        "tests/integration/test_model_replay.py",
+        "tests/integration/test_orchestrator.py",
+        "tests/integration/test_replay_burst.py",
+        "tests/unit/test_snapshots.py",
+    ):
+        files[name] = (ROOT / name).read_bytes()
+
     def insert(name, anchor, value):
         source = files[name].decode().replace("\r\n", "\n")
         if source.count(anchor) != 1:

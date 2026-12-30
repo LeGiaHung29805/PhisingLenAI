@@ -141,6 +141,10 @@ def run_scenario(row, case, admin):
         body = request(url=row["url_redacted"], include_explanation=True)
         if row["html_fixture"]:
             body["html"] = row["html_fixture"]
+        if name == "feedback-evidence":
+            # E02 exercises feedback on an HTML observation. A text fragment
+            # alone now produces URL-only evidence, so supply the guide link.
+            body["html"] += '<a href="/help">Guide</a>'
         if name == "bias-counterpair":
             body["html"] = (body.get("html") or "") + "<p>Người gửi An</p>"
         if name == "html-too-large":

@@ -70,8 +70,13 @@ if os.getenv("M5_REPLAY_ROOT") and os.getenv("M12_BURST") == "1":
             ):
                 for mode in ("B1", "B3"):
 
+                    # Keep the B3 load probe on B3 even when three text-only
+                    # fixtures would now correctly fall back to B1.
+                    pool = refs if mode == "B1" else [r for r in refs if not r["html"].startswith("<p>")]
+                    assert len(pool) == (12 if mode == "B1" else 9)
+
                     def analyze(i):
-                        ref = refs[i % 12]
+                        ref = pool[(i % 12) % len(pool)]
                         body = request(url=ref["url"])
                         if mode == "B3":
                             body["html"] = ref["html"]
@@ -84,7 +89,7 @@ if os.getenv("M5_REPLAY_ROOT") and os.getenv("M12_BURST") == "1":
                         row, results = measure(analyze, concurrency, 60)
                         row.update(
                             mode=mode,
-                            html_bytes=sorted({len(r["html"].encode()) for r in refs})
+                            html_bytes=sorted({len(r["html"].encode()) for r in pool})
                             if mode == "B3"
                             else [0],
                         )

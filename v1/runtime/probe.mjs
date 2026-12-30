@@ -258,7 +258,10 @@ async function analyze(mode, ref) {
   const body = { url: ref.url, idempotency_key: key() }
   if (mode === 'B3') body.html = ref.html
   const reply = await api('member', b + '/analyze', body)
-  check(reply.mode === mode && Math.abs(reply.p1.score - ref[mode.toLowerCase()]) <= 1e-6, 'P1 equality')
+  const fallback = mode === 'B3' && ref.html.startsWith('<p>')
+  const actual = fallback ? 'B1' : mode
+  if (fallback) check(reply.coverage.reason === 'HTML_INSUFFICIENT' && reply.status === 'DEGRADED', 'coverage')
+  check(reply.mode === actual && Math.abs(reply.p1.score - ref[actual.toLowerCase()]) <= 1e-6, 'P1 equality')
   return reply
 }
 async function models() {
@@ -292,10 +295,10 @@ async function models() {
     }
     report[mode] = { total: refs.length, verify: matched, xai }
     check(
-      xai.linked === (mode === 'B1' ? 44 : 54) && xai.ranked === (mode === 'B1' ? 54 : 60),
+      xai.linked === (mode === 'B1' ? 44 : 50) && xai.ranked === (mode === 'B1' ? 54 : 55),
       'signal links',
     )
-    check(matched === (mode === 'B1' ? 4 : 3), 'verify count')
+    check(matched === (mode === 'B1' ? 4 : 2), 'verify count')
   }
 }
 let sample
@@ -772,7 +775,8 @@ async function capacity() {
   report.warmSockets = process.env.PLA_WARM_SOCKETS === '1'
   const diagnostic = process.env.PLA_WAIT_DIAGNOSTIC === '1'
   for (const mode of diagnostic ? ['B1'] : ['B1', 'B3']) {
-    for (const ref of refs) await analyze(mode, ref)
+    const pool = mode === 'B1' ? refs : refs.filter(ref => !ref.html.startsWith('<p>'))
+    for (const ref of pool) await analyze(mode, ref)
     for (const parallel of [1, 10, 30]) {
       step('HTTPS ' + mode + ' ' + parallel)
       if (report.warmSockets)
@@ -786,7 +790,7 @@ async function capacity() {
         while (next < 60) {
           const i = next++
           const at = performance.now()
-          const result = await analyze(mode, refs[i % refs.length])
+          const result = await analyze(mode, pool[i % pool.length])
           timings.push(performance.now() - at)
           replies.add(result.assessment_id)
         }
