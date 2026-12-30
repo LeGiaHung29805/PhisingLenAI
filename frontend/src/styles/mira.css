@@ -22,3 +22,42 @@
   .placeholder .mira { width: 145px; }
   .welcome .mira-stage { width: min(92%, 245px); }
 }
+
+/* Connected V1 entry. Reuse the authenticated form and its validation. */
+main:has(.mira-hero) { padding-block: 28px; }
+.mira-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 20px 5% 52px;
+  background: radial-gradient(circle at 80% 20%, #dbd7ff, transparent 39%), linear-gradient(116deg, white 40%, #e5f3ff);
+}
+.mira-hero > div:first-child { max-width: 52%; }
+.mira-hero h1 { font-size: clamp(2.3rem, 4.5vw, 3.6rem); line-height: 1.1; letter-spacing: -.055em; }
+.mira-hero h1 + p { margin: 16px 0 8px; }
+.mira-hero .mira-stage { max-width: 400px; }
+.mira-workspace {
+  position: relative;
+  margin: -54px 3.5% 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.mira-workspace .fields { gap: 16px; }
+.mira-workspace .entry { padding: 22px 26px; }
+.mira-workspace .placeholder { grid-row: 1; }
+@media (min-width: 781px) {
+  .mira-workspace .fields { display: grid; grid-template-columns: minmax(0, 1fr) 230px; }
+  .mira-workspace .modes { grid-column: 1 / -1; }
+  .mira-workspace .form-end { grid-area: 2 / 2; margin-top: 29px; }
+  .mira-workspace .sources, .mira-workspace .allow-explain { grid-column: 1 / -1; }
+}
+@media (max-width: 780px) {
+  .mira-hero { flex-direction: column; padding: 22px 20px 44px; }
+  .mira-hero > div:first-child { max-width: 100%; }
+  .mira-hero h1 { font-size: 2rem; }
+  .mira-hero h1 br { display: none; }
+  .mira-hero .mira-stage { width: min(100%, 240px); margin-top: 12px; }
+  .mira-workspace { margin: -45px 0 0; }
+  .mira-workspace .entry { padding: 18px 14px; }
+}

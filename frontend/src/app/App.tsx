@@ -175,7 +175,9 @@ export function App() {
                 ? 'Xem lại kết quả' : <>Kiểm tra liên kết <em>trước khi mở</em></>}</h1>
               <p>{route.view === 'admin' ? 'Đăng nhập bằng tài khoản được phân quyền. Các lượt truy cập sẽ được ghi vào nhật ký.' : route.support ? 'Đăng nhập bằng tài khoản có quyền tra cứu. Mỗi lần đọc đều được ghi nhật ký.'
                 : route.assessment ? 'Đăng nhập bằng tài khoản đã tạo lượt kiểm tra để xem lại kết quả.'
-                : 'Phát hiện dấu hiệu đáng ngờ và xem cách xử lý mà không cần truy cập trang đích.'}</p>
+                : import.meta.env.VITE_LOCAL_AGENT === '1'
+                  ? 'Mira dùng mô hình nghiên cứu B1 và B3 trên máy này. Chỉ dùng dữ liệu tổng hợp và tài khoản thử.'
+                  : 'Phát hiện dấu hiệu đáng ngờ và xem cách xử lý mà không cần truy cập trang đích.'}</p>
               {message && <p className="alert" role="alert">{message}</p>}
               {configured ? <>
                 <button className="primary" onClick={login} disabled={busy}>

@@ -51,6 +51,29 @@ def assemble():
             for entry in archive.namelist():
                 if not entry.endswith("/"):
                     files[entry] = archive.read(entry)
+    # The API and agent remain pinned. Take the integrated Mira client from this
+    # checkout before adding the V1-only context controls and browser scenarios.
+    # Keep the demo assets out of the runtime except for the shared CSS and image.
+    for name in (
+        "frontend/src/app/App.tsx",
+        "frontend/src/app/Mira.tsx",
+        "frontend/src/features/assessment/AssessmentPage.tsx",
+        "frontend/src/features/verification/VerificationPage.tsx",
+        "frontend/src/features/verification/MiraGuide.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/styles/mira.css",
+        "frontend/vite.config.ts",
+        "frontend/tests/browser.mjs",
+        "frontend/tests/check-build.mjs",
+        "frontend/tests/mira-workbench.mjs",
+        "docs/specs/v4.1/mira.css",
+        "docs/specs/v4.1/mira.webp",
+        "docs/specs/v4.1/phishlens-theme.css",
+        "docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html",
+        "docs/specs/v4.1/ENG02_Admin_Dashboard_2026-12-17.html",
+    ):
+        files[name] = (ROOT / name).read_bytes()
+
     # Limit the timing fix to a single pinned test. Clock quantization can
     # place a completed rejection exactly on the exclusive upper boundary.
     timing = "tests/integration/test_agentops.py"

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Activity, ArrowLeft, FileSearch, LoaderCircle, RefreshCw, ShieldAlert } from 'lucide-react'
 import { createApiClient } from '../../services/api'
-import { Mira } from '../../app/Mira'
+import { Mira, MiraWelcome } from '../../app/Mira'
 import { requestAssessment, type Operation, type Problem, type Report } from '../../services/assessment'
 import { setDestination, type Destination } from '../../services/session'
 import { usePreferences } from './useAccount'
@@ -155,13 +155,22 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
       report={report} retryBatch={last.current?.kind === 'batch' ? retry : undefined}/>
   </section>
 
+  const connectedEntry = import.meta.env.VITE_LOCAL_AGENT === '1' && !support && !read
   return <>
-    <div className="intro">
+    {connectedEntry ? <section className="card mira-hero" aria-labelledby="mira-title">
+      <div>
+        <p className="eyebrow">PhisingLenAI · Mô hình nghiên cứu B1 / B3</p>
+        <h1 id="mira-title">Kiểm tra <br/>trước khi tin.</h1>
+        <p>Mình là Mira. Cùng kiểm tra dấu hiệu đáng ngờ và xem căn cứ trước khi mở liên kết nhé!</p>
+        <small>Chỉ dùng dữ liệu tổng hợp. Kết quả được lưu theo tài khoản thử.</small>
+      </div>
+      <MiraWelcome pose={busy ? 'processing' : problem ? 'insufficient' : 'idle'}/>
+    </section> : <div className="intro">
       <h1>{support ? 'Tra cứu mã truy vết' : 'Kiểm tra liên kết'}</h1>
       <p>{support ? 'Dành cho hỗ trợ và kiểm toán. Mỗi lần tra cứu đều được ghi nhật ký.'
         : 'Nhận diện dấu hiệu lừa đảo mà không cần mở trang đích.'}</p>
-    </div>
-    <div className="workspace">
+    </div>}
+    <div className={connectedEntry ? 'workspace mira-workspace' : 'workspace'}>
       <div ref={form} className="card entry">
         <AssessmentForm allowExplain={preferences.value?.allow_explain} key={formVersion} mode={mode} change={reset} disabled={busy} wait={wait}
           previous={last.current} submit={run} dismiss={() => {
@@ -169,14 +178,15 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
             setDestination({ support })
           }}/>
       </div>
-      <section ref={result} tabIndex={-1} className={'card placeholder' + (problem ? ' problem' : '')}
+      <section ref={result} tabIndex={-1} className={connectedEntry && !problem && !busy
+        ? 'sr-only' : 'card placeholder' + (problem ? ' problem' : '')}
         aria-label="Phản hồi" aria-busy={busy}>
         {busy ? <div role="status">
-          {support ? <LoaderCircle className="spin" size={44} aria-hidden="true"/> : <Mira pose="processing"/>}
+          {connectedEntry || support ? <LoaderCircle className="spin" size={44} aria-hidden="true"/> : <Mira pose="processing"/>}
           <h2>{read ? 'Đang tra cứu…' : 'Đang kiểm tra…'}</h2>
           <p>{read ? 'Đang lấy dữ liệu theo quyền của bạn.' : 'Hãy giữ thẻ này mở cho đến khi nhận được phản hồi.'}</p>
         </div> : problem ? <>
-          {support ? <ShieldAlert size={44} aria-hidden="true"/> : <Mira pose="insufficient"/>}
+          {connectedEntry || support ? <ShieldAlert size={44} aria-hidden="true"/> : <Mira pose="insufficient"/>}
           <h2>{read ? 'Chưa thể tra cứu' : 'Chưa có kết quả'}</h2>
           <p role="alert">{problem.status > 0 && <strong>{problem.status} · </strong>}{problem.message}</p>
           {problem.trace && <CopyId title="Mã truy vết" value={problem.trace}/>}
@@ -186,7 +196,7 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
               </button>
             : <button className="secondary" onClick={() => reset(support ? 'support' : 'single')}>Bắt đầu lại</button>}
         </> : <>
-          {support ? <Activity size={50} aria-hidden="true"/> : read ? <FileSearch size={50} aria-hidden="true"/> : <Mira pose="idle"/>}
+          {support ? <Activity size={50} aria-hidden="true"/> : read ? <FileSearch size={50} aria-hidden="true"/> : !connectedEntry && <Mira pose="idle"/>}
           <h2>{support ? 'Chờ mã truy vết' : read ? 'Tìm kết quả đã lưu' : 'Chưa có kết quả'}</h2>
           <p>{support ? 'Chỉ các bước xử lý đã được che dữ liệu mới hiển thị ở đây.'
             : read ? 'Nhập mã lượt kiểm tra của bạn để đọc lại mà không cần phân tích lần nữa.'

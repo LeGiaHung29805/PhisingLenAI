@@ -14,9 +14,9 @@ export function Mira({ pose }: { pose: MiraPose | 'portrait' }) {
   return <span className="mira" data-pose={pose} aria-hidden="true"/>
 }
 
-export function MiraWelcome() {
+export function MiraWelcome({ pose = 'portrait' }: { pose?: MiraPose | 'portrait' }) {
   return <div className="mira-stage">
-    <Mira pose="portrait"/>
+    <Mira pose={pose}/>
     <div className="mira-signature"><b>Mira</b>Trợ lý AI kiểm chứng</div>
   </div>
 }
