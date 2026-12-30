@@ -39,6 +39,30 @@ def inspect_errors(engine):
             pass
 
 
+def watch_collections():
+    import gc
+    from time import perf_counter
+
+    start = {}
+    pauses = {i: [] for i in range(3)}
+
+    def observe(phase, info):
+        generation = info["generation"]
+        if phase == "start":
+            start[generation] = perf_counter()
+        elif generation in start:
+            pauses[generation].append(round(1000 * (perf_counter() - start[generation]), 2))
+
+    gc.callbacks.append(observe)
+
+    def stop():
+        gc.callbacks.remove(observe)
+        path = Path(os.environ["M12_EVIDENCE_DIR"]) / f"gc-{os.getpid()}.json"
+        path.write_text(json.dumps(pauses), encoding="ascii")
+
+    return stop
+
+
 def serve(sock, dsn, settings, store, ready, stop, output, width):
     assert settings.env == "replay" and settings.model_root
     if os.getenv("PLA_STEADY_GENERIC") == "1":
@@ -58,7 +82,7 @@ def serve(sock, dsn, settings, store, ready, stop, output, width):
                     app,
                     access_log=False,
                     log_level="critical",
-                    timeout_keep_alive=1,
+                    timeout_keep_alive=5,
                     timeout_graceful_shutdown=2,
                 )
             )
@@ -69,14 +93,24 @@ def serve(sock, dsn, settings, store, ready, stop, output, width):
                     if not thread.is_alive() or stop.is_set():
                         raise RuntimeError("API startup failed")
                     sleep(0.05)
+                if os.getenv("PLA_DIAG_GC") == "1":
+                    end_gc = watch_collections()
+                if os.getenv("PLA_DIAG_QUEUE") == "1":
+                    from queue_probe import install
+
+                    save_timings = install(app)
                 ready.set()
                 while not stop.wait(1):
                     if not thread.is_alive():
                         raise RuntimeError("Stopped before end of load")
             finally:
+                if "end_gc" in locals():
+                    end_gc()
                 server.should_exit = True
                 thread.join(10)
                 assert not thread.is_alive()
+                if "save_timings" in locals():
+                    save_timings()
     finally:
         pool.close()
 

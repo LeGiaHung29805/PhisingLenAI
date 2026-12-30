@@ -44,6 +44,16 @@ def evidence(folder, log):
         "operations": len(matrix),
         "http": matrix,
         "scenarios": cases,
+        **(
+            {
+                "trace_faults": {
+                    p.stem.removeprefix("trace-fault-"): json.loads(p.read_bytes())
+                    for p in sorted(folder.glob("trace-fault-*.json"))
+                }
+            }
+            if (folder / "trace-fault-lock.json").exists()
+            else {}
+        ),
         **data,
     }
 
@@ -66,14 +76,26 @@ if __name__ == "__main__":
     parser.add_argument("xai", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).with_name("evidence.json"))
     args = parser.parse_args()
+    verify(read(args.pg16, "suite.json") == {"stage": "api", "passed": True})
     verify(read(args.pg18, "suite.json") == {"stage": "api", "passed": True})
     verify(read(args.xai, "suite.json") == {"stage": "xai", "passed": True})
     verify("2 passed," in test_log(args.browser).read_text(encoding="utf8"))
     manifest = DEST / ".v1-files.json"
     for name, digest in json.loads(manifest.read_bytes()).items():
         verify(hashlib.sha256((DEST / name).read_bytes()).hexdigest() == digest)
+    fingerprint = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    for folder, expected in (
+        (args.pg16, "pg16"), (args.pg18, "pg18"), (args.browser, None), (args.xai, None)
+    ):
+        data = read(folder, "build.json")
+        verify(data["build"] == fingerprint)
+        if expected:
+            verify(data["db"] == expected)
+    verify(read(args.browser, "suite.json") == {"stage": "browser", "passed": True})
     result = {
-        "build_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        "build_sha256": fingerprint,
+        "browser_db": read(args.browser, "build.json")["db"],
+        "xai_db": read(args.xai, "build.json")["db"],
         "pg16": evidence(args.pg16, test_log(args.pg16)),
         "pg18": evidence(args.pg18, args.pg18 / "test.log"),
         "user": browser(args.browser),

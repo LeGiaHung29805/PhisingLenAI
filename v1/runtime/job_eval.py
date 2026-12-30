@@ -90,8 +90,8 @@ GROUPS = {
 }
 
 
-def baseline():
-    data = source("v1/overlay/src/phisinglenai/agents/local_input.py", PIN, BASE)
+def baseline(pin=PIN, revision=BASE):
+    data = source("v1/overlay/src/phisinglenai/agents/local_input.py", pin, revision)
     with TemporaryDirectory(dir=stack.HOME) as folder:
         path = Path(folder) / "old.py"
         path.write_bytes(data)

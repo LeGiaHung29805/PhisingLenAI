@@ -657,6 +657,58 @@ async function userScreen() {
     await button('Hoàn tất tư vấn').click()
     await page.getByText(entries.find((e) => e.code === payee).guide, { exact: false }).waitFor()
   }
+  report.financial = []
+  for (const [topic, start, keep, change, edit, drop] of [
+    ['INVEST', 'FEE_DEDUCT', 'DISPLAY', 'FEE_EXTRA',
+     'Đính chính, họ yêu cầu nộp thêm tiền ký quỹ mới cho rút. V1LOCAL',
+     'Xin xóa ý về việc phải nộp phí riêng. V1LOCAL'],
+    ['RECOVERY', 'ACCESS_GIVEN', 'FEE_UNPAID', 'ACCESS_DENIED',
+     'Đính chính, tôi đã chặn yêu cầu điều khiển từ xa. V1LOCAL',
+     'Cứ giữ nguyên ý về phí, tôi xin rút lại thông tin về quyền vào máy. V1LOCAL'],
+  ]) {
+    step('scoped edit and withdrawal ' + topic)
+    await button('Kiểm tra mới').click()
+    await page.locator('#address').fill(sample.url)
+    await button('Kiểm tra').click()
+    await button('Bắt đầu xác minh').click()
+    const first = proposed.length
+    for (const choice of [start, keep]) {
+      await open(topic)
+      await page.getByLabel('Dữ kiện của bạn').selectOption(choice)
+      await button('Xem trước dữ kiện').click()
+      await button('Xác nhận dữ kiện').click()
+      await page.locator('details.supplement:not([open])').waitFor()
+    }
+    const panel = page.locator('[data-guidance="v1-' + topic + '-done"]')
+    await panel.waitFor()
+    for (const sentence of [edit, drop]) {
+      await open(topic)
+      await say(sentence)
+      await button('Xác nhận dữ kiện').waitFor({timeout:30000})
+      const intent = proposed.at(-1)
+      check(intent.topic === topic && intent.code === change && intent.retract === (sentence === drop)
+        && intent.revision === (sentence === drop ? 3 : 2), 'scoped preview')
+      await button('Xác nhận dữ kiện').click()
+      await page.locator('details.supplement:not([open])').waitFor()
+      await panel.getByText(entries.find(e => e.code === keep).guide, {exact:false}).waitFor()
+      check(await panel.getByRole('button').count() === 1 && !(await page.locator('fieldset.question').count()), 'no repeated field')
+      if (sentence === edit) {
+        await panel.getByText(entries.find(e => e.code === change).guide, {exact:false}).waitFor()
+        await open(topic)
+        await say(edit)
+        await page.getByText('Bạn đã xác nhận thông tin này.', {exact:false}).waitFor()
+        check(proposed.length === first + 3, 'no duplicate financial edit')
+        await page.getByText('Bổ sung hoặc rút dữ kiện', { exact: true }).click()
+      }
+    }
+    check(proposed.length === first + 4, 'financial confirmations')
+    await button('Hoàn tất tư vấn').click()
+    await page.getByText(entries.find(e => e.code === keep).guide, {exact:false}).waitFor()
+    for (const stale of [start, change]) {
+      check(!(await page.getByText(entries.find(e => e.code === stale).guide, {exact:false}).count()), 'old advice removed')
+    }
+    report.financial.push({ topic, start, keep, change, confirmations: 4, duplicate: 0, withdrawn: true })
+  }
   report.jobFlow = { distinctTurns: 2, rejectedUnrelated: 2, duplicateProposals: 0,
     cancelledNext: 1, final: ['PART_PAID+CHANGED', 'PART_PAID+SAME'] }
 }
@@ -1103,7 +1155,10 @@ async function run() {
   await monitoring()
 }
 try {
-  if (process.env.PLA_LOAD === '1') await capacity()
+  if (process.env.PLA_FINANCIAL_CASES === '1') {
+    const { exerciseFinancial } = await import('./financial_replay.mjs')
+    await exerciseFinancial({ api, b, check, login, pages, analyze, refs, entries, key, stable, report, step })
+  } else if (process.env.PLA_LOAD === '1') await capacity()
   else if (process.env.PLA_GEMINI_LOAD === '1') await geminiLoad()
   else if (process.env.PLA_GEMINI_TEST === '1') await explain()
   else await run()
@@ -1118,7 +1173,7 @@ try {
             ? 'gemini.json'
             : process.env.PLA_GEMINI_LOAD === '1'
               ? 'gemini-load.json'
-              : 'probe.json',
+              : process.env.PLA_FINANCIAL_CASES === '1' ? 'financial-cases.json' : 'probe.json',
       ),
       JSON.stringify(report, null, 2),
     )

@@ -287,6 +287,7 @@ def complete(engine:""",
         @event.listens_for(engine, "connect")
         def prepare(conn, record):
             record.info["live"] = monotonic()
+            record.info["replay_batch"] = os.getenv("PLA_WIRE_BATCH", "1") == "1"
 
         @event.listens_for(engine, "checkout")
         def check(conn, record, proxy):

@@ -536,7 +536,7 @@ def start(explain_key=None):
     records = managed()
     active = any(name.startswith("api") for name in records)
     if not active:
-        write("api-profile.json", {"gemini": bool(explain_key)})
+        write("api-profile.json", {"gemini": bool(explain_key), "build": build_id()})
     elif gemini_active() and not explain_key:
         for port in PUBLIC["ports"]:
             pid, tick = records.get("api" + str(port), (None, None))
@@ -700,6 +700,8 @@ def capacity(warm_sockets=False):
         if stages.get(stage, {}).get("n") != 192:
             raise ValueError("Incomplete B1 telemetry or concurrent traffic")
     run.update(b1_stages=stages, extra_sends=0)
+    if ISOLATED:
+        run["build"] = read("api-profile.json").get("build")
     write(name, run)
 
 
@@ -953,6 +955,8 @@ def probe():
                     raise ValueError("Raw marker in storage")
         result = read("probe.json")
         result.update(trace_audited=n, revoked_ticket=True, marker_tables=4, dispatch_ledger=0)
+        if ISOLATED:
+            result["build"] = read("api-profile.json").get("build")
         write("probe.json", result)
         print("Access audited, ticket revoked, marker absent.")
     finally:

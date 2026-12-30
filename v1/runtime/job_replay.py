@@ -9,10 +9,13 @@ import json
 from collections import Counter, defaultdict
 
 import stack
-from job_eval import BASE, baseline
+from job_eval import baseline
 from rag_replay import DATA, DIR, source
 
 from phisinglenai.agents import guided, local_input
+
+BASE = "e60e5109eb3e"
+PIN = "48f5eaf3f05abfab2ee7a8452d4cfd9cfe1b02d479bb4d9f34a9522158f52aae"
 
 
 def record(topic, code):
@@ -29,7 +32,7 @@ def record(topic, code):
     }
 
 
-def evaluate():
+def evaluate(missed=None):
     rows = json.loads(
         source(DIR + "input.json", "f13e854d799af2ecd8d79f2c66d8a19c648042b9707a00ee4fdf862944db51c8")
     )
@@ -41,7 +44,7 @@ def evaluate():
         pairs[labels[sample["id"]]["family"]].append(sample)
     if len(pairs) != 240 or len(rows) != 480 or {r["id"] for r in rows} != labels.keys():
         raise ValueError("Wrong archive")
-    old = baseline()
+    old = baseline(PIN, BASE)
     scores = {k: defaultdict(Counter) for k in ["previous", "current"]}
     for pair in pairs.values():
         left, right = pair
@@ -65,6 +68,16 @@ def evaluate():
             before = old(sentence, topic, state, plan["question"])
             current = local_input.interpret(sentence, topic, state, plan["question"])["changes"]
             y = labels[sample["id"]]
+            if missed is not None and before is None:
+                missed.append(
+                    {
+                        "topic": topic,
+                        "initial": [r["code"] for r in state],
+                        "line": sentence,
+                        "branch": y["branch"],
+                        "expected": y["facts"],
+                    }
+                )
             for name, edits in [("previous", [before] if before else []), ("current", current)]:
                 tally = scores[name][topic]
                 tally["n"] += 1

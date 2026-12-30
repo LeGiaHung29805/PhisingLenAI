@@ -1,6 +1,6 @@
 // Same-origin frontend and API gateway. Never proxy cookies or accept an upstream from a URL.
 import { createServer } from 'node:https'
-import { request } from 'node:http'
+import { Agent, request } from 'node:http'
 import { readFileSync, createReadStream, statSync } from 'node:fs'
 import { join, extname } from 'node:path'
 const dir = process.env.PLA_HOME
@@ -17,7 +17,34 @@ const type = {
   '.zip': 'application/zip',
   '.json': 'application/json',
 }
-let counter = 0
+// Retire idle connections before the API timeout. Keep active uploads and
+// slow responses on their original socket. Never replay an uncertain POST.
+class UpstreamPool extends Agent {
+  keepSocketAlive(socket) {
+    if (!super.keepSocketAlive(socket)) return false
+    socket.setTimeout(750)
+    return true
+  }
+  reuseSocket(socket, req) {
+    socket.setTimeout(35000)
+    super.reuseSocket(socket, req)
+  }
+}
+const agent = new UpstreamPool({ keepAlive: true, maxFreeSockets: 8, scheduling: 'lifo' })
+// Rotate ties to avoid holding new requests behind a busy worker. Count
+// every attempt until the upstream closes, including rejected requests.
+const pending = ports.map(() => 0)
+let next = 0
+function takePort() {
+  let index = next
+  for (let i = 1; i < ports.length; i++) {
+    const candidate = (next + i) % ports.length
+    if (pending[candidate] < pending[index]) index = candidate
+  }
+  pending[index]++
+  next = (index + 1) % ports.length
+  return index
+}
 createServer({ cert: read('server.pem'), key: read('server.key'), minVersion: 'TLSv1.2' }, (req, res) => {
   function fail(code) {
     if (res.headersSent) return res.destroy()
@@ -51,9 +78,10 @@ createServer({ cert: read('server.pem'), key: read('server.key'), minVersion: 'T
     ]) {
       if (req.headers[key]) headers[key] = req.headers[key]
     }
-    const port = ports[counter++ % ports.length]
+    const index = takePort()
+    const port = ports[index]
     const upstream = request(
-      { hostname: '127.0.0.1', port, path: req.url, method: req.method, headers, timeout: 35000 },
+      { agent, hostname: '127.0.0.1', port, path: req.url, method: req.method, headers, timeout: 35000 },
       (reply) => {
         for (const key of [
           'content-type',
@@ -69,6 +97,7 @@ createServer({ cert: read('server.pem'), key: read('server.key'), minVersion: 'T
         reply.on('error', () => res.destroy()).pipe(res)
       },
     )
+    upstream.once('close', () => { pending[index]-- })
     upstream.on('error', () => fail(502)).on('timeout', () => upstream.destroy())
     req.on('aborted', () => upstream.destroy()).pipe(upstream)
     return

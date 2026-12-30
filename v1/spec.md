@@ -1,6 +1,6 @@
 # V1 · Hợp đồng ghép thử
 
-[Danh sách bản ghim](README.md) · [Kết quả P0](p0-job-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
+[Danh sách bản ghim](README.md) · [Kết quả P0](p0-financial-report.md) · [P0 JOB](p0-job-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
 
 ## Từ đầu vào đến hành động
 
@@ -149,3 +149,38 @@ Gemini có tối đa hai lượt EXPLAIN đang xử lý trên mỗi API. Phép t
 - Hai lượt bắt buộc trên PG18 dùng sáu tiến trình, pool tám kết nối mỗi tiến trình, kế hoạch SQL tự động. Một lượt HTTP trực tiếp, một lượt HTTPS qua cùng mã gateway V1, kiểm chứng chỉ máy chủ và xác minh `fsync=on`, `synchronous_commit=on`. Cấp danh tính thử trước giờ đo. Phép thử PostgreSQL 15 có OIDC thực hiện riêng trên cụm thử ở máy cục bộ.
 - Với mỗi lượt mới, đối chiếu từng trace kết thúc có thời gian, đúng ID và biên nhận đầu vào cùng attempt. Không đưa lượt lỗi vào thay lượt hoàn tất. Ghi rõ mẫu thiếu, dừng khi mất trace hoặc sai kết quả. Chỉ ghi mã lỗi DB an toàn, không ghi câu lệnh, tham số, token hoặc hồ sơ người dùng.
 - [Bộ chấm](runtime/job_proof.py) phải phân biệt kiểm thử chức năng và điều kiện p95. Không thay kết quả thông thường bằng lượt có gắn bộ đo, ép kế hoạch SQL hay tăng số tiến trình. Khi xét phát hành dùng `--require-slo` và kiểm riêng các lượt dở dang. [Các bài kiểm biên](runtime/test_job_proof.py) xác nhận đúng 150 ms vẫn trượt, từ chối mẫu thiếu và cấu hình không ghi bền vững. [Kết quả thực đo](p0-job-report.md).
+
+## V1 · Sửa và rút ý về đầu tư và dịch vụ thu hồi tiền
+
+[Báo cáo và quyết định](p0-financial-report.md) · [Bộ đọc](overlay/src/phisinglenai/agents/local_input.py) · [Đối chứng](overlay/tests/unit/test_v1_guided.py) · [Luồng trình duyệt](runtime/financial_replay.mjs)
+
+### Điều kiện đề xuất
+
+1. Đầu vào duy nhất của bộ đọc trên máy khách là câu vừa nhập, nhóm tình huống, các mã của cùng sự việc A đã xác nhận và câu hỏi đang mở. Không lưu câu vào DB hay log. Không truyền nhãn đúng, nhánh chấm, mã đích hoặc trích dẫn vào bộ đọc. Luôn đòi xác nhận trước khi ghi.
+2. Nhận diện hành động sửa, rút, giữ hoặc phủ định hành động trước khi dùng từ khóa chủ đề. Cụm “rút lại chi tiết” có danh từ chỉ dữ kiện là một thao tác hội thoại. Cụm “rút lại quyền vào máy” mô tả một hành động ngoài đời, không tự xóa lịch sử. Phân biệt “khoản rút” với “khoan rút lại ý” khi bỏ dấu.
+3. Khi rút chỉ chọn trường được chỉ rõ sau động từ. Tách mệnh đề giữ dù đứng trước hay sau. Nếu vừa rút vừa giữ cùng một trường, tên trường không rõ, có hai trường cùng bị rút, khác người hoặc khác sự việc, không ghi. Lời yêu cầu của bên thứ ba và câu giả định không phải xác nhận sự việc. Với trạng thái chịu nhiều cách hiểu, giữ dữ kiện đã biết và để người dùng chọn thủ công.
+4. Nếu giá trị mới bằng giá trị hiện hành, không tạo đề xuất lặp. Khi đổi, đề xuất chứa đúng mã đang thay thế. Kiểm lại revision sau xác nhận. Trường còn lại và P1 giữ nguyên. Rút ý phải lưu mốc rút và bỏ nguồn của ý đó khỏi câu trả lời. Không đưa trường đã rút vào danh sách câu hỏi thiếu.
+5. Không suy ra đã chuyển phí từ việc bên thu hồi báo chưa nhận. Tách riêng trường hợp người nói cho biết mình đã chuyển, giao dịch đang chờ hoặc hai bên mô tả trái nhau. Trạng thái chưa trả phí chỉ là đề xuất cho người dùng kiểm tra. Không dùng suy luận đó để xác nhận an toàn.
+
+| Trường | Tín hiệu kết hợp khi sửa | Phản ví dụ phải chặn |
+|---|---|---|
+| INVEST, tiền thực nhận | Lĩnh khoản rút kèm ngân hàng ghi nhận. Hoặc chỉ ứng dụng hiện lãi trong khi tài khoản ngân hàng đứng yên. | Sàn tuyên bố ngân hàng đã trả. Ảnh chụp hoặc sự việc giả định. |
+| INVEST, cách thu phí | Phải nộp khoản bảo chứng để rút. Hoặc khoản rút giảm đúng bằng phí và người nói không phải nộp riêng. | Phí bảo hiểm hợp đồng khác, đồng thời vừa yêu cầu nộp vừa khấu trừ. |
+| RECOVERY, phí | Người nói sửa lời về bên thu hồi chưa nhận được đồng nào từ mình. | Đã chuyển nhưng đang chờ hạch toán. |
+| RECOVERY, truy cập | Chính người nói đã từ chối yêu cầu điều khiển từ xa. | Bên kia mới đề nghị cấp quyền, người khác thao tác hoặc phủ định lệnh sửa. |
+
+Chạy lại 240 nhóm ghép cặp có hai dữ kiện ban đầu đúng, thống kê riêng 240 sửa và 240 rút. Chạy tiếp [33 lượt bỏ sót của bản trước](runtime/financial_cases.py) với worker trên trình duyệt và các phiên độc lập qua API cục bộ. Giả lập duyệt có chủ đích ở bước ghi. So sánh mã cuối, không lặp câu hỏi, không thay P1, xác nhận trùng không ghi hai lần, đúng hướng dẫn và đúng tập mã nguồn của phiên. Không dùng kết quả này suy ra độ chính xác với hội thoại bắt đầu từ trạng thái trống.
+
+### Ghi bù trace và ngân sách B1
+
+- [Chính sách ghi](trace_delivery.py) giữ biên nhận đầu vào, trace và giao dịch nghiệp vụ độc lập. Giữ event_id, attempt_id, seq và thời điểm gốc khi chuyển lại. Lỗi mốc đầu đã có đường gửi kèm lô cuối. Không thêm vòng lặp cho mốc đó.
+- Tối đa hai lần ghi cho ingress hoặc lô trace cuối, mỗi lần dùng giao dịch mới. Chỉ thử lại với lỗi DB nằm trong danh sách đóng, gồm khóa, hủy câu lệnh, deadlock, xung đột tuần tự hoặc mất kết nối đã nhận diện. Không thử lại khi lỗi ràng buộc hoặc lỗi không nhận diện. Hết lượt thì tăng đúng một bộ đếm mất. Ghi mã trạng thái DB, số lần giao và loại kết quả. Không ghi nội dung lỗi, SQL, tham số hoặc dữ liệu người dùng. Không gửi lại POST, thao tác nghiệp vụ, mốc commit P1 hoặc cuộc gọi nhà cung cấp. Không đảm bảo ghi bù khi mất cả tiến trình.
+- [Diễn tập riêng](overlay/tests/integration/test_v1_trace.py) trên PostgreSQL tạm. Mô phỏng khóa thoáng qua và kéo dài, chậm vượt giới hạn câu lệnh, vi phạm ràng buộc và ba vị trí mất xác nhận sau commit. Kiểm cả dữ liệu cuối trong DB, bộ đếm, không trùng và không lộ dấu văn bản thử.
+- [Đo tải](steady.py) đối chiếu đủ 11 mốc theo đúng thứ tự và một biên nhận cho mỗi đánh giá. Báo riêng trung bình của từng khoảng trong 5% yêu cầu chậm nhất theo phía client. Không cộng phân vị các khoảng. Ghi tỷ lệ CPU chung của máy ngay trước và trong mỗi mức. Giữ ngưỡng nghiêm ngặt dưới 150 ms ở cả 20 và 30 người.
+
+### Điều tiết yêu cầu phân tích trong replay
+
+- Chỉ áp dụng cho `POST /api/v1/phishing/analyze` khi môi trường là `replay` và `PLA_REPLAY_POOL=1`. Sáu tiến trình mỗi tiến trình cho phép tối đa hai tác vụ xử lý đồng thời ở đường này. Dùng cùng giới hạn cho B1 và B3 theo route. Không giảm mức tải thực của client. Nhận đủ 20 hoặc 30 người đồng thời và không thử lại POST.
+- [Giới hạn phía máy chủ](replay_io.py) lấy mốc bắt đầu trace trước khi đợi lượt ghi biên nhận. Trả lượt rồi mới chờ tải nội dung, xin lại lượt trước khi vào FastAPI và trả lượt sau ghi mốc cuối, kể cả khi gặp ngoại lệ. Không giữ kết nối DB trong khi xếp hàng. Không chiếm lượt của health, các API quản trị hoặc xác nhận ngữ cảnh. Không áp dụng cho môi trường khác.
+- [Kiểm hủy và tách luồng](overlay/tests/unit/test_v1_admission.py) chặn một lượt đang tải lên, làm đầy hai lượt xử lý, kiểm health vẫn phản hồi, hủy một lượt đang xử lý và kiểm tất cả lượt được giải phóng. Kiểm cả khi không bật biến replay.
+- Chấm độ trễ p95 tại client, tính cả hàng đợi, lần kết nối đầu và đọc JSON. Điều kiện nghiêm ngặt là `< 150 ms`, giữ nguyên cả các kết quả vượt ngưỡng. [Chạy chẩn đoán](p0-financial-study.json) trước khi tích hợp không dùng để xét đạt. [Biên bản](p0-financial-report.md) ghi riêng kết quả kéo dài với mỗi người một tài khoản và trường hợp dùng chung một tài khoản. Các số từ [bản mới](p0-financial-live.json) phải khớp mã lắp, biên nhận, trace cuối và thứ tự 11 mốc cho từng đánh giá trong bài tải kéo dài.

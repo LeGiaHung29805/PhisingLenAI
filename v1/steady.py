@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from dataclasses import replace
 from http.client import HTTPConnection, HTTPSConnection
+from itertools import pairwise
 from math import ceil
 from pathlib import Path
 from socket import socket
@@ -45,7 +46,78 @@ def percentiles(values):
     return {f"p{p}_ms": round(ordered[ceil(len(ordered) * p / 100) - 1], 2) for p in (50, 95, 99)}
 
 
+def system_time():
+    # Aggregate host only. The idle ticks are included in kernel time.
+    import ctypes as ct
+
+    counters = [ct.c_ulonglong() for _ in range(3)]
+    if not ct.windll.kernel32.GetSystemTimes(*(ct.byref(c) for c in counters)):
+        raise OSError("Cannot read system counters")
+    idle, kernel, user = (c.value for c in counters)
+    return kernel + user - idle, kernel + user
+
+
+def busy_since(start):
+    busy, total = system_time()
+    return round(100 * (busy - start[0]) / max(1, total - start[1]), 1)
+
+
+def phases(db, rows):
+    # Group by actual trace id, keeping only aggregate timing in the result.
+    spans = db.execute(
+        """
+        SELECT trace_id, array_agg(stage ORDER BY seq),
+               array_agg(extract(epoch from occurred_at)*1000 ORDER BY seq),
+               max(duration_ms) FILTER (WHERE stage='request_finished')
+          FROM app.trace_event WHERE trace_id = ANY(%s::uuid[])
+         GROUP BY trace_id
+    """,
+        ([r[1] for r in rows],),
+    ).fetchall()
+    pattern = [
+        "request_received",
+        "access_checked",
+        "idempotency_checked",
+        "snapshot_checked",
+        "bundle_selected",
+        "inference_finished",
+        "evidence_checked",
+        "route_decided",
+        "assessment_committed",
+        "idempotency_checked",
+        "request_finished",
+    ]
+    assert len(spans) == len(rows) and all(row[1] == pattern for row in spans)
+    labels = [
+        "access",
+        "claim",
+        "snapshot",
+        "bundle",
+        "inference",
+        "evidence",
+        "route",
+        "persist",
+        "complete",
+        "readback",
+    ]
+    values = {str(tid): [float(end - start) for start, end in pairwise(at)] for tid, _, at, _ in spans}
+    ranked = sorted(rows, key=lambda row: row[-1], reverse=True)
+
+    def mean_ms(batch):
+        return {
+            label: round(sum(values[tid][i] for _, tid, _ in batch) / len(batch), 2)
+            for i, label in enumerate(labels)
+        }
+
+    return {
+        "complete": len(spans),
+        "mean_ms": mean_ms(rows),
+        "slowest_5pct_mean_ms": mean_ms(ranked[: len(rows) // 20]),
+    }
+
+
 def test_individual_connections(case, admin, identity, tmp_path):
+    assert os.getenv("PLA_REPLAY_POOL") == "1", "Use the same replay pool as the V1 stack"
     deploy(admin)
     root = Path(os.environ["M5_REPLAY_ROOT"])
     refs = json.loads((root / "reference.json").read_bytes())
@@ -64,6 +136,8 @@ def test_individual_connections(case, admin, identity, tmp_path):
     settings = replace(case.settings, env="replay", model_root=str(root), requests_per_minute=1200)
     subjects = [case.owner] + [grant(case, identity, "USER")[0] for _ in range(29)]
     assert len(set(subjects)) == 30
+    measure_wait = os.getenv("PLA_DIAG_QUEUE") == "1"
+    windows = []
     report = []
     count = int(os.environ.get("PLA_TEST_WORKERS", "6"))
     assert count in (2, 4, 6, 10)
@@ -132,10 +206,17 @@ def test_individual_connections(case, admin, identity, tmp_path):
                 finally:
                     conn.close()
 
+            idle_window = system_time()
+            sleep(1)
+            previous_load = busy_since(idle_window)
             with ThreadPoolExecutor(level) as pool:
+                counter = system_time()
                 started = perf_counter()
                 parts = list(pool.map(lane, range(level)))
-                took = perf_counter() - started
+                done = perf_counter()
+                took = done - started
+                windows.append((started, done))
+                host_load = busy_since(counter)
             rows = [r for group in parts for r in group]
             n = 20 * level
             assert n == len(rows) == len({r[0] for r in rows}) == len({r[1] for r in rows})
@@ -154,8 +235,17 @@ def test_individual_connections(case, admin, identity, tmp_path):
                         break
                     sleep(0.05)
             verified = {str(t[1]) for t in traces if t[0] is not None and t[2]}
+            stage_stats = None
+            if len(traces) == len(verified) == n:
+                with case.db.owner.connect() as db:
+                    stage_stats = phases(db, rows)
             report.append(
                 {
+                    "trace": stage_stats,
+                    "host_busy_pct": host_load,
+                    "admission_probe": measure_wait,
+                    "analysis_per_worker": 2,
+                    "before_busy_pct": previous_load,
                     "users": level,
                     "workers": count,
                     "pool": width,
@@ -181,3 +271,8 @@ def test_individual_connections(case, admin, identity, tmp_path):
             out.write_text(json.dumps(report, indent=2), encoding="utf8")
 
             assert len(traces) == n and verified == {r[1] for r in rows}
+
+    if measure_wait:
+        from queue_probe import summarize
+
+        summarize(out.parent, windows, report)

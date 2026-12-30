@@ -1,6 +1,7 @@
 """Run isolated V1 validation on Windows using installed PostgreSQL binaries."""
 
 import argparse
+import hashlib
 import json
 import os
 import secrets
@@ -14,7 +15,9 @@ from assemble import DEST, ROOT, assemble
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=["api", "browser", "xai", "focus", "clock", "burst", "steady"])
+    parser.add_argument(
+        "stage", choices=["api", "browser", "xai", "focus", "clock", "burst", "steady", "trace"]
+    )
     parser.add_argument("--pg-bin", type=Path, required=True)
     parser.add_argument("--replay", type=Path)
     parser.add_argument("--evidence-dir", type=Path)
@@ -62,6 +65,19 @@ def main():
     out = args.evidence_dir.resolve() if args.evidence_dir else ROOT / "artifacts/runs/checks"
     out.mkdir(exist_ok=True, parents=True)
     run = Path(tempfile.mkdtemp(prefix=args.stage + "-", dir=out))
+
+    def build_meta():
+        return {
+            "build": hashlib.sha256((DEST / ".v1-files.json").read_bytes()).hexdigest(),
+            "edge": hashlib.sha256((ROOT / "v1/runtime/edge.mjs").read_bytes()).hexdigest(),
+            "db": "pg"
+            + subprocess.check_output([pg / "postgres.exe", "--version"], text=True)
+            .split()[-1]
+            .split(".")[0],
+        }
+
+    metadata = build_meta()
+    (run / "build.json").write_text(json.dumps(metadata), encoding="ascii")
     print("Evidence", run, flush=True)
     for key in ("M4_EVIDENCE_DIR", "M11_EVIDENCE_DIR", "M12_EVIDENCE_DIR"):
         env[key] = str(run)
@@ -73,6 +89,7 @@ def main():
         env["M12_BURST"] = "1"
     targets = {
         "steady": [str(Path(__file__).with_name("steady.py").resolve())],
+        "trace": ["tests/integration/test_v1_trace.py"],
         "burst": ["tests/integration/test_replay_burst.py"],
         "api": ["tests"],
         "browser": ["frontend/tests/test_assessment_browser.py", "frontend/tests/test_admin_browser.py"],
@@ -165,6 +182,8 @@ def main():
             )
             if args.stage == "api":
                 run_command(["scripts.verify_handover", str(run)], "coverage.log")
+            if metadata != build_meta():
+                raise RuntimeError("Build changed during validation")
             (run / "suite.json").write_text(
                 json.dumps({"stage": args.stage, "passed": True}), encoding="utf8"
             )

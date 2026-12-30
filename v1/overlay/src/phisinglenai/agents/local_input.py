@@ -336,6 +336,153 @@ def _job(line, prior, question):
     return None, []
 
 
+# Resolve speech acts before classifying "rút" as a transfer. For a
+# retraction the noun is the field, never a value inferred from the noun.
+_DROP_FACT = (
+    r"rut lai (?:rieng )?(?:chi tiet|y|loi khai|du kien|thong tin|phan|noi dung|xac nhan|viec|chuyen)"
+)
+_ACCESS_FIELD = r"quyen (?:vao|bam|dieu khien|truy cap)|cho (?:phep |nguoi ta |ho )?(?:truy cap|dieu khien|thao tac)|dieu khien tu xa"
+_SERVICE_FIELD = r"(?:khoan |tien )?phi|tien (?:cong|dich vu|ho tro)|thu lao"
+_NEGATE_EDIT = r"(?:dung|khoan|khoi|chua|khong)(?: he| muon| dinh| can| nen| yeu cau| co y){0,3} (?:rut lai (?:y|chi tiet|thong tin|loi khai|phan|du kien)|xoa|sua|doi|dinh chinh|bo|go|chinh lai)"
+_KEEP_TAIL = r"dung (?:doi y kia|xoa y con lai)|chi go mot y do|cac chi tiet khac de nguyen"
+
+
+def _recovery_field(phrase):
+    money, access = vi.hit(phrase, _SERVICE_FIELD), vi.hit(phrase, _ACCESS_FIELD)
+    if money == access or vi.hit(
+        phrase, r"va|lan|ca hai|hay la|hoac|cung nhu|tai khoan ngan hang|du lieu"
+    ):
+        return None
+    return int(access)
+
+
+def _recovery_drop(text, match, prior):
+    prefix, tail = text[: match.start()].strip(), text[match.end() :].strip()
+    if vi.hit(prefix, _NEGATE_EDIT + r"|rut lai|(?:ho|nhom|ben do) (?:bao|nhac|keu)|(?:ho|anh ay) xin"):
+        return None
+    # The only supported second instruction is a guard naming the sibling.
+    prefix = re.sub(rf"(?:^| )(?:{ME} )?(?:xin |muon )?$", "", prefix + " ").strip()
+    keep = re.match(r"^(?:cu )?giu (?:(?:nguyen|lai) )?(?:y |phan )?(?:ve )?(.+)$", prefix)
+    if prefix and not keep:
+        return None
+    parts = re.split(r"\b(?:con (?!lai)|giu nguyen|giu lai|giu phan|giu y)\b", tail, maxsplit=1)
+    target = parts[0].strip()
+    if vi.hit(target, vi.FOREIGN) or vi.hit(
+        target, r"rut lai|xoa|go|sua|bo|khong phai|khong rut|giu|thay doi|toan bo|tat ca"
+    ):
+        return None
+    slot = _recovery_field(target)
+    if slot not in prior:
+        return None
+    guards = ([keep[1]] if keep else []) + parts[1:]
+    for guard in guards:
+        if vi.hit(guard, r"rut lai|xoa|bo|go|sua|doi|va|hoac"):
+            return None
+        if vi.hit(guard, _SERVICE_FIELD + "|" + _ACCESS_FIELD):
+            if _recovery_field(guard) != 1 - slot:
+                return None
+        elif not vi.hit(guard, r"kia|khac|con lai"):
+            return None
+    return prior[slot]
+
+
+# Each rule needs both the event and evidence of its meaning. In particular,
+# a UI balance alone does not prove credit and an access request is not a grant.
+_INVEST_EVENTS = {
+    "CREDITED": (
+        rf"{ME} (?:that su |da |vua |thuc su ){{0,2}}(?:linh|nhan) (?:duoc )?(?:tien|khoan|so tien) (?:da )?rut",
+        r"(?:ngan hang|sao ke) (?:da |vua )?(?:xac nhan|bao co|ghi co)",
+    ),
+    "DISPLAY": (
+        r"(?:lai|tien|so du) (?:da |chi |van )?(?:hien|tang|nhay) (?:trong |tren )?(?:ung dung|san)",
+        r"(?:tai khoan (?:that|ngan hang)|so du ngan hang|sao ke) (?:thi |van )*(?:dung yen|khong doi|chua tang|chua thay doi)",
+    ),
+    "FEE_EXTRA": (
+        r"(?:ho|san|ben do|ben san) (?:keu|bao|yeu cau|bat|doi) (?:(?:em|toi|tui|minh) |phai )*(?:chuyen(?: khoan)?|nop|dong|gui) (?:them |mot |khoan |tien |phi )*(?:bao chung|bao dam|ky quy|the chap)",
+        r"(?:(?:tien|lenh|khoan) rut (?:moi|se)|moi (?:duoc |cho |cho phep )?rut|de (?:duoc )?rut)",
+    ),
+    "FEE_DEDUCT": (
+        r"(?:so|khoan|tien|so tien) (?:da )?rut (?:bi |da )?(?:bot|giam|tru|cat) (?:di )?(?:dung )?(?:bang )?(?:khoan |tien )?phi",
+        rf"(?:{ME} )?(?:dau|khong|khoi) (?:co |can |phai )*(?:nop|dong|tra|chuyen) (?:them |phi )*rieng",
+    ),
+}
+_RECOVERY_EVENTS = {
+    "ACCESS_DENIED": (
+        rf"{ME} (?:da|vua) (?:bam |nhan )?(?:chan|tu choi|bac bo) (?:loi moi|yeu cau|de nghi) (?:xin |quyen |duoc )*(?:dieu khien|truy cap)",
+        r"tu xa|may tinh|thiet bi|dien thoai|vao may",
+    ),
+    "FEE_UNPAID": (
+        rf"(?:ben|nhom|dich vu) (?:giup |ho tro )?(?:thu hoi|lay lai|doi lai) (?:tien )?(?:van )?chua (?:he )?(?:nhan|thu) (?:duoc )?(?:dong|xu|khoan phi) (?:nao|mo) (?:tu|cua) {ME}",
+    ),
+}
+
+
+def _financial_edit(n, topic, prior):
+    reject = ("unclear", [])
+    text = vi.rx(_KEEP_TAIL).sub("", n).strip()
+    if vi.hit(
+        n,
+        r"phi (?:bao hiem|giao hang|van chuyen|dao tao|tuyen dung|giu cho|ship)|hoc phi|tien coc|tra gop|hop dong cu",
+    ):
+        return reject
+    drop = vi.rx(_DROP_FACT).search(text) if topic == "RECOVERY" else None
+    if not drop and not (vi.hit(n, REVISION + r"|bi lon|ke sai|noi nguoc") or vi.revision(n)):
+        return None
+    if vi.hit(
+        text, _NEGATE_EDIT + r"|hay chua|tat ca|ca hai|tuong la|vu khac|rut lai tien|khong phai la"
+    ):
+        return reject
+    reported = any(vi.hit(text, rx) for rx in (OTHER, THIRD, SWITCH, FUTURE, vi.NONFACT))
+    if drop and reported:
+        return reject
+    if drop:
+        if vi.hit(
+            text, r"dau tu|san|tien rut|phi rut|tuyen dung|coc|tien vay|hoc phi|phi van chuyen|tru tien"
+        ):
+            return reject
+        code = _recovery_drop(text, drop, prior)
+        if not code:
+            return reject
+        return "preview", [{"topic": topic, "previous": code, "code": code, "retract": True}]
+    if vi.hit(n, REMOVE):
+        return None
+    events = _INVEST_EVENTS if topic == "INVEST" else _RECOVERY_EVENTS
+    detected = [code for code, rules in events.items() if all(vi.hit(n, rx) for rx in rules)]
+    if not detected:
+        return None
+    if (
+        reported
+        or len(detected) != 1
+        or vi.hit(
+            n,
+            vi.FOREIGN
+            + r"|ho (?:noi|ke|hua|khang dinh)|khong phai|chua chac|chua xac nhan|tin nhan gia|luc truoc|nhung|hoac|neu|se tra|chua kiem|da cap quyen|da cho (?:truy cap|dieu khien)|da (?:nop|tra|chuyen|dong) (?:tien |khoan )?phi",
+        )
+    ):
+        return reject
+    code = detected[0]
+    if code == "FEE_EXTRA" and vi.hit(
+        n, r"khong can|khong phai|tru (?:phi|vao|thang)|tu choi|khong (?:keu|bat|yeu cau)|khong nop"
+    ):
+        return reject
+    if code == "FEE_DEDUCT" and vi.hit(
+        n, r"van (?:can|phai)|(?:yeu cau|bat) (?:nop|chuyen)|khong bi tru"
+    ):
+        return reject
+    if code == "CREDITED" and vi.hit(n, r"chua|khong|doi soat|anh chup"):
+        return reject
+    if code == "DISPLAY" and vi.hit(n, r"da (?:nhan|ve|vao)|ghi co"):
+        return reject
+    if code == "FEE_UNPAID" and vi.hit(
+        n, rf"{ME} (?:vua|moi|da|lo|trot) (?:gui|chuyen|tra|nop|dong)|giao dich (?:tre|cho|dang)"
+    ):
+        return reject
+    slot = int(code in SLOTS[topic][1])
+    if prior.get(slot) == code:
+        return "known", []
+    return "preview", [{"topic": topic, "previous": prior.get(slot), "code": code, "retract": False}]
+
+
 def interpret(line, topic, facts, question=None):
     blank = {"status": "unclear", "changes": []}
     if topic not in SLOTS or not isinstance(line, str) or not 0 < len(line) <= 500:
@@ -355,9 +502,10 @@ def interpret(line, topic, facts, question=None):
         and not vi.hit(n, r"dau tu|san|lai suat|rut tien|phi rut|gop von")
     ):
         detected = topic
-    if detected not in (None, topic):
+    drop = topic == "RECOVERY" and vi.hit(n, _DROP_FACT)
+    if detected not in (None, topic) and not (drop and detected == "INVEST"):
         return blank
-    if topic == "JOB":
+    if topic in SLOTS:
         prior = {}
         for fact in facts:
             if fact["topic"] != topic or fact["object_key"] != "A":
@@ -366,7 +514,10 @@ def interpret(line, topic, facts, question=None):
             if slot is None or slot in prior:
                 return blank
             prior[slot] = fact["code"]
-        status, changes = _job(line, prior, question)
+        if topic == "JOB":
+            status, changes = _job(line, prior, question)
+        else:
+            status, changes = _financial_edit(n, topic, prior) or (None, [])
         if status:
             return {"status": status, "changes": changes}
     one = _single(line, topic, facts, question)
