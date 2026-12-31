@@ -612,6 +612,13 @@ def start(explain_key=None):
                     "Use stop then start-gemini to replace a worker with the configured provider."
                 )
     start_pg()
+    if not active:
+        # Older disposable workstation profiles already have models and accounts.
+        # Upgrade their schema without re-running the initialization fixtures.
+        subprocess.run(
+            [PY, "-m", "alembic", "upgrade", "head"], cwd=APP,
+            env=env(MIGRATION_DATABASE_URL=dsn("postgres")), check=True,
+        )
     if not ui_matches():
         build()
     service("issuer", ["node", HERE / "identity.mjs"])
@@ -850,7 +857,7 @@ def status(verbose=True, ready=True):
     try:
         with psycopg.connect(dsn("postgres"), connect_timeout=2) as conn:
             checks["database"] = (
-                conn.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0012"
+                conn.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0013"
             )
             checks["observer"] = bool(
                 conn.execute(

@@ -114,6 +114,7 @@ def project(cur, s, facts, result):
         preview = advice.recommend(cur, {**s, "state": "COMPLETED"}, facts)
         if preview["advice_mode"] == "TEMPLATE":
             choice.update(text=preview["advice"], refs=preview["citations"])
+        result.pop("options", None)  # This slot has its own context codes.
         result.update(
             context_plan=choice,
             pending_question_id=choice["question"],

@@ -2658,6 +2658,7 @@ export interface components {
             skip?: true;
             idempotency_key: string;
             replaces_turn_id?: string;
+            option_code?: string;
         } & ({
             /** @enum {string} */
             answer: "YES" | "NO" | "UNKNOWN";
@@ -2667,6 +2668,7 @@ export interface components {
             skip: true;
             answer?: never;
             replaces_turn_id?: never;
+            option_code?: never;
         });
         /** @description session_version cùng bộ đếm với revision của P0. Nếu không còn câu chờ, next_question và pending_question_id đều null. Sau 409 đọc lại phiên qua GET assessment. */
         Session: {
@@ -2705,6 +2707,8 @@ export interface components {
                 origin: "SELF_DECLARED";
                 /** @enum {string} */
                 answer: "YES" | "NO" | "UNKNOWN";
+                options?: components["schemas"]["MiraOption"][];
+                option_code?: string;
             }[];
             /**
              * @description Hướng dẫn chung, mẫu được duyệt hoặc cách trình bày đã kiểm tra.
@@ -2715,6 +2719,7 @@ export interface components {
             lookup?: "MATCH" | "MISS" | "HINT" | "REVOKED" | "OFF" | "ERROR";
             /** @enum {string} */
             fallback_reason?: "NO_PACKAGE" | "INSUFFICIENT" | "LOCAL_ONLY" | "PENDING" | "NO_TEMPLATE" | "STOPPED" | "STALE" | "TIMEOUT" | "ERROR" | "CANCELLED" | "LOOKUP_ERROR" | "EXPIRED" | "SOURCE_UNAVAILABLE" | "UNAVAILABLE";
+            options?: components["schemas"]["MiraOption"][];
         };
         Feedback: {
             /** Format: uuid */
@@ -3669,6 +3674,12 @@ export interface components {
             failure_rate: number | null;
             edit_rate: number | null;
             withdrawal_rate: number | null;
+        };
+        MiraOption: {
+            code: string;
+            label: string;
+            /** @enum {string} */
+            answer: "YES" | "NO" | "UNKNOWN";
         };
     };
     responses: {

@@ -14,6 +14,7 @@ from phisinglenai.api.errors import Failure
 from phisinglenai.orchestrator import context
 from phisinglenai.persistence.history import missing
 
+from .choices import options, validate_option
 from .policy import Fact, WEIGHTS, latest, select_question, shadow
 from .transaction import receipt, transaction
 
@@ -81,7 +82,7 @@ def _questions(cur, s):
 
 def _answers(cur, sid):
     return cur.execute("""
-        SELECT DISTINCT ON (a.question_id) a.question_id,a.turn_id,a.answer,a.revision,
+        SELECT DISTINCT ON (a.question_id) a.question_id,a.turn_id,a.answer,a.option_code,a.revision,
                a.is_new_event,q.context_code,q.prompt
         FROM app.answer_revision a JOIN app.question q
           ON (q.release_id,q.id)=(a.release_id,a.question_id)
@@ -177,7 +178,8 @@ def _view(cur, s, unavailable=None, *, remember=False):
                and facts[a["context_code"]].revision == a["revision"]]
     result["answers"] = [
         dict(question_id=a["question_id"], prompt=a["prompt"], turn_id=a["turn_id"], answer=a["answer"],
-             origin="SELF_DECLARED") for a in answers if a["turn_id"]
+             origin="SELF_DECLARED", options=options(a["context_code"]),
+             **({"option_code": a["option_code"]} if a["option_code"] else {})) for a in answers if a["turn_id"]
     ]
     if answers:
         result["fact"] = dict(origin="SELF_DECLARED",
@@ -186,7 +188,7 @@ def _view(cur, s, unavailable=None, *, remember=False):
         question = next((q for q in _questions(cur, s) if q["id"] == s["pending_question_id"]), None)
         if not question or not s["pending_turn_id"]:
             raise Failure(503)
-        result.update(next_question=question["prompt"], why=question["why"],
+        result.update(options=options(question["context_code"]), next_question=question["prompt"], why=question["why"],
                       pending_question_id=question["id"], turn_id=s["pending_turn_id"],
                       remaining_turns=s["turn_limit"] - s["turn_count"])
     else:
@@ -280,8 +282,10 @@ def answer(database, actor, trace, body, gateway=None):
         s = _lock(cur, actor.id, session=body.session_id)
         trace.link_root(s["trace_id"])
         _live(cur, s)
-        replay = receipt(cur, trace, actor.id, "verify_answer", body.idempotency_key,
-                         body.model_dump(mode="json", exclude={"idempotency_key"}), s["id"])
+        payload = body.model_dump(mode="json", exclude={"idempotency_key"})
+        if body.option_code is None:
+            payload.pop("option_code", None)  # Preserve pre-migration replay digests.
+        replay = receipt(cur, trace, actor.id, "verify_answer", body.idempotency_key, payload, s["id"])
         if replay:
             return _record(trace, _view(cur, s), s)
         if s["state"] != "ACTIVE" or body.session_version != s["revision"]:
@@ -304,16 +308,17 @@ def answer(database, actor, trace, body, gateway=None):
                 raise Failure(409)
             turn = s["pending_turn_id"]
         if not body.skip:
+            validate_option(question["context_code"], body.option_code, body.answer)
             # Only a reviewed, independent question may contribute. A time limit
             # observed on the page is not a separate message from the sender.
             separate = (body.answer == "YES" and question["separate_event"]
                         and question["weight"] == WEIGHTS[question["context_code"]])
             cur.execute("""
                 INSERT INTO app.answer_revision
-                    (session_id,release_id,question_id,revision,answer,is_new_event,turn_id)
-                VALUES (%s,%s,%s,%s,%s,%s,%s)
+                    (session_id,release_id,question_id,revision,answer,is_new_event,turn_id,option_code)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
             """, (s["id"], s["release_id"], body.question_id, s["revision"]+1,
-                  body.answer, separate, turn))
+                  body.answer, separate, turn, body.option_code))
         cur.execute("DELETE FROM app.context_proposal WHERE session_id=%s", (s["id"],))
         cur.execute("""
             UPDATE app.verification_session SET revision=revision+1

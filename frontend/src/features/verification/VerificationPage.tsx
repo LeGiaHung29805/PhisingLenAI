@@ -14,6 +14,11 @@ import { Feedback } from './Feedback'
 const labels = { YES: 'Có', NO: 'Không', UNKNOWN: 'Không rõ' }
 type Choice = keyof typeof labels
 type Past = NonNullable<Session['answers']>[number]
+type Option = NonNullable<Session['options']>[number]
+
+function answerLabel(a: Past) {
+  return a.options?.find(o => o.code === a.option_code)?.label ?? labels[a.answer]
+}
 type Props = { item: Assessment; account: Account; reload: () => void; open: (id: string) => void; score: ReactNode; children: ReactNode }
 
 function Advice({ session: s, open }: { session: Session; open: Props['open'] }) {
@@ -42,6 +47,8 @@ function Question({ session: s, busy, submit }: {
   const confirmButton = useRef<HTMLButtonElement>(null)
   const [editing, setEditing] = useState<Past>()
   const [choice, setChoice] = useState<Choice>()
+  const [selected, select] = useState<Option>()
+  const options = editing ? editing.options : s.options
   const [draft, setDraft] = useState('')
   const [skip, setSkip] = useState(false)
   const question = editing?.prompt ?? editing?.question_id ?? s.next_question
@@ -50,6 +57,7 @@ function Question({ session: s, busy, submit }: {
   function reset(answer?: Past) {
     setDraft('')
     setChoice(undefined)
+    select(undefined)
     setSkip(false)
     setEditing(answer)
   }
@@ -58,7 +66,8 @@ function Question({ session: s, busy, submit }: {
     const command = { session_id: s.session_id, question_id: pending, session_version: s.session_version,
       idempotency_key: crypto.randomUUID() }
     if (skip) submit({ ...command, skip: true })
-    else if (choice) submit({ ...command, answer: choice, ...(editing ? { replaces_turn_id: editing.turn_id } : {}) })
+    else if (choice) submit({ ...command, answer: choice, ...(selected ? { option_code: selected.code } : {}),
+      ...(editing ? { replaces_turn_id: editing.turn_id } : {}) })
   }
   if (contextPlan(s) && !s.answers?.length) return null
   return <fieldset className="question" disabled={busy}>
@@ -66,7 +75,7 @@ function Question({ session: s, busy, submit }: {
     {!!s.answers?.length && <div className="past">
       <strong>Thông tin bạn đã xác nhận</strong>
       {s.answers.map(answer => <div className="row between" key={answer.turn_id}>
-        <span>{answer.prompt ?? answer.question_id} <b>{labels[answer.answer]}</b></span>
+        <span>{answer.prompt ?? answer.question_id} <b>{answerLabel(answer)}</b></span>
         <button className="quiet" onClick={() => reset(answer)} aria-label={'Sửa câu ' + answer.question_id}>
           <Pencil size={15}/>Sửa
         </button>
@@ -81,21 +90,33 @@ function Question({ session: s, busy, submit }: {
       <h2>{question}</h2>
       {!editing && s.why && <details><summary>Vì sao Mira hỏi?</summary><p>{s.why}</p></details>}
     </div>
-    <div className="choices" role="group" aria-label="Chọn câu trả lời">
+    {options ? <div className="mira-options" role="radiogroup" aria-label="Chọn một câu trả lời">
+      {options.map(option => <label key={option.code}>
+        <input type="radio" name={'choice-' + s.session_id} checked={selected?.code === option.code}
+          onChange={() => {
+            setSkip(false)
+            select(option)
+            setChoice(option.answer)
+            setDraft('')
+          }}/>
+        <span>{option.label}</span>
+      </label>)}
+    </div> : <div className="choices" role="group" aria-label="Chọn câu trả lời">
       {(Object.keys(labels) as Choice[]).map(value => <button className="secondary" key={value}
         aria-pressed={choice === value} onClick={() => { setSkip(false); setChoice(value); setDraft('') }}>
         {choice === value && <Check size={16}/>}{labels[value]}
       </button>)}
-    </div>
+    </div>}
     <label className="mc-label" htmlFor="mira-answer">Nhập câu trả lời ngắn</label>
     <MiraComposer value={draft} update={text => {
       setDraft(text)
+      select(undefined)
       setChoice(previewChoice(text)?.candidate)
       setSkip(false)
     }} preview={choice ? () => confirmButton.current?.focus() : undefined}/>
     <div aria-live="polite" className="preview">
       {skip ? 'Kết thúc ngay với thông tin đã xác nhận. Bạn sẽ không thể sửa thêm.'
-        : choice ? <>{editing ? 'Thay “' + labels[editing.answer] + '” bằng ' : 'Bạn chọn '}<strong>{labels[choice]}</strong>.
+        : choice ? <>{editing ? 'Thay “' + answerLabel(editing) + '” bằng ' : 'Bạn chọn '}<strong>{selected?.label ?? labels[choice]}</strong>.
           {last ? ' Đây là câu cuối. Hãy kiểm tra các câu trước khi kết thúc.'
             : !editing && ' Phiên có thể kết thúc khi đã đủ thông tin.'}</>
         : draft ? 'Gửi để hỏi thêm hoặc chọn một câu trả lời ở trên.' : 'Chỉ lưu lựa chọn sau khi bạn xác nhận.'}
@@ -202,7 +223,7 @@ export function VerificationPage({ account, item, reload, open, score, children 
               <Advice session={session} open={open}/>
               {!!session.answers?.length && <details>
                 <summary>Thông tin bạn đã xác nhận</summary>
-                {session.answers.map(a => <p key={a.turn_id}>{a.prompt ?? a.question_id} <b>{labels[a.answer]}</b></p>)}
+                {session.answers.map(a => <p key={a.turn_id}>{a.prompt ?? a.question_id} <b>{answerLabel(a)}</b></p>)}
               </details>}
             </>}
             {active && <ContextPanel input={contextInput} key={session.session_id + '-' + session.session_version}

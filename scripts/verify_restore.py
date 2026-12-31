@@ -70,7 +70,7 @@ def compare(reference, restored):
                     "SELECT current_database(),inet_server_addr(),inet_server_port()"
                 ).fetchone()
             )
-            if conn.execute("SELECT version_num FROM public.alembic_version").fetchall() != [("0012",)]:
+            if conn.execute("SELECT version_num FROM public.alembic_version").fetchall() != [("0013",)]:
                 raise ValueError("Unexpected revision")
         if identities[0] == identities[1]:
             raise ValueError("Use a distinct restore")

@@ -55,6 +55,13 @@ def assemble():
     # checkout including context and review controls before adding browser scenarios.
     # Keep the demo assets out of the runtime except for the shared CSS and image.
     for name in (
+        "migrations/versions/0013_mira_choice.py",
+        "src/phisinglenai/api/routes/verification.py",
+        "src/phisinglenai/verification/choices.py",
+        "src/phisinglenai/verification/service.py",
+        "tests/integration/test_assessment_persistence.py",
+        "scripts/verify_restore.py",
+        "frontend/src/services/verification.ts",
         "src/phisinglenai/agents/mira.py",
         "src/phisinglenai/api/main.py",
         "src/phisinglenai/api/middleware.py",

@@ -4436,6 +4436,11 @@
           "replaces_turn_id": {
             "type": "string",
             "minLength": 1
+          },
+          "option_code": {
+            "type": "string",
+            "pattern": "^CTX_R0[1-7]_[A-Z_]+$",
+            "maxLength": 40
           }
         },
         "required": [
@@ -4469,7 +4474,8 @@
                 "const": true
               },
               "answer": false,
-              "replaces_turn_id": false
+              "replaces_turn_id": false,
+              "option_code": false
             },
             "required": [
               "skip"
@@ -4629,6 +4635,20 @@
                     "NO",
                     "UNKNOWN"
                   ]
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/components/schemas/MiraOption"
+                  }
+                },
+                "option_code": {
+                  "type": "string",
+                  "pattern": "^CTX_R0[1-7]_[A-Z_]+$",
+                  "maxLength": 40
                 }
               },
               "required": [
@@ -4678,6 +4698,15 @@
               "SOURCE_UNAVAILABLE",
               "UNAVAILABLE"
             ]
+          },
+          "options": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/components/schemas/MiraOption"
+            }
           }
         },
         "required": [
@@ -10082,6 +10111,35 @@
           "edit_rate",
           "withdrawal_rate"
         ]
+      },
+      "MiraOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "label",
+          "answer"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^CTX_R0[1-7]_[A-Z_]+$",
+            "maxLength": 40
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "YES",
+              "NO",
+              "UNKNOWN"
+            ]
+          }
+        }
       }
     },
     "securitySchemes": {

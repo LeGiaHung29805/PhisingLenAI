@@ -108,3 +108,23 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
   .mc-note { font-size: 11px; }
   .mc-body .choices button { font-size: 13px; }
 }
+
+/* One native group per turn. Long Vietnamese labels wrap without truncation. */
+.mira-options { display: grid; gap: 7px; margin: 14px 0 18px; }
+.question .mira-options label {
+  display: flex; align-items: center; gap: 11px; min-height: 46px;
+  padding: 10px 13px; border: 1px solid #dad9f2; border-radius: 13px;
+  color: #242653; font-size: 14px; line-height: 1.45; font-weight: 500;
+  background: white; cursor: pointer; margin: 0;
+}
+.question .mira-options label:hover { background: #f8f7ff; border-color: #9c93ed; }
+.question .mira-options label:has(:checked) {
+  border-color: #5841dd; box-shadow: inset 0 0 0 1px #5841dd;
+  background: #f2f0ff; color: #39279f;
+}
+.question .mira-options label:has(:focus-visible) { outline: 3px solid #5145c9; outline-offset: 2px; }
+.mira-options input[type=radio] {
+  appearance: auto; flex: none; width: 18px; height: 18px; min-height: 0; margin: 0;
+  padding: 0; accent-color: #5742db;
+}
+.question .mira-options label:has(:disabled) { cursor: wait; opacity: .72; }

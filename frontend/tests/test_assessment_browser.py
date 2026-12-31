@@ -234,7 +234,7 @@ class Edge:
                             now()+interval '1 day','Kiểm tra qua kênh độc lập.',NULL)""", (release,))
                 for num, prompt, why in (
                     (1, "Người gửi có thúc giục bạn làm ngay không?", "Yêu cầu gấp có thể khiến bạn bỏ qua bước kiểm tra."),
-                    (2, "Bạn có đang chờ tin nhắn này không?", "Tin nhắn bất ngờ cần được kiểm tra kỹ hơn."),
+                    (2, "Người gửi liên kết có phải người lạ không?", "Để chọn cách đối chiếu người gửi."),
                 ):
                     db.execute("INSERT INTO app.question VALUES (%s,%s,%s,%s,%s,0,false,%s)",
                                (release, f"q{num}", f"CTX_R0{num}", prompt, why, num))

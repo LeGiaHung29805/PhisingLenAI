@@ -511,3 +511,27 @@ def test_trace_privacy_root_and_quota(flow, case, capsys):
         db.execute("UPDATE app.principal SET state='DISABLED' WHERE id=%s", (case.owner,))
     error(client.get(path), 403)
     error(client.post(ANSWER, json=body), 403)
+
+
+def test_mira_option_is_scoped_and_survives_replay_reload_and_edit(flow, case):
+    client, original, first, _ = flow
+    assert len(first["options"]) == 5
+    choice = submit(first, answer="YES", option_code="CTX_R03_READ")
+    for change in (dict(option_code="CTX_R01_RUSH"), dict(answer="NO"), dict(option_code="CTX_R03_FAKE")):
+        error(client.post(ANSWER, json={**choice, **change}), 422)
+    error(client.post(ANSWER, json=submit(first, skip=True, option_code="CTX_R03_READ")), 422)
+    second = valid(client.post(ANSWER, json=choice))
+    assert valid(client.post(ANSWER, json=choice)) == second
+    error(client.post(ANSWER, json=dict(choice, option_code="CTX_R03_SEND")), 409)
+    previous = second["answers"][0]
+    assert previous["option_code"] == "CTX_R03_READ" and previous["options"] == first["options"]
+    assert second["options"][0]["code"] == "CTX_R01_THREAT"
+    edited = valid(client.post(ANSWER, json=submit(
+        second, question_id=previous["question_id"], replaces_turn_id=previous["turn_id"],
+        answer="UNKNOWN", option_code="CTX_R03_PAGE",
+    )))
+    assert edited["turn_id"] == second["turn_id"]
+    assert edited["answers"][0]["option_code"] == "CTX_R03_PAGE"
+    assert inspect_session(case, edited)[2] == Decimal(".58")
+    result = ok(client.get(READ + original["assessment_id"]))
+    assert result["session"] == edited and result["p1"] == original["p1"]

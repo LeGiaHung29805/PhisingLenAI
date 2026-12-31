@@ -40,13 +40,14 @@ class Answer(Command):
     session_version: int = Field(strict=True, ge=0, le=2147483646)
     question_id: str = Field(min_length=1)
     answer: Literal["YES", "NO", "UNKNOWN"] | None = None
+    option_code: str | None = Field(default=None, max_length=40, pattern=r"^CTX_R0[1-7]_[A-Z_]+$")
     skip: StrictBool | None = None
     replaces_turn_id: UUID | None = None
 
     @model_validator(mode="after")
     def exactly_one(self) -> Self:
         if self.skip is not None:
-            if not self.skip or self.answer or self.replaces_turn_id:
+            if not self.skip or self.answer or self.option_code or self.replaces_turn_id:
                 raise ValueError("Cannot edit or answer when skipping")
         elif not self.answer:
             raise ValueError("Expected a confirmed answer")

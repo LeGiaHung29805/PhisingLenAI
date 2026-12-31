@@ -651,13 +651,20 @@ async function historyJourney(page, role) {
   await click('Bắt đầu xác minh')
   await page.locator('.mira-guide .mira[data-pose="clarifying"]').waitFor()
   const q1 = 'Người gửi có thúc giục bạn làm ngay không?'
-  const q2 = 'Bạn có đang chờ tin nhắn này không?'
+  const q2 = 'Người gửi liên kết có phải người lạ không?'
   await heading(page, q1)
   await page.getByText('Nhập câu trả lời ngắn').click()
   const input = page.getByPlaceholder('Ví dụ, tôi không biết')
   await input.fill('Mã bí mật 123456')
   assert(await button(page, 'Xác nhận').isDisabled())
   await input.fill('Có ạ')
+  assert(await button(page, 'Xác nhận').isEnabled())
+  const radios = page.getByRole('radiogroup', { name: 'Chọn một câu trả lời' }).getByRole('radio')
+  assert.equal(await radios.count(), 5)
+  await radios.first().check()
+  await page.keyboard.press('ArrowDown')
+  assert(await radios.nth(1).isChecked())
+  assert.equal(await input.inputValue(), '')
   assert.equal(seen.length, 0)
   await capture(page, 'm10-confirm-' + role)
   await page.route('**' + answerPath, async route => {
@@ -672,6 +679,7 @@ async function historyJourney(page, role) {
   assert.deepEqual(seen[0], seen[1])
   assert(!JSON.stringify(seen).includes('123456') && !JSON.stringify(seen).includes('Có ạ'))
   assert.equal(seen[0].answer, 'YES')
+  assert.equal(seen[0].option_code, 'CTX_R01_RUSH')
   // This legacy UI fixture has no managed knowledge document. Inject only the
   // public current-version response. PostgreSQL changes are exercised in M12.
   await page.route('**' + base + '/releases/current', route => route.fulfill({
@@ -685,13 +693,14 @@ async function historyJourney(page, role) {
   assert.equal(await page.locator('.gauge strong').innerText(), p1)
   assert.equal(seen.length, 2)
   await capture(page, 'm12-version-' + role)
+  await page.locator('.past b').getByText('Giục tôi làm ngay, không đe dọa').waitFor()
   await click('Sửa câu q1')
-  await click('Không')
+  await page.getByRole('radio', { name: 'Không hối thúc tôi' }).check()
   await click('Xác nhận sửa')
   await heading(page, q2)
   assert.equal(seen[2].answer, 'NO')
   assert(seen[2].replaces_turn_id)
-  await page.locator('.past b').getByText('Không', { exact: true }).waitFor()
+  await page.locator('.past b').getByText('Không hối thúc tôi', { exact: true }).waitFor()
   await capture(page, 'm10-edit-' + role)
 
   // Advance the same revision in another request on the other worker.
@@ -700,11 +709,11 @@ async function historyJourney(page, role) {
   await heading(page, q2)
   const token = await (await lookup).headerValue('authorization')
   const concurrent = await page.request.post(origin + answerPath, {
-    headers: { authorization: token }, data: { ...seen[2], answer: 'UNKNOWN',
+    headers: { authorization: token }, data: { ...seen[2], option_code: undefined, answer: 'UNKNOWN',
       session_version: seen[2].session_version + 1, idempotency_key: crypto.randomUUID() },
   })
   assert.equal(concurrent.status(), 200)
-  await click('Có')
+  await page.getByRole('radio', { name: 'Người lạ liên hệ lần đầu' }).check()
   await click('Xác nhận')
   await page.getByText(/Phiên đã thay đổi/).waitFor()
   await page.locator('.past b').getByText('Không rõ', { exact: true }).waitFor()
@@ -762,10 +771,10 @@ async function historyJourney(page, role) {
   assert(!await button(page, 'Bắt đầu xác minh').count())
   await click('Tự kiểm tra thêm')
   await heading(page, q1)
-  await click('Không rõ')
+  await page.getByRole('radio', { name: 'Tôi chưa rõ' }).check()
   await click('Xác nhận')
   await heading(page, q2)
-  await click('Không')
+  await page.getByRole('radio', { name: 'Người tôi đã quen từ trước' }).check()
   await click('Xác nhận')
   await heading(page, 'Hướng dẫn chung')
   assert.equal(await page.locator('.past button').count(), 0)
