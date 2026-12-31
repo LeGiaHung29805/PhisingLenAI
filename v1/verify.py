@@ -24,6 +24,7 @@ def main():
             "focus",
             "clock",
             "burst",
+            "account",
             "steady",
             "trace",
             "restart",
@@ -33,7 +34,10 @@ def main():
     parser.add_argument("--replay", type=Path)
     parser.add_argument("--evidence-dir", type=Path)
     args = parser.parse_args()
-    if args.stage in {"xai", "api", "focus", "burst", "steady"} and not args.replay:
+    if (
+        args.stage in {"xai", "api", "focus", "burst", "steady", "account"}
+        and not args.replay
+    ):
         parser.error("--replay is required for the real research models")
     if args.replay and not (args.replay / "reference.json").is_file():
         parser.error("expected local replay root, no model download")
@@ -50,6 +54,8 @@ def main():
             (
                 "PG",
                 "PLA_TRACE_SPOOL",
+                "PLA_ACCOUNT_DIAG",
+                "PLA_STUDY_",
                 "POSTGRES",
                 "GEMINI",
                 "OIDC",
@@ -72,7 +78,7 @@ def main():
     )
     # Match stack.env on a single host. Spawning a BLAS thread pool per API
     # process consumes the Windows commit budget even on the native score path.
-    if args.stage in {"steady", "restart"}:
+    if args.stage in {"steady", "restart", "account"}:
         env["PYTHONPATH"] += os.pathsep + str(Path(__file__).resolve().parent)
     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     python = DEST / ".venv/Scripts/python.exe"
@@ -105,13 +111,14 @@ def main():
     print("Evidence", run, flush=True)
     for key in ("M4_EVIDENCE_DIR", "M11_EVIDENCE_DIR", "M12_EVIDENCE_DIR"):
         env[key] = str(run)
-    if args.stage in {"xai", "api", "focus", "burst", "steady"}:
+    if args.stage in {"xai", "api", "focus", "burst", "steady", "account"}:
         env["M5_REPLAY_ROOT"] = str(args.replay.resolve())
     if args.stage == "api":
         env.update(M12_BURST="1", M12_REVOKE_DRILL="1")
     if args.stage == "burst":
         env["M12_BURST"] = "1"
     targets = {
+        "account": [str(Path(__file__).with_name("account_study.py").resolve())],
         "steady": [str(Path(__file__).with_name("steady.py").resolve())],
         "restart": [str(Path(__file__).with_name("restart_check.py").resolve())],
         "trace": [
@@ -169,7 +176,7 @@ def main():
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
-        durable = args.stage == "restart" or (
+        durable = args.stage in {"restart", "account"} or (
             args.stage == "steady" and env.get("PLA_STEADY_TLS") == "1"
         )
         server(
@@ -179,7 +186,8 @@ def main():
             "-w",
             "-o",
             ("" if durable else "-F ")
-            + f"-h 127.0.0.1 -p {port} -c timezone=UTC -c jit=off",
+            + f"-h 127.0.0.1 -p {port} -c timezone=UTC -c jit=off"
+            + (" -c track_wal_io_timing=on" if args.stage == "account" else ""),
             "start",
         )
         try:
@@ -219,7 +227,7 @@ def main():
                             "-c",
                             "pyproject.toml",
                         ]
-                        if args.stage in {"steady", "restart"}
+                        if args.stage in {"steady", "restart", "account"}
                         else []
                     ),
                     *targets[args.stage],

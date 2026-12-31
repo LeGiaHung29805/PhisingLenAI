@@ -1,9 +1,10 @@
 """Synchronize write-only groups on the same psycopg transaction."""
 
 from contextlib import contextmanager
+from functools import lru_cache
 
 import psycopg
-from sqlalchemy.exc import DBAPIError
+from sqlalchemy.exc import DBAPIError, MultipleResultsFound
 
 
 @contextmanager
@@ -125,25 +126,83 @@ def send_trace(engine, statement, events, *, receipt=False):
     finally:
         db.close()
 
-def deployment_reads(conn, control, locked, current):
-    """Send three independent SELECTs in order. Never pipeline the commit.
 
-    The caller already owns the business transaction. Under READ COMMITTED,
-    PostgreSQL takes the last snapshot after both locking statements. No SQL
-    contains user data. Returning None requests the ordinary SQLAlchemy path.
+@contextmanager
+def assessment_writes(conn, enabled, checks):
+    """Queue ordered pin checks after the immutable writes, never the commit.
+
+    Return their results only after a successful sync. READ COMMITTED gives
+    the last statement a fresh snapshot after both preceding lock waits.
+    """
+    rows = []
+    if (
+        enabled
+        and checks
+        and conn.in_transaction()
+        and conn.info.get("replay_batch")
+        and psycopg.Pipeline.is_supported()
+    ):
+        raw = conn.connection.driver_connection
+        if (
+            not raw.autocommit
+            and raw.info.transaction_status == psycopg.pq.TransactionStatus.INTRANS
+        ):
+            with raw.cursor() as first, raw.cursor() as second, raw.cursor() as third:
+                with write_group(conn, True):
+                    yield rows
+                    first.execute(checks[0])
+                    second.execute(checks[1])
+                    third.execute(checks[2])
+                rows.append((second.fetchall(), third.fetchall()))
+            return
+    with write_group(conn, enabled):
+        yield rows
+
+
+def deployment_reads(conn, control, locked, current):
+    with assessment_writes(conn, True, (control, locked, current)) as rows:
+        pass
+    return rows[0] if rows else None
+
+
+@lru_cache(maxsize=4)
+def _query(statement, dialect):
+    # The two constant TextClauses have only scalar named binds. Never cache
+    # parameter values, identities, permissions, or results.
+    return str(statement.compile(dialect=dialect))
+
+
+def first_read(conn, statement, params, *, enabled, named=False):
+    """Send implicit BEGIN and the first SELECT together on replay only.
+
+    SQLAlchemy owns the transaction and its eventual COMMIT/ROLLBACK.
+    For the claim guard we require exactly one row, for readback at most one.
     """
     if (
-        not conn.in_transaction()
-        or not conn.info.get("replay_batch")
-        or not psycopg.Pipeline.is_supported()
+        enabled
+        and conn.in_transaction()
+        and not conn.in_nested_transaction()
+        and conn.info.get("replay_batch")
+        and psycopg.Pipeline.is_supported()
     ):
-        return None
-    raw = conn.connection.driver_connection
-    if raw.autocommit or raw.info.transaction_status != psycopg.pq.TransactionStatus.INTRANS:
-        return None
-    with raw.cursor() as first, raw.cursor() as second, raw.cursor() as third:
-        with write_group(conn, True):
-            first.execute(control)
-            second.execute(locked)
-            third.execute(current)
-        return second.fetchall(), third.fetchall()
+        raw = conn.connection.driver_connection
+        if (
+            not raw.autocommit
+            and raw.info.transaction_status == psycopg.pq.TransactionStatus.IDLE
+        ):
+            factory = psycopg.rows.namedtuple_row if named else psycopg.rows.tuple_row
+            with raw.cursor(row_factory=factory) as cursor:
+                with write_group(conn, True):
+                    cursor.execute(_query(statement, conn.dialect), params)
+                rows = cursor.fetchmany(2)
+                if len(rows) > 1:
+                    raise MultipleResultsFound()
+                if rows:
+                    return rows[0]
+                if named:
+                    return None
+                from sqlalchemy.exc import NoResultFound
+
+                raise NoResultFound()
+    result = conn.execute(statement, params)
+    return result.one_or_none() if named else result.one()

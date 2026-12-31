@@ -202,3 +202,7 @@ def apply(files):
     from replay_features import apply as optimize_features
 
     optimize_features(files)
+
+    from burst_io import apply as optimize_burst
+
+    optimize_burst(files)

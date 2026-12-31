@@ -1,6 +1,6 @@
 # V1 · Hợp đồng ghép thử
 
-[Danh sách bản ghim](README.md) · [B1 và phục hồi trace](p0-queue-report.md) · [P0 INVEST, RECOVERY](p0-financial-report.md) · [P0 JOB](p0-job-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
+[Danh sách bản ghim](README.md) · [B1 dùng chung tài khoản](p0-shared-report.md) · [B1 và phục hồi trace](p0-queue-report.md) · [P0 INVEST, RECOVERY](p0-financial-report.md) · [P0 JOB](p0-job-report.md) · [Cách mở trên Windows](runtime/README.md) · [Kết quả lượt trước](report.md)
 
 [Trạng thái dễ hiểu trên giao diện](trang-thai.md) · [Bảng lọc theo mã](trang-thai.csv) · [Kiểm thử tiếng Việt](kiem-thu-tieng-viet.md)
 
@@ -240,3 +240,29 @@ Phần này cập nhật cách điều tiết và ghi trace của `83ab641`. Ph�
 - Trong [bước ghép giao diện](status_vi.py), xác nhận mỗi vị trí chỉnh sửa xuất hiện đúng số lần trên bản ghim. Chỉ sửa nguồn ở `v1`. Chạy lại `v1/assemble.py` để tạo thư mục ứng dụng.
 - Tạo lại bảng bằng `node --experimental-strip-types v1/status_report.mjs`. Dùng thêm `--check` để so sánh nội dung hai bảng với từ điển mà không ghi lại tệp.
 - Kiểm thử màn hình hẹp với tên nhãn dài, tên truy cập của ô lọc, nội dung trước và sau thao tác, trạng thái lỗi, dữ liệu trống, thông tin đã che và mã gửi qua API. Xác minh phiên bản đã chạy trên HTTPS trùng với bản dựng.
+
+## P0 V1 · 30 người dùng chung một tài khoản qua HTTPS
+
+[Phân tích và kết quả](p0-shared-report.md) · [Cách tái hiện](runtime/README.md#b1-qua-https-với-một-tài-khoản) · [Đối chứng](account_study.py) · [Bộ chấm](runtime/queue_proof.py)
+
+### Điều kiện đo
+
+- Giữ đúng bài `capacity`. Dùng PG15, sáu API, mỗi API hai lượt xử lý và một lượt ghi biên nhận, tám kết nối DB. Bật `fsync` và `synchronous_commit`. Đo từ trước khi gửi POST đến lúc client đọc và giải mã xong JSON. Không trừ thời gian TLS, gateway hoặc hàng đợi.
+- Chỉ dùng tài khoản thử `member`. Chạy 12 lượt đối chiếu rồi mỗi mức 1, 10 và 30 đồng thời có 60 lượt với khóa chống ghi trùng riêng. Giữ cả B1 và B3, đối chiếu điểm với bộ replay. Mức 30 dùng lại 40 kết nối và mở mới 20 lần tính theo lượt yêu cầu. Không mở trước kết nối mới. Không gửi lại yêu cầu đã thất bại. Giữ lại cả lượt chạy dở và lý do.
+- Đo ít nhất hai đợt độc lập, cùng bản dựng. p95 B1 từng đợt tại mức 10 và 30 phải nhỏ hơn 150 ms. Một mức không đạt là chưa đạt. Điều kiện này bổ sung cho kiểm thử API, trình duyệt, trace, khôi phục và tải kéo dài PG18. Không lấy trung bình để thay điều kiện từng đợt.
+
+### Xác định khâu chậm
+
+1. Trên cụm thử tạm, cố định máy khách, gateway, chứng chỉ, 6 tiến trình, PostgreSQL, cấu hình hàng đợi, dữ liệu tham chiếu và tỷ lệ kết nối. Đổi số danh tính theo thứ tự 1, 30, 30, 1, 1, 30. Giữ nguyên kiểm quyền, khóa hàng và hạn mức theo người dùng. Ghi CPU nền trước đợt và CPU trong đợt. Đọc bộ đếm WAL ở cấp cụm, không gán thời gian ghi WAL của cả cụm cho từng yêu cầu.
+2. Đối chiếu dấu thời gian đơn điệu của client, gateway và API qua mã băm có muối riêng từng thí nghiệm. Chỉ trừ các khoảng thời gian, không so trực tiếp mốc đồng hồ giữa hai tiến trình. Đo riêng nhận biên nhận, chờ xử lý, kiểm quyền, nhận quyền ghi, suy luận, lưu P1 và đọc lại. Phép đo câu lệnh hạn mức nằm trong bước kiểm quyền. Không cộng các thành phần lồng nhau hoặc cộng các p95.
+3. Mỗi đợt phải có 192 đánh giá, đủ dấu tại gateway và API, đúng điểm số và trace phản hồi. So sánh trung vị của ba p95 cho từng cấu hình. Tách các bản ghi từ sáu yêu cầu lâu nhất. Kết quả gắn đồng hồ chỉ dùng chẩn đoán. Chỉ công bố số tổng hợp.
+4. Nếu độ trễ vẫn cao khi tách danh tính, chưa đủ cơ sở thay hạn mức hoặc bỏ khóa. Nếu riêng thiết lập kết nối đã vượt 150 ms ở nhiều lượt, báo riêng phần ngoài API. Không kết luận lỗi PostgreSQL từ thời gian tường của một hàm gồm nhiều công đoạn.
+
+5. Khi thấy khoảng từ mốc ghi P1 đến hoàn tất kéo dài, đo riêng các khoảng chuẩn bị, gửi lệnh ghi, chờ nhóm ghi và đọc kiểm, cập nhật khóa, xác nhận giao dịch và phần còn lại. Kiểm thứ tự từng mốc và tổng các khoảng khớp thời gian giao dịch trong sai số làm tròn. Không gán toàn bộ thời gian chờ đồng bộ cho `COMMIT`.
+
+### Hợp đồng khi ghi P1
+
+- Chỉ áp dụng tối ưu giao thức trên kết nối replay hỗ trợ pipeline. SQLAlchemy giữ giao dịch. Có thể gửi `BEGIN` cùng truy vấn đầu tiên nhưng phải nhận và kiểm kết quả quyền, generation và lease trước khi ghi. Không lưu lại quyền hoặc kết quả giữa các lần gọi.
+- Chỉ hoãn lệnh đặt thời hạn vào đầu nhóm ghi khi B1 không có tham chiếu hoặc đối tượng HTML phải khóa trước. Hạn chót tổng vẫn áp dụng. Đối tượng được bảo vệ, thứ tự khóa và số lần kiểm phiên bản giữ nguyên.
+- Gửi các lệnh ghi bất biến, mốc trace, đọc khóa điều khiển, khóa phiên bản và đọc lại bằng ảnh chụp giao dịch mới theo đúng thứ tự. Kiểm kết quả sau đồng bộ, trước khi đánh dấu hoàn tất. Không gửi `COMMIT` cùng nhóm. Bất kỳ lỗi nào, hết hạn hoặc lệch phiên bản đều phải hủy toàn bộ giao dịch. Nếu không đủ điều kiện, dùng đường kiểm thông thường.
+- Đọc lại sau khi ghi bằng một giao dịch mới, kiểm lại người dùng, chủ sở hữu và phiên làm việc. Trường hợp dùng lại khóa chống ghi trùng không được chấm điểm lần hai. Kiểm người dùng bị vô hiệu hóa, truy cập chéo, đổi phiên bản KB hoặc mô hình, hết hạn, số hàng sai và dùng lại kết nối giữa hai người trong [bộ kiểm thử](overlay/tests/integration/test_v1_journal.py).

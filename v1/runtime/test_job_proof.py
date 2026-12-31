@@ -10,10 +10,26 @@ from unittest.mock import patch
 
 import stack
 from job_proof import latency_gate, trace_evidence
-from queue_proof import distinct_runs, drill
+from queue_proof import distinct_runs, drill, validate_shared
 
 
 class LatencyGate(unittest.TestCase):
+    def test_shared_requires_two_ordinary_bursts(self):
+        load = {"fresh": {"n": 20}, "reused": {"n": 40}}
+        run = {"accounts": ["member"], "warmSockets": False, "samples": [{}, {}, load]}
+        validate_shared([run, deepcopy(run)])
+        for invalid in (
+            [run],
+            [run, {**run, "warmSockets": True}],
+            [run, {**run, "accounts": ["member", "other"]}],
+        ):
+            with self.assertRaises(ValueError):
+                validate_shared(invalid)
+        changed = deepcopy(run)
+        changed["samples"][2]["fresh"]["n"] = 21
+        with self.assertRaises(ValueError):
+            validate_shared([run, changed])
+
     def setUp(self):
         self.burst = [
             {"mode": "B1", "concurrency": n, "p95_ms": 149.99} for n in (10, 30)
