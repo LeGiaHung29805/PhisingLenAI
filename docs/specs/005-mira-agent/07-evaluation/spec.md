@@ -1,5 +1,7 @@
 # 07 · Đánh giá độc lập trước phát hành
 
+[Chạy kiểm kho](../05-knowledge/06-tests/spec.md) · [Chạy 006 độc lập](../../006-mira-kb-hax/09-eval/spec.md) · Mã bài 006 nằm ở [eval](../../../../eval/agents/mira_hax/cycle.py), tách khỏi nhãn mới.
+
 [Tiêu chí SC01–05](../spec.md) · [Truy vết](../08-monitoring/spec.md) · [Ngân hàng](../04-questions/spec.md)
 
 **Kế hoạch, chưa chạy nghiệm thu.** Mỗi hàng là một nhóm kiểm bắt buộc. Ghi đầu vào tổng hợp, quyền, phiên bản, đáp án chuẩn, điều cấm, dấu vết và kết quả thực tế trước khi kết luận. Ca gặp trong quá trình sửa chỉ dùng hồi quy.

@@ -1,5 +1,7 @@
 # 01 · Điều phối một phiên Mira
 
+[Từng bước và điểm nối mã](pipeline.md) · [Lý do lựa chọn](research.md) · Chạy A01–A06 và A13 bằng bộ tra giả trước khi nối kho thật.
+
 [Đặc tả](../spec.md) · [Luật](../03-rules/spec.md) · [Hợp đồng](../contracts.md)
 
 Một trợ lý đi cùng một lượt kiểm tra. Máy chủ giữ trạng thái và quyết định bước tiếp theo. Bộ hiểu tiếng Việt đề xuất thông tin. Người dùng mới xác nhận. Bộ tra cứu tìm nguồn. Bộ trình bày diễn đạt quyết định đã chốt.

@@ -1,5 +1,7 @@
 # 02 · Dữ kiện, tiếng Việt và phạm vi
 
+[Lưu, sửa, rút và hội thoại mẫu](session.md) · Nối [dịch vụ xác minh](../../../../src/phisinglenai/verification/service.py), kiểm A10–A13 bằng hai chủ và hai cửa sổ.
+
 [Đặc tả](../spec.md) · [Ngân hàng câu hỏi](../04-questions/spec.md) · [VN-SCOPE-8.2](../../vn-scope82/spec.md)
 
 ## Bốn loại căn cứ

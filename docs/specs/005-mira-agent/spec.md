@@ -1,20 +1,23 @@
 # Đặc tả 005 · Mira xác minh theo từng tình huống phishing
 
-**Nhánh** `docs/agent-mira-specs` → `develop` · **Ngày** 31/12/2026 · **Trạng thái** Dự thảo để duyệt nghiệp vụ
+**Bản thiết kế tách theo công việc** · 31/12/2026 · `docs/agent-mira-modules` → `develop`. Nền 005 ở `3059a31` đã vào `develop@d9367d1`. Tài liệu này phân việc cho phiên mới. Không thay đổi hệ thống đang phục vụ.
 
-**Yêu cầu** Viết lại phần trợ lý của PhisingLenAI sau khi đối chiếu toàn bộ Agent Vetra. Người nhận liên kết cần biết nên dừng việc gì, vì sao và cách tự kiểm tra, ngay cả khi không muốn trả lời thêm.
+**Bắt đầu tại thư mục của phần mình làm.** Trong mỗi thư mục, `spec.md` là điểm vào. Mỗi phần nêu nơi sửa, đầu vào, kết quả phải giữ và ca kiểm. Để tra hành vi hiện tại, xem [hợp đồng chuyển đổi](contracts.md) và [nghiên cứu ban đầu](research.md). Để phát lại bài đối chứng 12 câu, mở [006](../006-mira-kb-hax/spec.md). Bộ đó có mã và thang chấm riêng.
+
+| Phần độc lập | Vào thẳng tài liệu | Kết quả cần giao | Ca nghiệm thu |
+|---|---|---|---|
+| [01 · Điều phối](01-flow/spec.md) | [Pipeline từng bước](01-flow/pipeline.md) · [Đối chiếu Vetra, CEO và tác giả](01-flow/research.md) | Quyết định bước kế tiếp, cảnh báo trước truy hồi và điểm tiếp tục | A01–06, A13 |
+| [02 · Ngữ cảnh](02-evidence/spec.md) | [Kho riêng, xác nhận và rút](02-evidence/session.md) | Tách sự việc, lưu có quyền, không lẫn chủ thể | A10–13 |
+| [03 · Luật và điểm](03-rules/spec.md) | [Đối chứng ưu tiên](03-rules/cases.md) | L01–L14, hành động và điều kiện dừng, P1 bất biến | A01–06, A11 |
+| [04 · Câu hỏi](04-questions/spec.md) | [Bộ chọn đọc kho](04-questions/selector.md) · [Danh mục](questions.json) | 49 câu, 194 lựa chọn, 12 nhóm và câu chung, không hỏi lại ý đã biết | A06–12 |
+| [05 · Kho tri thức](05-knowledge/spec.md) | [Sổ duyệt](05-knowledge/01-sources/review.md) · [Kết quả từng thẻ](05-knowledge/02-claims/review.md) | 14 kho logic, 6 phần việc từ duyệt tới kiểm thử | A14–17 |
+| [06 · Giao diện và lời đáp](06-experience/spec.md) | [Tình huống và mẫu](06-experience/replies.md) | 18 HAX, lời giải thích dễ hiểu và giới hạn diễn giải | A03, A18–22 |
+| [07 · Đánh giá](07-evaluation/spec.md) | [Kiểm kho](05-knowledge/06-tests/spec.md) · [Chạy lại 006](../006-mira-kb-hax/09-eval/spec.md) | Bộ đối chứng, điều kiện chặn và báo cáo số ca | A01–24 |
+| [08 · Vận hành](08-monitoring/spec.md) | [Phát hành và thu hồi](05-knowledge/04-release/spec.md) | Biên nhận có giới hạn, chỉ báo và xử lý sự cố | A21–24 |
+
+**Thứ tự tích hợp đề xuất.** Chốt phiên bản lệnh ở 02 và hợp đồng trước. Có thể xây luật 03, bộ câu 04 và sổ 05 riêng bằng dữ liệu giả. Nối 01 với đầu ra có kiểu, rồi nối 06. Nhóm 07 và 08 viết đối chứng và biên nhận từ đầu. Chỉ mở phiên mới khi đạt yêu cầu đo bên dưới. [Checklist và lệnh kiểm](checklists/requirements.md).
 
 **Ví dụ để duyệt.** Trang có ô mã xác thực. Điều đó chỉ chứng minh có ô nhập. Nếu người dùng nói có người nhắn riêng, Mira có thể hỏi [Q03](04-questions/spec.md#q03). Chọn “Chỉ nhập trên trang họ gửi” mô tả *yêu cầu*. Khi người dùng xác nhận **đã nhập trên trang họ gửi**, Mira chuyển sang hướng dẫn bảo vệ tài khoản. Chọn “Đọc cho họ” thì cảnh báo ngay, không ép trả lời tiếp.
-
-| Đọc theo công việc | Nội dung cần quyết định |
-|---|---|
-| [Căn cứ và khoảng cách](research.md) | Phiên bản nào đang phục vụ, tài liệu nào chỉ là mẫu |
-| [01 · Điều phối](01-flow/spec.md) · [02 · Dữ kiện](02-evidence/spec.md) · [03 · Luật](03-rules/spec.md) | Hỏi lúc nào, việc nào cần dừng và điều gì thay đổi sau khi sửa |
-| [04 · Ngân hàng câu hỏi](04-questions/spec.md) · [Danh mục máy đọc](questions.json) | 49 câu, 194 lựa chọn, 12 nhóm website, chọn một hoặc nhiều ý |
-| [05 · Kho tri thức](05-knowledge/spec.md) · [40 thẻ ứng viên](05-knowledge/02-claims/cards.md) | Quyền nguồn, điều kiện dùng thẻ, xếp hạng, thu hồi và khoảng trống |
-| [06 · Giao diện và lời đáp](06-experience/spec.md) | 18 nguyên tắc HAX, mẫu phản hồi và ranh giới Gemini |
-| [07 · Đánh giá](07-evaluation/spec.md) · [08 · Giám sát](08-monitoring/spec.md) | Ca đối chứng, ngưỡng nghiệm thu, điều tra và ngừng phát hành |
-| [Hợp đồng chuyển đổi](contracts.md) · [Kiểm tra tài liệu](checklists/requirements.md) | Tương thích phiên hiện tại, kiểm chứng danh mục và thứ tự triển khai |
 
 ## User Scenarios & Testing
 

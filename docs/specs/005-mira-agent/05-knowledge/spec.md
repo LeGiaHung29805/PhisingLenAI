@@ -4,6 +4,19 @@
 
 Mỗi kho có một trách nhiệm và quyền đọc riêng. Có thể dùng chung hạ tầng. Không gom tài liệu, lịch sử người dùng và tập đánh giá thành một chỉ mục tìm kiếm. Khi hỏi “Vì sao điểm cao?”, đọc E-ID của kết quả. Khi hỏi “Tôi đã nói gì?”, chỉ đọc phần đã xác nhận. Khi hỏi “Nên làm gì?”, chạy luật rồi mới tìm căn cứ được phép.
 
+## Sáu thư mục để giao riêng
+
+| Phần | Kho liên quan | Tài liệu làm việc |
+|---|---|---|
+| [05.1 · Xét nguồn](01-sources/spec.md) | 06–07 | [33 tài liệu được dùng để đối chiếu và 7 địa chỉ tạm giữ hoặc loại](01-sources/review.md) |
+| [05.2 · Xét từng ý](02-claims/spec.md) | 08–09 | [40 quyết định theo thẻ](02-claims/review.md) · [Thẻ ứng viên](02-claims/cards.md) |
+| [05.3 · Truy hồi](03-retrieval/spec.md) | 04, 09–11 | Kiểm chứng, gợi ý câu, kết quả cuối và thí nghiệm kết hợp |
+| [05.4 · Quản trị](04-release/spec.md) | 06–12 | Vai trò, quyền, ghim bản, thu hồi và khôi phục |
+| [05.5 · Đóng góp](05-intake/spec.md) | 02, 11, 13 | Dữ liệu tự khai, tổng hợp có đồng ý và vòng rút quyền |
+| [05.6 · Kiểm định](06-tests/spec.md) | 14 | [Bộ kiểm ngoại tuyến](06-tests/check.py) và 16 kịch bản tích hợp |
+
+Kho 01–03 dùng [hợp đồng sự việc](../02-evidence/session.md). Kho 04 dùng [bộ chọn](../04-questions/selector.md). Kho 05 tách [luật](../03-rules/spec.md) khỏi [mẫu trả lời](../06-experience/replies.md). Kho 14 nối [giám sát](../08-monitoring/spec.md). Đây là ranh giới dữ liệu và quyền, không yêu cầu vận hành 14 máy chủ hoặc 14 cơ sở dữ liệu.
+
 ## Danh mục và ranh giới
 
 | Kho | Đơn vị và khóa | Ai ghi, khi nào được đọc |
