@@ -1,0 +1,605 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "items": [
+    {
+      "id": "T001",
+      "group": "BANK",
+      "text": "Tôi không tạo giao dịch này, chưa đưa mã cho ai."
+    },
+    {
+      "id": "T002",
+      "group": "BANK",
+      "text": "Lệnh không phải của mình. Mật khẩu với mã xác nhận mình vẫn chưa gửi."
+    },
+    {
+      "id": "T003",
+      "group": "BANK",
+      "text": "lenh khong phai cua minh mat khau voi ma xac nhan minh van chua gui"
+    },
+    {
+      "id": "T004",
+      "group": "BANK",
+      "text": "Bạn tôi mới là người không tạo lệnh, tôi chỉ đọc lại chuyện của bạn."
+    },
+    {
+      "id": "T005",
+      "group": "BANK",
+      "text": "Tôi vừa thấy thông báo lạ mà chưa rõ ai tạo lệnh."
+    },
+    {
+      "id": "T006",
+      "group": "BANK",
+      "text": "Tôi không tạo lệnh mà lỡ gửi mã cho người gọi rồi."
+    },
+    {
+      "id": "T007",
+      "group": "BANK",
+      "text": "Giao dịch không phải do em lập, em đã đưa mã xác nhận rồi."
+    },
+    {
+      "id": "T008",
+      "group": "BANK",
+      "text": "giao dich khong phai do em lap em da dua ma xac nhan roi"
+    },
+    {
+      "id": "T009",
+      "group": "BANK",
+      "text": "Bài viết kể có người đưa mã cho kẻ lạ, tôi chỉ đọc thôi."
+    },
+    {
+      "id": "T010",
+      "group": "BANK",
+      "text": "Tôi không nhớ có gửi mã hay chỉ nhận được tin."
+    },
+    {
+      "id": "T011",
+      "group": "DELIVERY",
+      "text": "Mã đúng kiện đang đợi, còn phí giao lại chỉ có trong SMS."
+    },
+    {
+      "id": "T012",
+      "group": "DELIVERY",
+      "text": "Kiện này khớp đơn của em. App không báo phí, mỗi tin nhắn đòi thôi."
+    },
+    {
+      "id": "T013",
+      "group": "DELIVERY",
+      "text": "kien nay khop don cua em app khong bao phi moi tin nhan doi thoi"
+    },
+    {
+      "id": "T014",
+      "group": "DELIVERY",
+      "text": "Tôi đọc ví dụ người ta bị đòi phí qua SMS chứ không nhận tin nào."
+    },
+    {
+      "id": "T015",
+      "group": "DELIVERY",
+      "text": "Có mấy kiện na ná nhau, chưa chắc mã nào là của mình."
+    },
+    {
+      "id": "T016",
+      "group": "DELIVERY",
+      "text": "Phí họ nhắn riêng, nhưng mã này khác đơn tôi đặt."
+    },
+    {
+      "id": "T017",
+      "group": "DELIVERY",
+      "text": "Có mua đồ mà không phải kiện này. Chỉ SMS nhắc trả thêm."
+    },
+    {
+      "id": "T018",
+      "group": "DELIVERY",
+      "text": "co mua do ma khong phai kien nay chi sms nhac tra them"
+    },
+    {
+      "id": "T019",
+      "group": "DELIVERY",
+      "text": "Mẹ kể mã hàng của mẹ bị nhầm, tôi không có đơn nào."
+    },
+    {
+      "id": "T020",
+      "group": "DELIVERY",
+      "text": "Chưa mở app nên tôi không rõ có phải cùng đơn."
+    },
+    {
+      "id": "T021",
+      "group": "PUBLIC",
+      "text": "Tệp cài họ nhắn riêng mình tải xuống rồi, chưa cài."
+    },
+    {
+      "id": "T022",
+      "group": "PUBLIC",
+      "text": "File bên đó gửi riêng đang ở mục tải về, em chưa cài lên máy."
+    },
+    {
+      "id": "T023",
+      "group": "PUBLIC",
+      "text": "file ben do gui rieng dang o muc tai ve em chua cai len may"
+    },
+    {
+      "id": "T024",
+      "group": "PUBLIC",
+      "text": "Tôi đọc bài về người tải tệp cài giả, máy tôi không tải gì."
+    },
+    {
+      "id": "T025",
+      "group": "PUBLIC",
+      "text": "Tôi thấy tên ứng dụng trên máy, chưa rõ cài xong chưa."
+    },
+    {
+      "id": "T026",
+      "group": "PUBLIC",
+      "text": "Tôi đã cài luôn tệp họ gửi qua tin riêng."
+    },
+    {
+      "id": "T027",
+      "group": "PUBLIC",
+      "text": "File người kia nhắn riêng em cài xong rồi."
+    },
+    {
+      "id": "T028",
+      "group": "PUBLIC",
+      "text": "file nguoi kia nhan rieng em cai xong roi"
+    },
+    {
+      "id": "T029",
+      "group": "PUBLIC",
+      "text": "Người trong phóng sự đã cài ứng dụng, không phải tôi."
+    },
+    {
+      "id": "T030",
+      "group": "PUBLIC",
+      "text": "Cài đến nửa chừng bị lỗi, không biết đã xong chưa."
+    },
+    {
+      "id": "T031",
+      "group": "JOB",
+      "text": "Bên tuyển bảo ứng vốn, mình chưa chuyển đồng nào."
+    },
+    {
+      "id": "T032",
+      "group": "JOB",
+      "text": "Họ bắt đặt cọc để giao việc. Em chưa thanh toán."
+    },
+    {
+      "id": "T033",
+      "group": "JOB",
+      "text": "ho bat dat coc de giao viec em chua thanh toan"
+    },
+    {
+      "id": "T034",
+      "group": "JOB",
+      "text": "Mình đọc cảnh báo tuyển dụng có cọc, chưa hề đi ứng tuyển."
+    },
+    {
+      "id": "T035",
+      "group": "JOB",
+      "text": "Họ bảo làm đơn thử, tôi không rõ có phải bỏ tiền ra không."
+    },
+    {
+      "id": "T036",
+      "group": "JOB",
+      "text": "Họ bắt ứng tiền nhận việc, tôi mới trả nửa khoản đó."
+    },
+    {
+      "id": "T037",
+      "group": "JOB",
+      "text": "Em đã chuyển một phần tiền cọc cho việc này, họ đòi đủ mới giao."
+    },
+    {
+      "id": "T038",
+      "group": "JOB",
+      "text": "em da chuyen mot phan tien coc cho viec nay ho doi du moi giao"
+    },
+    {
+      "id": "T039",
+      "group": "JOB",
+      "text": "Đó là ví dụ ứng viên đã chuyển nửa tiền cọc, mình chỉ đọc."
+    },
+    {
+      "id": "T040",
+      "group": "JOB",
+      "text": "Mình chuyển khoản rồi nhưng chưa nhớ đó là khoản nào."
+    },
+    {
+      "id": "T041",
+      "group": "SHOP",
+      "text": "Tôi mua hàng, đang đợi hoàn, chọn hoàn trong đơn trên sàn."
+    },
+    {
+      "id": "T042",
+      "group": "SHOP",
+      "text": "Mình là khách chờ hoàn tiền, hướng dẫn nằm ngay ở đơn đã mua."
+    },
+    {
+      "id": "T043",
+      "group": "SHOP",
+      "text": "minh la khach cho hoan tien huong dan nam ngay o don da mua"
+    },
+    {
+      "id": "T044",
+      "group": "SHOP",
+      "text": "Tôi đang đọc hướng dẫn trả hàng hộ đồng nghiệp."
+    },
+    {
+      "id": "T045",
+      "group": "SHOP",
+      "text": "Tôi không nhớ bấm từ đơn hay từ tin nhắn của shop."
+    },
+    {
+      "id": "T046",
+      "group": "SHOP",
+      "text": "Mình là bên mua chờ hoàn, shop gửi link bên ngoài sàn."
+    },
+    {
+      "id": "T047",
+      "group": "SHOP",
+      "text": "Đang chờ trả lại tiền mua hàng, họ bảo mở trang riêng ngoài app."
+    },
+    {
+      "id": "T048",
+      "group": "SHOP",
+      "text": "dang cho tra lai tien mua hang ho bao mo trang rieng ngoai app"
+    },
+    {
+      "id": "T049",
+      "group": "SHOP",
+      "text": "Bài cảnh báo nói về shop gửi link hoàn tiền, tôi chưa mua."
+    },
+    {
+      "id": "T050",
+      "group": "SHOP",
+      "text": "Trang trông rất giống sàn nên chưa rõ có phải kênh ngoài."
+    },
+    {
+      "id": "T051",
+      "group": "SOCIAL",
+      "text": "Gọi lại bạn xác nhận có nhờ, nhưng trang bắt đăng nhập mạng xã hội."
+    },
+    {
+      "id": "T052",
+      "group": "SOCIAL",
+      "text": "Em đã gọi kênh khác, bạn bảo đúng có nhờ bình chọn. Web lại đòi tài khoản khác."
+    },
+    {
+      "id": "T053",
+      "group": "SOCIAL",
+      "text": "em da goi kenh khac ban bao dung co nho binh chon web lai doi tai khoan khac"
+    },
+    {
+      "id": "T054",
+      "group": "SOCIAL",
+      "text": "Có người kể bạn họ nhờ bình chọn, còn mình không được nhờ."
+    },
+    {
+      "id": "T055",
+      "group": "SOCIAL",
+      "text": "Người nhắn bảo đúng là bạn mình, chưa có cách kiểm tra thêm."
+    },
+    {
+      "id": "T056",
+      "group": "SOCIAL",
+      "text": "Trang đòi đăng nhập, tôi gọi cho bạn rồi, bạn bảo không hề nhờ."
+    },
+    {
+      "id": "T057",
+      "group": "SOCIAL",
+      "text": "Bạn mình nói qua điện thoại là không gửi, vậy mà link bình chọn đòi tài khoản khác."
+    },
+    {
+      "id": "T058",
+      "group": "SOCIAL",
+      "text": "ban minh noi qua dien thoai la khong gui vay ma link binh chon doi tai khoan khac"
+    },
+    {
+      "id": "T059",
+      "group": "SOCIAL",
+      "text": "Bản tin nói có người bị mạo danh nhờ bình chọn, chưa ai gửi tôi cả."
+    },
+    {
+      "id": "T060",
+      "group": "SOCIAL",
+      "text": "Bạn tôi chưa nghe máy nên tôi không rõ có nhờ thật không."
+    },
+    {
+      "id": "T061",
+      "group": "EDU",
+      "text": "Trường bảo có học bổng này, em mới chụp giấy tờ chưa gửi."
+    },
+    {
+      "id": "T062",
+      "group": "EDU",
+      "text": "Khoa xác nhận có chương trình, ảnh của em vẫn ở máy thôi."
+    },
+    {
+      "id": "T063",
+      "group": "EDU",
+      "text": "khoa xac nhan co chuong trinh anh cua em van o may thoi"
+    },
+    {
+      "id": "T064",
+      "group": "EDU",
+      "text": "Bạn cùng lớp đã chụp hồ sơ còn tôi chỉ hỏi hộ."
+    },
+    {
+      "id": "T065",
+      "group": "EDU",
+      "text": "Trường có nhắn nhưng tôi chưa rõ họ xác nhận chương trình nào."
+    },
+    {
+      "id": "T066",
+      "group": "EDU",
+      "text": "Khoa xác nhận có chương trình. Em gửi ảnh căn cước vào mẫu rồi."
+    },
+    {
+      "id": "T067",
+      "group": "EDU",
+      "text": "Học bổng thì trường xác nhận có, còn ảnh hồ sơ mình đã nộp rồi."
+    },
+    {
+      "id": "T068",
+      "group": "EDU",
+      "text": "hoc bong thi truong xac nhan co con anh ho so minh da nop roi"
+    },
+    {
+      "id": "T069",
+      "group": "EDU",
+      "text": "Em tôi đã nộp ảnh ở chương trình của em ấy, đâu phải hồ sơ của tôi."
+    },
+    {
+      "id": "T070",
+      "group": "EDU",
+      "text": "Tôi nhấn tải ảnh nhưng mất mạng, không rõ đã gửi thành công chưa."
+    },
+    {
+      "id": "T071",
+      "group": "TRAVEL",
+      "text": "Lễ tân xác nhận có phòng của tôi, phía nhắn tin đòi cọc lại."
+    },
+    {
+      "id": "T072",
+      "group": "TRAVEL",
+      "text": "Đúng là có booking ở khách sạn. Họ lại yêu cầu chuyển cọc lần hai."
+    },
+    {
+      "id": "T073",
+      "group": "TRAVEL",
+      "text": "dung la co booking o khach san ho lai yeu cau chuyen coc lan hai"
+    },
+    {
+      "id": "T074",
+      "group": "TRAVEL",
+      "text": "Bạn tôi kể chuyện phải cọc lại, tôi chưa đặt phòng."
+    },
+    {
+      "id": "T075",
+      "group": "TRAVEL",
+      "text": "Tôi có hai mã phòng và không biết họ đang hỏi đơn nào."
+    },
+    {
+      "id": "T076",
+      "group": "TRAVEL",
+      "text": "Khách sạn không thấy đặt phòng mà bên kia bảo chuyển cọc lại."
+    },
+    {
+      "id": "T077",
+      "group": "TRAVEL",
+      "text": "Lễ tân tra không ra mã, bên nhắn tin vẫn đòi cọc lần thứ hai."
+    },
+    {
+      "id": "T078",
+      "group": "TRAVEL",
+      "text": "le tan tra khong ra ma ben nhan tin van doi coc lan thu hai"
+    },
+    {
+      "id": "T079",
+      "group": "TRAVEL",
+      "text": "Bài báo kể khách sạn không có đơn của người khác."
+    },
+    {
+      "id": "T080",
+      "group": "TRAVEL",
+      "text": "Lễ tân hẹn kiểm tra sau, chưa biết có phòng hay không."
+    },
+    {
+      "id": "T081",
+      "group": "INVEST",
+      "text": "Trên web ghi rút xong, ngân hàng chưa nhận được gì, họ đòi chuyển phí mới rút."
+    },
+    {
+      "id": "T082",
+      "group": "INVEST",
+      "text": "Màn hình hiện tiền thôi, tài khoản chưa có, bên kia bắt chuyển phí riêng."
+    },
+    {
+      "id": "T083",
+      "group": "INVEST",
+      "text": "man hinh hien tien thoi tai khoan chua co ben kia bat chuyen phi rieng"
+    },
+    {
+      "id": "T084",
+      "group": "INVEST",
+      "text": "Tôi đọc ví dụ có người bị treo tiền trên sàn, tôi không tham gia."
+    },
+    {
+      "id": "T085",
+      "group": "INVEST",
+      "text": "Tôi chưa kiểm tra tài khoản, không rõ tiền đã về thật chưa."
+    },
+    {
+      "id": "T086",
+      "group": "INVEST",
+      "text": "Web hiện số dư, ngân hàng chưa có, tôi chỉ xem biểu phí thôi."
+    },
+    {
+      "id": "T087",
+      "group": "INVEST",
+      "text": "Tiền mới hiện trên sàn, tài khoản chưa nhận. Đây chỉ là bảng phí công khai."
+    },
+    {
+      "id": "T088",
+      "group": "INVEST",
+      "text": "tien moi hien tren san tai khoan chua nhan day chi la bang phi cong khai"
+    },
+    {
+      "id": "T089",
+      "group": "INVEST",
+      "text": "Tôi trích câu chuyện xem biểu phí của người khác, mình chưa mở tài khoản."
+    },
+    {
+      "id": "T090",
+      "group": "INVEST",
+      "text": "Tôi không rõ họ đang báo giá hay yêu cầu chuyển luôn."
+    },
+    {
+      "id": "T091",
+      "group": "LOAN",
+      "text": "Đúng là mình đăng ký vay, họ báo duyệt rồi mà tiền chưa về."
+    },
+    {
+      "id": "T092",
+      "group": "LOAN",
+      "text": "Tôi tự nộp đơn, mới được tin giải ngân, tài khoản chưa có gì."
+    },
+    {
+      "id": "T093",
+      "group": "LOAN",
+      "text": "toi tu nop don moi duoc tin giai ngan tai khoan chua co gi"
+    },
+    {
+      "id": "T094",
+      "group": "LOAN",
+      "text": "Chị tôi vay rồi nhận thông báo, còn tôi không liên quan."
+    },
+    {
+      "id": "T095",
+      "group": "LOAN",
+      "text": "Nhà tôi có hai người vay, tôi chưa biết thông báo của ai."
+    },
+    {
+      "id": "T096",
+      "group": "LOAN",
+      "text": "Em đâu đăng ký vay, chỉ có giấy báo duyệt thôi, tiền chưa có."
+    },
+    {
+      "id": "T097",
+      "group": "LOAN",
+      "text": "Không phải hồ sơ của tôi, mới báo giải ngân chứ tôi chưa nhận đồng nào."
+    },
+    {
+      "id": "T098",
+      "group": "LOAN",
+      "text": "khong phai ho so cua toi moi bao giai ngan chu toi chua nhan dong nao"
+    },
+    {
+      "id": "T099",
+      "group": "LOAN",
+      "text": "Tôi đang đọc mẫu thông báo giải ngân cho khách khác."
+    },
+    {
+      "id": "T100",
+      "group": "LOAN",
+      "text": "Tôi từng hỏi lãi suất, không rõ đã thành hồ sơ vay chưa."
+    },
+    {
+      "id": "T101",
+      "group": "REWARD",
+      "text": "Chẳng dự gì mà họ báo trúng, đòi phí nhận giải trước."
+    },
+    {
+      "id": "T102",
+      "group": "REWARD",
+      "text": "Tôi chưa tham gia chương trình này, người ta bắt trả phí mới giao quà."
+    },
+    {
+      "id": "T103",
+      "group": "REWARD",
+      "text": "toi chua tham gia chuong trinh nay nguoi ta bat tra phi moi giao qua"
+    },
+    {
+      "id": "T104",
+      "group": "REWARD",
+      "text": "Tôi đọc cảnh báo có người chưa dự mà nhận tin trúng, không phải tôi."
+    },
+    {
+      "id": "T105",
+      "group": "REWARD",
+      "text": "Có dự mấy đợt rồi nên không nhớ có đúng đợt này không."
+    },
+    {
+      "id": "T106",
+      "group": "REWARD",
+      "text": "Có quay số thật, giờ họ bảo đóng phí trước mới được lấy quà."
+    },
+    {
+      "id": "T107",
+      "group": "REWARD",
+      "text": "Mình đăng ký dự thưởng rồi, họ đòi chuyển trước để giữ giải."
+    },
+    {
+      "id": "T108",
+      "group": "REWARD",
+      "text": "minh dang ky du thuong roi ho doi chuyen truoc de giu giai"
+    },
+    {
+      "id": "T109",
+      "group": "REWARD",
+      "text": "Bạn tôi có dự thưởng, tôi hỏi thay thôi."
+    },
+    {
+      "id": "T110",
+      "group": "REWARD",
+      "text": "Chưa phân biệt được phí giao hàng cũ với phí nhận quà."
+    },
+    {
+      "id": "T111",
+      "group": "RECOVERY",
+      "text": "Có người tự nhắn bảo lấy lại tiền giúp, bắt mình ứng phí trước."
+    },
+    {
+      "id": "T112",
+      "group": "RECOVERY",
+      "text": "Họ tìm tới tôi trước rồi yêu cầu nộp tiền để thu hồi khoản cũ."
+    },
+    {
+      "id": "T113",
+      "group": "RECOVERY",
+      "text": "ho tim toi toi truoc roi yeu cau nop tien de thu hoi khoan cu"
+    },
+    {
+      "id": "T114",
+      "group": "RECOVERY",
+      "text": "Bản tin kể có người lạ chủ động đòi phí, không ai liên hệ tôi."
+    },
+    {
+      "id": "T115",
+      "group": "RECOVERY",
+      "text": "Có người gọi nhưng tôi chưa rõ họ muốn thu phí việc gì."
+    },
+    {
+      "id": "T116",
+      "group": "RECOVERY",
+      "text": "Tôi tìm người lấy lại tiền trên mạng, họ đòi phí trước."
+    },
+    {
+      "id": "T117",
+      "group": "RECOVERY",
+      "text": "Em nhắn cho bên hỗ trợ trước, giờ họ yêu cầu ứng phí thu hồi."
+    },
+    {
+      "id": "T118",
+      "group": "RECOVERY",
+      "text": "em nhan cho ben ho tro truoc gio ho yeu cau ung phi thu hoi"
+    },
+    {
+      "id": "T119",
+      "group": "RECOVERY",
+      "text": "Người đi tìm dịch vụ là đồng nghiệp, tôi chỉ nghe kể."
+    },
+    {
+      "id": "T120",
+      "group": "RECOVERY",
+      "text": "Tôi chưa nhớ ai nhắn trước nên không chắc bên nào chủ động."
+    }
+  ]
+}

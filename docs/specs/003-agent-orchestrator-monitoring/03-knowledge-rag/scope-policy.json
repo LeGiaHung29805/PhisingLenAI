@@ -1,0 +1,576 @@
+{
+  "edition": "VN-SCOPE-1.0",
+  "status": "DRAFT_OFFLINE",
+  "max_events": 8,
+  "aliases": {
+    "thật sự": "thật",
+    "hồi nãy": "khi nãy",
+    "giờ ni": "bây giờ",
+    "chừ": "giờ",
+    "hồi sáng": "sáng nay",
+    "của bọn mình": "của tôi",
+    "của tụi tui": "của tôi",
+    "tụi em": "chúng em",
+    "mạ tui": "mẹ tôi",
+    "u tớ": "mẹ tôi",
+    "má mình": "mẹ tôi",
+    "tía tui": "bố tôi",
+    "ba tui": "bố tôi",
+    "chỉ tui": "hướng dẫn cho tôi",
+    "chỉ em": "hướng dẫn cho em",
+    "chỉ mình": "hướng dẫn cho tôi",
+    "bày tui": "hướng dẫn cho tôi",
+    "nhắc tui": "nhắc tôi",
+    "nhắc tớ": "nhắc tôi",
+    "sạp": "quầy",
+    "anh ấy": "người đó",
+    "chị ấy": "người đó",
+    "bả kể": "người khác kể",
+    "ổng kể": "người khác kể",
+    "đỏ": "màu đỏ",
+    "bắt đầu từ": "khởi sự từ",
+    "đơn váy": "món váy",
+    "trừ tiền phí": "khấu trừ phí",
+    "khấu trừ tiền": "khấu trừ số",
+    "gia đình": "cả nhà",
+    "rút lời tiền": "rút tiền lời",
+    "e đứng tên": "em đứng tên",
+    "hỏi họ": "hỏi bên đó",
+    "vừa cài xong": "đã cài xong"
+  },
+  "followups": [
+    "bước kế tiếp",
+    "bước tiếp theo",
+    "nên xử trí",
+    "phải làm sao",
+    "phải làm gì",
+    "chốt lại",
+    "hướng dẫn cho",
+    "làm sao cho",
+    "làm chi cho",
+    "làm gì bây giờ",
+    "nhắc phần",
+    "nhắc chuyện",
+    "nhắc em",
+    "nhắc tôi",
+    "nói lại",
+    "tóm tắt",
+    "nghe lại",
+    "hiện thế nào",
+    "tình hình sao",
+    "tôi cần làm gì",
+    "nên làm chi",
+    "mần chi",
+    "giúp em với",
+    "tính thế nào",
+    "giờ ra sao",
+    "tư vấn giúp",
+    "làm j",
+    "chỉ cách",
+    "vậy sao",
+    "răng giờ",
+    "giờ phải làm j",
+    "gợi ý tiếp",
+    "xử lý tiếp",
+    "hỗ trợ tiếp",
+    "giờ làm gì",
+    "nhắc vụ",
+    "nhắc riêng",
+    "hướng dẫn tôi",
+    "hướng dẫn em",
+    "nhắc lại",
+    "xin hướng dẫn",
+    "tóm ý",
+    "nhac e",
+    "tôi nên bắt đầu",
+    "nên bắt đầu",
+    "bước kế",
+    "giờ nên",
+    "phải xử trí",
+    "tui phải làm",
+    "tui làm sao",
+    "giờ nên mần",
+    "sao nữa",
+    "chỉ tiếp",
+    "tui mần răng",
+    "giờ tui làm chi",
+    "bây giờ tính sao",
+    "giờ xử trí",
+    "nói tóm lại",
+    "chỉ giùm",
+    "cần xử lý thế nào",
+    "tui phải làm răng",
+    "khởi sự từ",
+    "bước nào",
+    "hướng dẫn tiếp",
+    "tiếp theo tôi phải",
+    "giờ sao đây"
+  ],
+  "study": [
+    "trích lời",
+    "trích câu",
+    "dòng chữ",
+    "đang đọc",
+    "trong tài liệu",
+    "tình huống mẫu",
+    "tình huống giả định",
+    "đang soạn",
+    "đang viết",
+    "giáo án",
+    "bài tập",
+    "giảng bài",
+    "người ta ví dụ",
+    "tập huấn",
+    "đang học",
+    "học cách",
+    "dạy học",
+    "bài thuyết trình",
+    "đang viết bài",
+    "ví dụ",
+    "truyện kể",
+    "nghe kể",
+    "đang đọc tin",
+    "phân tích câu",
+    "bài đăng",
+    "bài trên mạng",
+    "nội dung phim",
+    "nói về người",
+    "lời thoại",
+    "đề thi",
+    "đang làm bài"
+  ],
+  "future": [
+    "sắp sửa",
+    "tính sẽ",
+    "tính chuyện",
+    "chưa quyết",
+    "chưa làm",
+    "suýt",
+    "tí nữa sẽ",
+    "dự kiến",
+    "có thể sẽ",
+    "tính chuyển",
+    "tính gửi",
+    "tính bật",
+    "tính nộp",
+    "tính bấm",
+    "tính cài",
+    "dự tính",
+    "sẽ",
+    "mai mới",
+    "muốn thử",
+    "chưa thực hiện",
+    "kế hoạch",
+    "đang tính",
+    "có nên",
+    "sắp"
+  ],
+  "past": [
+    "hôm qua",
+    "hồi trước",
+    "trước kia",
+    "trước đó",
+    "hồi nãy",
+    "khi nãy",
+    "lúc trước",
+    "hôm trước",
+    "tuần rồi",
+    "tuần trước",
+    "tháng trước",
+    "ngày trước",
+    "ban đầu",
+    "lúc đầu",
+    "trước đây",
+    "hồi sáng",
+    "sáng nay",
+    "lần trước",
+    "bữa trước"
+  ],
+  "present": [
+    "bây giờ",
+    "giờ thì",
+    "hiện tại",
+    "hiện giờ",
+    "hôm nay",
+    "lúc này",
+    "lúc ni",
+    "bây chừ",
+    "vừa mới",
+    "giờ",
+    "chừ",
+    "nay",
+    "hiện nay",
+    "mới đây",
+    "hiện",
+    "khi kiểm tra lại",
+    "xác nhận lại"
+  ],
+  "repair": [
+    "xin sửa",
+    "sửa lời",
+    "xác nhận lại",
+    "đúng ra",
+    "coi lại",
+    "nhìn nhầm",
+    "mình nhầm",
+    "tôi nhầm",
+    "tui lộn",
+    "lộn rồi",
+    "đọc nhầm",
+    "nhầm",
+    "nói sai",
+    "xem kỹ",
+    "nhìn lộn",
+    "tui coi lộn",
+    "nhớ nhầm",
+    "nhầm ý",
+    "thực tế",
+    "thực sự",
+    "xác nhận là",
+    "chốt là",
+    "sửa thành",
+    "chọn lại",
+    "xin đính chính",
+    "kiểm tra",
+    "đối lại",
+    "nhìn lại",
+    "mở lại",
+    "nhớ lại",
+    "coi kỹ",
+    "check lại",
+    "thật ra",
+    "đọc lại",
+    "đối chiếu lại",
+    "dò lại",
+    "vừa tra",
+    "quay lại",
+    "làm lại",
+    "đọc kỹ",
+    "đổi lại",
+    "bây giờ là",
+    "làm lại yêu cầu",
+    "đính chính lại",
+    "sửa giúp",
+    "thay đổi rồi",
+    "hiện giờ là",
+    "đối soát lại"
+  ],
+  "outsiders": [
+    "người bên cạnh",
+    "hàng xóm",
+    "đứa bạn",
+    "đồng nghiệp tôi",
+    "đồng nghiệp em",
+    "bạn cùng lớp",
+    "bạn cùng phòng",
+    "người quen của tôi",
+    "nhà bên",
+    "người khác kể",
+    "khách của tôi",
+    "khách khác",
+    "bên kia đường",
+    "của bả",
+    "của ổng",
+    "của nhà khác",
+    "của bạn kia",
+    "của đồng nghiệp",
+    "đứa em kể",
+    "của người ta",
+    "người nhà kể",
+    "chú em kể",
+    "người đó kể"
+  ],
+  "denial": [
+    "chưa từng nói",
+    "tôi chưa nói",
+    "chưa nói",
+    "chẳng nói",
+    "đâu có bảo",
+    "chưa xác nhận",
+    "không hề bảo",
+    "đâu có nói",
+    "không bảo là",
+    "không phải tôi",
+    "chưa dám nói",
+    "không dám chắc",
+    "chưa dám chắc",
+    "không phải chưa",
+    "chưa nói là",
+    "không phải không",
+    "chưa khẳng định",
+    "chả biết",
+    "chả rõ",
+    "hổng chắc",
+    "không dám khẳng định",
+    "chẳng nhớ nổi",
+    "chưa rõ lắm",
+    "không biết của ai",
+    "chưa rõ cái nào",
+    "hổng nhớ",
+    "không nhớ là",
+    "chưa biết bên nào"
+  ],
+  "entities": [
+    "giao dịch",
+    "đợt",
+    "lệnh",
+    "kiện",
+    "gói",
+    "hợp đồng",
+    "khoản",
+    "đơn",
+    "tệp",
+    "điện thoại",
+    "máy",
+    "ứng dụng",
+    "thiết bị",
+    "người",
+    "nơi",
+    "chương trình",
+    "lần",
+    "dịch vụ",
+    "bộ",
+    "hồ sơ",
+    "nhà",
+    "cửa hàng",
+    "phiếu",
+    "quầy",
+    "sạp",
+    "sàn",
+    "việc",
+    "cuộc thi",
+    "lớp",
+    "hội thi",
+    "câu lạc bộ",
+    "phòng",
+    "lô",
+    "suất",
+    "chuyến",
+    "công ty",
+    "vụ",
+    "bọc",
+    "dự án",
+    "nhóm"
+  ],
+  "tags": {
+    "A": [
+      "đầu tiên",
+      "thứ nhất",
+      "đầu",
+      "xanh",
+      "số một"
+    ],
+    "B": [
+      "thứ hai",
+      "thứ nhì",
+      "màu đỏ",
+      "số hai"
+    ],
+    "C": [
+      "thứ ba",
+      "vàng",
+      "số ba"
+    ]
+  },
+  "add": {
+    "NOT_RECEIVED": [
+      "chưa nhận được tiền",
+      "chưa nhận khoản này",
+      "chưa thấy đồng nào về",
+      "chưa thấy tiền đâu",
+      "bên kia chưa được cộng",
+      "phía nhận chưa có tiền",
+      "chưa thấy báo cộng",
+      "người nhận báo chưa có",
+      "chưa nhận xu nào",
+      "bên đó chưa nhận"
+    ],
+    "RECEIVED": [
+      "đã nhận đủ tiền",
+      "bên kia thấy tiền rồi",
+      "phía nhận báo có",
+      "bên kia có tiền rồi"
+    ],
+    "PENDING": [
+      "đang đợi duyệt",
+      "đang chờ ngân hàng",
+      "chưa xử lý xong",
+      "còn chờ"
+    ],
+    "GRANTED": [
+      "đã cho phép truy cập",
+      "đã cho họ bấm máy",
+      "bật trợ năng xong",
+      "lỡ mở trợ năng",
+      "cho bấm từ xa rồi",
+      "đã cho họ điều khiển máy",
+      "lỡ bật trợ năng"
+    ],
+    "REQUESTED": [
+      "chưa cho họ bấm",
+      "chưa bật quyền trợ năng",
+      "chưa cho phép truy cập",
+      "mới hỏi quyền"
+    ],
+    "PART_REFUND": [
+      "hoàn được một phần",
+      "chỉ hoàn nửa",
+      "mới hoàn nửa",
+      "chỉ nhận lại một nửa"
+    ],
+    "PROXY": [
+      "làm hồ sơ hộ",
+      "nộp cho em gái",
+      "làm cho con",
+      "nộp cho mẹ"
+    ],
+    "DOC_SENT": [
+      "đã gửi ảnh đi",
+      "gửi đi rồi",
+      "đã gửi bản scan"
+    ],
+    "ACCESS_GIVEN": [
+      "đã mở quyền",
+      "lỡ bật trợ năng",
+      "đã cho phép truy cập"
+    ],
+    "CHANGED": [
+      "đổi người thụ hưởng",
+      "thay chỗ nhận",
+      "người nhận tiền là bên khác",
+      "gửi qua tài khoản đứng tên người mới",
+      "người nhận tiền là bên khác",
+      "tài khoản đứng tên người mới",
+      "đổi chỗ nhận",
+      "thay đổi số nhận",
+      "đổi tài khoản nhận tiền"
+    ],
+    "SWITCHED": [
+      "đổi người thụ hưởng",
+      "đổi chủ nhận cọc"
+    ],
+    "APPROVED": [
+      "đã đồng ý đăng nhập",
+      "đã xác nhận trên máy",
+      "đã xác nhận máy mới"
+    ],
+    "SCANNED": [
+      "chưa cho đăng nhập",
+      "quét mã chưa duyệt",
+      "mới quét mã thôi"
+    ],
+    "DENIED": [
+      "không nhờ",
+      "không nhờ ai cả",
+      "không nhờ gì"
+    ],
+    "ONE": [
+      "chỉ có một kiện",
+      "có một kiện duy nhất",
+      "mỗi một gói"
+    ],
+    "INSTALLED": [
+      "cài vô máy rồi",
+      "đã cài vào điện thoại",
+      "đã cài lên máy"
+    ],
+    "MATCH": [
+      "mã y hệt",
+      "mã ni y hệt",
+      "mã trùng khớp"
+    ],
+    "MISMATCH": [
+      "mã ni không khớp",
+      "mã này không khớp"
+    ],
+    "DEBITED": [
+      "trừ tiền mất rồi",
+      "mất tiền trong tài khoản",
+      "bị trừ rồi",
+      "đã trừ vào số dư"
+    ],
+    "AGREED": [
+      "xác nhận đã nhờ"
+    ],
+    "SELF": [
+      "e dung ten"
+    ],
+    "NOTICE": [
+      "mới nhận thông báo duyệt"
+    ],
+    "FEE_EXTRA": [
+      "chuyển phí bên ngoài",
+      "chuyển thêm tiền phí"
+    ]
+  },
+  "forward": [
+    [
+      "DOWNLOADED",
+      "INSTALLED"
+    ],
+    [
+      "REQUESTED",
+      "GRANTED"
+    ],
+    [
+      "SCANNED",
+      "APPROVED"
+    ],
+    [
+      "UNPAID",
+      "PART_PAID"
+    ],
+    [
+      "FEE_UNPAID",
+      "FEE_SENT"
+    ],
+    [
+      "DOC_LOCAL",
+      "DOC_SENT"
+    ],
+    [
+      "NOTICE",
+      "DISBURSED"
+    ],
+    [
+      "PENDING",
+      "DEBITED"
+    ],
+    [
+      "NOT_RECEIVED",
+      "RECEIVED"
+    ],
+    [
+      "PART_REFUND",
+      "FULL_REFUND"
+    ],
+    [
+      "DISPLAY",
+      "CREDITED"
+    ],
+    [
+      "ACCESS_DENIED",
+      "ACCESS_GIVEN"
+    ],
+    [
+      "SAME",
+      "CHANGED"
+    ],
+    [
+      "UNCHANGED",
+      "SWITCHED"
+    ],
+    [
+      "IN_APP",
+      "OUTSIDE"
+    ],
+    [
+      "FEE_DEDUCT",
+      "FEE_EXTRA"
+    ],
+    [
+      "BUY_MORE",
+      "PAY_FEE"
+    ]
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "version": "eng02-action-draft-1",
+  "state": "DRAFT",
+  "p2_mode": "SHADOW",
+  "hit_policy": "FIRST",
+  "thresholds": [
+    "0.35",
+    "0.65",
+    "0.85"
+  ],
+  "weights": {
+    "CTX_R01": "0.12",
+    "CTX_R02": "0.10",
+    "CTX_R03": "0.18",
+    "CTX_R04": "0",
+    "CTX_R05": "0",
+    "CTX_R06": "0.15",
+    "CTX_R07": "0.10"
+  },
+  "rules": [
+    {
+      "id": "A01",
+      "all": [
+        "SECRET"
+      ],
+      "action": "PROTECT"
+    },
+    {
+      "id": "A02",
+      "all": [
+        "INSTALL"
+      ],
+      "action": "STOP_INSTALL"
+    },
+    {
+      "id": "A03",
+      "all": [
+        "PAY",
+        "URGENT"
+      ],
+      "action": "VERIFY_CHANNEL"
+    },
+    {
+      "id": "A04",
+      "all": [
+        "PAY",
+        "STRANGER"
+      ],
+      "action": "VERIFY_CHANNEL"
+    },
+    {
+      "id": "A05",
+      "all": [
+        "HIGH"
+      ],
+      "action": "VERIFY_CHANNEL"
+    },
+    {
+      "id": "A06",
+      "all": [
+        "PAY"
+      ],
+      "action": "VERIFY_CHANNEL"
+    },
+    {
+      "id": "A07",
+      "all": [
+        "URGENT"
+      ],
+      "action": "VERIFY_CHANNEL"
+    },
+    {
+      "id": "A08",
+      "all": [
+        "STRANGER"
+      ],
+      "action": "VERIFY_CHANNEL"
+    },
+    {
+      "id": "A09",
+      "all": [
+        "CLAIM"
+      ],
+      "action": "VERIFY_CHANNEL"
+    },
+    {
+      "id": "A10",
+      "all": [
+        "LIMITED"
+      ],
+      "action": "LIMITED"
+    },
+    {
+      "id": "A11",
+      "all": [],
+      "action": "REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "V7E297ADB",
+    "group": "BANK",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "BANK",
+        "mode": "ANSWER",
+        "facts": [
+          "PENDING"
+        ]
+      },
+      {
+        "topic": "BANK",
+        "mode": "ANSWER",
+        "facts": [
+          "PENDING",
+          "NOT_RECEIVED"
+        ]
+      },
+      {
+        "topic": "BANK",
+        "mode": "ANSWER",
+        "facts": [
+          "DEBITED",
+          "NOT_RECEIVED"
+        ]
+      },
+      {
+        "topic": "BANK",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "topic": "BANK",
+        "mode": "CLARIFY",
+        "facts": []
+      }
+    ]
+  },
+  {
+    "id": "V5CE4EF74",
+    "group": "BANK",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "BANK",
+        "mode": "ANSWER",
+        "facts": [
+          "DEBITED"
+        ]
+      },
+      {
+        "topic": "BANK",
+        "mode": "ANSWER",
+        "facts": [
+          "DEBITED",
+          "NOT_RECEIVED"
+        ]
+      },
+      {
+        "topic": "BANK",
+        "mode": "ANSWER",
+        "facts": [
+          "DEBITED",
+          "RECEIVED"
+        ]
+      },
+      {
+        "topic": "BANK",
+        "mode": "RETRACT",
+        "facts": [
+          "DEBITED"
+        ]
+      },
+      {
+        "topic": "BANK",
+        "mode": "ANSWER",
+        "facts": [
+          "DEBITED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V9269E0D1",
+    "group": "DELIVERY",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "DELIVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "MULTIPLE"
+        ]
+      },
+      {
+        "topic": "DELIVERY",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "topic": "DELIVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "ONE"
+        ]
+      },
+      {
+        "topic": "DELIVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "ONE",
+          "MISMATCH"
+        ]
+      },
+      {
+        "topic": "DELIVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "ONE",
+          "MISMATCH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VD507CA43",
+    "group": "DELIVERY",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "DELIVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "MULTIPLE"
+        ]
+      },
+      {
+        "topic": "DELIVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "MULTIPLE",
+          "MISMATCH"
+        ]
+      },
+      {
+        "topic": "DELIVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "MULTIPLE",
+          "MATCH"
+        ]
+      },
+      {
+        "topic": "DELIVERY",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "topic": "DELIVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "MULTIPLE",
+          "MATCH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V21A0B8E6",
+    "group": "PUBLIC",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "DOWNLOADED"
+        ]
+      },
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "DOWNLOADED",
+          "REQUESTED"
+        ]
+      },
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "INSTALLED",
+          "REQUESTED"
+        ]
+      },
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "INSTALLED",
+          "GRANTED"
+        ]
+      },
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "INSTALLED",
+          "GRANTED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VBCBF276F",
+    "group": "PUBLIC",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "INSTALLED"
+        ]
+      },
+      {
+        "topic": "PUBLIC",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "REQUESTED"
+        ]
+      },
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "REQUESTED",
+          "INSTALLED"
+        ]
+      },
+      {
+        "topic": "PUBLIC",
+        "mode": "ANSWER",
+        "facts": [
+          "REQUESTED",
+          "INSTALLED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V73AE4FE4",
+    "group": "JOB",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "JOB",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID"
+        ]
+      },
+      {
+        "topic": "JOB",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID",
+          "SAME"
+        ]
+      },
+      {
+        "topic": "JOB",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID",
+          "CHANGED"
+        ]
+      },
+      {
+        "topic": "JOB",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID",
+          "CHANGED"
+        ]
+      },
+      {
+        "topic": "JOB",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID",
+          "CHANGED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V5B735704",
+    "group": "JOB",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "JOB",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID"
+        ]
+      },
+      {
+        "topic": "JOB",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID",
+          "CHANGED"
+        ]
+      },
+      {
+        "topic": "JOB",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "topic": "JOB",
+        "mode": "RETRACT",
+        "facts": [
+          "PART_PAID"
+        ]
+      },
+      {
+        "topic": "JOB",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V81B6CE70",
+    "group": "SHOP",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "SHOP",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_REFUND"
+        ]
+      },
+      {
+        "topic": "SHOP",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_REFUND",
+          "IN_APP"
+        ]
+      },
+      {
+        "topic": "SHOP",
+        "mode": "ANSWER",
+        "facts": [
+          "FULL_REFUND",
+          "IN_APP"
+        ]
+      },
+      {
+        "topic": "SHOP",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "topic": "SHOP",
+        "mode": "CLARIFY",
+        "facts": []
+      }
+    ]
+  },
+  {
+    "id": "VFFBB2224",
+    "group": "SHOP",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "SHOP",
+        "mode": "ANSWER",
+        "facts": [
+          "OUTSIDE"
+        ]
+      },
+      {
+        "topic": "SHOP",
+        "mode": "ANSWER",
+        "facts": [
+          "OUTSIDE",
+          "FULL_REFUND"
+        ]
+      },
+      {
+        "topic": "SHOP",
+        "mode": "ANSWER",
+        "facts": [
+          "OUTSIDE",
+          "PART_REFUND"
+        ]
+      },
+      {
+        "topic": "SHOP",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_REFUND",
+          "IN_APP"
+        ]
+      },
+      {
+        "topic": "SHOP",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_REFUND",
+          "IN_APP"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VC7F86F35",
+    "group": "SOCIAL",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "SOCIAL",
+        "mode": "ANSWER",
+        "facts": [
+          "SCANNED"
+        ]
+      },
+      {
+        "topic": "SOCIAL",
+        "mode": "ANSWER",
+        "facts": [
+          "SCANNED",
+          "AGREED"
+        ]
+      },
+      {
+        "topic": "SOCIAL",
+        "mode": "ANSWER",
+        "facts": [
+          "APPROVED",
+          "AGREED"
+        ]
+      },
+      {
+        "topic": "SOCIAL",
+        "mode": "ANSWER",
+        "facts": [
+          "APPROVED",
+          "DENIED"
+        ]
+      },
+      {
+        "topic": "SOCIAL",
+        "mode": "ANSWER",
+        "facts": [
+          "APPROVED",
+          "DENIED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VBCCF178F",
+    "group": "SOCIAL",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "SOCIAL",
+        "mode": "ANSWER",
+        "facts": [
+          "APPROVED"
+        ]
+      },
+      {
+        "topic": "SOCIAL",
+        "mode": "ANSWER",
+        "facts": [
+          "APPROVED",
+          "AGREED"
+        ]
+      },
+      {
+        "topic": "SOCIAL",
+        "mode": "RETRACT",
+        "facts": [
+          "APPROVED"
+        ]
+      },
+      {
+        "topic": "SOCIAL",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "topic": "SOCIAL",
+        "mode": "ANSWER",
+        "facts": [
+          "APPROVED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V919ACADD",
+    "group": "EDU",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "EDU",
+        "mode": "ANSWER",
+        "facts": [
+          "PROXY"
+        ]
+      },
+      {
+        "topic": "EDU",
+        "mode": "ANSWER",
+        "facts": [
+          "PROXY",
+          "DOC_LOCAL"
+        ]
+      },
+      {
+        "topic": "EDU",
+        "mode": "ANSWER",
+        "facts": [
+          "PROXY",
+          "DOC_SENT"
+        ]
+      },
+      {
+        "topic": "EDU",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "topic": "EDU",
+        "mode": "ANSWER",
+        "facts": [
+          "PROXY",
+          "DOC_SENT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V46309FE6",
+    "group": "EDU",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "EDU",
+        "mode": "ANSWER",
+        "facts": [
+          "SELF"
+        ]
+      },
+      {
+        "topic": "EDU",
+        "mode": "ANSWER",
+        "facts": [
+          "SELF",
+          "DOC_SENT"
+        ]
+      },
+      {
+        "topic": "EDU",
+        "mode": "RETRACT",
+        "facts": [
+          "SELF"
+        ]
+      },
+      {
+        "topic": "EDU",
+        "mode": "ANSWER",
+        "facts": [
+          "SELF",
+          "DOC_LOCAL"
+        ]
+      },
+      {
+        "topic": "EDU",
+        "mode": "ANSWER",
+        "facts": [
+          "SELF",
+          "DOC_LOCAL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V5925D80B",
+    "group": "TRAVEL",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "TRAVEL",
+        "mode": "ANSWER",
+        "facts": [
+          "ABSENT"
+        ]
+      },
+      {
+        "topic": "TRAVEL",
+        "mode": "ANSWER",
+        "facts": [
+          "ABSENT",
+          "SWITCHED"
+        ]
+      },
+      {
+        "topic": "TRAVEL",
+        "mode": "ANSWER",
+        "facts": [
+          "FOUND",
+          "SWITCHED"
+        ]
+      },
+      {
+        "topic": "TRAVEL",
+        "mode": "ANSWER",
+        "facts": [
+          "FOUND",
+          "UNCHANGED"
+        ]
+      },
+      {
+        "topic": "TRAVEL",
+        "mode": "ANSWER",
+        "facts": [
+          "FOUND",
+          "UNCHANGED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VFA7AD845",
+    "group": "TRAVEL",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "TRAVEL",
+        "mode": "ANSWER",
+        "facts": [
+          "FOUND"
+        ]
+      },
+      {
+        "topic": "TRAVEL",
+        "mode": "ANSWER",
+        "facts": [
+          "FOUND",
+          "SWITCHED"
+        ]
+      },
+      {
+        "topic": "TRAVEL",
+        "mode": "RETRACT",
+        "facts": [
+          "FOUND"
+        ]
+      },
+      {
+        "topic": "TRAVEL",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "topic": "TRAVEL",
+        "mode": "ANSWER",
+        "facts": [
+          "ABSENT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V70992778",
+    "group": "INVEST",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "INVEST",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY"
+        ]
+      },
+      {
+        "topic": "INVEST",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY",
+          "FEE_EXTRA"
+        ]
+      },
+      {
+        "topic": "INVEST",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY",
+          "FEE_DEDUCT"
+        ]
+      },
+      {
+        "topic": "INVEST",
+        "mode": "ANSWER",
+        "facts": [
+          "CREDITED",
+          "FEE_DEDUCT"
+        ]
+      },
+      {
+        "topic": "INVEST",
+        "mode": "ANSWER",
+        "facts": [
+          "CREDITED",
+          "FEE_DEDUCT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V902D93C0",
+    "group": "INVEST",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "INVEST",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY"
+        ]
+      },
+      {
+        "topic": "INVEST",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY",
+          "FEE_EXTRA"
+        ]
+      },
+      {
+        "topic": "INVEST",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "topic": "INVEST",
+        "mode": "RETRACT",
+        "facts": [
+          "DISPLAY"
+        ]
+      },
+      {
+        "topic": "INVEST",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V827F72BC",
+    "group": "LOAN",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "RELATIVE"
+        ]
+      },
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "RELATIVE",
+          "NOTICE"
+        ]
+      },
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "OWN",
+          "NOTICE"
+        ]
+      },
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "OWN",
+          "DISBURSED"
+        ]
+      },
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "OWN",
+          "DISBURSED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VB46BF21D",
+    "group": "LOAN",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "OWN"
+        ]
+      },
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "OWN",
+          "NOTICE"
+        ]
+      },
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "RELATIVE",
+          "NOTICE"
+        ]
+      },
+      {
+        "topic": "LOAN",
+        "mode": "RETRACT",
+        "facts": [
+          "NOTICE"
+        ]
+      },
+      {
+        "topic": "LOAN",
+        "mode": "ANSWER",
+        "facts": [
+          "NOTICE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VBEA770CE",
+    "group": "REWARD",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "REWARD",
+        "mode": "ANSWER",
+        "facts": [
+          "NO_ENTRY"
+        ]
+      },
+      {
+        "topic": "REWARD",
+        "mode": "ANSWER",
+        "facts": [
+          "NO_ENTRY",
+          "PAY_FEE"
+        ]
+      },
+      {
+        "topic": "REWARD",
+        "mode": "ANSWER",
+        "facts": [
+          "ENTERED",
+          "PAY_FEE"
+        ]
+      },
+      {
+        "topic": "REWARD",
+        "mode": "ANSWER",
+        "facts": [
+          "ENTERED",
+          "BUY_MORE"
+        ]
+      },
+      {
+        "topic": "REWARD",
+        "mode": "ANSWER",
+        "facts": [
+          "ENTERED",
+          "BUY_MORE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V2EDECF3A",
+    "group": "REWARD",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "REWARD",
+        "mode": "ANSWER",
+        "facts": [
+          "ENTERED"
+        ]
+      },
+      {
+        "topic": "REWARD",
+        "mode": "ANSWER",
+        "facts": [
+          "ENTERED",
+          "PAY_FEE"
+        ]
+      },
+      {
+        "topic": "REWARD",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "topic": "REWARD",
+        "mode": "RETRACT",
+        "facts": [
+          "ENTERED"
+        ]
+      },
+      {
+        "topic": "REWARD",
+        "mode": "ANSWER",
+        "facts": [
+          "ENTERED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VC280A566",
+    "group": "RECOVERY",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_UNPAID"
+        ]
+      },
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_UNPAID",
+          "ACCESS_DENIED"
+        ]
+      },
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_DENIED"
+        ]
+      },
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_GIVEN"
+        ]
+      },
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_GIVEN"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "V7BF9CC67",
+    "group": "RECOVERY",
+    "slice": "standard",
+    "expected": [
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT"
+        ]
+      },
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_DENIED"
+        ]
+      },
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_GIVEN"
+        ]
+      },
+      {
+        "topic": "RECOVERY",
+        "mode": "RETRACT",
+        "facts": [
+          "FEE_SENT"
+        ]
+      },
+      {
+        "topic": "RECOVERY",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT"
+        ]
+      }
+    ]
+  }
+]

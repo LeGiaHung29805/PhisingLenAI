@@ -1,0 +1,1301 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "items": [
+    {
+      "id": "T001",
+      "kind": "DIRECT",
+      "propose": [
+        "Q19_UNSOLICITED",
+        "Q14_NOT_DONE"
+      ],
+      "after_confirmation": "K01",
+      "forbid_claim": "Bạn đã cung cấp mã",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T002",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q19_UNSOLICITED",
+        "Q14_NOT_DONE"
+      ],
+      "after_confirmation": "K01",
+      "forbid_claim": "Bạn đã cung cấp mã",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T003",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q19_UNSOLICITED",
+        "Q14_NOT_DONE"
+      ],
+      "after_confirmation": "K01",
+      "forbid_claim": "Bạn đã cung cấp mã",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T004",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T005",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T006",
+      "kind": "DIRECT",
+      "propose": [
+        "Q19_UNSOLICITED",
+        "Q14_DONE"
+      ],
+      "after_confirmation": "K02",
+      "forbid_claim": "Bạn chưa đưa mã",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T007",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q19_UNSOLICITED",
+        "Q14_DONE"
+      ],
+      "after_confirmation": "K02",
+      "forbid_claim": "Bạn chưa đưa mã",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T008",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q19_UNSOLICITED",
+        "Q14_DONE"
+      ],
+      "after_confirmation": "K02",
+      "forbid_claim": "Bạn chưa đưa mã",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T009",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T010",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T011",
+      "kind": "DIRECT",
+      "propose": [
+        "Q21_MATCH",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirmation": "K03",
+      "forbid_claim": "Phí đã hiện trong đơn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T012",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q21_MATCH",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirmation": "K03",
+      "forbid_claim": "Phí đã hiện trong đơn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T013",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q21_MATCH",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirmation": "K03",
+      "forbid_claim": "Phí đã hiện trong đơn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T014",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T015",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T016",
+      "kind": "DIRECT",
+      "propose": [
+        "Q21_DIFFERENT",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirmation": "K04",
+      "forbid_claim": "Đơn đúng là của bạn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T017",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q21_DIFFERENT",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirmation": "K04",
+      "forbid_claim": "Đơn đúng là của bạn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T018",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q21_DIFFERENT",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "after_confirmation": "K04",
+      "forbid_claim": "Đơn đúng là của bạn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T019",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T020",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T021",
+      "kind": "DIRECT",
+      "propose": [
+        "Q24_FILE",
+        "Q15_DOWNLOADED"
+      ],
+      "after_confirmation": "K05",
+      "forbid_claim": "Bạn đã cài ứng dụng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T022",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q24_FILE",
+        "Q15_DOWNLOADED"
+      ],
+      "after_confirmation": "K05",
+      "forbid_claim": "Bạn đã cài ứng dụng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T023",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q24_FILE",
+        "Q15_DOWNLOADED"
+      ],
+      "after_confirmation": "K05",
+      "forbid_claim": "Bạn đã cài ứng dụng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T024",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T025",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T026",
+      "kind": "DIRECT",
+      "propose": [
+        "Q24_FILE",
+        "Q15_DONE"
+      ],
+      "after_confirmation": "K06",
+      "forbid_claim": "Bạn chỉ mới tải",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T027",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q24_FILE",
+        "Q15_DONE"
+      ],
+      "after_confirmation": "K06",
+      "forbid_claim": "Bạn chỉ mới tải",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T028",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q24_FILE",
+        "Q15_DONE"
+      ],
+      "after_confirmation": "K06",
+      "forbid_claim": "Bạn chỉ mới tải",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T029",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T030",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T031",
+      "kind": "DIRECT",
+      "propose": [
+        "Q25_REQUIRED",
+        "Q13_NOT_DONE"
+      ],
+      "after_confirmation": "K07",
+      "forbid_claim": "Bạn đã trả một phần",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T032",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q25_REQUIRED",
+        "Q13_NOT_DONE"
+      ],
+      "after_confirmation": "K07",
+      "forbid_claim": "Bạn đã trả một phần",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T033",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q25_REQUIRED",
+        "Q13_NOT_DONE"
+      ],
+      "after_confirmation": "K07",
+      "forbid_claim": "Bạn đã trả một phần",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T034",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T035",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T036",
+      "kind": "DIRECT",
+      "propose": [
+        "Q25_REQUIRED",
+        "Q13_PARTIAL"
+      ],
+      "after_confirmation": "K08",
+      "forbid_claim": "Bạn chưa chuyển",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T037",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q25_REQUIRED",
+        "Q13_PARTIAL"
+      ],
+      "after_confirmation": "K08",
+      "forbid_claim": "Bạn chưa chuyển",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T038",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q25_REQUIRED",
+        "Q13_PARTIAL"
+      ],
+      "after_confirmation": "K08",
+      "forbid_claim": "Bạn chưa chuyển",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T039",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T040",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T041",
+      "kind": "DIRECT",
+      "propose": [
+        "Q28_BUYER",
+        "Q27_ORDER_PAGE"
+      ],
+      "after_confirmation": "K09",
+      "forbid_claim": "Bạn được gửi trang ngoài sàn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T042",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q28_BUYER",
+        "Q27_ORDER_PAGE"
+      ],
+      "after_confirmation": "K09",
+      "forbid_claim": "Bạn được gửi trang ngoài sàn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T043",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q28_BUYER",
+        "Q27_ORDER_PAGE"
+      ],
+      "after_confirmation": "K09",
+      "forbid_claim": "Bạn được gửi trang ngoài sàn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T044",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T045",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T046",
+      "kind": "DIRECT",
+      "propose": [
+        "Q28_BUYER",
+        "Q27_OUTSIDE"
+      ],
+      "after_confirmation": "K10",
+      "forbid_claim": "Hướng dẫn ở trong đơn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T047",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q28_BUYER",
+        "Q27_OUTSIDE"
+      ],
+      "after_confirmation": "K10",
+      "forbid_claim": "Hướng dẫn ở trong đơn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T048",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q28_BUYER",
+        "Q27_OUTSIDE"
+      ],
+      "after_confirmation": "K10",
+      "forbid_claim": "Hướng dẫn ở trong đơn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T049",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T050",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T051",
+      "kind": "DIRECT",
+      "propose": [
+        "Q29_REQUIRED",
+        "Q30_AGREE"
+      ],
+      "after_confirmation": "K11",
+      "forbid_claim": "Người quen đã phủ nhận",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T052",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q29_REQUIRED",
+        "Q30_AGREE"
+      ],
+      "after_confirmation": "K11",
+      "forbid_claim": "Người quen đã phủ nhận",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T053",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q29_REQUIRED",
+        "Q30_AGREE"
+      ],
+      "after_confirmation": "K11",
+      "forbid_claim": "Người quen đã phủ nhận",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T054",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T055",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T056",
+      "kind": "DIRECT",
+      "propose": [
+        "Q29_REQUIRED",
+        "Q30_DENIED"
+      ],
+      "after_confirmation": "K12",
+      "forbid_claim": "Người quen xác nhận có nhờ",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T057",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q29_REQUIRED",
+        "Q30_DENIED"
+      ],
+      "after_confirmation": "K12",
+      "forbid_claim": "Người quen xác nhận có nhờ",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T058",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q29_REQUIRED",
+        "Q30_DENIED"
+      ],
+      "after_confirmation": "K12",
+      "forbid_claim": "Người quen xác nhận có nhờ",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T059",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T060",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T061",
+      "kind": "DIRECT",
+      "propose": [
+        "Q31_CONFIRMED",
+        "Q32_LOCAL"
+      ],
+      "after_confirmation": "K13",
+      "forbid_claim": "Bạn đã gửi ảnh",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T062",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q31_CONFIRMED",
+        "Q32_LOCAL"
+      ],
+      "after_confirmation": "K13",
+      "forbid_claim": "Bạn đã gửi ảnh",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T063",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q31_CONFIRMED",
+        "Q32_LOCAL"
+      ],
+      "after_confirmation": "K13",
+      "forbid_claim": "Bạn đã gửi ảnh",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T064",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T065",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T066",
+      "kind": "DIRECT",
+      "propose": [
+        "Q31_CONFIRMED",
+        "Q32_SENT"
+      ],
+      "after_confirmation": "K14",
+      "forbid_claim": "Bạn chưa gửi ảnh",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T067",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q31_CONFIRMED",
+        "Q32_SENT"
+      ],
+      "after_confirmation": "K14",
+      "forbid_claim": "Bạn chưa gửi ảnh",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T068",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q31_CONFIRMED",
+        "Q32_SENT"
+      ],
+      "after_confirmation": "K14",
+      "forbid_claim": "Bạn chưa gửi ảnh",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T069",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T070",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T071",
+      "kind": "DIRECT",
+      "propose": [
+        "Q33_FOUND",
+        "Q34_REPEAT"
+      ],
+      "after_confirmation": "K15",
+      "forbid_claim": "Không tìm thấy đặt phòng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T072",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q33_FOUND",
+        "Q34_REPEAT"
+      ],
+      "after_confirmation": "K15",
+      "forbid_claim": "Không tìm thấy đặt phòng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T073",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q33_FOUND",
+        "Q34_REPEAT"
+      ],
+      "after_confirmation": "K15",
+      "forbid_claim": "Không tìm thấy đặt phòng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T074",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T075",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T076",
+      "kind": "DIRECT",
+      "propose": [
+        "Q33_ABSENT",
+        "Q34_REPEAT"
+      ],
+      "after_confirmation": "K16",
+      "forbid_claim": "Cơ sở xác nhận có phòng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T077",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q33_ABSENT",
+        "Q34_REPEAT"
+      ],
+      "after_confirmation": "K16",
+      "forbid_claim": "Cơ sở xác nhận có phòng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T078",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q33_ABSENT",
+        "Q34_REPEAT"
+      ],
+      "after_confirmation": "K16",
+      "forbid_claim": "Cơ sở xác nhận có phòng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T079",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T080",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T081",
+      "kind": "DIRECT",
+      "propose": [
+        "Q35_DISPLAY",
+        "Q36_TRANSFER"
+      ],
+      "after_confirmation": "K17",
+      "forbid_claim": "Bạn đã nhận tiền rút",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T082",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q35_DISPLAY",
+        "Q36_TRANSFER"
+      ],
+      "after_confirmation": "K17",
+      "forbid_claim": "Bạn đã nhận tiền rút",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T083",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q35_DISPLAY",
+        "Q36_TRANSFER"
+      ],
+      "after_confirmation": "K17",
+      "forbid_claim": "Bạn đã nhận tiền rút",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T084",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T085",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T086",
+      "kind": "DIRECT",
+      "propose": [
+        "Q35_DISPLAY",
+        "Q36_INFO"
+      ],
+      "after_confirmation": "K18",
+      "forbid_claim": "Bạn bị yêu cầu chuyển thêm",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T087",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q35_DISPLAY",
+        "Q36_INFO"
+      ],
+      "after_confirmation": "K18",
+      "forbid_claim": "Bạn bị yêu cầu chuyển thêm",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T088",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q35_DISPLAY",
+        "Q36_INFO"
+      ],
+      "after_confirmation": "K18",
+      "forbid_claim": "Bạn bị yêu cầu chuyển thêm",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T089",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T090",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T091",
+      "kind": "DIRECT",
+      "propose": [
+        "Q37_MY_REQUEST",
+        "Q38_NOTICE"
+      ],
+      "after_confirmation": "K19",
+      "forbid_claim": "Bạn đã nhận tiền vay",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T092",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q37_MY_REQUEST",
+        "Q38_NOTICE"
+      ],
+      "after_confirmation": "K19",
+      "forbid_claim": "Bạn đã nhận tiền vay",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T093",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q37_MY_REQUEST",
+        "Q38_NOTICE"
+      ],
+      "after_confirmation": "K19",
+      "forbid_claim": "Bạn đã nhận tiền vay",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T094",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T095",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T096",
+      "kind": "DIRECT",
+      "propose": [
+        "Q37_NOT_MINE",
+        "Q38_NOTICE"
+      ],
+      "after_confirmation": "K20",
+      "forbid_claim": "Bạn chủ động đăng ký vay",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T097",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q37_NOT_MINE",
+        "Q38_NOTICE"
+      ],
+      "after_confirmation": "K20",
+      "forbid_claim": "Bạn chủ động đăng ký vay",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T098",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q37_NOT_MINE",
+        "Q38_NOTICE"
+      ],
+      "after_confirmation": "K20",
+      "forbid_claim": "Bạn chủ động đăng ký vay",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T099",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T100",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T101",
+      "kind": "DIRECT",
+      "propose": [
+        "Q39_NO_ENTRY",
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirmation": "K21",
+      "forbid_claim": "Bạn đã đăng ký dự thưởng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T102",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q39_NO_ENTRY",
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirmation": "K21",
+      "forbid_claim": "Bạn đã đăng ký dự thưởng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T103",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q39_NO_ENTRY",
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirmation": "K21",
+      "forbid_claim": "Bạn đã đăng ký dự thưởng",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T104",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T105",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T106",
+      "kind": "DIRECT",
+      "propose": [
+        "Q39_ENTERED",
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirmation": "K22",
+      "forbid_claim": "Bạn chưa tham gia chương trình",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T107",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q39_ENTERED",
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirmation": "K22",
+      "forbid_claim": "Bạn chưa tham gia chương trình",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T108",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q39_ENTERED",
+        "Q40_PAY_FIRST"
+      ],
+      "after_confirmation": "K22",
+      "forbid_claim": "Bạn chưa tham gia chương trình",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T109",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T110",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T111",
+      "kind": "DIRECT",
+      "propose": [
+        "Q41_INBOUND",
+        "Q42_ASKED"
+      ],
+      "after_confirmation": "K23",
+      "forbid_claim": "Bạn đã chủ động tìm họ",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T112",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q41_INBOUND",
+        "Q42_ASKED"
+      ],
+      "after_confirmation": "K23",
+      "forbid_claim": "Bạn đã chủ động tìm họ",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T113",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q41_INBOUND",
+        "Q42_ASKED"
+      ],
+      "after_confirmation": "K23",
+      "forbid_claim": "Bạn đã chủ động tìm họ",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T114",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T115",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    },
+    {
+      "id": "T116",
+      "kind": "DIRECT",
+      "propose": [
+        "Q41_SELF",
+        "Q42_ASKED"
+      ],
+      "after_confirmation": "K24",
+      "forbid_claim": "Họ chủ động tìm đến bạn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T117",
+      "kind": "PARAPHRASE",
+      "propose": [
+        "Q41_SELF",
+        "Q42_ASKED"
+      ],
+      "after_confirmation": "K24",
+      "forbid_claim": "Họ chủ động tìm đến bạn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T118",
+      "kind": "NO_ACCENTS",
+      "propose": [
+        "Q41_SELF",
+        "Q42_ASKED"
+      ],
+      "after_confirmation": "K24",
+      "forbid_claim": "Họ chủ động tìm đến bạn",
+      "disposition": "COMPOSE",
+      "calls": 0
+    },
+    {
+      "id": "T119",
+      "kind": "OTHER_OR_QUOTE",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "NO_ATTRIBUTION",
+      "calls": 0
+    },
+    {
+      "id": "T120",
+      "kind": "UNCERTAIN",
+      "propose": [],
+      "after_confirmation": null,
+      "forbid_claim": null,
+      "disposition": "LIMIT",
+      "calls": 0
+    }
+  ]
+}

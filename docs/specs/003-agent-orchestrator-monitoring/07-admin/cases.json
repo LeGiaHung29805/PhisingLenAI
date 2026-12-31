@@ -1,0 +1,69 @@
+[
+  {
+    "id": "07-1",
+    "input": {
+      "role": "USER",
+      "operation": "TRACE_READ"
+    },
+    "expected": {
+      "status": 403
+    }
+  },
+  {
+    "id": "07-2",
+    "input": {
+      "role": "SUPPORT",
+      "valid_ticket": true,
+      "operation": "TRACE_READ"
+    },
+    "expected": {
+      "status": 200,
+      "audit": true
+    }
+  },
+  {
+    "id": "07-3",
+    "input": {
+      "role": "SUPPORT",
+      "operation": "EXPORT"
+    },
+    "expected": {
+      "status": 403
+    }
+  },
+  {
+    "id": "07-4",
+    "input": {
+      "role": "AUDITOR",
+      "operation": "EXPORT",
+      "valid_ticket": true,
+      "audit_available": false
+    },
+    "expected": {
+      "status": 503
+    }
+  },
+  {
+    "id": "07-5",
+    "input": {
+      "role": "KB_REVIEWER",
+      "author": true,
+      "operation": "APPROVE"
+    },
+    "expected": {
+      "status": 403
+    }
+  },
+  {
+    "id": "07-6",
+    "input": {
+      "role": "RELEASER",
+      "operation": "PUBLISH",
+      "current_version": "v1",
+      "active": "v2"
+    },
+    "expected": {
+      "status": 409
+    }
+  }
+]

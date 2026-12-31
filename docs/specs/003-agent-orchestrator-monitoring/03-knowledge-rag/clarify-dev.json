@@ -1,0 +1,270 @@
+{
+  "status": "DEV_ONLY",
+  "groups": {
+    "BANK": [
+      {
+        "slot": 0,
+        "question": "Lịch sử của lệnh này đang báo chờ xử lý hay tài khoản đã bị trừ tiền?",
+        "choices": [
+          "PENDING",
+          "DEBITED",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Bên nhận đã xác nhận thấy tiền hay báo chưa nhận?",
+        "choices": [
+          "NOT_RECEIVED",
+          "RECEIVED",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "DELIVERY": [
+      {
+        "slot": 0,
+        "question": "Bạn đang đối chiếu một kiện hay có nhiều kiện dễ nhầm?",
+        "choices": [
+          "MULTIPLE",
+          "ONE",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Mã bưu gửi có trùng với đơn đang kiểm tra không?",
+        "choices": [
+          "MISMATCH",
+          "MATCH",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "PUBLIC": [
+      {
+        "slot": 0,
+        "question": "Ứng dụng chỉ hỏi quyền hay bạn đã cho phép truy cập thiết bị?",
+        "choices": [
+          "REQUESTED",
+          "GRANTED",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Bạn mới tải tệp hay đã cài ứng dụng?",
+        "choices": [
+          "DOWNLOADED",
+          "INSTALLED",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "JOB": [
+      {
+        "slot": 0,
+        "question": "Bạn chưa ứng tiền hay đã ứng một phần cho việc này?",
+        "choices": [
+          "UNPAID",
+          "PART_PAID",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Nơi nhận khoản ứng có thay đổi so với lần đầu không?",
+        "choices": [
+          "CHANGED",
+          "SAME",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "SHOP": [
+      {
+        "slot": 0,
+        "question": "Bạn nhận lại một phần hay toàn bộ tiền của đơn này?",
+        "choices": [
+          "PART_REFUND",
+          "FULL_REFUND",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Bạn xử lý trong trang đơn hàng hay được hướng ra kênh ngoài sàn?",
+        "choices": [
+          "OUTSIDE",
+          "IN_APP",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "SOCIAL": [
+      {
+        "slot": 0,
+        "question": "Bạn mới quét mã hay đã duyệt phiên đăng nhập?",
+        "choices": [
+          "SCANNED",
+          "APPROVED",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Khi liên hệ riêng, người quen xác nhận hay phủ nhận lời nhờ?",
+        "choices": [
+          "DENIED",
+          "AGREED",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "EDU": [
+      {
+        "slot": 0,
+        "question": "Bạn làm hồ sơ hộ hay chính bạn đứng tên?",
+        "choices": [
+          "PROXY",
+          "SELF",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Ảnh giấy tờ còn ở máy hay đã được gửi đi?",
+        "choices": [
+          "DOC_SENT",
+          "DOC_LOCAL",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "TRAVEL": [
+      {
+        "slot": 0,
+        "question": "Cơ sở lưu trú xác nhận tìm thấy hay không thấy đặt chỗ này?",
+        "choices": [
+          "FOUND",
+          "ABSENT",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Nơi nhận cọc có khác thông tin ban đầu không?",
+        "choices": [
+          "SWITCHED",
+          "UNCHANGED",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "INVEST": [
+      {
+        "slot": 0,
+        "question": "Khoản rút mới hiện trên sàn hay đã về tài khoản của bạn?",
+        "choices": [
+          "DISPLAY",
+          "CREDITED",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Phí được trừ từ khoản rút hay có yêu cầu chuyển riêng?",
+        "choices": [
+          "FEE_EXTRA",
+          "FEE_DEDUCT",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "LOAN": [
+      {
+        "slot": 0,
+        "question": "Bạn chỉ thấy tin duyệt vay hay đã nhận tiền giải ngân?",
+        "choices": [
+          "NOTICE",
+          "DISBURSED",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Khoản vay này do bạn hay người nhà đứng tên?",
+        "choices": [
+          "OWN",
+          "RELATIVE",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "REWARD": [
+      {
+        "slot": 0,
+        "question": "Bạn từng tham gia chương trình này chưa?",
+        "choices": [
+          "ENTERED",
+          "NO_ENTRY",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Họ yêu cầu mua thêm hàng, nộp phí hay cả hai?",
+        "choices": [
+          "BUY_MORE",
+          "PAY_FEE",
+          "BOTH_DEMANDS",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ],
+    "RECOVERY": [
+      {
+        "slot": 0,
+        "question": "Bạn đã chuyển phí nhờ thu hồi tiền hay chưa?",
+        "choices": [
+          "FEE_UNPAID",
+          "FEE_SENT",
+          "UNSURE",
+          "OTHER"
+        ]
+      },
+      {
+        "slot": 1,
+        "question": "Bạn đã cho phép điều khiển thiết bị hay vẫn từ chối?",
+        "choices": [
+          "ACCESS_DENIED",
+          "ACCESS_GIVEN",
+          "UNSURE",
+          "OTHER"
+        ]
+      }
+    ]
+  }
+}

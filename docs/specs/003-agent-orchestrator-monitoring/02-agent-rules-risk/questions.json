@@ -1,0 +1,942 @@
+{
+  "edition": "QB-VI-2",
+  "state": "DRAFT",
+  "items": [
+    {
+      "id": "Q01",
+      "key": "CTX_R01",
+      "kind": "FACT",
+      "gate": "PAY_OR_DEADLINE",
+      "variants": [
+        "Ngoài thời hạn trên trang, người gửi có giục bạn làm ngay không?",
+        "Trong tin riêng, người gửi có thúc bạn thực hiện ngay không?"
+      ],
+      "why": "Để tách áp lực từ người gửi khỏi đồng hồ trên trang.",
+      "effect": "Đối chiếu trước khi làm theo lời giục.",
+      "options": [
+        {
+          "code": "Q01_YES",
+          "label": "Có",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R01",
+            "value": "YES"
+          }
+        },
+        {
+          "code": "Q01_NO",
+          "label": "Không",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R01",
+            "value": "NO"
+          }
+        },
+        {
+          "code": "Q01_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R01",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q01_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "key": "CTX_R02",
+      "kind": "FACT",
+      "gate": "KNOWN_SENDER_EXISTS",
+      "variants": [
+        "Bạn có nhận liên kết từ người chưa quen không?",
+        "Người gửi đường dẫn có phải là người lạ với bạn không?"
+      ],
+      "why": "Để chọn cách kiểm tra người gửi.",
+      "effect": "Dùng kênh liên hệ đã biết.",
+      "options": [
+        {
+          "code": "Q02_YES",
+          "label": "Có",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R02",
+            "value": "YES"
+          }
+        },
+        {
+          "code": "Q02_NO",
+          "label": "Không",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R02",
+            "value": "NO"
+          }
+        },
+        {
+          "code": "Q02_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R02",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q02_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "key": "CTX_R03",
+      "kind": "FACT",
+      "gate": "SECRET_GAP",
+      "variants": [
+        "Trong tin riêng, họ có đòi mật khẩu hoặc mã xác nhận không?",
+        "Người gửi có yêu cầu bạn đưa mật khẩu hay mã xác thực cho họ không?"
+      ],
+      "why": "Chỉ chọn câu trả lời, đừng gửi mã hay mật khẩu.",
+      "effect": "Giữ chỉ dẫn bảo vệ bí mật.",
+      "options": [
+        {
+          "code": "Q03_YES",
+          "label": "Có",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R03",
+            "value": "YES"
+          }
+        },
+        {
+          "code": "Q03_NO",
+          "label": "Không",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R03",
+            "value": "NO"
+          }
+        },
+        {
+          "code": "Q03_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R03",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q03_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "key": "CTX_R04",
+      "kind": "FACT",
+      "gate": "BRAND_GAP",
+      "variants": [
+        "Người gửi có tự nhận là đại diện một tổ chức không?",
+        "Trong tin riêng, họ có nói mình thay mặt một đơn vị không?"
+      ],
+      "why": "Để biết có cần đối chiếu với tổ chức được nhắc đến.",
+      "effect": "Tìm kênh độc lập của tổ chức.",
+      "options": [
+        {
+          "code": "Q04_YES",
+          "label": "Có",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R04",
+            "value": "YES"
+          }
+        },
+        {
+          "code": "Q04_NO",
+          "label": "Không",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R04",
+            "value": "NO"
+          }
+        },
+        {
+          "code": "Q04_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R04",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q04_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "key": "CTX_R05",
+      "kind": "FACT",
+      "gate": "CHECK_GAP",
+      "variants": [
+        "Bạn đã kiểm tra yêu cầu qua kênh độc lập chưa?",
+        "Bạn đã tự tìm một kênh khác để đối chiếu yêu cầu này chưa?"
+      ],
+      "why": "Để tránh đề nghị bạn lặp lại việc đã làm.",
+      "effect": "Điều chỉnh cách nhắc, không hạ cảnh báo.",
+      "options": [
+        {
+          "code": "Q05_YES",
+          "label": "Có",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R05",
+            "value": "YES"
+          }
+        },
+        {
+          "code": "Q05_NO",
+          "label": "Không",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R05",
+            "value": "NO"
+          }
+        },
+        {
+          "code": "Q05_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R05",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q05_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "key": "CTX_R06",
+      "kind": "FACT",
+      "gate": "INSTALL_GAP",
+      "variants": [
+        "Người gửi có yêu cầu cài ứng dụng từ liên kết khác không?",
+        "Trong tin riêng, họ có gửi đường dẫn khác và bảo bạn cài ứng dụng từ đó không?"
+      ],
+      "why": "Để phân biệt yêu cầu cài thêm với trang đang xem.",
+      "effect": "Dừng cài từ liên kết.",
+      "options": [
+        {
+          "code": "Q06_YES",
+          "label": "Có",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R06",
+            "value": "YES"
+          }
+        },
+        {
+          "code": "Q06_NO",
+          "label": "Không",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R06",
+            "value": "NO"
+          }
+        },
+        {
+          "code": "Q06_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R06",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q06_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "key": "CTX_R07",
+      "kind": "FACT",
+      "gate": "REWARD_GAP",
+      "variants": [
+        "Trong tin nhắn riêng, họ có hứa thêm phần thưởng không?",
+        "Ngoài nội dung trên trang, người gửi có hứa tặng thêm quà hoặc lợi ích không?"
+      ],
+      "why": "Để tách lời hứa riêng khỏi quảng cáo trên trang.",
+      "effect": "Đối chiếu điều kiện nhận thưởng.",
+      "options": [
+        {
+          "code": "Q07_YES",
+          "label": "Có",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R07",
+            "value": "YES"
+          }
+        },
+        {
+          "code": "Q07_NO",
+          "label": "Không",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R07",
+            "value": "NO"
+          }
+        },
+        {
+          "code": "Q07_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "FACT",
+            "key": "CTX_R07",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q07_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "key": "ORIGIN",
+      "kind": "CONTEXT",
+      "gate": "ORIGIN_GAP",
+      "variants": [
+        "Bạn mở liên kết này từ đâu?",
+        "Bạn thấy đường dẫn lần đầu ở kênh nào?"
+      ],
+      "why": "Để chọn nơi đối chiếu phù hợp.",
+      "effect": "Thay kênh hướng dẫn.",
+      "options": [
+        {
+          "code": "Q08_MESSAGE",
+          "label": "Tin nhắn",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORIGIN",
+            "value": "MESSAGE"
+          }
+        },
+        {
+          "code": "Q08_EMAIL",
+          "label": "Email",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORIGIN",
+            "value": "EMAIL"
+          }
+        },
+        {
+          "code": "Q08_AD",
+          "label": "Quảng cáo",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORIGIN",
+            "value": "AD"
+          }
+        },
+        {
+          "code": "Q08_SEARCH",
+          "label": "Tự tìm",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORIGIN",
+            "value": "SEARCH"
+          }
+        },
+        {
+          "code": "Q08_QR",
+          "label": "Quét mã",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORIGIN",
+            "value": "QR"
+          }
+        },
+        {
+          "code": "Q08_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORIGIN",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q08_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "key": "RELATION",
+      "kind": "CONTEXT",
+      "gate": "RELATION_GAP",
+      "variants": [
+        "Người gửi liên hệ với bạn với tư cách nào?",
+        "Họ nói họ là ai đối với bạn?"
+      ],
+      "why": "Chỉ cần chọn nhóm, không cần nêu tên.",
+      "effect": "Chọn cách xác minh người liên hệ.",
+      "options": [
+        {
+          "code": "Q09_PERSONAL",
+          "label": "Người quen",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "RELATION",
+            "value": "PERSONAL"
+          }
+        },
+        {
+          "code": "Q09_SERVICE",
+          "label": "Đơn vị dịch vụ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "RELATION",
+            "value": "SERVICE"
+          }
+        },
+        {
+          "code": "Q09_EMPLOYER",
+          "label": "Bên tuyển dụng",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "RELATION",
+            "value": "EMPLOYER"
+          }
+        },
+        {
+          "code": "Q09_OTHER",
+          "label": "Trường hợp khác",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "RELATION",
+            "value": "OTHER"
+          }
+        },
+        {
+          "code": "Q09_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "RELATION",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q09_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "key": "EXPECTATION",
+      "kind": "CONTEXT",
+      "gate": "PAY_GAP",
+      "variants": [
+        "Bạn có đang chờ khoản thu này không?",
+        "Trước khi nhận link, bạn đã biết sẽ có khoản phí này chưa?"
+      ],
+      "why": "Để đối chiếu với yêu cầu bạn đã biết.",
+      "effect": "Nhắc kiểm tra đơn hoặc thỏa thuận gốc.",
+      "options": [
+        {
+          "code": "Q10_EXPECTED",
+          "label": "Có dự kiến",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "EXPECTATION",
+            "value": "EXPECTED"
+          }
+        },
+        {
+          "code": "Q10_UNEXPECTED",
+          "label": "Không dự kiến",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "EXPECTATION",
+            "value": "UNEXPECTED"
+          }
+        },
+        {
+          "code": "Q10_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "EXPECTATION",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q10_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "key": "CHECK_PATH",
+      "kind": "CONTEXT",
+      "gate": "CHECK_DETAIL",
+      "variants": [
+        "Bạn đã đối chiếu bằng cách nào?",
+        "Bạn dùng kênh nào để kiểm tra lại?"
+      ],
+      "why": "Hỏi lại chính người gửi có thể chưa đủ để đối chiếu.",
+      "effect": "Điều chỉnh gợi ý kênh.",
+      "options": [
+        {
+          "code": "Q11_SAME",
+          "label": "Hỏi lại người gửi",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_PATH",
+            "value": "SAME"
+          }
+        },
+        {
+          "code": "Q11_INDEPENDENT",
+          "label": "Kênh tự tìm",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_PATH",
+            "value": "INDEPENDENT"
+          }
+        },
+        {
+          "code": "Q11_NONE",
+          "label": "Chưa kiểm tra",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_PATH",
+            "value": "NONE"
+          }
+        },
+        {
+          "code": "Q11_UNREACHABLE",
+          "label": "Không liên hệ được",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_PATH",
+            "value": "UNREACHABLE"
+          }
+        },
+        {
+          "code": "Q11_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_PATH",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q11_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "key": "CHECK_RESULT",
+      "kind": "CONTEXT",
+      "gate": "INDEPENDENT_CHECK",
+      "variants": [
+        "Kết quả đối chiếu thế nào?",
+        "Kênh bạn tự tìm có xác nhận đúng yêu cầu này không?"
+      ],
+      "why": "Để xử lý trường hợp có thông tin trái nhau.",
+      "effect": "Nêu bất nhất hoặc giới hạn.",
+      "options": [
+        {
+          "code": "Q12_AGREE",
+          "label": "Trùng khớp",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_RESULT",
+            "value": "AGREE"
+          }
+        },
+        {
+          "code": "Q12_DENY",
+          "label": "Phủ nhận",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_RESULT",
+            "value": "DENY"
+          }
+        },
+        {
+          "code": "Q12_PARTIAL",
+          "label": "Chỉ xác nhận một phần",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_RESULT",
+            "value": "PARTIAL"
+          }
+        },
+        {
+          "code": "Q12_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHECK_RESULT",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q12_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "key": "PAID",
+      "kind": "CONTEXT",
+      "gate": "PAY_STAGE",
+      "variants": [
+        "Bạn đã thực hiện khoản thanh toán này chưa?",
+        "Bạn đã chuyển tiền cho yêu cầu đang kiểm tra chưa?"
+      ],
+      "why": "Không cần nhập số tiền hoặc thông tin tài khoản.",
+      "effect": "Chuyển sang hướng dẫn sau giao dịch nếu đã trả.",
+      "options": [
+        {
+          "code": "Q13_DONE",
+          "label": "Đã thanh toán",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "PAID",
+            "value": "DONE"
+          }
+        },
+        {
+          "code": "Q13_PARTIAL",
+          "label": "Đã trả một phần",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "PAID",
+            "value": "PARTIAL"
+          }
+        },
+        {
+          "code": "Q13_NOT_DONE",
+          "label": "Chưa thanh toán",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "PAID",
+            "value": "NOT_DONE"
+          }
+        },
+        {
+          "code": "Q13_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "PAID",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q13_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "key": "SHARED",
+      "kind": "CONTEXT",
+      "gate": "SECRET_STAGE",
+      "variants": [
+        "Bạn đã gửi mã hoặc mật khẩu cho người liên hệ chưa?",
+        "Bạn đã chia sẻ thông tin xác thực với người gửi chưa?"
+      ],
+      "why": "Chỉ chọn trạng thái, tuyệt đối không điền giá trị.",
+      "effect": "Chọn hướng dẫn sau khi đã chia sẻ.",
+      "options": [
+        {
+          "code": "Q14_DONE",
+          "label": "Đã chia sẻ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "SHARED",
+            "value": "DONE"
+          }
+        },
+        {
+          "code": "Q14_NOT_DONE",
+          "label": "Chưa chia sẻ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "SHARED",
+            "value": "NOT_DONE"
+          }
+        },
+        {
+          "code": "Q14_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "SHARED",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q14_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "key": "INSTALLED",
+      "kind": "CONTEXT",
+      "gate": "APP_STAGE",
+      "variants": [
+        "Bạn đã cài ứng dụng được giới thiệu chưa?",
+        "Ứng dụng họ yêu cầu đã được cài trên máy bạn chưa?"
+      ],
+      "why": "Để hướng dẫn đúng bước hiện tại.",
+      "effect": "Phân biệt đã cài với chỉ tải.",
+      "options": [
+        {
+          "code": "Q15_DONE",
+          "label": "Đã cài",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "INSTALLED",
+            "value": "DONE"
+          }
+        },
+        {
+          "code": "Q15_DOWNLOADED",
+          "label": "Chỉ tải",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "INSTALLED",
+            "value": "DOWNLOADED"
+          }
+        },
+        {
+          "code": "Q15_NOT_DONE",
+          "label": "Chưa tải",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "INSTALLED",
+            "value": "NOT_DONE"
+          }
+        },
+        {
+          "code": "Q15_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "INSTALLED",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q15_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "key": "VISIT",
+      "kind": "CONTEXT",
+      "gate": "VISIT_GAP",
+      "variants": [
+        "Bạn đã làm gì trên trang này?",
+        "Bạn đã thao tác đến bước nào trên trang?"
+      ],
+      "why": "Để phân biệt mở trang với gửi thông tin.",
+      "effect": "Chọn lưu ý sau thao tác, không suy loại dữ liệu.",
+      "options": [
+        {
+          "code": "Q16_NOT_OPENED",
+          "label": "Chưa mở",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "VISIT",
+            "value": "NOT_OPENED"
+          }
+        },
+        {
+          "code": "Q16_VIEWED",
+          "label": "Chỉ xem",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "VISIT",
+            "value": "VIEWED"
+          }
+        },
+        {
+          "code": "Q16_SUBMITTED",
+          "label": "Đã gửi biểu mẫu",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "VISIT",
+            "value": "SUBMITTED"
+          }
+        },
+        {
+          "code": "Q16_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "VISIT",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q16_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "key": "ORDER",
+      "kind": "CONTEXT",
+      "gate": "PARCEL_GAP",
+      "variants": [
+        "Bạn có đang chờ đơn giao hàng liên quan không?",
+        "Bạn có đơn hàng nào đang chờ nhận trong tình huống này không?"
+      ],
+      "why": "Để chọn cách đối chiếu đơn, không cần mã đơn.",
+      "effect": "Nhắc đối chiếu lịch sử mua hàng.",
+      "options": [
+        {
+          "code": "Q17_PENDING",
+          "label": "Có đơn đang chờ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORDER",
+            "value": "PENDING"
+          }
+        },
+        {
+          "code": "Q17_NONE",
+          "label": "Không có đơn",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORDER",
+            "value": "NONE"
+          }
+        },
+        {
+          "code": "Q17_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "ORDER",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q17_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "key": "CHANGE",
+      "kind": "CONTEXT",
+      "gate": "PAY_CHANGE",
+      "variants": [
+        "Thông tin nhận tiền có khác thỏa thuận trước đây không?",
+        "Bên yêu cầu có đổi nơi nhận tiền so với lần thỏa thuận không?"
+      ],
+      "why": "Chỉ chọn tình trạng, không nhập số tài khoản.",
+      "effect": "Nhắc đối chiếu lại thỏa thuận.",
+      "options": [
+        {
+          "code": "Q18_CHANGED",
+          "label": "Đã thay đổi",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHANGE",
+            "value": "CHANGED"
+          }
+        },
+        {
+          "code": "Q18_SAME",
+          "label": "Không đổi",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHANGE",
+            "value": "SAME"
+          }
+        },
+        {
+          "code": "Q18_NO_PRIOR",
+          "label": "Chưa từng thỏa thuận",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHANGE",
+            "value": "NO_PRIOR"
+          }
+        },
+        {
+          "code": "Q18_UNKNOWN",
+          "label": "Chưa rõ",
+          "write": {
+            "kind": "CONTEXT",
+            "key": "CHANGE",
+            "value": "UNKNOWN"
+          }
+        },
+        {
+          "code": "Q18_SKIP",
+          "label": "Bỏ qua ý này",
+          "write": null
+        }
+      ]
+    }
+  ]
+}

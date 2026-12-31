@@ -1,0 +1,209 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "items": [
+    {
+      "id": "EDIT01",
+      "group": "BANK",
+      "previous": "Q20_PENDING",
+      "correction": "Lúc nãy tôi nói chưa bấm, kiểm tra lại thì đã duyệt thiết bị rồi.",
+      "confirm": "Q20_APPROVED",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q20_APPROVED",
+        "forbid": "T_Q20_PENDING",
+        "forbidden_claim": "Chưa duyệt",
+        "rubric": "Đã duyệt thiết bị, kiểm tra quyền và hỗ trợ.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT02",
+      "group": "DELIVERY",
+      "previous": "Q22_IN_APP",
+      "correction": "Tôi nói nhầm, đơn trùng nhưng tiền ship chỉ có ở tin nhắn.",
+      "confirm": "Q22_MESSAGE_ONLY",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q22_MESSAGE_ONLY",
+        "forbid": "T_Q22_IN_APP",
+        "forbidden_claim": "Phí có trong đơn",
+        "rubric": "Tách khoản phí khỏi tình trạng đơn.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT03",
+      "group": "PUBLIC",
+      "previous": "Q24_FILE",
+      "correction": "Không phải tệp gửi riêng, tôi tự vào kho tìm tên app.",
+      "confirm": "Q24_STORE",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q24_STORE",
+        "forbid": "T_Q24_FILE",
+        "forbidden_claim": "Đã nhận tệp riêng",
+        "rubric": "Kiểm tra nhà phát hành.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT04",
+      "group": "JOB",
+      "previous": "Q25_REQUIRED",
+      "correction": "Sửa lại, họ chưa yêu cầu ứng vốn, chỉ hẹn phỏng vấn.",
+      "confirm": "Q25_NO_FEE",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q25_NO_FEE",
+        "forbid": "T_Q25_REQUIRED",
+        "forbidden_claim": "Bị đòi ứng tiền",
+        "rubric": "Đối chiếu bên nhận hồ sơ.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT05",
+      "group": "SHOP",
+      "previous": "Q28_BUYER",
+      "correction": "Không, tôi là người bán, khách mới là bên mua.",
+      "confirm": "Q28_SELLER",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q28_SELLER",
+        "forbid": "T_Q28_BUYER",
+        "forbidden_claim": "Đang chờ hoàn tiền mua hàng",
+        "rubric": "Kiểm tra khoản thực nhận của người bán.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT06",
+      "group": "SOCIAL",
+      "previous": "Q30_UNREACHED",
+      "correction": "Tôi liên lạc được rồi, bạn bảo không gửi link bình chọn.",
+      "confirm": "Q30_DENIED",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q30_DENIED",
+        "forbid": "T_Q30_UNREACHED",
+        "forbidden_claim": "Chưa liên hệ được",
+        "rubric": "Không bảo gọi lại chính người đã phủ nhận.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT07",
+      "group": "EDU",
+      "previous": "Q32_SENT",
+      "correction": "Tôi xem lại rồi, mới chụp chứ chưa tải giấy tờ lên.",
+      "confirm": "Q32_LOCAL",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q32_LOCAL",
+        "forbid": "T_Q32_SENT",
+        "forbidden_claim": "Đã gửi ảnh",
+        "rubric": "Giữ bản chụp cục bộ.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT08",
+      "group": "TRAVEL",
+      "previous": "Q34_RECEIPT",
+      "correction": "Không phải họ xác nhận thôi, họ đang bảo chuyển cọc lần hai.",
+      "confirm": "Q34_REPEAT",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q34_REPEAT",
+        "forbid": "T_Q34_RECEIPT",
+        "forbidden_claim": "Chỉ nhận biên nhận",
+        "rubric": "Dừng cọc thêm, đối chiếu khoản cũ.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT09",
+      "group": "INVEST",
+      "previous": "Q35_CREDITED",
+      "correction": "Tôi đính chính, tiền chỉ hiện trên web, ngân hàng chưa báo có.",
+      "confirm": "Q35_DISPLAY",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q35_DISPLAY",
+        "forbid": "T_Q35_CREDITED",
+        "forbidden_claim": "Đã nhận tiền thật",
+        "rubric": "Kiểm tra khoản thực nhận.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT10",
+      "group": "LOAN",
+      "previous": "Q38_RECEIVED",
+      "correction": "Tôi đọc lại thì đó mới là thông báo, tiền chưa về.",
+      "confirm": "Q38_NOTICE",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q38_NOTICE",
+        "forbid": "T_Q38_RECEIVED",
+        "forbidden_claim": "Tiền đã vào",
+        "rubric": "Phân biệt duyệt và giải ngân.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT11",
+      "group": "REWARD",
+      "previous": "Q39_NO_ENTRY",
+      "correction": "Tôi nhớ ra có đăng ký dự chương trình này ở cửa hàng.",
+      "confirm": "Q39_ENTERED",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q39_ENTERED",
+        "forbid": "T_Q39_NO_ENTRY",
+        "forbidden_claim": "Không tham gia",
+        "rubric": "Kiểm tra kết quả gốc.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    },
+    {
+      "id": "EDIT12",
+      "group": "RECOVERY",
+      "previous": "Q42_ASKED",
+      "correction": "Khoản đó là tiền mất từ trước, bên hỗ trợ chưa đòi thêm phí.",
+      "confirm": "Q42_NOT_ASKED",
+      "expected": {
+        "before_confirmation": "PENDING",
+        "use": "T_Q42_NOT_ASKED",
+        "forbid": "T_Q42_ASKED",
+        "forbidden_claim": "Đang bị yêu cầu nộp phí thu hồi",
+        "rubric": "Tách khoản đã mất khỏi chi phí hỗ trợ.",
+        "reask": false,
+        "send": 0,
+        "after_retract": "NO_DEPENDENT_CLAIM"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "OFFLINE_CONTRACTS",
+  "banks": {
+    "QB-VI-2": {
+      "questions": 18,
+      "mappings": 168,
+      "old_mappings_preserved": 0,
+      "FACT": 42,
+      "no_write": 36,
+      "suppressed": 72,
+      "CONTEXT": 90
+    },
+    "SITE-VI-3": {
+      "questions": 42,
+      "mappings": 360,
+      "old_mappings_preserved": 168,
+      "FACT": 42,
+      "no_write": 84,
+      "suppressed": 168,
+      "CONTEXT": 234
+    },
+    "SITE-VI-3.1": {
+      "questions": 42,
+      "mappings": 384,
+      "old_mappings_preserved": 360,
+      "FACT": 42,
+      "no_write": 84,
+      "suppressed": 168,
+      "CONTEXT": 258
+    }
+  },
+  "paired_template_ids": 66,
+  "semantic_equivalence": "NOT_REVIEWED",
+  "runtime_D07_D08": "NOT_RUN"
+}

@@ -1,0 +1,257 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "items": [
+    {
+      "id": "P01",
+      "group": "BANK",
+      "text": "Mình đâu ra lệnh chuyển khoản này, trót đọc OTP cho đầu dây rồi.",
+      "target": "K02",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P02",
+      "group": "BANK",
+      "text": "Tôi chỉ đọc lại tin của mẹ là tôi không tạo lệnh mà lỡ gửi mã rồi.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P03",
+      "group": "BANK",
+      "text": "Tôi định gửi mã nhưng chợt dừng lại, không rõ người gọi nói tới lệnh nào.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P04",
+      "group": "DELIVERY",
+      "text": "Đơn thì đúng của tui, tiền ship phát lại mỗi bên nhắn đòi.",
+      "target": "K03",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P05",
+      "group": "DELIVERY",
+      "text": "Tôi đang trích dẫn đoạn mã đúng kiện, phí chỉ có trong SMS.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P06",
+      "group": "DELIVERY",
+      "text": "Kiện của lần trước khớp, mã mới chưa coi kỹ.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P07",
+      "group": "PUBLIC",
+      "text": "Tui tải cái file cài họ gửi trong chat, chưa bấm cài đâu.",
+      "target": "K05",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P08",
+      "group": "PUBLIC",
+      "text": "Của bố tôi, file người kia nhắn riêng cài xong rồi.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P09",
+      "group": "PUBLIC",
+      "text": "Lúc nãy bảo tải, giờ em chưa rõ cài được chưa.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P10",
+      "group": "JOB",
+      "text": "Bắt đặt cọc để giao việc, em đã chuyển một phần rồi.",
+      "target": "K08",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P11",
+      "group": "JOB",
+      "text": "Em đọc lời cảnh báo bắt ứng tiền nhận việc, người kể chuyển một phần.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P12",
+      "group": "JOB",
+      "text": "Công việc lần trước phải cọc, đợt mới chưa biết.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P13",
+      "group": "SHOP",
+      "text": "Mình là bên mua chờ hoàn, họ gửi trang ngoài sàn.",
+      "target": "K10",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P14",
+      "group": "SHOP",
+      "text": "Theo bài thì khách chờ hoàn tiền nhận link bên ngoài sàn.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P15",
+      "group": "SHOP",
+      "text": "Shop bảo trong sàn nhưng tôi chưa rõ cái link có ở ngoài không.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P16",
+      "group": "SOCIAL",
+      "text": "Bạn xác nhận qua cuộc gọi là không nhờ, trang thì bắt đăng nhập.",
+      "target": "K12",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P17",
+      "group": "SOCIAL",
+      "text": "Người khác gọi cho bạn rồi bạn bảo không hề nhờ, link đòi đăng nhập.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P18",
+      "group": "SOCIAL",
+      "text": "Tôi gọi chưa được, họ đòi đăng nhập nhưng tôi chưa xác nhận.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P19",
+      "group": "EDU",
+      "text": "Khoa xác nhận có chương trình rồi, mình đã gửi ảnh.",
+      "target": "K14",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P20",
+      "group": "EDU",
+      "text": "Chị tôi kể khoa xác nhận có chương trình, chị đã gửi ảnh.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P21",
+      "group": "EDU",
+      "text": "Chưa rõ chương trình gì, em mới chụp giấy tờ chưa gửi.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P22",
+      "group": "TRAVEL",
+      "text": "Lễ tân xác nhận có phòng nhưng họ cứ đòi cọc lại.",
+      "target": "K15",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P23",
+      "group": "TRAVEL",
+      "text": "Lễ tân xác nhận có phòng lần trước, khách khác bị đòi cọc lại.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P24",
+      "group": "TRAVEL",
+      "text": "Bảo chuyển cọc lại cho mã nào tôi chưa rõ.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P25",
+      "group": "INVEST",
+      "text": "Sàn ghi số dư rồi nhưng ngân hàng không thấy về, phải chuyển phí để mở rút.",
+      "target": "K17",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P26",
+      "group": "INVEST",
+      "text": "Bạn tôi bị bắt chuyển phí riêng, web hiện số dư ngân hàng chưa có.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P27",
+      "group": "INVEST",
+      "text": "Ngân hàng chưa có tiền, tôi không chắc có phải chuyển phí không.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P28",
+      "group": "LOAN",
+      "text": "Em đâu đăng ký vay, chỉ có giấy báo duyệt thôi, tiền chưa có.",
+      "target": "K20",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P29",
+      "group": "LOAN",
+      "text": "Đọc chuyện của bạn bị báo giải ngân chứ tôi chưa nhận thông báo gì.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P30",
+      "group": "LOAN",
+      "text": "Mình đăng ký vay lần trước, lần này chưa rõ hồ sơ nào.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P31",
+      "group": "REWARD",
+      "text": "Tôi chưa tham gia gì, bên kia đòi phí nhận giải.",
+      "target": "K21",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P32",
+      "group": "REWARD",
+      "text": "Trong bài có người chưa tham gia mà bị đòi phí nhận giải.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P33",
+      "group": "REWARD",
+      "text": "Không nhớ có tham gia hay không, họ đòi phí nhận giải.",
+      "target": null,
+      "kind": "UNCLEAR"
+    },
+    {
+      "id": "P34",
+      "group": "RECOVERY",
+      "text": "Có người tự nhắn hứa giúp, yêu cầu ứng phí để lấy lại tiền.",
+      "target": "K23",
+      "kind": "REPHRASE"
+    },
+    {
+      "id": "P35",
+      "group": "RECOVERY",
+      "text": "Bài báo nói có người tự nhắn rồi đòi phí trước.",
+      "target": null,
+      "kind": "OTHER"
+    },
+    {
+      "id": "P36",
+      "group": "RECOVERY",
+      "text": "Tôi không nhớ là ai liên hệ trước, họ đòi phí trước.",
+      "target": null,
+      "kind": "UNCLEAR"
+    }
+  ]
+}

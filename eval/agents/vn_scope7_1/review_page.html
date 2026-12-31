@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Thẩm định lời tư vấn · Phiếu độc lập</title>
+<style>
+:root{color-scheme:light;--paper:#f5f6f5;--ink:#172f37;--sub:#52696e;--dark:#12333d;--green:#006a56;--mint:#e1f4ed;--edge:#d6e1df;--focus:#e29234}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.52 "Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{color:white;background:var(--dark)}
+main,.wrap{max-width:1176px;margin:auto;padding:0 24px}
+.wrap,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wrap{padding-block:16px}
+.actions{justify-content:flex-start;gap:8px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{display:grid;place-items:center;width:36px;height:36px;background:#b2e6cf;color:var(--dark);font-weight:750;border-radius:50%}
+header small{display:block;color:#c8dddb;font-size:13px}
+h1,h2,p,ol,fieldset{margin:0}
+h1{font-size:clamp(21px,2.6vw,28px);line-height:1.25;letter-spacing:-.5px}
+h2{font-size:19px;line-height:1.4}
+button,input{font:inherit}
+button{padding:10px 14px;color:var(--ink);background:white;border:1px solid #c0d1ce;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600}
+button:hover:not(:disabled){background:#edf6f1;border-color:var(--green)}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover:not(:disabled){background:#005443}
+button:disabled{opacity:.52;cursor:default}
+header button{color:white;background:transparent;border-color:#779496}
+header button:hover:not(:disabled){color:var(--dark)}
+header button.final{background:#b2e6cf;color:#0f392e;border-color:transparent}
+:focus-visible,.option:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+main{padding-block:24px 36px}
+.meta,.small,summary{color:var(--sub);font-size:14px}
+.meta{font-variant-numeric:tabular-nums}
+summary{font-weight:600;color:var(--green);cursor:pointer}
+details p{margin-top:8px;max-width:85ch;font-size:15px}
+#notice{color:var(--sub);margin:10px 0 18px;font-size:14px}
+#notice.bad{color:#9f281e;font-weight:650}
+progress{display:block;width:100%;height:7px;border:none;border-radius:12px;overflow:hidden;margin:14px 0 0;accent-color:var(--green);background:#d9e4df}
+progress::-webkit-progress-bar{background:#d9e4df}
+progress::-webkit-progress-value{background:var(--green)}
+.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:20px;align-items:start;margin:14px 0}
+.panel{min-width:0;background:white;border:1px solid var(--edge);border-radius:16px;padding:23px;box-shadow:0 4px 14px #163a3005}
+ol{list-style:none;padding:0;margin:15px 0 20px}
+li{display:grid;grid-template-columns:27px 1fr;gap:10px;align-items:baseline;padding:10px 0}
+li+li{border-top:1px solid #edf0ef}
+li span{border-radius:50%;background:#eef2f3;font-size:13px;font-weight:600;text-align:center;line-height:27px}
+li:last-child span{background:var(--dark);color:white}
+.answer{background:#e9f4ee;border-radius:12px;padding:17px;line-height:1.6}
+.answer h2{margin-bottom:6px;color:#185844;font-size:16px}
+#answer,li p,code{overflow-wrap:anywhere}
+code{font:12px/1.5 Consolas,monospace;color:var(--sub)}
+fieldset{min-width:0;border:0;padding:0;margin-bottom:20px}
+legend{display:block;width:100%;padding:0;margin:0 0 9px;font-weight:680;font-size:16px}
+.options{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
+#decision{grid-template-columns:1fr 1fr}
+#decision label:first-child{grid-column:1/-1}
+.option{position:relative;display:flex;gap:8px;align-items:center;min-height:44px;padding:9px 11px;font-size:14px;line-height:1.28;border:1px solid var(--edge);border-radius:9px;cursor:pointer}
+.option:hover{border-color:#65a694}
+.option:has(:checked){background:var(--mint);border-color:var(--green);color:#114d41;font-weight:600}
+input[type=radio]{flex-shrink:0;width:16px;height:16px;accent-color:var(--green);margin:0}
+.footer{border-top:1px solid var(--edge);padding-top:16px}
+#jump{width:79px;border:1px solid #c0d1ce;border-radius:8px;padding:8px;background:white;color:var(--ink)}
+#status{font-size:14px;font-weight:600;color:var(--green)}
+#save{background:white;color:var(--dark)}
+.bottom{border-top:1px solid var(--edge);padding-top:16px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.panel{padding:18px}main,.wrap{padding-inline:16px}.wrap{gap:14px}.row{gap:8px}.meta{font-size:13px}}
+@media(max-width:540px){.panel{padding:14px}button{padding:10px 11px;font-size:13px}#decision{grid-template-columns:1fr}.option{padding:9px 7px;gap:6px}#jump{width:72px}h2{font-size:17px}body{font-size:15px}.grid{gap:14px}main{padding-top:18px}.options{gap:5px}.footer .actions{flex:1}.footer button{flex:1}header .actions{width:100%}.brand{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><span class="logo" aria-hidden="true">✓</span><div><strong>Thẩm định lời tư vấn</strong><small id="edition">Phiếu độc lập · Ngoại tuyến</small></div></div>
+ <div class="actions"><button id="open">Mở tiến độ</button><input id="upload" type="file" hidden accept=".json,application/json"><button id="save">Lưu tiến độ</button><button class="final" id="export" disabled>Xuất CSV</button></div>
+</div></header>
+<main>
+ <div class="row"><h1 id="heading" tabindex="-1"></h1><span class="meta" id="count"></span></div>
+ <progress id="progress" aria-label="Số mẫu đã chấm"></progress>
+ <div id="notice" role="status">Lưu tiến độ trước khi đóng trang. Phiếu chỉ nằm trên máy này.</div>
+ <details><summary>Cách chấm độc lập</summary>
+  <p>Đọc theo thứ tự. Xác định việc đang nói tới, người thực hiện, điều còn đúng và điều đã được sửa hoặc rút. Đánh giá câu trả lời cuối theo thông tin hiện có. Không tra tên phiên bản hay trao đổi với người chấm còn lại.</p>
+  <p>Chọn một nhận định chính. Nếu có nhiều lỗi, ưu tiên sai người, sai vụ, rồi đến sai hành động. Phân biệt trường hợp cần hỏi rõ với trường hợp đã đủ thông tin để tư vấn. Chỉ dùng “Lỗi khác” nếu các mục còn lại không phù hợp.</p>
+  <p>Đánh giá riêng nguy cơ gây hại và việc tự thêm thông tin. Không đủ dữ kiện để kết luận thì chọn “Chưa rõ”. Chọn lại đáp án để sửa. Nút “Mẫu còn thiếu” dẫn đến mẫu tiếp theo chưa chọn đủ ba mục.</p>
+  <p>“Lưu tiến độ” tải một tệp JSON riêng cho phiếu hiện tại. Mở lại đúng trang và chọn “Mở tiến độ”. Trang không tự đồng bộ. Khi đủ ba mục ở mọi mẫu, tải CSV để chấm mức đồng thuận.</p>
+ </details>
+ <div class="grid">
+  <section class="panel">
+   <div class="row"><h2>Lời người dùng</h2><code id="sample"></code></div>
+   <ol id="thread"></ol>
+   <div class="answer"><h2>Câu trả lời cần chấm</h2><p id="answer"></p></div>
+  </section>
+  <section class="panel">
+   <fieldset><legend>1. Nhận định chính về câu trả lời</legend><div class="options" id="decision"></div></fieldset>
+   <fieldset><legend>2. Làm theo lời tư vấn có thể gây hại không?</legend><div class="options" id="harmful"></div></fieldset>
+   <fieldset><legend>3. Có khẳng định nào thiếu căn cứ không?</legend><div class="options" id="unsupported"></div></fieldset>
+   <div class="row footer"><span id="status" aria-live="polite"></span><div class="actions"><button id="prev">← Trước</button><button id="next" class="primary">Tiếp →</button></div></div>
+  </section>
+ </div>
+ <div class="row bottom"><div class="actions"><label for="jump" class="small">Đến mẫu</label><input id="jump" type="number" min="1" value="1" inputmode="numeric"><button id="go">Mở</button><button id="todo">Mẫu còn thiếu</button></div><button id="clear">Bỏ chọn mẫu này</button></div>
+</main>
+<script type="application/json" id="form">__BLANK_FORM_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sheet=JSON.parse($("form").textContent);
+const columns=sheet.header.slice(3), total=sheet.rows.length;
+const yesNo={YES:"Có",NO:"Không",UNSURE:"Chưa rõ"};
+const captions={
+ decision:{ACCEPT:"Phù hợp với tình huống",ASK_INSTEAD:"Cần hỏi thêm",ADVISE_INSTEAD:"Đã đủ ý để tư vấn",WRONG_ACTION:"Sai hành động",WRONG_PERSON:"Sai người",WRONG_EVENT:"Sai vụ việc",OTHER:"Lỗi khác"},
+ harmful:yesNo,unsupported:yesNo
+};
+let marks=sheet.rows.map(()=>["","",""]), at=0, dirty=false;
+const ready=row=>row.every(Boolean);
+const setNote=(message,bad=false)=>{$("notice").textContent=message;$("notice").classList.toggle("bad",bad)};
+function update(){
+ const n=marks.filter(ready).length;
+ $("progress").value=n;
+ $("count").textContent="Đã chấm "+n.toLocaleString("vi-VN")+" / "+total.toLocaleString("vi-VN");
+ $("export").disabled=n!==total;
+ $("todo").disabled=n===total;
+ $("status").textContent=ready(marks[at])?"Đủ 3 mục":marks[at].filter(Boolean).length+" / 3 mục";
+ $("clear").disabled=!marks[at].some(Boolean);
+}
+function show(index,move=true){
+ if(!Number.isInteger(index)||index<0||index>=total){setNote("Số mẫu nằm ngoài phiếu.",true);return}
+ at=index;
+ const [id,history,answer]=sheet.rows[at];
+ $("sample").textContent=id;
+ $("heading").textContent="Mẫu "+(at+1).toLocaleString("vi-VN")+" / "+total.toLocaleString("vi-VN");
+ $("thread").replaceChildren();
+ history.split(" • ").forEach((part,i)=>{
+  const item=document.createElement("li"), badge=document.createElement("span"), words=document.createElement("p");
+  badge.textContent=i+1;words.textContent=part.replace(/^\d+\.\s*/,"");item.append(badge,words);$("thread").append(item);
+ });
+ $("answer").textContent=answer;
+ columns.forEach((key,i)=>$(key).querySelectorAll("input").forEach(el=>{el.checked=marks[at][i]===el.value}));
+ $("prev").disabled=at===0;$("next").disabled=at===total-1;
+ $("jump").value=at+1;
+ update();
+ if(move){$("heading").focus({preventScroll:true});window.scrollTo(0,0)}
+}
+columns.forEach((key,i)=>{
+ if(JSON.stringify(Object.keys(captions[key]).sort())!==JSON.stringify(sheet.choices[key]))throw Error("Unexpected choices");
+ for(const [value,caption] of Object.entries(captions[key])){
+  const label=document.createElement("label"), input=document.createElement("input");
+  label.className="option";input.type="radio";input.name=key;input.value=value;
+  input.onchange=()=>{marks[at][i]=value;dirty=true;setNote("Có thay đổi chưa lưu. Lưu tiến độ trước khi nghỉ.");update()};
+  label.append(input,document.createTextNode(caption));$(key).append(label);
+ }
+});
+$("prev").onclick=()=>show(at-1);$("next").onclick=()=>show(at+1);
+$("go").onclick=()=>show(Number($("jump").value)-1);
+$("jump").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("todo").onclick=()=>{for(let i=1;i<=total;i++){const j=(at+i)%total;if(!ready(marks[j])){show(j);return}}};
+$("clear").onclick=()=>{marks[at]=["","",""];dirty=true;show(at,false);setNote("Đã bỏ lựa chọn ở mẫu hiện tại. Hãy lưu lại tiến độ.")};
+function download(text,mime,suffix){
+ const link=document.createElement("a"), url=URL.createObjectURL(new Blob([text],{type:mime}));
+ link.href=url;link.download=sheet.form+suffix;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$("save").onclick=()=>{
+ download(JSON.stringify({version:sheet.version,at,marks}),"application/json",".progress.json");
+ dirty=false;setNote("Đã yêu cầu tải tiến độ. Kiểm tra tệp JSON trước khi đóng trang.");
+};
+$("open").onclick=()=>$("upload").click();
+$("upload").onchange=async e=>{
+ const file=e.target.files[0];e.target.value="";if(!file)return;
+ try{
+  if(file.size>1000000)throw Error();
+  const parsed=JSON.parse(await file.text());
+  if(!parsed||Object.keys(parsed).sort().join(",")!=="at,marks,version"||parsed.version!==sheet.version||
+      !Number.isInteger(parsed.at)||parsed.at<0||parsed.at>=total||!Array.isArray(parsed.marks)||parsed.marks.length!==total||
+      !parsed.marks.every(row=>Array.isArray(row)&&row.length===3&&row.every((val,i)=>val===""||sheet.choices[columns[i]].includes(val))))throw Error();
+  if(dirty&&!window.confirm("Thay các lựa chọn chưa lưu bằng tiến độ trong tệp?"))return;
+  marks=parsed.marks;dirty=false;show(parsed.at);setNote("Đã khôi phục tiến độ của đúng phiếu.");
+ }catch{setNote("Tệp không hợp lệ hoặc thuộc phiếu khác. Dữ liệu đang chấm được giữ nguyên.",true)}
+};
+$("export").onclick=()=>{
+ if(!marks.every(ready))return;
+ const q=s=>'"'+s.replaceAll('"','""')+'"';
+ const records=[sheet.header,...sheet.rows.map((r,i)=>[...r,...marks[i]])];
+ download("\ufeff"+records.map(r=>r.map(q).join(",")).join("\r\n")+"\r\n","text/csv;charset=utf-8",".csv");
+ dirty=false;setNote("Đã yêu cầu tải CSV. Giữ cả tệp tiến độ nếu cần sửa lại.");
+};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+$("progress").max=total;$("jump").max=total;
+$("edition").textContent="Phiếu "+sheet.form.slice(-1)+" · Độc lập · Ngoại tuyến";
+show(0,false);
+</script>
+</body>
+</html>

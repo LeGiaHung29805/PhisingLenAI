@@ -2,6 +2,7 @@
 
 import re
 
+from .revision_reducer import Patch as Patch, Revision as Revision, apply as apply
 from .vn_scope8 import Agent
 from .vn_scope8 import language as vi
 from .vn_scope8.evidence import GUIDES

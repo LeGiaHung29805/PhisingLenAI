@@ -1,0 +1,295 @@
+{
+  "edition": "VN-GUIDE-1",
+  "state": "DRAFT_ONLY",
+  "abstain": [
+    "hỏi hộ",
+    "trích",
+    "giả sử",
+    "ví dụ",
+    "kể",
+    "bản tin",
+    "phóng sự",
+    "bài báo",
+    "tôi đọc",
+    "người khác",
+    "nếu",
+    "chưa rõ",
+    "không rõ",
+    "chưa biết",
+    "chưa chắc",
+    "chưa nhớ",
+    "không nhớ",
+    "không chắc",
+    "không biết",
+    "chưa phân biệt",
+    "không phải tôi",
+    "chị tôi",
+    "mẹ tôi",
+    "em tôi",
+    "không hề nói",
+    "đính chính",
+    "nói nhầm",
+    "lần trước",
+    "không phải là",
+    "chưa từng",
+    "chưa hề",
+    "đâu có",
+    "không phải đã",
+    "chưa phải",
+    "tôi chưa nói",
+    "hình như",
+    "chưa xác nhận",
+    "bạn tôi mới là",
+    "chuyện của bạn",
+    "bạn tôi bị",
+    "của mẹ",
+    "của chị",
+    "của bố",
+    "của người khác",
+    "trích dẫn",
+    "lời cảnh báo",
+    "trong bài",
+    "theo bài",
+    "ví dụ như",
+    "không phải của tôi đâu",
+    "lần đầu",
+    "lần này",
+    "trước đó",
+    "đợt trước",
+    "không phải mình",
+    "tôi chỉ đọc",
+    "vừa nói nhầm",
+    "nói sai",
+    "không nói là",
+    "chưa chắc chắn"
+  ],
+  "cues": {
+    "BANK": {
+      "Q19_UNSOLICITED": [
+        "không tạo giao dịch",
+        "không tạo lệnh",
+        "lệnh không phải của",
+        "giao dịch không phải do",
+        "đâu ra lệnh chuyển",
+        "không phải lệnh tôi tạo"
+      ],
+      "Q14_NOT_DONE": [
+        "chưa đưa mã",
+        "chưa gửi mã",
+        "mã xác nhận mình vẫn chưa gửi"
+      ],
+      "Q14_DONE": [
+        "đã đưa mã",
+        "lỡ gửi mã",
+        "trót gửi mật khẩu",
+        "trót đọc OTP",
+        "đã đọc mã cho",
+        "lỡ đọc OTP"
+      ]
+    },
+    "DELIVERY": {
+      "Q21_MATCH": [
+        "mã đúng kiện",
+        "kiện này khớp đơn",
+        "đúng đơn đang chờ",
+        "đơn thì đúng của tui",
+        "đơn thì đúng của mình",
+        "đơn đúng của tôi"
+      ],
+      "Q21_DIFFERENT": [
+        "khác đơn",
+        "không phải kiện này",
+        "sai mã kiện"
+      ],
+      "Q22_MESSAGE_ONLY": [
+        "chỉ có trong sms",
+        "mỗi tin nhắn đòi",
+        "phí họ nhắn riêng",
+        "chỉ sms nhắc trả",
+        "tiền ship phát lại mỗi bên nhắn đòi",
+        "phí chỉ báo qua tin nhắn"
+      ]
+    },
+    "PUBLIC": {
+      "Q24_FILE": [
+        "tệp cài họ nhắn riêng",
+        "file bên đó gửi riêng",
+        "tệp họ gửi qua tin riêng",
+        "file người kia nhắn riêng",
+        "file cài họ gửi trong chat",
+        "tệp cài gửi riêng"
+      ],
+      "Q15_DOWNLOADED": [
+        "tải xuống rồi chưa cài",
+        "mục tải về em chưa cài",
+        "đã tải nhưng chưa cài",
+        "tải cái file cài họ gửi trong chat chưa bấm cài",
+        "đã tải về chưa cài"
+      ],
+      "Q15_DONE": [
+        "đã cài",
+        "cài xong rồi",
+        "cài hoàn tất"
+      ]
+    },
+    "JOB": {
+      "Q25_REQUIRED": [
+        "bảo ứng vốn",
+        "đặt cọc để giao việc",
+        "ứng tiền nhận việc",
+        "tiền cọc cho việc"
+      ],
+      "Q13_NOT_DONE": [
+        "chưa chuyển",
+        "chưa thanh toán",
+        "chưa trả tiền"
+      ],
+      "Q13_PARTIAL": [
+        "trả nửa",
+        "chuyển một phần",
+        "chuyển nửa"
+      ]
+    },
+    "SHOP": {
+      "Q28_BUYER": [
+        "mua hàng đang đợi hoàn",
+        "khách chờ hoàn tiền",
+        "bên mua chờ hoàn",
+        "chờ trả lại tiền mua hàng"
+      ],
+      "Q27_ORDER_PAGE": [
+        "trong đơn trên sàn",
+        "ở đơn đã mua",
+        "trong mục đơn hàng"
+      ],
+      "Q27_OUTSIDE": [
+        "link bên ngoài sàn",
+        "trang riêng ngoài app",
+        "trang ngoài sàn"
+      ]
+    },
+    "SOCIAL": {
+      "Q29_REQUIRED": [
+        "bắt đăng nhập",
+        "đòi đăng nhập",
+        "đòi tài khoản khác"
+      ],
+      "Q30_AGREE": [
+        "gọi lại bạn xác nhận có nhờ",
+        "gọi kênh khác bạn bảo đúng có nhờ"
+      ],
+      "Q30_DENIED": [
+        "gọi cho bạn rồi bạn bảo không hề nhờ",
+        "nói qua điện thoại là không gửi",
+        "xác nhận qua cuộc gọi là không nhờ",
+        "gọi lại bạn nói không nhờ"
+      ]
+    },
+    "EDU": {
+      "Q31_CONFIRMED": [
+        "trường bảo có học bổng",
+        "khoa xác nhận có chương trình",
+        "học bổng thì trường xác nhận có"
+      ],
+      "Q32_LOCAL": [
+        "mới chụp giấy tờ chưa gửi",
+        "ảnh của em vẫn ở máy",
+        "ảnh chưa gửi đi"
+      ],
+      "Q32_SENT": [
+        "gửi ảnh căn cước vào mẫu rồi",
+        "ảnh hồ sơ mình đã nộp",
+        "đã gửi ảnh"
+      ]
+    },
+    "TRAVEL": {
+      "Q33_FOUND": [
+        "lễ tân xác nhận có phòng",
+        "đúng là có booking ở khách sạn"
+      ],
+      "Q33_ABSENT": [
+        "khách sạn không thấy đặt phòng",
+        "lễ tân tra không ra mã"
+      ],
+      "Q34_REPEAT": [
+        "đòi cọc lại",
+        "chuyển cọc lần hai",
+        "bảo chuyển cọc lại",
+        "đòi cọc lần thứ hai"
+      ]
+    },
+    "INVEST": {
+      "Q35_DISPLAY": [
+        "trên web ghi rút xong ngân hàng chưa nhận",
+        "màn hình hiện tiền thôi tài khoản chưa có",
+        "web hiện số dư ngân hàng chưa có",
+        "tiền mới hiện trên sàn tài khoản chưa nhận",
+        "sàn ghi số dư rồi nhưng ngân hàng không thấy về",
+        "trang báo thành công ngân hàng chưa ghi có"
+      ],
+      "Q36_TRANSFER": [
+        "đòi chuyển phí",
+        "bắt chuyển phí riêng",
+        "phải chuyển phí"
+      ],
+      "Q36_INFO": [
+        "chỉ xem biểu phí",
+        "chỉ là bảng phí",
+        "chỉ niêm yết phí"
+      ]
+    },
+    "LOAN": {
+      "Q37_MY_REQUEST": [
+        "mình đăng ký vay",
+        "tôi tự nộp đơn",
+        "tôi đã đăng ký vay"
+      ],
+      "Q37_NOT_MINE": [
+        "đâu đăng ký vay",
+        "không phải hồ sơ của tôi",
+        "không đăng ký khoản vay"
+      ],
+      "Q38_NOTICE": [
+        "báo duyệt rồi mà tiền chưa về",
+        "tin giải ngân tài khoản chưa có",
+        "giấy báo duyệt thôi tiền chưa có",
+        "báo giải ngân chứ tôi chưa nhận"
+      ]
+    },
+    "REWARD": {
+      "Q39_NO_ENTRY": [
+        "chẳng dự",
+        "chưa tham gia",
+        "không dự thưởng"
+      ],
+      "Q39_ENTERED": [
+        "có quay số thật",
+        "đăng ký dự thưởng rồi",
+        "có tham gia dự thưởng"
+      ],
+      "Q40_PAY_FIRST": [
+        "đòi phí nhận giải",
+        "bắt trả phí mới giao",
+        "đóng phí trước",
+        "đòi chuyển trước"
+      ]
+    },
+    "RECOVERY": {
+      "Q41_INBOUND": [
+        "có người tự nhắn",
+        "họ tìm tới tôi trước",
+        "họ chủ động liên hệ"
+      ],
+      "Q41_SELF": [
+        "tôi tìm người lấy lại tiền",
+        "nhắn cho bên hỗ trợ trước",
+        "tôi chủ động gọi"
+      ],
+      "Q42_ASKED": [
+        "ứng phí",
+        "nộp tiền để thu hồi",
+        "đòi phí trước"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "06-1",
+    "input": {
+      "response_count": 120,
+      "errors": 2
+    },
+    "expected": {
+      "alert": "ALERT"
+    }
+  },
+  {
+    "id": "06-2",
+    "input": {
+      "response_count": 100,
+      "errors": 1
+    },
+    "expected": {
+      "alert": "OK"
+    }
+  },
+  {
+    "id": "06-3",
+    "input": {
+      "response_count": 30,
+      "errors": 2
+    },
+    "expected": {
+      "alert": "LOW_VOLUME"
+    }
+  },
+  {
+    "id": "06-4",
+    "input": {
+      "total": 10,
+      "sent": 7,
+      "unknown": 1,
+      "cost_known": 5
+    },
+    "expected": {
+      "zero": 2,
+      "coverage": "5/7"
+    }
+  },
+  {
+    "id": "06-5",
+    "input": {
+      "provider": "TIMEOUT",
+      "http_status": 200
+    },
+    "expected": {
+      "http_errors": 0,
+      "provider_timeouts": 1
+    }
+  }
+]

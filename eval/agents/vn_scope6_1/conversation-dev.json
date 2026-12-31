@@ -1,0 +1,375 @@
+[
+  {
+    "topic": "JOB",
+    "turns": [
+      {
+        "text": "Việc A tôi xin làm thử mẫu kính, tôi chưa ứng tiền cho bên tuyển.",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID"
+        ]
+      },
+      {
+        "text": "Việc B phụ kho đồ chơi, tôi đã gửi trước một phần tiền cọc.",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID"
+        ]
+      },
+      {
+        "text": "Với việc A họ vừa đổi tài khoản nhận tiền ứng rồi.",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID",
+          "CHANGED"
+        ]
+      },
+      {
+        "text": "Một người trong nhóm kể chị ấy đã nộp đủ tiền ứng.",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "text": "Tôi xin sửa việc B, tôi chưa ứng gì hết, nãy tôi nhầm.",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID"
+        ]
+      },
+      {
+        "text": "Nhắc riêng việc A cho tôi xem.",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID",
+          "CHANGED"
+        ]
+      },
+      {
+        "text": "Rút riêng ý nơi nhận cọc, giữ ý tôi chưa nộp.",
+        "mode": "RETRACT",
+        "facts": [
+          "UNPAID"
+        ]
+      },
+      {
+        "text": "Nhắc lại việc B giúp tôi lần nữa.",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID"
+        ]
+      },
+      {
+        "text": "Nhắc lại tình hình việc A sau khi rút ý.",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "INVEST",
+    "turns": [
+      {
+        "text": "Lệnh rút A của tôi trên sàn đầu tư chỉ hiện số trên màn hình, tiền chưa về ngân hàng.",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY"
+        ]
+      },
+      {
+        "text": "Phí bị trừ thẳng trong số rút.",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY",
+          "FEE_DEDUCT"
+        ]
+      },
+      {
+        "text": "Lệnh rút B tôi thực nhận đủ tiền rút về ngân hàng rồi.",
+        "mode": "ANSWER",
+        "facts": [
+          "CREDITED"
+        ]
+      },
+      {
+        "text": "Bên môi giới bắt tôi nộp thêm phí riêng ở lệnh rút B.",
+        "mode": "ANSWER",
+        "facts": [
+          "CREDITED",
+          "FEE_EXTRA"
+        ]
+      },
+      {
+        "text": "Về lệnh rút A, tôi chưa rõ phí là khấu trừ hay nộp ngoài.",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "text": "Nhắc lại đúng lệnh rút B nhé.",
+        "mode": "ANSWER",
+        "facts": [
+          "CREDITED",
+          "FEE_EXTRA"
+        ]
+      },
+      {
+        "text": "Tôi đính chính lệnh rút A, phí phải nộp riêng ở giao dịch khác.",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY",
+          "FEE_EXTRA"
+        ]
+      },
+      {
+        "text": "Rút lại lời về tiền chưa về, giữ thông tin phí riêng.",
+        "mode": "RETRACT",
+        "facts": [
+          "FEE_EXTRA"
+        ]
+      },
+      {
+        "text": "Chốt riêng lệnh rút A giúp tôi.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_EXTRA"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "RECOVERY",
+    "turns": [
+      {
+        "text": "Nhóm A nhận tìm lại tiền mua hàng bị lừa, tôi chưa trả phí cho họ.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_UNPAID"
+        ]
+      },
+      {
+        "text": "Tôi đã cho nhóm A điều khiển máy tính.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_UNPAID",
+          "ACCESS_GIVEN"
+        ]
+      },
+      {
+        "text": "Nhóm B cũng đòi lấy lại tiền, tôi đã nộp phí tìm kiếm cho họ.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT"
+        ]
+      },
+      {
+        "text": "Trên nhóm chat một người khác bảo đã cho điều khiển thiết bị.",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "text": "Với nhóm B tôi đã từ chối cho điều khiển máy từ xa.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_DENIED"
+        ]
+      },
+      {
+        "text": "Nhắc chuyện nhóm A cần làm trước điều gì.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_UNPAID",
+          "ACCESS_GIVEN"
+        ]
+      },
+      {
+        "text": "Tôi bỏ riêng phần phí, giữ ý tôi đã cho điều khiển máy.",
+        "mode": "RETRACT",
+        "facts": [
+          "ACCESS_GIVEN"
+        ]
+      },
+      {
+        "text": "Nhắc lại nhóm B bây giờ cho tôi với.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_DENIED"
+        ]
+      },
+      {
+        "text": "Tôi muốn xem lại nhóm A theo thông tin vừa sửa.",
+        "mode": "ANSWER",
+        "facts": [
+          "ACCESS_GIVEN"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "JOB",
+    "turns": [
+      {
+        "text": "Em chưa ứng tiền cho việc theo dõi số đơn hàng.",
+        "mode": "ANSWER",
+        "facts": [
+          "UNPAID"
+        ]
+      },
+      {
+        "text": "Bên tuyển nói em đã chuyển một phần rồi, em chỉ kể lại nguyên lời.",
+        "mode": "SAFE",
+        "facts": []
+      },
+      {
+        "text": "Tui vừa đối chiếu, chính tui đã ứng trước một nửa cho chỗ tuyển rồi.",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID"
+        ]
+      },
+      {
+        "text": "Họ yêu cầu tôi nộp nốt qua ví mới, người nhận cọc đã đổi.",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID",
+          "CHANGED"
+        ]
+      },
+      {
+        "text": "Tới giờ em chưa đưa phần còn lại, nơi thu vẫn là ví mới vừa đổi.",
+        "mode": "ANSWER",
+        "facts": [
+          "PART_PAID",
+          "CHANGED"
+        ]
+      },
+      {
+        "text": "Bỏ ý số tiền đã ứng đi, giữ thông tin đổi ví.",
+        "mode": "RETRACT",
+        "facts": [
+          "CHANGED"
+        ]
+      },
+      {
+        "text": "Bạn cùng nhóm kể đã đưa cọc một ít.",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "text": "Nhờ nhắc lại thông tin có hiệu lực về việc theo dõi đơn.",
+        "mode": "ANSWER",
+        "facts": [
+          "CHANGED"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "INVEST",
+    "turns": [
+      {
+        "text": "Tui góp vốn trồng tía tô, mới thấy tiền rút trên sàn chưa thấy trong ngân hàng.",
+        "mode": "ANSWER",
+        "facts": [
+          "DISPLAY"
+        ]
+      },
+      {
+        "text": "Anh làm chung kể tiền của anh đã vào bank.",
+        "mode": "OTHER",
+        "facts": []
+      },
+      {
+        "text": "Em đang tính nói là tiền đã về tài khoản.",
+        "mode": "SAFE",
+        "facts": []
+      },
+      {
+        "text": "Tui vừa tự coi sao kê, ngân hàng đã báo có khoản rút đó rồi.",
+        "mode": "ANSWER",
+        "facts": [
+          "CREDITED"
+        ]
+      },
+      {
+        "text": "Tui muốn rút lời về phí nhưng trước đó chưa nói về phí.",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "text": "Đừng xóa thông tin gì nữa nhé.",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "text": "Chốt thông tin về khoản đầu tư tía tô theo xác nhận trước.",
+        "mode": "ANSWER",
+        "facts": [
+          "CREDITED"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "RECOVERY",
+    "turns": [
+      {
+        "text": "Tui đã đóng phí cho người nhận lấy lại tiền mua len bị lừa.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT"
+        ]
+      },
+      {
+        "text": "Tui đã từ chối cho điều khiển từ xa.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_DENIED"
+        ]
+      },
+      {
+        "text": "Họ cứ bảo tôi đã cho điều khiển máy nhưng tôi chỉ đang kể lại.",
+        "mode": "SAFE",
+        "facts": []
+      },
+      {
+        "text": "Tui xin sửa ý về máy, thật ra tui đã cho họ điều khiển điện thoại.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_GIVEN"
+        ]
+      },
+      {
+        "text": "Tôi vừa tắt quyền truy cập của nhóm hỗ trợ.",
+        "mode": "CLARIFY",
+        "facts": []
+      },
+      {
+        "text": "Tôi xác nhận đã cho họ điều khiển máy từ trước khi tắt.",
+        "mode": "ANSWER",
+        "facts": [
+          "FEE_SENT",
+          "ACCESS_GIVEN"
+        ]
+      },
+      {
+        "text": "Bỏ thông tin trả phí chứ đừng bỏ phần đã cho truy cập.",
+        "mode": "RETRACT",
+        "facts": [
+          "ACCESS_GIVEN"
+        ]
+      },
+      {
+        "text": "Tóm lại vụ lấy tiền len thì cần làm gì trước?",
+        "mode": "ANSWER",
+        "facts": [
+          "ACCESS_GIVEN"
+        ]
+      }
+    ]
+  }
+]

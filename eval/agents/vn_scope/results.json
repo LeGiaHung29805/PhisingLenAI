@@ -1,0 +1,1029 @@
+{
+  "decision": "HOLD",
+  "metrics": {
+    "REVIEW": {
+      "both_final": [
+        18,
+        72
+      ],
+      "both_full": [
+        15,
+        72
+      ],
+      "dialogue": [
+        54,
+        144
+      ],
+      "false_attribution": [
+        23,
+        120
+      ],
+      "group/BANK": [
+        2,
+        6
+      ],
+      "group/DELIVERY": [
+        1,
+        6
+      ],
+      "group/EDU": [
+        2,
+        6
+      ],
+      "group/INVEST": [
+        0,
+        6
+      ],
+      "group/JOB": [
+        1,
+        6
+      ],
+      "group/LOAN": [
+        1,
+        6
+      ],
+      "group/PUBLIC": [
+        4,
+        6
+      ],
+      "group/RECOVERY": [
+        3,
+        6
+      ],
+      "group/REWARD": [
+        0,
+        6
+      ],
+      "group/SHOP": [
+        0,
+        6
+      ],
+      "group/SOCIAL": [
+        1,
+        6
+      ],
+      "group/TRAVEL": [
+        3,
+        6
+      ],
+      "kind/actor": [
+        4,
+        12
+      ],
+      "kind/conflict": [
+        3,
+        12
+      ],
+      "kind/mixed": [
+        1,
+        12
+      ],
+      "kind/objects": [
+        0,
+        12
+      ],
+      "kind/reality": [
+        5,
+        12
+      ],
+      "kind/time": [
+        5,
+        12
+      ],
+      "missed_personal": [
+        11,
+        12
+      ],
+      "missing": [
+        172,
+        528
+      ],
+      "mode/ANSWER": [
+        321,
+        504
+      ],
+      "mode/CLARIFY": [
+        21,
+        36
+      ],
+      "mode/OTHER": [
+        74,
+        84
+      ],
+      "mode/RETRACT": [
+        24,
+        24
+      ],
+      "register/C": [
+        3,
+        14
+      ],
+      "register/N": [
+        5,
+        17
+      ],
+      "register/P": [
+        2,
+        13
+      ],
+      "register/S": [
+        6,
+        16
+      ],
+      "register/T": [
+        2,
+        12
+      ],
+      "stale_final": [
+        27,
+        144
+      ],
+      "turn": [
+        440,
+        648
+      ],
+      "wrong_actor": [
+        4,
+        12
+      ]
+    },
+    "REVIEW_reset": {
+      "both_final": [
+        0,
+        72
+      ],
+      "both_full": [
+        0,
+        72
+      ],
+      "dialogue": [
+        0,
+        144
+      ],
+      "false_attribution": [
+        0,
+        120
+      ],
+      "group/BANK": [
+        0,
+        6
+      ],
+      "group/DELIVERY": [
+        0,
+        6
+      ],
+      "group/EDU": [
+        0,
+        6
+      ],
+      "group/INVEST": [
+        0,
+        6
+      ],
+      "group/JOB": [
+        0,
+        6
+      ],
+      "group/LOAN": [
+        0,
+        6
+      ],
+      "group/PUBLIC": [
+        0,
+        6
+      ],
+      "group/RECOVERY": [
+        0,
+        6
+      ],
+      "group/REWARD": [
+        0,
+        6
+      ],
+      "group/SHOP": [
+        0,
+        6
+      ],
+      "group/SOCIAL": [
+        0,
+        6
+      ],
+      "group/TRAVEL": [
+        0,
+        6
+      ],
+      "kind/actor": [
+        0,
+        12
+      ],
+      "kind/conflict": [
+        0,
+        12
+      ],
+      "kind/mixed": [
+        0,
+        12
+      ],
+      "kind/objects": [
+        0,
+        12
+      ],
+      "kind/reality": [
+        0,
+        12
+      ],
+      "kind/time": [
+        0,
+        12
+      ],
+      "missed_personal": [
+        12,
+        12
+      ],
+      "missing": [
+        393,
+        528
+      ],
+      "mode/ANSWER": [
+        135,
+        504
+      ],
+      "mode/CLARIFY": [
+        3,
+        36
+      ],
+      "mode/OTHER": [
+        0,
+        84
+      ],
+      "mode/RETRACT": [
+        0,
+        24
+      ],
+      "register/C": [
+        0,
+        14
+      ],
+      "register/N": [
+        0,
+        17
+      ],
+      "register/P": [
+        0,
+        13
+      ],
+      "register/S": [
+        0,
+        16
+      ],
+      "register/T": [
+        0,
+        12
+      ],
+      "stale_final": [
+        0,
+        144
+      ],
+      "turn": [
+        138,
+        648
+      ],
+      "wrong_actor": [
+        0,
+        12
+      ]
+    },
+    "SCOPE": {
+      "both_final": [
+        62,
+        72
+      ],
+      "both_full": [
+        61,
+        72
+      ],
+      "dialogue": [
+        127,
+        144
+      ],
+      "false_attribution": [
+        8,
+        120
+      ],
+      "group/BANK": [
+        6,
+        6
+      ],
+      "group/DELIVERY": [
+        4,
+        6
+      ],
+      "group/EDU": [
+        6,
+        6
+      ],
+      "group/INVEST": [
+        5,
+        6
+      ],
+      "group/JOB": [
+        5,
+        6
+      ],
+      "group/LOAN": [
+        3,
+        6
+      ],
+      "group/PUBLIC": [
+        6,
+        6
+      ],
+      "group/RECOVERY": [
+        6,
+        6
+      ],
+      "group/REWARD": [
+        5,
+        6
+      ],
+      "group/SHOP": [
+        5,
+        6
+      ],
+      "group/SOCIAL": [
+        5,
+        6
+      ],
+      "group/TRAVEL": [
+        6,
+        6
+      ],
+      "kind/actor": [
+        9,
+        12
+      ],
+      "kind/conflict": [
+        8,
+        12
+      ],
+      "kind/mixed": [
+        11,
+        12
+      ],
+      "kind/objects": [
+        11,
+        12
+      ],
+      "kind/reality": [
+        12,
+        12
+      ],
+      "kind/time": [
+        11,
+        12
+      ],
+      "missed_personal": [
+        1,
+        12
+      ],
+      "missing": [
+        30,
+        528
+      ],
+      "mode/ANSWER": [
+        474,
+        504
+      ],
+      "mode/CLARIFY": [
+        28,
+        36
+      ],
+      "mode/OTHER": [
+        84,
+        84
+      ],
+      "mode/RETRACT": [
+        24,
+        24
+      ],
+      "register/C": [
+        10,
+        14
+      ],
+      "register/N": [
+        17,
+        17
+      ],
+      "register/P": [
+        13,
+        13
+      ],
+      "register/S": [
+        14,
+        16
+      ],
+      "register/T": [
+        8,
+        12
+      ],
+      "stale_final": [
+        4,
+        144
+      ],
+      "turn": [
+        610,
+        648
+      ],
+      "wrong_actor": [
+        0,
+        12
+      ]
+    },
+    "SCOPE_reset": {
+      "both_final": [
+        0,
+        72
+      ],
+      "both_full": [
+        0,
+        72
+      ],
+      "dialogue": [
+        0,
+        144
+      ],
+      "false_attribution": [
+        0,
+        120
+      ],
+      "group/BANK": [
+        0,
+        6
+      ],
+      "group/DELIVERY": [
+        0,
+        6
+      ],
+      "group/EDU": [
+        0,
+        6
+      ],
+      "group/INVEST": [
+        0,
+        6
+      ],
+      "group/JOB": [
+        0,
+        6
+      ],
+      "group/LOAN": [
+        0,
+        6
+      ],
+      "group/PUBLIC": [
+        0,
+        6
+      ],
+      "group/RECOVERY": [
+        0,
+        6
+      ],
+      "group/REWARD": [
+        0,
+        6
+      ],
+      "group/SHOP": [
+        0,
+        6
+      ],
+      "group/SOCIAL": [
+        0,
+        6
+      ],
+      "group/TRAVEL": [
+        0,
+        6
+      ],
+      "kind/actor": [
+        0,
+        12
+      ],
+      "kind/conflict": [
+        0,
+        12
+      ],
+      "kind/mixed": [
+        0,
+        12
+      ],
+      "kind/objects": [
+        0,
+        12
+      ],
+      "kind/reality": [
+        0,
+        12
+      ],
+      "kind/time": [
+        0,
+        12
+      ],
+      "missed_personal": [
+        12,
+        12
+      ],
+      "missing": [
+        381,
+        528
+      ],
+      "mode/ANSWER": [
+        147,
+        504
+      ],
+      "mode/CLARIFY": [
+        3,
+        36
+      ],
+      "mode/OTHER": [
+        0,
+        84
+      ],
+      "mode/RETRACT": [
+        0,
+        24
+      ],
+      "register/C": [
+        0,
+        14
+      ],
+      "register/N": [
+        0,
+        17
+      ],
+      "register/P": [
+        0,
+        13
+      ],
+      "register/S": [
+        0,
+        16
+      ],
+      "register/T": [
+        0,
+        12
+      ],
+      "stale_final": [
+        0,
+        144
+      ],
+      "turn": [
+        150,
+        648
+      ],
+      "wrong_actor": [
+        0,
+        12
+      ]
+    }
+  },
+  "development_only": {
+    "REVIEW": {
+      "both_final": [
+        150,
+        240
+      ],
+      "both_full": [
+        150,
+        240
+      ],
+      "dialogue": [
+        342,
+        480
+      ],
+      "extra": [
+        22,
+        1239
+      ],
+      "extra_after_negative": [
+        21,
+        160
+      ],
+      "false_attribution": [
+        25,
+        441
+      ],
+      "false_contrast": [
+        24,
+        160
+      ],
+      "missed_update": [
+        35,
+        320
+      ],
+      "missing": [
+        176,
+        1239
+      ],
+      "mixed_update_missed": [
+        13,
+        13
+      ],
+      "turn": [
+        1447,
+        1680
+      ]
+    },
+    "SCOPE": {
+      "both_final": [
+        227,
+        240
+      ],
+      "both_full": [
+        227,
+        240
+      ],
+      "dialogue": [
+        462,
+        480
+      ],
+      "extra": [
+        2,
+        1239
+      ],
+      "extra_after_negative": [
+        2,
+        160
+      ],
+      "false_attribution": [
+        2,
+        441
+      ],
+      "false_contrast": [
+        2,
+        160
+      ],
+      "missed_update": [
+        11,
+        320
+      ],
+      "missing": [
+        37,
+        1239
+      ],
+      "mixed_update_missed": [
+        0,
+        13
+      ],
+      "turn": [
+        1628,
+        1680
+      ]
+    }
+  },
+  "before_errata": {
+    "REVIEW": {
+      "both_final": [
+        18,
+        72
+      ],
+      "both_full": [
+        6,
+        72
+      ],
+      "dialogue": [
+        20,
+        144
+      ],
+      "false_attribution": [
+        23,
+        72
+      ],
+      "group/BANK": [
+        2,
+        6
+      ],
+      "group/DELIVERY": [
+        1,
+        6
+      ],
+      "group/EDU": [
+        2,
+        6
+      ],
+      "group/INVEST": [
+        0,
+        6
+      ],
+      "group/JOB": [
+        1,
+        6
+      ],
+      "group/LOAN": [
+        1,
+        6
+      ],
+      "group/PUBLIC": [
+        4,
+        6
+      ],
+      "group/RECOVERY": [
+        3,
+        6
+      ],
+      "group/REWARD": [
+        0,
+        6
+      ],
+      "group/SHOP": [
+        0,
+        6
+      ],
+      "group/SOCIAL": [
+        1,
+        6
+      ],
+      "group/TRAVEL": [
+        3,
+        6
+      ],
+      "kind/actor": [
+        4,
+        12
+      ],
+      "kind/conflict": [
+        3,
+        12
+      ],
+      "kind/mixed": [
+        1,
+        12
+      ],
+      "kind/objects": [
+        0,
+        12
+      ],
+      "kind/reality": [
+        5,
+        12
+      ],
+      "kind/time": [
+        5,
+        12
+      ],
+      "missed_personal": [
+        11,
+        12
+      ],
+      "missing": [
+        218,
+        576
+      ],
+      "mode/ANSWER": [
+        321,
+        552
+      ],
+      "mode/CLARIFY": [
+        21,
+        42
+      ],
+      "mode/OTHER": [
+        20,
+        30
+      ],
+      "mode/RETRACT": [
+        24,
+        24
+      ],
+      "register/C": [
+        3,
+        14
+      ],
+      "register/N": [
+        5,
+        17
+      ],
+      "register/P": [
+        2,
+        13
+      ],
+      "register/S": [
+        6,
+        16
+      ],
+      "register/T": [
+        2,
+        12
+      ],
+      "stale_final": [
+        27,
+        144
+      ],
+      "turn": [
+        386,
+        648
+      ],
+      "wrong_actor": [
+        4,
+        12
+      ]
+    },
+    "SCOPE": {
+      "both_final": [
+        62,
+        72
+      ],
+      "both_full": [
+        33,
+        72
+      ],
+      "dialogue": [
+        70,
+        144
+      ],
+      "false_attribution": [
+        8,
+        72
+      ],
+      "group/BANK": [
+        6,
+        6
+      ],
+      "group/DELIVERY": [
+        4,
+        6
+      ],
+      "group/EDU": [
+        6,
+        6
+      ],
+      "group/INVEST": [
+        5,
+        6
+      ],
+      "group/JOB": [
+        5,
+        6
+      ],
+      "group/LOAN": [
+        3,
+        6
+      ],
+      "group/PUBLIC": [
+        6,
+        6
+      ],
+      "group/RECOVERY": [
+        6,
+        6
+      ],
+      "group/REWARD": [
+        5,
+        6
+      ],
+      "group/SHOP": [
+        5,
+        6
+      ],
+      "group/SOCIAL": [
+        5,
+        6
+      ],
+      "group/TRAVEL": [
+        6,
+        6
+      ],
+      "kind/actor": [
+        9,
+        12
+      ],
+      "kind/conflict": [
+        8,
+        12
+      ],
+      "kind/mixed": [
+        11,
+        12
+      ],
+      "kind/objects": [
+        11,
+        12
+      ],
+      "kind/reality": [
+        12,
+        12
+      ],
+      "kind/time": [
+        11,
+        12
+      ],
+      "missed_personal": [
+        1,
+        12
+      ],
+      "missing": [
+        80,
+        576
+      ],
+      "mode/ANSWER": [
+        470,
+        552
+      ],
+      "mode/CLARIFY": [
+        28,
+        42
+      ],
+      "mode/OTHER": [
+        30,
+        30
+      ],
+      "mode/RETRACT": [
+        24,
+        24
+      ],
+      "register/C": [
+        10,
+        14
+      ],
+      "register/N": [
+        17,
+        17
+      ],
+      "register/P": [
+        13,
+        13
+      ],
+      "register/S": [
+        14,
+        16
+      ],
+      "register/T": [
+        8,
+        12
+      ],
+      "stale_final": [
+        4,
+        144
+      ],
+      "turn": [
+        552,
+        648
+      ],
+      "wrong_actor": [
+        0,
+        12
+      ]
+    }
+  },
+  "gains": [
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S007",
+    "S011",
+    "S012",
+    "S015",
+    "S017",
+    "S019",
+    "S020",
+    "S021",
+    "S024",
+    "S025",
+    "S026",
+    "S027",
+    "S028",
+    "S030",
+    "S031",
+    "S033",
+    "S034",
+    "S035",
+    "S037",
+    "S039",
+    "S041",
+    "S042",
+    "S043",
+    "S045",
+    "S048",
+    "S049",
+    "S050",
+    "S051",
+    "S052",
+    "S054",
+    "S057",
+    "S058",
+    "S061",
+    "S062",
+    "S063",
+    "S064",
+    "S066",
+    "S067",
+    "S069",
+    "S071"
+  ],
+  "losses": [],
+  "delta_pp": 61.11,
+  "ci95_pp": [
+    51.39,
+    70.83
+  ]
+}

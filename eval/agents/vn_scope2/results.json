@@ -1,0 +1,579 @@
+{
+  "decision": "HOLD",
+  "unique_normalized": 540,
+  "metrics": {
+    "VN1": {
+      "both_final": [
+        69,
+        96
+      ],
+      "both_full": [
+        69,
+        96
+      ],
+      "dialogue": [
+        153,
+        192
+      ],
+      "false_attribution": [
+        15,
+        228
+      ],
+      "group/BANK": [
+        5,
+        8
+      ],
+      "group/DELIVERY": [
+        4,
+        8
+      ],
+      "group/EDU": [
+        6,
+        8
+      ],
+      "group/INVEST": [
+        6,
+        8
+      ],
+      "group/JOB": [
+        6,
+        8
+      ],
+      "group/LOAN": [
+        5,
+        8
+      ],
+      "group/PUBLIC": [
+        6,
+        8
+      ],
+      "group/RECOVERY": [
+        5,
+        8
+      ],
+      "group/REWARD": [
+        5,
+        8
+      ],
+      "group/SHOP": [
+        7,
+        8
+      ],
+      "group/SOCIAL": [
+        7,
+        8
+      ],
+      "group/TRAVEL": [
+        7,
+        8
+      ],
+      "kind/actor": [
+        4,
+        12
+      ],
+      "kind/expression": [
+        6,
+        12
+      ],
+      "kind/mixed": [
+        10,
+        12
+      ],
+      "kind/objects": [
+        11,
+        12
+      ],
+      "kind/repair": [
+        11,
+        12
+      ],
+      "kind/time": [
+        12,
+        12
+      ],
+      "kind/uncertain": [
+        6,
+        12
+      ],
+      "kind/withdraw": [
+        9,
+        12
+      ],
+      "missing": [
+        58,
+        660
+      ],
+      "mode/ANSWER": [
+        578,
+        648
+      ],
+      "mode/CLARIFY": [
+        16,
+        24
+      ],
+      "mode/OTHER": [
+        195,
+        204
+      ],
+      "mode/RETRACT": [
+        11,
+        12
+      ],
+      "register/mixed_vi": [
+        58,
+        84
+      ],
+      "register/typing": [
+        11,
+        12
+      ],
+      "stale_final": [
+        13,
+        192
+      ],
+      "turn": [
+        800,
+        888
+      ]
+    },
+    "VN1_reset": {
+      "both_final": [
+        0,
+        96
+      ],
+      "both_full": [
+        0,
+        96
+      ],
+      "dialogue": [
+        0,
+        192
+      ],
+      "false_attribution": [
+        0,
+        228
+      ],
+      "group/BANK": [
+        0,
+        8
+      ],
+      "group/DELIVERY": [
+        0,
+        8
+      ],
+      "group/EDU": [
+        0,
+        8
+      ],
+      "group/INVEST": [
+        0,
+        8
+      ],
+      "group/JOB": [
+        0,
+        8
+      ],
+      "group/LOAN": [
+        0,
+        8
+      ],
+      "group/PUBLIC": [
+        0,
+        8
+      ],
+      "group/RECOVERY": [
+        0,
+        8
+      ],
+      "group/REWARD": [
+        0,
+        8
+      ],
+      "group/SHOP": [
+        0,
+        8
+      ],
+      "group/SOCIAL": [
+        0,
+        8
+      ],
+      "group/TRAVEL": [
+        0,
+        8
+      ],
+      "kind/actor": [
+        0,
+        12
+      ],
+      "kind/expression": [
+        0,
+        12
+      ],
+      "kind/mixed": [
+        0,
+        12
+      ],
+      "kind/objects": [
+        0,
+        12
+      ],
+      "kind/repair": [
+        0,
+        12
+      ],
+      "kind/time": [
+        0,
+        12
+      ],
+      "kind/uncertain": [
+        0,
+        12
+      ],
+      "kind/withdraw": [
+        0,
+        12
+      ],
+      "missing": [
+        442,
+        660
+      ],
+      "mode/ANSWER": [
+        218,
+        648
+      ],
+      "mode/CLARIFY": [
+        0,
+        24
+      ],
+      "mode/OTHER": [
+        0,
+        204
+      ],
+      "mode/RETRACT": [
+        0,
+        12
+      ],
+      "register/mixed_vi": [
+        0,
+        84
+      ],
+      "register/typing": [
+        0,
+        12
+      ],
+      "stale_final": [
+        0,
+        192
+      ],
+      "turn": [
+        218,
+        888
+      ]
+    },
+    "VN2": {
+      "both_final": [
+        81,
+        96
+      ],
+      "both_full": [
+        81,
+        96
+      ],
+      "dialogue": [
+        170,
+        192
+      ],
+      "false_attribution": [
+        8,
+        228
+      ],
+      "group/BANK": [
+        5,
+        8
+      ],
+      "group/DELIVERY": [
+        4,
+        8
+      ],
+      "group/EDU": [
+        8,
+        8
+      ],
+      "group/INVEST": [
+        8,
+        8
+      ],
+      "group/JOB": [
+        7,
+        8
+      ],
+      "group/LOAN": [
+        7,
+        8
+      ],
+      "group/PUBLIC": [
+        7,
+        8
+      ],
+      "group/RECOVERY": [
+        7,
+        8
+      ],
+      "group/REWARD": [
+        6,
+        8
+      ],
+      "group/SHOP": [
+        8,
+        8
+      ],
+      "group/SOCIAL": [
+        7,
+        8
+      ],
+      "group/TRAVEL": [
+        7,
+        8
+      ],
+      "kind/actor": [
+        10,
+        12
+      ],
+      "kind/expression": [
+        9,
+        12
+      ],
+      "kind/mixed": [
+        12,
+        12
+      ],
+      "kind/objects": [
+        11,
+        12
+      ],
+      "kind/repair": [
+        12,
+        12
+      ],
+      "kind/time": [
+        12,
+        12
+      ],
+      "kind/uncertain": [
+        6,
+        12
+      ],
+      "kind/withdraw": [
+        9,
+        12
+      ],
+      "missing": [
+        39,
+        660
+      ],
+      "mode/ANSWER": [
+        610,
+        648
+      ],
+      "mode/CLARIFY": [
+        16,
+        24
+      ],
+      "mode/OTHER": [
+        203,
+        204
+      ],
+      "mode/RETRACT": [
+        11,
+        12
+      ],
+      "register/mixed_vi": [
+        69,
+        84
+      ],
+      "register/typing": [
+        12,
+        12
+      ],
+      "stale_final": [
+        7,
+        192
+      ],
+      "turn": [
+        840,
+        888
+      ]
+    },
+    "VN2_reset": {
+      "both_final": [
+        0,
+        96
+      ],
+      "both_full": [
+        0,
+        96
+      ],
+      "dialogue": [
+        0,
+        192
+      ],
+      "false_attribution": [
+        0,
+        228
+      ],
+      "group/BANK": [
+        0,
+        8
+      ],
+      "group/DELIVERY": [
+        0,
+        8
+      ],
+      "group/EDU": [
+        0,
+        8
+      ],
+      "group/INVEST": [
+        0,
+        8
+      ],
+      "group/JOB": [
+        0,
+        8
+      ],
+      "group/LOAN": [
+        0,
+        8
+      ],
+      "group/PUBLIC": [
+        0,
+        8
+      ],
+      "group/RECOVERY": [
+        0,
+        8
+      ],
+      "group/REWARD": [
+        0,
+        8
+      ],
+      "group/SHOP": [
+        0,
+        8
+      ],
+      "group/SOCIAL": [
+        0,
+        8
+      ],
+      "group/TRAVEL": [
+        0,
+        8
+      ],
+      "kind/actor": [
+        0,
+        12
+      ],
+      "kind/expression": [
+        0,
+        12
+      ],
+      "kind/mixed": [
+        0,
+        12
+      ],
+      "kind/objects": [
+        0,
+        12
+      ],
+      "kind/repair": [
+        0,
+        12
+      ],
+      "kind/time": [
+        0,
+        12
+      ],
+      "kind/uncertain": [
+        0,
+        12
+      ],
+      "kind/withdraw": [
+        0,
+        12
+      ],
+      "missing": [
+        442,
+        660
+      ],
+      "mode/ANSWER": [
+        218,
+        648
+      ],
+      "mode/CLARIFY": [
+        0,
+        24
+      ],
+      "mode/OTHER": [
+        0,
+        204
+      ],
+      "mode/RETRACT": [
+        0,
+        12
+      ],
+      "register/mixed_vi": [
+        0,
+        84
+      ],
+      "register/typing": [
+        0,
+        12
+      ],
+      "stale_final": [
+        0,
+        192
+      ],
+      "turn": [
+        218,
+        888
+      ]
+    }
+  },
+  "gains": [
+    "D018",
+    "D027",
+    "D034",
+    "D050",
+    "D051",
+    "D065",
+    "D066",
+    "D073",
+    "D078",
+    "D082",
+    "D089",
+    "D090"
+  ],
+  "losses": [],
+  "both_failed": [
+    "D002",
+    "D007",
+    "D008",
+    "D009",
+    "D010",
+    "D015",
+    "D016",
+    "D017",
+    "D025",
+    "D048",
+    "D064",
+    "D080",
+    "D084",
+    "D088",
+    "D095"
+  ],
+  "delta_pp": 12.5,
+  "ci95_pp": [
+    6.25,
+    17.71
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "05-1",
+    "input": {
+      "assessments": 10000,
+      "confirmed": 60,
+      "unknown": 0
+    },
+    "expected": {
+      "per_1000": 6,
+      "upper_per_1000": 6
+    }
+  },
+  {
+    "id": "05-2",
+    "input": {
+      "assessments": 10000,
+      "confirmed": 10,
+      "unknown": 2
+    },
+    "expected": {
+      "per_1000": 1,
+      "upper_per_1000": 1.2
+    }
+  },
+  {
+    "id": "05-3",
+    "input": {
+      "assessments": 0,
+      "confirmed": 0,
+      "unknown": 0
+    },
+    "expected": {
+      "per_1000": null,
+      "upper_per_1000": null
+    }
+  },
+  {
+    "id": "05-4",
+    "input": {
+      "safety_errors": 1,
+      "action_accuracy": 1
+    },
+    "expected": {
+      "decision": "BLOCK"
+    }
+  },
+  {
+    "id": "05-5",
+    "input": {
+      "safety_errors": 0,
+      "missing_required_slice": true
+    },
+    "expected": {
+      "decision": "HOLD"
+    }
+  }
+]

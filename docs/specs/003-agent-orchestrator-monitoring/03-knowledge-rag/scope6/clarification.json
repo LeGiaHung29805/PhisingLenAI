@@ -1,0 +1,56 @@
+{
+  "edition": "VN-SCOPE-6",
+  "status": "DRAFT_LOCAL",
+  "generic": {
+    "cancel": "Mình chưa xác định có yêu cầu sửa mới. Bạn muốn nói thêm gì ngoài việc giữ nguyên thông tin cũ?",
+    "event": "Mình chưa xác định được vụ việc. Bạn chọn một trường hợp để mình xem lại trước nhé?",
+    "empty": "Mình chưa xác định được chi tiết nào còn hiệu lực. Bạn muốn nói lại phần nào để mình tư vấn?"
+  },
+  "topics": {
+    "INVEST": {
+      "withdraw": "Bạn muốn bỏ ý về tiền thực nhận hay về cách thu phí của lần rút này?",
+      "slots": [
+        [
+          "Bạn xác nhận tiền đã vào tài khoản nhận hay mới thấy con số trên sàn?",
+          "Bạn muốn sửa thông tin tiền về ngân hàng thành trạng thái nào?",
+          "Bạn xác nhận đã tự kiểm tra tiền về hay mới nghe thông báo từ bên đầu tư?"
+        ],
+        [
+          "Bạn xác nhận phí trừ trong khoản rút hay họ đòi thêm giao dịch riêng?",
+          "Bạn muốn sửa phần phí thành khấu trừ trong lệnh hay nộp riêng?",
+          "Bạn xác nhận cách thu nào đã được yêu cầu cho chính lần rút này?"
+        ]
+      ]
+    },
+    "JOB": {
+      "withdraw": "Bạn muốn bỏ ý về khoản ứng hay về nơi thu tiền cho công việc này?",
+      "slots": [
+        [
+          "Bạn xác nhận đã đưa một phần tiền ứng hay chưa đưa khoản nào?",
+          "Bạn muốn sửa phần tiền cọc thành đã đưa một phần hay chưa đưa?",
+          "Bạn xác nhận đã gửi tiền hay chỉ nhận yêu cầu ứng tiền của bên tuyển?"
+        ],
+        [
+          "Bạn xác nhận nơi nhận cọc vẫn như trước hay đã thay đổi?",
+          "Bạn muốn sửa thông tin về nơi thu cọc của việc này như thế nào?",
+          "Bạn xác nhận họ đã đổi nơi thu tiền hay chỉ đổi người nhắn tin?"
+        ]
+      ]
+    },
+    "RECOVERY": {
+      "withdraw": "Bạn muốn bỏ ý về phí hỗ trợ hay quyền điều khiển thiết bị?",
+      "slots": [
+        [
+          "Bạn xác nhận đã trả phí cho bên hứa tìm lại tiền chưa?",
+          "Bạn muốn sửa phần phí hỗ trợ mới thành đã trả hay chưa trả?",
+          "Bạn xác nhận khoản chuyển là phí trả cho nhóm hỗ trợ hay khoản bị mất trước đó?"
+        ],
+        [
+          "Bạn xác nhận họ đã được bạn cho điều khiển máy hay chưa?",
+          "Bạn muốn sửa phần cho phép điều khiển thiết bị thành trạng thái nào?",
+          "Bạn xác nhận đã cho phép thao tác trên máy hay họ mới gửi yêu cầu?"
+        ]
+      ]
+    }
+  }
+}

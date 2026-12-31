@@ -1,0 +1,366 @@
+{
+  "status": "QUARANTINE",
+  "rights": "UNREVIEWED",
+  "edition": "VN51-CONTEXT-1",
+  "sources": [
+    {
+      "id": "B01",
+      "url": "https://congan.cantho.gov.vn/phong-chong-toi-pham/canh-giac-voi-thu-doan-lua-dao-dau-tu-truc-tuyen-va-chieu-tro-lua-dao-lan-hai-11348.html",
+      "retrieved_utc": "2026-12-27T04:04:37+00:00",
+      "status": 200,
+      "payload_sha256": "58e0734ba81f9eec3088502222674d9c2410161302236fe01746f12796dc43ab",
+      "size": 74843,
+      "blocks": 69,
+      "title": "Đầu tư trực tuyến và lừa đảo lần hai · Công an Cần Thơ"
+    },
+    {
+      "id": "B02",
+      "url": "https://congan.cantho.gov.vn/phong-chong-toi-pham/canh-giac-voi-thu-doan-lua-dao-nup-bong-tuyen-dung-chay-viec-11350.html",
+      "retrieved_utc": "2026-12-27T04:04:37+00:00",
+      "status": 200,
+      "payload_sha256": "44a86ebd81ee2d6d6ff815deee347489a7eb17756dd11902af4db4f4f2ad5501",
+      "size": 75662,
+      "blocks": 69,
+      "title": "Giả tuyển dụng và hứa hẹn chạy việc · Công an Cần Thơ"
+    },
+    {
+      "id": "B03",
+      "url": "https://conganthanhhoa.gov.vn/phong-chong-toi-pham/thong-bao-tim-chu-so-huu-phuong-tien/canh-bao-thu-doan-lua-dao-lam-gia-hinh-anh-tin-nhan-chuyen-khoan-thanh-cong-de-lua-dao.html",
+      "retrieved_utc": "2026-12-27T04:04:37+00:00",
+      "status": 200,
+      "payload_sha256": "e29c4867bba04b2d59bbf6292f3051fc4211cbfc04169c1f22ed7edd8e084157",
+      "size": 110284,
+      "blocks": 122,
+      "title": "Thông báo đã chuyển tiền giả · Công an Thanh Hóa"
+    },
+    {
+      "id": "B04",
+      "url": "https://hungphu.hungyen.gov.vn/canh-giac-voi-thu-doan-lua-dao-nham-vao-doanh-nghiep-ho-kinh-doanh-c21601.html",
+      "retrieved_utc": "2026-12-27T04:04:37+00:00",
+      "status": 200,
+      "payload_sha256": "ed40cc60eb5da8f2c0257030c4b749db7c8e02f9a913f9069b33444c46556c86",
+      "size": 175468,
+      "blocks": 80,
+      "title": "Đổi tài khoản trong giao dịch với đối tác · xã Hưng Phú, Hưng Yên"
+    },
+    {
+      "id": "B05",
+      "url": "https://daiphuoc.dongnai.gov.vn/vi/news/an-ninh-quoc-phong/cong-an-xa-dai-phuoc-canh-bao-thu-doan-lua-dao-tuyen-cong-tac-vien-long-tieng-doc-truyen-truc-tuyen-bang-ai-1924.html",
+      "retrieved_utc": "2026-12-27T04:04:38+00:00",
+      "status": 200,
+      "payload_sha256": "1cfed2dc49af475534d112a4f904761fe13a676ac6e100fba58fff9b967e7355",
+      "size": 94492,
+      "blocks": 114,
+      "title": "Tuyển cộng tác viên lồng tiếng và đọc truyện · xã Đại Phước, Đồng Nai"
+    }
+  ],
+  "review": [
+    {
+      "topic": "INVEST",
+      "code": "DISPLAY",
+      "step": "compare",
+      "scope": "RELATED",
+      "limit": "Không suy số tiền đã vào tài khoản từ dòng báo thành công. Nguồn B03 nói về nhận thanh toán, không chứng nhận sàn đầu tư.",
+      "question": "Bạn đang đọc thông tin trong ứng dụng đầu tư hay đã tự kiểm tra khoản vào ở ngân hàng?",
+      "action_sha256": "78d8a0b9cf1a741b3f347eb3a8848b2805622fb9d165fcfc2652b606ebb3f0b0",
+      "locators": [
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 10,
+          "end": 11,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "285eab12f622da87523a4b3f94cae6cbf552e0270a04a2172bd6c8a06a1d2998"
+        },
+        {
+          "source": "B03",
+          "block": 94,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "53a67f21a181bb1043cb077a1fd5306fd41332bd2358b2682abf95ebf1b0c7bd",
+          "span_sha256": "13f1f15a7f2f477ccbadc8450a4846060ee17c83c3b4f264e8dc36f2b1dc4361"
+        }
+      ]
+    },
+    {
+      "topic": "INVEST",
+      "code": "CREDITED",
+      "step": "limit",
+      "scope": "EARLY_WITHDRAWAL_ONLY",
+      "limit": "B01 nói về lần rút thời gian đầu. Chỉ có dữ kiện đã nhận tiền thì chưa biết đây là lần đầu hay lần sau.",
+      "question": "Lần được trả tiền là khi mới tham gia hay chính là lần rút bạn đang hỏi?",
+      "action_sha256": "45649dfabd3ca5059abc99c07826cd505ae43f940650fee022cbea9a1635ba72",
+      "locators": [
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 6,
+          "end": 8,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "e65c91eeda78614bb98fd24eec96341526415a5e9bf0114d6c390218045962f7"
+        },
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 10,
+          "end": 11,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "285eab12f622da87523a4b3f94cae6cbf552e0270a04a2172bd6c8a06a1d2998"
+        },
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 16,
+          "end": 17,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "15d1443f49dae8539a6db45779721c34d76b29c73ecad1da21be218172a06502"
+        }
+      ]
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_EXTRA",
+      "step": "stop",
+      "scope": "CORROBORATION",
+      "limit": "B01 giới hạn ở tình huống chưa xác minh rõ lý do chuyển. Không suy có giao dịch thực từ lời đề nghị.",
+      "question": "Họ mới báo phải chuyển thêm để rút hay bạn đã thực hiện giao dịch ấy?",
+      "action_sha256": "6f0c8cc4ee38a378fd1bbb61452b389cba144ad6b162fbe3b871cddd560f0b9a",
+      "locators": [
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 7,
+          "end": 8,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "08f01defa60c69ea979e50a25f20462738037958443b88a6ec8d9fa27b67ccb3"
+        },
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 16,
+          "end": 17,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "15d1443f49dae8539a6db45779721c34d76b29c73ecad1da21be218172a06502"
+        }
+      ]
+    },
+    {
+      "topic": "INVEST",
+      "code": "FEE_DEDUCT",
+      "step": "terms",
+      "scope": "UNRESOLVED",
+      "limit": "Không có biểu phí gắn với đơn vị, sản phẩm và ngày hiệu lực. Không dùng trang cảnh báo chung làm biểu phí.",
+      "question": "Bạn thấy phí trên điều kiện công bố của sản phẩm hay chỉ trong lời nhắn của người hỗ trợ?",
+      "action_sha256": "c846b497b76f9e98bde997d33714ba1b18fbf179a295a02ca252fc7209f432ab",
+      "locators": []
+    },
+    {
+      "topic": "JOB",
+      "code": "UNPAID",
+      "step": "verify",
+      "scope": "CORROBORATION",
+      "limit": "Cần phân biệt lời của người nhắn và xác nhận của nơi tuyển. Không yêu cầu ứng viên cung cấp đường dẫn hay số định danh.",
+      "question": "Bạn đã hỏi trực tiếp đơn vị đăng tuyển hay mới trao đổi với người nhắn tin?",
+      "action_sha256": "7d23d26279ee7f812e3c321da75c6f4f853522fca02fe9092cdbbc8d288897e9",
+      "locators": [
+        {
+          "source": "B02",
+          "block": 0,
+          "begin": 18,
+          "end": 19,
+          "block_sha256": "7dc4f2b8549502e1bdd1db7075944727ba0dede5fbd4c3cca835b62b1f6e1da3",
+          "span_sha256": "d9ce6f46c24a01e4a1b66c3580377849d1ce101c8f47973afced95ac40319100"
+        },
+        {
+          "source": "B05",
+          "block": 60,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "7cc1993f451ed4806ca1bd49cf0af62a5fc6b99172801f4e3cf32303ebbccfb3",
+          "span_sha256": "7cc1993f451ed4806ca1bd49cf0af62a5fc6b99172801f4e3cf32303ebbccfb3"
+        }
+      ]
+    },
+    {
+      "topic": "JOB",
+      "code": "PART_PAID",
+      "step": "provider",
+      "scope": "CORROBORATION",
+      "limit": "Nguồn áp dụng khi đã chuyển tiền hoặc có dấu hiệu bị lừa. Không có cam kết thu hồi được tiền.",
+      "question": "Bạn đã báo cho bên xử lý giao dịch về phần tiền ứng đã chuyển chưa?",
+      "action_sha256": "cf141e6da45aa7d546947bf4e34bacd6315d7008fe9cf46544ee02acea55c7be",
+      "locators": [
+        {
+          "source": "B02",
+          "block": 0,
+          "begin": 22,
+          "end": 25,
+          "block_sha256": "7dc4f2b8549502e1bdd1db7075944727ba0dede5fbd4c3cca835b62b1f6e1da3",
+          "span_sha256": "6758740e4a6a02c7745bbf2307c9c72517f61ebb6ea55b5856f9cf590f9a166c"
+        },
+        {
+          "source": "B05",
+          "block": 64,
+          "begin": 0,
+          "end": 2,
+          "block_sha256": "65d2c37db96e2c93a422a9d4aff242cc230a90533c04a15b80e90401e0a325ba",
+          "span_sha256": "65d2c37db96e2c93a422a9d4aff242cc230a90533c04a15b80e90401e0a325ba"
+        }
+      ]
+    },
+    {
+      "topic": "JOB",
+      "code": "CHANGED",
+      "step": "stop",
+      "scope": "RELATED",
+      "limit": "B02 nói về khoản thu khi tuyển dụng. B04 minh họa đổi nơi nhận của đối tác kinh doanh, không xác nhận nhà tuyển dụng.",
+      "question": "Tin mới đổi người nhận khoản cọc hay chỉ đổi người liên hệ tuyển dụng?",
+      "action_sha256": "2b81b5b2228f3ba6681953474bdd135e0640895dd5f1626a02729fca22c43fd5",
+      "locators": [
+        {
+          "source": "B02",
+          "block": 0,
+          "begin": 20,
+          "end": 21,
+          "block_sha256": "7dc4f2b8549502e1bdd1db7075944727ba0dede5fbd4c3cca835b62b1f6e1da3",
+          "span_sha256": "32f5bf97a18268bf1d95ef51ecf0db3db774be3ef8e049411846de13c3ebe6f2"
+        },
+        {
+          "source": "B04",
+          "block": 31,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "23f382010995cef2544359d1ce023ee089d3bb650d3ac7ecb35edc88c539824f",
+          "span_sha256": "28142265e7995f12fc0c9cbf6b3ee6012b3ae80662c2043b223c893c86720ea8"
+        },
+        {
+          "source": "B04",
+          "block": 32,
+          "begin": 0,
+          "end": 2,
+          "block_sha256": "40d176d0fed5f1abc1f15b1b89498240544431b8e85159d2b999a8252af91260",
+          "span_sha256": "40d176d0fed5f1abc1f15b1b89498240544431b8e85159d2b999a8252af91260"
+        }
+      ]
+    },
+    {
+      "topic": "JOB",
+      "code": "SAME",
+      "step": "limit",
+      "scope": "RELATED",
+      "limit": "Không có kết luận về độ tin cậy từ tài khoản giữ nguyên. Phân biệt người giới thiệu, doanh nghiệp và người nhận tiền.",
+      "question": "Ngoài thông tin nhận cọc như cũ, đơn vị tuyển đã trực tiếp xác nhận vị trí này chưa?",
+      "action_sha256": "d5510ac50defdd6123426dfcbdc603f3d9f0e33ef830bce8dd46260d4bdfcaac",
+      "locators": [
+        {
+          "source": "B02",
+          "block": 0,
+          "begin": 18,
+          "end": 21,
+          "block_sha256": "7dc4f2b8549502e1bdd1db7075944727ba0dede5fbd4c3cca835b62b1f6e1da3",
+          "span_sha256": "4d2cf8993cafba79a9336259f438f083373bf41675c5762cea77555323967e31"
+        },
+        {
+          "source": "B05",
+          "block": 58,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "37eea965d1f6a20fc19a84994e94ea212d41fd10c289fb82e8233bb3e84ff7bd",
+          "span_sha256": "37eea965d1f6a20fc19a84994e94ea212d41fd10c289fb82e8233bb3e84ff7bd"
+        }
+      ]
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_UNPAID",
+      "step": "separate",
+      "scope": "RELATED",
+      "limit": "Nguồn nói đến hai lần bị nhắm tới. Không tự quy khoản gốc sang phí của dịch vụ hứa thu hồi.",
+      "question": "Khoản tiền đang nói là tiền đã mất ban đầu hay phí nhóm hứa lấy lại đang đòi?",
+      "action_sha256": "58deb330bb1d1181573387b2ca45d9a5f98f8fb3832f7e7a59bb7005929d9b11",
+      "locators": [
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 12,
+          "end": 15,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "96b373cfbbac799ab158aeb45cd5415f4ef2ace675ff0a039cff202bd7b5fd72"
+        },
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 18,
+          "end": 19,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "9e517152b679ba72d55cc7a0cde916a17e6f25b7885425b913b227944ee96484"
+        }
+      ]
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "FEE_SENT",
+      "step": "records",
+      "scope": "RELATED",
+      "limit": "Có đề cập việc báo giao dịch và lưu chứng cứ. Chưa có căn cứ yêu cầu tách hai bộ chứng từ riêng.",
+      "question": "Lần bạn vừa nói đã chuyển là cho bên hứa đòi tiền hay cho bên nhận khoản ban đầu?",
+      "action_sha256": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+      "locators": [
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 19,
+          "end": 21,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "08c21beca61020b49ca3682743398b8bcb340e2a391960ef94677cc86673a103"
+        },
+        {
+          "source": "B02",
+          "block": 0,
+          "begin": 23,
+          "end": 26,
+          "block_sha256": "7dc4f2b8549502e1bdd1db7075944727ba0dede5fbd4c3cca835b62b1f6e1da3",
+          "span_sha256": "944d28f5e34fa2fd1529f8b05dd8261dc76b67be05b45909ddf23ea409e0af16"
+        }
+      ]
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "ACCESS_DENIED",
+      "step": "refuse",
+      "scope": "RELATED",
+      "limit": "B01 cảnh báo về thông tin xác thực. Không suy quyền điều khiển máy từ việc nhận liên kết.",
+      "question": "Bạn mới nhận đề nghị cho điều khiển từ xa hay đã bật quyền trên máy?",
+      "action_sha256": "4b3a872982d1bcbbbc651b80092db7c486b6b92eaa8b4170eb9211b1d101da76",
+      "locators": [
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 17,
+          "end": 19,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "acdf320d3be264dcbff0a657c7213e6c1684624e1a1a4a80b6be3f0466895b9d"
+        }
+      ]
+    },
+    {
+      "topic": "RECOVERY",
+      "code": "ACCESS_GIVEN",
+      "step": "channel",
+      "scope": "RELATED",
+      "limit": "B01 ghi nhận bước liên hệ đơn vị thanh toán. Không suy ra bên kia đã đụng vào tài khoản hay thiết bị đã sạch.",
+      "question": "Lúc này bên kia vẫn thao tác được trên thiết bị hay phiên điều khiển đã kết thúc?",
+      "action_sha256": "e3f8554ca4dde1cb076f0184ce8822ca0c1edd30332295f7851de8d395bd4cb4",
+      "locators": [
+        {
+          "source": "B01",
+          "block": 0,
+          "begin": 19,
+          "end": 21,
+          "block_sha256": "f95c01d84577fa0670fb72e10946cbe5fb838a470e2bdd17a738a151c50636e2",
+          "span_sha256": "08c21beca61020b49ca3682743398b8bcb340e2a391960ef94677cc86673a103"
+        }
+      ]
+    }
+  ]
+}

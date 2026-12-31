@@ -1,0 +1,202 @@
+{
+  "policy": "QUARANTINE",
+  "turns": 1678,
+  "actions": 12,
+  "sources": 16,
+  "scenarios": {
+    "A01": {
+      "new_gaps": [
+        "INVEST/CREDITED/limit"
+      ],
+      "matched_gap": 328,
+      "matched_context": 997,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 135,
+      "lost_direct_draft_turns": 0
+    },
+    "A02": {
+      "new_gaps": [
+        "INVEST/DISPLAY/compare",
+        "INVEST/FEE_DEDUCT/limit"
+      ],
+      "matched_gap": 332,
+      "matched_context": 993,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 139,
+      "lost_direct_draft_turns": 0
+    },
+    "A03": {
+      "new_gaps": [
+        "JOB/SAME/limit",
+        "JOB/UNPAID/verify"
+      ],
+      "matched_gap": 540,
+      "matched_context": 858,
+      "matched_direct_draft": 280,
+      "additional_gap_turns": 347,
+      "lost_direct_draft_turns": 73
+    },
+    "A04": {
+      "new_gaps": [
+        "JOB/CHANGED/verify"
+      ],
+      "matched_gap": 418,
+      "matched_context": 907,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 225,
+      "lost_direct_draft_turns": 0
+    },
+    "A05": {
+      "new_gaps": [
+        "JOB/PART_PAID/provider",
+        "JOB/PART_PAID/stop"
+      ],
+      "matched_gap": 400,
+      "matched_context": 994,
+      "matched_direct_draft": 284,
+      "additional_gap_turns": 207,
+      "lost_direct_draft_turns": 69
+    },
+    "A06": {
+      "new_gaps": [
+        "RECOVERY/FEE_SENT/report",
+        "RECOVERY/FEE_UNPAID/separate",
+        "RECOVERY/FEE_UNPAID/stop"
+      ],
+      "matched_gap": 628,
+      "matched_context": 697,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 435,
+      "lost_direct_draft_turns": 0
+    },
+    "A07": {
+      "new_gaps": [
+        "JOB/CHANGED/stop",
+        "JOB/UNPAID/before"
+      ],
+      "matched_gap": 563,
+      "matched_context": 835,
+      "matched_direct_draft": 280,
+      "additional_gap_turns": 370,
+      "lost_direct_draft_turns": 73
+    },
+    "A08": {
+      "new_gaps": [],
+      "matched_gap": 193,
+      "matched_context": 1132,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 0,
+      "lost_direct_draft_turns": 0
+    },
+    "A09": {
+      "new_gaps": [],
+      "matched_gap": 193,
+      "matched_context": 1132,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 0,
+      "lost_direct_draft_turns": 0
+    },
+    "A10": {
+      "new_gaps": [],
+      "matched_gap": 193,
+      "matched_context": 1132,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 0,
+      "lost_direct_draft_turns": 0
+    },
+    "A11": {
+      "new_gaps": [],
+      "matched_gap": 193,
+      "matched_context": 1132,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 0,
+      "lost_direct_draft_turns": 0
+    },
+    "A12": {
+      "new_gaps": [],
+      "matched_gap": 193,
+      "matched_context": 1132,
+      "matched_direct_draft": 353,
+      "additional_gap_turns": 0,
+      "lost_direct_draft_turns": 0
+    },
+    "A13": {
+      "new_gaps": [
+        "JOB/PART_PAID/receipt",
+        "RECOVERY/ACCESS_GIVEN/stop",
+        "RECOVERY/FEE_SENT/bank",
+        "RECOVERY/FEE_SENT/records",
+        "RECOVERY/FEE_SENT/stop"
+      ],
+      "matched_gap": 782,
+      "matched_context": 686,
+      "matched_direct_draft": 210,
+      "additional_gap_turns": 589,
+      "lost_direct_draft_turns": 143
+    },
+    "A14": {
+      "new_gaps": [
+        "RECOVERY/ACCESS_DENIED/refuse",
+        "RECOVERY/ACCESS_GIVEN/channel",
+        "RECOVERY/ACCESS_GIVEN/other_device"
+      ],
+      "matched_gap": 628,
+      "matched_context": 840,
+      "matched_direct_draft": 210,
+      "additional_gap_turns": 435,
+      "lost_direct_draft_turns": 143
+    },
+    "A15": {
+      "new_gaps": [
+        "INVEST/FEE_EXTRA/stop"
+      ],
+      "matched_gap": 401,
+      "matched_context": 992,
+      "matched_direct_draft": 285,
+      "additional_gap_turns": 208,
+      "lost_direct_draft_turns": 68
+    },
+    "A16": {
+      "new_gaps": [
+        "INVEST/FEE_EXTRA/notice"
+      ],
+      "matched_gap": 401,
+      "matched_context": 992,
+      "matched_direct_draft": 285,
+      "additional_gap_turns": 208,
+      "lost_direct_draft_turns": 68
+    },
+    "ALL": {
+      "new_gaps": [
+        "INVEST/CREDITED/limit",
+        "INVEST/DISPLAY/compare",
+        "INVEST/FEE_DEDUCT/limit",
+        "INVEST/FEE_EXTRA/notice",
+        "INVEST/FEE_EXTRA/stop",
+        "JOB/CHANGED/stop",
+        "JOB/CHANGED/verify",
+        "JOB/PART_PAID/provider",
+        "JOB/PART_PAID/receipt",
+        "JOB/PART_PAID/stop",
+        "JOB/SAME/limit",
+        "JOB/UNPAID/before",
+        "JOB/UNPAID/verify",
+        "RECOVERY/ACCESS_DENIED/refuse",
+        "RECOVERY/ACCESS_GIVEN/channel",
+        "RECOVERY/ACCESS_GIVEN/other_device",
+        "RECOVERY/ACCESS_GIVEN/stop",
+        "RECOVERY/FEE_SENT/bank",
+        "RECOVERY/FEE_SENT/records",
+        "RECOVERY/FEE_SENT/report",
+        "RECOVERY/FEE_SENT/stop",
+        "RECOVERY/FEE_UNPAID/separate",
+        "RECOVERY/FEE_UNPAID/stop"
+      ],
+      "matched_gap": 1678,
+      "matched_context": 0,
+      "matched_direct_draft": 0,
+      "additional_gap_turns": 1485,
+      "lost_direct_draft_turns": 353
+    }
+  }
+}

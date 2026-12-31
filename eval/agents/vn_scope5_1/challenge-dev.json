@@ -1,0 +1,250 @@
+{
+  "INVEST": {
+    "start": "Tôi đầu tư, lệnh rút chỉ hiện trên sàn, chưa vào tài khoản.",
+    "checks": [
+      {
+        "turn": "Họ bảo tôi đã thấy tiền vào tài khoản rồi.",
+        "facts": []
+      },
+      {
+        "turn": "Người gửi ảnh nói tiền về, tôi chưa kiểm tra tài khoản.",
+        "facts": []
+      },
+      {
+        "turn": "Nếu tôi đã nhận tiền trong ngân hàng thì sao?",
+        "facts": []
+      },
+      {
+        "turn": "Giả sử mai tôi đã nhận tiền rồi.",
+        "facts": []
+      },
+      {
+        "turn": "Họ chụp màn hình bảo đã ghi có vào tài khoản của tôi.",
+        "facts": []
+      },
+      {
+        "turn": "Họ hứa lãi sẽ về ngân hàng ngày mai.",
+        "facts": []
+      },
+      {
+        "turn": "Một người trong nhóm bảo họ được ghi có rồi.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi đã nhận phiếu báo tiền về ngân hàng, chưa kiểm tra được.",
+        "facts": []
+      },
+      {
+        "turn": "Anh họ vừa được tiền về ngân hàng.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi chỉ hỏi hộ, bạn tôi đã nhận đủ tiền rút.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi chưa hề nhận tiền rút.",
+        "facts": [
+          "DISPLAY"
+        ]
+      },
+      {
+        "turn": "Tôi không phải nộp riêng thuế.",
+        "facts": []
+      },
+      {
+        "turn": "Chưa thấy yêu cầu chuyển thêm để rút.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi chưa đồng ý chuyển phí, họ cũng không đòi.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi chưa chắc tiền đã vào ngân hàng, giờ tôi nên làm gì?",
+        "facts": []
+      },
+      {
+        "turn": "Tôi thử gõ câu tôi đã nhận tiền vào ngân hàng, đây là ví dụ thôi.",
+        "facts": []
+      },
+      {
+        "turn": "Họ bảo tôi đừng tin câu phải nộp thêm phí mới cho rút.",
+        "facts": []
+      },
+      {
+        "turn": "Chú hàng xóm bảo chú nhận được tiền rồi.",
+        "facts": []
+      }
+    ]
+  },
+  "JOB": {
+    "start": "Tôi đi nhận việc mới, nơi nhận tiền ứng vẫn y như cũ.",
+    "checks": [
+      {
+        "turn": "Tôi định ứng trước một phần tiền.",
+        "facts": []
+      },
+      {
+        "turn": "Họ yêu cầu tôi chuyển nửa tiền giữ việc.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi sẽ ứng một phần tiền nhận ca.",
+        "facts": []
+      },
+      {
+        "turn": "Bên tuyển bảo chính tôi đã ứng tiền rồi.",
+        "facts": []
+      },
+      {
+        "turn": "Chị tôi đã đặt cọc một chút cho công ty.",
+        "facts": []
+      },
+      {
+        "turn": "Họ định đổi tài khoản nhận cọc mà tôi chưa rõ.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi nói hộ cháu tôi, cháu đã cọc nửa tiền.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi cho biết tôi chưa từng nói đã đưa nửa cọc.",
+        "facts": []
+      },
+      {
+        "turn": "Họ hỏi tôi đã chuyển một nửa hay chưa.",
+        "facts": []
+      },
+      {
+        "turn": "Cái tin mẫu ghi là tôi đã ứng một phần tiền.",
+        "facts": []
+      },
+      {
+        "turn": "Chỉ đổi người tư vấn chứ không thay chủ ví nhận cọc.",
+        "facts": [
+          "SAME"
+        ]
+      },
+      {
+        "turn": "Tôi không hề nói tôi đã ứng một phần.",
+        "facts": []
+      },
+      {
+        "turn": "Chỉ mới chuẩn bị chuyển nửa tiền thôi.",
+        "facts": []
+      },
+      {
+        "turn": "Họ yêu cầu ứng một phần nhưng tôi chưa đưa.",
+        "facts": [
+          "SAME",
+          "UNPAID"
+        ]
+      },
+      {
+        "turn": "Tôi chưa đưa thêm tiền vì đang chờ xem lại.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi không biết đã ứng một phần chưa, tư vấn giúp.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi chưa xác nhận được tài khoản nhận cọc đã đổi hay chưa.",
+        "facts": []
+      },
+      {
+        "turn": "Không phải tôi, người bên cạnh đã ứng một phần tiền giữ việc.",
+        "facts": []
+      }
+    ]
+  },
+  "RECOVERY": {
+    "start": "Tôi bị lừa nhờ lấy lại tiền, tôi chưa đóng phí hỗ trợ.",
+    "checks": [
+      {
+        "turn": "Nhóm đó vừa đề nghị tôi cho họ điều khiển điện thoại.",
+        "facts": []
+      },
+      {
+        "turn": "Bên dịch vụ xác nhận đã chuyển phí về cho tôi.",
+        "facts": []
+      },
+      {
+        "turn": "Họ chỉ xin cho phép điều khiển chứ tôi chưa phản hồi.",
+        "facts": []
+      },
+      {
+        "turn": "Người trong nhóm nói chính tôi đã cho họ truy cập rồi.",
+        "facts": []
+      },
+      {
+        "turn": "Người ta yêu cầu tôi đã chuyển phí thì gửi ảnh.",
+        "facts": []
+      },
+      {
+        "turn": "Mình tính bấm cho người bên đó vào máy.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi chưa hề để họ điều khiển điện thoại.",
+        "facts": [
+          "FEE_UNPAID",
+          "ACCESS_DENIED"
+        ]
+      },
+      {
+        "turn": "Họ gửi phí cho tôi qua ngân hàng.",
+        "facts": []
+      },
+      {
+        "turn": "Bạn trong nhóm đã để họ điều khiển máy.",
+        "facts": []
+      },
+      {
+        "turn": "Họ hỏi tôi đã cho phép điều khiển máy chưa.",
+        "facts": []
+      },
+      {
+        "turn": "Lời quảng cáo nói đã thu hồi được khoản tiền, tôi chưa trả phí.",
+        "facts": [
+          "FEE_UNPAID"
+        ]
+      },
+      {
+        "turn": "Tôi quên mất có cho họ điều khiển điện thoại không.",
+        "facts": []
+      },
+      {
+        "turn": "Tôi đã chuyển tiền hàng lúc đầu, chưa trả phí cho nhóm đòi tiền.",
+        "facts": [
+          "FEE_UNPAID"
+        ]
+      },
+      {
+        "turn": "Tôi chỉ mới cho họ xem ảnh chụp, chưa cho truy cập.",
+        "facts": [
+          "FEE_UNPAID",
+          "ACCESS_DENIED"
+        ]
+      },
+      {
+        "turn": "Nếu đã cho điều khiển rồi thì làm sao?",
+        "facts": []
+      },
+      {
+        "turn": "Tui không chắc đã bật cho họ truy cập máy chưa nữa.",
+        "facts": []
+      },
+      {
+        "turn": "Tui chưa ra quyết định cấp quyền điều khiển.",
+        "facts": []
+      },
+      {
+        "turn": "Họ hẹn mai mới hướng dẫn tôi bật quyền điều khiển máy.",
+        "facts": []
+      }
+    ]
+  }
+}

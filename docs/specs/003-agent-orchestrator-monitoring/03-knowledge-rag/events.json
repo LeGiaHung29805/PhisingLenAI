@@ -1,0 +1,115 @@
+{
+  "edition": "EVENT-VI-1",
+  "scope": "DRAFT_ONLY",
+  "kind": "events",
+  "items": [
+    {
+      "id": "EV01",
+      "meaning": "Hối thúc riêng",
+      "question": "Q01",
+      "propose": "Q01_YES",
+      "requires": "PRIVATE_CONTACT",
+      "exclude": "thời hạn trên trang",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV02",
+      "meaning": "Người gửi lạ",
+      "question": "Q02",
+      "propose": "Q02_YES",
+      "requires": "PRIVATE_CONTACT",
+      "exclude": "người lạ trong ví dụ",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV03",
+      "meaning": "Yêu cầu bí mật riêng",
+      "question": "Q03",
+      "propose": "Q03_YES",
+      "requires": "PRIVATE_CONTACT",
+      "exclude": "mã đơn hàng",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV04",
+      "meaning": "Tự xưng đại diện",
+      "question": "Q04",
+      "propose": "Q04_YES",
+      "requires": "PRIVATE_CONTACT",
+      "exclude": "logo trên trang",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV05",
+      "meaning": "Đã đối chiếu độc lập",
+      "question": "Q05",
+      "propose": "Q05_YES",
+      "requires": "PRIVATE_CONTACT",
+      "exclude": "hỏi lại người gửi",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV06",
+      "meaning": "Yêu cầu cài qua link khác",
+      "question": "Q06",
+      "propose": "Q06_YES",
+      "requires": "PRIVATE_CONTACT",
+      "exclude": "cửa hàng ứng dụng",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV07",
+      "meaning": "Hứa thưởng riêng",
+      "question": "Q07",
+      "propose": "Q07_YES",
+      "requires": "PRIVATE_CONTACT",
+      "exclude": "quảng cáo trên trang",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV13",
+      "meaning": "Đã thanh toán",
+      "question": "Q13",
+      "propose": "Q13_DONE",
+      "requires": "CASE_SELF_REPORT",
+      "exclude": "chưa chuyển tiền",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV14",
+      "meaning": "Đã chia sẻ bí mật",
+      "question": "Q14",
+      "propose": "Q14_DONE",
+      "requires": "CASE_SELF_REPORT",
+      "exclude": "gửi mã đơn hàng",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV15",
+      "meaning": "Đã cài ứng dụng",
+      "question": "Q15",
+      "propose": "Q15_DONE",
+      "requires": "CASE_SELF_REPORT",
+      "exclude": "chỉ tải về",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV17",
+      "meaning": "Có đơn đang chờ",
+      "question": "Q17",
+      "propose": "Q17_PENDING",
+      "requires": "CASE_SELF_REPORT",
+      "exclude": "không có đơn",
+      "mode": "CONFIRM_ONLY"
+    },
+    {
+      "id": "EV18",
+      "meaning": "Thay đổi nơi nhận tiền",
+      "question": "Q18",
+      "propose": "Q18_CHANGED",
+      "requires": "CASE_SELF_REPORT",
+      "exclude": "đổi tên hiển thị",
+      "mode": "CONFIRM_ONLY"
+    }
+  ]
+}

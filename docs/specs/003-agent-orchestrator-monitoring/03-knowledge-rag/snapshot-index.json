@@ -1,0 +1,2807 @@
+{
+  "scope": "QUARANTINE",
+  "batch": "VN-20261226",
+  "raw_root": "data/raw/agent-vn/20261226",
+  "extractor": "selectolax.lexbor/1.0.2",
+  "entries": [
+    {
+      "id": "VN001",
+      "url": "https://chinhphu.vn/",
+      "host": "chinhphu.vn",
+      "attempts": [
+        {
+          "id": "VN001",
+          "started": "2026-12-26T13:00:36+00:00",
+          "chain": [
+            {
+              "url": "https://chinhphu.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:37+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN001",
+        "sha256": "9bbf8ec8f7058ac0c0eb566109302491c7deb6f13893b5e7fb1b6c1135aabf53",
+        "size": 201569,
+        "length": 12516,
+        "forms": 1,
+        "blocks": 155,
+        "title_hash": "4fddd08a09cc6c05c17704a5d176422cd6ec467bec188e3393fa23a0ecbaf26e"
+      }
+    },
+    {
+      "id": "VN002",
+      "url": "https://vanban.chinhphu.vn/",
+      "host": "vanban.chinhphu.vn",
+      "attempts": [
+        {
+          "id": "VN002",
+          "started": "2026-12-26T13:00:36+00:00",
+          "chain": [
+            {
+              "url": "https://vanban.chinhphu.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:37+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN002",
+        "sha256": "aa32f14d99c097b524164ffd516120f782b3490645be5905e50a681bacf831b1",
+        "size": 272250,
+        "length": 30003,
+        "forms": 1,
+        "blocks": 172,
+        "title_hash": "4fddd08a09cc6c05c17704a5d176422cd6ec467bec188e3393fa23a0ecbaf26e"
+      }
+    },
+    {
+      "id": "VN003",
+      "url": "https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-nganh-doc.html?ma_thu_tuc=1.011410",
+      "host": "vpcp.dichvucong.gov.vn",
+      "attempts": [
+        {
+          "id": "VN003",
+          "started": "2026-12-26T13:00:36+00:00",
+          "chain": [],
+          "state": "ConnectionError",
+          "finished": "2026-12-26T13:00:37+00:00"
+        },
+        {
+          "id": "RT003",
+          "started": "2026-12-26T13:01:48+00:00",
+          "chain": [],
+          "state": "ConnectionError",
+          "finished": "2026-12-26T13:01:48+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN004",
+      "url": "https://bocongan.gov.vn/",
+      "host": "bocongan.gov.vn",
+      "attempts": [
+        {
+          "id": "VN004",
+          "started": "2026-12-26T13:00:36+00:00",
+          "chain": [
+            {
+              "url": "https://bocongan.gov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:38+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN004",
+        "sha256": "58b767b41c76604fc788e4b8cb6deee15064a6c077ff41537fe851f2ce4ff98a",
+        "size": 720523,
+        "length": 27244,
+        "forms": 0,
+        "blocks": 225,
+        "title_hash": "004dc9848b4483768b28ff58a6b846314196e8a6cb12296786e2e957d11debc1"
+      }
+    },
+    {
+      "id": "VN005",
+      "url": "https://mof.gov.vn/",
+      "host": "mof.gov.vn",
+      "attempts": [
+        {
+          "id": "VN005",
+          "started": "2026-12-26T13:00:36+00:00",
+          "chain": [
+            {
+              "url": "https://mof.gov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:37+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN005",
+        "sha256": "5643b90813507d65fd0105dab5b12a1e0ce2bca957de4c1d496d5610bb7407e0",
+        "size": 2926,
+        "length": 0,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "7980e2c798a2375c7f7586ab2499587f06ce16530205eb929719daa249d808f3"
+      }
+    },
+    {
+      "id": "VN006",
+      "url": "https://moit.gov.vn/tin-tuc/thi-truong-nuoc-ngoai/luu-y-khi-tien-hanh-cac-giao-dich-thuong-mai-dien-tu2.html",
+      "host": "moit.gov.vn",
+      "attempts": [
+        {
+          "id": "VN006",
+          "started": "2026-12-26T13:00:37+00:00",
+          "chain": [
+            {
+              "url": "https://moit.gov.vn/tin-tuc/thi-truong-nuoc-ngoai/luu-y-khi-tien-hanh-cac-giao-dich-thuong-mai-dien-tu2.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:37+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN006",
+        "sha256": "12a56635697e28741a379be2be35026aacd8bff58728b21720263c7514569b31",
+        "size": 117387,
+        "length": 16844,
+        "forms": 2,
+        "blocks": 164,
+        "title_hash": "6b3172526501eceeb288d43c5831b60b0f065e0a40de98e7563ac0f87ac440ea"
+      }
+    },
+    {
+      "id": "VN007",
+      "url": "https://mst.gov.vn/",
+      "host": "mst.gov.vn",
+      "attempts": [
+        {
+          "id": "VN007",
+          "started": "2026-12-26T13:00:37+00:00",
+          "chain": [
+            {
+              "url": "https://mst.gov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:37+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN007",
+        "sha256": "f0fc7b05211162f73f6101564089666991cf1285429e323ebd4f602dcf44dc4f",
+        "size": 147286,
+        "length": 9358,
+        "forms": 2,
+        "blocks": 57,
+        "title_hash": "b85eac3363525594865c012c52f70e480e7e95b9780bcdc05d183a7e2291be9a"
+      }
+    },
+    {
+      "id": "VN008",
+      "url": "https://www.mofa.gov.vn/",
+      "host": "www.mofa.gov.vn",
+      "attempts": [
+        {
+          "id": "VN008",
+          "started": "2026-12-26T13:00:37+00:00",
+          "chain": [
+            {
+              "url": "https://www.mofa.gov.vn/",
+              "http": 302
+            }
+          ],
+          "state": "REDIRECT_HELD",
+          "destination_host": "mofa.gov.vn",
+          "finished": "2026-12-26T13:00:37+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN009",
+      "url": "https://dichvucong.sbv.gov.vn/",
+      "host": "dichvucong.sbv.gov.vn",
+      "attempts": [
+        {
+          "id": "VN009",
+          "started": "2026-12-26T13:00:37+00:00",
+          "chain": [
+            {
+              "url": "https://dichvucong.sbv.gov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:37+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN009",
+        "sha256": "d81e46e4c24d870806497c99331f7086c54b6d0bdc8446a9598545c9a6d97086",
+        "size": 14595,
+        "length": 0,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "962d6d2d46672fede2704b3dd429c4867c52d4436a1f68202d1e24f8e552a5fd"
+      }
+    },
+    {
+      "id": "VN010",
+      "url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620174167",
+      "host": "ssc.gov.vn",
+      "attempts": [
+        {
+          "id": "VN010",
+          "started": "2026-12-26T13:00:37+00:00",
+          "chain": [],
+          "state": "ReadTimeout",
+          "finished": "2026-12-26T13:00:50+00:00"
+        },
+        {
+          "id": "RT010",
+          "started": "2026-12-26T13:01:48+00:00",
+          "chain": [],
+          "state": "ReadTimeout",
+          "finished": "2026-12-26T13:02:00+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN011",
+      "url": "https://baohiemxahoi.gov.vn/gioithieu/Pages/gioi-thieu-chung.aspx?CateID=0&ItemID=26544",
+      "host": "baohiemxahoi.gov.vn",
+      "attempts": [
+        {
+          "id": "VN011",
+          "started": "2026-12-26T13:00:37+00:00",
+          "chain": [
+            {
+              "url": "https://baohiemxahoi.gov.vn/gioithieu/Pages/gioi-thieu-chung.aspx?CateID=0&ItemID=26544",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:40+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN011",
+        "sha256": "12777f879093b467e187954d23136e1b49d0222a8520a6898433dfd7340da484",
+        "size": 110106,
+        "length": 3891,
+        "forms": 1,
+        "blocks": 65,
+        "title_hash": "0fff8517d5859f8275c61f69959bec1b284fc3c48421a31f9a0af76e7108c354"
+      }
+    },
+    {
+      "id": "VN012",
+      "url": "https://tuyensinh.moet.gov.vn/ts/",
+      "host": "tuyensinh.moet.gov.vn",
+      "attempts": [
+        {
+          "id": "VN012",
+          "started": "2026-12-26T13:00:37+00:00",
+          "chain": [
+            {
+              "url": "https://tuyensinh.moet.gov.vn/ts/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:38+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN012",
+        "sha256": "35aa55d3424b9f90c6c672a325ba2af11f75ae3cc5118b7072edb78f0d9de3a2",
+        "size": 35839,
+        "length": 4925,
+        "forms": 1,
+        "blocks": 44,
+        "title_hash": "445929888c57b13b8a0dc3f7687782fa223e6ac48f6903a4e477c7cd7b0ad22e"
+      }
+    },
+    {
+      "id": "VN013",
+      "url": "https://dangkykinhdoanh.gov.vn/",
+      "host": "dangkykinhdoanh.gov.vn",
+      "attempts": [
+        {
+          "id": "VN013",
+          "started": "2026-12-26T13:00:37+00:00",
+          "chain": [
+            {
+              "url": "https://dangkykinhdoanh.gov.vn/",
+              "http": 302
+            },
+            {
+              "url": "https://dangkykinhdoanh.gov.vn/vn/Pages/Trangchu.aspx",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:40+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN013",
+        "sha256": "fc730faaa7b7d0d29c42168979f6656a5cae60433a54c1fdd888835825d480fc",
+        "size": 103732,
+        "length": 4258,
+        "forms": 1,
+        "blocks": 38,
+        "title_hash": "7d171c63b67dab34d7e0aa4d8830a02a25278802b9b73151af1ce0622923196d"
+      }
+    },
+    {
+      "id": "VN014",
+      "url": "https://online.gov.vn/",
+      "host": "online.gov.vn",
+      "attempts": [
+        {
+          "id": "VN014",
+          "started": "2026-12-26T13:00:38+00:00",
+          "chain": [
+            {
+              "url": "https://online.gov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:39+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN014",
+        "sha256": "ea080255d5a25a1d9b982e50b790540f678e6dc877a22b7b492d74109d2fe22d",
+        "size": 9929,
+        "length": 0,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "3364724b08d877d6e96124fbf873f6c6e2be27bda9ccaea34525a5f155a1a034"
+      }
+    },
+    {
+      "id": "VN015",
+      "url": "https://vcc.gov.vn/",
+      "host": "vcc.gov.vn",
+      "attempts": [
+        {
+          "id": "VN015",
+          "started": "2026-12-26T13:00:38+00:00",
+          "chain": [],
+          "state": "ReadTimeout",
+          "finished": "2026-12-26T13:00:45+00:00"
+        },
+        {
+          "id": "RT015",
+          "started": "2026-12-26T13:01:48+00:00",
+          "chain": [
+            {
+              "url": "https://vcc.gov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:49+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "RT015",
+        "sha256": "fad215815376a00b656bdac0bcde9d948a2ad499a6bdb39faf05bd787a3555a4",
+        "size": 53447,
+        "length": 7329,
+        "forms": 1,
+        "blocks": 36,
+        "title_hash": "cebc2c004970ccf653ff25ed66fd89c35a01e1772279276a93b489367236de2b"
+      }
+    },
+    {
+      "id": "VN016",
+      "url": "https://vietnamtourism.gov.vn/",
+      "host": "vietnamtourism.gov.vn",
+      "attempts": [
+        {
+          "id": "VN016",
+          "started": "2026-12-26T13:00:39+00:00",
+          "chain": [
+            {
+              "url": "https://vietnamtourism.gov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:40+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN016",
+        "sha256": "6cc7ffc5fe4f4fe0f1e5c2c58eb376c22bad1edfac9fcfbc14043fe3830fe38c",
+        "size": 4817,
+        "length": 1,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "6b92f225fc6a82562fcd5d38f7f13c2ea7a555938711899382e764c8618436e9"
+      }
+    },
+    {
+      "id": "VN017",
+      "url": "https://vnnic.vn/",
+      "host": "vnnic.vn",
+      "attempts": [
+        {
+          "id": "VN017",
+          "started": "2026-12-26T13:00:40+00:00",
+          "chain": [
+            {
+              "url": "https://vnnic.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:40+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN017",
+        "sha256": "0a0fdf17b96a8235aaeb642140a4b146334139aab9f8c6de1b2b1b0a0a7da8c7",
+        "size": 190996,
+        "length": 22499,
+        "forms": 1,
+        "blocks": 147,
+        "title_hash": "2c1d0b7fab4a7944b91865e407d24fab006249a34d1f45aec5f7b17822203bf9"
+      }
+    },
+    {
+      "id": "VN018",
+      "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/cong-an-thanh-pho-thanh-hoa-canh-bao-thu-doan-lua-dao-ho-tro-lay-lai-tien-bi-lua-dao-tren-mang-xa-hoi.html",
+      "host": "conganthanhhoa.gov.vn",
+      "attempts": [
+        {
+          "id": "VN018",
+          "started": "2026-12-26T13:00:40+00:00",
+          "chain": [
+            {
+              "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/cong-an-thanh-pho-thanh-hoa-canh-bao-thu-doan-lua-dao-ho-tro-lay-lai-tien-bi-lua-dao-tren-mang-xa-hoi.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:40+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN018",
+        "sha256": "eba62277eeb3fbfc5a6eb5f4bff7d2b3ca2035ac5f6f7a6447818561e3d0344e",
+        "size": 120928,
+        "length": 8672,
+        "forms": 2,
+        "blocks": 124,
+        "title_hash": "ff2d8a76e5100290672763f70e90c6888dc48d0c458a37a2340395ace53d90ca"
+      }
+    },
+    {
+      "id": "VN019",
+      "url": "https://danang.gov.vn/",
+      "host": "danang.gov.vn",
+      "attempts": [
+        {
+          "id": "VN019",
+          "started": "2026-12-26T13:00:40+00:00",
+          "chain": [
+            {
+              "url": "https://danang.gov.vn/",
+              "http": 302
+            },
+            {
+              "url": "https://danang.gov.vn/web/dng/",
+              "http": 302
+            },
+            {
+              "url": "https://danang.gov.vn/web/dng/trang-chu",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:42+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN019",
+        "sha256": "a6076cbfd082b2025416fbc1e02b409788bc4e5aa3035eb4ee576bcf342456d6",
+        "size": 871890,
+        "length": 43683,
+        "forms": 6,
+        "blocks": 558,
+        "title_hash": "e943ce00300a92212df67c078fc72577563b773d472363eaf99b2c8d2db32a34"
+      }
+    },
+    {
+      "id": "VN020",
+      "url": "https://xaydungchinhsach.chinhphu.vn/canh-giac-voi-dich-vu-lay-lai-tien-dang-bi-treo-tren-mang-de-khong-bi-lua-dao-lan-2-119231223140919045.htm",
+      "host": "xaydungchinhsach.chinhphu.vn",
+      "attempts": [
+        {
+          "id": "VN020",
+          "started": "2026-12-26T13:00:40+00:00",
+          "chain": [
+            {
+              "url": "https://xaydungchinhsach.chinhphu.vn/canh-giac-voi-dich-vu-lay-lai-tien-dang-bi-treo-tren-mang-de-khong-bi-lua-dao-lan-2-119231223140919045.htm",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:41+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN020",
+        "sha256": "6e380c55d6d0b9b8736344d94edcd5fa11d6466b335445da076d9b6a64f773e7",
+        "size": 538492,
+        "length": 9491,
+        "forms": 0,
+        "blocks": 72,
+        "title_hash": "9ea79f889f175093a68aa0ba72e6171623110e8aeceed4f405dfc3685b85edfb"
+      }
+    },
+    {
+      "id": "VN021",
+      "url": "https://www.hsx.vn/",
+      "host": "www.hsx.vn",
+      "attempts": [
+        {
+          "id": "VN021",
+          "started": "2026-12-26T13:00:40+00:00",
+          "chain": [
+            {
+              "url": "https://www.hsx.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:41+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN021",
+        "sha256": "d8dc1eccfcc82208276d959b46cf987ceaa19bc54193346873f3d4bd303ccba4",
+        "size": 1900,
+        "length": 4,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "08f18c0cd2ab4fe5086d91667c058b956f1c4f4b7dcd962175545bd7d71384ed"
+      }
+    },
+    {
+      "id": "VN022",
+      "url": "https://napas.com.vn/",
+      "host": "napas.com.vn",
+      "attempts": [
+        {
+          "id": "VN022",
+          "started": "2026-12-26T13:00:41+00:00",
+          "chain": [
+            {
+              "url": "https://napas.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:42+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN022",
+        "sha256": "924a84f5411a50e8ebdcaf31d516d0796da14d166e74208997b0228cc4fc4334",
+        "size": 175500,
+        "length": 10315,
+        "forms": 1,
+        "blocks": 115,
+        "title_hash": "5cac837f005e8e4e779edd20805e5e3b50aedd05b1419c55e8c279cdb0677589"
+      }
+    },
+    {
+      "id": "VN023",
+      "url": "https://vietcombank.com.vn/vi-VN/KHCN/Danh-sach-nguyen-tac-GDAT/new-khcn-nguyen-tac-giao-dich-an-toan-vcb-digibank",
+      "host": "vietcombank.com.vn",
+      "attempts": [
+        {
+          "id": "VN023",
+          "started": "2026-12-26T13:00:41+00:00",
+          "chain": [
+            {
+              "url": "https://vietcombank.com.vn/vi-VN/KHCN/Danh-sach-nguyen-tac-GDAT/new-khcn-nguyen-tac-giao-dich-an-toan-vcb-digibank",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:42+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN023",
+        "sha256": "695109c5230c6576e798501cc7a5b723736608b285b4223752286e42938b8b7e",
+        "size": 81048,
+        "length": 8014,
+        "forms": 0,
+        "blocks": 107,
+        "title_hash": "5f58a21a3892c00e3546389f153421ba175548985eabd8c2b99d042977eb2050"
+      }
+    },
+    {
+      "id": "VN024",
+      "url": "https://bidv.com.vn/",
+      "host": "bidv.com.vn",
+      "attempts": [
+        {
+          "id": "VN024",
+          "started": "2026-12-26T13:00:42+00:00",
+          "chain": [
+            {
+              "url": "https://bidv.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:43+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN024",
+        "sha256": "9f7a0904dd144862d9bf82ac08a9e02e4bb2b490f876fd8eb68f8eae065fe59a",
+        "size": 58443,
+        "length": 838,
+        "forms": 0,
+        "blocks": 12,
+        "title_hash": "f8f1bfd69f0ec32db8e5d77b15e65f13f0e20df17143491d5e03a8ff648c9da1"
+      }
+    },
+    {
+      "id": "VN025",
+      "url": "https://www.vietinbank.vn/",
+      "host": "www.vietinbank.vn",
+      "attempts": [
+        {
+          "id": "VN025",
+          "started": "2026-12-26T13:00:42+00:00",
+          "chain": [
+            {
+              "url": "https://www.vietinbank.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:46+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN025",
+        "sha256": "839ed70c537484bcf0da4c1843f5ff1f8d244758546a3f73ccbe4cf35a1cc5ad",
+        "size": 223458,
+        "length": 353,
+        "forms": 0,
+        "blocks": 7,
+        "title_hash": "cca89dd3a241bb397fb26a99a01fc95194de7b013eaf6478af8267b111355ff2"
+      }
+    },
+    {
+      "id": "VN026",
+      "url": "https://www.agribank.com.vn/",
+      "host": "www.agribank.com.vn",
+      "attempts": [
+        {
+          "id": "VN026",
+          "started": "2026-12-26T13:00:42+00:00",
+          "chain": [
+            {
+              "url": "https://www.agribank.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:43+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN026",
+        "sha256": "17ccded6e0df009c79ab2f4c3499d364da3e38b36b0289e4fdec5acf4137fb4b",
+        "size": 110997,
+        "length": 1859,
+        "forms": 0,
+        "blocks": 27,
+        "title_hash": "3587ba25d67debffa8d12518a07bd1b556523039aaae35dda89476ae176b6e77"
+      }
+    },
+    {
+      "id": "VN027",
+      "url": "https://techcombank.com/",
+      "host": "techcombank.com",
+      "attempts": [
+        {
+          "id": "VN027",
+          "started": "2026-12-26T13:00:43+00:00",
+          "chain": [
+            {
+              "url": "https://techcombank.com/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:47+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN027",
+        "sha256": "4e06a06abf00a7d0d9d1beab165fdf8e110d70b43f67e32bf7b2a57ec4d867b2",
+        "size": 72216,
+        "length": 872,
+        "forms": 0,
+        "blocks": 8,
+        "title_hash": "8170293b61a1b7a8b9f37eb2cb2bac83e3d4cb61d68589c7c76a1bb718c17edc"
+      }
+    },
+    {
+      "id": "VN028",
+      "url": "https://acb.com.vn/",
+      "host": "acb.com.vn",
+      "attempts": [
+        {
+          "id": "VN028",
+          "started": "2026-12-26T13:00:43+00:00",
+          "chain": [
+            {
+              "url": "https://acb.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:43+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN028",
+        "sha256": "1eaca6de1a0eb99b3e3d99838a0e63213946ae81c6438411b50938f8ade47116",
+        "size": 518947,
+        "length": 3801,
+        "forms": 0,
+        "blocks": 50,
+        "title_hash": "ebf056c3b90ec89ffb77fc7a2ab67212156617d4a74dfe97a2d00d67571ca8d7"
+      }
+    },
+    {
+      "id": "VN029",
+      "url": "https://www.sacombank.com.vn/",
+      "host": "www.sacombank.com.vn",
+      "attempts": [
+        {
+          "id": "VN029",
+          "started": "2026-12-26T13:00:43+00:00",
+          "chain": [
+            {
+              "url": "https://www.sacombank.com.vn/",
+              "http": 302
+            },
+            {
+              "url": "https://www.sacombank.com.vn/ca-nhan.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:45+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN029",
+        "sha256": "609d7e2a6fcb6f4a10ac743519513d6e24fdfebd26afd5a4cc5e84884af06728",
+        "size": 260608,
+        "length": 11220,
+        "forms": 0,
+        "blocks": 87,
+        "title_hash": "58795e593c23eda70205de9ab3b2c54d9969bf9ad5077e76d7c72634c22ce6da"
+      }
+    },
+    {
+      "id": "VN030",
+      "url": "https://www.vpbank.com.vn/",
+      "host": "www.vpbank.com.vn",
+      "attempts": [
+        {
+          "id": "VN030",
+          "started": "2026-12-26T13:00:45+00:00",
+          "chain": [
+            {
+              "url": "https://www.vpbank.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:45+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN030",
+        "sha256": "a81611a06cde5e8af396604cbdddaa7bef51a17121aeb13a21d29d3d63e89d9e",
+        "size": 49518,
+        "length": 119,
+        "forms": 1,
+        "blocks": 3,
+        "title_hash": "c93a0de2adc1c2ca5d9f172f6af60c5a2d833d5bd8785e172eddc41cb9b0d565"
+      }
+    },
+    {
+      "id": "VN031",
+      "url": "https://tpb.vn/",
+      "host": "tpb.vn",
+      "attempts": [
+        {
+          "id": "VN031",
+          "started": "2026-12-26T13:00:45+00:00",
+          "chain": [
+            {
+              "url": "https://tpb.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:46+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN031",
+        "sha256": "9cb1764e1544a41b16ba5a2d53f1ca94c0dbdd56523be6949fd7fc85324e4a76",
+        "size": 342079,
+        "length": 3814,
+        "forms": 2,
+        "blocks": 41,
+        "title_hash": "6004b50c6e2f34d60260e2e863dab50e3a7e53e21445af3224a59b54657fe28f"
+      }
+    },
+    {
+      "id": "VN032",
+      "url": "https://www.ocb.com.vn/",
+      "host": "www.ocb.com.vn",
+      "attempts": [
+        {
+          "id": "VN032",
+          "started": "2026-12-26T13:00:45+00:00",
+          "chain": [
+            {
+              "url": "https://www.ocb.com.vn/",
+              "http": 301
+            },
+            {
+              "url": "https://www.ocb.com.vn/vi",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:47+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN032",
+        "sha256": "17151597d94b137ac7ec845cd70ef00a9ef6d594b10a70237a158f346eebaaf6",
+        "size": 133308,
+        "length": 177,
+        "forms": 0,
+        "blocks": 3,
+        "title_hash": "e587bc34d615591f9dd28d650bd86ec68db45922878f900255d2daeb74917db2"
+      }
+    },
+    {
+      "id": "VN033",
+      "url": "https://www.seabank.com.vn/",
+      "host": "www.seabank.com.vn",
+      "attempts": [
+        {
+          "id": "VN033",
+          "started": "2026-12-26T13:00:46+00:00",
+          "chain": [
+            {
+              "url": "https://www.seabank.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:47+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN033",
+        "sha256": "39a03f11244a796726da5d5882d5e8719cc9eadc1fff491fbdbadae18161265c",
+        "size": 264995,
+        "length": 3822,
+        "forms": 0,
+        "blocks": 28,
+        "title_hash": "2b755c0ba86ab70076ab9059db77d35186f6db8ccd713667c7ce94003a0b9d07"
+      }
+    },
+    {
+      "id": "VN034",
+      "url": "https://www.momo.vn/",
+      "host": "www.momo.vn",
+      "attempts": [
+        {
+          "id": "VN034",
+          "started": "2026-12-26T13:00:46+00:00",
+          "chain": [
+            {
+              "url": "https://www.momo.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:47+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN034",
+        "sha256": "74f9b28350510a225ea37adb1545d63656db00391abad11a6b469a20537e5d90",
+        "size": 525033,
+        "length": 8664,
+        "forms": 1,
+        "blocks": 77,
+        "title_hash": "ee53e0b1397b8129e0e59205563e230a3cf629a8cca4e368d08ac55667dbafd2"
+      }
+    },
+    {
+      "id": "VN035",
+      "url": "https://vnpay.vn/",
+      "host": "vnpay.vn",
+      "attempts": [
+        {
+          "id": "VN035",
+          "started": "2026-12-26T13:00:47+00:00",
+          "chain": [
+            {
+              "url": "https://vnpay.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:48+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN035",
+        "sha256": "eed0fc8a47a66b5f42e5883027bea190b25d149bd4b5032d060aa2e1ba425819",
+        "size": 127588,
+        "length": 6143,
+        "forms": 0,
+        "blocks": 21,
+        "title_hash": "4abe77e4e77821cc903dde62487490dfbfa5a86dab2f54f7cfb3a1d51cb79b5c"
+      }
+    },
+    {
+      "id": "VN036",
+      "url": "https://zalopay.vn/",
+      "host": "zalopay.vn",
+      "attempts": [
+        {
+          "id": "VN036",
+          "started": "2026-12-26T13:00:47+00:00",
+          "chain": [
+            {
+              "url": "https://zalopay.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:48+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN036",
+        "sha256": "174a359767e6683a486d28feae061e16981e374b2c61ea66dad2c23d6627b2fc",
+        "size": 252778,
+        "length": 5136,
+        "forms": 0,
+        "blocks": 13,
+        "title_hash": "e62afbdc496e8b85d84eed0a6cb8549dc781b35bb522bad62ec3abf90f9c607e"
+      }
+    },
+    {
+      "id": "VN037",
+      "url": "https://www.ssi.com.vn/",
+      "host": "www.ssi.com.vn",
+      "attempts": [
+        {
+          "id": "VN037",
+          "started": "2026-12-26T13:00:47+00:00",
+          "chain": [
+            {
+              "url": "https://www.ssi.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:50+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN037",
+        "sha256": "f2e52c79a2dbaff0269eecbbd50846c24aee545a6a5368e6bd0e1d0848654111",
+        "size": 87729,
+        "length": 3954,
+        "forms": 0,
+        "blocks": 73,
+        "title_hash": "809c0c059b5f732a78346452b054e9d92b3cfdd035490697114dcd30d5dbe654"
+      }
+    },
+    {
+      "id": "VN038",
+      "url": "https://www.vndirect.com.vn/",
+      "host": "www.vndirect.com.vn",
+      "attempts": [
+        {
+          "id": "VN038",
+          "started": "2026-12-26T13:00:47+00:00",
+          "chain": [
+            {
+              "url": "https://www.vndirect.com.vn/",
+              "http": 403
+            }
+          ],
+          "state": "HTTP_403",
+          "finished": "2026-12-26T13:00:48+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN039",
+      "url": "https://www.homecredit.vn/blog/canh-bao-gia-mao-website-home-credit-and-cach-phong-tranh",
+      "host": "www.homecredit.vn",
+      "attempts": [
+        {
+          "id": "VN039",
+          "started": "2026-12-26T13:00:48+00:00",
+          "chain": [
+            {
+              "url": "https://www.homecredit.vn/blog/canh-bao-gia-mao-website-home-credit-and-cach-phong-tranh",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:50+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN039",
+        "sha256": "32370dec6f3f3f2fdee0b5704dd8be27e3229213df815a206cde06005ca96b8c",
+        "size": 198366,
+        "length": 5472,
+        "forms": 0,
+        "blocks": 45,
+        "title_hash": "58cd77f0e415f1868aa52e2052dc6b17deb0b21a49c2d1f2e14d1397982e37f1"
+      }
+    },
+    {
+      "id": "VN040",
+      "url": "https://www.fecredit.com.vn/",
+      "host": "www.fecredit.com.vn",
+      "attempts": [
+        {
+          "id": "VN040",
+          "started": "2026-12-26T13:00:48+00:00",
+          "chain": [
+            {
+              "url": "https://www.fecredit.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:49+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN040",
+        "sha256": "7525f13cf291756c1f78a5b1c4ee0f8765d8f2593a0e5347d16851f8306a97df",
+        "size": 653910,
+        "length": 34618,
+        "forms": 6,
+        "blocks": 184,
+        "title_hash": "ecbf802636607e8ad36d3e917997e766317fa4061be1686e755d9c0087ec4fcf"
+      }
+    },
+    {
+      "id": "VN041",
+      "url": "https://vnu.edu.vn/canh-bao-hien-tuong-mao-danh-dhqghn-de-lua-dao-trung-tuyen-chuong-trinh-trao-doi-sinh-vien-post40322.html",
+      "host": "vnu.edu.vn",
+      "attempts": [
+        {
+          "id": "VN041",
+          "started": "2026-12-26T13:00:48+00:00",
+          "chain": [
+            {
+              "url": "https://vnu.edu.vn/canh-bao-hien-tuong-mao-danh-dhqghn-de-lua-dao-trung-tuyen-chuong-trinh-trao-doi-sinh-vien-post40322.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:49+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN041",
+        "sha256": "c7fbfd62bdb1aefb47b89c7308d2941894f28ede9509104387a8e5caa5d7be8e",
+        "size": 344237,
+        "length": 7676,
+        "forms": 1,
+        "blocks": 185,
+        "title_hash": "ae16cd8b26294faf6af56bbeae4582e3808f76508be7cc8973d56efce73cc762"
+      }
+    },
+    {
+      "id": "VN042",
+      "url": "https://hust.edu.vn/",
+      "host": "hust.edu.vn",
+      "attempts": [
+        {
+          "id": "VN042",
+          "started": "2026-12-26T13:00:49+00:00",
+          "chain": [
+            {
+              "url": "https://hust.edu.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:50+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN042",
+        "sha256": "e75ef27f315e7118765067fd0bd44bf27fcb61d0a6e08030ecc9e8b0c087e72b",
+        "size": 174752,
+        "length": 8364,
+        "forms": 1,
+        "blocks": 117,
+        "title_hash": "d865a2a667ac1ef765e68d712920ef4aa1fd841d8f7c6b720b04e5b88fa08e4c"
+      }
+    },
+    {
+      "id": "VN043",
+      "url": "https://neu.edu.vn/",
+      "host": "neu.edu.vn",
+      "attempts": [
+        {
+          "id": "VN043",
+          "started": "2026-12-26T13:00:49+00:00",
+          "chain": [
+            {
+              "url": "https://neu.edu.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:50+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN043",
+        "sha256": "3ee3a438979335c8e66787bfce835d05d8645e1b18e935cd3022c7532bf7d63d",
+        "size": 540378,
+        "length": 11706,
+        "forms": 1,
+        "blocks": 155,
+        "title_hash": "d49c568e5bf2592c485996e6f58b01a83ff60981d565cd2ac4a5f701b9db77f0"
+      }
+    },
+    {
+      "id": "VN044",
+      "url": "https://fit.neu.edu.vn/post/neu-students-warned-about-scams-related-to-international-exchange-scholarships",
+      "host": "fit.neu.edu.vn",
+      "attempts": [
+        {
+          "id": "VN044",
+          "started": "2026-12-26T13:00:50+00:00",
+          "chain": [
+            {
+              "url": "https://fit.neu.edu.vn/post/neu-students-warned-about-scams-related-to-international-exchange-scholarships",
+              "http": 308
+            },
+            {
+              "url": "https://fit.neu.edu.vn/en/post/neu-students-warned-about-scams-related-to-international-exchange-scholarships",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:51+00:00"
+        }
+      ],
+      "status": "LANGUAGE_REVIEW",
+      "snapshot": {
+        "id": "VN044",
+        "sha256": "2faee8b3582a7bb645e9191e0ad9d2822760ac2dbb5b4034a8fee0f2a644522b",
+        "size": 139332,
+        "length": 5478,
+        "forms": 1,
+        "blocks": 70,
+        "title_hash": "6203b2c7201617c9dda181464858c6c9c0393da23ee8f50418f41034e6c61ba5"
+      }
+    },
+    {
+      "id": "VN045",
+      "url": "https://www.ueh.edu.vn/",
+      "host": "www.ueh.edu.vn",
+      "attempts": [
+        {
+          "id": "VN045",
+          "started": "2026-12-26T13:00:50+00:00",
+          "chain": [
+            {
+              "url": "https://www.ueh.edu.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:51+00:00"
+        }
+      ],
+      "status": "LANGUAGE_REVIEW",
+      "snapshot": {
+        "id": "VN045",
+        "sha256": "d25b941133cd4a210ce47d34517dd59780e2bbc7ac90b9e86b8b1ef12a038556",
+        "size": 366808,
+        "length": 5011,
+        "forms": 0,
+        "blocks": 106,
+        "title_hash": "255d15f88b1e3bf8a5fde784363494c848b3faff1b97e3db800b6746fd578214"
+      }
+    },
+    {
+      "id": "VN046",
+      "url": "https://www.ctu.edu.vn/",
+      "host": "www.ctu.edu.vn",
+      "attempts": [
+        {
+          "id": "VN046",
+          "started": "2026-12-26T13:00:50+00:00",
+          "chain": [
+            {
+              "url": "https://www.ctu.edu.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:51+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN046",
+        "sha256": "be6842e2a2940fc41eeef8e748f30cf95ce991fb4297acb9dc20fd62f6f9bd7f",
+        "size": 176816,
+        "length": 5701,
+        "forms": 1,
+        "blocks": 71,
+        "title_hash": "5ee4e3abc39baaa8817863c1605331a9dc637eb9ffa0740df53cc9ec267b70c0"
+      }
+    },
+    {
+      "id": "VN047",
+      "url": "https://vnpost.vn/vi/",
+      "host": "vnpost.vn",
+      "attempts": [
+        {
+          "id": "VN047",
+          "started": "2026-12-26T13:00:50+00:00",
+          "chain": [
+            {
+              "url": "https://vnpost.vn/vi/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:51+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN047",
+        "sha256": "43493a05d18148fde17bbd398c23dfb872fc029c1ef7e13677ae8581bb8769e7",
+        "size": 1101271,
+        "length": 9844,
+        "forms": 4,
+        "blocks": 77,
+        "title_hash": "c83dfcc9f3bcc733eed4e076b7a7f7b4f156f2ad6e5f38b84218a70740de88d5"
+      }
+    },
+    {
+      "id": "VN048",
+      "url": "https://ghn.vn/blogs/trang-thai-don-hang",
+      "host": "ghn.vn",
+      "attempts": [
+        {
+          "id": "VN048",
+          "started": "2026-12-26T13:00:50+00:00",
+          "chain": [
+            {
+              "url": "https://ghn.vn/blogs/trang-thai-don-hang",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:52+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN048",
+        "sha256": "8bd40377c0bf0af9f94197a2b311f4c4075a7c8e75ed1621fe10a89e5826a71d",
+        "size": 86865,
+        "length": 4341,
+        "forms": 2,
+        "blocks": 33,
+        "title_hash": "e020d2a496cbb61ac0cdc8f3ae5f1483f08f775531ad472ea99cd3ba37afbacd"
+      }
+    },
+    {
+      "id": "VN049",
+      "url": "https://ghtk.vn/",
+      "host": "ghtk.vn",
+      "attempts": [
+        {
+          "id": "VN049",
+          "started": "2026-12-26T13:00:51+00:00",
+          "chain": [
+            {
+              "url": "https://ghtk.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:52+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN049",
+        "sha256": "c1f1c93c8546263e8322fcc52db4beae543cc2c710ed77308b18bd9a5d67e088",
+        "size": 288015,
+        "length": 13791,
+        "forms": 0,
+        "blocks": 27,
+        "title_hash": "eed0891d234d864310f4dd1fe0722068be787fcf2c6eb2093445560e6891bdff"
+      }
+    },
+    {
+      "id": "VN050",
+      "url": "https://www.vietnamairlines.com/vn/vi/",
+      "host": "www.vietnamairlines.com",
+      "attempts": [
+        {
+          "id": "VN050",
+          "started": "2026-12-26T13:00:51+00:00",
+          "chain": [
+            {
+              "url": "https://www.vietnamairlines.com/vn/vi/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:53+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN050",
+        "sha256": "86a94ac4c71453d7560ebf9080dc8ca7fd86dc60dc46709b6ed157543da6dde1",
+        "size": 806552,
+        "length": 12915,
+        "forms": 1,
+        "blocks": 134,
+        "title_hash": "0df413f8d76e6f55ab1b06d9133046c202e1400c29a77ba7678fcc94b69802ee"
+      }
+    },
+    {
+      "id": "VN051",
+      "url": "https://pages.vietnamairlines.com/canh-bao-trang-web-gia-mao",
+      "host": "pages.vietnamairlines.com",
+      "attempts": [
+        {
+          "id": "VN051",
+          "started": "2026-12-26T13:00:51+00:00",
+          "chain": [
+            {
+              "url": "https://pages.vietnamairlines.com/canh-bao-trang-web-gia-mao",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:02+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN051",
+        "sha256": "8b73ebe31bedd7f7ea696f48ec9bd2d738f415ea289f6515952732387c4a51cd",
+        "size": 204388,
+        "length": 7823,
+        "forms": 1,
+        "blocks": 21,
+        "title_hash": "eb3a4480f3c3d6c65e9546998625586544e4ca4ee796cdf4478112ac26c43824"
+      }
+    },
+    {
+      "id": "VN052",
+      "url": "https://www.vietjetair.com/",
+      "host": "www.vietjetair.com",
+      "attempts": [
+        {
+          "id": "VN052",
+          "started": "2026-12-26T13:00:51+00:00",
+          "chain": [
+            {
+              "url": "https://www.vietjetair.com/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:54+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN052",
+        "sha256": "b5a8bcfcc7e14f0b5925a3da0628106bd68e66d8c73c6926569ff1e7c8d2c76a",
+        "size": 12270,
+        "length": 0,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "41764d0430643021247c50f18e0e4d136069c36d69affc54b6a9d0a119ab8a85"
+      }
+    },
+    {
+      "id": "VN053",
+      "url": "https://dsvn.vn/",
+      "host": "dsvn.vn",
+      "attempts": [
+        {
+          "id": "VN053",
+          "started": "2026-12-26T13:00:52+00:00",
+          "chain": [
+            {
+              "url": "https://dsvn.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:56+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN053",
+        "sha256": "0b7377b194c046508d02781870dada76fb9984ec00790ad77fd7dad39fad589c",
+        "size": 27456,
+        "length": 3786,
+        "forms": 0,
+        "blocks": 28,
+        "title_hash": "bf1b6f078c2ba19dcc37b262f858c0a5cb2bdcbbab3e33d535b8825b07bdf459"
+      }
+    },
+    {
+      "id": "VN054",
+      "url": "https://www.vietravel.com/",
+      "host": "www.vietravel.com",
+      "attempts": [
+        {
+          "id": "VN054",
+          "started": "2026-12-26T13:00:52+00:00",
+          "chain": [
+            {
+              "url": "https://www.vietravel.com/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:53+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN054",
+        "sha256": "8ae5c6ee0fd0491386ff876e1bfa01fdda1b2580d4914db3c5af242bfd38d85f",
+        "size": 78463,
+        "length": 2692,
+        "forms": 1,
+        "blocks": 46,
+        "title_hash": "dfabe64d61e44083c51fb325a20cbe8ea8c9717ed007a860fb4ffdd40652555b"
+      }
+    },
+    {
+      "id": "VN055",
+      "url": "https://vinpearl.com/",
+      "host": "vinpearl.com",
+      "attempts": [
+        {
+          "id": "VN055",
+          "started": "2026-12-26T13:00:53+00:00",
+          "chain": [
+            {
+              "url": "https://vinpearl.com/",
+              "http": 301
+            }
+          ],
+          "state": "REDIRECT_HELD",
+          "destination_host": "vinpearl.com",
+          "finished": "2026-12-26T13:00:54+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN056",
+      "url": "https://evn.com.vn/d/vi-VN/news/Canh-bao-Tai-dien-van-ban-gia-mao-EVN-de-lua-dao-khach-hang-60-134-502046",
+      "host": "evn.com.vn",
+      "attempts": [
+        {
+          "id": "VN056",
+          "started": "2026-12-26T13:00:53+00:00",
+          "chain": [
+            {
+              "url": "https://evn.com.vn/d/vi-VN/news/Canh-bao-Tai-dien-van-ban-gia-mao-EVN-de-lua-dao-khach-hang-60-134-502046",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:54+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN056",
+        "sha256": "ca1aab7e2015d44822d082856dfedd6d04bf5f192a9ccd035eef02e138f12bec",
+        "size": 79070,
+        "length": 6183,
+        "forms": 1,
+        "blocks": 49,
+        "title_hash": "d6513157cdbc58a8c380ad67dcb2ba328ce172a2fdaa2b2146d701d2993bad1b"
+      }
+    },
+    {
+      "id": "VN057",
+      "url": "https://vnpt.com.vn/",
+      "host": "vnpt.com.vn",
+      "attempts": [
+        {
+          "id": "VN057",
+          "started": "2026-12-26T13:00:54+00:00",
+          "chain": [],
+          "state": "SSLError",
+          "finished": "2026-12-26T13:00:54+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN058",
+      "url": "https://www.viettel.vn/",
+      "host": "www.viettel.vn",
+      "attempts": [
+        {
+          "id": "VN058",
+          "started": "2026-12-26T13:00:54+00:00",
+          "chain": [
+            {
+              "url": "https://www.viettel.vn/",
+              "http": 302
+            },
+            {
+              "url": "https://www.viettel.vn/vx/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:55+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN058",
+        "sha256": "2d4a3e94a56ed95b757477c0943f7015e84372875b6f1bde45f02b6c35f785cd",
+        "size": 4000,
+        "length": 0,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "2a2a3ec18fa12f51a5821fe45d77aea03679b7b9bc0f7079e5882604fca1d973"
+      }
+    },
+    {
+      "id": "VN059",
+      "url": "https://www.mobifone.vn/",
+      "host": "www.mobifone.vn",
+      "attempts": [
+        {
+          "id": "VN059",
+          "started": "2026-12-26T13:00:54+00:00",
+          "chain": [
+            {
+              "url": "https://www.mobifone.vn/",
+              "http": 200
+            }
+          ],
+          "state": "OVER_2_MIB",
+          "finished": "2026-12-26T13:00:57+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN060",
+      "url": "https://help.zalo.me/huong-dan/chuyen-muc/bao-mat-va-rieng-tu/an-toan-hon-khi-quet-ma-qr-dang-nhap-tren-zalo/",
+      "host": "help.zalo.me",
+      "attempts": [
+        {
+          "id": "VN060",
+          "started": "2026-12-26T13:00:54+00:00",
+          "chain": [
+            {
+              "url": "https://help.zalo.me/huong-dan/chuyen-muc/bao-mat-va-rieng-tu/an-toan-hon-khi-quet-ma-qr-dang-nhap-tren-zalo/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:55+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN060",
+        "sha256": "f84d96601c1bcc7475c008190379b0fdd23a92e34cefb384c914dc5702144625",
+        "size": 187384,
+        "length": 10015,
+        "forms": 4,
+        "blocks": 172,
+        "title_hash": "3167938c3c4dcf78b53796db4767a73aa98aaee11f4001f03a4d8230470c7a88"
+      }
+    },
+    {
+      "id": "VN061",
+      "url": "https://vietlott.vn/en/tin-tuc/tin-hoat-dong/20264-vietlott-khuyen-cao-khach-hang-canh-giac-voi-cac-hanh-vi-gia-mao-lua-dao/",
+      "host": "vietlott.vn",
+      "attempts": [
+        {
+          "id": "VN061",
+          "started": "2026-12-26T13:00:55+00:00",
+          "chain": [
+            {
+              "url": "https://vietlott.vn/en/tin-tuc/tin-hoat-dong/20264-vietlott-khuyen-cao-khach-hang-canh-giac-voi-cac-hanh-vi-gia-mao-lua-dao/",
+              "http": 404
+            }
+          ],
+          "state": "HTTP_404",
+          "finished": "2026-12-26T13:00:55+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN062",
+      "url": "https://career.fpt-software.com/",
+      "host": "career.fpt-software.com",
+      "attempts": [
+        {
+          "id": "VN062",
+          "started": "2026-12-26T13:00:55+00:00",
+          "chain": [
+            {
+              "url": "https://career.fpt-software.com/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:56+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN062",
+        "sha256": "928136873d89804fbec4a7b794e6d1a5aea88219c87f55718ab3287b44cbedf6",
+        "size": 5130,
+        "length": 0,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "de50518127a4bcce66d1ec0513f3c2c216cdec4a5c586ec6338663304d71122c"
+      }
+    },
+    {
+      "id": "VN063",
+      "url": "https://fptshop.com.vn/",
+      "host": "fptshop.com.vn",
+      "attempts": [
+        {
+          "id": "VN063",
+          "started": "2026-12-26T13:00:55+00:00",
+          "chain": [
+            {
+              "url": "https://fptshop.com.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:56+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN063",
+        "sha256": "f572faa44cafcad3b0624b699e3d545d254a6d55855de09829393dac58001e14",
+        "size": 912938,
+        "length": 7048,
+        "forms": 1,
+        "blocks": 122,
+        "title_hash": "f0f082c4cec488de9268556a2d98c1a9057c59b37db5a955626328b528afbe6e"
+      }
+    },
+    {
+      "id": "VN064",
+      "url": "https://blog.topcv.vn/canh-bao-mao-danh-topcv-tuyen-dung-cong-tac-vien-lam-viec-thoi-vu/",
+      "host": "blog.topcv.vn",
+      "attempts": [
+        {
+          "id": "VN064",
+          "started": "2026-12-26T13:00:56+00:00",
+          "chain": [
+            {
+              "url": "https://blog.topcv.vn/canh-bao-mao-danh-topcv-tuyen-dung-cong-tac-vien-lam-viec-thoi-vu/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:57+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN064",
+        "sha256": "b02b06d869ac63eb51ebf7fead25a3aadee6f0fce645b5a7948a6c61f0babe44",
+        "size": 168772,
+        "length": 4678,
+        "forms": 4,
+        "blocks": 34,
+        "title_hash": "69b0d5d406fc383bc8dc7e0fd75c180dca880eb4a9d67f78c446ec4af78f70b9"
+      }
+    },
+    {
+      "id": "VN065",
+      "url": "https://www.topcv.vn/",
+      "host": "www.topcv.vn",
+      "attempts": [
+        {
+          "id": "VN065",
+          "started": "2026-12-26T13:00:56+00:00",
+          "chain": [
+            {
+              "url": "https://www.topcv.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:57+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN065",
+        "sha256": "f12aafe54793dd79cdf828639cc4697a5f775e46cc7b1ea59405be23ca46d279",
+        "size": 1294456,
+        "length": 23041,
+        "forms": 8,
+        "blocks": 81,
+        "title_hash": "e5648fd90fbef1134ba205b09079012c0b804509b2e3a0b7d3ed68de08918b71"
+      }
+    },
+    {
+      "id": "VN066",
+      "url": "https://shopee.vn/",
+      "host": "shopee.vn",
+      "attempts": [
+        {
+          "id": "VN066",
+          "started": "2026-12-26T13:00:56+00:00",
+          "chain": [
+            {
+              "url": "https://shopee.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:57+00:00"
+        }
+      ],
+      "status": "THIN",
+      "snapshot": {
+        "id": "VN066",
+        "sha256": "338eae94176d6b3867adcc456fbab83ff0e4a4ccb9b8950a3fb9bb33dd6e1d56",
+        "size": 207207,
+        "length": 0,
+        "forms": 0,
+        "blocks": 0,
+        "title_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "VN067",
+      "url": "https://tiki.vn/",
+      "host": "tiki.vn",
+      "attempts": [
+        {
+          "id": "VN067",
+          "started": "2026-12-26T13:00:57+00:00",
+          "chain": [
+            {
+              "url": "https://tiki.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:57+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN067",
+        "sha256": "944215db76cd7aefe3add6077ea3662e4d7735b382f56982fcd4c8ffa4629ff0",
+        "size": 226941,
+        "length": 8668,
+        "forms": 0,
+        "blocks": 21,
+        "title_hash": "7ff81a1a550aa1b3d668e7bf16de778a8c0a5cef063cb68aafdac18863adbe7f"
+      }
+    },
+    {
+      "id": "VN068",
+      "url": "https://www.lazada.vn/",
+      "host": "www.lazada.vn",
+      "attempts": [
+        {
+          "id": "VN068",
+          "started": "2026-12-26T13:00:57+00:00",
+          "chain": [
+            {
+              "url": "https://www.lazada.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:58+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN068",
+        "sha256": "021d109dd74d5b2057113ace1df0b6285a43d4a9c94494819656b54b0d3be970",
+        "size": 469112,
+        "length": 6205,
+        "forms": 2,
+        "blocks": 45,
+        "title_hash": "b7098f9d4d8c2816a2751e273cbc3a98a9933dd387d874ef6e78ce1e06c1559e"
+      }
+    },
+    {
+      "id": "VN069",
+      "url": "https://tinnhiemmang.vn/",
+      "host": "tinnhiemmang.vn",
+      "attempts": [
+        {
+          "id": "VN069",
+          "started": "2026-12-26T13:00:57+00:00",
+          "chain": [],
+          "state": "ConnectionError",
+          "finished": "2026-12-26T13:01:02+00:00"
+        },
+        {
+          "id": "RT069",
+          "started": "2026-12-26T13:01:48+00:00",
+          "chain": [],
+          "state": "ReadTimeout",
+          "finished": "2026-12-26T13:02:01+00:00"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "id": "VN070",
+      "url": "https://baochinhphu.vn/",
+      "host": "baochinhphu.vn",
+      "attempts": [
+        {
+          "id": "VN070",
+          "started": "2026-12-26T13:00:57+00:00",
+          "chain": [
+            {
+              "url": "https://baochinhphu.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:58+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN070",
+        "sha256": "f8a05cc508bb3d2063e2befbcac61fec984811cdabaa57c88749e5c4f38182be",
+        "size": 243809,
+        "length": 6324,
+        "forms": 0,
+        "blocks": 61,
+        "title_hash": "4ed9619382a183af735482415675aae6401ceb6a16f003df69589a4956b85cb9"
+      }
+    },
+    {
+      "id": "VN071",
+      "url": "https://nhandan.vn/",
+      "host": "nhandan.vn",
+      "attempts": [
+        {
+          "id": "VN071",
+          "started": "2026-12-26T13:00:57+00:00",
+          "chain": [
+            {
+              "url": "https://nhandan.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:58+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN071",
+        "sha256": "d95e70ab0c8185c8e345bb5aead237d6f193ba65bc70e3d6ea2b3218693ab6ea",
+        "size": 190490,
+        "length": 17660,
+        "forms": 0,
+        "blocks": 237,
+        "title_hash": "431fa7a2f7457e11dd9b97ca5ed70e6729eb31dac4238fc4b10e6983fca271aa"
+      }
+    },
+    {
+      "id": "VN072",
+      "url": "https://vtv.vn/",
+      "host": "vtv.vn",
+      "attempts": [
+        {
+          "id": "VN072",
+          "started": "2026-12-26T13:00:58+00:00",
+          "chain": [
+            {
+              "url": "https://vtv.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:58+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN072",
+        "sha256": "61eb68c07c3187966389e12dc88e96c0721fc030c819c418c5c5173bde29892f",
+        "size": 337587,
+        "length": 8483,
+        "forms": 0,
+        "blocks": 130,
+        "title_hash": "fe28e223e48234afa8c1e603050d41290ed6c460469150423639112bc1d639fa"
+      }
+    },
+    {
+      "id": "VN073",
+      "url": "https://vov.vn/",
+      "host": "vov.vn",
+      "attempts": [
+        {
+          "id": "VN073",
+          "started": "2026-12-26T13:00:58+00:00",
+          "chain": [
+            {
+              "url": "https://vov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:59+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN073",
+        "sha256": "66b51abf04a606c7c6369f99d75d13e5a5ec7ac215c6421d533ae533e32e8c64",
+        "size": 486324,
+        "length": 8851,
+        "forms": 3,
+        "blocks": 85,
+        "title_hash": "419209766bdd357f3cd858f7e36466c83170607c3548b8486fbb9b307495f113"
+      }
+    },
+    {
+      "id": "VN074",
+      "url": "https://vietnamnet.vn/",
+      "host": "vietnamnet.vn",
+      "attempts": [
+        {
+          "id": "VN074",
+          "started": "2026-12-26T13:00:58+00:00",
+          "chain": [
+            {
+              "url": "https://vietnamnet.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:58+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN074",
+        "sha256": "1a7b97a530ff8b1652cd8f3f4196f2cb4412bd3803f5ac3bf542bcc874dc7f8a",
+        "size": 257774,
+        "length": 4916,
+        "forms": 3,
+        "blocks": 68,
+        "title_hash": "08701658c0ccbed0f2d42dea303971c12c9cb21611d813c436c69ffc13dfe254"
+      }
+    },
+    {
+      "id": "VN075",
+      "url": "https://vnexpress.net/",
+      "host": "vnexpress.net",
+      "attempts": [
+        {
+          "id": "VN075",
+          "started": "2026-12-26T13:00:58+00:00",
+          "chain": [
+            {
+              "url": "https://vnexpress.net/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:59+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN075",
+        "sha256": "eabbce27301a3ded149bb6b4e18ceab18ef7e90a12a84f87d9ad5973b7f8bb54",
+        "size": 305465,
+        "length": 5606,
+        "forms": 1,
+        "blocks": 85,
+        "title_hash": "3bc2988033a8d69d5a8c0ed71954c13d006e61806e7a54235ef31eef6c17bf9f"
+      }
+    },
+    {
+      "id": "VN076",
+      "url": "https://tuoitre.vn/",
+      "host": "tuoitre.vn",
+      "attempts": [
+        {
+          "id": "VN076",
+          "started": "2026-12-26T13:00:58+00:00",
+          "chain": [
+            {
+              "url": "https://tuoitre.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:59+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN076",
+        "sha256": "513bd8b90f676536c2757a12833ad45f68c67cd5fc7e1a0a6695074c53f07f47",
+        "size": 293769,
+        "length": 8882,
+        "forms": 0,
+        "blocks": 103,
+        "title_hash": "92600e9edc801d19952a58a505787ae49e576e1fc56a71854d6fd6ccbfa1637b"
+      }
+    },
+    {
+      "id": "VN077",
+      "url": "https://thanhnien.vn/",
+      "host": "thanhnien.vn",
+      "attempts": [
+        {
+          "id": "VN077",
+          "started": "2026-12-26T13:00:59+00:00",
+          "chain": [
+            {
+              "url": "https://thanhnien.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:00:59+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "VN077",
+        "sha256": "4fb447aa29ba4aaca77c0320b821eb2012eca16038a1936501461bdc745b222f",
+        "size": 291345,
+        "length": 6886,
+        "forms": 1,
+        "blocks": 83,
+        "title_hash": "c6c567849f0f82d461d2c76549a1056ed72ee3487cfd71e36c9179dc1bc6d31e"
+      }
+    },
+    {
+      "id": "EX001",
+      "url": "https://www.ssi.com.vn/tin-tuc/tin-tuc-chung/khuyen-cao-cac-hinh-thuc-mao-danh-ssi-lua-dao-khach-hang",
+      "host": "www.ssi.com.vn",
+      "attempts": [
+        {
+          "id": "EX001",
+          "started": "2026-12-26T13:01:45+00:00",
+          "chain": [
+            {
+              "url": "https://www.ssi.com.vn/tin-tuc/tin-tuc-chung/khuyen-cao-cac-hinh-thuc-mao-danh-ssi-lua-dao-khach-hang",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:48+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX001",
+        "sha256": "e80fb3704af0af2a86ae14e5db183f23e874e00c71b113b8b07ac0324bda95d9",
+        "size": 78138,
+        "length": 5423,
+        "forms": 0,
+        "blocks": 43,
+        "title_hash": "6b8ed551ddc79793a225e13143d2933ac54a22906f091ac42059f990ee39b9dc"
+      }
+    },
+    {
+      "id": "EX002",
+      "url": "https://thanglong.chinhphu.vn/canh-giac-voi-app-lua-dao-dau-tu-chung-khoan-tren-khong-gian-mang-103230518155457787.htm",
+      "host": "thanglong.chinhphu.vn",
+      "attempts": [
+        {
+          "id": "EX002",
+          "started": "2026-12-26T13:01:45+00:00",
+          "chain": [
+            {
+              "url": "https://thanglong.chinhphu.vn/canh-giac-voi-app-lua-dao-dau-tu-chung-khoan-tren-khong-gian-mang-103230518155457787.htm",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:45+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX002",
+        "sha256": "7905662bd2061624ca41104a966d7e7bda0ecd602226f4bdd6e6d364175c2e2d",
+        "size": 44967,
+        "length": 3323,
+        "forms": 0,
+        "blocks": 28,
+        "title_hash": "5029270dac3e35371794ab378a1075286ee4ad4772960b3e724e52fa74f3c18e"
+      }
+    },
+    {
+      "id": "EX003",
+      "url": "https://angiang.vnpost.vn/bai-viet/thong-bao/chu-y-cac-trang-gia-mao-buu-dien-viet-nam",
+      "host": "angiang.vnpost.vn",
+      "attempts": [
+        {
+          "id": "EX003",
+          "started": "2026-12-26T13:01:45+00:00",
+          "chain": [
+            {
+              "url": "https://angiang.vnpost.vn/bai-viet/thong-bao/chu-y-cac-trang-gia-mao-buu-dien-viet-nam",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:45+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX003",
+        "sha256": "ffeaa2bff462a2b2c33c060632ee77807c7d1b15a95f1202ef3b2c55706d80e9",
+        "size": 50271,
+        "length": 3033,
+        "forms": 2,
+        "blocks": 43,
+        "title_hash": "a035fe4dcf34343ab1869189befded57dd7e2e6fcafd3729cf4e0ea507e79a02"
+      }
+    },
+    {
+      "id": "EX004",
+      "url": "https://xaydungchinhsach.chinhphu.vn/canh-bao-8-thu-doan-gia-danh-de-lua-dao-chiem-doat-tai-san-qua-mang-vien-thong-internet-mang-xa-hoi-119220808233220564.htm",
+      "host": "xaydungchinhsach.chinhphu.vn",
+      "attempts": [
+        {
+          "id": "EX004",
+          "started": "2026-12-26T13:01:45+00:00",
+          "chain": [
+            {
+              "url": "https://xaydungchinhsach.chinhphu.vn/canh-bao-8-thu-doan-gia-danh-de-lua-dao-chiem-doat-tai-san-qua-mang-vien-thong-internet-mang-xa-hoi-119220808233220564.htm",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:45+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX004",
+        "sha256": "c1902717dce0a2b8802798c98a919b31ffc263805dd5b1d60af4f25e93bdf5a4",
+        "size": 509195,
+        "length": 9909,
+        "forms": 0,
+        "blocks": 50,
+        "title_hash": "db4fe87499c77d119109f4f0c16b8ee4bfe20357d7caf01baedcb1cdf2062277"
+      }
+    },
+    {
+      "id": "EX005",
+      "url": "https://www.agribank.com.vn/vn/ve-agribank/tin-tuc-su-kien/tin-ve-agribank/agribank-thong-bao/canh-bao-lua-dao-khi-giao-dich-ngan-hang-dien-tu-va-the",
+      "host": "www.agribank.com.vn",
+      "attempts": [
+        {
+          "id": "EX005",
+          "started": "2026-12-26T13:01:45+00:00",
+          "chain": [
+            {
+              "url": "https://www.agribank.com.vn/vn/ve-agribank/tin-tuc-su-kien/tin-ve-agribank/agribank-thong-bao/canh-bao-lua-dao-khi-giao-dich-ngan-hang-dien-tu-va-the",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:46+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX005",
+        "sha256": "a47d19aada415c55dd025d6cb6a9efaa0e013841bcec253d46e40694f514fe43",
+        "size": 106152,
+        "length": 7364,
+        "forms": 0,
+        "blocks": 27,
+        "title_hash": "40fcfeb6b600f6dc26823557ddbf62e210418076eb7e1db09444f81887e0267a"
+      }
+    },
+    {
+      "id": "EX006",
+      "url": "https://conganthanhhoa.gov.vn/phong-chong-toi-pham/quan-ly-hanh-chinh-ve-trat-tu-xa-hoi/canh-bao-thu-doan-lua-dao-dat-phong-khach-san-trong-dip-nghi-he.html",
+      "host": "conganthanhhoa.gov.vn",
+      "attempts": [
+        {
+          "id": "EX006",
+          "started": "2026-12-26T13:01:45+00:00",
+          "chain": [
+            {
+              "url": "https://conganthanhhoa.gov.vn/phong-chong-toi-pham/quan-ly-hanh-chinh-ve-trat-tu-xa-hoi/canh-bao-thu-doan-lua-dao-dat-phong-khach-san-trong-dip-nghi-he.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:46+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX006",
+        "sha256": "3ee00da32b89ce6eb7b3d58c6c384319fb3ff9577b9f08a90ee6b644f237f98e",
+        "size": 116547,
+        "length": 7701,
+        "forms": 2,
+        "blocks": 134,
+        "title_hash": "fa73d00727b6d897f604851fe1f82926ed1fc184271a82db5305b916374c3513"
+      }
+    },
+    {
+      "id": "EX007",
+      "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/canh-bao-hoat-dong-cho-vay-tien-qua-app-de-lua-dao.html",
+      "host": "conganthanhhoa.gov.vn",
+      "attempts": [
+        {
+          "id": "EX007",
+          "started": "2026-12-26T13:01:45+00:00",
+          "chain": [
+            {
+              "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/canh-bao-hoat-dong-cho-vay-tien-qua-app-de-lua-dao.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:46+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX007",
+        "sha256": "70cf56cfab51845d7177f758b3c1ad2c1b03a14a59309ed9bfd1b04dbbf28fdc",
+        "size": 109210,
+        "length": 7431,
+        "forms": 2,
+        "blocks": 119,
+        "title_hash": "a7abbe544623f42f32257befb263d0378b4f6642282806d1cc7762e12cad14fd"
+      }
+    },
+    {
+      "id": "EX008",
+      "url": "https://moit.gov.vn/tin-tuc/thong-bao/canh-bao-gia-mao-bo-cong-thuong-ve-viec-phe-duyet-du-an-thanh-toan-xu-ly-don-hang-online.html",
+      "host": "moit.gov.vn",
+      "attempts": [
+        {
+          "id": "EX008",
+          "started": "2026-12-26T13:01:45+00:00",
+          "chain": [
+            {
+              "url": "https://moit.gov.vn/tin-tuc/thong-bao/canh-bao-gia-mao-bo-cong-thuong-ve-viec-phe-duyet-du-an-thanh-toan-xu-ly-don-hang-online.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:46+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX008",
+        "sha256": "e4d5736f378f128bf51974cc23ba9cfad666be30235cf8dfdfee8247742d857a",
+        "size": 106658,
+        "length": 8457,
+        "forms": 2,
+        "blocks": 136,
+        "title_hash": "7d47c237b640cabefe22386c4a1f1024eeaed64db31ab39c367cd8d207d5154d"
+      }
+    },
+    {
+      "id": "EX009",
+      "url": "https://conganthanhhoa.gov.vn/phong-chong-toi-pham/thong-bao-tim-chu-so-huu-phuong-tien/canh-giac-thu-doan-lua-dao-tuyen-dung-cong-tac-vien-online-.html",
+      "host": "conganthanhhoa.gov.vn",
+      "attempts": [
+        {
+          "id": "EX009",
+          "started": "2026-12-26T13:01:46+00:00",
+          "chain": [
+            {
+              "url": "https://conganthanhhoa.gov.vn/phong-chong-toi-pham/thong-bao-tim-chu-so-huu-phuong-tien/canh-giac-thu-doan-lua-dao-tuyen-dung-cong-tac-vien-online-.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:46+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX009",
+        "sha256": "7606bb98fbcbe5295c28b943aa110e6384033258639460c1244b346cdd190a7c",
+        "size": 110031,
+        "length": 8365,
+        "forms": 2,
+        "blocks": 126,
+        "title_hash": "fde26bb4e7c0d91c52cd461c1769ed4d80139e0c4afadb41c15511b772853297"
+      }
+    },
+    {
+      "id": "EX010",
+      "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/cong-an-tinh-thanh-hoa-triet-pha-duong-day-lua-dao-bang-hinh-thuc-thong-bao-trung-thuong.html",
+      "host": "conganthanhhoa.gov.vn",
+      "attempts": [
+        {
+          "id": "EX010",
+          "started": "2026-12-26T13:01:46+00:00",
+          "chain": [
+            {
+              "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/cong-an-tinh-thanh-hoa-triet-pha-duong-day-lua-dao-bang-hinh-thuc-thong-bao-trung-thuong.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:47+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX010",
+        "sha256": "9439dbabf3d2e50c5ca0f73ccef2ff36f4e8983f0f9ba50766a272e61efddc43",
+        "size": 125284,
+        "length": 14829,
+        "forms": 2,
+        "blocks": 136,
+        "title_hash": "ef572d0e3ef2127a4f8d8d35513fb280d5cb73507fb0f48e07bb7a804266ff14"
+      }
+    },
+    {
+      "id": "EX011",
+      "url": "https://bidv.com.vn/bidv/ca-nhan/thong-bao/thay-doi-mang-luoi/tong-hop-canh-bao-lua-dao-va-huong-dan-giao-dich-an-toan",
+      "host": "bidv.com.vn",
+      "attempts": [
+        {
+          "id": "EX011",
+          "started": "2026-12-26T13:01:46+00:00",
+          "chain": [
+            {
+              "url": "https://bidv.com.vn/bidv/ca-nhan/thong-bao/thay-doi-mang-luoi/tong-hop-canh-bao-lua-dao-va-huong-dan-giao-dich-an-toan",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:47+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX011",
+        "sha256": "aafd8f71cd5162df9f38a82c11097f5fb6d6517bb82b0ba67b6a37c2b2317296",
+        "size": 335579,
+        "length": 24184,
+        "forms": 3,
+        "blocks": 295,
+        "title_hash": "775daaf867e42e2a1edb75ea81763c070e850907dbdc8635f2c41e444eadd436"
+      }
+    },
+    {
+      "id": "EX012",
+      "url": "https://tphcm.chinhphu.vn/canh-giac-voi-cac-thu-doan-lua-dao-mua-ban-tien-ao-101220307194144828.htm",
+      "host": "tphcm.chinhphu.vn",
+      "attempts": [
+        {
+          "id": "EX012",
+          "started": "2026-12-26T13:01:46+00:00",
+          "chain": [
+            {
+              "url": "https://tphcm.chinhphu.vn/canh-giac-voi-cac-thu-doan-lua-dao-mua-ban-tien-ao-101220307194144828.htm",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:47+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX012",
+        "sha256": "ed1ca257b471b6799a4cb6ffafa68e47df820a326a6aa9577c4de35b46dc6e20",
+        "size": 46881,
+        "length": 7247,
+        "forms": 0,
+        "blocks": 35,
+        "title_hash": "f1690f8c6ef1219b59fb5c4fbbbf40ec48305eeedb296051a9e27ecb7cac60b1"
+      }
+    },
+    {
+      "id": "EX013",
+      "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/canh-giac-thu-doan-gia-mao-buu-dien-viet-nam-yeu-cau-cap-nhat-dia-chi-giao-hang2.html",
+      "host": "conganthanhhoa.gov.vn",
+      "attempts": [
+        {
+          "id": "EX013",
+          "started": "2026-12-26T13:01:46+00:00",
+          "chain": [
+            {
+              "url": "https://conganthanhhoa.gov.vn/tin-tuc-su-kien/tin-an-ninh-trat-tu/canh-giac-thu-doan-gia-mao-buu-dien-viet-nam-yeu-cau-cap-nhat-dia-chi-giao-hang2.html",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:47+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX013",
+        "sha256": "308050e645a9177ef5c8d64048b72178822861799151271e0aac8966a13fd036",
+        "size": 112888,
+        "length": 8259,
+        "forms": 2,
+        "blocks": 123,
+        "title_hash": "7a34e3d338469841b9412c2f1357f5f8c50e6686d9b2e4c6b85f5406d9e2752e"
+      }
+    },
+    {
+      "id": "EX014",
+      "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/canh-giac-voi-lua-dao-mao-danh-gui-link-binh-chon-thi-truc-tuyen-i",
+      "host": "cttdt.danangportal.gov.vn",
+      "attempts": [
+        {
+          "id": "EX014",
+          "started": "2026-12-26T13:01:47+00:00",
+          "chain": [
+            {
+              "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/canh-giac-voi-lua-dao-mao-danh-gui-link-binh-chon-thi-truc-tuyen-i",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:48+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX014",
+        "sha256": "cbd884f91b90f74cc1add2e8ff652c710a90565c29722b2bcfb9b9014d423192",
+        "size": 325545,
+        "length": 63157,
+        "forms": 3,
+        "blocks": 98,
+        "title_hash": "394d0a6f1ae0794de3375803326bae60aa1599b9ad0ac7f2787bf33d1f14889a"
+      }
+    },
+    {
+      "id": "EX015",
+      "url": "https://danangportal.gov.vn/web/dng/luu-tru/-/canh-giac-trang-dat-phong-gia-mao",
+      "host": "danangportal.gov.vn",
+      "attempts": [
+        {
+          "id": "EX015",
+          "started": "2026-12-26T13:01:47+00:00",
+          "chain": [
+            {
+              "url": "https://danangportal.gov.vn/web/dng/luu-tru/-/canh-giac-trang-dat-phong-gia-mao",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:48+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX015",
+        "sha256": "dcfa9ef822ea45bc93ace7a079d2563bd811f5adaf8bdedafe2a1049590603b6",
+        "size": 238710,
+        "length": 7842,
+        "forms": 3,
+        "blocks": 84,
+        "title_hash": "0e8212e0d61d4a14f809309ecb7cdab0db93ae9a26da1c165895ebd23dfef39f"
+      }
+    },
+    {
+      "id": "EX016",
+      "url": "https://mofa.gov.vn/",
+      "host": "mofa.gov.vn",
+      "attempts": [
+        {
+          "id": "EX016",
+          "started": "2026-12-26T13:01:47+00:00",
+          "chain": [
+            {
+              "url": "https://mofa.gov.vn/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:48+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX016",
+        "sha256": "53382bdffee82dd7b8a3b9c8101a75338d44a3d8eaf3cad74562c7e3a620d2b1",
+        "size": 262406,
+        "length": 8941,
+        "forms": 4,
+        "blocks": 73,
+        "title_hash": "74cd8376c6df903d5cf53940d2801f2878ec5dbb5b2ed8afae33077ecf84ebef"
+      }
+    },
+    {
+      "id": "EX017",
+      "url": "https://vinpearl.com/vi",
+      "host": "vinpearl.com",
+      "attempts": [
+        {
+          "id": "EX017",
+          "started": "2026-12-26T13:01:47+00:00",
+          "chain": [
+            {
+              "url": "https://vinpearl.com/vi",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:01:49+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX017",
+        "sha256": "1ab4a274122a2e389342b38d1432a473c187db6f095f625a383d090d45c073d8",
+        "size": 147673,
+        "length": 11863,
+        "forms": 4,
+        "blocks": 83,
+        "title_hash": "848e30d439f8f5f44a036bf12a0cc253a629f77256ccbbd07efe96e89aee79a0"
+      }
+    },
+    {
+      "id": "EX018",
+      "url": "https://thanglong.baochinhphu.vn/canh-bao-bi-lua-dao-khi-cai-dat-phan-mem-dich-vu-cong-gia-mao-103240718180910412.htm",
+      "host": "thanglong.baochinhphu.vn",
+      "attempts": [
+        {
+          "id": "EX018",
+          "started": "2026-12-26T13:02:42+00:00",
+          "chain": [
+            {
+              "url": "https://thanglong.baochinhphu.vn/canh-bao-bi-lua-dao-khi-cai-dat-phan-mem-dich-vu-cong-gia-mao-103240718180910412.htm",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:02:42+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX018",
+        "sha256": "0c2667506a23b45a40eaafc5ef23d932a92f71312dcf5d1480a8a87923a94371",
+        "size": 46271,
+        "length": 3514,
+        "forms": 0,
+        "blocks": 28,
+        "title_hash": "39325ca84a14965efcbe2f859f97dbdf307258eb85bc901a6cbd41b0e4ebcb9a"
+      }
+    },
+    {
+      "id": "EX019",
+      "url": "https://thanglong.chinhphu.vn/canh-giac-truoc-thu-doan-lua-dao-vay-tien-qua-cac-trang-mang-103230516142316873.htm",
+      "host": "thanglong.chinhphu.vn",
+      "attempts": [
+        {
+          "id": "EX019",
+          "started": "2026-12-26T13:02:42+00:00",
+          "chain": [
+            {
+              "url": "https://thanglong.chinhphu.vn/canh-giac-truoc-thu-doan-lua-dao-vay-tien-qua-cac-trang-mang-103230516142316873.htm",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:02:42+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX019",
+        "sha256": "18f9e9f1cd632de0f4b298dafe2d10f59565b98ce1adedc5c1cd04a150011e6a",
+        "size": 47387,
+        "length": 4729,
+        "forms": 0,
+        "blocks": 28,
+        "title_hash": "d330e1c1f6335d93bea2017b409969315df7b8560a21a28106e04ca87d35fc27"
+      }
+    },
+    {
+      "id": "EX020",
+      "url": "https://fbm.neu.edu.vn/thong-bao-canh-bao-sinh-vien-neu-tranh-bi-lua-dao-qua-khong-gian-mang/",
+      "host": "fbm.neu.edu.vn",
+      "attempts": [
+        {
+          "id": "EX020",
+          "started": "2026-12-26T13:02:42+00:00",
+          "chain": [
+            {
+              "url": "https://fbm.neu.edu.vn/thong-bao-canh-bao-sinh-vien-neu-tranh-bi-lua-dao-qua-khong-gian-mang/",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:02:43+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX020",
+        "sha256": "9b2f7d5c533f4bddb5de1bb5cc62e9d96d09c1692fa205cc1b4dd4fc59776ba8",
+        "size": 106193,
+        "length": 5951,
+        "forms": 3,
+        "blocks": 75,
+        "title_hash": "8b25c6ae9300f92ac5d8e873a76509494bbd90405cb1f6c58e1dea767b019dbb"
+      }
+    },
+    {
+      "id": "EX021",
+      "url": "https://baochinhphu.vn/canh-bao-nhung-thu-doan-lua-dao-moi-lien-quan-den-bhxh-bhyt-102261012160951962.htm",
+      "host": "baochinhphu.vn",
+      "attempts": [
+        {
+          "id": "EX021",
+          "started": "2026-12-26T13:02:42+00:00",
+          "chain": [
+            {
+              "url": "https://baochinhphu.vn/canh-bao-nhung-thu-doan-lua-dao-moi-lien-quan-den-bhxh-bhyt-102261012160951962.htm",
+              "http": 200
+            }
+          ],
+          "state": "HTML",
+          "finished": "2026-12-26T13:02:42+00:00"
+        }
+      ],
+      "status": "TEXT_CANDIDATE",
+      "snapshot": {
+        "id": "EX021",
+        "sha256": "535afc079c22cbbd1b00d70ef8bdc4b6e2e9638be87b197c45b6ad28662ddb6e",
+        "size": 346202,
+        "length": 6990,
+        "forms": 0,
+        "blocks": 47,
+        "title_hash": "06b3c192db258c6aac2d9b16dde6ba7b7e6650a7dfa8f1701a5c6d946b399252"
+      }
+    }
+  ]
+}

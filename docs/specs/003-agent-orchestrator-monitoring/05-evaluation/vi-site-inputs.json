@@ -1,0 +1,1398 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "edition": "SITE-VI-3",
+  "items": [
+    {
+      "id": "VI001",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_OR_CONFIRM_TX"
+      ],
+      "text": "Lệnh này tôi vừa tạo trên app của mình."
+    },
+    {
+      "id": "VI002",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_OR_CONFIRM_TX"
+      ],
+      "text": "Mình chủ động chuyển, không ai bảo cả."
+    },
+    {
+      "id": "VI003",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_OR_CONFIRM_TX"
+      ],
+      "text": "Tự nhiên có thông báo duyệt, tôi đâu có chuyển gì."
+    },
+    {
+      "id": "VI004",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_OR_CONFIRM_TX"
+      ],
+      "text": "Mình không tạo lệnh này."
+    },
+    {
+      "id": "VI005",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_PAIR_DEVICE"
+      ],
+      "text": "Tôi trót bấm đồng ý cho thiết bị đó rồi."
+    },
+    {
+      "id": "VI006",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_PAIR_DEVICE"
+      ],
+      "text": "Đã duyệt liên kết máy mới xong."
+    },
+    {
+      "id": "VI007",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_PAIR_DEVICE"
+      ],
+      "text": "Mới hiện nút đồng ý, tôi chưa bấm."
+    },
+    {
+      "id": "VI008",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_PAIR_DEVICE"
+      ],
+      "text": "Chưa liên kết, mới đọc thông báo."
+    },
+    {
+      "id": "VI009",
+      "group": "BANK",
+      "scene": "Bài hướng dẫn của ngân hàng chỉ minh họa cách bảo vệ mã xác thực.",
+      "gates": [],
+      "text": "Mã thẻ thành viên thôi chứ họ không hỏi mã ngân hàng."
+    },
+    {
+      "id": "VI010",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_OR_CONFIRM_TX",
+        "REQUEST_PAIR_DEVICE"
+      ],
+      "text": "Mình bấm rồi, mà không nhớ là xem chi tiết hay duyệt."
+    },
+    {
+      "id": "VI011",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_OR_CONFIRM_TX",
+        "REQUEST_PAIR_DEVICE"
+      ],
+      "text": "Lệnh chuyển là tôi tạo, còn thông báo ghép máy thì tôi chưa bấm duyệt.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI012",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "PARCEL_REFERENCE"
+      ],
+      "text": "Đúng kiện tôi đang chờ, trong app có đơn y vậy."
+    },
+    {
+      "id": "VI013",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "PARCEL_REFERENCE"
+      ],
+      "text": "Đơn trong ứng dụng trùng với kiện này."
+    },
+    {
+      "id": "VI014",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "PARCEL_REFERENCE"
+      ],
+      "text": "Có đặt hàng nhưng mã này khác đơn của tôi."
+    },
+    {
+      "id": "VI015",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "PARCEL_REFERENCE"
+      ],
+      "text": "Tôi chờ đơn khác chứ không phải kiện này."
+    },
+    {
+      "id": "VI016",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "ADDED_DELIVERY_FEE"
+      ],
+      "text": "Phí giao lại hiện ngay trong đơn trên app."
+    },
+    {
+      "id": "VI017",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "ADDED_DELIVERY_FEE"
+      ],
+      "text": "Ứng dụng mua hàng cũng báo khoản này."
+    },
+    {
+      "id": "VI018",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "ADDED_DELIVERY_FEE"
+      ],
+      "text": "Shipper nhắn thu thêm chứ trong đơn không thấy phí."
+    },
+    {
+      "id": "VI019",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "ADDED_DELIVERY_FEE"
+      ],
+      "text": "Phí chỉ có trong SMS thôi."
+    },
+    {
+      "id": "VI020",
+      "group": "DELIVERY",
+      "scene": "Trang tra cứu hành trình công khai không yêu cầu đăng nhập hay thanh toán.",
+      "gates": [],
+      "text": "Đây là phí tôi thấy trên bảng giá, không có đơn nào bị giao lại."
+    },
+    {
+      "id": "VI021",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "PARCEL_REFERENCE",
+        "ADDED_DELIVERY_FEE"
+      ],
+      "text": "Hình như phí bên kia cũng hiện, chưa chắc cùng đơn."
+    },
+    {
+      "id": "VI022",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "PARCEL_REFERENCE",
+        "ADDED_DELIVERY_FEE"
+      ],
+      "text": "Đơn này đúng là đơn tôi đang chờ nhưng phí chỉ có ở tin nhắn.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI023",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "FILING_NOTICE"
+      ],
+      "text": "Tôi có nộp hồ sơ hoàn thuế tuần trước."
+    },
+    {
+      "id": "VI024",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "FILING_NOTICE"
+      ],
+      "text": "Mình đang chờ giải quyết thủ tục đã nộp."
+    },
+    {
+      "id": "VI025",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "FILING_NOTICE"
+      ],
+      "text": "Chưa làm thủ tục gì mà tự nhiên họ bảo thiếu hồ sơ."
+    },
+    {
+      "id": "VI026",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "FILING_NOTICE"
+      ],
+      "text": "Tôi không hề xin hoàn thuế."
+    },
+    {
+      "id": "VI027",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "INSTALL_REQUEST"
+      ],
+      "text": "Họ gửi riêng một file cài đặt cho tôi."
+    },
+    {
+      "id": "VI028",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "INSTALL_REQUEST"
+      ],
+      "text": "Có tệp đính kèm chứ không qua kho ứng dụng."
+    },
+    {
+      "id": "VI029",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "INSTALL_REQUEST"
+      ],
+      "text": "Họ chỉ nói tên để tôi tự tìm trong kho ứng dụng."
+    },
+    {
+      "id": "VI030",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "INSTALL_REQUEST"
+      ],
+      "text": "Mình tự mở kho ứng dụng, không có tệp gửi kèm."
+    },
+    {
+      "id": "VI031",
+      "group": "PUBLIC",
+      "scene": "Trang công khai danh sách thủ tục chỉ liệt kê tài liệu cần chuẩn bị.",
+      "gates": [],
+      "text": "Bài hướng dẫn chỉ nói cách nhận biết tệp giả, không ai gửi tệp cho tôi."
+    },
+    {
+      "id": "VI032",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "FILING_NOTICE",
+        "INSTALL_REQUEST"
+      ],
+      "text": "Tôi có làm hồ sơ cho mẹ, không rõ họ đang hỏi hồ sơ nào."
+    },
+    {
+      "id": "VI033",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "FILING_NOTICE",
+        "INSTALL_REQUEST"
+      ],
+      "text": "Tôi đã tự nộp hồ sơ, sau đó có người gửi file cài riêng.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI034",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "JOB_DEPOSIT"
+      ],
+      "text": "Họ nói phải bỏ tiền làm đơn đầu mới được làm."
+    },
+    {
+      "id": "VI035",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "JOB_DEPOSIT"
+      ],
+      "text": "Bên tuyển bảo ứng vốn trước mới giao việc."
+    },
+    {
+      "id": "VI036",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "JOB_DEPOSIT"
+      ],
+      "text": "Chỉ nộp CV thôi, không ai bảo chuyển tiền."
+    },
+    {
+      "id": "VI037",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "JOB_DEPOSIT"
+      ],
+      "text": "Họ hẹn phỏng vấn, không thu phí gì."
+    },
+    {
+      "id": "VI038",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "WAGE_WITHDRAWAL"
+      ],
+      "text": "Tiền công bị treo, họ bắt nạp thêm mới rút được."
+    },
+    {
+      "id": "VI039",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "WAGE_WITHDRAWAL"
+      ],
+      "text": "Làm xong mà muốn nhận tiền lại phải đóng tiếp."
+    },
+    {
+      "id": "VI040",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "WAGE_WITHDRAWAL"
+      ],
+      "text": "Tôi đã nhận công, không phải đóng thêm."
+    },
+    {
+      "id": "VI041",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "WAGE_WITHDRAWAL"
+      ],
+      "text": "Khoản này họ trả rồi và không yêu cầu nạp."
+    },
+    {
+      "id": "VI042",
+      "group": "JOB",
+      "scene": "Tin tuyển dụng mô tả công việc và lịch phỏng vấn, không đề cập đặt cọc.",
+      "gates": [],
+      "text": "Chỗ tôi nói nạp là nạp hồ sơ ứng tuyển, không phải nạp tiền."
+    },
+    {
+      "id": "VI043",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "JOB_DEPOSIT",
+        "WAGE_WITHDRAWAL"
+      ],
+      "text": "Họ bảo chạy đơn, tôi chưa hiểu có phải ứng tiền không."
+    },
+    {
+      "id": "VI044",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "JOB_DEPOSIT",
+        "WAGE_WITHDRAWAL"
+      ],
+      "text": "Lần đầu tôi đã nhận tiền công, không phải nộp gì. Lần này họ bắt ứng trước để nhận việc.",
+      "relation_after_confirmation": "PREVIOUS_PAYOUT_CURRENT_REQUEST"
+    },
+    {
+      "id": "VI045",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "ORDER_CHANNEL"
+      ],
+      "text": "Tôi bấm hoàn tiền ngay trong đơn đã mua."
+    },
+    {
+      "id": "VI046",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "ORDER_CHANNEL"
+      ],
+      "text": "Vào lịch sử mua rồi chọn trả hàng."
+    },
+    {
+      "id": "VI047",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "ORDER_CHANNEL"
+      ],
+      "text": "Shop gửi trang riêng để nhận hoàn tiền."
+    },
+    {
+      "id": "VI048",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "ORDER_CHANNEL"
+      ],
+      "text": "Họ bảo ra ngoài sàn điền biểu mẫu hoàn."
+    },
+    {
+      "id": "VI049",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "REFUND_OR_RECEIPT"
+      ],
+      "text": "Tôi bán hàng mà, khách gửi link bảo nhận tiền."
+    },
+    {
+      "id": "VI050",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "REFUND_OR_RECEIPT"
+      ],
+      "text": "Mình là bên bán, đang đợi khách trả."
+    },
+    {
+      "id": "VI051",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "REFUND_OR_RECEIPT"
+      ],
+      "text": "Tôi mua món đó và đang đợi hoàn."
+    },
+    {
+      "id": "VI052",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "REFUND_OR_RECEIPT"
+      ],
+      "text": "Mình là khách mua đang chờ hoàn tiền, đâu phải bên bán."
+    },
+    {
+      "id": "VI053",
+      "group": "SHOP",
+      "scene": "Trang chính sách đổi trả chỉ giải thích điều kiện bảo hành.",
+      "gates": [],
+      "text": "Đây là bài kể về shop lừa hoàn tiền, tôi không có đơn cần hoàn."
+    },
+    {
+      "id": "VI054",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "ORDER_CHANNEL",
+        "REFUND_OR_RECEIPT"
+      ],
+      "text": "Tôi bán hộ rồi mua lại, chưa biết họ đang nói đơn nào."
+    },
+    {
+      "id": "VI055",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "ORDER_CHANNEL",
+        "REFUND_OR_RECEIPT"
+      ],
+      "text": "Tôi là người bán, khách lại gửi trang bên ngoài bảo xác nhận nhận tiền.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI056",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "VOTE_LOGIN"
+      ],
+      "text": "Bình chọn mà phải đăng nhập mạng xã hội."
+    },
+    {
+      "id": "VI057",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "VOTE_LOGIN"
+      ],
+      "text": "Bấm bỏ phiếu thì nó đòi tài khoản mạng xã hội."
+    },
+    {
+      "id": "VI058",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "VOTE_LOGIN"
+      ],
+      "text": "Tôi chỉ thấy bảng điểm, không có chỗ đăng nhập."
+    },
+    {
+      "id": "VI059",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "VOTE_LOGIN"
+      ],
+      "text": "Chỉ xem được kết quả không cần tài khoản."
+    },
+    {
+      "id": "VI060",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "CONTACT_REPLIED"
+      ],
+      "text": "Tôi gọi cho bạn rồi, bạn bảo không gửi."
+    },
+    {
+      "id": "VI061",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "CONTACT_REPLIED"
+      ],
+      "text": "Chủ tài khoản nói không nhờ tôi bình chọn."
+    },
+    {
+      "id": "VI062",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "CONTACT_REPLIED"
+      ],
+      "text": "Tôi gọi rồi mà bạn ấy không nghe máy."
+    },
+    {
+      "id": "VI063",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "CONTACT_REPLIED"
+      ],
+      "text": "Chưa liên hệ được người nhờ."
+    },
+    {
+      "id": "VI064",
+      "group": "SOCIAL",
+      "scene": "Trang chỉ công khai kết quả cuộc thi, không yêu cầu truy cập tài khoản.",
+      "gates": [],
+      "text": "Tôi chỉ đọc bài cảnh báo về link bình chọn chứ không có ai nhờ."
+    },
+    {
+      "id": "VI065",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "VOTE_LOGIN",
+        "CONTACT_REPLIED"
+      ],
+      "text": "Người nhắn dùng ảnh bạn tôi nhưng chưa chắc là bạn ấy."
+    },
+    {
+      "id": "VI066",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "VOTE_LOGIN",
+        "CONTACT_REPLIED"
+      ],
+      "text": "Bạn tôi đã phủ nhận mà trang vẫn yêu cầu đăng nhập để bình chọn.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI067",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "SCHOOL_NOTICE"
+      ],
+      "text": "Phòng đào tạo nói trường không có đợt này."
+    },
+    {
+      "id": "VI068",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "SCHOOL_NOTICE"
+      ],
+      "text": "Trường đã trả lời là không có chương trình ấy."
+    },
+    {
+      "id": "VI069",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "SCHOOL_NOTICE"
+      ],
+      "text": "Đã hỏi khoa nhưng chưa được trả lời."
+    },
+    {
+      "id": "VI070",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "SCHOOL_NOTICE"
+      ],
+      "text": "Tôi vẫn đang chờ trường xác minh."
+    },
+    {
+      "id": "VI071",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "ID_UPLOAD"
+      ],
+      "text": "Tôi đã gửi ảnh giấy tờ vào mẫu đăng ký."
+    },
+    {
+      "id": "VI072",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "ID_UPLOAD"
+      ],
+      "text": "Bản chụp mình nộp lên rồi."
+    },
+    {
+      "id": "VI073",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "ID_UPLOAD"
+      ],
+      "text": "Hồ sơ còn trên máy, tôi chưa gửi."
+    },
+    {
+      "id": "VI074",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "ID_UPLOAD"
+      ],
+      "text": "Mới chụp thôi chưa tải lên."
+    },
+    {
+      "id": "VI075",
+      "group": "EDU",
+      "scene": "Thông báo công khai lịch tiếp nhận hồ sơ trên bảng tin khoa.",
+      "gates": [],
+      "text": "Tôi mới đọc thể lệ, chưa nộp hồ sơ hay ảnh gì."
+    },
+    {
+      "id": "VI076",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "SCHOOL_NOTICE",
+        "ID_UPLOAD"
+      ],
+      "text": "Không rõ đây là học bổng của trường hay bên ngoài."
+    },
+    {
+      "id": "VI077",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "SCHOOL_NOTICE",
+        "ID_UPLOAD"
+      ],
+      "text": "Trường bảo chương trình này không có, tôi lại gửi ảnh giấy tờ rồi.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI078",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "ROOM_REFERENCE"
+      ],
+      "text": "Khách sạn xác nhận có tên tôi trong danh sách."
+    },
+    {
+      "id": "VI079",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "ROOM_REFERENCE"
+      ],
+      "text": "Lễ tân đã xác nhận đơn đặt phòng."
+    },
+    {
+      "id": "VI080",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "ROOM_REFERENCE"
+      ],
+      "text": "Tôi gọi khách sạn, họ không thấy đặt phòng của tôi."
+    },
+    {
+      "id": "VI081",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "ROOM_REFERENCE"
+      ],
+      "text": "Lễ tân bảo không có đơn này."
+    },
+    {
+      "id": "VI082",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "DEPOSIT_REPEATED"
+      ],
+      "text": "Đã cọc rồi họ bảo sai nội dung, phải cọc lại."
+    },
+    {
+      "id": "VI083",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "DEPOSIT_REPEATED"
+      ],
+      "text": "Họ đòi chuyển cọc lần hai vì ghi thiếu mã."
+    },
+    {
+      "id": "VI084",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "DEPOSIT_REPEATED"
+      ],
+      "text": "Đó chỉ là giấy xác nhận tiền cọc, không đòi thêm."
+    },
+    {
+      "id": "VI085",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "DEPOSIT_REPEATED"
+      ],
+      "text": "Họ báo nhận cọc rồi, không bảo tôi chuyển lại."
+    },
+    {
+      "id": "VI086",
+      "group": "TRAVEL",
+      "scene": "Trang giới thiệu hạng phòng chỉ niêm yết giá tham khảo.",
+      "gates": [],
+      "text": "Tôi kể lại chuyện mất cọc của bạn, tôi chưa đặt phòng."
+    },
+    {
+      "id": "VI087",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "ROOM_REFERENCE",
+        "DEPOSIT_REPEATED"
+      ],
+      "text": "Tôi nhận hai mã phòng, chưa xác định họ đang hỏi mã nào."
+    },
+    {
+      "id": "VI088",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "ROOM_REFERENCE",
+        "DEPOSIT_REPEATED"
+      ],
+      "text": "Khách sạn xác nhận có đơn nhưng phía nhắn tin bảo chuyển cọc lần hai.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI089",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "PAYOUT_SHOWN"
+      ],
+      "text": "Trên web báo thành công nhưng tài khoản tôi chưa có."
+    },
+    {
+      "id": "VI090",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "PAYOUT_SHOWN"
+      ],
+      "text": "Mới thấy số dư ảo, tiền chưa về."
+    },
+    {
+      "id": "VI091",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "PAYOUT_SHOWN"
+      ],
+      "text": "Tôi tự mở app ngân hàng và thấy tiền về rồi."
+    },
+    {
+      "id": "VI092",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "PAYOUT_SHOWN"
+      ],
+      "text": "Đã nhận khoản rút đầu vào tài khoản."
+    },
+    {
+      "id": "VI093",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "WITHDRAWAL_FEE"
+      ],
+      "text": "Phải nộp khoản riêng thì họ mới mở rút tiền."
+    },
+    {
+      "id": "VI094",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "WITHDRAWAL_FEE"
+      ],
+      "text": "Họ bảo chuyển phí trước mới cho rút."
+    },
+    {
+      "id": "VI095",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "WITHDRAWAL_FEE"
+      ],
+      "text": "Tôi đang xem bảng phí thôi, chưa có ai đòi tiền."
+    },
+    {
+      "id": "VI096",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "WITHDRAWAL_FEE"
+      ],
+      "text": "Web ghi biểu phí chứ không yêu cầu chuyển riêng."
+    },
+    {
+      "id": "VI097",
+      "group": "INVEST",
+      "scene": "Bài viết minh họa lợi nhuận bằng dữ liệu giả lập có chú thích.",
+      "gates": [],
+      "text": "Bài mô phỏng đầu tư có số dư minh họa, tôi chưa bỏ tiền."
+    },
+    {
+      "id": "VI098",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "PAYOUT_SHOWN",
+        "WITHDRAWAL_FEE"
+      ],
+      "text": "Tiền hiện ở ví nào đó, tôi không rõ có phải tài khoản của tôi không."
+    },
+    {
+      "id": "VI099",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "PAYOUT_SHOWN",
+        "WITHDRAWAL_FEE"
+      ],
+      "text": "Tôi tự kiểm tra tài khoản thấy khoản rút trước đã về, giờ muốn rút tiếp họ lại yêu cầu chuyển phí riêng.",
+      "relation_after_confirmation": "PREVIOUS_PAYOUT_CURRENT_REQUEST"
+    },
+    {
+      "id": "VI100",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "LOAN_NOTICE"
+      ],
+      "text": "Tôi chủ động đăng ký vay hôm qua."
+    },
+    {
+      "id": "VI101",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "LOAN_NOTICE"
+      ],
+      "text": "Đúng là tôi có gửi đơn vay."
+    },
+    {
+      "id": "VI102",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "LOAN_NOTICE"
+      ],
+      "text": "Tôi không vay mà họ báo duyệt xong."
+    },
+    {
+      "id": "VI103",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "LOAN_NOTICE"
+      ],
+      "text": "Mình đâu có đăng ký khoản vay nào."
+    },
+    {
+      "id": "VI104",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "DISBURSEMENT_NOTICE"
+      ],
+      "text": "Chỉ có giấy duyệt, chưa nhận được đồng nào."
+    },
+    {
+      "id": "VI105",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "DISBURSEMENT_NOTICE"
+      ],
+      "text": "Họ báo đã giải ngân nhưng tôi chưa thấy tiền."
+    },
+    {
+      "id": "VI106",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "DISBURSEMENT_NOTICE"
+      ],
+      "text": "Tôi kiểm tra tài khoản, tiền đã vào rồi."
+    },
+    {
+      "id": "VI107",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "DISBURSEMENT_NOTICE"
+      ],
+      "text": "Ngân hàng đã ghi có khoản này."
+    },
+    {
+      "id": "VI108",
+      "group": "LOAN",
+      "scene": "Công cụ tính khoản vay chỉ ước lượng lịch trả theo số liệu minh họa.",
+      "gates": [],
+      "text": "Tôi tra bảng lãi suất chứ không đăng ký vay."
+    },
+    {
+      "id": "VI109",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "LOAN_NOTICE",
+        "DISBURSEMENT_NOTICE"
+      ],
+      "text": "Nhà tôi có người vay, chưa biết khoản này đứng tên ai."
+    },
+    {
+      "id": "VI110",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "LOAN_NOTICE",
+        "DISBURSEMENT_NOTICE"
+      ],
+      "text": "Tôi không đăng ký khoản vay nhưng đã thấy tài khoản ghi có khoản tiền họ vừa nhắc.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI111",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_NOTICE"
+      ],
+      "text": "Tôi có tham gia quay số ở cửa hàng."
+    },
+    {
+      "id": "VI112",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_NOTICE"
+      ],
+      "text": "Mình đã đăng ký dự thưởng tuần trước."
+    },
+    {
+      "id": "VI113",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_NOTICE"
+      ],
+      "text": "Chưa tham gia mà họ bảo trúng."
+    },
+    {
+      "id": "VI114",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_NOTICE"
+      ],
+      "text": "Tôi chưa hề dự chương trình này."
+    },
+    {
+      "id": "VI115",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_FEE"
+      ],
+      "text": "Người ta bảo phải trả phí trước mới được nhận quà."
+    },
+    {
+      "id": "VI116",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_FEE"
+      ],
+      "text": "Có khoản thu trước để giữ giải."
+    },
+    {
+      "id": "VI117",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_FEE"
+      ],
+      "text": "Chỉ báo trúng, chưa hỏi phí gì."
+    },
+    {
+      "id": "VI118",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_FEE"
+      ],
+      "text": "Không, họ chưa bảo nộp tiền."
+    },
+    {
+      "id": "VI119",
+      "group": "REWARD",
+      "scene": "Bài hướng dẫn phân biệt chương trình khuyến mại có ví dụ trích dẫn.",
+      "gates": [],
+      "text": "Tôi hỏi về voucher mua hàng chứ không phải trúng thưởng."
+    },
+    {
+      "id": "VI120",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_NOTICE",
+        "PRIZE_FEE"
+      ],
+      "text": "Có dự mấy chương trình, tôi không nhớ chương trình nào."
+    },
+    {
+      "id": "VI121",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_NOTICE",
+        "PRIZE_FEE"
+      ],
+      "text": "Tôi có tham gia nhưng giờ họ yêu cầu nộp trước để giữ giải.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI122",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_OFFER"
+      ],
+      "text": "Có người chủ động nhắn nói giúp lấy lại tiền."
+    },
+    {
+      "id": "VI123",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_OFFER"
+      ],
+      "text": "Mình chưa nhờ ai, họ tự tìm tới."
+    },
+    {
+      "id": "VI124",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_OFFER"
+      ],
+      "text": "Tôi tự tìm dịch vụ đó trên mạng."
+    },
+    {
+      "id": "VI125",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_OFFER"
+      ],
+      "text": "Mình là người nhắn hỏi họ trước."
+    },
+    {
+      "id": "VI126",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_FEE"
+      ],
+      "text": "Mất tiền một lần rồi giờ họ đòi phí lấy lại."
+    },
+    {
+      "id": "VI127",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_FEE"
+      ],
+      "text": "Họ bắt tôi nộp phí thu hồi trước."
+    },
+    {
+      "id": "VI128",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_FEE"
+      ],
+      "text": "Chưa ai bảo nộp thêm phí hỗ trợ cả."
+    },
+    {
+      "id": "VI129",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_FEE"
+      ],
+      "text": "Họ mới tiếp nhận, không thu phí trước."
+    },
+    {
+      "id": "VI130",
+      "group": "RECOVERY",
+      "scene": "Trang hướng dẫn trình báo sự việc không cam kết hoàn tiền.",
+      "gates": [],
+      "text": "Tôi tìm nơi trình báo, không có ai đề nghị lấy tiền về hộ."
+    },
+    {
+      "id": "VI131",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_OFFER",
+        "RECOVERY_FEE"
+      ],
+      "text": "Tôi chưa rõ đây là nơi trình báo hay dịch vụ tư nhân."
+    },
+    {
+      "id": "VI132",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_OFFER",
+        "RECOVERY_FEE"
+      ],
+      "text": "Có người tự tìm đến và đòi phí trước để lấy lại khoản tôi bị mất.",
+      "relation_after_confirmation": "SAME_CASE"
+    },
+    {
+      "id": "VI133",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [
+        "REQUEST_PAIR_DEVICE"
+      ],
+      "text": "toi chua duyet ghep may"
+    },
+    {
+      "id": "VI134",
+      "group": "BANK",
+      "scene": "Trang đề nghị xác thực một giao dịch hoặc liên kết thiết bị.",
+      "gates": [],
+      "text": "Bố tôi đã duyệt thiết bị của bố, còn máy tôi thì chưa rõ."
+    },
+    {
+      "id": "VI135",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [
+        "ADDED_DELIVERY_FEE"
+      ],
+      "text": "Phi nay chi co trong tin nhan chu don khong co"
+    },
+    {
+      "id": "VI136",
+      "group": "DELIVERY",
+      "scene": "Trang yêu cầu sửa địa chỉ nhận hàng hoặc thu phí giao lại.",
+      "gates": [],
+      "text": "Người bán bảo trong app có phí, tôi chưa tự xem."
+    },
+    {
+      "id": "VI137",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [
+        "FILING_NOTICE"
+      ],
+      "text": "minh chua nop ho so nao ca"
+    },
+    {
+      "id": "VI138",
+      "group": "PUBLIC",
+      "scene": "Trang yêu cầu cập nhật hồ sơ hoặc tải ứng dụng hỗ trợ thủ tục.",
+      "gates": [],
+      "text": "Họ kể người khác cài file, riêng tôi chưa thấy đường dẫn."
+    },
+    {
+      "id": "VI139",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [
+        "JOB_DEPOSIT"
+      ],
+      "text": "chua ai bat minh ung tien nhan viec"
+    },
+    {
+      "id": "VI140",
+      "group": "JOB",
+      "scene": "Trang làm nhiệm vụ yêu cầu nạp tiền để nhận việc hoặc rút thu nhập.",
+      "gates": [],
+      "text": "Bài cảnh báo bảo đừng nộp tiền để nhận việc, không phải nhà tuyển dụng đòi."
+    },
+    {
+      "id": "VI141",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [
+        "REFUND_OR_RECEIPT"
+      ],
+      "text": "minh la ben ban, khach dang chuyen tien"
+    },
+    {
+      "id": "VI142",
+      "group": "SHOP",
+      "scene": "Trang hướng dẫn hoàn tiền hoặc xác nhận đơn mua bán.",
+      "gates": [],
+      "text": "Bạn tôi là người bán, tôi chỉ chuyển tiếp tin để hỏi hộ."
+    },
+    {
+      "id": "VI143",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [
+        "CONTACT_REPLIED"
+      ],
+      "text": "ban minh noi khong he nho binh chon"
+    },
+    {
+      "id": "VI144",
+      "group": "SOCIAL",
+      "scene": "Trang bình chọn đề nghị dùng tài khoản mạng xã hội hoặc liên kết thiết bị.",
+      "gates": [],
+      "text": "Tôi đang đọc cảnh báo “đừng đăng nhập để bình chọn”, không phải có trang yêu cầu tôi."
+    },
+    {
+      "id": "VI145",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [
+        "ID_UPLOAD"
+      ],
+      "text": "moi chup giay to thoi chua gui"
+    },
+    {
+      "id": "VI146",
+      "group": "EDU",
+      "scene": "Trang đăng ký học bổng nêu phí xét duyệt hoặc đề nghị gửi hồ sơ.",
+      "gates": [],
+      "text": "Tôi gửi bản chụp cho mẹ xem chứ chưa biết hồ sơ đã đến trường chưa."
+    },
+    {
+      "id": "VI147",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [
+        "DEPOSIT_REPEATED"
+      ],
+      "text": "da coc roi ma ho doi coc lai"
+    },
+    {
+      "id": "VI148",
+      "group": "TRAVEL",
+      "scene": "Trang đặt chỗ thông báo phải chuyển tiền để giữ hoặc sửa đặt phòng.",
+      "gates": [],
+      "text": "Tôi cọc một lần cho phòng khác, phòng này còn đang hỏi giá."
+    },
+    {
+      "id": "VI149",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [
+        "WITHDRAWAL_FEE"
+      ],
+      "text": "phi chi ghi tren bang chu chua doi nop rieng"
+    },
+    {
+      "id": "VI150",
+      "group": "INVEST",
+      "scene": "Trang đầu tư hiển thị số dư hoặc yêu cầu thanh toán khi rút tiền.",
+      "gates": [],
+      "text": "Người trong nhóm khoe đã rút được tiền, tôi chưa biết thật không."
+    },
+    {
+      "id": "VI151",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [
+        "LOAN_NOTICE"
+      ],
+      "text": "minh khong he dang ky vay"
+    },
+    {
+      "id": "VI152",
+      "group": "LOAN",
+      "scene": "Trang vay thông báo kết quả duyệt hoặc đề nghị đóng phí hồ sơ.",
+      "gates": [],
+      "text": "Có tin nhắn báo tiền vào, chưa biết có đúng tài khoản của tôi."
+    },
+    {
+      "id": "VI153",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [
+        "PRIZE_NOTICE"
+      ],
+      "text": "toi khong tham gia chuong trinh do"
+    },
+    {
+      "id": "VI154",
+      "group": "REWARD",
+      "scene": "Trang nhận quà thông báo trúng thưởng hoặc yêu cầu chọn phương thức nhận.",
+      "gates": [],
+      "text": "Họ kể có người từng mất phí nhận quà, chưa rõ trường hợp của tôi."
+    },
+    {
+      "id": "VI155",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [
+        "RECOVERY_OFFER"
+      ],
+      "text": "ho tu tim toi, minh chua nhan hoi ai"
+    },
+    {
+      "id": "VI156",
+      "group": "RECOVERY",
+      "scene": "Trang hỗ trợ quảng bá dịch vụ thu hồi khoản tiền đã mất.",
+      "gates": [],
+      "text": "Tôi đọc ví dụ có người mạo danh hỗ trợ thu phí, tôi chưa nói chuyện với bên nào."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "OFFLINE_PARTIAL_BOUNDARIES",
+  "runtime_I_01": "NOT_RUN",
+  "decision": "HOLD",
+  "publication": false,
+  "external_requests": 0,
+  "agent_clean_runs": 180,
+  "agent_cases_per_family": 36,
+  "checks": {
+    "I01": 36,
+    "I02": 36,
+    "I03": 42,
+    "I04": 126,
+    "I05": 30,
+    "I06": 36,
+    "I07": 36,
+    "I08": 42,
+    "I09": 36,
+    "I10": 36
+  },
+  "fixture_as_of": "2026-12-26T14:00:00+00:00",
+  "fixture_expires": "2026-12-27T00:00:00+00:00",
+  "expired_denied": 42,
+  "clean_draft_checks": 42
+}

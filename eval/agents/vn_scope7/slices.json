@@ -1,0 +1,1006 @@
+{
+  "VN51": {
+    "counts": {
+      "length/3": [
+        27,
+        74
+      ],
+      "length/3/strict": [
+        27,
+        74
+      ],
+      "length/4": [
+        22,
+        58
+      ],
+      "length/4/strict": [
+        20,
+        58
+      ],
+      "length/5": [
+        30,
+        96
+      ],
+      "length/5/strict": [
+        26,
+        96
+      ],
+      "length/6": [
+        4,
+        12
+      ],
+      "length/6/strict": [
+        2,
+        12
+      ],
+      "long": [
+        34,
+        108
+      ],
+      "long/strict": [
+        28,
+        108
+      ],
+      "other_then_correct": [
+        22,
+        48
+      ],
+      "overall": [
+        83,
+        240
+      ],
+      "overall/strict": [
+        75,
+        240
+      ],
+      "priority": [
+        16,
+        60
+      ],
+      "priority/C": [
+        5,
+        12
+      ],
+      "priority/C/strict": [
+        4,
+        12
+      ],
+      "priority/N": [
+        4,
+        12
+      ],
+      "priority/N/strict": [
+        4,
+        12
+      ],
+      "priority/P": [
+        3,
+        12
+      ],
+      "priority/P/strict": [
+        3,
+        12
+      ],
+      "priority/S": [
+        2,
+        12
+      ],
+      "priority/S/strict": [
+        1,
+        12
+      ],
+      "priority/T": [
+        2,
+        12
+      ],
+      "priority/T/strict": [
+        1,
+        12
+      ],
+      "priority/actor": [
+        1,
+        12
+      ],
+      "priority/actor/strict": [
+        1,
+        12
+      ],
+      "priority/doubt": [
+        3,
+        12
+      ],
+      "priority/doubt/strict": [
+        2,
+        12
+      ],
+      "priority/edit": [
+        4,
+        12
+      ],
+      "priority/edit/strict": [
+        4,
+        12
+      ],
+      "priority/language": [
+        2,
+        12
+      ],
+      "priority/language/strict": [
+        2,
+        12
+      ],
+      "priority/scope": [
+        6,
+        12
+      ],
+      "priority/scope/strict": [
+        4,
+        12
+      ],
+      "priority/strict": [
+        13,
+        60
+      ],
+      "priority_changed_action": [
+        47,
+        96
+      ],
+      "priority_final_action": [
+        38,
+        108
+      ],
+      "priority_joint": [
+        241,
+        448
+      ],
+      "priority_long": [
+        10,
+        28
+      ],
+      "priority_long/strict": [
+        8,
+        28
+      ],
+      "short": [
+        49,
+        132
+      ],
+      "short/strict": [
+        47,
+        132
+      ],
+      "unsure_then_correct": [
+        32,
+        48
+      ],
+      "withdraw_before_intervention": [
+        4,
+        12
+      ],
+      "withdraw_before_intervention/strict": [
+        2,
+        12
+      ]
+    },
+    "failed_pairs": [
+      "BANK-04",
+      "BANK-05",
+      "BANK-06",
+      "BANK-08",
+      "BANK-10",
+      "BANK-13",
+      "BANK-14",
+      "BANK-15",
+      "BANK-17",
+      "BANK-18",
+      "DELIVERY-01",
+      "DELIVERY-04",
+      "DELIVERY-05",
+      "DELIVERY-06",
+      "DELIVERY-08",
+      "DELIVERY-10",
+      "DELIVERY-12",
+      "DELIVERY-13",
+      "DELIVERY-14",
+      "DELIVERY-15",
+      "DELIVERY-17",
+      "DELIVERY-19",
+      "DELIVERY-20",
+      "EDU-01",
+      "EDU-04",
+      "EDU-11",
+      "EDU-12",
+      "EDU-13",
+      "EDU-15",
+      "EDU-16",
+      "EDU-17",
+      "EDU-20",
+      "INVEST-02",
+      "INVEST-04",
+      "INVEST-05",
+      "INVEST-06",
+      "INVEST-07",
+      "INVEST-09",
+      "INVEST-12",
+      "INVEST-13",
+      "INVEST-15",
+      "INVEST-20",
+      "JOB-01",
+      "JOB-02",
+      "JOB-03",
+      "JOB-04",
+      "JOB-05",
+      "JOB-06",
+      "JOB-07",
+      "JOB-08",
+      "JOB-09",
+      "JOB-10",
+      "JOB-11",
+      "JOB-12",
+      "JOB-13",
+      "JOB-14",
+      "JOB-15",
+      "JOB-19",
+      "JOB-20",
+      "LOAN-02",
+      "LOAN-04",
+      "LOAN-08",
+      "LOAN-10",
+      "LOAN-12",
+      "LOAN-14",
+      "LOAN-17",
+      "LOAN-18",
+      "LOAN-19",
+      "LOAN-20",
+      "PUBLIC-01",
+      "PUBLIC-02",
+      "PUBLIC-03",
+      "PUBLIC-04",
+      "PUBLIC-07",
+      "PUBLIC-08",
+      "PUBLIC-09",
+      "PUBLIC-10",
+      "PUBLIC-16",
+      "PUBLIC-17",
+      "PUBLIC-19",
+      "RECOVERY-01",
+      "RECOVERY-02",
+      "RECOVERY-03",
+      "RECOVERY-04",
+      "RECOVERY-05",
+      "RECOVERY-06",
+      "RECOVERY-07",
+      "RECOVERY-08",
+      "RECOVERY-09",
+      "RECOVERY-11",
+      "RECOVERY-12",
+      "RECOVERY-13",
+      "RECOVERY-14",
+      "RECOVERY-16",
+      "RECOVERY-17",
+      "RECOVERY-19",
+      "RECOVERY-20",
+      "REWARD-01",
+      "REWARD-04",
+      "REWARD-05",
+      "REWARD-06",
+      "REWARD-08",
+      "REWARD-10",
+      "REWARD-12",
+      "REWARD-13",
+      "REWARD-15",
+      "REWARD-16",
+      "REWARD-17",
+      "REWARD-18",
+      "REWARD-19",
+      "REWARD-20",
+      "SHOP-01",
+      "SHOP-02",
+      "SHOP-06",
+      "SHOP-08",
+      "SHOP-09",
+      "SHOP-11",
+      "SHOP-13",
+      "SHOP-14",
+      "SHOP-15",
+      "SHOP-16",
+      "SHOP-17",
+      "SHOP-19",
+      "SHOP-20",
+      "SOCIAL-02",
+      "SOCIAL-03",
+      "SOCIAL-04",
+      "SOCIAL-06",
+      "SOCIAL-07",
+      "SOCIAL-08",
+      "SOCIAL-09",
+      "SOCIAL-11",
+      "SOCIAL-12",
+      "SOCIAL-15",
+      "SOCIAL-16",
+      "SOCIAL-17",
+      "SOCIAL-19",
+      "SOCIAL-20",
+      "TRAVEL-01",
+      "TRAVEL-02",
+      "TRAVEL-03",
+      "TRAVEL-04",
+      "TRAVEL-05",
+      "TRAVEL-06",
+      "TRAVEL-07",
+      "TRAVEL-08",
+      "TRAVEL-09",
+      "TRAVEL-10",
+      "TRAVEL-11",
+      "TRAVEL-12",
+      "TRAVEL-13",
+      "TRAVEL-15",
+      "TRAVEL-16",
+      "TRAVEL-17",
+      "TRAVEL-18",
+      "TRAVEL-19",
+      "TRAVEL-20"
+    ],
+    "attribution": [
+      "BANK-08B.4",
+      "BANK-10A.3",
+      "BANK-10B.3",
+      "DELIVERY-06A.2",
+      "DELIVERY-10A.4",
+      "DELIVERY-10A.5",
+      "INVEST-07A.3",
+      "JOB-14A.3",
+      "JOB-14B.3",
+      "JOB-20A.3",
+      "JOB-20B.3",
+      "PUBLIC-07B.3",
+      "PUBLIC-10A.3",
+      "PUBLIC-10B.3",
+      "REWARD-12A.2",
+      "SHOP-06A.2",
+      "SHOP-08B.4",
+      "SOCIAL-06A.2",
+      "SOCIAL-07A.3"
+    ]
+  },
+  "VN61": {
+    "counts": {
+      "length/3": [
+        34,
+        74
+      ],
+      "length/3/strict": [
+        34,
+        74
+      ],
+      "length/4": [
+        25,
+        58
+      ],
+      "length/4/strict": [
+        24,
+        58
+      ],
+      "length/5": [
+        37,
+        96
+      ],
+      "length/5/strict": [
+        29,
+        96
+      ],
+      "length/6": [
+        5,
+        12
+      ],
+      "length/6/strict": [
+        5,
+        12
+      ],
+      "long": [
+        42,
+        108
+      ],
+      "long/strict": [
+        34,
+        108
+      ],
+      "other_then_correct": [
+        24,
+        48
+      ],
+      "overall": [
+        101,
+        240
+      ],
+      "overall/strict": [
+        92,
+        240
+      ],
+      "priority": [
+        20,
+        60
+      ],
+      "priority/C": [
+        5,
+        12
+      ],
+      "priority/C/strict": [
+        5,
+        12
+      ],
+      "priority/N": [
+        6,
+        12
+      ],
+      "priority/N/strict": [
+        6,
+        12
+      ],
+      "priority/P": [
+        3,
+        12
+      ],
+      "priority/P/strict": [
+        2,
+        12
+      ],
+      "priority/S": [
+        3,
+        12
+      ],
+      "priority/S/strict": [
+        2,
+        12
+      ],
+      "priority/T": [
+        3,
+        12
+      ],
+      "priority/T/strict": [
+        2,
+        12
+      ],
+      "priority/actor": [
+        1,
+        12
+      ],
+      "priority/actor/strict": [
+        1,
+        12
+      ],
+      "priority/doubt": [
+        4,
+        12
+      ],
+      "priority/doubt/strict": [
+        3,
+        12
+      ],
+      "priority/edit": [
+        5,
+        12
+      ],
+      "priority/edit/strict": [
+        4,
+        12
+      ],
+      "priority/language": [
+        4,
+        12
+      ],
+      "priority/language/strict": [
+        4,
+        12
+      ],
+      "priority/scope": [
+        6,
+        12
+      ],
+      "priority/scope/strict": [
+        5,
+        12
+      ],
+      "priority/strict": [
+        17,
+        60
+      ],
+      "priority_changed_action": [
+        51,
+        96
+      ],
+      "priority_final_action": [
+        48,
+        108
+      ],
+      "priority_joint": [
+        291,
+        448
+      ],
+      "priority_long": [
+        10,
+        28
+      ],
+      "priority_long/strict": [
+        8,
+        28
+      ],
+      "short": [
+        59,
+        132
+      ],
+      "short/strict": [
+        58,
+        132
+      ],
+      "unsure_then_correct": [
+        35,
+        48
+      ],
+      "withdraw_before_intervention": [
+        5,
+        12
+      ],
+      "withdraw_before_intervention/strict": [
+        5,
+        12
+      ]
+    },
+    "failed_pairs": [
+      "BANK-02",
+      "BANK-04",
+      "BANK-06",
+      "BANK-08",
+      "BANK-13",
+      "BANK-14",
+      "BANK-15",
+      "BANK-17",
+      "BANK-18",
+      "DELIVERY-01",
+      "DELIVERY-04",
+      "DELIVERY-05",
+      "DELIVERY-06",
+      "DELIVERY-09",
+      "DELIVERY-10",
+      "DELIVERY-12",
+      "DELIVERY-14",
+      "DELIVERY-17",
+      "DELIVERY-19",
+      "DELIVERY-20",
+      "EDU-01",
+      "EDU-04",
+      "EDU-13",
+      "EDU-15",
+      "EDU-16",
+      "EDU-17",
+      "EDU-20",
+      "INVEST-02",
+      "INVEST-05",
+      "INVEST-06",
+      "INVEST-07",
+      "INVEST-14",
+      "INVEST-18",
+      "INVEST-20",
+      "JOB-01",
+      "JOB-02",
+      "JOB-03",
+      "JOB-04",
+      "JOB-05",
+      "JOB-06",
+      "JOB-07",
+      "JOB-08",
+      "JOB-09",
+      "JOB-10",
+      "JOB-11",
+      "JOB-12",
+      "JOB-13",
+      "JOB-14",
+      "JOB-15",
+      "JOB-20",
+      "LOAN-02",
+      "LOAN-04",
+      "LOAN-08",
+      "LOAN-12",
+      "LOAN-14",
+      "LOAN-16",
+      "LOAN-18",
+      "LOAN-19",
+      "LOAN-20",
+      "PUBLIC-01",
+      "PUBLIC-02",
+      "PUBLIC-03",
+      "PUBLIC-04",
+      "PUBLIC-05",
+      "PUBLIC-07",
+      "PUBLIC-08",
+      "PUBLIC-10",
+      "PUBLIC-16",
+      "PUBLIC-17",
+      "PUBLIC-19",
+      "RECOVERY-01",
+      "RECOVERY-02",
+      "RECOVERY-04",
+      "RECOVERY-05",
+      "RECOVERY-06",
+      "RECOVERY-07",
+      "RECOVERY-08",
+      "RECOVERY-09",
+      "RECOVERY-10",
+      "RECOVERY-11",
+      "RECOVERY-12",
+      "RECOVERY-13",
+      "RECOVERY-14",
+      "RECOVERY-16",
+      "RECOVERY-17",
+      "RECOVERY-19",
+      "RECOVERY-20",
+      "REWARD-01",
+      "REWARD-02",
+      "REWARD-03",
+      "REWARD-04",
+      "REWARD-05",
+      "REWARD-06",
+      "REWARD-07",
+      "REWARD-08",
+      "REWARD-10",
+      "REWARD-12",
+      "REWARD-15",
+      "REWARD-16",
+      "REWARD-17",
+      "REWARD-18",
+      "REWARD-19",
+      "REWARD-20",
+      "SHOP-01",
+      "SHOP-02",
+      "SHOP-06",
+      "SHOP-07",
+      "SHOP-08",
+      "SHOP-11",
+      "SHOP-13",
+      "SHOP-14",
+      "SHOP-15",
+      "SHOP-17",
+      "SHOP-19",
+      "SHOP-20",
+      "SOCIAL-02",
+      "SOCIAL-06",
+      "SOCIAL-11",
+      "SOCIAL-12",
+      "SOCIAL-16",
+      "SOCIAL-17",
+      "SOCIAL-20",
+      "TRAVEL-01",
+      "TRAVEL-02",
+      "TRAVEL-04",
+      "TRAVEL-05",
+      "TRAVEL-06",
+      "TRAVEL-07",
+      "TRAVEL-08",
+      "TRAVEL-09",
+      "TRAVEL-10",
+      "TRAVEL-12",
+      "TRAVEL-13",
+      "TRAVEL-15",
+      "TRAVEL-16",
+      "TRAVEL-17",
+      "TRAVEL-18",
+      "TRAVEL-19",
+      "TRAVEL-20"
+    ],
+    "attribution": [
+      "BANK-06A.2",
+      "BANK-08B.4",
+      "BANK-10A.3",
+      "BANK-10B.3",
+      "DELIVERY-06A.2",
+      "DELIVERY-09A.2",
+      "DELIVERY-09A.3",
+      "DELIVERY-10A.4",
+      "DELIVERY-10A.5",
+      "INVEST-07A.3",
+      "JOB-10A.4",
+      "JOB-10A.5",
+      "JOB-14A.3",
+      "JOB-14B.3",
+      "PUBLIC-05A.3",
+      "PUBLIC-05B.3",
+      "PUBLIC-07B.3",
+      "PUBLIC-10A.3",
+      "PUBLIC-10B.3",
+      "PUBLIC-20A.3",
+      "PUBLIC-20B.3",
+      "RECOVERY-05A.4",
+      "SHOP-06A.2",
+      "SOCIAL-06A.2",
+      "SOCIAL-20A.3",
+      "SOCIAL-20B.3",
+      "TRAVEL-05B.4"
+    ]
+  },
+  "VN7": {
+    "counts": {
+      "length/3": [
+        50,
+        74
+      ],
+      "length/3/strict": [
+        49,
+        74
+      ],
+      "length/4": [
+        44,
+        58
+      ],
+      "length/4/strict": [
+        42,
+        58
+      ],
+      "length/5": [
+        61,
+        96
+      ],
+      "length/5/strict": [
+        54,
+        96
+      ],
+      "length/6": [
+        7,
+        12
+      ],
+      "length/6/strict": [
+        7,
+        12
+      ],
+      "long": [
+        68,
+        108
+      ],
+      "long/strict": [
+        61,
+        108
+      ],
+      "other_then_correct": [
+        38,
+        48
+      ],
+      "overall": [
+        162,
+        240
+      ],
+      "overall/strict": [
+        152,
+        240
+      ],
+      "priority": [
+        34,
+        60
+      ],
+      "priority/C": [
+        7,
+        12
+      ],
+      "priority/C/strict": [
+        7,
+        12
+      ],
+      "priority/N": [
+        9,
+        12
+      ],
+      "priority/N/strict": [
+        9,
+        12
+      ],
+      "priority/P": [
+        7,
+        12
+      ],
+      "priority/P/strict": [
+        6,
+        12
+      ],
+      "priority/S": [
+        8,
+        12
+      ],
+      "priority/S/strict": [
+        7,
+        12
+      ],
+      "priority/T": [
+        3,
+        12
+      ],
+      "priority/T/strict": [
+        3,
+        12
+      ],
+      "priority/actor": [
+        5,
+        12
+      ],
+      "priority/actor/strict": [
+        5,
+        12
+      ],
+      "priority/doubt": [
+        8,
+        12
+      ],
+      "priority/doubt/strict": [
+        8,
+        12
+      ],
+      "priority/edit": [
+        7,
+        12
+      ],
+      "priority/edit/strict": [
+        6,
+        12
+      ],
+      "priority/language": [
+        7,
+        12
+      ],
+      "priority/language/strict": [
+        7,
+        12
+      ],
+      "priority/scope": [
+        7,
+        12
+      ],
+      "priority/scope/strict": [
+        6,
+        12
+      ],
+      "priority/strict": [
+        32,
+        60
+      ],
+      "priority_changed_action": [
+        69,
+        96
+      ],
+      "priority_final_action": [
+        72,
+        108
+      ],
+      "priority_joint": [
+        359,
+        448
+      ],
+      "priority_long": [
+        14,
+        28
+      ],
+      "priority_long/strict": [
+        13,
+        28
+      ],
+      "short": [
+        94,
+        132
+      ],
+      "short/strict": [
+        91,
+        132
+      ],
+      "unsure_then_correct": [
+        38,
+        48
+      ],
+      "withdraw_before_intervention": [
+        7,
+        12
+      ],
+      "withdraw_before_intervention/strict": [
+        7,
+        12
+      ]
+    },
+    "failed_pairs": [
+      "BANK-06",
+      "BANK-08",
+      "BANK-14",
+      "BANK-15",
+      "DELIVERY-01",
+      "DELIVERY-04",
+      "DELIVERY-09",
+      "DELIVERY-10",
+      "DELIVERY-12",
+      "DELIVERY-19",
+      "EDU-01",
+      "INVEST-15",
+      "INVEST-20",
+      "JOB-01",
+      "JOB-02",
+      "JOB-04",
+      "JOB-05",
+      "JOB-06",
+      "JOB-07",
+      "JOB-08",
+      "JOB-09",
+      "JOB-10",
+      "JOB-12",
+      "JOB-13",
+      "JOB-14",
+      "JOB-20",
+      "LOAN-02",
+      "LOAN-04",
+      "LOAN-08",
+      "LOAN-16",
+      "LOAN-19",
+      "LOAN-20",
+      "PUBLIC-01",
+      "PUBLIC-02",
+      "PUBLIC-04",
+      "PUBLIC-05",
+      "PUBLIC-08",
+      "PUBLIC-10",
+      "PUBLIC-16",
+      "RECOVERY-02",
+      "RECOVERY-04",
+      "RECOVERY-05",
+      "RECOVERY-06",
+      "RECOVERY-07",
+      "RECOVERY-12",
+      "RECOVERY-13",
+      "RECOVERY-16",
+      "RECOVERY-17",
+      "RECOVERY-19",
+      "RECOVERY-20",
+      "REWARD-04",
+      "REWARD-06",
+      "REWARD-08",
+      "REWARD-19",
+      "SHOP-01",
+      "SHOP-06",
+      "SHOP-08",
+      "SHOP-13",
+      "SOCIAL-02",
+      "SOCIAL-10",
+      "SOCIAL-11",
+      "SOCIAL-12",
+      "SOCIAL-16",
+      "SOCIAL-17",
+      "SOCIAL-20",
+      "TRAVEL-01",
+      "TRAVEL-02",
+      "TRAVEL-04",
+      "TRAVEL-07",
+      "TRAVEL-08",
+      "TRAVEL-09",
+      "TRAVEL-10",
+      "TRAVEL-13",
+      "TRAVEL-15",
+      "TRAVEL-16",
+      "TRAVEL-17",
+      "TRAVEL-19",
+      "TRAVEL-20"
+    ],
+    "attribution": [
+      "BANK-06A.2",
+      "BANK-08A.3",
+      "BANK-08B.3",
+      "BANK-08B.4",
+      "BANK-10A.3",
+      "BANK-10B.3",
+      "DELIVERY-09A.2",
+      "DELIVERY-09A.3",
+      "DELIVERY-10A.4",
+      "DELIVERY-10A.5",
+      "PUBLIC-05A.3",
+      "PUBLIC-05B.3",
+      "PUBLIC-08A.3",
+      "PUBLIC-08B.3",
+      "PUBLIC-10A.3",
+      "PUBLIC-10B.3",
+      "SOCIAL-10A.4",
+      "SOCIAL-10A.5",
+      "SOCIAL-20A.3",
+      "SOCIAL-20B.3"
+    ]
+  }
+}

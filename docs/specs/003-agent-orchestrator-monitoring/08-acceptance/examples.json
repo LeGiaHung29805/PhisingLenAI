@@ -1,0 +1,142 @@
+{
+  "boundaries": [
+    {
+      "score": 0.3499,
+      "route": "SKIP",
+      "automatic_turns": 0
+    },
+    {
+      "score": 0.35,
+      "route": "VERIFY",
+      "automatic_turns": 3
+    },
+    {
+      "score": 0.6499,
+      "route": "VERIFY",
+      "automatic_turns": 3
+    },
+    {
+      "score": 0.65,
+      "route": "VERIFY",
+      "automatic_turns": 2
+    },
+    {
+      "score": 0.8499,
+      "route": "VERIFY",
+      "automatic_turns": 2
+    },
+    {
+      "score": 0.85,
+      "route": "EXPLAIN_ONLY",
+      "automatic_turns": 0
+    }
+  ],
+  "shadow": {
+    "p1": 0.58,
+    "history": [
+      [
+        "CTX_R03",
+        "YES",
+        true,
+        0.76
+      ],
+      [
+        "CTX_R01",
+        "YES",
+        true,
+        0.88
+      ],
+      [
+        "CTX_R01",
+        "YES",
+        true,
+        0.88
+      ],
+      [
+        "CTX_R01",
+        "NO",
+        true,
+        0.76
+      ],
+      [
+        "CTX_R03",
+        "UNKNOWN",
+        false,
+        0.58
+      ]
+    ]
+  },
+  "retrieval": {
+    "queries": [
+      {
+        "gold": [
+          "A",
+          "B"
+        ],
+        "top5": [
+          "D",
+          "A"
+        ]
+      },
+      {
+        "gold": [
+          "C"
+        ],
+        "top5": [
+          "C"
+        ]
+      }
+    ],
+    "recall_at_5": 0.75,
+    "hit_at_5": 1,
+    "mrr": 0.75,
+    "precision_at_1": 0.5
+  },
+  "llm": {
+    "reserved": 10,
+    "confirmed_sent": 7,
+    "cancelled_unsent": 2,
+    "unknown": 1,
+    "known_cost": 5,
+    "coverage_fraction": [
+      5,
+      7
+    ]
+  },
+  "alerts": [
+    {
+      "errors": 1,
+      "total": 100,
+      "expected": "OK"
+    },
+    {
+      "errors": 2,
+      "total": 120,
+      "expected": "ALERT"
+    },
+    {
+      "errors": 2,
+      "total": 30,
+      "expected": "LOW_VOLUME"
+    }
+  ],
+  "trace_v41": {
+    "trace_id": "demo-503",
+    "stages": [
+      {
+        "stage": "snapshot_checked",
+        "duration_ms": 6,
+        "status": "OK",
+        "reason": null
+      },
+      {
+        "stage": "bundle_selected",
+        "duration_ms": 3,
+        "status": "ERROR",
+        "reason": "NO_APPROVED_BUNDLE"
+      }
+    ],
+    "lookup": "OFF",
+    "llm_calls": []
+  }
+}

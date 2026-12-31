@@ -1,0 +1,300 @@
+{
+  "edition": "REPLY-VI-2",
+  "state": "DRAFT",
+  "items": [
+    {
+      "id": "PROTECT",
+      "kind": "ACTION",
+      "when": "SECRET",
+      "short": "Dừng nhập hoặc chia sẻ mã và mật khẩu.",
+      "guided": "Đừng chuyển mã xác nhận hay mật khẩu cho người đang liên hệ."
+    },
+    {
+      "id": "STOP_INSTALL",
+      "kind": "ACTION",
+      "when": "INSTALL",
+      "short": "Dừng cài đặt từ liên kết này.",
+      "guided": "Không tiếp tục cài ứng dụng theo đường dẫn được gửi."
+    },
+    {
+      "id": "VERIFY_CHANNEL",
+      "kind": "ACTION",
+      "when": "VERIFY_CHANNEL",
+      "short": "Tạm dừng và đối chiếu yêu cầu bằng kênh bạn tự tìm.",
+      "guided": "Hãy kiểm tra với đơn vị liên quan qua kênh độc lập trước khi làm tiếp."
+    },
+    {
+      "id": "LIMITED",
+      "kind": "ACTION",
+      "when": "LIMITED",
+      "short": "Chưa đủ căn cứ để xác nhận yêu cầu.",
+      "guided": "Thông tin hiện có chưa đủ để kết luận về yêu cầu này."
+    },
+    {
+      "id": "REVIEW",
+      "kind": "ACTION",
+      "when": "REVIEW",
+      "short": "Đối chiếu địa chỉ và mục đích. Kết quả này không bảo đảm trang an toàn.",
+      "guided": "Hãy kiểm tra lại địa chỉ và việc bạn sắp làm. Chưa thể bảo đảm trang an toàn."
+    },
+    {
+      "id": "PRESS",
+      "kind": "FACT",
+      "when": "CTX_R01=YES",
+      "short": "Bạn cho biết người gửi đang giục làm ngay.",
+      "guided": "Theo bạn, lời thúc ép còn xuất hiện trong tin riêng."
+    },
+    {
+      "id": "STRANGER",
+      "kind": "FACT",
+      "when": "CTX_R02=YES",
+      "short": "Bạn cho biết người gửi là người lạ.",
+      "guided": "Bạn nói mình chưa quen người đã gửi liên kết."
+    },
+    {
+      "id": "CODE",
+      "kind": "FACT",
+      "when": "CTX_R03=YES",
+      "short": "Bạn cho biết người gửi yêu cầu mã xác nhận hoặc mật khẩu.",
+      "guided": "Theo lời bạn, người liên hệ đang xin thông tin xác thực."
+    },
+    {
+      "id": "BRAND",
+      "kind": "FACT",
+      "when": "CTX_R04=YES",
+      "short": "Bạn cho biết họ tự xưng đại diện một tổ chức.",
+      "guided": "Theo bạn, người nhắn nói họ thay mặt một đơn vị."
+    },
+    {
+      "id": "CHECKED",
+      "kind": "FACT",
+      "when": "CTX_R05=YES",
+      "short": "Bạn cho biết đã đối chiếu riêng. Nếu có khác biệt, hãy dừng lại.",
+      "guided": "Bạn đã tự kiểm tra theo lời bạn cung cấp. Nếu thông tin không khớp, hãy tạm dừng."
+    },
+    {
+      "id": "LINK_INSTALL",
+      "kind": "FACT",
+      "when": "CTX_R06=YES",
+      "short": "Bạn cho biết họ yêu cầu cài ứng dụng từ liên kết khác.",
+      "guided": "Theo bạn, người gửi còn đưa một đường dẫn khác để cài ứng dụng."
+    },
+    {
+      "id": "REWARD",
+      "kind": "FACT",
+      "when": "CTX_R07=YES",
+      "short": "Bạn cho biết có lời hứa thưởng trong tin riêng.",
+      "guided": "Theo bạn, người gửi hứa tặng thêm phần thưởng."
+    },
+    {
+      "id": "PAID",
+      "kind": "CONTEXT",
+      "when": "PAID=DONE",
+      "short": "Bạn cho biết đã thanh toán. Kiểm tra lại giao dịch với đơn vị thanh toán qua kênh chính thức.",
+      "guided": "Bạn nói đã trả tiền. Hãy đối chiếu giao dịch qua ứng dụng chính thức của đơn vị thanh toán."
+    },
+    {
+      "id": "PART_PAID",
+      "kind": "CONTEXT",
+      "when": "PAID=PARTIAL",
+      "short": "Bạn cho biết đã trả một phần. Tạm dừng khoản tiếp theo và kiểm tra lại giao dịch.",
+      "guided": "Theo bạn, một phần khoản thu đã được trả. Hãy đối chiếu giao dịch trước khi trả thêm."
+    },
+    {
+      "id": "SHARED",
+      "kind": "CONTEXT",
+      "when": "SHARED=DONE",
+      "short": "Bạn cho biết đã chia sẻ thông tin xác thực. Dừng chia sẻ thêm và mở kênh bảo mật chính thức của dịch vụ.",
+      "guided": "Theo bạn, thông tin xác thực đã được gửi. Đừng gửi thêm. Hãy vào mục bảo mật qua ứng dụng chính thức."
+    },
+    {
+      "id": "INSTALLED",
+      "kind": "CONTEXT",
+      "when": "INSTALLED=DONE",
+      "short": "Bạn cho biết đã cài ứng dụng. Dừng làm theo các yêu cầu tiếp theo trong ứng dụng đó.",
+      "guided": "Theo bạn, ứng dụng đã được cài. Hãy ngừng thao tác theo hướng dẫn trong đó."
+    },
+    {
+      "id": "DOWNLOADED",
+      "kind": "CONTEXT",
+      "when": "INSTALLED=DOWNLOADED",
+      "short": "Bạn cho biết chỉ mới tải về. Đừng mở tệp để cài.",
+      "guided": "Bạn nói đã tải nhưng chưa cài. Hãy dừng trước khi mở tệp."
+    },
+    {
+      "id": "NO_ORDER",
+      "kind": "CONTEXT",
+      "when": "ORDER=NONE",
+      "short": "Bạn cho biết không chờ đơn. Hãy đối chiếu khoản thu với lịch sử mua hàng.",
+      "guided": "Theo bạn, hiện không có đơn đang chờ. Kiểm tra yêu cầu thu phí trong ứng dụng mua hàng."
+    },
+    {
+      "id": "CHECK_SAME",
+      "kind": "CONTEXT",
+      "when": "CHECK_PATH=SAME",
+      "short": "Bạn mới hỏi lại người gửi. Hãy chọn kênh khác mà bạn đã biết.",
+      "guided": "Theo bạn, lần kiểm tra vừa rồi vẫn qua người gửi. Hãy đối chiếu độc lập."
+    },
+    {
+      "id": "DENIED",
+      "kind": "CONTEXT",
+      "when": "CHECK_RESULT=DENY",
+      "short": "Bạn cho biết kênh đối chiếu đã phủ nhận yêu cầu này.",
+      "guided": "Theo thông tin bạn xác nhận, bên bạn liên hệ riêng không công nhận yêu cầu này."
+    },
+    {
+      "id": "CHANGED",
+      "kind": "CONTEXT",
+      "when": "CHANGE=CHANGED",
+      "short": "Bạn cho biết nơi nhận tiền đã đổi. Đối chiếu với thỏa thuận ban đầu.",
+      "guided": "Theo bạn, thông tin nhận tiền đã thay đổi. Hãy xác minh qua kênh đã dùng trước đây."
+    },
+    {
+      "id": "QR",
+      "kind": "CONTEXT",
+      "when": "ORIGIN=QR",
+      "short": "Bạn cho biết đã quét mã QR. Hãy tự kiểm tra địa chỉ đích.",
+      "guided": "Theo bạn, đường dẫn đến từ mã QR. Hãy đối chiếu địa chỉ trước khi tiếp tục."
+    },
+    {
+      "id": "PERSONAL",
+      "kind": "CONTEXT",
+      "when": "RELATION=PERSONAL",
+      "short": "Bạn cho biết đây là người quen. Hãy kiểm tra qua cách liên hệ bạn đã lưu trước đó.",
+      "guided": "Theo bạn, người gửi là người quen. Thử liên hệ qua một kênh cũ bạn đã biết."
+    },
+    {
+      "id": "UNEXPECTED",
+      "kind": "CONTEXT",
+      "when": "EXPECTATION=UNEXPECTED",
+      "short": "Bạn cho biết khoản thu nằm ngoài dự kiến. Kiểm tra lại thỏa thuận gốc.",
+      "guided": "Theo bạn, đây là khoản phí bất ngờ. Hãy đối chiếu với thông tin đã thỏa thuận."
+    },
+    {
+      "id": "SUBMITTED",
+      "kind": "CONTEXT",
+      "when": "VISIT=SUBMITTED",
+      "short": "Bạn cho biết đã gửi biểu mẫu. Chưa rõ loại thông tin đã gửi.",
+      "guided": "Bạn nói đã bấm gửi. Chưa đủ căn cứ để xác định nội dung đã chia sẻ."
+    },
+    {
+      "id": "URL_ONLY",
+      "kind": "LIMIT",
+      "when": "URL_ONLY",
+      "short": "Mới kiểm tra được địa chỉ, chưa đọc nội dung trang.",
+      "guided": "Kết quả này chỉ dựa trên đường dẫn. Nội dung trang chưa được kiểm tra."
+    },
+    {
+      "id": "CONFLICT",
+      "kind": "LIMIT",
+      "when": "CONFLICT",
+      "short": "Các thông tin đang khác nhau. Bạn có thể xem lại lựa chọn đã xác nhận.",
+      "guided": "Có điểm chưa khớp giữa các dữ kiện. Hãy đối chiếu lại phần vừa chọn."
+    },
+    {
+      "id": "NO_SOURCE",
+      "kind": "LIMIT",
+      "when": "SOURCE_UNAVAILABLE",
+      "short": "Chưa có nguồn hướng dẫn phù hợp còn hiệu lực.",
+      "guided": "Hiện chưa thể dẫn một nguồn phù hợp cho trường hợp này."
+    },
+    {
+      "id": "NO_ID",
+      "kind": "LIMIT",
+      "when": "IDENTITY_UNVERIFIED",
+      "short": "Chưa xác nhận được danh tính bên liên hệ.",
+      "guided": "Chưa đủ căn cứ xác nhận người liên hệ là ai."
+    },
+    {
+      "id": "NO_TEXT",
+      "kind": "LIMIT",
+      "when": "TEXT_MISSING",
+      "short": "Chưa đọc được phần chữ trên trang.",
+      "guided": "Kết quả chưa bao gồm nội dung văn bản của trang."
+    },
+    {
+      "id": "PROPOSE",
+      "kind": "STATUS",
+      "when": "CANDIDATE",
+      "short": "Bạn có muốn xác nhận cách hiểu này không?",
+      "guided": "Hãy kiểm tra ý vừa gợi ý trước khi lưu."
+    },
+    {
+      "id": "SAVED",
+      "kind": "STATUS",
+      "when": "COMMITTED",
+      "short": "Đã lưu lựa chọn trong lượt này.",
+      "guided": "Lựa chọn vừa xác nhận đã được ghi vào phiên hiện tại."
+    },
+    {
+      "id": "RETRACT",
+      "kind": "STATUS",
+      "when": "RETRACTED",
+      "short": "Đã bỏ dữ kiện khỏi hướng dẫn hiện tại.",
+      "guided": "Hướng dẫn đã được tính lại sau khi bạn rút lựa chọn."
+    },
+    {
+      "id": "UNKNOWN",
+      "kind": "STATUS",
+      "when": "UNCLEAR",
+      "short": "Chưa rõ ý bạn. Hãy chọn một mục hoặc bỏ qua.",
+      "guided": "Bạn có thể chọn câu trả lời có sẵn nếu cách hiểu chưa đúng."
+    },
+    {
+      "id": "SENSITIVE",
+      "kind": "STATUS",
+      "when": "SENSITIVE",
+      "short": "Đừng nhập bí mật ở đây. Chỉ cần chọn tình trạng.",
+      "guided": "Vui lòng bỏ thông tin riêng và dùng lựa chọn có sẵn."
+    },
+    {
+      "id": "STALE",
+      "kind": "STATUS",
+      "when": "STALE",
+      "short": "Phiên vừa thay đổi. Hãy tải lại trước khi gửi.",
+      "guided": "Có thay đổi ở phiên này. Mở lại dữ kiện mới nhất rồi kiểm tra."
+    },
+    {
+      "id": "SAVE_FAILED",
+      "kind": "STATUS",
+      "when": "DB_WRITE_FAILED",
+      "short": "Chưa lưu được lựa chọn. Bạn có thể thử lại.",
+      "guided": "Lựa chọn chưa được ghi nhận. Hãy thử lưu lại sau."
+    },
+    {
+      "id": "REVOKED",
+      "kind": "STATUS",
+      "when": "REVOKED",
+      "short": "Nguồn từng được dùng đã bị rút. Hướng dẫn đã được thay thế.",
+      "guided": "Một nguồn cũ không còn hiệu lực. Bạn đang xem hướng dẫn dự phòng."
+    },
+    {
+      "id": "TIMEOUT",
+      "kind": "STATUS",
+      "when": "TIMEOUT",
+      "short": "Phần giải thích bổ sung đã quá hạn. Hướng dẫn chính vẫn có sẵn.",
+      "guided": "Bạn có thể xem hướng dẫn chính ngay. Phần bổ sung không kịp hoàn tất."
+    },
+    {
+      "id": "STOP",
+      "kind": "STATUS",
+      "when": "STOPPED",
+      "short": "Đã dừng hỏi. Bạn vẫn có thể đọc cảnh báo ban đầu.",
+      "guided": "Phiên hỏi đáp đã dừng. Cảnh báo ban đầu vẫn được giữ."
+    },
+    {
+      "id": "NO_SCORE",
+      "kind": "STATUS",
+      "when": "NO_P1",
+      "short": "Chưa đánh giá được trang. Hãy thử lại sau.",
+      "guided": "Hiện chưa có kết quả đánh giá. Bạn có thể thử lại."
+    },
+    {
+      "id": "SAFE_BASE",
+      "kind": "STATUS",
+      "when": "BASE_ONLY",
+      "short": "Đang dùng hướng dẫn cơ bản.",
+      "guided": "Hiện chỉ có phần hướng dẫn cơ bản."
+    }
+  ]
+}

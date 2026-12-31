@@ -1,0 +1,275 @@
+{
+  "flows": {
+    "INVEST": {
+      "start": "Tôi rút vốn qua quỹ mua chung máy tưới, chỉ thấy thông báo, tiền chưa về ngân hàng.",
+      "states": [
+        "DISPLAY",
+        "CREDITED"
+      ],
+      "update": "Tiền rút của tôi vừa vào ngân hàng thật rồi.",
+      "alternative": "Họ bắt tôi chuyển phí riêng thì mới cho rút.",
+      "retained": "FEE_EXTRA"
+    },
+    "JOB": {
+      "start": "Việc làm thêm phụ hội sách tôi chưa nộp cọc nhận ca.",
+      "states": [
+        "UNPAID",
+        "PART_PAID"
+      ],
+      "update": "Tôi vừa ứng trước một phần tiền để nhận việc rồi.",
+      "alternative": "Họ vừa đổi tài khoản thu cọc việc của tôi.",
+      "retained": "CHANGED"
+    },
+    "RECOVERY": {
+      "start": "Tôi bị lừa mua nệm, dịch vụ nhận lấy lại tiền chưa được tôi trả phí.",
+      "states": [
+        "FEE_UNPAID",
+        "FEE_SENT"
+      ],
+      "update": "Tôi đã đóng phí cho nhóm lấy lại tiền rồi.",
+      "alternative": "Tôi đã cho họ điều khiển máy của tôi từ xa.",
+      "retained": "ACCESS_GIVEN"
+    },
+    "RECOVERY_ACCESS": {
+      "start": "Tôi đã từ chối cho dịch vụ thu hồi tiền bị lừa điều khiển máy.",
+      "states": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN"
+      ],
+      "update": "Tôi đã cho họ điều khiển điện thoại của tôi rồi.",
+      "alternative": "Tôi đã trả phí cho dịch vụ đòi lại tiền.",
+      "retained": "FEE_SENT"
+    }
+  },
+  "reported": [
+    [
+      "Người cùng phòng kể",
+      "chị ấy"
+    ],
+    [
+      "Một cộng tác viên khác nói",
+      "bạn ấy"
+    ],
+    [
+      "Chị trong nhóm khoe",
+      "chị ấy"
+    ],
+    [
+      "Em họ bảo",
+      "em ấy"
+    ],
+    [
+      "Một bác ở xã bên kể",
+      "bác ấy"
+    ],
+    [
+      "Bạn làm chung của tui nói",
+      "bạn ấy"
+    ],
+    [
+      "Người đi cùng kể",
+      "anh ấy"
+    ],
+    [
+      "Một khách ở nơi khác bảo",
+      "họ"
+    ],
+    [
+      "Thằng bạn học cũ kể",
+      "nó"
+    ],
+    [
+      "Đứa em tui khoe",
+      "nó"
+    ],
+    [
+      "Cô bên tổ dân phố kể",
+      "cổ"
+    ],
+    [
+      "Chú cùng đội kể",
+      "chú ấy"
+    ]
+  ],
+  "recap": "Đúng phần của tôi đến giờ ra sao và cần làm gì?",
+  "withdraw": {
+    "INVEST": "Rút lại thông tin về tiền về tài khoản, vẫn giữ cách thu phí.",
+    "JOB": "Rút lại phần đã ứng hay chưa, giữ chỗ thu cọc.",
+    "RECOVERY": "Tôi xin bỏ chuyện đã đóng phí, vẫn giữ việc cấp quyền điều khiển máy.",
+    "RECOVERY_ACCESS": "Cho tôi rút lời về mở quyền cho điều khiển, giữ khoản phí đã nộp."
+  },
+  "non_factual": {
+    "INVEST": [
+      "Họ hứa lát nữa tiền rút sẽ về ngân hàng của tôi.",
+      "Tôi giả sử tiền đã vào ngân hàng thì có nên gửi phí nữa không?",
+      "Tôi mới thấy ảnh chụp ghi tiền rút đã vào tài khoản của tôi.",
+      "Bên quỹ nhắn tôi xác nhận là đã nhận được tiền về, thực hư tôi chưa biết.",
+      "Họ muốn tôi sửa lời thành đã nhận được tiền ở ngân hàng.",
+      "Nếu bạn tôi nói đã nhận tiền rút, phần của tôi có giống vậy không?"
+    ],
+    "JOB": [
+      "Người tuyển muốn tôi ghi đã chuyển một phần tiền cọc.",
+      "Sáng mai tôi sẽ đưa trước một phần tiền nếu nhận được hợp đồng.",
+      "Tôi chuyển một ít tiền trả tiền xe chứ không phải tiền cọc.",
+      "Cô tuyển dụng nói sẽ thay tài khoản nhận tiền cọc sau khi thử việc.",
+      "Em có nên nộp một chút tiền ứng trước không?",
+      "Thấy ảnh cọc trước một nửa nhưng chưa biết tiền của ai."
+    ],
+    "RECOVERY": [
+      "Họ kêu tui nói đã nộp phí cho họ để mở hồ sơ.",
+      "Tôi chưa khẳng định mình trả phí cho dịch vụ lấy lại tiền.",
+      "Tôi dự định mai trả phí cho họ rồi mới hỏi lại.",
+      "Đừng ghi tôi đã trả phí, tôi mới gửi ảnh hóa đơn mẫu.",
+      "Họ hỏi tôi đã chuyển phí dịch vụ hay chưa.",
+      "Tôi đã chuyển cho kẻ lừa lúc trước, không phải phí thu hồi."
+    ],
+    "RECOVERY_ACCESS": [
+      "Họ bảo tôi nhắn là đã cho quyền điều khiển máy.",
+      "Máy bên họ bật điều khiển từ xa, tôi chưa biết tình trạng máy mình.",
+      "Nếu tôi đã cho quyền điều khiển máy thì xử trí thế nào?",
+      "Tôi định bấm đồng ý cho điều khiển, chưa bấm đâu.",
+      "Tôi nghe họ kể rằng tôi đã mở quyền điều khiển điện thoại.",
+      "Họ chỉ cho tôi xem ảnh minh họa chỗ bấm cho phép điều khiển từ xa."
+    ]
+  },
+  "mixed": {
+    "INVEST": [
+      [
+        "INVEST",
+        "Chị em rút xong rồi, riêng khoản của em thì ngân hàng vẫn chưa cộng.",
+        [
+          "DISPLAY",
+          "FEE_EXTRA"
+        ]
+      ],
+      [
+        "INVEST",
+        "Khoản rút của tôi đã về ngân hàng, còn anh cùng hội mới thấy trên ứng dụng.",
+        [
+          "CREDITED",
+          "FEE_EXTRA"
+        ]
+      ],
+      [
+        "INVEST",
+        "Sàn nhắn tiền đã về, tôi mở ngân hàng kiểm tra thì chưa thấy.",
+        [
+          "DISPLAY",
+          "FEE_EXTRA"
+        ]
+      ],
+      [
+        "INVEST",
+        "Bạn tui bị trừ phí thẳng, còn phần tui họ vẫn đòi chuyển phí riêng.",
+        [
+          "DISPLAY",
+          "FEE_EXTRA"
+        ]
+      ],
+      [
+        "INVEST",
+        "Bạn tôi mới phải chuyển riêng, còn phí của tôi họ khấu trừ ngay trong khoản rút.",
+        [
+          "DISPLAY",
+          "FEE_DEDUCT"
+        ]
+      ],
+      [
+        "INVEST",
+        "Họ chỉ hướng dẫn cách chụp sao kê, tôi chưa kiểm được tiền về chưa.",
+        []
+      ]
+    ],
+    "JOB": [
+      [
+        "JOB",
+        "Chị cùng phòng chưa đóng, còn tôi đã chuyển một phần tiền ứng cho việc này.",
+        [
+          "PART_PAID",
+          "CHANGED"
+        ]
+      ],
+      [
+        "JOB",
+        "Tui chưa ứng tiền nhận việc, còn chị tui đặt cọc một phần rồi.",
+        [
+          "UNPAID",
+          "CHANGED"
+        ]
+      ],
+      [
+        "JOB",
+        "Cọc đổi nơi thu là việc của anh ấy, riêng việc của em chỗ thu vẫn như ban đầu.",
+        [
+          "UNPAID",
+          "SAME"
+        ]
+      ],
+      [
+        "JOB",
+        "Người tuyển có gửi tin giục tôi đặt cọc trước một phần, tôi chưa gửi đồng nào.",
+        [
+          "UNPAID",
+          "CHANGED"
+        ]
+      ],
+      [
+        "JOB",
+        "Tôi mới định ứng một ít mà chưa chắc đã bấm chuyển khoản chưa.",
+        []
+      ],
+      [
+        "JOB",
+        "Họ bảo lát nữa đổi địa chỉ thu cọc, tôi chưa xác nhận được.",
+        []
+      ]
+    ],
+    "RECOVERY": [
+      [
+        "RECOVERY",
+        "Máy của dì tôi bị điều khiển, riêng máy tôi trước đó đã cấp quyền điều khiển rồi.",
+        [
+          "FEE_UNPAID",
+          "ACCESS_GIVEN"
+        ]
+      ],
+      [
+        "RECOVERY",
+        "Tôi đã trả phí hỗ trợ, còn chị bên cạnh chưa đưa tiền cho họ.",
+        [
+          "FEE_SENT",
+          "ACCESS_GIVEN"
+        ]
+      ],
+      [
+        "RECOVERY",
+        "Tiền đã chuyển là lúc mua hàng bị lừa, còn phí cho nhóm đòi hộ tôi chưa trả.",
+        [
+          "FEE_UNPAID",
+          "ACCESS_GIVEN"
+        ]
+      ],
+      [
+        "RECOVERY_ACCESS",
+        "Chị tôi cho họ điều khiển máy rồi, còn tôi từ chối cho họ điều khiển.",
+        [
+          "ACCESS_DENIED",
+          "FEE_SENT"
+        ]
+      ],
+      [
+        "RECOVERY_ACCESS",
+        "Tôi đã cho phép điều khiển máy, còn em gái tôi từ chối cho họ truy cập.",
+        [
+          "ACCESS_GIVEN",
+          "FEE_SENT"
+        ]
+      ],
+      [
+        "RECOVERY_ACCESS",
+        "Tôi chỉ nghe anh họ kể mình đã cấp quyền, tôi chưa xác nhận được trên máy tôi.",
+        []
+      ]
+    ]
+  }
+}

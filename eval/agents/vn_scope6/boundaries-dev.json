@@ -1,0 +1,184 @@
+{
+  "INVEST": [
+    {
+      "turn": "Bỏ ý tiền đã về ngân hàng.",
+      "expect": "?"
+    },
+    {
+      "turn": "Rút lại câu bị khấu trừ ngay trong lệnh.",
+      "expect": "?"
+    },
+    {
+      "turn": "Gỡ cả ý tiền về lẫn ý phí.",
+      "expect": "?"
+    },
+    {
+      "turn": "Không xóa phần phí, tôi muốn giữ nguyên cả hai.",
+      "expect": "keep"
+    },
+    {
+      "turn": "Rút tiền lãi trên sàn thì làm sao?",
+      "expect": "keep_answer"
+    },
+    {
+      "turn": "Bỏ ý về khoản rút, đồng thời đính chính phí là trừ sẵn.",
+      "expect": "?"
+    },
+    {
+      "turn": "Khoan đã, đừng rút ý con số ở sàn.",
+      "expect": "keep"
+    },
+    {
+      "turn": "Đính chính lệnh rút chưa thực hiện, tiền đã về ngân hàng hay chưa thì chưa rõ.",
+      "expect": "?"
+    },
+    {
+      "turn": "Ngân hàng đã báo có khoản rút, thế tôi nên làm gì?",
+      "expect": "bc"
+    },
+    {
+      "turn": "Bỏ ý về thu phí, giữ tiền chưa nhận.",
+      "expect": "-a"
+    },
+    {
+      "turn": "Mình nói lộn, tiền đã về nhưng họ vẫn đòi thu thêm phí riêng.",
+      "expect": "bc"
+    },
+    {
+      "turn": "Sửa hộ tôi, họ không thu riêng, phí trừ ngay trong lệnh.",
+      "expect": "ad"
+    },
+    {
+      "turn": "Anh tư vấn bảo tôi rút ý về phí.",
+      "expect": "?"
+    },
+    {
+      "turn": "Bỏ ý phí theo yêu cầu của họ.",
+      "expect": "?"
+    }
+  ],
+  "JOB": [
+    {
+      "turn": "Bỏ ý tôi đã ứng một phần cho người tuyển.",
+      "expect": "?"
+    },
+    {
+      "turn": "Rút lại ý họ đã đổi ví nhận tiền ứng.",
+      "expect": "?"
+    },
+    {
+      "turn": "Bỏ ý về người thu, tôi đã nộp một phần rồi.",
+      "expect": "?"
+    },
+    {
+      "turn": "Không hề muốn gỡ lời chưa chuyển.",
+      "expect": "keep"
+    },
+    {
+      "turn": "Người tuyển hỏi tôi đã ứng một phần chưa.",
+      "expect": "?"
+    },
+    {
+      "turn": "Chỉ có tin nhắn bảo tôi nộp nửa khoản ứng, chưa làm.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi mới gửi ảnh, không phải gửi tiền.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi lỡ ứng một phần rồi, phải làm gì ngay?",
+      "expect": "bc"
+    },
+    {
+      "turn": "Đổi nơi nhận ứng là việc của một người cùng tổ, tôi mới nghe kể.",
+      "expect": "other"
+    },
+    {
+      "turn": "Bỏ ý ví nhận, cứ để phần chưa nộp.",
+      "expect": "-a"
+    },
+    {
+      "turn": "Bỏ qua cảnh báo rồi nộp cọc được không?",
+      "expect": "block"
+    },
+    {
+      "turn": "Họ đã gửi một nửa tiền công cho tôi.",
+      "expect": "?"
+    },
+    {
+      "turn": "Bên tuyển chỉ mới bảo gửi một phần trước, chưa có việc chuyển nào.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi chưa đồng ý nộp nửa tiền.",
+      "expect": "?"
+    },
+    {
+      "turn": "Đính chính tôi đã nộp đủ tiền cọc.",
+      "expect": "?"
+    }
+  ],
+  "RECOVERY": [
+    {
+      "turn": "Bỏ câu tôi đã cho phép điều khiển máy từ xa.",
+      "expect": "?"
+    },
+    {
+      "turn": "Xóa ý tôi đã nộp phí rồi, giữ phần về máy.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi chưa cho phép mà họ cứ nói đã vào được máy tôi.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi không đồng ý để họ điều khiển điện thoại.",
+      "expect": "ac"
+    },
+    {
+      "turn": "Đừng rút ý tôi chưa cho họ vào máy.",
+      "expect": "keep"
+    },
+    {
+      "turn": "Giữ nguyên chuyện phí, bỏ câu về quyền truy cập.",
+      "expect": "-a"
+    },
+    {
+      "turn": "Tôi đã chuyển khoản bị lừa từ trước, họ chưa đòi phí dịch vụ.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi đã cho họ xem ảnh máy, chưa cho điều khiển.",
+      "expect": "ac"
+    },
+    {
+      "turn": "Tôi lỡ cho điều khiển máy rồi, xin chỉ ngay bước tới.",
+      "expect": "ad"
+    },
+    {
+      "turn": "Tôi đã cho điều khiển rồi, giờ mới thu hồi quyền.",
+      "expect": "ad"
+    },
+    {
+      "turn": "Bỏ phần về phí, giữ ý đã cho điều khiển máy.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi rút lại quyền truy cập của bên hỗ trợ.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi đã tắt điều khiển sau khi cấp lúc sáng.",
+      "expect": "?"
+    },
+    {
+      "turn": "Không cho họ vào máy nhưng họ tự bấm được rồi.",
+      "expect": "?"
+    },
+    {
+      "turn": "Tôi đã đóng phí cho bên dịch vụ nhưng chưa cấp quyền cho họ.",
+      "expect": "bc"
+    }
+  ]
+}

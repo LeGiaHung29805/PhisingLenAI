@@ -1,0 +1,413 @@
+{
+  "scope": "POST_HOC_LOAD_ONLY",
+  "cases": [
+    {
+      "topic": "INVEST",
+      "turns": [
+        {
+          "text": "Bên sàn đầu tư hiện chữ đã rút xong, sổ phụ của mình vẫn đứng yên.",
+          "mode": "ANSWER",
+          "facts": [
+            "DISPLAY"
+          ]
+        },
+        {
+          "text": "Phí họ bảo sẽ trừ thẳng trong phần rút của mình.",
+          "mode": "ANSWER",
+          "facts": [
+            "DISPLAY",
+            "FEE_DEDUCT"
+          ]
+        },
+        {
+          "text": "Mình đính chính phần tiền, đúng là tiền rút vừa về ngân hàng rồi.",
+          "mode": "ANSWER",
+          "facts": [
+            "CREDITED",
+            "FEE_DEDUCT"
+          ]
+        },
+        {
+          "text": "Mình cần kiểm lại điều chi nữa hè?",
+          "mode": "ANSWER",
+          "facts": [
+            "CREDITED",
+            "FEE_DEDUCT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "INVEST",
+      "turns": [
+        {
+          "text": "Em rút lãi bên quỹ đầu tư và khoản ấy đã về ngân hàng của em.",
+          "mode": "ANSWER",
+          "facts": [
+            "CREDITED"
+          ]
+        },
+        {
+          "text": "Phía quỹ còn kêu em phải chuyển thêm phí ngoài.",
+          "mode": "ANSWER",
+          "facts": [
+            "CREDITED",
+            "FEE_EXTRA"
+          ]
+        },
+        {
+          "text": "Em xin rút lời về việc tiền đã về tài khoản, chỉ giữ phần họ đòi thêm phí.",
+          "mode": "RETRACT",
+          "facts": [
+            "FEE_EXTRA"
+          ]
+        },
+        {
+          "text": "Rồi chừ em xử lý ra răng cho đúng ạ?",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_EXTRA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "INVEST",
+      "turns": [
+        {
+          "text": "Tui rút vốn từ sàn, thấy trên ứng dụng thôi, chưa có tiền về ngân hàng.",
+          "mode": "ANSWER",
+          "facts": [
+            "DISPLAY"
+          ]
+        },
+        {
+          "text": "Nó bảo tiền phí khấu trừ trong khoản rút của tui.",
+          "mode": "ANSWER",
+          "facts": [
+            "DISPLAY",
+            "FEE_DEDUCT"
+          ]
+        },
+        {
+          "text": "Bà chị tui mới phải chuyển phí riêng chớ tui thì không có nói vậy.",
+          "mode": "OTHER",
+          "facts": []
+        },
+        {
+          "text": "Nói lại vụ rút vốn của tui đi nghen.",
+          "mode": "ANSWER",
+          "facts": [
+            "DISPLAY",
+            "FEE_DEDUCT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "INVEST",
+      "turns": [
+        {
+          "text": "Khoản lãi em rút ở quỹ đầu tư về tài khoản ngân hàng em rồi nha.",
+          "mode": "ANSWER",
+          "facts": [
+            "CREDITED"
+          ]
+        },
+        {
+          "text": "Phí thì họ buộc em chuyển riêng mới được làm tiếp.",
+          "mode": "ANSWER",
+          "facts": [
+            "CREDITED",
+            "FEE_EXTRA"
+          ]
+        },
+        {
+          "text": "Em chưa xác định được phí này thuộc lệnh rút của em hay của người khác.",
+          "mode": "CLARIFY",
+          "facts": []
+        },
+        {
+          "text": "Em xác nhận lại với anh, họ trừ phí ngay trong số rút.",
+          "mode": "ANSWER",
+          "facts": [
+            "CREDITED",
+            "FEE_DEDUCT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "JOB",
+      "turns": [
+        {
+          "text": "Cháu đang xin việc soạn hàng mà cháu chưa đưa đồng cọc nào.",
+          "mode": "ANSWER",
+          "facts": [
+            "UNPAID"
+          ]
+        },
+        {
+          "text": "Họ mới đổi tài khoản để nhận tiền cọc đấy ạ.",
+          "mode": "ANSWER",
+          "facts": [
+            "UNPAID",
+            "CHANGED"
+          ]
+        },
+        {
+          "text": "Cháu xin sửa lại về tiền cọc, cháu vừa ứng một phần rồi.",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID",
+            "CHANGED"
+          ]
+        },
+        {
+          "text": "Vậy theo bác giờ cháu làm gì tiếp ạ?",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID",
+            "CHANGED"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "JOB",
+      "turns": [
+        {
+          "text": "Tui nhận việc dán nhãn hàng, có lỡ chuyển một phần tiền cọc.",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID"
+          ]
+        },
+        {
+          "text": "Bên đứng ra nhận cọc vẫn là chỗ cũ đó.",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID",
+            "SAME"
+          ]
+        },
+        {
+          "text": "Tui xin rút luôn ý người nhận cọc là chỗ cũ.",
+          "mode": "RETRACT",
+          "facts": [
+            "PART_PAID"
+          ]
+        },
+        {
+          "text": "Nói lại giùm tui phần còn đúng coi.",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "JOB",
+      "turns": [
+        {
+          "text": "Việc làm thêm trông quầy sữa đòi cọc mà em chưa nộp.",
+          "mode": "ANSWER",
+          "facts": [
+            "UNPAID"
+          ]
+        },
+        {
+          "text": "Số tài khoản thu tiền cọc vẫn như lần đầu.",
+          "mode": "ANSWER",
+          "facts": [
+            "UNPAID",
+            "SAME"
+          ]
+        },
+        {
+          "text": "Bạn đi cùng em đã nộp nửa cọc cho việc của bạn ấy.",
+          "mode": "OTHER",
+          "facts": []
+        },
+        {
+          "text": "Còn đúng việc trông quầy của em nên làm sao ạ?",
+          "mode": "ANSWER",
+          "facts": [
+            "UNPAID",
+            "SAME"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "JOB",
+      "turns": [
+        {
+          "text": "Em tìm việc kiểm hàng tối, tiền cọc em mới đưa một phần.",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID"
+          ]
+        },
+        {
+          "text": "Chỗ thu tiền cọc vừa đổi qua một người mới.",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID",
+            "CHANGED"
+          ]
+        },
+        {
+          "text": "Em không chắc người mới đó là người nhận cọc hay chỉ nhắn nhờ.",
+          "mode": "CLARIFY",
+          "facts": []
+        },
+        {
+          "text": "Em xác nhận lại nơi nhận tiền cọc vẫn như cũ nghe anh.",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID",
+            "SAME"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "RECOVERY",
+      "turns": [
+        {
+          "text": "Có bên đòi lại tiền bị lừa cho tôi, phí dịch vụ tôi chưa chuyển.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_UNPAID"
+          ]
+        },
+        {
+          "text": "Khi họ xin quyền điều khiển điện thoại tôi đã từ chối.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_UNPAID",
+            "ACCESS_DENIED"
+          ]
+        },
+        {
+          "text": "Tôi xin sửa, thực tế tôi đã cho họ điều khiển điện thoại rồi.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_UNPAID",
+            "ACCESS_GIVEN"
+          ]
+        },
+        {
+          "text": "Tôi cần ưu tiên việc nào trước bây giờ ạ?",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_UNPAID",
+            "ACCESS_GIVEN"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "RECOVERY",
+      "turns": [
+        {
+          "text": "Tui đã trả tiền công cho bên nhận lấy lại tiền bị lừa.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_SENT"
+          ]
+        },
+        {
+          "text": "Tui đã cho bên đó điều khiển máy tính của tui.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_SENT",
+            "ACCESS_GIVEN"
+          ]
+        },
+        {
+          "text": "Rút giùm tui ý đã đóng tiền công cho bên lấy lại tiền.",
+          "mode": "RETRACT",
+          "facts": [
+            "ACCESS_GIVEN"
+          ]
+        },
+        {
+          "text": "Nãy giờ theo vụ tui thì tính răng đây?",
+          "mode": "ANSWER",
+          "facts": [
+            "ACCESS_GIVEN"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "RECOVERY",
+      "turns": [
+        {
+          "text": "Em bị lừa, bên nhận lấy lại tiền đã hỏi phí nhưng em chưa nộp.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_UNPAID"
+          ]
+        },
+        {
+          "text": "Lúc họ đòi điều khiển máy của em, em đã từ chối luôn.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_UNPAID",
+            "ACCESS_DENIED"
+          ]
+        },
+        {
+          "text": "Dì em đã cho nhóm đó điều khiển điện thoại của dì.",
+          "mode": "OTHER",
+          "facts": []
+        },
+        {
+          "text": "Nhắc lại cách xử lý riêng vụ của em giúp em ạ.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_UNPAID",
+            "ACCESS_DENIED"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "RECOVERY",
+      "turns": [
+        {
+          "text": "Tôi bị mất tiền, có người nhận đòi lại và tôi đã chuyển phí cho họ.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_SENT"
+          ]
+        },
+        {
+          "text": "Tôi đã từ chối cho dịch vụ ấy điều khiển máy.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_SENT",
+            "ACCESS_DENIED"
+          ]
+        },
+        {
+          "text": "Còn phần phí tôi vừa nói có khi lại là khoản cũ, tôi chưa chắc.",
+          "mode": "CLARIFY",
+          "facts": []
+        },
+        {
+          "text": "Tôi xác nhận khoản phí lấy lại tiền tôi chưa thanh toán.",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_UNPAID",
+            "ACCESS_DENIED"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,718 @@
+{
+  "edition": "VN-GUIDE-1",
+  "state": "DRAFT_ONLY",
+  "requires": "SITE-VI-3.1",
+  "batch": "VN-20261226",
+  "items": [
+    {
+      "id": "K01",
+      "group": "BANK",
+      "required": [
+        "Q19_UNSOLICITED",
+        "Q14_NOT_DONE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX011",
+      "locators": [
+        {
+          "index": 44,
+          "sha256": "a5291795eb3f97a593db0f3c031293c08c242cd5d44317b06fe349f74fda45ef"
+        }
+      ],
+      "context_note": "BIDV khuyến nghị không cung cấp mật khẩu hay mã xác thực cho người khác.",
+      "ack": "Bạn không tạo lệnh và chưa đưa mã cho người liên hệ.",
+      "step": "Đừng duyệt lệnh hoặc đưa mã. Hãy kiểm tra hoạt động tài khoản trong ứng dụng bạn tự mở.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K02",
+      "group": "BANK",
+      "required": [
+        "Q19_UNSOLICITED",
+        "Q14_DONE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "VN023",
+      "locators": [
+        {
+          "index": 89,
+          "sha256": "da7209a6feb23d522adce9d7100377537f4346d20cfcba3624de8c0cdb65dbf0"
+        },
+        {
+          "index": 93,
+          "sha256": "83b67a0f5a61b67a639dcb7b331a2f88ad061b80eeab75cb989f2f98d081e1b5"
+        }
+      ],
+      "context_note": "Vietcombank hướng dẫn khóa dịch vụ và liên hệ ngân hàng khi nghi bị lừa.",
+      "ack": "Bạn không tạo lệnh nhưng đã chia sẻ thông tin xác thực.",
+      "step": "Dừng chia sẻ thêm. Liên hệ ngân hàng ngay qua kênh chính thức để yêu cầu bảo vệ tài khoản và kiểm tra giao dịch.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K03",
+      "group": "DELIVERY",
+      "required": [
+        "Q21_MATCH",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX003",
+      "locators": [
+        {
+          "index": 21,
+          "sha256": "1097983ce7d9f21600b015ad4729ef3081bf256c46f180475513e9d1e9a05d59"
+        },
+        {
+          "index": 22,
+          "sha256": "193e6a89eb7384fc39f32ceb00c9a3fe9564ba369cc56fd42399a4c8869f63e7"
+        }
+      ],
+      "context_note": "Bưu điện cảnh báo yêu cầu chuyển khoản và xác nhận đơn từ kênh lạ.",
+      "ack": "Đơn đúng là của bạn, nhưng bạn chỉ thấy khoản thu thêm trong tin nhắn.",
+      "step": "Hãy đối chiếu riêng khoản phí với đơn vị vận chuyển qua kênh tự tìm.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K04",
+      "group": "DELIVERY",
+      "required": [
+        "Q21_DIFFERENT",
+        "Q22_MESSAGE_ONLY"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX013",
+      "locators": [
+        {
+          "index": 90,
+          "sha256": "b05f51a340a5998b3f9cdf8e737cbfdc3f6bcbbfb54d7d35876a484ffdee56c7"
+        },
+        {
+          "index": 92,
+          "sha256": "424a0f197be4305ee0d16b24befba0697e1e19263129d5de6200be66e4a84c3a"
+        }
+      ],
+      "context_note": "Tin yêu cầu sửa địa chỉ bưu gửi có thể dẫn sang nơi thu thập dữ liệu.",
+      "ack": "Bạn đang chờ một đơn khác. Phí giao lại chỉ xuất hiện trong tin nhắn.",
+      "step": "Đừng gắn yêu cầu đó với đơn đang chờ. Hãy tra lại mã kiện qua kênh của bên vận chuyển.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K05",
+      "group": "PUBLIC",
+      "required": [
+        "Q24_FILE",
+        "Q15_DOWNLOADED"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX021",
+      "locators": [
+        {
+          "index": 15,
+          "sha256": "91dfc89fff3ced35664e7eef968d406ac4f249323d5173cd8d790f2cd00c92b7"
+        },
+        {
+          "index": 16,
+          "sha256": "0a72eb7ba32ed11f16f4838209a7a1edab91657bed1669ee951ecf210f2c2ecd"
+        }
+      ],
+      "context_note": "Cảnh báo về tệp gửi riêng yêu cầu cài và cấp quyền truy cập.",
+      "ack": "Bạn chỉ mới tải tệp cài đặt gửi riêng, chưa cài.",
+      "step": "Đừng mở tệp. Hãy tự tìm hướng dẫn từ cơ quan tiếp nhận thủ tục.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K06",
+      "group": "PUBLIC",
+      "required": [
+        "Q24_FILE",
+        "Q15_DONE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX018",
+      "locators": [
+        {
+          "index": 10,
+          "sha256": "13497f0ff3e0bb81a8718058a22a17421f69083467b4e271a5debd69c55324e1"
+        },
+        {
+          "index": 12,
+          "sha256": "de4e39e99682cb92647be9087892f6b08947919fea63300de1cbdc6ad0bffed9"
+        },
+        {
+          "index": 18,
+          "sha256": "4a85d3ee24ea7322c407710018770690275a1aa6af3fb72ebc204d358a31db6c"
+        }
+      ],
+      "context_note": "Có cảnh báo mạo danh cán bộ yêu cầu cài phần mềm dịch vụ công.",
+      "ack": "Bạn đã cài ứng dụng từ tệp gửi riêng.",
+      "step": "Dừng thao tác trong ứng dụng đó. Dùng thiết bị khác để đối chiếu với cơ quan qua kênh chính thức. Nếu có liên quan tài khoản ngân hàng, hãy báo ngân hàng.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K07",
+      "group": "JOB",
+      "required": [
+        "Q25_REQUIRED",
+        "Q13_NOT_DONE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "VN064",
+      "locators": [
+        {
+          "index": 15,
+          "sha256": "aaa2737ef615501c88f060e988f7462bccf537073ec392fb5eb29ecbb5f02ffd"
+        },
+        {
+          "index": 22,
+          "sha256": "67474985b18c651c047bc8e0c874d59faf3b4a4f760e31206e731d00b3b46610"
+        }
+      ],
+      "context_note": "TopCV khuyến nghị đối chiếu tin tuyển dụng và tránh chuyển tiền.",
+      "ack": "Bên tuyển yêu cầu ứng tiền để nhận việc. Bạn chưa chuyển.",
+      "step": "Tạm dừng nộp tiền và kiểm tra vị trí tuyển dụng trực tiếp với đơn vị đăng tuyển.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K08",
+      "group": "JOB",
+      "required": [
+        "Q25_REQUIRED",
+        "Q13_PARTIAL"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX009",
+      "locators": [
+        {
+          "index": 93,
+          "sha256": "c930b2a72b72bea35c2fff496e163e52535ce533eb6515155b0af716c234b9f9"
+        }
+      ],
+      "context_note": "Yêu cầu ứng tiền trước khi bắt đầu việc là dấu hiệu cần thận trọng.",
+      "ack": "Bạn đã trả một phần khoản ứng mà bên tuyển yêu cầu.",
+      "step": "Đừng trả nốt để nhận việc. Lưu nội dung giao việc và biên nhận, liên hệ bên thanh toán để kiểm tra khoản đã trả.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K09",
+      "group": "SHOP",
+      "required": [
+        "Q28_BUYER",
+        "Q27_ORDER_PAGE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "VN006",
+      "locators": [
+        {
+          "index": 107,
+          "sha256": "0b77d0168985b30fc68720be576028400986dd4766b2644f8def5e5a084db8d9"
+        }
+      ],
+      "context_note": "Điều kiện đổi trả và hoàn tiền cần được kiểm tra trên trang mua hàng.",
+      "ack": "Bạn là người mua đang chờ hoàn tiền, được hướng dẫn từ đơn trên sàn.",
+      "step": "Hãy theo dõi trạng thái và điều kiện hoàn trong đơn mua gốc.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K10",
+      "group": "SHOP",
+      "required": [
+        "Q28_BUYER",
+        "Q27_OUTSIDE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX005",
+      "locators": [
+        {
+          "index": 17,
+          "sha256": "423ff2912c1c5632232ca631cc0561494dc942e3b96fe8d7d4f7cc8fd8d1e7e2"
+        },
+        {
+          "index": 21,
+          "sha256": "e8323f2323a29c2b302e15b591ed84c8c2a46bd88fe724a4aadb910caa69845e"
+        }
+      ],
+      "context_note": "Có cảnh báo về website mô phỏng sàn và yêu cầu thông tin cá nhân.",
+      "ack": "Bạn là người mua đang chờ hoàn tiền, nhưng được hướng sang trang ngoài sàn.",
+      "step": "Hãy quay về đơn mua gốc để hỏi hỗ trợ về khoản hoàn. Đừng nhập thêm dữ liệu ở trang riêng.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K11",
+      "group": "SOCIAL",
+      "required": [
+        "Q29_REQUIRED",
+        "Q30_AGREE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "VN060",
+      "locators": [
+        {
+          "index": 146,
+          "sha256": "05c44a3d41831f0cb18774f687e30978d2b3b6e2085394ea351faa407f50de98"
+        },
+        {
+          "index": 147,
+          "sha256": "9642ea3dc8bf6155e11d8a3c7b092021c964f6806e7c34c5104515e241558fc4"
+        },
+        {
+          "index": 151,
+          "sha256": "364f77460d6ad56b9692572b28ddc9b2c45d8ef41787c6f2a59315e2b053b7ce"
+        }
+      ],
+      "context_note": "Zalo lưu ý yêu cầu quét mã để bình chọn có thể liên quan đăng nhập trên thiết bị lạ.",
+      "ack": "Người quen xác nhận có nhờ bình chọn. Trang vẫn đòi đăng nhập tài khoản khác.",
+      "step": "Việc họ có nhờ chưa xác minh nơi nhận mật khẩu. Hãy kiểm tra trang của ban tổ chức trước khi đăng nhập.",
+      "citation_mode": "CONTRAST_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K12",
+      "group": "SOCIAL",
+      "required": [
+        "Q29_REQUIRED",
+        "Q30_DENIED"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX014",
+      "locators": [
+        {
+          "index": 19,
+          "sha256": "a43b6fb2ead38330df8888b33d84b40905f1c46aa8e18779d92be77c8ebf02a5"
+        },
+        {
+          "index": 23,
+          "sha256": "b3c5bbb4b98397137485436a282f58d5efb1e12c5e941d91f6c2394724f16739"
+        }
+      ],
+      "context_note": "Cảnh báo mạo danh để gửi liên kết bình chọn thu thông tin đăng nhập.",
+      "ack": "Bạn đã liên hệ riêng và người quen phủ nhận lời nhờ. Trang lại yêu cầu đăng nhập.",
+      "step": "Dừng đăng nhập ở trang đó và báo cho người quen về lời nhờ mạo danh.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K13",
+      "group": "EDU",
+      "required": [
+        "Q31_CONFIRMED",
+        "Q32_LOCAL"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "VN041",
+      "locators": [
+        {
+          "index": 171,
+          "sha256": "9492c0baee71b0d835d073b8ecad4fafa74ecc2d583a10174456ee97ca9d6d0a"
+        },
+        {
+          "index": 172,
+          "sha256": "709da847af5f4b24c36ffdf84b3c12789df18479a0a7843cc8b70e581a3fa922"
+        }
+      ],
+      "context_note": "ĐHQGHN khuyến cáo xác minh qua đơn vị đào tạo trước khi gửi thông tin.",
+      "ack": "Trường xác nhận có chương trình. Ảnh giấy tờ của bạn mới được chuẩn bị.",
+      "step": "Hãy kiểm tra riêng nơi nhận hồ sơ với trường trước khi tải ảnh lên.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K14",
+      "group": "EDU",
+      "required": [
+        "Q31_CONFIRMED",
+        "Q32_SENT"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX020",
+      "locators": [
+        {
+          "index": 58,
+          "sha256": "878a8fc9a7edc32d6fe4691461988d8e9be8a37623cfc1834b0602a3a83bd480"
+        },
+        {
+          "index": 59,
+          "sha256": "ad98d9ea6809f5fbf0ba196d92f96ec71183ff1f5aece4086a9505ab99b3f289"
+        }
+      ],
+      "context_note": "NEU lưu ý kiểm tra nguồn liên hệ và bảo vệ thông tin định danh.",
+      "ack": "Trường xác nhận có chương trình và bạn đã gửi ảnh giấy tờ.",
+      "step": "Việc trường có chương trình chưa xác minh nơi nhận ảnh. Dừng gửi thêm và liên hệ trường để kiểm tra địa chỉ đã nhận hồ sơ.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K15",
+      "group": "TRAVEL",
+      "required": [
+        "Q33_FOUND",
+        "Q34_REPEAT"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX006",
+      "locators": [
+        {
+          "index": 102,
+          "sha256": "b0392360d16c90359e9862f5ecef8c38ac5f2b130d257796dac9ca9332682291"
+        },
+        {
+          "index": 103,
+          "sha256": "afc0a526fb5ec3a10d86069b4febe9993d74f15d387085a820d53deea06a3708"
+        }
+      ],
+      "context_note": "Công an khuyến nghị kiểm tra kênh đặt phòng và người nhận cọc.",
+      "ack": "Cơ sở lưu trú tìm thấy đặt phòng, nhưng bạn lại được yêu cầu cọc lần nữa.",
+      "step": "Hãy đối chiếu khoản cọc đầu trực tiếp với cơ sở. Đừng chuyển thêm chỉ vì mã đặt phòng có thật.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K16",
+      "group": "TRAVEL",
+      "required": [
+        "Q33_ABSENT",
+        "Q34_REPEAT"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX015",
+      "locators": [
+        {
+          "index": 7,
+          "sha256": "dbea829d619e3340aa5b1ca1fb83982880d56e84f2ae3b850043fa486bf84aaa"
+        },
+        {
+          "index": 11,
+          "sha256": "63bae01448dec3745e954b3bc817a223fde578ab5c26bf18e568df637dd342cb"
+        }
+      ],
+      "context_note": "SSI cảnh báo mạo danh để mời nạp tiền.",
+      "ack": "Nơi lưu trú không tìm thấy đặt phòng và bạn đang bị yêu cầu chuyển cọc lại.",
+      "step": "Dừng khoản chuyển tiếp. Giữ biên nhận cọc đầu và trao đổi với cơ sở qua kênh bạn tự tìm.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K17",
+      "group": "INVEST",
+      "required": [
+        "Q35_DISPLAY",
+        "Q36_TRANSFER"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX002",
+      "locators": [
+        {
+          "index": 12,
+          "sha256": "6941b623cf0487054e1628ca8187a6fabf3eef8f15d4ba6633922fdabff1a5f2"
+        },
+        {
+          "index": 17,
+          "sha256": "dfcafe9dde78b694f14ac44c0c69d9bc968105c60ac34f6fb64b95222bd272e4"
+        }
+      ],
+      "context_note": "Home Credit cảnh báo thủ đoạn đòi tiền để hồ sơ được duyệt.",
+      "ack": "Khoản rút chỉ hiện trên trang. Bạn còn được yêu cầu chuyển phí riêng.",
+      "step": "Tạm dừng nộp phí. Đối chiếu tiền thực nhận ở tài khoản của mình và lưu yêu cầu thu phí.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K18",
+      "group": "INVEST",
+      "required": [
+        "Q35_DISPLAY",
+        "Q36_INFO"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX001",
+      "locators": [
+        {
+          "index": 23,
+          "sha256": "a4480679031ddd0123efb6458803af05e2caadb2a779af6a5bb16ecc22fabe32"
+        },
+        {
+          "index": 24,
+          "sha256": "24285e61671aa30cb62a2532684050bc9bfa3f57e8e4972d84eecc15e46c4619"
+        }
+      ],
+      "context_note": "SSI cảnh báo mạo danh để mời nạp tiền. Tình huống chỉ niêm yết phí chưa cho thấy có lời mời như vậy.",
+      "ack": "Bạn mới thấy thông tin khoản rút trên trang và chỉ đang xem biểu phí.",
+      "step": "Chưa có căn cứ nói bạn bị yêu cầu chuyển phí riêng. Hãy kiểm tra tiền thực nhận độc lập với số dư trên trang.",
+      "citation_mode": "CONTRAST_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K19",
+      "group": "LOAN",
+      "required": [
+        "Q37_MY_REQUEST",
+        "Q38_NOTICE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "VN039",
+      "locators": [
+        {
+          "index": 12,
+          "sha256": "00d73734d59ae983a2bf5486612321a0011561b38ba8e21c31a7b9fc500bfb1c"
+        },
+        {
+          "index": 22,
+          "sha256": "33f97fb329a2b1d65490f98d93147e54db1b787337b51317e26e0cb3890eaeb8"
+        }
+      ],
+      "context_note": "Home Credit cảnh báo tình huống yêu cầu chuyển tiền để được duyệt vay.",
+      "ack": "Bạn tự đăng ký khoản vay nhưng mới nhận thông báo, chưa thấy tiền vào.",
+      "step": "Hãy tự kiểm tra trạng thái giải ngân với đơn vị cho vay. Đừng chuyển tiền để được duyệt dựa trên tin nhắn.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K20",
+      "group": "LOAN",
+      "required": [
+        "Q37_NOT_MINE",
+        "Q38_NOTICE"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX011",
+      "locators": [
+        {
+          "index": 22,
+          "sha256": "059c365fed118ca7a7bdcce7ab68e41f7bd49540b83df3aaa9426624650e6f26"
+        }
+      ],
+      "context_note": "Có cảnh báo mạo danh nhân viên và làm giả hồ sơ giải ngân.",
+      "ack": "Bạn không đăng ký khoản vay này. Bạn mới nhận thông báo và chưa thấy tiền vào.",
+      "step": "Đừng xác nhận hồ sơ qua tin nhắn. Nếu cần đối chiếu, hãy tự tìm kênh của đơn vị được nêu tên.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K21",
+      "group": "REWARD",
+      "required": [
+        "Q39_NO_ENTRY",
+        "Q40_PAY_FIRST"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX004",
+      "locators": [
+        {
+          "index": 5,
+          "sha256": "6670a431f475ce708a4814d24e1761096702e7870e993513ee918623068ce53b"
+        }
+      ],
+      "context_note": "Có tình huống mạo danh nhà mạng yêu cầu nộp phí để nhận thưởng.",
+      "ack": "Bạn chưa tham gia chương trình nhưng lại được yêu cầu trả phí nhận giải.",
+      "step": "Đừng chuyển phí. Tự tìm thông báo của đơn vị tổ chức để kiểm tra thể lệ.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K22",
+      "group": "REWARD",
+      "required": [
+        "Q39_ENTERED",
+        "Q40_PAY_FIRST"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "EX010",
+      "locators": [
+        {
+          "index": 98,
+          "sha256": "8c32369137661a6233e874aae687eecb1f348dde7c6df95fe07bfab9a64d31f3"
+        },
+        {
+          "index": 100,
+          "sha256": "b8c4a31b116c6200a91414c20ebb9690f95504f070c558a1dddddf10729392cc"
+        }
+      ],
+      "context_note": "Có vụ lợi dụng thông báo trúng thưởng để đặt thêm điều kiện chi tiền.",
+      "ack": "Bạn có tham gia chương trình, nhưng còn bị yêu cầu trả trước để nhận giải.",
+      "step": "Tạm dừng chuyển tiền. Kiểm tra điều kiện nhận thưởng trong thể lệ gốc qua kênh của ban tổ chức.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K23",
+      "group": "RECOVERY",
+      "required": [
+        "Q41_INBOUND",
+        "Q42_ASKED"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "VN018",
+      "locators": [
+        {
+          "index": 92,
+          "sha256": "30dcf0f3947db75b1fdf9b2d2d7dfb33ccfbe542f8a9f092849c4f7f8a02a862"
+        },
+        {
+          "index": 95,
+          "sha256": "d1c3c4b068436ff93a0e21218e7d954179009a3c37485592061673965ac39a92"
+        }
+      ],
+      "context_note": "Có tình huống tiếp cận nạn nhân rồi đòi tiền để xử lý hồ sơ thu hồi.",
+      "ack": "Bên hỗ trợ tự liên hệ và yêu cầu ứng tiền để lấy lại khoản đã mất.",
+      "step": "Đừng nộp phí thu hồi. Lưu yêu cầu mới riêng với chứng từ của lần mất tiền trước.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    },
+    {
+      "id": "K24",
+      "group": "RECOVERY",
+      "required": [
+        "Q41_SELF",
+        "Q42_ASKED"
+      ],
+      "scope": "SELF_CURRENT_SAME_EVENT",
+      "source": "VN020",
+      "locators": [
+        {
+          "index": 9,
+          "sha256": "5fe74f92f2fbafb88a7d8ec436ec22725fe129d5636691b6da05a763692cc973"
+        },
+        {
+          "index": 10,
+          "sha256": "e187ce50afb6b0368b72a1d1b1404bc331241da9eab4dcd575b3b50b693fda6f"
+        }
+      ],
+      "context_note": "Cảnh báo về yêu cầu ứng phí dịch vụ và tiếp tục chuyển thêm tiền.",
+      "ack": "Bạn chủ động tìm bên hỗ trợ, sau đó họ yêu cầu trả phí trước.",
+      "step": "Việc bạn tìm đến họ chưa xác nhận tư cách của họ. Hãy dừng chuyển phí và đối chiếu qua cơ quan tiếp nhận trình báo.",
+      "citation_mode": "CONTEXT_ONLY",
+      "on_missing": "LOCAL_POLICY",
+      "no_auto_send": true
+    }
+  ],
+  "limits": [
+    {
+      "group": "BANK",
+      "id": "LIMIT_BANK",
+      "question": "Q19",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa xác định được ai tạo lệnh. Nếu bạn không nhận ra giao dịch, đừng duyệt. Hãy kiểm tra hoạt động trong ứng dụng ngân hàng.",
+      "optional": "Nếu chưa rõ đã gửi mã, tạm dừng chia sẻ và kiểm tra lại phía gửi tin trên thiết bị của mình."
+    },
+    {
+      "group": "DELIVERY",
+      "id": "LIMIT_DELIVERY",
+      "question": "Q21",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa xác định được đúng bưu gửi. Hãy so mã kiện trên đơn gốc trước khi xử lý yêu cầu thu thêm.",
+      "optional": "Một đơn trùng mã chưa xác minh khoản phí. Hãy kiểm tra riêng nơi hiển thị phí."
+    },
+    {
+      "group": "PUBLIC",
+      "id": "LIMIT_PUBLIC",
+      "question": "Q15",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa rõ ứng dụng chỉ được tải về hay đã cài. Dừng thao tác với tệp hoặc ứng dụng cho đến khi kiểm tra được trạng thái.",
+      "optional": "Tên ứng dụng không xác nhận nguồn cài đặt. Hãy đối chiếu với kênh của cơ quan."
+    },
+    {
+      "group": "JOB",
+      "id": "LIMIT_JOB",
+      "question": "Q13",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa rõ khoản ứng này có liên quan đến việc đang xét hay không. Đừng chuyển thêm để thử nhiệm vụ.",
+      "optional": "Nếu đã trả một phần, giữ chứng từ trước khi liên hệ đơn vị thanh toán."
+    },
+    {
+      "group": "SHOP",
+      "id": "LIMIT_SHOP",
+      "question": "Q27",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa xác định được kênh hoàn tiền. Hãy mở lịch sử mua hàng trực tiếp để kiểm tra trạng thái của đúng đơn.",
+      "optional": "Nếu là người bán, hãy kiểm tra tiền thực nhận ở tài khoản của mình."
+    },
+    {
+      "group": "SOCIAL",
+      "id": "LIMIT_SOCIAL",
+      "question": "Q30",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa xác minh được người nhờ. Hãy dùng kênh liên hệ đã biết và tạm dừng đăng nhập qua liên kết.",
+      "optional": "Dù người quen xác nhận có nhờ, nơi đăng nhập vẫn cần được đối chiếu."
+    },
+    {
+      "group": "EDU",
+      "id": "LIMIT_EDU",
+      "question": "Q32",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa rõ nơi nhận đã có ảnh hay chưa. Đừng gửi lại chỉ để thử. Hãy kiểm tra trạng thái hồ sơ với trường.",
+      "optional": "Có chương trình học bổng chưa đủ để xác nhận bên thu phí."
+    },
+    {
+      "group": "TRAVEL",
+      "id": "LIMIT_TRAVEL",
+      "question": "Q33",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa xác định được mã đặt chỗ đang nói tới. Hãy tách từng mã và đối chiếu khoản đặt cọc với cơ sở lưu trú.",
+      "optional": "Không dựa vào một mã đặt chỗ khác để chuyển thêm."
+    },
+    {
+      "group": "INVEST",
+      "id": "LIMIT_INVEST",
+      "question": "Q36",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa phân biệt được phí niêm yết với yêu cầu chuyển tiền riêng. Đối chiếu điều kiện rút trước khi nộp thêm.",
+      "optional": "Số dư trên trang chưa chứng minh tiền đã về tài khoản."
+    },
+    {
+      "group": "LOAN",
+      "id": "LIMIT_LOAN",
+      "question": "Q37",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa rõ thông báo thuộc hồ sơ nào. Hãy đối chiếu trực tiếp với đơn vị cho vay trước khi xác nhận thông tin.",
+      "optional": "Thông báo duyệt chưa chứng minh tiền đã được ghi có."
+    },
+    {
+      "group": "REWARD",
+      "id": "LIMIT_REWARD",
+      "question": "Q39",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa xác định được đợt dự thưởng. Hãy đối chiếu thể lệ của đúng chương trình trước khi trả phí nhận quà.",
+      "optional": "Tách phí nhận thưởng khỏi chi phí mua hàng trước đó."
+    },
+    {
+      "group": "RECOVERY",
+      "id": "LIMIT_RECOVERY",
+      "question": "Q41",
+      "when": "UNRESOLVED_IN_SCOPE",
+      "short": "Chưa rõ ai liên hệ trước. Tạm dừng ứng phí và kiểm tra tư cách của bên nhận xử lý.",
+      "optional": "Tách chi phí dịch vụ thu hồi khỏi khoản đã mất ban đầu."
+    }
+  ]
+}

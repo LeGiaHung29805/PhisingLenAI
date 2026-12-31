@@ -1,0 +1,50 @@
+{
+  "status": "DRAFT_LOCAL",
+  "edition": "VN-SCOPE-5.1",
+  "prompts": {
+    "INVEST": [
+      [
+        "Bạn thấy con số ở đâu, trên sàn hay trong tài khoản nhận tiền?",
+        "Lần rút bạn đang nói đến đã thực sự làm số dư ngân hàng tăng chưa?"
+      ],
+      [
+        "Họ nói đến phí trong lệnh hay còn yêu cầu bạn trả thêm bằng giao dịch khác?",
+        "Phí được khấu trừ từ tiền rút hay bạn phải gửi tiền riêng trước?"
+      ]
+    ],
+    "JOB": [
+      [
+        "Bạn đã chuyển một phần khoản ứng hay tiền vẫn ở chỗ bạn?",
+        "Có phần cọc nhận việc nào thực sự đã chuyển cho bên tuyển chưa?"
+      ],
+      [
+        "Bên tuyển đổi nơi thu tiền ứng hay chỉ đổi người liên lạc?",
+        "Nơi nhận cọc cho công việc này còn như ban đầu hay đã thay đổi?"
+      ]
+    ],
+    "RECOVERY": [
+      [
+        "Chỉ tính dịch vụ hứa lấy lại tiền, bạn đã trả khoản phí nào cho họ chưa?",
+        "Ngoài tiền bị mất lúc trước, bạn có thực sự chuyển thêm tiền giúp làm hồ sơ không?"
+      ],
+      [
+        "Họ mới xin quyền hay bạn đã đồng ý để họ tự thao tác trên máy?",
+        "Bên hỗ trợ đã điều khiển được thiết bị hay vẫn đang chờ bạn cho phép?"
+      ]
+    ]
+  },
+  "confirmed_prefix": {
+    "DISPLAY": "Bạn mới thấy số trên nền tảng.",
+    "CREDITED": "Bạn đã xác nhận thực nhận khoản rút.",
+    "FEE_EXTRA": "Bạn cho biết họ yêu cầu một khoản phí riêng.",
+    "FEE_DEDUCT": "Bạn cho biết phí được trừ trong lệnh.",
+    "UNPAID": "Bạn chưa đưa tiền ứng.",
+    "PART_PAID": "Bạn đã ứng một phần.",
+    "CHANGED": "Bạn cho biết nơi thu tiền ứng đã thay đổi.",
+    "SAME": "Bạn cho biết nơi thu tiền ứng vẫn như cũ.",
+    "FEE_UNPAID": "Bạn chưa trả phí cho bên hỗ trợ.",
+    "FEE_SENT": "Bạn đã trả phí cho bên hỗ trợ.",
+    "ACCESS_DENIED": "Bạn chưa cho họ truy cập thiết bị.",
+    "ACCESS_GIVEN": "Bạn đã cho họ điều khiển thiết bị."
+  }
+}

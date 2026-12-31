@@ -1,0 +1,273 @@
+{
+  "edition": "VN71-SITE-LAB-1",
+  "scope": "DRAFT_LOCAL",
+  "domains": {
+    "BANK": [
+      "ngân hàng",
+      "giao dịch",
+      "thiết bị",
+      "liên kết ví",
+      "chuyển khoản"
+    ],
+    "DELIVERY": [
+      "giao hàng",
+      "giao lại",
+      "vận chuyển",
+      "bưu gửi",
+      "bưu kiện",
+      "mã vận đơn",
+      "kiện hàng"
+    ],
+    "PUBLIC": [
+      "hành chính",
+      "dịch vụ công",
+      "định danh",
+      "hoàn thuế",
+      "thủ tục công",
+      "cơ quan nhà nước"
+    ],
+    "JOB": [
+      "tuyển dụng",
+      "nhận việc",
+      "việc làm",
+      "nhiệm vụ",
+      "tiền công",
+      "cộng tác viên"
+    ],
+    "SHOP": [
+      "sàn mua bán",
+      "gian hàng",
+      "mua sắm",
+      "bán hàng",
+      "thương mại điện tử",
+      "sàn thương mại",
+      "hoàn tiền đơn",
+      "hoàn tiền mua",
+      "chủ shop",
+      "đơn mua"
+    ],
+    "SOCIAL": [
+      "bình chọn",
+      "bỏ phiếu",
+      "mạng xã hội",
+      "bình bầu",
+      "bảng xếp hạng"
+    ],
+    "EDU": [
+      "học bổng",
+      "nhập học",
+      "đại học",
+      "sinh viên",
+      "nhà trường",
+      "học phí"
+    ],
+    "TRAVEL": [
+      "đặt phòng",
+      "khách sạn",
+      "nhận phòng",
+      "giữ phòng",
+      "cọc phòng",
+      "đặt chỗ nghỉ"
+    ],
+    "INVEST": [
+      "đầu tư",
+      "rút vốn",
+      "rút lãi",
+      "sàn báo lãi",
+      "tài khoản đầu tư",
+      "danh mục sinh lời"
+    ],
+    "LOAN": [
+      "khoản vay",
+      "giải ngân",
+      "vay tiền",
+      "vay vốn",
+      "tín dụng",
+      "hồ sơ vay"
+    ],
+    "REWARD": [
+      "trúng thưởng",
+      "nhận thưởng",
+      "trúng giải",
+      "quay thưởng",
+      "nhận giải",
+      "quà tặng",
+      "nhận quà"
+    ],
+    "RECOVERY": [
+      "thu hồi tiền",
+      "thu hồi khoản tiền",
+      "lấy lại tiền",
+      "lấy lại khoản tiền",
+      "đòi lại tiền",
+      "tiền đã mất",
+      "tiền bị lừa"
+    ]
+  },
+  "patterns": {
+    "Q19_SELF": [
+      "(?:toi|minh|em|tui) (?:vua |da |tu |moi |tu tay ){0,2}(?:tao|lap|khoi tao) (?:lenh|giao dich|tren app)",
+      "(?:lenh|giao dich) .{0,18}(?:la|do|chinh) (?:toi|minh|em) (?:tu )?tao"
+    ],
+    "Q19_UNSOLICITED": [
+      "(?:khong|chua) (?:he |tu |tung )?(?:tao|lap|khoi tao) (?:lenh|giao dich)",
+      "(?:lenh|giao dich) .{0,18}khong phai (?:cua )?(?:toi|minh|em)"
+    ],
+    "Q20_APPROVED": [
+      "da (?:bam |nhan )?(?:duyet|dong y|xac nhan|cho phep|ghep|lien ket|chap thuan) .{0,20}(?:may|thiet bi)",
+      "(?:thiet bi|ghep may).{0,22}da (?:bam |nhan )?(?:dong y|duyet|xac nhan)"
+    ],
+    "Q20_PENDING": [
+      "chua (?:he )?(?:nhan |bam )?(?:dong y|duyet|xac nhan|cho phep|ghep|chap thuan)",
+      "(?:ghep may|thiet bi).{0,24}chua bam"
+    ],
+    "Q21_MATCH": [
+      "(?:ma|kien|buu gui).{0,21}(?:trung|khop|y het|dung) (?:voi |chinh )?(?:ma|don|kien|buu gui|hang)",
+      "dung (?:la )?(?:don|kien hang) (?:toi|minh|em) (?:dang )?(?:cho|doi|dat)"
+    ],
+    "Q21_DIFFERENT": [
+      "(?:ma|kien|don).{0,18}(?:khong trung|khong khop|khac han|khac voi|khong phai)",
+      "(?:cho|doi) (?:mot )?(?:don|kien) khac"
+    ],
+    "Q22_IN_APP": [
+      "(?:trong|tren) (?:chi tiet )?(?:don|app|ung dung).{0,20}(?:co ghi|co muc|ghi ro|hien|da co) (?:khoan )?phi",
+      "(?:khoan )?phi .{0,18}(?:ghi|co|hien) (?:trong|tren) (?:chi tiet )?(?:don|app|ung dung)"
+    ],
+    "Q22_MESSAGE_ONLY": [
+      "(?:phi|tien) .{0,18}chi (?:co |thay |nam )?(?:o |trong |tren )?tin nhan",
+      "(?:don|ung dung|app).{0,20}khong (?:co|thay|ghi).{0,25}tin nhan"
+    ],
+    "Q23_OPENED": [
+      "(?:toi|minh|em) (?:tu |da |co ){1,2}(?:nop|gui|lam|mo) (?:don|ho so|thu tuc)"
+    ],
+    "Q23_NONE": [
+      "(?:chua|khong) (?:he |tung )?(?:nop|gui|mo|lam) (?:don|ho so|thu tuc)"
+    ],
+    "Q24_FILE": [
+      "(?:gui|dua|tai|nhan) (?:mot |cho toi )?(?:file|tep|goi cai|ban cai|bo cai|apk)",
+      "(?:file|tep|bo cai|goi cai).{0,18}(?:tin nhan|link ngoai|gui rieng|ben ngoai)"
+    ],
+    "Q24_STORE": [
+      "(?:tu |toi )(?:tim|tra|mo|vao|tai) .{0,12}(?:kho ung dung|cua hang ung dung|app store|ch play)"
+    ],
+    "Q25_REQUIRED": [
+      "(?:bat|doi|buoc|yeu cau|phai) (?:toi |em |minh )?(?:dat coc|nop coc|dong coc|ung tien|ung truoc|ung von|nap tien|nap truoc|chuyen coc|dong tien|bo von|nop tien)"
+    ],
+    "Q25_NO_FEE": [
+      "(?:khong|chua) (?:phai|can|bat|yeu cau|doi|ai doi|ai bat) (?:toi |em )?(?:dat coc|coc|ung|nap|nop|dong|chuyen)"
+    ],
+    "Q26_LOCKED": [
+      "(?:muon|de) (?:rut|lay|nhan|linh) .{0,20}(?:phai|doi|bat|can|yeu cau) (?:nap|nop|chuyen|dong)",
+      "(?:nap|nop|dong) .{0,17}moi (?:duoc )?(?:rut|linh|nhan)"
+    ],
+    "Q26_RECEIVED": [
+      "da (?:nhan|rut|linh) (?:duoc )?(?:tien |tien cong|thu nhap|luong|cong).{0,20}khong (?:can|phai|bi) (?:nap|nop|tra|dong)"
+    ],
+    "Q27_ORDER_PAGE": [
+      "(?:trong|tu|tai|mo) (?:phan |muc |ngay )?(?:don mua|lich su mua|lich su don|don hang tren san|chi tiet don)"
+    ],
+    "Q27_OUTSIDE": [
+      "(?:link|trang|duong dan|lien ket) (?:nam )?(?:ben )?ngoai (?:san|ung dung|app)",
+      "(?:khach|nguoi mua) (?:gui|dua) (?:mot )?(?:link|trang|duong dan) (?:rieng|ngoai)"
+    ],
+    "Q28_SELLER": [
+      "(?:toi|minh|tui|em) (?:la |dang )?(?:nguoi ban|ben ban|ban hang|chu shop|chu cua hang|chu gian hang)"
+    ],
+    "Q28_BUYER": [
+      "(?:toi|minh|em) (?:la |da )?(?:nguoi mua|ben mua|khach mua|mua hang)"
+    ],
+    "Q29_REQUIRED": [
+      "(?:phai|can|bat|doi|yeu cau) (?:toi |em )?(?:dang nhap|nhap tai khoan|nhap mat khau|dang nhap lai)"
+    ],
+    "Q29_VIEW_ONLY": [
+      "chi (?:duoc |vao )?xem (?:diem|ket qua|bang xep hang|thu hang|luot binh chon)"
+    ],
+    "Q30_DENIED": [
+      "(?:ban|chu tai khoan|chinh chu|nguoi quen).{0,18}(?:phu nhan|khong nho|khong gui|khong he nho)"
+    ],
+    "Q30_UNREACHED": [
+      "(?:chua|khong) (?:goi|lien he|lien lac) (?:duoc|lai duoc)",
+      "(?:khong|chua) (?:nghe may|bat may|nhac may|tra loi)"
+    ],
+    "Q31_DENIED": [
+      "(?:truong|khoa|phong dao tao).{0,23}(?:khong co|khong to chuc|phu nhan|bac bo|khong trien khai) (?:chuong trinh|hoc bong|dot|thong bao)"
+    ],
+    "Q31_PENDING": [
+      "(?:dang |van )?(?:cho|doi) (?:ben )?(?:truong|khoa|phong dao tao) (?:phan hoi|tra loi|xac nhan)",
+      "(?:truong|khoa).{0,18}chua (?:hoi am|tra loi|phan hoi)"
+    ],
+    "Q32_SENT": [
+      "da (?:gui|nop|tai|dua) (?:anh|file|ban chup|ban scan|hinh|giay to|can cuoc)"
+    ],
+    "Q32_LOCAL": [
+      "(?:anh|ban chup|tep).{0,17}(?:o may|trong may|chua gui|chua tai len)",
+      "(?:moi|chi) chup .{0,14}chua (?:gui|nop|tai)"
+    ],
+    "Q33_FOUND": [
+      "(?:khach san|le tan|cho nghi|co so).{0,17}(?:tim thay|tra thay|xac nhan co|co ten toi|co ma)"
+    ],
+    "Q33_ABSENT": [
+      "(?:khach san|le tan|cho nghi|co so).{0,18}khong (?:co|tra thay|tim thay|thay|ton tai)"
+    ],
+    "Q34_REPEAT": [
+      "(?:doi|bat|yeu cau|phai) (?:toi |em )?(?:chuyen|dat|nop|dong|coc) (?:tien |them )?(?:coc |lan )?(?:lan nua|lan hai|them|lai|nua|hai)"
+    ],
+    "Q34_RECEIPT": [
+      "(?:chi|moi) (?:gui|nhan) (?:duoc )?(?:bien nhan|xac nhan|phieu thu|giay xac nhan)"
+    ],
+    "Q35_DISPLAY": [
+      "(?:tai khoan|ngan hang|so du|tien).{0,15}(?:chua|khong) (?:thay |he |duoc )?(?:co|ve|vao|nhan|tang|ghi co|hien)",
+      "chi (?:thay |hien |co )?(?:so du |tien |lai )?(?:tren|trong) (?:san|web|ung dung|app)"
+    ],
+    "Q35_CREDITED": [
+      "(?:da |vua )?(?:ve|vao) (?:den )?(?:tai khoan|ngan hang|vi cua toi)",
+      "(?:tai khoan|ngan hang).{0,12}da (?:nhan|bao co|ghi co|cong tien|ve tien)",
+      "da (?:nhan|rut) (?:duoc )?(?:tien rut|khoan rut|tien ve)"
+    ],
+    "Q36_TRANSFER": [
+      "(?:yeu cau|doi|bat|buoc|phai) (?:toi |em )?(?:dong|gui|chuyen|nop|nap) (?:them |rieng |mot khoan )?(?:phi|tien|mot khoan|truoc|rieng)",
+      "(?:chuyen|nop|dong) .{0,15}moi (?:duoc )?(?:rut|mo khoa)"
+    ],
+    "Q36_INFO": [
+      "(?:moi|chi) (?:doc|xem|thay|hien|co|niem yet) (?:bang|bieu|muc|thong tin) phi"
+    ],
+    "Q37_MY_REQUEST": [
+      "(?:toi|minh|em) (?:da |tu |co ){1,2}(?:dang ky|nop|lam|gui|mo) (?:don |ho so |yeu cau )?(?:xin )?vay"
+    ],
+    "Q37_NOT_MINE": [
+      "(?:khong|chua) (?:he |tung )?(?:dang ky|xin|nop|lam|gui|mo) (?:ho so |don )?(?:xin )?vay"
+    ],
+    "Q38_NOTICE": [
+      "(?:chi|moi) (?:thay|co|nhan) (?:tin nhan|thong bao|bao) (?:duyet|giai ngan|chuyen tien|cho vay)",
+      "(?:bao|thong bao) (?:da )?(?:duyet|giai ngan).{0,24}chua (?:co|ve|nhan|thay)"
+    ],
+    "Q38_RECEIVED": [
+      "(?:da )?nhan (?:duoc )?(?:khoan vay|tien vay|tien giai ngan)",
+      "(?:tien vay|tien giai ngan|khoan vay).{0,12}(?:ve|vao) tai khoan"
+    ],
+    "Q39_ENTERED": [
+      "(?:toi|minh|em) (?:da |co |tung ){1,2}(?:tham gia|dang ky|du thi|du giai|quay)"
+    ],
+    "Q39_NO_ENTRY": [
+      "(?:chua|khong) (?:he |tung )?(?:tham gia|du thi|dang ky|du giai|quay)"
+    ],
+    "Q40_PAY_FIRST": [
+      "(?:doi|bat|phai|yeu cau) (?:toi |em )?(?:chuyen|tra|nop|dong) (?:truoc )?(?:phi|tien)"
+    ],
+    "Q40_FREE": [
+      "(?:khong|chua) (?:ai )?(?:doi|bat|yeu cau|can|phai|thu) (?:dong |nop |tra )?(?:tien|phi)"
+    ],
+    "Q41_INBOUND": [
+      "(?:ho|ben do|ben ho tro|dich vu).{0,12}(?:nhan|goi|lien he|tim den|tim toi) (?:cho toi |toi |voi toi )?truoc"
+    ],
+    "Q41_SELF": [
+      "(?:toi|minh|em|tui) (?:tu |da |chu dong ){0,2}(?:tim|goi|lien he|nhan|nho) .{0,20}truoc"
+    ],
+    "Q42_ASKED": [
+      "(?:doi|bat|phai|yeu cau|buoc) (?:toi |em )?(?:ung|chuyen|tra|nop|dong|gui|dat coc) (?:truoc |them |mot khoan )?(?:phi|tien|coc|mot khoan)"
+    ],
+    "Q42_NOT_ASKED": [
+      "(?:chua|khong) (?:ai |he )?(?:doi|bat|yeu cau|thu|phai) (?:them |ung |nop |tra |dong )?(?:tien|phi|khoan)"
+    ]
+  }
+}

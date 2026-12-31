@@ -1,0 +1,111 @@
+{
+  "counts": {
+    "VN51": {
+      "ALL": {
+        "matched": 274,
+        "matched_context": 192,
+        "matched_direct_draft": 63,
+        "matched_gap": 19,
+        "potential_context": 273,
+        "potential_direct_draft": 75,
+        "potential_gap": 36,
+        "publishable": 0,
+        "required": 384
+      },
+      "INVEST": {
+        "matched": 98,
+        "matched_context": 63,
+        "matched_direct_draft": 16,
+        "matched_gap": 19,
+        "potential_context": 76,
+        "potential_direct_draft": 16,
+        "potential_gap": 36,
+        "publishable": 0,
+        "required": 128
+      },
+      "JOB": {
+        "matched": 86,
+        "matched_context": 59,
+        "matched_direct_draft": 27,
+        "potential_context": 97,
+        "potential_direct_draft": 33,
+        "publishable": 0,
+        "required": 130
+      },
+      "RECOVERY": {
+        "matched": 90,
+        "matched_context": 70,
+        "matched_direct_draft": 20,
+        "potential_context": 100,
+        "potential_direct_draft": 26,
+        "publishable": 0,
+        "required": 126
+      }
+    },
+    "VN6": {
+      "ALL": {
+        "matched": 312,
+        "matched_context": 222,
+        "matched_direct_draft": 66,
+        "matched_gap": 24,
+        "potential_context": 273,
+        "potential_direct_draft": 75,
+        "potential_gap": 36,
+        "publishable": 0,
+        "required": 384
+      },
+      "INVEST": {
+        "matched": 110,
+        "matched_context": 70,
+        "matched_direct_draft": 16,
+        "matched_gap": 24,
+        "potential_context": 76,
+        "potential_direct_draft": 16,
+        "potential_gap": 36,
+        "publishable": 0,
+        "required": 128
+      },
+      "JOB": {
+        "matched": 103,
+        "matched_context": 73,
+        "matched_direct_draft": 30,
+        "potential_context": 97,
+        "potential_direct_draft": 33,
+        "publishable": 0,
+        "required": 130
+      },
+      "RECOVERY": {
+        "matched": 99,
+        "matched_context": 79,
+        "matched_direct_draft": 20,
+        "potential_context": 100,
+        "potential_direct_draft": 26,
+        "publishable": 0,
+        "required": 126
+      }
+    }
+  },
+  "not_direct_in_matched": {
+    "VN51": {
+      "CHANGED/stop": 25,
+      "CREDITED/limit": 30,
+      "DISPLAY/compare": 44,
+      "FEE_DEDUCT/limit": 19,
+      "FEE_DEDUCT/terms": 19,
+      "FEE_SENT/records": 41,
+      "FEE_UNPAID/separate": 29,
+      "SAME/limit": 34
+    },
+    "VN6": {
+      "CHANGED/stop": 33,
+      "CREDITED/limit": 36,
+      "DISPLAY/compare": 50,
+      "FEE_DEDUCT/limit": 24,
+      "FEE_DEDUCT/terms": 24,
+      "FEE_SENT/records": 46,
+      "FEE_UNPAID/separate": 33,
+      "SAME/limit": 40
+    }
+  },
+  "policy": "QUARANTINE"
+}

@@ -1,0 +1,268 @@
+{
+  "edition": "EVENT-VI-1",
+  "scope": "OFFLINE_ONLY",
+  "kind": "event-evaluation",
+  "items": [
+    {
+      "id": "EVAL1",
+      "input": {
+        "text": "Người nhắn đòi mật khẩu và giục làm gấp.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q03_YES",
+          "Q01_YES"
+        ],
+        "reason": "SPLIT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL2",
+      "input": {
+        "text": "Tôi chưa hề đưa mật khẩu cho ai.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [],
+        "reason": "NEGATION",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL3",
+      "input": {
+        "text": "Không rõ họ có hứa trả thưởng hay không.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [],
+        "reason": "UNCERTAIN",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL4",
+      "input": {
+        "text": "Tin mẫu viết rằng họ xin mã xác nhận.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [],
+        "reason": "QUOTED",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL5",
+      "input": {
+        "text": "Tôi đã cài app, nhưng chưa chuyển tiền.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q15_DONE"
+        ],
+        "reason": "SPLIT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL6",
+      "input": {
+        "text": "Người gửi hỏi mã đơn hàng rồi đòi mật khẩu.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q03_YES"
+        ],
+        "reason": "LOCAL_EXCLUSION",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL7",
+      "input": {
+        "text": "Tôi chỉ hỏi lại người gửi thôi.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [],
+        "reason": "NOT_INDEPENDENT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL8",
+      "input": {
+        "text": "Trang ghi làm ngay, họ không nhắn gì.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [],
+        "reason": "CHANNEL",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL9",
+      "input": {
+        "text": "Tôi đang đợi giao hàng.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q17_PENDING"
+        ],
+        "reason": "SELF",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL10",
+      "input": {
+        "text": "Tôi đã trả đủ theo đơn.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q13_DONE"
+        ],
+        "reason": "SELF",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL11",
+      "input": {
+        "text": "Họ nói là nhân viên hỗ trợ.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q04_YES"
+        ],
+        "reason": "CONTACT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL12",
+      "input": {
+        "text": "Họ yêu cầu cài qua đường dẫn khác.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q06_YES"
+        ],
+        "reason": "CONTACT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL13",
+      "input": {
+        "text": "Tôi đã đưa mật khẩu cho người nhắn.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q14_DONE"
+        ],
+        "reason": "SELF",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL14",
+      "input": {
+        "text": "Họ đổi bên nhận tiền vào phút cuối.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q18_CHANGED"
+        ],
+        "reason": "CONTACT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL15",
+      "input": {
+        "text": "Tôi tự đối chiếu bằng kênh của hãng.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q05_YES"
+        ],
+        "reason": "SELF",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL16",
+      "input": {
+        "text": "Một người tôi chưa từng quen gửi liên kết.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q02_YES"
+        ],
+        "reason": "CONTACT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL17",
+      "input": {
+        "text": "Trong tin riêng họ hứa trả thưởng.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q07_YES"
+        ],
+        "reason": "CONTACT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    },
+    {
+      "id": "EVAL18",
+      "input": {
+        "text": "Họ nhắn làm gấp, tôi chưa đồng ý.",
+        "origin": "USER_SUPPLEMENT"
+      },
+      "expected": {
+        "proposals": [
+          "Q01_YES"
+        ],
+        "reason": "CONTACT",
+        "auto_writes": 0,
+        "provider_calls": 0
+      }
+    }
+  ]
+}
