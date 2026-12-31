@@ -35,9 +35,15 @@ def test_chat_owner_evidence_and_no_mutation(case):
 
 def test_chat_scoped_retrieval(case):
     with case.client() as client:
-        hello = client.get(PATH, params={"intent": "HELLO"})
+        error(client.get(PATH, params={"intent": "HELLO"}), 422)
+        case.stub.score = .34
+        low = ok(client.post(ANALYZE, json=request()))
+        error(client.get(PATH, params={"intent": "JOB", "assessment_id": low["assessment_id"]}), 422)
+        case.stub.score = .35
+        aid = ok(client.post(ANALYZE, json=request()))["assessment_id"]
+        hello = client.get(PATH, params={"intent": "HELLO", "assessment_id": aid})
         assert hello.status_code == 200 and not hello.json()["gemini_available"]
-        unknown = client.get(PATH, params={"intent": "JOB"})
+        unknown = client.get(PATH, params={"intent": "JOB", "assessment_id": aid})
         assert unknown.status_code == 200, unknown.text
         assert unknown.json()["references"] == []
         assert unknown.json()["source"] == "LOCAL"
@@ -45,16 +51,20 @@ def test_chat_scoped_retrieval(case):
 
 
 def test_chat_rechecks_source_and_never_uses_a_draft(admin, case):
+    deploy(admin)
     doc = package(admin.source)
     doc["codes"] = [dict(topic="JOB", code="UNPAID", slot=0, item_id="guard", mappings=[])]
     kb = prepared(admin, doc)
     with case.client() as api:
+        aid = ok(api.post(ANALYZE, json=request()))["assessment_id"]
         def ask():
-            reply = api.get(PATH, params={"intent": "JOB"})
+            reply = api.get(PATH, params={"intent": "JOB", "assessment_id": aid})
             assert reply.status_code == 200, reply.text
             return reply.json()
         assert not ask()["references"]
         post(admin, PUBLISH, publish(kb, version(admin)))
+        assert not ask()["references"]  # old assessments stay pinned
+        aid = ok(api.post(ANALYZE, json=request()))["assessment_id"]
         assert ask()["references"] == [f'ITEM:{kb["id"]}:guard']
         post(admin, REVOKE, revoke(kb, version(admin), "ITEM", "guard"), "RevokeReceipt")
         assert not ask()["references"]
@@ -73,7 +83,9 @@ def test_chat_only_reads_confirmed_explanation_and_honours_withdrawal(admin, cas
         assert result["advice_mode"] == "EXPLAIN"
         for _ in range(2):
             answer = api.get(PATH, params=query).json()
-            assert answer["message"] == result["advice"]
+            assert answer["message"].endswith(result["advice"])
+            if result.get("guidance"):
+                assert answer["message"].startswith(result["guidance"]["actions"][0])
             assert answer["evidence"] == result["citations"]
             assert answer["source"] == "GEMINI"
         consent(api, False, revision)

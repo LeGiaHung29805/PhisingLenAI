@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Activity, ArrowLeft, FileSearch, LoaderCircle, RefreshCw, ShieldAlert } from 'lucide-react'
 import { createApiClient } from '../../services/api'
-import { Mira } from '../../app/Mira'
+import { Mira, MiraWelcome } from '../../app/Mira'
 import { requestAssessment, type Operation, type Problem, type Report } from '../../services/assessment'
 import { setDestination, type Destination } from '../../services/session'
 import { usePreferences } from './useAccount'
-import { MiraChat, MiraSteps, useMiraHistory } from '../verification/MiraChat'
+import { MiraSteps } from '../verification/MiraChat'
 import { AssessmentForm } from './AssessmentForm'
 import { AssessmentReport, CopyId } from './AssessmentReport'
 import type { FormMode } from './input'
@@ -27,14 +27,13 @@ function VersionNotice({ access, report }: { access: string; report: Extract<Rep
     return () => controller.abort()
   }, [access, report])
   if (report.data.session?.stop_reason === 'SOURCE_UNAVAILABLE') {
-    return <p role="status">Nguồn của phiên này không còn hiệu lực. Hướng dẫn cũ đã được ẩn. Điểm ban đầu vẫn giữ nguyên.</p>
+    return <p role="status">Nguồn của phiên này không còn hiệu lực. Hướng dẫn cũ đã được ẩn. Kết quả chỉ dựa trên lần kiểm tra ban đầu.</p>
   }
   if (current === null) return <p role="status">Chưa đối chiếu được phiên bản hiện tại. Kết quả dưới đây dùng bản đã lưu.</p>
   if (!current || (current.release === pinned.kb && current.question_version === pinned.questions)) return null
   return <aside role="status" className="card version-notice">
-    <strong>Kho tri thức hoặc bộ câu hỏi đã thay đổi</strong>
-    <p>Lượt này giữ bản {pinned.kb} và bộ câu hỏi {pinned.questions}. Lượt mới dùng bản {current.release} và bộ câu hỏi {current.question_version}.</p>
-    <p>Điểm và câu trả lời đã lưu không thay đổi. Chọn “Kiểm tra mới” nếu bạn muốn dùng bản hiện tại.</p>
+    <strong>Đã có hướng dẫn mới</strong>
+    <p>Lượt này vẫn giữ kết quả đã lưu. Chọn “Kiểm tra mới” để dùng hướng dẫn mới nhất.</p>
   </aside>
 }
 
@@ -54,7 +53,6 @@ function useCountdown(until: number) {
 
 export function AssessmentPage({ access, route, logout, refresh }: Props) {
   const account = { access, logout }
-  const history = useMiraHistory()
   const preferences = usePreferences(account, !route.support)
   const [formVersion, resetForm] = useReducer(n => n + 1, 0)
   const unavailable = useRef(false)
@@ -110,14 +108,9 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
     }
     // Keep keys in memory only while there are retryable batch items.
     if (reply.kind !== 'results' || !reply.data.some(row => row.error?.retryable)) last.current = undefined
-    if (reply.kind === 'result' && op.kind !== 'review') {
-      const intro = history.get('home')
-      if (intro?.length && !history.has(reply.data.assessment_id)) history.set(reply.data.assessment_id, intro)
-      history.delete('home')
-    }
     setReport(reply)
     if (reply.kind === 'result') setDestination({ support: false, assessment: reply.data.assessment_id })
-  }, [access, logout, refresh, history])
+  }, [access, logout, refresh])
 
   useEffect(() => {
     clear(route.support ? 'support' : route.assessment ? 'review' : 'single')
@@ -185,11 +178,9 @@ export function AssessmentPage({ access, route, logout, refresh }: Props) {
           }}/>
       </div>
       {connectedEntry && <section className="card mira-panel placeholder" aria-label="Cùng Mira kiểm chứng">
-        <MiraChat account={account} locked={busy} pose={busy ? 'processing' : problem ? 'insufficient' : 'idle'}
-          greeting={busy ? 'Mình đang đối chiếu dữ liệu. Bạn hãy giữ thẻ này mở nhé.'
-            : problem ? 'Mình chưa có kết quả. Hãy kiểm tra lại thông tin hoặc thử lại khi có kết nối.'
-            : mode === 'batch' ? 'Dán mỗi liên kết trên một dòng. Sau khi kiểm tra, mình sẽ cùng bạn xem từng kết quả.'
-            : 'Bạn cứ dán liên kết, đừng mở thử nhé. Mình sẽ cùng bạn xem dấu hiệu đáng ngờ và cách xử lý.'}/>
+        <div className="mira-hero"><MiraWelcome pose={busy ? 'processing' : problem ? 'insufficient' : 'idle'}/></div>
+        <div className="mc-body"><p className="mira-answer">{busy ? 'Mình đang xem liên kết. Bạn cứ giữ trang này mở nhé.'
+          : 'Bạn chỉ cần dán địa chỉ, đừng mở thử. Nếu thấy rủi ro từ mức trung bình, mình sẽ cùng bạn kiểm tra từng dấu hiệu.'}</p></div>
       </section>}
       <section ref={result} tabIndex={-1} className={connectedEntry && !problem
         ? 'sr-only' : 'card placeholder' + (problem ? ' problem' : '')}

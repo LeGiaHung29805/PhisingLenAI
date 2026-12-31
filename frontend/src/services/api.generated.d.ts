@@ -16,7 +16,7 @@ export interface paths {
             parameters: {
                 query: {
                     intent: "HELLO" | "PHISHING" | "LINK" | "OTP" | "LEAK" | "TRANSFER" | "JOB" | "PAID" | "INVEST" | "RECOVERY" | "DEVICE" | "SCORE" | "EVIDENCE" | "COVERAGE" | "NEXT" | "PRIVACY" | "UNKNOWN";
-                    assessment_id?: string;
+                    assessment_id: string;
                     evidence_id?: string;
                 };
                 header?: never;
@@ -2720,6 +2720,13 @@ export interface components {
             /** @enum {string} */
             fallback_reason?: "NO_PACKAGE" | "INSUFFICIENT" | "LOCAL_ONLY" | "PENDING" | "NO_TEMPLATE" | "STOPPED" | "STALE" | "TIMEOUT" | "ERROR" | "CANCELLED" | "LOOKUP_ERROR" | "EXPIRED" | "SOURCE_UNAVAILABLE" | "UNAVAILABLE";
             options?: components["schemas"]["MiraOption"][];
+            guidance?: {
+                /** @enum {string} */
+                level: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+                raised: boolean;
+                reasons: string[];
+                actions: string[];
+            };
         };
         Feedback: {
             /** Format: uuid */

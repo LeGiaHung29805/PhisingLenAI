@@ -160,6 +160,10 @@ if os.getenv("M5_REPLAY_ROOT"):
                 aid = original["assessment_id"]
                 response = client.post(BASE + "/verify/start", json=dict(
                     assessment_id=aid, idempotency_key=str(uuid4()), deep_check=True))
+                if original["route"] == "SKIP":
+                    assert response.status_code == 422
+                    assert ok(client.get(READ+aid)) == original
+                    continue
                 assert response.status_code == 200
                 session = response.json()
                 if original["route"] == "VERIFY":
@@ -174,15 +178,6 @@ if os.getenv("M5_REPLAY_ROOT"):
                     assert session["lookup"] == "MATCH" and session["advice_mode"] == "TEMPLATE"
                     assert session["citations"] == ["ITEM:"+bank["id"]+":guard"]
                     matched[original["mode"]] += 1
-                elif original["max_turns"]:
-                    assert session["state"] == "ACTIVE"
-                    response = client.post(BASE + "/verify/answer", json=dict(
-                        session_id=session["session_id"], session_version=0,
-                        question_id=session["pending_question_id"], answer="UNKNOWN",
-                        idempotency_key=str(uuid4())))
-                    assert response.status_code == 200
-                    session = response.json()
-                    assert session["state"] == "COMPLETED"
                 else:
                     assert session["stop_reason"] == "EXPLAIN_ONLY"
                 assert session["p2_shadow"] is None

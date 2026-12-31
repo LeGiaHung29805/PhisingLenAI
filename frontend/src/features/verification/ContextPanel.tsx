@@ -240,7 +240,7 @@ export function ContextPanel({ input, account, assessment, session, locked, paus
     if (e.currentTarget.open && !state && !busy && !firstSaved) void read()
   }}>
     <summary>Bổ sung hoặc rút dữ kiện</summary>
-    <p>Chọn từng ý của cùng một sự việc. Chỉ mã lựa chọn được gửi để xem trước. Điểm ban đầu giữ nguyên.</p>
+    <p>Chọn từng ý của cùng một sự việc. Mira chỉ cập nhật cảnh báo sau khi bạn xác nhận.</p>
     {state && !draft && <>
       {facts.map(f => <div className="row between" key={f.code}>
         <span>{f.label}</span>

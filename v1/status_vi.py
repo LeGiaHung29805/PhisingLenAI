@@ -409,17 +409,7 @@ def apply(files: dict[str, bytes]) -> None:
     patch(
         "assessment/AssessmentReport",
         "label as vn, vi, traceReason",
-        ("<small>Điểm P1</small>", "<small>Điểm rủi ro</small>"),
-        ("Điểm P1 gốc", "Điểm đánh giá ban đầu (P1)"),
         ("{steps[s.stage] ?? 'Bước xử lý'}", "{vn('stage', s.stage)}"),
-        ("Phân tích hạn chế.", "Chỉ phân tích được một phần."),
-        ("Dự đoán của mô hình {a.mode}", "Cách đánh giá · {vn('mode', a.mode)}"),
-        ("{states[label.state]}", "{vn('prediction', label.state)}"),
-        (
-            "Mã trạng thái đầu vào</dt><dd><code>{a.coverage.reason}</code>",
-            "Tình trạng đầu vào</dt><dd>{vn('coverage', a.coverage.reason)} <code>{a.coverage.reason}</code>",
-        ),
-        ("{a.route} · Tối đa", "{vn('route', a.route)} · Tối đa"),
         (
             "<code>{s.stage}</code><span>{s.status} · {s.reason}</span>",
             "<span>{vn('event', s.status)}</span><span>{s.reason !== 'OK' && traceReason(s.stage, s.reason)}</span>",
@@ -428,25 +418,8 @@ def apply(files: dict[str, bytes]) -> None:
             "Đã ghi <code>TRACE_READ · {audit}</code>",
             "Đã ghi nhật ký · {vi.action.TRACE_READ} · {vn('audit', audit)}",
         ),
-        blocks=(
-            (
-                "const reasons:",
-                "const rules:",
-                "const reasons: Record<string, string> = vi.coverage\n",
-            ),
-            ("const steps:", "export function CopyId", ""),
-            ("const states = {", "\n", ""),
-        ),
+        blocks=(("const steps:", "export function CopyId", ""),),
     )
-    patch(
-        "verification/VerificationPage",
-        "fallbackNotice",
-        (
-            ": s.fallback_reason === 'TIMEOUT' ? 'Đã hết thời gian chờ diễn giải.'\n    : 'Chưa có hướng dẫn riêng phù hợp.'",
-            ": fallbackNotice(s.fallback_reason)",
-        ),
-    )
-
     patch(
         "tests/admin.browser.mjs",
         "",
@@ -496,23 +469,8 @@ def apply(files: dict[str, bytes]) -> None:
     patch(
         "tests/browser.mjs",
         "",
-        (
-            "getByText('Phân tích hạn chế.')",
-            "getByText('Chỉ phân tích được một phần.')",
-        ),
-        (
-            "        assert((await body(page)).includes(data.coverage.reason))",
-            """        assert((await body(page)).includes(data.coverage.reason))
-        const input = page.getByText('Tình trạng đầu vào', { exact: true }).locator('..')
-        assert.equal(await input.locator('code').textContent(), data.coverage.reason)
-        assert.match(await input.innerText(), /Bạn chỉ gửi địa chỉ|Mô hình sử dụng địa chỉ/)""",
-        ),
         ("TRACE_READ · OK", "Xem nhật ký xử lý · Thành công"),
         ("TRACE_READ · MISSING", "Xem nhật ký xử lý · Không tìm thấy dữ liệu"),
-        (
-            "assert(text.includes('Chưa đủ căn cứ'))",
-            "assert(text.includes('Chưa đủ thông tin để đánh giá'))",
-        ),
         (
             "assert(!(await body(b)).includes('bundle_selected'))",
             "assert(!(await body(b)).includes('bundle_selected'))\n  assert(!(await body(b)).includes('Chọn mô hình'))",

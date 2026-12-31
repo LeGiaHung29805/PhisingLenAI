@@ -15,6 +15,7 @@ from phisinglenai.orchestrator import context
 from phisinglenai.persistence.history import missing
 
 from .choices import options, validate_option
+from .guidance import guidance
 from .policy import Fact, WEIGHTS, latest, select_question, shadow
 from .transaction import receipt, transaction
 
@@ -117,7 +118,7 @@ def _facts(cur, s, answers):
             separate = event["separate_event"] and event["weight"] == WEIGHTS[code]
             changes.append(Fact(code, rev, event["answer"], separate))
     # P0 validates every live head against the pinned source, including unmapped facts.
-    context.apply(cur, "READ", s["id"], s, None)
+    s["live_heads"] = context.apply(cur, "READ", s["id"], s, None)["facts"]
     return latest(changes)
 
 
@@ -176,6 +177,9 @@ def _view(cur, s, unavailable=None, *, remember=False):
     # A newer statement or withdrawal through P0 supersedes a structured reply.
     answers = [a for a in structured if a["context_code"] in facts
                and facts[a["context_code"]].revision == a["revision"]]
+    current = guidance(s["p1"], facts, answers, s["live_heads"])
+    if current:
+        result["guidance"] = current
     result["answers"] = [
         dict(question_id=a["question_id"], prompt=a["prompt"], turn_id=a["turn_id"], answer=a["answer"],
              origin="SELF_DECLARED", options=options(a["context_code"]),
@@ -252,10 +256,10 @@ def start(database, actor, trace, body):
     with transaction(database, actor) as cur:
         s = _lock(cur, actor.id, body.assessment_id, body.resume_session_id, start=True)
         trace.link_root(s["trace_id"])
+        if s["route"] == "SKIP":
+            raise Failure(422)
         new = "id" not in s
         if new:
-            if s["route"] == "SKIP" and not body.deep_check:
-                raise Failure(422)
             s.update(cur.execute("""
                 INSERT INTO app.verification_session(id,assessment_id,owner_id,release_id,state,expires_at)
                 VALUES (%s,%s,%s,%s,'ACTIVE',clock_timestamp()+interval '24 hours')
@@ -282,6 +286,8 @@ def answer(database, actor, trace, body, gateway=None):
         s = _lock(cur, actor.id, session=body.session_id)
         trace.link_root(s["trace_id"])
         _live(cur, s)
+        if s["route"] == "SKIP":
+            raise Failure(422)
         payload = body.model_dump(mode="json", exclude={"idempotency_key"})
         if body.option_code is None:
             payload.pop("option_code", None)  # Preserve pre-migration replay digests.

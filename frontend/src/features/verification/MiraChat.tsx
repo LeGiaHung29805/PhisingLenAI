@@ -1,18 +1,17 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUp, BookOpen, Check, ChevronRight, LockKeyhole, Trash2 } from 'lucide-react'
-import { Mira, MiraWelcome, type MiraPose } from '../../app/Mira'
+import { ArrowUp, Check, ChevronRight, LockKeyhole, Trash2 } from 'lucide-react'
+import { Mira } from '../../app/Mira'
 import { createApiClient } from '../../services/api'
 import type { Assessment } from '../../services/assessment'
 import type { Account } from '../../services/history'
 import { classify, type Query, type Reply } from '../../services/mira'
-import { signals } from '../../services/xai'
 import '../../styles/mira-chat.css'
 
-type Turn = { text: string; query: Query; reply?: Reply; error?: string }
+type Turn = { revision?: number; text: string; query: Query; reply?: Reply; error?: string }
 type Props = {
-  account: Account; item?: Assessment; locked?: boolean; pose?: MiraPose
-  open?: (id: string) => void; header?: ReactNode; children?: ReactNode
-  review?: (text: string) => boolean; answering?: boolean; greeting?: string; closed?: boolean
+  account: Account; item: Assessment; locked?: boolean
+  revision?: number; open?: () => void; header?: ReactNode; children?: ReactNode
+  review?: (text: string) => boolean; answering?: boolean; closed?: boolean
 }
 const Store = createContext<Map<string, Turn[]> | null>(null)
 const Conversation = createContext<{ busy: boolean; send: (text: string) => void } | null>(null)
@@ -62,17 +61,15 @@ export function MiraComposer({ preview, value, update }: {
 }
 
 const modes = { LOCAL: 'Mira', RAG: 'Kho tri thức', ASSESSMENT: 'Kết quả đã lưu', GEMINI: 'Diễn giải qua Gemini' }
-const starters = ['Nhận biết phishing', 'Tuyển dụng đòi tiền cọc', 'Bị lộ OTP']
-const scoped = ['Vì sao có điểm này?', 'Xem căn cứ', 'Bước tiếp theo?']
+const scoped = ['Vì sao có cảnh báo này?', 'Tôi đã gửi mã OTP, làm gì bây giờ?', 'Bước tiếp theo?']
 
-export function MiraChat({ review, account, item, closed, open, locked, header, greeting, pose, children, answering }: Props) {
+export function MiraChat({ revision, review, account, item, closed, open, locked, header, children, answering }: Props) {
   const store = useMiraHistory()
-  const scope = item?.assessment_id ?? 'home'
+  const scope = item.assessment_id
   const scroll = useRef<HTMLDivElement>(null)
   const active = useRef<AbortController | null>(null)
-  const [log, setLog] = useState(() => store.get(scope) ?? [])
+  const [log, setLog] = useState(() => store.get(scope)?.filter(t => t.revision === revision) ?? [])
   const [waiting, wait] = useState(false)
-  const [provider, gemini] = useState<boolean>()
   const busy = waiting || !!locked
 
   useEffect(() => () => active.current?.abort(), [])
@@ -87,7 +84,7 @@ export function MiraChat({ review, account, item, closed, open, locked, header, 
     // Never redisplay a withdrawn source or an old explanation after reopening a case.
     store.delete(scope)
     store.set(scope, next.map(t => t.reply && ['GEMINI','RAG'].includes(t.reply.source)
-      ? {text:t.text, query:t.query, error:'Hãy hỏi lại để đối chiếu với nguồn còn hiệu lực.'} : t))
+      ? {text:t.text, query:t.query, revision, error:'Hãy hỏi lại để đối chiếu với nguồn còn hiệu lực.'} : t))
     if (store.size > 20) store.delete(store.keys().next().value!)
   }
   async function send(raw: string, retry?: Turn) {
@@ -96,13 +93,13 @@ export function MiraChat({ review, account, item, closed, open, locked, header, 
     if (!retry && review?.(text)) return
     const turns = retry ? log.slice(0, -1) : log
     const query: Query = retry?.query ?? {
-      ...classify(text, turns.at(-1)?.query.intent, !!item),
-      ...(item && { assessment_id: item.assessment_id }),
+      ...classify(text, turns.at(-1)?.query.intent, true),
+      assessment_id: item.assessment_id,
     }
     const controller = new AbortController()
     active.current = controller
     const timeout = window.setTimeout(() => controller.abort('timeout'), 15000)
-    const turn: Turn = { text, query }
+    const turn: Turn = { text, query, revision }
     const append = (value: Turn) => [...turns.slice(-29), value]
     setLog(append(turn)); wait(true)
     try {
@@ -120,7 +117,6 @@ export function MiraChat({ review, account, item, closed, open, locked, header, 
           || !Array.isArray(data.references) || !data.references.every(v => typeof v === 'string')
           || !Array.isArray(data.evidence) || !data.evidence.every(id => item?.evidence.some(e => e.id === id)))
         throw Error('No verified response')
-      gemini(data.gemini_available)
       save(append({ ...turn, reply: data }))
     } catch {
       if (!controller.signal.aborted || controller.signal.reason === 'timeout')
@@ -132,9 +128,8 @@ export function MiraChat({ review, account, item, closed, open, locked, header, 
     }
   }
   return <Conversation.Provider value={{ busy, send }}>
-    {header ?? <div className="mira-hero"><MiraWelcome pose={waiting ? 'processing' : pose}/></div>}
+    {header}
     <div className="mc-body">
-      {greeting && <div className="mira-answer">{greeting}</div>}
       {children}
       {!!log.length && <div className="mc">
         <div ref={scroll} className="mc-log" tabIndex={0} role="log" aria-label="Trao đổi ở lượt này" aria-live="polite">
@@ -143,15 +138,9 @@ export function MiraChat({ review, account, item, closed, open, locked, header, 
             {reply ? <div className="mc-line"><Mira pose={reply.source === 'RAG' ? 'completed' : 'explaining'}/>
               <div className="mc-bubble"><small className="mc-attribution">{modes[reply.source]}</small>
                 {reply.message}
-                {reply.evidence.map(id => {
-                  const a = item?.attribution?.find(t => t.evidence_id === id)
-                  return <button key={id} onClick={() => open?.(id)} className="mc-proof">
-                    <span>{id} · {a && Object.hasOwn(signals, a.feature) ? signals[a.feature] +
-                      (a.contribution > 0 ? ' ↑' : a.contribution < 0 ? ' ↓' : '') : 'Xem căn cứ'}</span><ChevronRight size={15}/>
-                  </button>
-                })}
-                {!!reply.references.length && <details><summary><BookOpen size={14}/> Nguồn đối chiếu</summary>
-                  {reply.references.map(v => <code key={v}>{v}</code>)}</details>}
+                {!!reply.evidence.length && open && <button onClick={open} className="mc-proof">
+                  <span>Xem lý do</span><ChevronRight size={15}/>
+                </button>}
               </div></div> : error && <div className="mc-error" role="alert">{error}
                 {i === log.length - 1 && <button onClick={() => void send(text,log[i])}>Thử lại</button>}
               </div>}
@@ -164,12 +153,11 @@ export function MiraChat({ review, account, item, closed, open, locked, header, 
       </div>}
       {!answering && <div className="mc">
         <div className="mc-chips">
-          {(item ? scoped : starters).map(t => <button key={t} disabled={busy} onClick={() => void send(t)}>{t}</button>)}
+          {scoped.map(t => <button key={t} disabled={busy} onClick={() => void send(t)}>{t}</button>)}
         </div>
         <MiraComposer/>
       </div>}
       <div className="mc-note"><LockKeyhole size={13}/>Không nhập OTP, mật khẩu hay thông tin riêng.</div>
-      {provider !== undefined && <div className="mc-note">{provider ? 'Gemini chỉ diễn giải sau khi bạn đồng ý.' : 'Trợ lý cục bộ · Gemini chưa bật'}</div>}
     </div>
   </Conversation.Provider>
 }

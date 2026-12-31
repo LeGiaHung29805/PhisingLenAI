@@ -33,6 +33,10 @@ export function validSession(s: Session, validId: (v: unknown) => boolean) {
     || s.p2_shadow !== null || !Number.isInteger(s.remaining_turns) || s.remaining_turns < 0 || s.remaining_turns > 3
     || (s.why !== undefined && !text(s.why)) || (s.fact !== undefined && !fact(s.fact))
     || (s.expires_at != null && (!text(s.expires_at) || !Number.isFinite(Date.parse(s.expires_at))))) return false
+  const g = s.guidance
+  if (g !== undefined && (!g || !['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(g.level)
+    || typeof g.raised !== 'boolean' || s.state === 'EXPIRED' || s.stop_reason === 'SOURCE_UNAVAILABLE'
+    || ![g.reasons, g.actions].every(v => Array.isArray(v) && v.length > 0 && v.every(text)))) return false
   if ((s.advice !== undefined && (!text(s.advice) || s.state === 'ACTIVE'
     || !['GENERAL', 'TEMPLATE', 'EXPLAIN'].includes(s.advice_mode ?? '')))
     || (s.citations !== undefined && (!Array.isArray(s.citations)
