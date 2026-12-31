@@ -1,5 +1,9 @@
 # PhisingLenAI
 
+## Phạm vi làm việc
+
+Chỉ làm việc trong thư mục gốc của dự án được yêu cầu và các thư mục con tương ứng. Trước khi sửa, kiểm tra đường dẫn tuyệt đối, gốc Git và nhánh đang dùng. Với PhisingLenAI, dùng đúng thư mục PhisingLenAI hiện có. Không tạo bản sao, worktree hoặc thư mục phụ ngang cấp. Đặt kết quả tạm trong thư mục được Git bỏ qua bên trong dự án. Nếu cần chuyển dự án, xác nhận đúng gốc dự án đích và đọc hướng dẫn ở đó trước khi làm. Giữ nguyên các thay đổi dở dang và dữ liệu riêng.
+
 Không áp dụng skill huấn luyện ML hoặc quy trình của dự án P-031 trong repo này.
 
 Khi thay đổi frontend, backend, train model, agent, RAG, tài liệu hoặc xử lý Git, đọc và áp dụng [skill phisinglenai-workflow](.agents/skills/phisinglenai-workflow/SKILL.md).
