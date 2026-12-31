@@ -7,6 +7,7 @@
 | [001-phishing-assessment](001-phishing-assessment/spec.md) | Yêu cầu ban đầu, kế hoạch và công việc nền tảng | Khi cần hiểu phạm vi ban đầu và các quyết định cốt lõi |
 | [002-hax-postgresql-handover](002-hax-postgresql-handover/HANDOVER.md) | Rà 18 HAX, chức năng user/admin, hướng dẫn backend, PostgreSQL và công việc triển khai | Khi tiếp nhận phần prototype và xây ứng dụng thật |
 | [004-frontend-backend-integration](004-frontend-backend-integration/spec.md) | Kết nối giao diện, đánh giá, xác minh, lịch sử và quản trị | Khi đối chiếu bản đã tích hợp với bản thử V1 và nghiệm thu liên thông |
+| [005-mira-agent](005-mira-agent/spec.md) | Dự thảo Mira theo tình huống, 49 câu hỏi, 40 thẻ ứng viên và quản lý nguồn | Khi thiết kế hoặc kiểm thử cách Mira hỏi, hướng dẫn, sửa dữ kiện và truy hồi tri thức |
 | [VN-SCOPE-8](vn-scope8/spec.md) | Thử sửa và rút ngữ cảnh, phân luồng Gemini, hành động và bằng chứng | Khi xem kết quả 240 nhóm hoặc sửa lỗi P0 của Agent |
 | [VN-SCOPE-8.1](vn-scope81/spec.md) | Xử lý 65 ca, tám bước RAG, đối chứng Gemini và rà lỗi theo nguyên nhân | Khi kiểm tra phiên bản mới hoặc đọc phân tích 240 nhóm |
 | [v4.1](v4.1/README.md) | Bộ thiết kế gốc, kiến trúc, prototype, dữ liệu và quy trình nghiệm thu | Khi muốn xem bản thử hoặc tra tài liệu thiết kế chi tiết |
