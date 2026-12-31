@@ -1,0 +1,1712 @@
+{
+  "edition": "MIRA-QB-1",
+  "state": "DRAFT_ONLY",
+  "items": [
+    {
+      "id": "Q01",
+      "domain": "BASE",
+      "field": "CTX_R01",
+      "when": "Có liên hệ riêng và thời hạn cần làm rõ",
+      "prompt": "Người gửi nhắn riêng thế nào về thời hạn?",
+      "why": "Phân biệt lời giục với thời hạn đã công bố.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "THREAT",
+          "label": "Đe dọa hậu quả nếu không làm ngay",
+          "projection": "YES"
+        },
+        {
+          "code": "RUSH",
+          "label": "Giục làm ngay, không đe dọa",
+          "projection": "YES"
+        },
+        {
+          "code": "REMIND",
+          "label": "Chỉ nhắc thời hạn đã có",
+          "projection": "NO"
+        },
+        {
+          "code": "NONE",
+          "label": "Không hối thúc",
+          "projection": "NO"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "domain": "BASE",
+      "field": "CTX_R02",
+      "when": "Đường dẫn do người gửi chuyển tới",
+      "prompt": "Trước khi nhận đường dẫn, bạn biết người gửi đến đâu?",
+      "why": "Tách mức quen biết khỏi danh tính người đang dùng tài khoản.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "NEW",
+          "label": "Lần đầu liên hệ, trước đó không quen",
+          "projection": "YES"
+        },
+        {
+          "code": "KNOWN",
+          "label": "Đã biết người này từ trước",
+          "projection": "NO"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Quen tên tài khoản nhưng chưa rõ ai đang dùng",
+          "projection": "UNKNOWN"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "domain": "BASE",
+      "field": "CTX_R03",
+      "when": "Có liên hệ riêng và dấu hiệu cần xác thực",
+      "prompt": "Trong tin riêng, họ yêu cầu bạn dùng mật khẩu hoặc mã xác nhận thế nào?",
+      "why": "Để phân biệt yêu cầu tiết lộ với tự nhập. Đừng gõ mã vào đây. Nếu vừa đọc vừa gửi, chọn đọc.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "READ",
+          "label": "Đọc cho họ, kể cả khi họ cũng bảo gửi",
+          "projection": "YES"
+        },
+        {
+          "code": "SEND",
+          "label": "Chỉ gửi qua tin nhắn hoặc ảnh",
+          "projection": "YES"
+        },
+        {
+          "code": "PAGE",
+          "label": "Chỉ nhập trên trang họ gửi",
+          "projection": "UNKNOWN"
+        },
+        {
+          "code": "SELF",
+          "label": "Chỉ tự nhập trong ứng dụng chính thức, không chia sẻ",
+          "projection": "NO"
+        },
+        {
+          "code": "NONE",
+          "label": "Không có yêu cầu dùng mã hoặc mật khẩu",
+          "projection": "NO"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "domain": "BASE",
+      "field": "CTX_R04",
+      "when": "Có người gửi tự xưng hoặc nhắc tên tổ chức",
+      "prompt": "Người gửi tự giới thiệu là ai trong tin riêng?",
+      "why": "Chỉ ghi nhận lời tự xưng. Danh tính vẫn cần kiểm tra.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "BANK",
+          "label": "Đại diện ngân hàng hoặc ví",
+          "projection": "YES"
+        },
+        {
+          "code": "OFFICE",
+          "label": "Đại diện cơ quan nhà nước",
+          "projection": "YES"
+        },
+        {
+          "code": "ORG",
+          "label": "Đại diện tổ chức khác",
+          "projection": "YES"
+        },
+        {
+          "code": "PERSONAL",
+          "label": "Cá nhân, không xưng đại diện",
+          "projection": "NO"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "domain": "BASE",
+      "field": "CTX_R05",
+      "when": "Cần đối chiếu độc lập, chưa biết đã kiểm chưa",
+      "prompt": "Bạn đã kiểm tra đúng yêu cầu này qua kênh nào?",
+      "why": "Để biết có kênh đối chiếu độc lập hay chưa.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "OFFICIAL",
+          "label": "Đã đối chiếu qua kênh chính thức tự tìm",
+          "projection": "YES"
+        },
+        {
+          "code": "KNOWN",
+          "label": "Đã gọi lại số quen biết từ trước để đối chiếu",
+          "projection": "YES"
+        },
+        {
+          "code": "SAME",
+          "label": "Chỉ hỏi lại trong cuộc trò chuyện cũ",
+          "projection": "NO"
+        },
+        {
+          "code": "WAIT",
+          "label": "Đã liên hệ, chưa được trả lời",
+          "projection": "NO"
+        },
+        {
+          "code": "NONE",
+          "label": "Chưa kiểm tra",
+          "projection": "NO"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "domain": "BASE",
+      "field": "CTX_R06",
+      "when": "Có tin riêng về cài ứng dụng",
+      "prompt": "Họ nhắn riêng hướng dẫn cài ứng dụng bằng cách nào?",
+      "why": "Để phân biệt đường dẫn khác với thao tác trên trang này.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "OTHER",
+          "label": "Đưa đường dẫn khác và bảo cài",
+          "projection": "YES"
+        },
+        {
+          "code": "HERE",
+          "label": "Chỉ bảo cài từ chính trang đang xét",
+          "projection": "NO"
+        },
+        {
+          "code": "STORE",
+          "label": "Chỉ bảo tự tìm trong kho ứng dụng",
+          "projection": "NO"
+        },
+        {
+          "code": "NONE",
+          "label": "Không yêu cầu cài",
+          "projection": "NO"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "domain": "BASE",
+      "field": "CTX_R07",
+      "when": "Có lời nhắn riêng về quyền lợi",
+      "prompt": "Ngoài thông tin trên trang, họ nhắn riêng hứa thêm điều gì?",
+      "why": "Chỉ tính lợi ích hứa thêm ngoài nội dung đã thấy.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "CASH",
+          "label": "Hứa thêm tiền",
+          "projection": "YES"
+        },
+        {
+          "code": "GIFT",
+          "label": "Hứa thêm quà hoặc quyền lợi khác",
+          "projection": "YES"
+        },
+        {
+          "code": "SAME",
+          "label": "Chỉ nhắc lại thông tin trên trang",
+          "projection": "NO"
+        },
+        {
+          "code": "NONE",
+          "label": "Không hứa gì thêm",
+          "projection": "NO"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "domain": "BASE",
+      "field": "ORIGIN",
+      "when": "Chưa rõ nguồn lần đầu thấy liên kết",
+      "prompt": "Bạn thấy đường dẫn này lần đầu ở đâu?",
+      "why": "Để chọn nơi đối chiếu phù hợp.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "MESSAGE",
+          "label": "Tin nhắn",
+          "projection": null
+        },
+        {
+          "code": "EMAIL",
+          "label": "Email",
+          "projection": null
+        },
+        {
+          "code": "AD",
+          "label": "Quảng cáo",
+          "projection": null
+        },
+        {
+          "code": "SEARCH",
+          "label": "Tự tìm",
+          "projection": null
+        },
+        {
+          "code": "QR",
+          "label": "Quét mã",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "domain": "BASE",
+      "field": "RELATION",
+      "when": "Có người liên hệ, chưa rõ vai trò",
+      "prompt": "Người gửi liên hệ với bạn với tư cách nào?",
+      "why": "Chỉ cần chọn nhóm, không cần nêu tên.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "PERSONAL",
+          "label": "Người quen",
+          "projection": null
+        },
+        {
+          "code": "SERVICE",
+          "label": "Đơn vị dịch vụ",
+          "projection": null
+        },
+        {
+          "code": "EMPLOYER",
+          "label": "Bên tuyển dụng",
+          "projection": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "domain": "BASE",
+      "field": "EXPECTATION",
+      "when": "Có khoản phí cụ thể",
+      "prompt": "Trước khi nhận liên kết, bạn có dự kiến khoản phí này không?",
+      "why": "Để đối chiếu với yêu cầu bạn đã biết.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "EXPECTED",
+          "label": "Có dự kiến",
+          "projection": null
+        },
+        {
+          "code": "UNEXPECTED",
+          "label": "Không dự kiến",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "domain": "BASE",
+      "field": "CHECK_PATH",
+      "when": "Đã nói có kiểm tra, chưa rõ kênh",
+      "prompt": "Bạn đã đối chiếu bằng cách nào?",
+      "why": "Hỏi lại chính người gửi có thể chưa đủ để đối chiếu.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "SAME",
+          "label": "Hỏi lại người gửi",
+          "projection": null
+        },
+        {
+          "code": "INDEPENDENT",
+          "label": "Kênh tự tìm",
+          "projection": null
+        },
+        {
+          "code": "NONE",
+          "label": "Chưa kiểm tra",
+          "projection": null
+        },
+        {
+          "code": "UNREACHABLE",
+          "label": "Không liên hệ được",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "domain": "BASE",
+      "field": "CHECK_RESULT",
+      "when": "Đã đối chiếu độc lập, chưa rõ kết quả",
+      "prompt": "Kênh độc lập xác nhận những phần nào của yêu cầu?",
+      "why": "Để xử lý trường hợp có thông tin trái nhau.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "AGREE",
+          "label": "Trùng khớp",
+          "projection": null
+        },
+        {
+          "code": "DENY",
+          "label": "Phủ nhận",
+          "projection": null
+        },
+        {
+          "code": "PARTIAL",
+          "label": "Chỉ xác nhận một phần",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "domain": "BASE",
+      "field": "PAID",
+      "when": "Đã xác định khoản phải trả",
+      "prompt": "Bạn đã thực hiện khoản thanh toán này chưa?",
+      "why": "Không cần nhập số tiền hoặc thông tin tài khoản.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "DONE",
+          "label": "Đã thanh toán",
+          "projection": null
+        },
+        {
+          "code": "PARTIAL",
+          "label": "Đã trả một phần",
+          "projection": null
+        },
+        {
+          "code": "NOT_DONE",
+          "label": "Chưa thanh toán",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "domain": "BASE",
+      "field": "SHARED",
+      "when": "Đã nhắc tới việc chia sẻ bí mật",
+      "prompt": "Bạn đã gửi mã xác nhận hoặc mật khẩu cho người liên hệ chưa?",
+      "why": "Chỉ chọn trạng thái, tuyệt đối không điền giá trị.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "DONE",
+          "label": "Đã chia sẻ",
+          "projection": null
+        },
+        {
+          "code": "NOT_DONE",
+          "label": "Chưa chia sẻ",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "domain": "BASE",
+      "field": "INSTALLED",
+      "when": "Có yêu cầu tải ứng dụng",
+      "prompt": "Bạn đã tải hay cài ứng dụng được giới thiệu đến bước nào?",
+      "why": "Để hướng dẫn đúng bước hiện tại.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "DONE",
+          "label": "Đã cài",
+          "projection": null
+        },
+        {
+          "code": "DOWNLOADED",
+          "label": "Chỉ tải",
+          "projection": null
+        },
+        {
+          "code": "NOT_DONE",
+          "label": "Chưa tải",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "domain": "BASE",
+      "field": "VISIT",
+      "when": "Cần phân biệt xem với gửi dữ liệu",
+      "prompt": "Bạn đã làm gì trên trang này?",
+      "why": "Để phân biệt mở trang với gửi thông tin.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "NOT_OPENED",
+          "label": "Chưa mở",
+          "projection": null
+        },
+        {
+          "code": "VIEWED",
+          "label": "Chỉ xem",
+          "projection": null
+        },
+        {
+          "code": "SUBMITTED",
+          "label": "Đã gửi biểu mẫu",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "domain": "BASE",
+      "field": "ORDER",
+      "when": "Nhắc đến giao hàng, chưa rõ có đơn",
+      "prompt": "Bạn có đang chờ đơn giao hàng liên quan không?",
+      "why": "Để chọn cách đối chiếu đơn, không cần mã đơn.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "PENDING",
+          "label": "Có đơn đang chờ",
+          "projection": null
+        },
+        {
+          "code": "NONE",
+          "label": "Không có đơn",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "domain": "BASE",
+      "field": "CHANGE",
+      "when": "Đã có thỏa thuận nhận tiền",
+      "prompt": "Nơi nhận tiền có khác thỏa thuận trước đây không?",
+      "why": "Chỉ chọn tình trạng, không nhập số tài khoản.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "CHANGED",
+          "label": "Đã thay đổi",
+          "projection": null
+        },
+        {
+          "code": "SAME",
+          "label": "Không đổi",
+          "projection": null
+        },
+        {
+          "code": "NO_PRIOR",
+          "label": "Chưa từng thỏa thuận",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "domain": "BANK",
+      "field": "TX_START",
+      "when": "Có yêu cầu xác nhận giao dịch",
+      "prompt": "Bạn có tự tạo lệnh giao dịch này không?",
+      "why": "Để phân biệt thao tác của bạn với yêu cầu đến bất ngờ.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "SELF",
+          "label": "Tôi tự tạo giao dịch",
+          "projection": null
+        },
+        {
+          "code": "UNSOLICITED",
+          "label": "Tôi không tạo",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "domain": "BANK",
+      "field": "DEVICE_LINK",
+      "when": "Có yêu cầu ghép thiết bị",
+      "prompt": "Bạn đã đồng ý ghép thiết bị này chưa?",
+      "why": "Để chọn bước trước hoặc sau khi cấp quyền.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "APPROVED",
+          "label": "Đã xác nhận",
+          "projection": null
+        },
+        {
+          "code": "PENDING",
+          "label": "Chưa duyệt",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "domain": "DELIVERY",
+      "field": "PARCEL_MATCH",
+      "when": "Có mã đơn để so với kiện đang chờ",
+      "prompt": "Bưu gửi này có khớp với đơn bạn đang chờ không?",
+      "why": "Có đơn đang chờ chưa đủ để xác nhận một tin nhắn khác.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "MATCH",
+          "label": "Khớp đơn",
+          "projection": null
+        },
+        {
+          "code": "DIFFERENT",
+          "label": "Khác đơn",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "domain": "DELIVERY",
+      "field": "PARCEL_FEE",
+      "when": "Có phí giao lại",
+      "prompt": "Bạn đã đối chiếu khoản phí giao lại trong đơn đến đâu?",
+      "why": "Để kiểm tra nguồn thông báo phí.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "IN_APP",
+          "label": "Có trong đơn",
+          "projection": null
+        },
+        {
+          "code": "MESSAGE_ONLY",
+          "label": "Chỉ ở tin nhắn",
+          "projection": null
+        },
+        {
+          "code": "UNSEEN",
+          "label": "Chưa xem chi tiết đơn",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "domain": "PUBLIC",
+      "field": "PUBLIC_FILE",
+      "when": "Nhận thông báo xử lý hồ sơ",
+      "prompt": "Bạn đã tự nộp hồ sơ được nhắc tới chưa?",
+      "why": "Để chọn cách kiểm tra hồ sơ.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "OPENED",
+          "label": "Đã nộp",
+          "projection": null
+        },
+        {
+          "code": "NONE",
+          "label": "Không nộp",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "domain": "PUBLIC",
+      "field": "PUBLIC_APP",
+      "when": "Có đề nghị lấy ứng dụng",
+      "prompt": "Họ đề nghị bạn lấy ứng dụng từ nguồn nào?",
+      "why": "Nguồn tải giúp chọn bước bảo vệ phù hợp.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "FILE",
+          "label": "Tệp gửi riêng",
+          "projection": null
+        },
+        {
+          "code": "STORE",
+          "label": "Kho ứng dụng",
+          "projection": null
+        },
+        {
+          "code": "WEB",
+          "label": "Trang tải trực tiếp",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "domain": "JOB",
+      "field": "JOB_FEE",
+      "when": "Đang nhận việc có điều kiện tài chính",
+      "prompt": "Bên tuyển dụng có yêu cầu ứng tiền để nhận việc không?",
+      "why": "Để phân biệt hồ sơ ứng tuyển với yêu cầu ứng tiền.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "REQUIRED",
+          "label": "Có yêu cầu",
+          "projection": null
+        },
+        {
+          "code": "NO_FEE",
+          "label": "Không yêu cầu",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "domain": "JOB",
+      "field": "JOB_PAYOUT",
+      "when": "Đến bước nhận tiền công",
+      "prompt": "Tình trạng nhận tiền công và điều kiện nạp thêm hiện thế nào?",
+      "why": "Để xác định bước cần dừng.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "LOCKED",
+          "label": "Phải nạp thêm",
+          "projection": null
+        },
+        {
+          "code": "RECEIVED",
+          "label": "Đã nhận, không nạp thêm",
+          "projection": null
+        },
+        {
+          "code": "WAIT",
+          "label": "Chưa nhận, chưa bị yêu cầu nạp",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "domain": "SHOP",
+      "field": "SHOP_PATH",
+      "when": "Có đơn mua bán",
+      "prompt": "Họ hướng dẫn bạn xử lý đơn qua kênh nào?",
+      "why": "Để chọn đúng kênh kiểm tra thao tác mua bán.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "ORDER_PAGE",
+          "label": "Từ đơn trên sàn",
+          "projection": null
+        },
+        {
+          "code": "OUTSIDE",
+          "label": "Trang gửi riêng",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "domain": "SHOP",
+      "field": "SHOP_ROLE",
+      "when": "Nhận tiền hoặc hoàn đơn",
+      "prompt": "Bạn đang giao dịch với vai trò nào trong đơn này?",
+      "why": "Hai bên có nơi kiểm tra khác nhau.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "SELLER",
+          "label": "Người bán",
+          "projection": null
+        },
+        {
+          "code": "BUYER",
+          "label": "Người mua chờ hoàn tiền",
+          "projection": null
+        },
+        {
+          "code": "BUYING",
+          "label": "Người mua đang nhận hàng",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "domain": "SOCIAL",
+      "field": "VOTE_AUTH",
+      "when": "Có trang bình chọn",
+      "prompt": "Khi xem hoặc bình chọn, bạn có gặp yêu cầu đăng nhập tài khoản khác không?",
+      "why": "Phân biệt trang xem kết quả với yêu cầu truy cập tài khoản.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "REQUIRED",
+          "label": "Có yêu cầu",
+          "projection": null
+        },
+        {
+          "code": "VIEW_ONLY",
+          "label": "Chỉ xem",
+          "projection": null
+        },
+        {
+          "code": "NO_LOGIN",
+          "label": "Đã bình chọn mà không đăng nhập",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "domain": "SOCIAL",
+      "field": "CONTACT_CHECK",
+      "when": "Có lời nhờ bình chọn",
+      "prompt": "Bạn đã đối chiếu lời nhờ bình chọn qua kênh khác đến bước nào?",
+      "why": "Để tách tài khoản nhắn tin khỏi người thật.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "DENIED",
+          "label": "Đã phủ nhận",
+          "projection": null
+        },
+        {
+          "code": "UNREACHED",
+          "label": "Chưa liên hệ được",
+          "projection": null
+        },
+        {
+          "code": "AGREE",
+          "label": "Đã xác nhận có nhờ",
+          "projection": null
+        },
+        {
+          "code": "NOT_TRIED",
+          "label": "Chưa thử liên hệ",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q31",
+      "domain": "EDU",
+      "field": "SCHOOL_CHECK",
+      "when": "Có chương trình của trường",
+      "prompt": "Việc kiểm tra với trường về chương trình này đang ở bước nào?",
+      "why": "Để tránh yêu cầu kiểm tra lại bước đã hoàn tất.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "DENIED",
+          "label": "Trường phủ nhận",
+          "projection": null
+        },
+        {
+          "code": "PENDING",
+          "label": "Đang chờ phản hồi",
+          "projection": null
+        },
+        {
+          "code": "CONFIRMED",
+          "label": "Trường xác nhận có chương trình",
+          "projection": null
+        },
+        {
+          "code": "NOT_ASKED",
+          "label": "Chưa hỏi trường",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q32",
+      "domain": "EDU",
+      "field": "DOC_STAGE",
+      "when": "Có yêu cầu gửi giấy tờ",
+      "prompt": "Bạn đã gửi ảnh giấy tờ cho bên nhận hồ sơ hay mới chuẩn bị?",
+      "why": "Để chọn hướng dẫn trước hoặc sau khi chia sẻ.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "SENT",
+          "label": "Đã gửi ảnh",
+          "projection": null
+        },
+        {
+          "code": "LOCAL",
+          "label": "Mới chuẩn bị",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q33",
+      "domain": "TRAVEL",
+      "field": "BOOKING_CHECK",
+      "when": "Có mã đặt chỗ cần đối chiếu",
+      "prompt": "Cơ sở lưu trú trả lời thế nào về mã đặt phòng?",
+      "why": "Để phân biệt đặt chỗ đã được xác nhận với thông báo rời.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "FOUND",
+          "label": "Có đặt phòng",
+          "projection": null
+        },
+        {
+          "code": "ABSENT",
+          "label": "Không tìm thấy",
+          "projection": null
+        },
+        {
+          "code": "WAIT",
+          "label": "Đã hỏi, đang chờ",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q34",
+      "domain": "TRAVEL",
+      "field": "DEPOSIT_AGAIN",
+      "when": "Đã trả cọc phòng một lần",
+      "prompt": "Sau khoản cọc đầu, họ có yêu cầu chuyển lại không?",
+      "why": "Để tránh nhầm một biên nhận với yêu cầu chuyển tiếp.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "REPEAT",
+          "label": "Yêu cầu chuyển lại",
+          "projection": null
+        },
+        {
+          "code": "RECEIPT",
+          "label": "Chỉ xác nhận",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q35",
+      "domain": "INVEST",
+      "field": "WITHDRAW_STATUS",
+      "when": "Có thông báo rút tiền",
+      "prompt": "Việc kiểm tra khoản rút ở tài khoản nhận tiền đang đến bước nào?",
+      "why": "Để tránh coi số trên màn hình là tiền đã nhận.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "DISPLAY",
+          "label": "Chỉ hiện trên trang",
+          "projection": null
+        },
+        {
+          "code": "CREDITED",
+          "label": "Đã nhận khoản rút",
+          "projection": null
+        },
+        {
+          "code": "UNCHECKED",
+          "label": "Chưa kiểm tra tài khoản",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q36",
+      "domain": "INVEST",
+      "field": "UNLOCK_FEE",
+      "when": "Có nhắc phí rút",
+      "prompt": "Phí rút tiền được thông báo hoặc thu theo cách nào?",
+      "why": "Để phân biệt yêu cầu trả tiền với thông tin biểu phí.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "TRANSFER",
+          "label": "Bắt chuyển thêm",
+          "projection": null
+        },
+        {
+          "code": "INFO",
+          "label": "Chỉ xem biểu phí",
+          "projection": null
+        },
+        {
+          "code": "DEDUCT",
+          "label": "Khấu trừ khi rút, không chuyển riêng",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q37",
+      "domain": "LOAN",
+      "field": "LOAN_REQUEST",
+      "when": "Nhận thông báo khoản vay",
+      "prompt": "Bạn có tự đăng ký khoản vay này không?",
+      "why": "Để chọn cách xử lý thông báo khoản vay.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "MY_REQUEST",
+          "label": "Tự đăng ký",
+          "projection": null
+        },
+        {
+          "code": "NOT_MINE",
+          "label": "Không đăng ký",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q38",
+      "domain": "LOAN",
+      "field": "LOAN_RELEASE",
+      "when": "Có thông báo giải ngân",
+      "prompt": "Bạn đã thấy khoản giải ngân trong tài khoản của mình hay mới nhận thông báo?",
+      "why": "Để tránh nhầm bước duyệt với nhận tiền.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "NOTICE",
+          "label": "Chỉ nhận thông báo, chưa thấy tiền",
+          "projection": null
+        },
+        {
+          "code": "RECEIVED",
+          "label": "Tiền đã vào",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q39",
+      "domain": "REWARD",
+      "field": "ENTRY",
+      "when": "Có thông báo trúng thưởng",
+      "prompt": "Bạn có tham gia chương trình này trước khi nhận thông báo không?",
+      "why": "Để biết có chương trình gốc để đối chiếu không.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "ENTERED",
+          "label": "Có tham gia",
+          "projection": null
+        },
+        {
+          "code": "NO_ENTRY",
+          "label": "Không tham gia",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q40",
+      "domain": "REWARD",
+      "field": "GIFT_FEE",
+      "when": "Được yêu cầu nhận quà",
+      "prompt": "Họ có yêu cầu trả phí trước khi nhận quà không?",
+      "why": "Để chọn bước kiểm tra khoản thu.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "PAY_FIRST",
+          "label": "Phải trả trước",
+          "projection": null
+        },
+        {
+          "code": "FREE",
+          "label": "Chưa có yêu cầu trả phí",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q41",
+      "domain": "RECOVERY",
+      "field": "RECOVERY_CONTACT",
+      "when": "Có bên nhận hỗ trợ lấy lại tiền",
+      "prompt": "Ai liên hệ trước về việc lấy lại tiền?",
+      "why": "Để phân biệt đầu mối tự tìm với lời mời tự phát.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "INBOUND",
+          "label": "Họ nhắn trước",
+          "projection": null
+        },
+        {
+          "code": "SELF",
+          "label": "Tôi tìm trước",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q42",
+      "domain": "RECOVERY",
+      "field": "RECOVERY_PREPAY",
+      "when": "Có lời đề nghị thu hồi tiền",
+      "prompt": "Họ có yêu cầu ứng trước tiền để thu hồi khoản đã mất không?",
+      "why": "Để tách khoản mất ban đầu khỏi khoản phí mới.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "ASKED",
+          "label": "Có yêu cầu phí",
+          "projection": null
+        },
+        {
+          "code": "NOT_ASKED",
+          "label": "Chưa yêu cầu phí",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q43",
+      "domain": "JOB",
+      "field": "JOB_PAYMENT",
+      "when": "Đã nhắc đến cọc nhận việc",
+      "prompt": "Bạn đã nộp tiền cọc nhận việc đến đâu?",
+      "why": "Chọn đúng phần bạn đã trả.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "UNPAID",
+          "label": "Chưa nộp",
+          "projection": null
+        },
+        {
+          "code": "PART_PAID",
+          "label": "Đã nộp một phần",
+          "projection": null
+        },
+        {
+          "code": "FULL",
+          "label": "Đã nộp đủ",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q44",
+      "domain": "JOB",
+      "field": "JOB_RECIPIENT",
+      "when": "Có nơi nhận cọc ban đầu",
+      "prompt": "Bên nhận cọc có thay đổi không?",
+      "why": "Để kiểm tra thay đổi ngay cả khi chưa chuyển.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "SAME",
+          "label": "Vẫn như cũ",
+          "projection": null
+        },
+        {
+          "code": "CHANGED",
+          "label": "Đã đổi",
+          "projection": null
+        },
+        {
+          "code": "NO_BASE",
+          "label": "Chưa có thông tin ban đầu",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q45",
+      "domain": "RECOVERY",
+      "field": "RECOVERY_PAID",
+      "when": "Có dịch vụ hứa lấy lại tiền",
+      "prompt": "Bạn đã trả phí cho dịch vụ này đến đâu?",
+      "why": "Tách phí dịch vụ khỏi khoản đã mất.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "FEE_UNPAID",
+          "label": "Chưa trả",
+          "projection": null
+        },
+        {
+          "code": "FEE_SENT",
+          "label": "Đã trả một phần hoặc toàn bộ",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q46",
+      "domain": "RECOVERY",
+      "field": "DEVICE_ACCESS",
+      "when": "Có hỗ trợ từ xa",
+      "prompt": "Bạn đã cho họ quyền gì trên thiết bị?",
+      "why": "Lời đề nghị chưa chứng minh đã cấp quyền. Nếu đã cho điều khiển, chọn điều khiển.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "ACCESS_DENIED",
+          "label": "Chưa cấp quyền nào",
+          "projection": null
+        },
+        {
+          "code": "VIEW",
+          "label": "Chỉ chia sẻ màn hình",
+          "projection": null
+        },
+        {
+          "code": "ACCESS_GIVEN",
+          "label": "Đã cho điều khiển",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q47",
+      "domain": "BASE",
+      "field": "SECRET_ENTRY",
+      "when": "Đang xét đăng nhập hoặc xác thực",
+      "prompt": "Bạn đã nhập thông tin ở đâu?",
+      "why": "Để chọn bước bảo vệ sau khi nhập. Không gửi nội dung đã nhập.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "NONE",
+          "label": "Chưa nhập",
+          "projection": null
+        },
+        {
+          "code": "PAGE",
+          "label": "Đã nhập vào trang họ gửi",
+          "projection": null
+        },
+        {
+          "code": "SELF",
+          "label": "Chỉ nhập trong ứng dụng chính thức tự mở",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q48",
+      "domain": "BASE",
+      "field": "PAY_REQUEST",
+      "when": "Có đề nghị liên quan đến tiền",
+      "prompt": "Họ đề nghị bạn làm gì với khoản tiền này?",
+      "why": "Phân biệt lệnh chuyển với nhận tiền và chỉ xem thông tin.",
+      "min": 1,
+      "max": 1,
+      "exclusive": [
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "SEND",
+          "label": "Chuyển tiền",
+          "projection": null
+        },
+        {
+          "code": "RECEIVE",
+          "label": "Nhận hoặc hoàn tiền",
+          "projection": null
+        },
+        {
+          "code": "VIEW",
+          "label": "Chỉ xem thông tin",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    },
+    {
+      "id": "Q49",
+      "domain": "BASE",
+      "field": "REQUESTS",
+      "when": "Chưa rõ các thao tác trong cùng một lời nhắn",
+      "prompt": "Trong lời nhắn đó, họ đề nghị bạn làm những gì?",
+      "why": "Chọn tất cả ý đúng. Chỉ ghi nhận đề nghị, chưa kết luận bạn đã làm.",
+      "min": 1,
+      "max": 4,
+      "exclusive": [
+        "NONE",
+        "UNKNOWN"
+      ],
+      "options": [
+        {
+          "code": "PAY",
+          "label": "Thanh toán",
+          "projection": null
+        },
+        {
+          "code": "LOGIN",
+          "label": "Đăng nhập",
+          "projection": null
+        },
+        {
+          "code": "INSTALL",
+          "label": "Cài ứng dụng",
+          "projection": null
+        },
+        {
+          "code": "SHARE",
+          "label": "Chia sẻ màn hình",
+          "projection": null
+        },
+        {
+          "code": "NONE",
+          "label": "Không có thao tác nào trong bốn ý trên",
+          "projection": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "projection": null
+        }
+      ]
+    }
+  ]
+}
