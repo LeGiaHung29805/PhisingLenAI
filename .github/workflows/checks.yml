@@ -5,6 +5,20 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ["16", "18"]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}
+        env:
+          POSTGRES_PASSWORD: ci-disposable
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,9 +31,52 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: python scripts/setup_env.py
-      - run: uv sync --locked
-      - run: uv run --locked pytest
+      - run: uv sync --locked --group ml
+      - run: uv run --locked --group ml pytest
+        env:
+          CONTEXT_TEST_DSN: postgresql://postgres:ci-disposable@127.0.0.1:5432/postgres
+          M12_EVIDENCE_DIR: ${{ runner.temp }}/m12
+          M11_EVIDENCE_DIR: ${{ runner.temp }}/m12
+          PG_TEST_CONTAINER: ${{ job.services.postgres.id }}
+      - run: uv run --locked --group ml python -m scripts.verify_handover "${{ runner.temp }}/m12"
       - run: npm ci
+        working-directory: frontend
+      - run: npm run test:api
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
+      - name: Check the isolated demo and the production build
+        run: |
+          node scripts/check_workbench.cjs
+          node scripts/sync_workbench_dataset.cjs
+          node scripts/check_workbench_demo.cjs
+          node scripts/check_workbench_sync.cjs
+          node frontend/tests/check-build.mjs
+      - name: Install browsers for M4
+        run: node frontend/node_modules/playwright/cli.js install --with-deps --only-shell chromium firefox
+      - name: Exercise React, OIDC, two API workers and PostgreSQL
+        run: uv run --locked --group ml pytest -q --show-capture=no frontend/tests/test_assessment_browser.py frontend/tests/test_admin_browser.py
+        env:
+          CONTEXT_TEST_DSN: postgresql://postgres:ci-disposable@127.0.0.1:5432/postgres
+          M4_EVIDENCE_DIR: ${{ runner.temp }}/m4
+      - name: Exercise signed XAI and snapshot links in Chromium and Firefox
+        run: uv run --locked --group ml pytest -q --show-capture=no frontend/tests/test_assessment_browser.py
+        env:
+          CONTEXT_TEST_DSN: postgresql://postgres:ci-disposable@127.0.0.1:5432/postgres
+          M6_TEST_MODELS: "1"
+          M4_EVIDENCE_DIR: ${{ runner.temp }}/m6
+      - name: Save synthetic screenshots and redacted trace evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: m4-postgres-${{ matrix.postgres }}
+          path: |
+            ${{ runner.temp }}/m4/*.png
+            ${{ runner.temp }}/m4/browser.json
+            ${{ runner.temp }}/m4/admin/*.png
+            ${{ runner.temp }}/m4/admin/browser.json
+            ${{ runner.temp }}/m6/*.png
+            ${{ runner.temp }}/m6/browser.json
+            ${{ runner.temp }}/m12/*.json
+            ${{ runner.temp }}/m12/scenarios/*.json
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,204 @@
+{
+  "edition": "VN-SCOPE-6.1",
+  "status": "DRAFT_LOCAL",
+  "domains": {
+    "INVEST": {
+      "DISPLAY": [
+        "chưa biến động số dư",
+        "ngân hàng không nhúc nhích",
+        "chỉ có trong ví của sàn",
+        "tài khoản nhận vẫn trống",
+        "sổ phụ không có dòng mới",
+        "chưa có bút toán vào",
+        "chưa thấy tiền ở tài khoản đích",
+        "báo thành công trên sàn thôi",
+        "màn hình nhảy số thôi",
+        "tài khoản bên ngoài đứng im"
+      ],
+      "CREDITED": [
+        "sổ phụ đã có dòng tiền vào",
+        "đã cộng vào số dư khả dụng",
+        "ngân hàng ghi tăng số dư",
+        "tiền rút về tay rồi",
+        "rút được ra tài khoản thật",
+        "đã nhận vào thẻ",
+        "tiền về ví ngân hàng",
+        "số dư khả dụng tăng rồi",
+        "nhận về đủ sau khi trừ",
+        "đã có giao dịch ghi có"
+      ],
+      "FEE_EXTRA": [
+        "đòi thêm một lệnh nộp",
+        "yêu cầu gửi bù bên ngoài",
+        "ép chuyển thêm mới thông lệnh",
+        "bắt nạp để thông rút",
+        "muốn tôi ứng phí trước",
+        "yêu cầu thanh toán phí tách biệt",
+        "đòi khoản nạp mở rút",
+        "bắt chuyển ngoài lệnh",
+        "bắt đóng ở giao dịch sau",
+        "đòi tôi chuyển ngoài"
+      ],
+      "FEE_DEDUCT": [
+        "giữ lại phí từ khoản rút",
+        "cắt luôn phần phí trong lãi",
+        "phí nằm gọn trong lệnh",
+        "khấu trừ tại nguồn",
+        "thu ngay trong món rút",
+        "trừ phí vào gốc",
+        "cấn vô phần lời",
+        "tự cắt từ tiền rút",
+        "tiền rút đã trừ chi phí",
+        "bớt thẳng vào khoản rút"
+      ],
+      "topic_hints": [
+        "hùn vốn",
+        "rút phần lời",
+        "rút phần lãi",
+        "tài khoản góp vốn",
+        "tất toán vốn",
+        "lãi trên ứng dụng",
+        "lệnh rút ra",
+        "thanh lý vốn",
+        "khoản sinh lời",
+        "rút khỏi quỹ",
+        "cổ tức trên sàn",
+        "lợi tức",
+        "giải phóng vốn",
+        "tiền lời trên sàn"
+      ]
+    },
+    "JOB": {
+      "UNPAID": [
+        "cọc vẫn ở túi tôi",
+        "tiền giữ chỗ còn nguyên",
+        "chưa đưa họ xu nào",
+        "tôi chưa ứng xu nào",
+        "tui chưa bỏ tiền ra",
+        "tiền ứng còn trong ví",
+        "chưa có đồng nào đi",
+        "tôi chưa gửi họ khoản nào",
+        "chưa bỏ đồng cọc nào",
+        "chưa mất đồng ứng nào"
+      ],
+      "PART_PAID": [
+        "mới đưa đợt đầu",
+        "tôi cọc trước một ít",
+        "tôi đã đưa một phần nhỏ",
+        "tui mới ứng chút đỉnh",
+        "đã gửi một ít giữ ca",
+        "lỡ chuyển phần đầu",
+        "tôi nộp trước một phần",
+        "tôi ứng nửa suất",
+        "tôi chuyển được nửa khoản",
+        "tôi mới gửi một khúc"
+      ],
+      "CHANGED": [
+        "thay người thụ hưởng",
+        "đổi người đứng tên ví",
+        "thay chủ tài khoản thu",
+        "đổi người cầm cọc",
+        "chuyển nơi nhận ứng",
+        "thay nơi nộp tiền",
+        "đổi hẳn bên thu cọc",
+        "thay đầu mối nhận tiền",
+        "đổi chủ ví cọc",
+        "đổi sang tài khoản người khác"
+      ],
+      "SAME": [
+        "vẫn chủ ví ban đầu",
+        "chỗ thu tiền còn y như trước",
+        "không đổi người hưởng",
+        "vẫn tài khoản cọc đó",
+        "chủ ví không hề đổi",
+        "tên thụ hưởng giữ nguyên",
+        "vẫn đầu nhận lúc đầu",
+        "vẫn nộp cho bên cũ",
+        "người cầm cọc vẫn vậy",
+        "vẫn số thu lúc đăng tin"
+      ],
+      "topic_hints": [
+        "việc khoán",
+        "ca thời vụ",
+        "phí giữ việc",
+        "cọc làm việc",
+        "nhận việc tại nhà",
+        "giữ suất việc",
+        "đặt cọc giữ lịch làm",
+        "giữ chỗ làm",
+        "nhận đơn gia công",
+        "đăng ký ca",
+        "xin lịch làm",
+        "chốt suất làm",
+        "vào làm thử",
+        "việc thời vụ"
+      ]
+    },
+    "RECOVERY": {
+      "FEE_UNPAID": [
+        "chưa bỏ tiền dịch vụ",
+        "chưa chi phí truy tìm",
+        "chưa mất đồng tiền công nào",
+        "chưa thu của tôi đồng phí nào",
+        "chưa nhận phí từ tôi",
+        "chưa trả tiền truy vết",
+        "chưa gửi khoản phí hồ sơ",
+        "tôi chưa đóng tiền công",
+        "phí dịch vụ tôi chưa đưa",
+        "phí hỗ trợ vẫn ở chỗ tôi"
+      ],
+      "FEE_SENT": [
+        "đã trả công truy vết",
+        "tôi đã chi phí dịch vụ",
+        "tôi đã trả công tìm lại",
+        "tôi gửi phí dò tiền rồi",
+        "tôi đã đưa khoản phí làm hồ sơ",
+        "đã nộp tiền truy tìm",
+        "chuyển công tìm kiếm rồi",
+        "tôi đã trả phí tiếp nhận",
+        "đã ứng tiền cho dịch vụ",
+        "tôi đã thanh toán công hỗ trợ"
+      ],
+      "ACCESS_DENIED": [
+        "chặn họ bấm trên máy",
+        "đã bấm từ chối kết nối",
+        "không cho họ bấm giúp",
+        "chưa để họ bấm hộ",
+        "tôi gạt yêu cầu điều khiển",
+        "tôi từ chối quyền thao tác",
+        "tôi không cho vào thiết bị",
+        "chưa cho họ cầm máy từ xa",
+        "tôi không cấp quyền kết nối",
+        "chưa cho truy cập từ xa"
+      ],
+      "ACCESS_GIVEN": [
+        "tôi mở cho họ bấm hộ",
+        "đã cho thao tác từ xa",
+        "đã cho họ tự bấm",
+        "tôi đã đồng ý kết nối điều khiển",
+        "tôi cho họ vào thao tác",
+        "tôi đã cho phép điều khiển",
+        "tôi để họ bấm trên máy",
+        "tôi cho họ dùng máy từ xa",
+        "tôi chấp nhận để họ điều khiển",
+        "tôi cho điều khiển điện thoại rồi"
+      ],
+      "topic_hints": [
+        "dò lại tiền",
+        "lấy lại khoản bị lừa",
+        "truy dòng tiền",
+        "truy tìm khoản đã mất",
+        "phí đòi lại",
+        "đòi hộ tiền",
+        "đi tìm tiền bị gạt",
+        "giúp lấy lại tiền",
+        "hứa đòi lại",
+        "kéo lại tiền",
+        "tìm lại khoản bị gạt",
+        "nhận đòi hộ",
+        "trợ giúp sau khi bị lừa",
+        "hỗ trợ lấy lại tiền"
+      ]
+    }
+  }
+}

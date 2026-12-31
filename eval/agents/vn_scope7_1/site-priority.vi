@@ -1,0 +1,42 @@
+RECOVERY|Trang dịch vụ nhận giúp lấy lại số tiền bị mất khi làm nhiệm vụ nhận việc qua mạng.
+Q41_SELF|Tui tự liên hệ nhóm luật sư này trước chớ họ không tìm tui.
+-|Quên mất ai liên hệ trước rồi, có thể là bên hỗ trợ tìm tới trước.
+Q42_NOT_ASKED|Bữa ni bên giúp đỡ chưa ai đòi tiền hết nghe.
+-|Tin cũ là họ đòi ứng phí nhận việc, còn đội tìm tiền thì chưa rõ răng.
+Q41_INBOUND|Mình chẳng nhờ, có người tự nhắn hỏi vụ của mình hồi sáng.
+-|Mình chỉ hỏi hộ bé em, bên đó chủ động gọi chứ em chưa kể rõ.
+INVEST|Màn hình đầu tư có nút rút vốn và lịch sử rút lãi, bên dưới là mục hỗ trợ.
+Q35_CREDITED|Lệnh hồi khuya qua nay ngân hàng đã ghi có, tiền đã về rồi.
+-|Chị tôi thấy tiền đã về tài khoản, còn tôi chưa xem ngân hàng.
+Q36_INFO|Tui mới xem biểu phí thôi, chưa ai nhắn gì hết.
+-|Không nhớ họ bắt chuyển phí trước hay chỉ thông báo biểu phí nữa.
+-|Giả sử tiền có về thì mình tin được sàn không ta.
+Q36_TRANSFER|Họ yêu cầu nộp riêng khoản thuế mới rút được vốn.
+JOB|Trang tuyển dụng cộng tác viên quảng cáo việc làm tại nhà, hoa hồng từng đơn và tiền công hằng tuần.
+Q25_REQUIRED|Chỗ này bảo phải bỏ vốn trước mới nhận việc đó anh.
+-|Tui không nhớ rõ có phải ứng tiền nhận việc hay là bên khác.
+Q26_LOCKED|Bây giờ bắt nạp thêm thì em mới rút được tiền công của cả tuần.
+-|Nghe kể là đã nhận lương không cần nạp, tui chưa tham gia.
+Q25_NO_FEE|Phỏng vấn không mất phí, họ cũng không đòi em đặt cọc.
+-|Người đăng bài trích lời người làm cũ, họ trả rồi không cần nạp nữa.
+RECOVERY|Một tổ tư vấn chào mời thu hồi khoản tiền từng chuyển cho một sàn đầu tư có cam kết lợi nhuận.
+Q41_SELF|Tôi là người gọi hỏi họ trước, lúc trưa tại văn phòng.
+-|Tôi hỏi hộ người bị mất, không phải chính tôi nhờ bên đó.
+Q42_ASKED|Bên ni đòi phí trước để họ mở hồ sơ giúp tui lấy lại tiền.
+-|Tôi quên mất họ có đòi phí trước hay không, chờ lục lại tin đã.
+-|Họ nhắc phải nộp tiền hồi vụ trước, không biết giờ có bắt đóng nữa không.
+Q41_INBOUND|Họ chủ động liên hệ qua thư điện tử, tôi không tìm họ.
+JOB|Bảng giao nhiệm vụ nhận việc sau khi ứng viên hoàn tất hồ sơ, có mục thoả thuận thanh toán.
+-|Không phải tui bị bắt nộp tiền, tui đang hỏi hộ cho bạn cùng trọ.
+Q26_RECEIVED|Tớ đã lĩnh lương tháng rồi mà không phải chuyển khoản gì.
+-|Nạp hồ sơ xin việc thôi chứ tui chưa nói gì về tiền.
+Q25_REQUIRED|Em phải ứng tiền nhận việc này, được bảo xong ca sẽ trả.
+Q26_LOCKED|Để rút lương họ bắt đóng thêm tiền bảo đảm.
+-|Chẳng nhớ rành họ trả rồi hay chưa trả công nữa.
+INVEST|Trang tài khoản đầu tư hiện bảng lợi nhuận và mục rút lãi theo tháng.
+-|Ban tui ke lai la tai khoan da duoc cong tien, chua phai tui dau.
+Q35_DISPLAY|Trên sàn báo thành công chứ ngân hàng chưa thấy tiền vào.
+-|Ko nhớ chuyện bắt chuyển phí riêng là đợt này hay từ hồi năm ngoái.
+Q36_TRANSFER|Phải đóng phí riêng để được mở khóa rút lãi hôm nay.
+-|Đang đọc ví dụ về người bị yêu cầu nộp thuế rồi mới rút được.
+Q36_INFO|Có niêm yết bảng phí cho từng kỳ, em mới đọc tới đấy.

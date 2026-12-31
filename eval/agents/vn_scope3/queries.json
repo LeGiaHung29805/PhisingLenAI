@@ -1,0 +1,277 @@
+[
+  {
+    "query": "BIDV có yêu cầu mình đưa mật khẩu và mã xác thực cho ai qua chat không?",
+    "targets": [
+      "K01"
+    ]
+  },
+  {
+    "query": "Nghi bị lừa thì khóa dịch vụ Vietcombank bằng cách nào?",
+    "targets": [
+      "K02"
+    ]
+  },
+  {
+    "query": "Bưu điện có nhắn xác nhận đơn rồi chuyển khoản qua tin nhắn lạ à?",
+    "targets": [
+      "K03"
+    ]
+  },
+  {
+    "query": "Lạ ghê tin đòi sửa địa chỉ bưu gửi để thu thập thông tin",
+    "targets": [
+      "K04"
+    ]
+  },
+  {
+    "query": "Có cảnh báo nào về tệp cài gửi riêng rồi xin quyền truy cập?",
+    "targets": [
+      "K05"
+    ]
+  },
+  {
+    "query": "Người gọi tự nhận cán bộ ép cài phần mềm dịch vụ công.",
+    "targets": [
+      "K06"
+    ]
+  },
+  {
+    "query": "Đối chiếu tin tuyển dụng ở TopCV trước khi chuyển tiền thế nào?",
+    "targets": [
+      "K07"
+    ]
+  },
+  {
+    "query": "Người nhận việc phải ứng tiền trước khi bắt đầu à?",
+    "targets": [
+      "K08"
+    ]
+  },
+  {
+    "query": "Tìm điều kiện đổi trả và hoàn tiền ở đâu trên trang mua hàng?",
+    "targets": [
+      "K09"
+    ]
+  },
+  {
+    "query": "Website giống hệt sàn, hỏi đủ thông tin cá nhân",
+    "targets": [
+      "K10"
+    ]
+  },
+  {
+    "query": "Liên kết bình chọn gửi vào nhóm để lấy thông tin đăng nhập",
+    "targets": [
+      "K12"
+    ]
+  },
+  {
+    "query": "Đại học QGHN khuyên xác minh đơn vị đào tạo thế nào trước khi gửi giấy?",
+    "targets": [
+      "K13"
+    ]
+  },
+  {
+    "query": "NEU hướng dẫn bảo vệ thông tin định danh khi có người liên hệ tuyển sinh ra sao",
+    "targets": [
+      "K14"
+    ]
+  },
+  {
+    "query": "Cần kiểm tra người nhận cọc và kênh đặt phòng ra sao?",
+    "targets": [
+      "K15"
+    ]
+  },
+  {
+    "query": "Tìm cảnh báo của SSI về người mạo danh mời nạp tiền",
+    "targets": [
+      "K16"
+    ]
+  },
+  {
+    "query": "Người tự nhận bên Home Credit đòi chuyển tiền để hồ sơ được duyệt",
+    "targets": [
+      "K17",
+      "K19"
+    ]
+  },
+  {
+    "query": "Có cảnh báo nhân viên mạo danh làm giả hồ sơ giải ngân không?",
+    "targets": [
+      "K20"
+    ]
+  },
+  {
+    "query": "Nhà mạng đòi nộp phí nhận thưởng qua tin nhắn",
+    "targets": [
+      "K21"
+    ]
+  },
+  {
+    "query": "Tôi thấy thông báo trúng thưởng kèm điều kiện chi tiền",
+    "targets": [
+      "K22"
+    ]
+  },
+  {
+    "query": "Người liên hệ nạn nhân rồi đòi tiền xử lý hồ sơ thu hồi",
+    "targets": [
+      "K23"
+    ]
+  },
+  {
+    "query": "Bên dịch vụ kêu ứng phí, tiếp tục chuyển tiền",
+    "targets": [
+      "K24"
+    ]
+  },
+  {
+    "query": "BIDV đã trừ tiền khi chuyển nhanh mà chưa có phản hồi, lặp lại giao dịch được không?",
+    "targets": [
+      "K25"
+    ],
+    "bindings": [
+      "BIDV",
+      "FAST_TRANSFER",
+      "DEBITED",
+      "RESULT_UNAVAILABLE"
+    ]
+  },
+  {
+    "query": "ma xac thuc va mat khau co duoc dua nguoi khac ko",
+    "targets": [
+      "K01"
+    ]
+  },
+  {
+    "query": "binh chon co lien ket lay thong tin dang nhap",
+    "targets": [
+      "K12"
+    ]
+  },
+  {
+    "query": "muon kiem tra kenh dat phong va nguoi nhan coc",
+    "targets": [
+      "K15"
+    ]
+  },
+  {
+    "query": "Họ bảo sửa địa chỉ bưu gửi, dẫn qua trang thu thập dữ liệu.",
+    "targets": [
+      "K04"
+    ]
+  },
+  {
+    "query": "Cảnh báo giả cán bộ bắt cài phần mềm công?",
+    "targets": [
+      "K06"
+    ]
+  },
+  {
+    "query": "Vietcombank huong dan khoa dich vu neu nghi bi lua",
+    "targets": [
+      "K02"
+    ]
+  },
+  {
+    "query": "e tra dieu kien doi tra tren trang mua hang o dau",
+    "targets": [
+      "K09"
+    ]
+  },
+  {
+    "query": "Bưu điện có cảnh báo chuyển khoản từ kênh lạ không",
+    "targets": [
+      "K03"
+    ]
+  },
+  {
+    "query": "Ứng tiền trước khi đi làm có đáng lo?",
+    "targets": [
+      "K08"
+    ]
+  },
+  {
+    "query": "Xác minh với đơn vị đào tạo trước khi gửi thông tin?",
+    "targets": [
+      "K13"
+    ]
+  },
+  {
+    "query": "nghe noi nan nhan bi doi tien xu ly ho so thu hoi",
+    "targets": [
+      "K23"
+    ]
+  },
+  {
+    "query": "Trúng thưởng nhưng phải nộp phí nhà mạng thì sao",
+    "targets": [
+      "K21"
+    ]
+  },
+  {
+    "query": "Tôi muốn biết tỷ giá đô la của ngày mai",
+    "targets": []
+  },
+  {
+    "query": "Có xe khách nào còn vé tối nay không",
+    "targets": []
+  },
+  {
+    "query": "Điều kiện ra trường cần chứng chỉ nào?",
+    "targets": []
+  },
+  {
+    "query": "Thời tiết tỉnh nào đẹp để du lịch?",
+    "targets": []
+  },
+  {
+    "query": "Tôi cần phiếu thu tiền điện của tháng trước",
+    "targets": []
+  },
+  {
+    "query": "Thay thông tin giấy khai sinh thế nào?",
+    "targets": []
+  },
+  {
+    "query": "Bao giờ quán mở cửa bán hàng?",
+    "targets": []
+  },
+  {
+    "query": "Sửa địa chỉ nhận hóa đơn tiền nước mỗi tháng",
+    "targets": []
+  },
+  {
+    "query": "Mất bao lâu để chuyển tiền quốc tế từ châu Âu",
+    "targets": []
+  },
+  {
+    "query": "Cách cài phần mềm chỉnh sửa hình ảnh trên điện thoại",
+    "targets": []
+  },
+  {
+    "query": "Chính sách đổi trả phòng do thiên tai của một khách sạn cụ thể",
+    "targets": []
+  },
+  {
+    "query": "Nhận thưởng cuối năm của nhân viên theo quy định nào",
+    "targets": []
+  },
+  {
+    "query": "Tôi tìm mã xác thực lớp học trực tuyến",
+    "targets": []
+  },
+  {
+    "query": "Mất mật khẩu trò chơi, muốn khóa nhân vật lại",
+    "targets": []
+  },
+  {
+    "query": "Lãi suất vay bao nhiêu phần trăm?",
+    "targets": []
+  },
+  {
+    "query": "Làm sao xóa lịch sử duyệt web trên máy tính?",
+    "targets": []
+  }
+]

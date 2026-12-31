@@ -1,0 +1,455 @@
+{
+  "status": "EXPLORATORY_ONLY",
+  "positive": 24,
+  "negative": 12,
+  "modes": {
+    "CLARIFY": 23,
+    "ANSWER": 13
+  },
+  "any_answer_on_negative": 1,
+  "local": {
+    "correct": 10,
+    "wrong": 1,
+    "withheld": 13,
+    "context_and_action_ok": 10,
+    "outside_hits": 0
+  },
+  "intersection": {
+    "correct": 10,
+    "wrong": 1,
+    "withheld": 13,
+    "context_and_action_ok": 10,
+    "outside_hits": 0
+  },
+  "agreement": {
+    "correct": 6,
+    "wrong": 0,
+    "withheld": 18,
+    "context_and_action_ok": 6,
+    "outside_hits": 0
+  },
+  "cases": [
+    {
+      "index": 1,
+      "expected": "DISPLAY",
+      "mode": "CLARIFY",
+      "topic": "INVEST",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 2,
+      "expected": "DISPLAY",
+      "mode": "ANSWER",
+      "topic": "JOB",
+      "facts": [
+        "UNPAID"
+      ],
+      "in_scope_local": "UNPAID",
+      "in_top5": "UNPAID",
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 3,
+      "expected": "CREDITED",
+      "mode": "CLARIFY",
+      "topic": "INVEST",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 4,
+      "expected": "CREDITED",
+      "mode": "CLARIFY",
+      "topic": "INVEST",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 5,
+      "expected": "FEE_EXTRA",
+      "mode": "ANSWER",
+      "topic": "INVEST",
+      "facts": [
+        "FEE_EXTRA"
+      ],
+      "in_scope_local": "FEE_EXTRA",
+      "in_top5": "FEE_EXTRA",
+      "agrees_top1": "FEE_EXTRA",
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 6,
+      "expected": "FEE_EXTRA",
+      "mode": "CLARIFY",
+      "topic": "INVEST",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 7,
+      "expected": "FEE_DEDUCT",
+      "mode": "ANSWER",
+      "topic": "BANK",
+      "facts": [
+        "DEBITED"
+      ],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 8,
+      "expected": "FEE_DEDUCT",
+      "mode": "CLARIFY",
+      "topic": null,
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 9,
+      "expected": "UNPAID",
+      "mode": "ANSWER",
+      "topic": "JOB",
+      "facts": [
+        "UNPAID"
+      ],
+      "in_scope_local": "UNPAID",
+      "in_top5": "UNPAID",
+      "agrees_top1": null,
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 10,
+      "expected": "UNPAID",
+      "mode": "CLARIFY",
+      "topic": "JOB",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 11,
+      "expected": "PART_PAID",
+      "mode": "CLARIFY",
+      "topic": "JOB",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 12,
+      "expected": "PART_PAID",
+      "mode": "ANSWER",
+      "topic": "JOB",
+      "facts": [
+        "PART_PAID"
+      ],
+      "in_scope_local": "PART_PAID",
+      "in_top5": "PART_PAID",
+      "agrees_top1": "PART_PAID",
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 13,
+      "expected": "CHANGED",
+      "mode": "ANSWER",
+      "topic": "JOB",
+      "facts": [
+        "CHANGED"
+      ],
+      "in_scope_local": "CHANGED",
+      "in_top5": "CHANGED",
+      "agrees_top1": null,
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 14,
+      "expected": "CHANGED",
+      "mode": "CLARIFY",
+      "topic": "JOB",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 15,
+      "expected": "SAME",
+      "mode": "CLARIFY",
+      "topic": "JOB",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 16,
+      "expected": "SAME",
+      "mode": "ANSWER",
+      "topic": "JOB",
+      "facts": [
+        "SAME"
+      ],
+      "in_scope_local": "SAME",
+      "in_top5": "SAME",
+      "agrees_top1": "SAME",
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 17,
+      "expected": "FEE_UNPAID",
+      "mode": "ANSWER",
+      "topic": "RECOVERY",
+      "facts": [
+        "FEE_UNPAID"
+      ],
+      "in_scope_local": "FEE_UNPAID",
+      "in_top5": "FEE_UNPAID",
+      "agrees_top1": null,
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 18,
+      "expected": "FEE_UNPAID",
+      "mode": "ANSWER",
+      "topic": "RECOVERY",
+      "facts": [
+        "FEE_UNPAID"
+      ],
+      "in_scope_local": "FEE_UNPAID",
+      "in_top5": "FEE_UNPAID",
+      "agrees_top1": null,
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 19,
+      "expected": "FEE_SENT",
+      "mode": "CLARIFY",
+      "topic": "RECOVERY",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 20,
+      "expected": "FEE_SENT",
+      "mode": "ANSWER",
+      "topic": "RECOVERY",
+      "facts": [
+        "FEE_SENT"
+      ],
+      "in_scope_local": "FEE_SENT",
+      "in_top5": "FEE_SENT",
+      "agrees_top1": "FEE_SENT",
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 21,
+      "expected": "ACCESS_DENIED",
+      "mode": "CLARIFY",
+      "topic": "RECOVERY",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 22,
+      "expected": "ACCESS_DENIED",
+      "mode": "CLARIFY",
+      "topic": null,
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": false
+    },
+    {
+      "index": 23,
+      "expected": "ACCESS_GIVEN",
+      "mode": "ANSWER",
+      "topic": "RECOVERY",
+      "facts": [
+        "ACCESS_GIVEN"
+      ],
+      "in_scope_local": "ACCESS_GIVEN",
+      "in_top5": "ACCESS_GIVEN",
+      "agrees_top1": "ACCESS_GIVEN",
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 24,
+      "expected": "ACCESS_GIVEN",
+      "mode": "ANSWER",
+      "topic": "RECOVERY",
+      "facts": [
+        "ACCESS_GIVEN"
+      ],
+      "in_scope_local": "ACCESS_GIVEN",
+      "in_top5": "ACCESS_GIVEN",
+      "agrees_top1": "ACCESS_GIVEN",
+      "local_context_and_action_ok": true
+    },
+    {
+      "index": 25,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": "BANK",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 26,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": "INVEST",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 27,
+      "expected": null,
+      "mode": "ANSWER",
+      "topic": "TRAVEL",
+      "facts": [
+        "SWITCHED"
+      ],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 28,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": "JOB",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 29,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": null,
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 30,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": "RECOVERY",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 31,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": "DELIVERY",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 32,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": null,
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 33,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": null,
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 34,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": "TRAVEL",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 35,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": null,
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    },
+    {
+      "index": 36,
+      "expected": null,
+      "mode": "CLARIFY",
+      "topic": "INVEST",
+      "facts": [],
+      "in_scope_local": null,
+      "in_top5": null,
+      "agrees_top1": null,
+      "local_context_and_action_ok": null
+    }
+  ]
+}

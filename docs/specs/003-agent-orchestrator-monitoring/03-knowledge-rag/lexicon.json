@@ -1,0 +1,139 @@
+{
+  "edition": "EVENT-VI-1",
+  "scope": "DRAFT_ONLY",
+  "kind": "lexicon",
+  "items": [
+    {
+      "id": "LEX01",
+      "event": "EV01",
+      "cues": [
+        "làm ngay",
+        "làm gấp"
+      ],
+      "exclude": [
+        "thời hạn trên trang"
+      ]
+    },
+    {
+      "id": "LEX02",
+      "event": "EV02",
+      "cues": [
+        "người lạ",
+        "chưa từng quen"
+      ],
+      "exclude": [
+        "người lạ trong ví dụ"
+      ]
+    },
+    {
+      "id": "LEX03",
+      "event": "EV03",
+      "cues": [
+        "xin mã xác nhận",
+        "đòi mật khẩu"
+      ],
+      "exclude": [
+        "mã đơn hàng"
+      ]
+    },
+    {
+      "id": "LEX04",
+      "event": "EV04",
+      "cues": [
+        "tự xưng",
+        "nói là nhân viên"
+      ],
+      "exclude": [
+        "logo trên trang"
+      ]
+    },
+    {
+      "id": "LEX05",
+      "event": "EV05",
+      "cues": [
+        "tự gọi tổng đài",
+        "tự đối chiếu"
+      ],
+      "exclude": [
+        "hỏi lại người gửi"
+      ]
+    },
+    {
+      "id": "LEX06",
+      "event": "EV06",
+      "cues": [
+        "cài từ link khác",
+        "cài qua đường dẫn khác"
+      ],
+      "exclude": [
+        "cửa hàng ứng dụng"
+      ]
+    },
+    {
+      "id": "LEX07",
+      "event": "EV07",
+      "cues": [
+        "hứa tặng thêm",
+        "hứa trả thưởng"
+      ],
+      "exclude": [
+        "quảng cáo trên trang"
+      ]
+    },
+    {
+      "id": "LEX13",
+      "event": "EV13",
+      "cues": [
+        "đã chuyển tiền",
+        "đã trả đủ"
+      ],
+      "exclude": [
+        "chưa chuyển tiền"
+      ]
+    },
+    {
+      "id": "LEX14",
+      "event": "EV14",
+      "cues": [
+        "đã gửi mã xác nhận",
+        "đã đưa mật khẩu"
+      ],
+      "exclude": [
+        "gửi mã đơn hàng"
+      ]
+    },
+    {
+      "id": "LEX15",
+      "event": "EV15",
+      "cues": [
+        "đã cài ứng dụng",
+        "đã cài app"
+      ],
+      "exclude": [
+        "chỉ tải về"
+      ]
+    },
+    {
+      "id": "LEX17",
+      "event": "EV17",
+      "cues": [
+        "đang chờ đơn",
+        "đang đợi giao hàng"
+      ],
+      "exclude": [
+        "không có đơn"
+      ]
+    },
+    {
+      "id": "LEX18",
+      "event": "EV18",
+      "cues": [
+        "đổi tài khoản nhận",
+        "đổi bên nhận tiền"
+      ],
+      "exclude": [
+        "đổi tên hiển thị"
+      ]
+    }
+  ]
+}

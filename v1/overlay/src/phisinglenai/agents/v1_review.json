@@ -1,0 +1,158 @@
+{
+  "sources": {
+    "secreview": {
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated",
+      "title": "How Fees and Expenses Affect Your Investment Portfolio – Investor Bulletin | Investor.gov",
+      "retrieved_utc": "2026-12-29T09:01:00.524228+00:00",
+      "payload_sha256": "e4b68d76219b5e2356edc431e0161a6616423d2d4f10f604a519178d7211e2b9",
+      "id": "secreview",
+      "blocks": 149,
+      "size": 58372
+    },
+    "mbsfee": {
+      "url": "https://www.mbs.com.vn/bieu-phi-giao-dich/",
+      "title": "Biểu phí giao dịch - MBS",
+      "retrieved_utc": "2026-12-29T08:55:19.697557+00:00",
+      "payload_sha256": "7a198dfec96a64133a6d7a20009eac62a84eec129c92476dfaa518feb95fbe2a",
+      "id": "mbsfee",
+      "blocks": 211,
+      "size": 139695
+    },
+    "vcbf": {
+      "url": "https://www.vcbf.com/quy-mo/hoi-dap/",
+      "title": "Các Câu Hỏi Thường Gặp Về Đầu Tư Quỹ Mở | VCBF",
+      "retrieved_utc": "2026-12-29T08:59:09.350729+00:00",
+      "payload_sha256": "dc427b162cf2e5e95f5cdd8c719ced870e66d29ba8990c590ecf5ad272aa2850",
+      "id": "vcbf",
+      "blocks": 362,
+      "size": 129423
+    },
+    "secfees": {
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/advance-fee-fraud",
+      "title": "Advance Fee Fraud | Investor.gov",
+      "retrieved_utc": "2026-12-29T08:55:19.809620+00:00",
+      "payload_sha256": "fe859a2f63489e4b5885ef9c7d271e527c614b159ac3bb918e217ca1d95ef50e",
+      "id": "secfees",
+      "blocks": 135,
+      "size": 59212
+    },
+    "vnaccount": {
+      "url": "https://mps.gov.vn/bai-viet/canh-giac-voi-chieu-tro-tuyen-dung-viec-nhe-luong-cao-de-thue-muon-tai-khoan-ngan-hang-1792292719",
+      "title": "Cảnh giác với chiêu trò tuyển dụng “việc nhẹ, lương cao” để thuê, mượn tài khoản ngân hàng",
+      "retrieved_utc": "2026-12-29T09:02:05.169158+00:00",
+      "payload_sha256": "108cad23061787d4031437c17517d17db3cd407e88d097e41d8a4a3aa1101bf9",
+      "id": "vnaccount",
+      "blocks": 101,
+      "size": 425374
+    },
+    "vncase": {
+      "url": "https://vksbacninh.gov.vn/chuyendephapluat/59/15898",
+      "title": "Một số vấn đề về kiểm sát chứng cứ điện tử trong các vụ án lừa đảo chiếm đoạt tài sản sử dụng công nghệ cao | VIỆN KIỂM SÁT NHÂN DÂN TỈNH BẮC NINH",
+      "retrieved_utc": "2026-12-29T09:01:00.621979+00:00",
+      "payload_sha256": "0e7df87040757ee9156d6dcba07d6a6acf8963ffa65bd7952cf5db31e4e65e50",
+      "id": "vncase",
+      "blocks": 96,
+      "size": 70135
+    },
+    "vndak": {
+      "url": "https://congan.daklak.gov.vn/hoat-dong-cua-dia-phuong/canh-giac-cuoc-goi-gia-danh-cong-an-yeu-cau-chuyen-tien-de-xac-minh-vu-an-15052.html",
+      "title": "Cảnh giác cuộc gọi giả danh Công an yêu cầu chuyển tiền để “xác minh vụ án”",
+      "retrieved_utc": "2026-12-29T09:00:59.897284+00:00",
+      "payload_sha256": "36e38d6c28dd885f771a922cc8df4173392800eaced2f17be7fdf1a5120f3228",
+      "id": "vndak",
+      "blocks": 66,
+      "size": 65076
+    }
+  },
+  "steps": {
+    "FEE_DEDUCT.terms": {
+      "scope": "Đối chiếu phí trên xác nhận giao dịch và biểu phí đúng dịch vụ, đúng kỳ. Không kết luận số tiền của người hỏi. SEC minh họa cách kiểm tra, MBS chỉ áp dụng cho dịch vụ ghi trong biểu phí.",
+      "locators": [
+        {
+          "source": "secreview",
+          "block": 81,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "4719c584ac8e3cc60b9d6fbecb8a08060c31c5b03fe71ab041ed4c2c4324020c",
+          "span_sha256": "62a740095924009ea48d19700a98649176c247594433c85ab01fdc206300dad4"
+        },
+        {
+          "source": "mbsfee",
+          "block": 179,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "5f2572ee380d6391484ba6d6c88d97a7fab6e03a732349048f1ba0df7d3d1915",
+          "span_sha256": "5f2572ee380d6391484ba6d6c88d97a7fab6e03a732349048f1ba0df7d3d1915"
+        }
+      ]
+    },
+    "FEE_DEDUCT.limit": {
+      "scope": "VCBF minh họa trường hợp trừ phí vào tiền nhận. SEC mô tả yêu cầu trả trước. Chưa có dữ kiện người dùng được yêu cầu chuyển riêng. Không suy rộng chính sách VCBF.",
+      "locators": [
+        {
+          "source": "vcbf",
+          "block": 340,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "623e5991808e41ea11d2381cc1843957774b618da4d00a977fda4e92f8fab2f1",
+          "span_sha256": "b4123869487faadf9ac7f8278c3bda86a49384226b272009a30f86f8b721765a"
+        },
+        {
+          "source": "secfees",
+          "block": 114,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "e57ee25dc45ae65a328622d17077312cbe7d0f0bdfb00768f154d77b7eb3a5c1",
+          "span_sha256": "e7c45886bd2ec58b03191bdd41018673f2bb19b45f3e765ac9d16d21ad90d720"
+        }
+      ]
+    },
+    "SAME.limit": {
+      "scope": "Cần xác minh đơn vị và người tuyển qua kênh độc lập. Số tài khoản chưa đổi chỉ là dữ kiện tự khai, không đủ xác nhận danh tính.",
+      "locators": [
+        {
+          "source": "vnaccount",
+          "block": 19,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "b842859b00dd086fabe3226682c1ace270044c2d40462c56382ef25200d019b7",
+          "span_sha256": "f9f1c23fdb50d87b4a90302c0f51800259c8a5956ba7d3e115749ccceb5503a8"
+        }
+      ]
+    },
+    "FEE_UNPAID.separate": {
+      "scope": "Ghép cảnh báo lừa lần hai với nguyên tắc đối chiếu từng giao dịch. Không gán khoản đã mất cho bên hỗ trợ khi chưa có xác nhận trả phí.",
+      "locators": [
+        {
+          "source": "vncase",
+          "block": 52,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "2e368907915f7a08b2e09a54902350971e35c2b00940350288fc0b694e8835e2",
+          "span_sha256": "83549446d81303a88b737fa0b913daedfc4fefba06959f82f65c3757a4ff19fc"
+        }
+      ]
+    },
+    "FEE_SENT.records": {
+      "scope": "Cơ quan Công an khuyến cáo giữ chứng từ. Nguồn kiểm sát phân biệt từng lần chuyển trong xử lý chứng cứ. Việc tách hai bộ chứng từ là cách triển khai của V1.",
+      "locators": [
+        {
+          "source": "vndak",
+          "block": 23,
+          "begin": 0,
+          "end": 1,
+          "block_sha256": "afb0814accc137b300dc05481ed59e1227af31e3c4fcdc1fa694e9d7a8b84e55",
+          "span_sha256": "01ef2a31563c197f9b7cf7a31e4c4c3a85d08298c057f698258e1fdce5f4806a"
+        },
+        {
+          "source": "vncase",
+          "block": 52,
+          "begin": 1,
+          "end": 2,
+          "block_sha256": "2e368907915f7a08b2e09a54902350971e35c2b00940350288fc0b694e8835e2",
+          "span_sha256": "83549446d81303a88b737fa0b913daedfc4fefba06959f82f65c3757a4ff19fc"
+        }
+      ]
+    }
+  }
+}

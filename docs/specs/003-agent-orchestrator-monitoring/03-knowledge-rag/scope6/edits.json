@@ -1,0 +1,511 @@
+{
+  "edition": "VN-SCOPE-6",
+  "status": "DRAFT_LOCAL",
+  "fields": {
+    "INVEST": [
+      [
+        "thực nhận tiền rút",
+        "số dư ở ngân hàng",
+        "tình trạng lệnh rút",
+        "số trên màn hình",
+        "đã báo có",
+        "đã cộng tiền",
+        "về ví thật",
+        "dòng ở sổ phụ",
+        "phần tiền về",
+        "tiền vào thẻ",
+        "ngân hàng",
+        "khoản rút hiện",
+        "tài khoản nhận",
+        "sàn hiển thị",
+        "bút toán",
+        "rút thành công",
+        "thực về",
+        "tiền vô",
+        "tiền ra",
+        "chuyện nhận tiền",
+        "việc nhận tiền",
+        "biến động số dư"
+      ],
+      [
+        "cách thu phí",
+        "phí",
+        "thuế",
+        "tiền mở khóa",
+        "khoản gửi ngoài",
+        "khấu trừ",
+        "trừ từ tiền rút",
+        "tự nộp",
+        "chuyển riêng",
+        "gửi ngoài",
+        "trả ngoài",
+        "đóng thêm",
+        "cắt thẳng",
+        "cấn vào",
+        "ăn vào tiền lãi",
+        "thu riêng",
+        "tiền bảo chứng",
+        "lệ phí",
+        "khoản phải nộp",
+        "nộp thêm"
+      ]
+    ],
+    "JOB": [
+      [
+        "số đã nộp",
+        "tiền ứng",
+        "tiền giữ chỗ",
+        "mức đã chuyển",
+        "nộp",
+        "gửi trước",
+        "cọc",
+        "đặt trước",
+        "đã đưa",
+        "đã chuyển",
+        "chưa chuyển",
+        "tiền giữ ca",
+        "phần đã gửi",
+        "ứng một ít",
+        "đóng tiền",
+        "chuyển một phần",
+        "gửi tiền",
+        "tiền tạm ứng",
+        "chuyển trước",
+        "trả trước",
+        "chưa gửi"
+      ],
+      [
+        "người thu cọc",
+        "nơi nhận cọc",
+        "bên thụ hưởng",
+        "người nhận",
+        "đổi số",
+        "đổi ví",
+        "số nhận",
+        "ví mới",
+        "ví cũ",
+        "ví nhận",
+        "đầu nhận",
+        "đích chuyển",
+        "chủ ví",
+        "tài khoản",
+        "thay người thu",
+        "nơi thu",
+        "đầu thu",
+        "chỗ nhận",
+        "chỗ thu",
+        "tk nhận",
+        "chủ tài khoản",
+        "chuyển cho ai",
+        "số cũ",
+        "bên thu",
+        "đổi chỗ",
+        "chỗ nộp",
+        "nơi nộp",
+        "ví thu",
+        "nơi nhận",
+        "chuyển qua đâu"
+      ]
+    ],
+    "RECOVERY": [
+      [
+        "phí",
+        "tiền công",
+        "công đòi",
+        "thù lao",
+        "tiền hồ sơ",
+        "tiền làm hồ sơ",
+        "khoản chuyển thêm",
+        "tiền dịch vụ",
+        "tiền trả cho",
+        "tiền nhóm thu",
+        "khoản nộp",
+        "đã nộp",
+        "đã gửi tiền",
+        "đã trả",
+        "đã chuyển",
+        "chưa gửi",
+        "chưa nộp",
+        "chưa trả",
+        "chưa chuyển",
+        "tiền đã gửi",
+        "tiền cho bên hỗ trợ",
+        "khoản dịch vụ"
+      ],
+      [
+        "vào máy",
+        "vào điện thoại",
+        "quyền",
+        "điều khiển",
+        "thiết bị",
+        "tự thao tác",
+        "remote",
+        "dùng máy",
+        "màn hình",
+        "truy cập",
+        "bấm cho phép",
+        "thao tác hộ",
+        "mở máy",
+        "cho họ bấm",
+        "nắm máy",
+        "cầm máy",
+        "máy tính",
+        "điều khiển từ xa",
+        "máy từ xa",
+        "tự bấm",
+        "cho truy cập",
+        "can thiệp máy"
+      ]
+    ],
+    "BANK": [
+      [
+        "trừ tiền",
+        "tài khoản trừ",
+        "bị trừ",
+        "đang chờ",
+        "chờ",
+        "số dư",
+        "treo",
+        "lệnh chuyển",
+        "lệnh chờ",
+        "chưa trừ",
+        "đã trừ"
+      ],
+      [
+        "người nhận",
+        "đầu nhận",
+        "bên nhận",
+        "bên kia",
+        "đã nhận",
+        "có tiền",
+        "thấy tiền",
+        "tiền về",
+        "báo nhận",
+        "chưa nhận",
+        "báo có"
+      ]
+    ],
+    "SHOP": [
+      [
+        "hoàn đủ",
+        "hoàn lại",
+        "hoàn một phần",
+        "số tiền",
+        "tiền trả lại",
+        "tiền hoàn",
+        "mức hoàn",
+        "trả đủ",
+        "phần tiền",
+        "hoàn hết",
+        "hoàn tiền"
+      ],
+      [
+        "liên lạc",
+        "nhắn riêng",
+        "kênh",
+        "ngoài sàn",
+        "trong đơn",
+        "trao đổi",
+        "đường dẫn",
+        "trang riêng",
+        "trên sàn",
+        "chỗ nhắn",
+        "liên hệ"
+      ]
+    ],
+    "DELIVERY": [
+      [
+        "nhiều kiện",
+        "một kiện",
+        "số kiện",
+        "số gói",
+        "số thùng",
+        "chia ra",
+        "kiện lẻ",
+        "tách ra",
+        "gói chung",
+        "gộp"
+      ],
+      [
+        "mã",
+        "ký tự",
+        "số vận đơn",
+        "đối chiếu",
+        "khớp",
+        "trùng",
+        "dãy số"
+      ]
+    ],
+    "EDU": [
+      [
+        "đứng tên",
+        "nộp hộ",
+        "ai học",
+        "tên người học",
+        "nộp giùm",
+        "hồ sơ của",
+        "tên học viên",
+        "người đăng ký"
+      ],
+      [
+        "ảnh",
+        "bản chụp",
+        "đã gửi",
+        "tải lên",
+        "gửi giấy tờ",
+        "trong máy"
+      ]
+    ],
+    "LOAN": [
+      [
+        "giải ngân",
+        "báo duyệt",
+        "nhận tiền",
+        "tiền về",
+        "tin duyệt",
+        "số dư",
+        "tiền vào",
+        "được duyệt",
+        "nhận vốn"
+      ],
+      [
+        "đứng tên",
+        "bên vay",
+        "ký vay",
+        "người vay",
+        "tên người",
+        "ai vay",
+        "vay hộ",
+        "người nhà"
+      ]
+    ],
+    "TRAVEL": [
+      [
+        "phiếu đặt",
+        "giữ chỗ",
+        "đặt chỗ",
+        "có phòng",
+        "đặt phòng",
+        "tên trong sổ",
+        "tìm thấy",
+        "booking",
+        "có tên"
+      ],
+      [
+        "nhận cọc",
+        "tài khoản",
+        "người nhận",
+        "thụ hưởng",
+        "chỗ chuyển",
+        "tiền cọc",
+        "đầu nhận",
+        "tiền giữ chỗ"
+      ]
+    ],
+    "PUBLIC": [
+      [
+        "quyền",
+        "cho phép",
+        "đồng ý",
+        "truy cập",
+        "cấp",
+        "từ chối"
+      ],
+      [
+        "cài",
+        "tải",
+        "mở tệp",
+        "tệp tin",
+        "phần mềm"
+      ]
+    ],
+    "SOCIAL": [
+      [
+        "quét",
+        "mã qr",
+        "duyệt",
+        "thiết bị",
+        "đăng nhập",
+        "chấp nhận"
+      ],
+      [
+        "người quen",
+        "phủ nhận",
+        "lời nhờ",
+        "xác nhận có nhờ",
+        "nhờ vả",
+        "ai nhờ",
+        "có nhờ",
+        "hỏi bạn"
+      ]
+    ],
+    "REWARD": [
+      [
+        "tham gia",
+        "đăng ký",
+        "dự thi",
+        "dự thưởng",
+        "bốc thăm",
+        "phiếu dự",
+        "có dự",
+        "đã chơi",
+        "từng chơi"
+      ],
+      [
+        "mua thêm",
+        "phí",
+        "đóng tiền",
+        "giao quà",
+        "yêu cầu mua",
+        "nộp tiền",
+        "mua hàng"
+      ]
+    ]
+  },
+  "signals": {
+    "DISPLAY": [
+      "vẫn chưa có bút toán",
+      "chưa thấy tăng đồng nào",
+      "chỉ nhảy trên bảng lãi",
+      "chưa vào ví nhận",
+      "sổ phụ vẫn trống",
+      "màn hình thì có",
+      "vẫn chờ tiền về",
+      "mới hiện trong ví sàn",
+      "ngoài app chưa có",
+      "chưa có khoản cộng"
+    ],
+    "CREDITED": [
+      "đã báo có thật",
+      "sổ phụ có khoản vào",
+      "tiền đã nhảy vô bank",
+      "số dư thực đã tăng",
+      "thực nhận ở tài khoản",
+      "ngân hàng đã cộng",
+      "báo có trong sổ phụ",
+      "về tài khoản bên ngoài",
+      "đã thấy dòng cộng",
+      "rút ra xài được rồi"
+    ],
+    "FEE_DEDUCT": [
+      "trừ vào số được nhận",
+      "cấn thẳng vô gốc",
+      "lấy luôn từ số rút",
+      "thu gộp trong lệnh",
+      "cắt từ lợi nhuận",
+      "rút ra đã trừ",
+      "trừ ngay lúc chi",
+      "tự trừ ở sàn",
+      "trừ trước khi trả",
+      "cấn sẵn bên trong"
+    ],
+    "FEE_EXTRA": [
+      "thu bằng lệnh khác",
+      "đóng thêm mới nhả",
+      "phải tự nạp bù",
+      "đòi tiền thông lệnh",
+      "bắt gửi ngoài sàn",
+      "thu thuế riêng",
+      "đòi chuyển bù bên ngoài",
+      "phải nộp ngoài lệnh",
+      "bắt trả ngoài",
+      "tự chuyển khoản xác minh"
+    ],
+    "UNPAID": [
+      "tiền giữ ca còn nguyên",
+      "chưa ứng đồng mô",
+      "tiền cọc vẫn còn đây",
+      "chưa gửi xu nào",
+      "chưa ứng tẹo nào",
+      "chưa đặt đồng nào",
+      "chưa xuống tiền giữ việc",
+      "chưa bỏ đồng vốn",
+      "chưa chuyển miếng nào",
+      "chưa có đưa đồng nào"
+    ],
+    "PART_PAID": [
+      "mới đặt một ít",
+      "lỡ đưa mấy chục phần trăm",
+      "đã góp một khúc",
+      "đã đưa được nửa",
+      "đã cọc chút xíu",
+      "đặt trước một mớ",
+      "mới chuyển được phân nửa",
+      "đã chuyển đợt đầu",
+      "đã trót ứng ít",
+      "đã ứng chút đỉnh"
+    ],
+    "CHANGED": [
+      "đổi đầu thụ hưởng",
+      "đổi tài khoản giữ ca",
+      "chỗ thu bị đổi",
+      "thay chủ ví",
+      "đổi bên nhận cọc",
+      "chuyển sang ví khác",
+      "qua tên người mới",
+      "báo đổi đích nhận",
+      "thay nơi nộp tiền",
+      "sửa lại số nhận"
+    ],
+    "SAME": [
+      "còn y chỗ cũ",
+      "đích nhận vẫn vậy",
+      "người thu như ban đầu",
+      "để nguyên số cũ",
+      "y ví bữa trước",
+      "vẫn một chủ ví",
+      "đúng tài khoản cũ",
+      "không thay người nhận",
+      "số thu chẳng đổi",
+      "y chủ cũ"
+    ],
+    "FEE_UNPAID": [
+      "chưa gửi tiền lo hồ sơ",
+      "chưa trả công lấy lại",
+      "chưa chi phí gì",
+      "chưa ứng phí truy tìm",
+      "chưa chuyển thêm đồng mô",
+      "tiền công chưa đưa",
+      "chưa trả cho bên đòi",
+      "chưa nộp phí hỗ trợ",
+      "chưa trả thù lao",
+      "chưa gửi phí dịch vụ"
+    ],
+    "FEE_SENT": [
+      "đã trả tiền tìm lại",
+      "đã đóng tiền làm hồ sơ",
+      "đã gửi công truy tìm",
+      "phí dịch vụ mình trả rồi",
+      "lỡ gửi phí hồ sơ",
+      "tiền công đã chuyển",
+      "họ nhận tiền phí rồi",
+      "đã nộp tiền dịch vụ",
+      "lỡ chuyển phí truy vết",
+      "đã trả công thu hồi"
+    ],
+    "ACCESS_DENIED": [
+      "chưa cho bấm hộ",
+      "từ chối truy cập máy",
+      "không mở quyền đó",
+      "chưa cho họ đụng máy",
+      "từ chối kết nối từ xa",
+      "chặn ngay lúc xin quyền",
+      "không cho tự thao tác",
+      "chưa bấm chấp thuận",
+      "không cho nhấn giùm",
+      "chưa giao máy"
+    ],
+    "ACCESS_GIVEN": [
+      "đã cho họ bấm thay",
+      "lỡ cấp quyền từ xa",
+      "đã để họ nắm máy",
+      "họ tự bấm được rồi",
+      "đã bật cho truy cập",
+      "đã thao tác từ máy khác",
+      "đã cho họ điều khiển",
+      "đã chấp nhận kết nối",
+      "đã giao quyền thao tác",
+      "cho họ bấm hộ rồi"
+    ]
+  }
+}

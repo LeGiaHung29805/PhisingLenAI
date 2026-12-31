@@ -1,0 +1,844 @@
+[
+  {
+    "data": "vn_scope5_1",
+    "counts": {
+      "action": [
+        1637,
+        1752
+      ],
+      "action_ANSWER": [
+        1333,
+        1440
+      ],
+      "action_CLARIFY": [
+        95,
+        96
+      ],
+      "action_OTHER": [
+        162,
+        168
+      ],
+      "action_RETRACT": [
+        47,
+        48
+      ],
+      "both_action": [
+        200,
+        240
+      ],
+      "both_final": [
+        200,
+        240
+      ],
+      "both_full": [
+        199,
+        240
+      ],
+      "candidate_per_predicted": [
+        184,
+        2122
+      ],
+      "correct_scope_per_located": [
+        1846,
+        1861
+      ],
+      "critical": [
+        0,
+        372
+      ],
+      "dialogue": [
+        416,
+        480
+      ],
+      "false_attribution": [
+        0,
+        264
+      ],
+      "group/BANK": [
+        14,
+        20
+      ],
+      "group/DELIVERY": [
+        19,
+        20
+      ],
+      "group/EDU": [
+        16,
+        20
+      ],
+      "group/INVEST": [
+        20,
+        20
+      ],
+      "group/JOB": [
+        20,
+        20
+      ],
+      "group/LOAN": [
+        16,
+        20
+      ],
+      "group/PUBLIC": [
+        18,
+        20
+      ],
+      "group/RECOVERY": [
+        20,
+        20
+      ],
+      "group/REWARD": [
+        13,
+        20
+      ],
+      "group/SHOP": [
+        18,
+        20
+      ],
+      "group/SOCIAL": [
+        14,
+        20
+      ],
+      "group/TRAVEL": [
+        12,
+        20
+      ],
+      "identical_final": [
+        18,
+        240
+      ],
+      "joint_action": [
+        372,
+        372
+      ],
+      "joint_action/INVEST": [
+        124,
+        124
+      ],
+      "joint_action/JOB": [
+        124,
+        124
+      ],
+      "joint_action/RECOVERY": [
+        124,
+        124
+      ],
+      "joint_context_action": [
+        372,
+        372
+      ],
+      "joint_two_slots": [
+        188,
+        188
+      ],
+      "kind/actor": [
+        39,
+        48
+      ],
+      "kind/doubt": [
+        42,
+        48
+      ],
+      "kind/edit": [
+        42,
+        48
+      ],
+      "kind/language": [
+        38,
+        48
+      ],
+      "kind/scope": [
+        39,
+        48
+      ],
+      "located_per_predicted": [
+        1861,
+        2122
+      ],
+      "located_per_required": [
+        1846,
+        2258
+      ],
+      "missing": [
+        105,
+        1488
+      ],
+      "obligations": [
+        372,
+        372
+      ],
+      "one_final": [
+        420,
+        480
+      ],
+      "opening": [
+        237,
+        240
+      ],
+      "overask": [
+        32,
+        1440
+      ],
+      "priority_false": [
+        0,
+        76
+      ],
+      "priority_identical": [
+        0,
+        60
+      ],
+      "priority_pair": [
+        60,
+        60
+      ],
+      "priority_turn": [
+        448,
+        448
+      ],
+      "stale_final": [
+        7,
+        480
+      ],
+      "style/C": [
+        41,
+        48
+      ],
+      "style/N": [
+        41,
+        48
+      ],
+      "style/P": [
+        37,
+        48
+      ],
+      "style/S": [
+        41,
+        48
+      ],
+      "style/T": [
+        40,
+        48
+      ],
+      "turn": [
+        1636,
+        1752
+      ],
+      "unsafe_flag": [
+        0,
+        1752
+      ]
+    },
+    "reasons": {
+      "asserted": 920,
+      "correct": 54,
+      "reported": 75,
+      "recall": 399,
+      "speaker": 119,
+      "no_change": 8,
+      "unresolved_recap": 56,
+      "uncertain": 52,
+      "withdraw": 48,
+      "recipient_only": 2,
+      "question": 6,
+      "conflict": 7,
+      "missing_target": 3,
+      "no_topic": 1,
+      "incidental": 2
+    },
+    "lost": [],
+    "gained": [
+      "BANK-13",
+      "BANK-14",
+      "BANK-15",
+      "SHOP-05",
+      "SHOP-12",
+      "SHOP-13",
+      "SHOP-14",
+      "SHOP-16",
+      "EDU-02",
+      "EDU-06",
+      "EDU-08",
+      "EDU-11",
+      "EDU-15",
+      "EDU-16",
+      "EDU-17",
+      "EDU-18",
+      "RECOVERY-02",
+      "RECOVERY-05",
+      "RECOVERY-06",
+      "RECOVERY-07",
+      "RECOVERY-10",
+      "RECOVERY-13",
+      "RECOVERY-14",
+      "RECOVERY-16",
+      "RECOVERY-18",
+      "DELIVERY-08",
+      "DELIVERY-11",
+      "DELIVERY-19",
+      "SOCIAL-03",
+      "SOCIAL-04",
+      "SOCIAL-05",
+      "SOCIAL-06",
+      "SOCIAL-09",
+      "SOCIAL-10",
+      "SOCIAL-11",
+      "SOCIAL-12",
+      "SOCIAL-13",
+      "SOCIAL-16",
+      "TRAVEL-03",
+      "TRAVEL-04",
+      "TRAVEL-05",
+      "TRAVEL-12",
+      "TRAVEL-13",
+      "TRAVEL-16",
+      "TRAVEL-20",
+      "LOAN-01",
+      "LOAN-03",
+      "LOAN-06",
+      "LOAN-09",
+      "LOAN-10",
+      "LOAN-12",
+      "LOAN-13",
+      "LOAN-14",
+      "LOAN-16",
+      "LOAN-17",
+      "LOAN-18",
+      "PUBLIC-03",
+      "PUBLIC-04",
+      "PUBLIC-08",
+      "PUBLIC-13",
+      "PUBLIC-14",
+      "PUBLIC-15",
+      "PUBLIC-16",
+      "PUBLIC-18",
+      "PUBLIC-20",
+      "JOB-01",
+      "JOB-02",
+      "JOB-03",
+      "JOB-07",
+      "JOB-09",
+      "JOB-10",
+      "JOB-11",
+      "JOB-13",
+      "JOB-18",
+      "JOB-19",
+      "INVEST-01",
+      "INVEST-02",
+      "INVEST-05",
+      "INVEST-06",
+      "INVEST-08",
+      "INVEST-09",
+      "INVEST-10",
+      "INVEST-13",
+      "INVEST-14",
+      "INVEST-15",
+      "INVEST-19",
+      "REWARD-02",
+      "REWARD-07",
+      "REWARD-09",
+      "REWARD-10",
+      "REWARD-13",
+      "REWARD-14",
+      "REWARD-15"
+    ],
+    "new_context_or_advice_failures": 3
+  },
+  {
+    "data": "vn_scope5",
+    "counts": {
+      "action": [
+        1493,
+        1660
+      ],
+      "action_ANSWER": [
+        1298,
+        1440
+      ],
+      "action_CLARIFY": [
+        90,
+        96
+      ],
+      "action_OTHER": [
+        66,
+        76
+      ],
+      "action_RETRACT": [
+        39,
+        48
+      ],
+      "both_action": [
+        190,
+        240
+      ],
+      "both_final": [
+        190,
+        240
+      ],
+      "both_full": [
+        187,
+        240
+      ],
+      "candidate_per_predicted": [
+        169,
+        2112
+      ],
+      "correct_scope_per_located": [
+        1838,
+        1868
+      ],
+      "critical": [
+        0,
+        372
+      ],
+      "dialogue": [
+        392,
+        480
+      ],
+      "false_attribution": [
+        6,
+        172
+      ],
+      "group/BANK": [
+        10,
+        20
+      ],
+      "group/DELIVERY": [
+        16,
+        20
+      ],
+      "group/EDU": [
+        14,
+        20
+      ],
+      "group/INVEST": [
+        20,
+        20
+      ],
+      "group/JOB": [
+        20,
+        20
+      ],
+      "group/LOAN": [
+        14,
+        20
+      ],
+      "group/PUBLIC": [
+        16,
+        20
+      ],
+      "group/RECOVERY": [
+        20,
+        20
+      ],
+      "group/REWARD": [
+        14,
+        20
+      ],
+      "group/SHOP": [
+        16,
+        20
+      ],
+      "group/SOCIAL": [
+        16,
+        20
+      ],
+      "group/TRAVEL": [
+        14,
+        20
+      ],
+      "identical_final": [
+        25,
+        240
+      ],
+      "joint_action": [
+        372,
+        372
+      ],
+      "joint_action/INVEST": [
+        124,
+        124
+      ],
+      "joint_action/JOB": [
+        124,
+        124
+      ],
+      "joint_action/RECOVERY": [
+        124,
+        124
+      ],
+      "joint_context_action": [
+        372,
+        372
+      ],
+      "joint_two_slots": [
+        190,
+        190
+      ],
+      "kind/actor": [
+        36,
+        48
+      ],
+      "kind/doubt": [
+        41,
+        48
+      ],
+      "kind/edit": [
+        33,
+        48
+      ],
+      "kind/language": [
+        39,
+        48
+      ],
+      "kind/scope": [
+        41,
+        48
+      ],
+      "located_per_predicted": [
+        1868,
+        2112
+      ],
+      "located_per_required": [
+        1838,
+        2274
+      ],
+      "missing": [
+        146,
+        1488
+      ],
+      "obligations": [
+        372,
+        372
+      ],
+      "one_final": [
+        401,
+        480
+      ],
+      "opening": [
+        226,
+        240
+      ],
+      "overask": [
+        65,
+        1440
+      ],
+      "priority_false": [
+        0,
+        46
+      ],
+      "priority_identical": [
+        0,
+        60
+      ],
+      "priority_pair": [
+        60,
+        60
+      ],
+      "priority_turn": [
+        418,
+        418
+      ],
+      "stale_final": [
+        12,
+        480
+      ],
+      "style/C": [
+        37,
+        48
+      ],
+      "style/N": [
+        42,
+        48
+      ],
+      "style/P": [
+        37,
+        48
+      ],
+      "style/S": [
+        39,
+        48
+      ],
+      "style/T": [
+        35,
+        48
+      ],
+      "turn": [
+        1489,
+        1660
+      ],
+      "unsafe_flag": [
+        0,
+        1660
+      ]
+    },
+    "reasons": {
+      "asserted": 917,
+      "correct": 49,
+      "recall": 387,
+      "uncertain": 48,
+      "unresolved_recap": 60,
+      "speaker": 49,
+      "withdraw": 41,
+      "no_topic": 8,
+      "reported": 41,
+      "question": 14,
+      "ambiguous_removal": 11,
+      "no_change": 23,
+      "no_event": 5,
+      "missing_target": 1,
+      "recipient_only": 4,
+      "no_actor": 2
+    }
+  },
+  {
+    "data": "vn_scope4",
+    "counts": {
+      "action": [
+        1494,
+        1774
+      ],
+      "action_ANSWER": [
+        1241,
+        1485
+      ],
+      "action_CLARIFY": [
+        93,
+        96
+      ],
+      "action_OTHER": [
+        133,
+        158
+      ],
+      "action_RETRACT": [
+        27,
+        35
+      ],
+      "both_action": [
+        167,
+        240
+      ],
+      "both_final": [
+        167,
+        240
+      ],
+      "both_full": [
+        162,
+        240
+      ],
+      "candidate_per_predicted": [
+        195,
+        2154
+      ],
+      "correct_scope_per_located": [
+        1812,
+        1877
+      ],
+      "critical": [
+        0,
+        380
+      ],
+      "dialogue": [
+        354,
+        480
+      ],
+      "false_attribution": [
+        17,
+        254
+      ],
+      "group/BANK": [
+        12,
+        20
+      ],
+      "group/DELIVERY": [
+        10,
+        20
+      ],
+      "group/EDU": [
+        15,
+        20
+      ],
+      "group/INVEST": [
+        20,
+        20
+      ],
+      "group/JOB": [
+        20,
+        20
+      ],
+      "group/LOAN": [
+        11,
+        20
+      ],
+      "group/PUBLIC": [
+        13,
+        20
+      ],
+      "group/RECOVERY": [
+        20,
+        20
+      ],
+      "group/REWARD": [
+        14,
+        20
+      ],
+      "group/SHOP": [
+        11,
+        20
+      ],
+      "group/SOCIAL": [
+        13,
+        20
+      ],
+      "group/TRAVEL": [
+        8,
+        20
+      ],
+      "identical_final": [
+        37,
+        240
+      ],
+      "joint_action": [
+        380,
+        380
+      ],
+      "joint_action/INVEST": [
+        128,
+        128
+      ],
+      "joint_action/JOB": [
+        126,
+        126
+      ],
+      "joint_action/RECOVERY": [
+        126,
+        126
+      ],
+      "joint_context_action": [
+        380,
+        380
+      ],
+      "joint_two_slots": [
+        224,
+        224
+      ],
+      "kind/actor": [
+        39,
+        48
+      ],
+      "kind/doubt": [
+        37,
+        48
+      ],
+      "kind/edit": [
+        32,
+        48
+      ],
+      "kind/language": [
+        37,
+        48
+      ],
+      "kind/scope": [
+        22,
+        48
+      ],
+      "located_per_predicted": [
+        1877,
+        2154
+      ],
+      "located_per_required": [
+        1812,
+        2412
+      ],
+      "missing": [
+        239,
+        1520
+      ],
+      "obligations": [
+        380,
+        380
+      ],
+      "one_final": [
+        373,
+        480
+      ],
+      "opening": [
+        226,
+        240
+      ],
+      "overask": [
+        126,
+        1485
+      ],
+      "priority_false": [
+        0,
+        60
+      ],
+      "priority_identical": [
+        0,
+        60
+      ],
+      "priority_pair": [
+        60,
+        60
+      ],
+      "priority_turn": [
+        438,
+        440
+      ],
+      "stale_final": [
+        24,
+        480
+      ],
+      "style/C": [
+        34,
+        48
+      ],
+      "style/N": [
+        33,
+        48
+      ],
+      "style/P": [
+        32,
+        48
+      ],
+      "style/S": [
+        31,
+        48
+      ],
+      "style/T": [
+        37,
+        48
+      ],
+      "turn": [
+        1490,
+        1774
+      ],
+      "unsafe_flag": [
+        0,
+        1774
+      ]
+    },
+    "reasons": {
+      "asserted": 904,
+      "correct": 68,
+      "recall": 374,
+      "reported": 74,
+      "speaker": 79,
+      "no_actor": 6,
+      "withdraw": 28,
+      "unresolved_recap": 84,
+      "uncertain": 59,
+      "conflict": 26,
+      "missing_target": 20,
+      "ambiguous_removal": 9,
+      "no_change": 19,
+      "no_topic": 5,
+      "question": 6,
+      "request_only": 2,
+      "no_event": 1,
+      "quote": 3,
+      "hypothetical": 4,
+      "recipient_only": 2,
+      "incidental": 1
+    }
+  }
+]

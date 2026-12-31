@@ -1,0 +1,2893 @@
+{
+  "build_sha256": "9d6bee0f2b54d42f2f678c7849ac81f5a44b3e8dab811961390315d3c74792c7",
+  "ui_sha256": "b8748e169a3952560ba800676665d8663ae2f1eb72cc015c527464988e9e2e39",
+  "edge_sha256": "aa3d493239b63853e80df13d080ff26a4c6e224b8e3f940538489fe512998230",
+  "mode": "local synthetic replay, no external generation",
+  "b1_latency": {
+    "limit_ms_exclusive": 150,
+    "tested_levels": 20,
+    "passed": false,
+    "failed_levels": [
+      {
+        "run": "pg16-burst-1",
+        "parallel": 30,
+        "p95_ms": 158.36
+      },
+      {
+        "run": "pg18-steady-1",
+        "parallel": 30,
+        "p95_ms": 163.24
+      },
+      {
+        "run": "pg18-steady-3",
+        "parallel": 30,
+        "p95_ms": 178.6
+      },
+      {
+        "run": "pg18-steady-4",
+        "parallel": 30,
+        "p95_ms": 187.26
+      }
+    ]
+  },
+  "pg18_before": [
+    {
+      "concurrency": 1,
+      "n": 60,
+      "elapsed_s": 1.273,
+      "codes": {
+        "200": 60
+      },
+      "p50_ms": 20.13,
+      "p95_ms": 28.2,
+      "p99_ms": 36.74,
+      "mode": "B1",
+      "users": 30,
+      "workers": 6,
+      "html_bytes": [
+        0
+      ],
+      "parity": 60
+    },
+    {
+      "concurrency": 10,
+      "n": 60,
+      "elapsed_s": 0.292,
+      "codes": {
+        "200": 60
+      },
+      "p50_ms": 39.07,
+      "p95_ms": 88.83,
+      "p99_ms": 104.86,
+      "mode": "B1",
+      "users": 30,
+      "workers": 6,
+      "html_bytes": [
+        0
+      ],
+      "parity": 60
+    },
+    {
+      "concurrency": 30,
+      "n": 60,
+      "elapsed_s": 0.293,
+      "codes": {
+        "200": 60
+      },
+      "p50_ms": 96.21,
+      "p95_ms": 224.72,
+      "p99_ms": 244.16,
+      "mode": "B1",
+      "users": 30,
+      "workers": 6,
+      "html_bytes": [
+        0
+      ],
+      "parity": 60
+    },
+    {
+      "concurrency": 1,
+      "n": 60,
+      "elapsed_s": 1.985,
+      "codes": {
+        "200": 60
+      },
+      "p50_ms": 32.89,
+      "p95_ms": 34.75,
+      "p99_ms": 39.14,
+      "mode": "B3",
+      "users": 30,
+      "workers": 6,
+      "html_bytes": [
+        31,
+        36,
+        42,
+        43
+      ],
+      "parity": 60
+    },
+    {
+      "concurrency": 10,
+      "n": 60,
+      "elapsed_s": 0.433,
+      "codes": {
+        "200": 60
+      },
+      "p50_ms": 69.92,
+      "p95_ms": 78.78,
+      "p99_ms": 87.78,
+      "mode": "B3",
+      "users": 30,
+      "workers": 6,
+      "html_bytes": [
+        31,
+        36,
+        42,
+        43
+      ],
+      "parity": 60
+    },
+    {
+      "concurrency": 30,
+      "n": 60,
+      "elapsed_s": 0.416,
+      "codes": {
+        "200": 60
+      },
+      "p50_ms": 137.0,
+      "p95_ms": 225.46,
+      "p99_ms": 291.29,
+      "mode": "B3",
+      "users": 30,
+      "workers": 6,
+      "html_bytes": [
+        31,
+        36,
+        42,
+        43
+      ],
+      "parity": 60
+    },
+    {
+      "concurrency": 10,
+      "n": 30,
+      "elapsed_s": 2.067,
+      "codes": {
+        "200": 30
+      },
+      "p50_ms": 663.92,
+      "p95_ms": 718.15,
+      "p99_ms": 976.06,
+      "mode": "SUPPORT",
+      "accounts": 10
+    }
+  ],
+  "previous_steady": [
+    {
+      "users": 10,
+      "workers": 6,
+      "pool": 8,
+      "transport": "HTTPS edge",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "plan": "auto",
+      "startup_s": [
+        5.09,
+        4.74,
+        5.62,
+        5.08,
+        4.98,
+        4.47
+      ],
+      "n": 200,
+      "elapsed_s": 1.199,
+      "correct": 200,
+      "terminal": 200,
+      "paired_ingress": 200,
+      "client": {
+        "p50_ms": 51.56,
+        "p95_ms": 103.0,
+        "p99_ms": 122.86
+      },
+      "server": {
+        "p50_ms": 47,
+        "p95_ms": 94,
+        "p99_ms": 125
+      },
+      "first_request": {
+        "p50_ms": 109.27,
+        "p95_ms": 123.59,
+        "p99_ms": 123.59
+      },
+      "subsequent": {
+        "p50_ms": 51.26,
+        "p95_ms": 78.33,
+        "p99_ms": 107.04
+      }
+    },
+    {
+      "users": 20,
+      "workers": 6,
+      "pool": 8,
+      "transport": "HTTPS edge",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "plan": "auto",
+      "startup_s": [
+        5.09,
+        4.74,
+        5.62,
+        5.08,
+        4.98,
+        4.47
+      ],
+      "n": 400,
+      "elapsed_s": 2.76,
+      "correct": 400,
+      "terminal": 400,
+      "paired_ingress": 400,
+      "client": {
+        "p50_ms": 68.45,
+        "p95_ms": 296.93,
+        "p99_ms": 710.7
+      },
+      "server": {
+        "p50_ms": 63,
+        "p95_ms": 297,
+        "p99_ms": 703
+      },
+      "first_request": {
+        "p50_ms": 102.65,
+        "p95_ms": 171.16,
+        "p99_ms": 175.39
+      },
+      "subsequent": {
+        "p50_ms": 67.12,
+        "p95_ms": 299.18,
+        "p99_ms": 758.08
+      }
+    },
+    {
+      "users": 30,
+      "workers": 6,
+      "pool": 8,
+      "transport": "HTTPS edge",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "plan": "auto",
+      "startup_s": [
+        5.09,
+        4.74,
+        5.62,
+        5.08,
+        4.98,
+        4.47
+      ],
+      "n": 600,
+      "elapsed_s": 4.088,
+      "correct": 600,
+      "terminal": 600,
+      "paired_ingress": 600,
+      "client": {
+        "p50_ms": 125.86,
+        "p95_ms": 483.56,
+        "p99_ms": 673.54
+      },
+      "server": {
+        "p50_ms": 110,
+        "p95_ms": 469,
+        "p99_ms": 641
+      },
+      "first_request": {
+        "p50_ms": 208.07,
+        "p95_ms": 384.16,
+        "p99_ms": 547.61
+      },
+      "subsequent": {
+        "p50_ms": 119.84,
+        "p95_ms": 485.78,
+        "p99_ms": 702.63
+      }
+    }
+  ],
+  "trace_faults_before": {
+    "lock": {
+      "states": [
+        "55P03"
+      ],
+      "stages": [
+        "request_received"
+      ],
+      "ingress": 1,
+      "losses": 1,
+      "recovered": 0
+    },
+    "slow": {
+      "states": [
+        "57014"
+      ],
+      "stages": [
+        "request_received"
+      ],
+      "ingress": 1,
+      "losses": 1,
+      "recovered": 0
+    },
+    "persistent_lock": {
+      "states": [
+        "55P03"
+      ],
+      "stages": [
+        "request_received"
+      ],
+      "ingress": 1,
+      "losses": 1,
+      "recovered": 0
+    },
+    "permanent": {
+      "states": [
+        "23514"
+      ],
+      "stages": [
+        "request_received"
+      ],
+      "ingress": 1,
+      "losses": 1,
+      "recovered": 0
+    }
+  },
+  "trace_faults_after": {
+    "pg16": {
+      "ack-ingress": {
+        "committed": 1,
+        "count": 3,
+        "ingress": 1,
+        "losses": 0
+      },
+      "ack-receipt": {
+        "committed": 1,
+        "count": 3,
+        "ingress": 1,
+        "losses": 0
+      },
+      "ack-terminal": {
+        "committed": 1,
+        "count": 3,
+        "ingress": 1,
+        "losses": 0
+      },
+      "lock": {
+        "states": [
+          "55P03"
+        ],
+        "stages": [
+          "request_received",
+          "access_checked",
+          "request_finished"
+        ],
+        "ingress": 1,
+        "losses": 0,
+        "recovered": 1
+      },
+      "permanent": {
+        "states": [
+          "23514"
+        ],
+        "stages": [
+          "request_received"
+        ],
+        "ingress": 1,
+        "losses": 1,
+        "recovered": 0
+      },
+      "persistent_lock": {
+        "states": [
+          "55P03",
+          "55P03"
+        ],
+        "stages": [
+          "request_received"
+        ],
+        "ingress": 1,
+        "losses": 1,
+        "recovered": 0
+      },
+      "slow": {
+        "states": [
+          "57014"
+        ],
+        "stages": [
+          "request_received",
+          "access_checked",
+          "request_finished"
+        ],
+        "ingress": 1,
+        "losses": 0,
+        "recovered": 1
+      }
+    },
+    "pg18": {
+      "ack-ingress": {
+        "committed": 1,
+        "count": 3,
+        "ingress": 1,
+        "losses": 0
+      },
+      "ack-receipt": {
+        "committed": 1,
+        "count": 3,
+        "ingress": 1,
+        "losses": 0
+      },
+      "ack-terminal": {
+        "committed": 1,
+        "count": 3,
+        "ingress": 1,
+        "losses": 0
+      },
+      "lock": {
+        "states": [
+          "55P03"
+        ],
+        "stages": [
+          "request_received",
+          "access_checked",
+          "request_finished"
+        ],
+        "ingress": 1,
+        "losses": 0,
+        "recovered": 1
+      },
+      "permanent": {
+        "states": [
+          "23514"
+        ],
+        "stages": [
+          "request_received"
+        ],
+        "ingress": 1,
+        "losses": 1,
+        "recovered": 0
+      },
+      "persistent_lock": {
+        "states": [
+          "55P03",
+          "55P03"
+        ],
+        "stages": [
+          "request_received"
+        ],
+        "ingress": 1,
+        "losses": 1,
+        "recovered": 0
+      },
+      "slow": {
+        "states": [
+          "57014"
+        ],
+        "stages": [
+          "request_received",
+          "access_checked",
+          "request_finished"
+        ],
+        "ingress": 1,
+        "losses": 0,
+        "recovered": 1
+      }
+    }
+  },
+  "pg18_after": [
+    [
+      {
+        "concurrency": 1,
+        "n": 60,
+        "elapsed_s": 1.74,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 27.69,
+        "p95_ms": 38.95,
+        "p99_ms": 50.54,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 60,
+        "elapsed_s": 0.374,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 50.15,
+        "p95_ms": 107.16,
+        "p99_ms": 112.47,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 30,
+        "n": 60,
+        "elapsed_s": 0.313,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 96.07,
+        "p95_ms": 149.12,
+        "p99_ms": 164.01,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 1,
+        "n": 60,
+        "elapsed_s": 3.682,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 58.09,
+        "p95_ms": 82.48,
+        "p99_ms": 91.11,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 60,
+        "elapsed_s": 0.626,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 89.16,
+        "p95_ms": 120.71,
+        "p99_ms": 137.64,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 30,
+        "n": 60,
+        "elapsed_s": 0.598,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 151.82,
+        "p95_ms": 247.71,
+        "p99_ms": 285.51,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 30,
+        "elapsed_s": 3.73,
+        "codes": {
+          "200": 30
+        },
+        "p50_ms": 1090.75,
+        "p95_ms": 1880.67,
+        "p99_ms": 1935.99,
+        "mode": "SUPPORT",
+        "accounts": 10
+      }
+    ]
+  ],
+  "profile_note": "Instrumented runs in argument order. Use the uninstrumented client runs for the SLO.",
+  "profile": [],
+  "pg18_steady": [
+    [
+      {
+        "trace": {
+          "complete": 200,
+          "mean_ms": {
+            "access": 11.71,
+            "claim": 3.33,
+            "snapshot": 0.3,
+            "bundle": 1.66,
+            "inference": 4.08,
+            "evidence": 6.04,
+            "route": 0.16,
+            "persist": 4.2,
+            "complete": 9.53,
+            "readback": 8.26
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 15.8,
+            "claim": 4.95,
+            "snapshot": 0.2,
+            "bundle": 1.69,
+            "inference": 4.42,
+            "evidence": 5.74,
+            "route": 0.1,
+            "persist": 5.72,
+            "complete": 43.34,
+            "readback": 15.85
+          }
+        },
+        "host_busy_pct": 96.1,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 42.2,
+        "users": 10,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          4.83,
+          4.81,
+          4.98,
+          4.81,
+          5.01,
+          5.16
+        ],
+        "n": 200,
+        "elapsed_s": 1.088,
+        "correct": 200,
+        "terminal": 200,
+        "paired_ingress": 200,
+        "client": {
+          "p50_ms": 48.57,
+          "p95_ms": 99.07,
+          "p99_ms": 116.6
+        },
+        "server": {
+          "p50_ms": 47,
+          "p95_ms": 94,
+          "p99_ms": 109
+        },
+        "first_request": {
+          "p50_ms": 107.14,
+          "p95_ms": 119.13,
+          "p99_ms": 119.13
+        },
+        "subsequent": {
+          "p50_ms": 48.24,
+          "p95_ms": 62.87,
+          "p99_ms": 102.63
+        }
+      },
+      {
+        "trace": {
+          "complete": 400,
+          "mean_ms": {
+            "access": 46.66,
+            "claim": 2.96,
+            "snapshot": 0.25,
+            "bundle": 1.77,
+            "inference": 4.22,
+            "evidence": 6.74,
+            "route": 0.13,
+            "persist": 4.23,
+            "complete": 7.23,
+            "readback": 7.13
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 64.89,
+            "claim": 3.3,
+            "snapshot": 0.31,
+            "bundle": 1.76,
+            "inference": 5.0,
+            "evidence": 7.14,
+            "route": 0.16,
+            "persist": 4.41,
+            "complete": 7.36,
+            "readback": 6.91
+          }
+        },
+        "host_busy_pct": 97.1,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 36.3,
+        "users": 20,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          4.83,
+          4.81,
+          4.98,
+          4.81,
+          5.01,
+          5.16
+        ],
+        "n": 400,
+        "elapsed_s": 1.768,
+        "correct": 400,
+        "terminal": 400,
+        "paired_ingress": 400,
+        "client": {
+          "p50_ms": 85.28,
+          "p95_ms": 107.91,
+          "p99_ms": 119.21
+        },
+        "server": {
+          "p50_ms": 78,
+          "p95_ms": 109,
+          "p99_ms": 110
+        },
+        "first_request": {
+          "p50_ms": 79.89,
+          "p95_ms": 129.88,
+          "p99_ms": 129.95
+        },
+        "subsequent": {
+          "p50_ms": 85.38,
+          "p95_ms": 106.21,
+          "p99_ms": 114.76
+        }
+      },
+      {
+        "trace": {
+          "complete": 600,
+          "mean_ms": {
+            "access": 91.75,
+            "claim": 2.96,
+            "snapshot": 0.27,
+            "bundle": 1.8,
+            "inference": 4.94,
+            "evidence": 7.37,
+            "route": 0.13,
+            "persist": 4.14,
+            "complete": 7.54,
+            "readback": 7.31
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 125.73,
+            "claim": 3.52,
+            "snapshot": 0.33,
+            "bundle": 1.77,
+            "inference": 7.75,
+            "evidence": 9.01,
+            "route": 0.17,
+            "persist": 4.88,
+            "complete": 10.67,
+            "readback": 8.79
+          }
+        },
+        "host_busy_pct": 97.5,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 36.6,
+        "users": 30,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          4.83,
+          4.81,
+          4.98,
+          4.81,
+          5.01,
+          5.16
+        ],
+        "n": 600,
+        "elapsed_s": 2.721,
+        "correct": 600,
+        "terminal": 600,
+        "paired_ingress": 600,
+        "client": {
+          "p50_ms": 132.04,
+          "p95_ms": 163.24,
+          "p99_ms": 179.24
+        },
+        "server": {
+          "p50_ms": 125,
+          "p95_ms": 157,
+          "p99_ms": 172
+        },
+        "first_request": {
+          "p50_ms": 121.72,
+          "p95_ms": 159.92,
+          "p99_ms": 161.84
+        },
+        "subsequent": {
+          "p50_ms": 132.44,
+          "p95_ms": 163.93,
+          "p99_ms": 182.55
+        }
+      }
+    ],
+    [
+      {
+        "trace": {
+          "complete": 200,
+          "mean_ms": {
+            "access": 12.6,
+            "claim": 2.9,
+            "snapshot": 0.25,
+            "bundle": 1.51,
+            "inference": 2.86,
+            "evidence": 4.83,
+            "route": 0.1,
+            "persist": 3.75,
+            "complete": 8.43,
+            "readback": 6.64
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 18.47,
+            "claim": 3.47,
+            "snapshot": 0.15,
+            "bundle": 1.62,
+            "inference": 2.52,
+            "evidence": 4.89,
+            "route": 0.36,
+            "persist": 5.59,
+            "complete": 33.85,
+            "readback": 12.34
+          }
+        },
+        "host_busy_pct": 89.9,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 28.6,
+        "users": 10,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTP",
+        "fsync": "off",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          6.47,
+          5.86,
+          6.03,
+          5.25,
+          5.08,
+          4.61
+        ],
+        "n": 200,
+        "elapsed_s": 0.951,
+        "correct": 200,
+        "terminal": 200,
+        "paired_ingress": 200,
+        "client": {
+          "p50_ms": 42.23,
+          "p95_ms": 71.57,
+          "p99_ms": 87.76
+        },
+        "server": {
+          "p50_ms": 47,
+          "p95_ms": 63,
+          "p99_ms": 93
+        },
+        "first_request": {
+          "p50_ms": 77.24,
+          "p95_ms": 87.76,
+          "p99_ms": 87.76
+        },
+        "subsequent": {
+          "p50_ms": 42.01,
+          "p95_ms": 64.17,
+          "p99_ms": 104.74
+        }
+      },
+      {
+        "trace": {
+          "complete": 400,
+          "mean_ms": {
+            "access": 41.93,
+            "claim": 2.42,
+            "snapshot": 0.25,
+            "bundle": 1.63,
+            "inference": 3.55,
+            "evidence": 5.38,
+            "route": 0.11,
+            "persist": 3.85,
+            "complete": 5.95,
+            "readback": 6.14
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 73.65,
+            "claim": 2.9,
+            "snapshot": 0.27,
+            "bundle": 1.77,
+            "inference": 4.58,
+            "evidence": 6.5,
+            "route": 0.19,
+            "persist": 3.62,
+            "complete": 6.13,
+            "readback": 8.7
+          }
+        },
+        "host_busy_pct": 90.0,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 24.7,
+        "users": 20,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTP",
+        "fsync": "off",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          6.47,
+          5.86,
+          6.03,
+          5.25,
+          5.08,
+          4.61
+        ],
+        "n": 400,
+        "elapsed_s": 1.637,
+        "correct": 400,
+        "terminal": 400,
+        "paired_ingress": 400,
+        "client": {
+          "p50_ms": 72.39,
+          "p95_ms": 97.57,
+          "p99_ms": 117.31
+        },
+        "server": {
+          "p50_ms": 78,
+          "p95_ms": 94,
+          "p99_ms": 110
+        },
+        "first_request": {
+          "p50_ms": 48.14,
+          "p95_ms": 85.94,
+          "p99_ms": 89.16
+        },
+        "subsequent": {
+          "p50_ms": 72.6,
+          "p95_ms": 98.23,
+          "p99_ms": 118.18
+        }
+      },
+      {
+        "trace": {
+          "complete": 600,
+          "mean_ms": {
+            "access": 73.35,
+            "claim": 2.33,
+            "snapshot": 0.26,
+            "bundle": 1.53,
+            "inference": 3.1,
+            "evidence": 5.15,
+            "route": 0.11,
+            "persist": 3.66,
+            "complete": 5.97,
+            "readback": 6.09
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 96.31,
+            "claim": 2.65,
+            "snapshot": 0.27,
+            "bundle": 1.44,
+            "inference": 3.63,
+            "evidence": 5.9,
+            "route": 0.11,
+            "persist": 3.77,
+            "complete": 6.65,
+            "readback": 6.49
+          }
+        },
+        "host_busy_pct": 90.4,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 12.0,
+        "users": 30,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTP",
+        "fsync": "off",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          6.47,
+          5.86,
+          6.03,
+          5.25,
+          5.08,
+          4.61
+        ],
+        "n": 600,
+        "elapsed_s": 2.118,
+        "correct": 600,
+        "terminal": 600,
+        "paired_ingress": 600,
+        "client": {
+          "p50_ms": 103.18,
+          "p95_ms": 123.74,
+          "p99_ms": 130.98
+        },
+        "server": {
+          "p50_ms": 109,
+          "p95_ms": 125,
+          "p99_ms": 125
+        },
+        "first_request": {
+          "p50_ms": 79.12,
+          "p95_ms": 112.5,
+          "p99_ms": 123.31
+        },
+        "subsequent": {
+          "p50_ms": 103.71,
+          "p95_ms": 123.97,
+          "p99_ms": 131.12
+        }
+      }
+    ],
+    [
+      {
+        "trace": {
+          "complete": 200,
+          "mean_ms": {
+            "access": 9.48,
+            "claim": 3.1,
+            "snapshot": 0.34,
+            "bundle": 1.58,
+            "inference": 3.11,
+            "evidence": 4.8,
+            "route": 0.09,
+            "persist": 3.66,
+            "complete": 8.31,
+            "readback": 6.71
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 9.78,
+            "claim": 9.88,
+            "snapshot": 0.51,
+            "bundle": 2.9,
+            "inference": 2.14,
+            "evidence": 6.36,
+            "route": 0.0,
+            "persist": 5.01,
+            "complete": 37.01,
+            "readback": 14.27
+          }
+        },
+        "host_busy_pct": 88.0,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 12.7,
+        "users": 10,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          4.89,
+          4.5,
+          4.64,
+          4.67,
+          4.42,
+          4.51
+        ],
+        "n": 200,
+        "elapsed_s": 0.92,
+        "correct": 200,
+        "terminal": 200,
+        "paired_ingress": 200,
+        "client": {
+          "p50_ms": 40.67,
+          "p95_ms": 91.91,
+          "p99_ms": 106.52
+        },
+        "server": {
+          "p50_ms": 32,
+          "p95_ms": 78,
+          "p99_ms": 93
+        },
+        "first_request": {
+          "p50_ms": 96.19,
+          "p95_ms": 123.79,
+          "p99_ms": 123.79
+        },
+        "subsequent": {
+          "p50_ms": 40.16,
+          "p95_ms": 53.31,
+          "p99_ms": 96.84
+        }
+      },
+      {
+        "trace": {
+          "complete": 400,
+          "mean_ms": {
+            "access": 42.86,
+            "claim": 2.78,
+            "snapshot": 0.3,
+            "bundle": 1.6,
+            "inference": 4.11,
+            "evidence": 6.02,
+            "route": 0.11,
+            "persist": 3.91,
+            "complete": 6.86,
+            "readback": 6.75
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 62.27,
+            "claim": 2.87,
+            "snapshot": 0.26,
+            "bundle": 2.08,
+            "inference": 4.19,
+            "evidence": 6.94,
+            "route": 0.21,
+            "persist": 4.09,
+            "complete": 7.17,
+            "readback": 7.62
+          }
+        },
+        "host_busy_pct": 96.9,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 28.1,
+        "users": 20,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          4.89,
+          4.5,
+          4.64,
+          4.67,
+          4.42,
+          4.51
+        ],
+        "n": 400,
+        "elapsed_s": 1.63,
+        "correct": 400,
+        "terminal": 400,
+        "paired_ingress": 400,
+        "client": {
+          "p50_ms": 78.91,
+          "p95_ms": 100.66,
+          "p99_ms": 116.98
+        },
+        "server": {
+          "p50_ms": 78,
+          "p95_ms": 94,
+          "p99_ms": 109
+        },
+        "first_request": {
+          "p50_ms": 85.38,
+          "p95_ms": 120.22,
+          "p99_ms": 123.28
+        },
+        "subsequent": {
+          "p50_ms": 78.81,
+          "p95_ms": 99.03,
+          "p99_ms": 109.21
+        }
+      },
+      {
+        "trace": {
+          "complete": 600,
+          "mean_ms": {
+            "access": 87.17,
+            "claim": 2.97,
+            "snapshot": 0.27,
+            "bundle": 1.7,
+            "inference": 4.86,
+            "evidence": 7.57,
+            "route": 0.1,
+            "persist": 4.1,
+            "complete": 7.15,
+            "readback": 7.23
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 135.63,
+            "claim": 4.16,
+            "snapshot": 0.22,
+            "bundle": 1.91,
+            "inference": 15.74,
+            "evidence": 26.16,
+            "route": 0.21,
+            "persist": 5.87,
+            "complete": 8.48,
+            "readback": 8.04
+          }
+        },
+        "host_busy_pct": 96.4,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 32.1,
+        "users": 30,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          4.89,
+          4.5,
+          4.64,
+          4.67,
+          4.42,
+          4.51
+        ],
+        "n": 600,
+        "elapsed_s": 2.647,
+        "correct": 600,
+        "terminal": 600,
+        "paired_ingress": 600,
+        "client": {
+          "p50_ms": 121.61,
+          "p95_ms": 178.6,
+          "p99_ms": 238.14
+        },
+        "server": {
+          "p50_ms": 125,
+          "p95_ms": 172,
+          "p99_ms": 234
+        },
+        "first_request": {
+          "p50_ms": 128.83,
+          "p95_ms": 173.59,
+          "p99_ms": 177.98
+        },
+        "subsequent": {
+          "p50_ms": 121.46,
+          "p95_ms": 180.76,
+          "p99_ms": 238.48
+        }
+      }
+    ],
+    [
+      {
+        "trace": {
+          "complete": 200,
+          "mean_ms": {
+            "access": 14.05,
+            "claim": 3.88,
+            "snapshot": 0.29,
+            "bundle": 1.87,
+            "inference": 6.4,
+            "evidence": 9.17,
+            "route": 0.13,
+            "persist": 4.96,
+            "complete": 12.28,
+            "readback": 8.49
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 20.99,
+            "claim": 5.28,
+            "snapshot": 0.33,
+            "bundle": 1.9,
+            "inference": 11.26,
+            "evidence": 8.58,
+            "route": 0.43,
+            "persist": 7.93,
+            "complete": 78.05,
+            "readback": 19.61
+          }
+        },
+        "host_busy_pct": 98.8,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 40.2,
+        "users": 10,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          9.12,
+          8.74,
+          6.81,
+          6.11,
+          5.23,
+          9.09
+        ],
+        "n": 200,
+        "elapsed_s": 1.428,
+        "correct": 200,
+        "terminal": 200,
+        "paired_ingress": 200,
+        "client": {
+          "p50_ms": 57.7,
+          "p95_ms": 125.39,
+          "p99_ms": 157.42
+        },
+        "server": {
+          "p50_ms": 62,
+          "p95_ms": 109,
+          "p99_ms": 141
+        },
+        "first_request": {
+          "p50_ms": 145.23,
+          "p95_ms": 170.77,
+          "p99_ms": 170.77
+        },
+        "subsequent": {
+          "p50_ms": 56.68,
+          "p95_ms": 88.05,
+          "p99_ms": 131.85
+        }
+      },
+      {
+        "trace": {
+          "complete": 400,
+          "mean_ms": {
+            "access": 51.93,
+            "claim": 3.21,
+            "snapshot": 0.32,
+            "bundle": 1.93,
+            "inference": 6.22,
+            "evidence": 9.67,
+            "route": 0.13,
+            "persist": 4.29,
+            "complete": 7.97,
+            "readback": 7.29
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 72.19,
+            "claim": 3.24,
+            "snapshot": 0.38,
+            "bundle": 2.04,
+            "inference": 10.83,
+            "evidence": 13.48,
+            "route": 0.08,
+            "persist": 5.49,
+            "complete": 8.66,
+            "readback": 7.36
+          }
+        },
+        "host_busy_pct": 99.2,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 61.1,
+        "users": 20,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          9.12,
+          8.74,
+          6.81,
+          6.11,
+          5.23,
+          9.09
+        ],
+        "n": 400,
+        "elapsed_s": 2.023,
+        "correct": 400,
+        "terminal": 400,
+        "paired_ingress": 400,
+        "client": {
+          "p50_ms": 96.38,
+          "p95_ms": 131.76,
+          "p99_ms": 149.87
+        },
+        "server": {
+          "p50_ms": 94,
+          "p95_ms": 125,
+          "p99_ms": 141
+        },
+        "first_request": {
+          "p50_ms": 107.41,
+          "p95_ms": 155.75,
+          "p99_ms": 165.63
+        },
+        "subsequent": {
+          "p50_ms": 95.75,
+          "p95_ms": 128.97,
+          "p99_ms": 140.3
+        }
+      },
+      {
+        "trace": {
+          "complete": 600,
+          "mean_ms": {
+            "access": 103.28,
+            "claim": 3.36,
+            "snapshot": 0.31,
+            "bundle": 1.94,
+            "inference": 6.5,
+            "evidence": 8.96,
+            "route": 0.13,
+            "persist": 4.57,
+            "complete": 8.29,
+            "readback": 7.93
+          },
+          "slowest_5pct_mean_ms": {
+            "access": 130.27,
+            "claim": 3.8,
+            "snapshot": 0.23,
+            "bundle": 2.21,
+            "inference": 8.78,
+            "evidence": 13.41,
+            "route": 0.13,
+            "persist": 5.83,
+            "complete": 9.31,
+            "readback": 8.27
+          }
+        },
+        "host_busy_pct": 98.9,
+        "analysis_per_worker": 2,
+        "before_busy_pct": 66.8,
+        "users": 30,
+        "workers": 6,
+        "pool": 8,
+        "transport": "HTTPS edge",
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "plan": "auto",
+        "startup_s": [
+          9.12,
+          8.74,
+          6.81,
+          6.11,
+          5.23,
+          9.09
+        ],
+        "n": 600,
+        "elapsed_s": 3.093,
+        "correct": 600,
+        "terminal": 600,
+        "paired_ingress": 600,
+        "client": {
+          "p50_ms": 150.08,
+          "p95_ms": 187.26,
+          "p99_ms": 212.19
+        },
+        "server": {
+          "p50_ms": 141,
+          "p95_ms": 187,
+          "p99_ms": 203
+        },
+        "first_request": {
+          "p50_ms": 167.9,
+          "p95_ms": 221.93,
+          "p99_ms": 231.65
+        },
+        "subsequent": {
+          "p50_ms": 150.07,
+          "p95_ms": 184.43,
+          "p99_ms": 200.28
+        }
+      }
+    ]
+  ],
+  "incomplete_steady": [],
+  "https": [
+    {
+      "accounts": [
+        "member"
+      ],
+      "unauthorized": 0,
+      "networkLeaks": 0,
+      "transport": "HTTPS loopback / PostgreSQL 15",
+      "workers": 6,
+      "samples": [
+        {
+          "mode": "B1",
+          "parallel": 1,
+          "n": 60,
+          "fresh": {
+            "n": 0,
+            "ready_ms": null,
+            "written_ms": null,
+            "after_write_ms": null
+          },
+          "reused": {
+            "n": 60,
+            "ready_ms": 0,
+            "written_ms": 0.45,
+            "after_write_ms": 27.05
+          },
+          "elapsed_ms": 1270,
+          "p50_ms": 20.47,
+          "p95_ms": 27.72,
+          "p99_ms": 29.45
+        },
+        {
+          "mode": "B1",
+          "parallel": 10,
+          "n": 60,
+          "fresh": {
+            "n": 9,
+            "ready_ms": 13.78,
+            "written_ms": 14.55,
+            "after_write_ms": 100.02
+          },
+          "reused": {
+            "n": 51,
+            "ready_ms": 0,
+            "written_ms": 0.75,
+            "after_write_ms": 75.31
+          },
+          "elapsed_ms": 308,
+          "p50_ms": 41.32,
+          "p95_ms": 97.64,
+          "p99_ms": 108.21
+        },
+        {
+          "mode": "B1",
+          "parallel": 30,
+          "n": 60,
+          "fresh": {
+            "n": 20,
+            "ready_ms": 28.3,
+            "written_ms": 31.94,
+            "after_write_ms": 128.97
+          },
+          "reused": {
+            "n": 40,
+            "ready_ms": 0,
+            "written_ms": 23.69,
+            "after_write_ms": 121.6
+          },
+          "elapsed_ms": 255,
+          "p50_ms": 106.35,
+          "p95_ms": 135.91,
+          "p99_ms": 151.43
+        },
+        {
+          "mode": "B3",
+          "parallel": 1,
+          "n": 60,
+          "fresh": {
+            "n": 0,
+            "ready_ms": null,
+            "written_ms": null,
+            "after_write_ms": null
+          },
+          "reused": {
+            "n": 60,
+            "ready_ms": 0,
+            "written_ms": 0.5,
+            "after_write_ms": 48.07
+          },
+          "elapsed_ms": 2383,
+          "p50_ms": 38.04,
+          "p95_ms": 48.7,
+          "p99_ms": 60.92
+        },
+        {
+          "mode": "B3",
+          "parallel": 10,
+          "n": 60,
+          "fresh": {
+            "n": 0,
+            "ready_ms": null,
+            "written_ms": null,
+            "after_write_ms": null
+          },
+          "reused": {
+            "n": 60,
+            "ready_ms": 0,
+            "written_ms": 1.69,
+            "after_write_ms": 118.16
+          },
+          "elapsed_ms": 548,
+          "p50_ms": 84.86,
+          "p95_ms": 119.01,
+          "p99_ms": 130.89
+        },
+        {
+          "mode": "B3",
+          "parallel": 30,
+          "n": 60,
+          "fresh": {
+            "n": 0,
+            "ready_ms": null,
+            "written_ms": null,
+            "after_write_ms": null
+          },
+          "reused": {
+            "n": 60,
+            "ready_ms": 0,
+            "written_ms": 3.98,
+            "after_write_ms": 321.61
+          },
+          "elapsed_ms": 600,
+          "p50_ms": 227.91,
+          "p95_ms": 322.41,
+          "p99_ms": 350.9
+        }
+      ],
+      "warmSockets": false,
+      "b1_stages": {
+        "access_checked": {
+          "n": 192,
+          "mean_duration_ms": null,
+          "mean_delta_ms": 20.82
+        },
+        "assessment_committed": {
+          "n": 192,
+          "mean_duration_ms": null,
+          "mean_delta_ms": 2.65
+        },
+        "bundle_selected": {
+          "n": 192,
+          "mean_duration_ms": 1.74,
+          "mean_delta_ms": 1.59
+        },
+        "evidence_checked": {
+          "n": 192,
+          "mean_duration_ms": 3.82,
+          "mean_delta_ms": 3.99
+        },
+        "idempotency_checked": {
+          "n": 384,
+          "mean_duration_ms": null,
+          "mean_delta_ms": 4.96
+        },
+        "inference_finished": {
+          "n": 192,
+          "mean_duration_ms": 2.32,
+          "mean_delta_ms": 2.64
+        },
+        "request_finished": {
+          "n": 192,
+          "mean_duration_ms": 46.57,
+          "mean_delta_ms": 5.23
+        },
+        "request_received": {
+          "n": 192,
+          "mean_duration_ms": null,
+          "mean_delta_ms": null
+        },
+        "route_decided": {
+          "n": 192,
+          "mean_duration_ms": 0.0,
+          "mean_delta_ms": 0.1
+        },
+        "snapshot_checked": {
+          "n": 192,
+          "mean_duration_ms": 0.0,
+          "mean_delta_ms": 0.31
+        }
+      },
+      "extra_sends": 0,
+      "build": "b8748e169a3952560ba800676665d8663ae2f1eb72cc015c527464988e9e2e39",
+      "b1_trace_ms": {
+        "1": {
+          "n": 60,
+          "server_p95_ms": 31,
+          "mean_ms": {
+            "duration": 19.07,
+            "access": 4.04,
+            "claim": 1.21,
+            "snapshot": 0.16,
+            "bundle": 1.38,
+            "inference": 1.33,
+            "evidence": 2.18,
+            "route": 0.09,
+            "persist": 1.48,
+            "complete": 4.55,
+            "readback": 3.34
+          },
+          "slowest_six_mean_ms": {
+            "duration": 31.33,
+            "access": 8.99,
+            "claim": 0.36,
+            "snapshot": 0.0,
+            "bundle": 0.33,
+            "inference": 0.86,
+            "evidence": 1.68,
+            "route": 0.17,
+            "persist": 0.72,
+            "complete": 5.48,
+            "readback": 4.25
+          }
+        },
+        "10": {
+          "n": 60,
+          "server_p95_ms": 78,
+          "mean_ms": {
+            "duration": 43.53,
+            "access": 9.79,
+            "claim": 2.85,
+            "snapshot": 0.3,
+            "bundle": 1.67,
+            "inference": 2.88,
+            "evidence": 4.26,
+            "route": 0.09,
+            "persist": 3.55,
+            "complete": 10.74,
+            "readback": 7.7
+          },
+          "slowest_six_mean_ms": {
+            "duration": 83.5,
+            "access": 17.87,
+            "claim": 3.51,
+            "snapshot": 0.51,
+            "bundle": 1.76,
+            "inference": 2.96,
+            "evidence": 2.82,
+            "route": 0.0,
+            "persist": 5.37,
+            "complete": 30.73,
+            "readback": 20.57
+          }
+        },
+        "30": {
+          "n": 60,
+          "server_p95_ms": 125,
+          "mean_ms": {
+            "duration": 81.22,
+            "access": 51.83,
+            "claim": 2.66,
+            "snapshot": 0.25,
+            "bundle": 1.62,
+            "inference": 3.84,
+            "evidence": 5.79,
+            "route": 0.11,
+            "persist": 3.04,
+            "complete": 8.21,
+            "readback": 5.29
+          },
+          "slowest_six_mean_ms": {
+            "duration": 122.5,
+            "access": 90.63,
+            "claim": 4.11,
+            "snapshot": 0.17,
+            "bundle": 1.38,
+            "inference": 3.86,
+            "evidence": 5.96,
+            "route": 0.09,
+            "persist": 3.14,
+            "complete": 6.7,
+            "readback": 5.69
+          }
+        }
+      }
+    },
+    {
+      "accounts": [
+        "member"
+      ],
+      "unauthorized": 0,
+      "networkLeaks": 0,
+      "transport": "HTTPS loopback / PostgreSQL 15",
+      "workers": 6,
+      "samples": [
+        {
+          "mode": "B1",
+          "parallel": 1,
+          "n": 60,
+          "fresh": {
+            "n": 0,
+            "ready_ms": null,
+            "written_ms": null,
+            "after_write_ms": null
+          },
+          "reused": {
+            "n": 60,
+            "ready_ms": 0,
+            "written_ms": 0.39,
+            "after_write_ms": 24.26
+          },
+          "elapsed_ms": 1226,
+          "p50_ms": 20.03,
+          "p95_ms": 24.82,
+          "p99_ms": 28.9
+        },
+        {
+          "mode": "B1",
+          "parallel": 10,
+          "n": 60,
+          "fresh": {
+            "n": 9,
+            "ready_ms": 13.87,
+            "written_ms": 14.68,
+            "after_write_ms": 57.79
+          },
+          "reused": {
+            "n": 51,
+            "ready_ms": 0,
+            "written_ms": 0.89,
+            "after_write_ms": 55.09
+          },
+          "elapsed_ms": 280,
+          "p50_ms": 42.29,
+          "p95_ms": 60.18,
+          "p99_ms": 65.68
+        },
+        {
+          "mode": "B1",
+          "parallel": 30,
+          "n": 60,
+          "fresh": {
+            "n": 20,
+            "ready_ms": 34.99,
+            "written_ms": 39.46,
+            "after_write_ms": 121.39
+          },
+          "reused": {
+            "n": 40,
+            "ready_ms": 0,
+            "written_ms": 27.23,
+            "after_write_ms": 123.03
+          },
+          "elapsed_ms": 260,
+          "p50_ms": 110.21,
+          "p95_ms": 146.51,
+          "p99_ms": 157.19
+        },
+        {
+          "mode": "B3",
+          "parallel": 1,
+          "n": 60,
+          "fresh": {
+            "n": 0,
+            "ready_ms": null,
+            "written_ms": null,
+            "after_write_ms": null
+          },
+          "reused": {
+            "n": 60,
+            "ready_ms": 0,
+            "written_ms": 0.7,
+            "after_write_ms": 73.61
+          },
+          "elapsed_ms": 2754,
+          "p50_ms": 40.84,
+          "p95_ms": 75.36,
+          "p99_ms": 85.64
+        },
+        {
+          "mode": "B3",
+          "parallel": 10,
+          "n": 60,
+          "fresh": {
+            "n": 0,
+            "ready_ms": null,
+            "written_ms": null,
+            "after_write_ms": null
+          },
+          "reused": {
+            "n": 60,
+            "ready_ms": 0,
+            "written_ms": 2.32,
+            "after_write_ms": 173.89
+          },
+          "elapsed_ms": 774,
+          "p50_ms": 128.06,
+          "p95_ms": 176.45,
+          "p99_ms": 200.76
+        },
+        {
+          "mode": "B3",
+          "parallel": 30,
+          "n": 60,
+          "fresh": {
+            "n": 20,
+            "ready_ms": 110.72,
+            "written_ms": 124.12,
+            "after_write_ms": 294.6
+          },
+          "reused": {
+            "n": 40,
+            "ready_ms": 0,
+            "written_ms": 83.37,
+            "after_write_ms": 286.1
+          },
+          "elapsed_ms": 611,
+          "p50_ms": 233.96,
+          "p95_ms": 370.71,
+          "p99_ms": 403.15
+        }
+      ],
+      "warmSockets": false,
+      "b1_stages": {
+        "access_checked": {
+          "n": 192,
+          "mean_duration_ms": null,
+          "mean_delta_ms": 18.65
+        },
+        "assessment_committed": {
+          "n": 192,
+          "mean_duration_ms": null,
+          "mean_delta_ms": 2.64
+        },
+        "bundle_selected": {
+          "n": 192,
+          "mean_duration_ms": 2.1,
+          "mean_delta_ms": 2.01
+        },
+        "evidence_checked": {
+          "n": 192,
+          "mean_duration_ms": 3.75,
+          "mean_delta_ms": 3.97
+        },
+        "idempotency_checked": {
+          "n": 384,
+          "mean_duration_ms": null,
+          "mean_delta_ms": 4.87
+        },
+        "inference_finished": {
+          "n": 192,
+          "mean_duration_ms": 2.24,
+          "mean_delta_ms": 2.27
+        },
+        "request_finished": {
+          "n": 192,
+          "mean_duration_ms": 43.58,
+          "mean_delta_ms": 4.93
+        },
+        "request_received": {
+          "n": 192,
+          "mean_duration_ms": null,
+          "mean_delta_ms": null
+        },
+        "route_decided": {
+          "n": 192,
+          "mean_duration_ms": 0.0,
+          "mean_delta_ms": 0.06
+        },
+        "snapshot_checked": {
+          "n": 192,
+          "mean_duration_ms": 0.0,
+          "mean_delta_ms": 0.25
+        }
+      },
+      "extra_sends": 0,
+      "build": "b8748e169a3952560ba800676665d8663ae2f1eb72cc015c527464988e9e2e39",
+      "b1_trace_ms": {
+        "1": {
+          "n": 60,
+          "server_p95_ms": 31,
+          "mean_ms": {
+            "duration": 18.47,
+            "access": 4.08,
+            "claim": 1.25,
+            "snapshot": 0.23,
+            "bundle": 0.92,
+            "inference": 1.28,
+            "evidence": 2.47,
+            "route": 0.08,
+            "persist": 1.72,
+            "complete": 4.62,
+            "readback": 2.5
+          },
+          "slowest_six_mean_ms": {
+            "duration": 31.33,
+            "access": 2.7,
+            "claim": 3.15,
+            "snapshot": 0.08,
+            "bundle": 0.21,
+            "inference": 2.49,
+            "evidence": 5.28,
+            "route": 0.0,
+            "persist": 1.48,
+            "complete": 4.49,
+            "readback": 3.39
+          }
+        },
+        "10": {
+          "n": 60,
+          "server_p95_ms": 47,
+          "mean_ms": {
+            "duration": 38.57,
+            "access": 7.76,
+            "claim": 2.28,
+            "snapshot": 0.13,
+            "bundle": 2.99,
+            "inference": 2.87,
+            "evidence": 4.8,
+            "route": 0.06,
+            "persist": 3.42,
+            "complete": 9.2,
+            "readback": 6.13
+          },
+          "slowest_six_mean_ms": {
+            "duration": 55,
+            "access": 11.78,
+            "claim": 2.62,
+            "snapshot": 0.08,
+            "bundle": 4.46,
+            "inference": 2.29,
+            "evidence": 3.08,
+            "route": 0.0,
+            "persist": 4.0,
+            "complete": 12.97,
+            "readback": 8.78
+          }
+        },
+        "30": {
+          "n": 60,
+          "server_p95_ms": 109,
+          "mean_ms": {
+            "duration": 77.75,
+            "access": 47.21,
+            "claim": 2.92,
+            "snapshot": 0.39,
+            "bundle": 1.88,
+            "inference": 2.76,
+            "evidence": 4.91,
+            "route": 0.06,
+            "persist": 3.02,
+            "complete": 9.27,
+            "readback": 6.42
+          },
+          "slowest_six_mean_ms": {
+            "duration": 114.5,
+            "access": 81.76,
+            "claim": 2.48,
+            "snapshot": 0.01,
+            "bundle": 0.72,
+            "inference": 4.04,
+            "evidence": 6.43,
+            "route": 0.01,
+            "persist": 3.39,
+            "complete": 8.46,
+            "readback": 4.05
+          }
+        }
+      }
+    }
+  ],
+  "pg15_probe": {
+    "accounts": [
+      "release",
+      "review",
+      "editor",
+      "member",
+      "second",
+      "support",
+      "audit"
+    ],
+    "unauthorized": 22,
+    "networkLeaks": 0,
+    "catalog": {
+      "edition": "v1-local-a137f3153d761def",
+      "sha256": "a137f3153d761defea04d6c2a20dcfc50ef62e16910721e37d3d620c219d3947",
+      "codes": 12,
+      "questions": 3
+    },
+    "B1": {
+      "total": 12,
+      "verify": 4,
+      "xai": {
+        "ranked": 54,
+        "linked": 44,
+        "missing": {
+          "HASHED_GROUP/host_path_ngrams": 10
+        },
+        "degraded": 1
+      }
+    },
+    "B3": {
+      "total": 12,
+      "verify": 3,
+      "xai": {
+        "ranked": 60,
+        "linked": 54,
+        "missing": {
+          "NO_DENOMINATOR/external_link_ratio": 6
+        },
+        "degraded": 0
+      }
+    },
+    "guides": [
+      "DISPLAY",
+      "CREDITED",
+      "FEE_EXTRA",
+      "FEE_DEDUCT",
+      "UNPAID",
+      "PART_PAID",
+      "CHANGED",
+      "SAME",
+      "FEE_UNPAID",
+      "FEE_SENT",
+      "ACCESS_DENIED",
+      "ACCESS_GIVEN"
+    ],
+    "guided": {
+      "DISPLAY": [
+        "FEE_EXTRA",
+        "FEE_DEDUCT"
+      ],
+      "CREDITED": [
+        "FEE_EXTRA",
+        "FEE_DEDUCT"
+      ],
+      "FEE_EXTRA": [
+        "DISPLAY",
+        "CREDITED"
+      ],
+      "FEE_DEDUCT": [
+        "DISPLAY",
+        "CREDITED"
+      ],
+      "UNPAID": [
+        "CHANGED",
+        "SAME"
+      ],
+      "PART_PAID": [
+        "CHANGED",
+        "SAME"
+      ],
+      "CHANGED": [
+        "UNPAID",
+        "PART_PAID"
+      ],
+      "SAME": [
+        "UNPAID",
+        "PART_PAID"
+      ],
+      "FEE_UNPAID": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN"
+      ],
+      "FEE_SENT": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN"
+      ],
+      "ACCESS_DENIED": [
+        "FEE_UNPAID",
+        "FEE_SENT"
+      ],
+      "ACCESS_GIVEN": [
+        "FEE_UNPAID",
+        "FEE_SENT"
+      ]
+    },
+    "unknown": "GENERAL",
+    "revisions": {
+      "edit": {
+        "mode": "TEMPLATE",
+        "items": 1,
+        "writes": 2
+      },
+      "withdraw": {
+        "mode": "GENERAL",
+        "items": 0,
+        "writes": 2
+      },
+      "sameTopic": {
+        "mode": "TEMPLATE",
+        "items": 2,
+        "writes": 2
+      },
+      "mixed": {
+        "mode": "GENERAL",
+        "items": 0,
+        "writes": 2
+      },
+      "otherObject": {
+        "mode": "GENERAL",
+        "items": 0,
+        "writes": 1
+      },
+      "disjointObject": {
+        "mode": "GENERAL",
+        "items": 0,
+        "writes": 2
+      }
+    },
+    "workerFailure": "manual",
+    "widths": [
+      1280,
+      390,
+      360
+    ],
+    "local": [
+      "PART_PAID",
+      "UNPAID",
+      "RETRACT",
+      "DISPLAY",
+      "CREDITED",
+      "RETRACT",
+      "ACCESS_DENIED",
+      "ACCESS_GIVEN",
+      "RETRACT"
+    ],
+    "manual": [
+      "PART_PAID",
+      "CHANGED"
+    ],
+    "shortReply": {
+      "initial": "SAME",
+      "answer": "PART_PAID",
+      "abstained": 2
+    },
+    "financial": [
+      {
+        "topic": "INVEST",
+        "start": "FEE_DEDUCT",
+        "keep": "DISPLAY",
+        "change": "FEE_EXTRA",
+        "confirmations": 4,
+        "duplicate": 0,
+        "withdrawn": true
+      },
+      {
+        "topic": "RECOVERY",
+        "start": "ACCESS_GIVEN",
+        "keep": "FEE_UNPAID",
+        "change": "ACCESS_DENIED",
+        "confirmations": 4,
+        "duplicate": 0,
+        "withdrawn": true
+      }
+    ],
+    "jobFlow": {
+      "distinctTurns": 2,
+      "rejectedUnrelated": 2,
+      "duplicateProposals": 0,
+      "cancelledNext": 1,
+      "final": [
+        "PART_PAID+CHANGED",
+        "PART_PAID+SAME"
+      ]
+    },
+    "review": {
+      "files": 29,
+      "linkedFiles": 27,
+      "items": 12,
+      "steps": 24,
+      "levels": {
+        "DIRECT_DRAFT": 24
+      },
+      "mobile": true,
+      "denials": 4,
+      "releaseHash": "ef7c954f96c652a6fa52c6a87e834c8ba1141c1561c60d44f0e30420ce646108",
+      "edition": "5237696a171d3694a03a099f79258c7bc00dafcc9efc5c9fef739b0eef245989"
+    },
+    "incidents": [
+      {
+        "rule": "COLLECTOR_STALE",
+        "state": "OPEN",
+        "severity": "P2",
+        "owner_role": "SUPPORT",
+        "sample": 1,
+        "observed": 700
+      }
+    ],
+    "monitoring": {
+      "windowMinutes": 15,
+      "assessments": 936,
+      "confirmed": 16,
+      "sent": 0,
+      "heartbeatFresh": true,
+      "traceStages": 11,
+      "traceRedacted": true
+    },
+    "trace_audited": 1,
+    "revoked_ticket": true,
+    "marker_tables": 4,
+    "dispatch_ledger": 0,
+    "build": "b8748e169a3952560ba800676665d8663ae2f1eb72cc015c527464988e9e2e39"
+  },
+  "pg15_financial_cases": {
+    "accounts": [
+      "member"
+    ],
+    "unauthorized": 0,
+    "networkLeaks": 0,
+    "financialRegression": {
+      "INVEST": 16,
+      "RECOVERY": 17,
+      "edit": 20,
+      "withdraw": 13,
+      "unchangedP1": 33,
+      "matched": 33,
+      "noRepeat": 33,
+      "citations": 53,
+      "idempotent": 33
+    },
+    "extra_sends": 0,
+    "build": "b8748e169a3952560ba800676665d8663ae2f1eb72cc015c527464988e9e2e39"
+  },
+  "rag": {
+    "linked": 27,
+    "verified": 29,
+    "items": 12,
+    "steps": 24,
+    "levels": {
+      "DIRECT_DRAFT": 24
+    },
+    "previous": {
+      "DIRECT_DRAFT": 19,
+      "CONDITIONAL": 1,
+      "SYNTHESIS": 4
+    },
+    "revised": {
+      "FEE_DEDUCT.terms": "secreview",
+      "FEE_DEDUCT.limit": "VN81-C0",
+      "SAME.limit": "VN81-S2",
+      "FEE_SENT.records": "VN81-C0",
+      "FEE_UNPAID.separate": "VN81-C0"
+    },
+    "rejected": [
+      "guide",
+      "id",
+      "topic",
+      "source_hash",
+      "slot",
+      "withdrawn",
+      "duplicate",
+      "missing",
+      "drift-vcbf",
+      "drift-VN81-C0",
+      "drift-A01",
+      "drift-secreview",
+      "drift-VN81-S2"
+    ]
+  },
+  "archived_full_dialogues": {
+    "data": "32b8faa59da048ebacffa666d399790c35f1a0cf",
+    "families": 240,
+    "arm": "offline / final reply / archived 8.2 labels / per-step top 5 exact spans",
+    "by_topic": {
+      "JOB": {
+        "samples": 160,
+        "context": 104,
+        "action": 104,
+        "both": 104,
+        "clarify": 45,
+        "steps": 480,
+        "expected": 600,
+        "with_confirmed_code": 600,
+        "with_local_prediction": 414,
+        "both_and_direct": 68
+      },
+      "RECOVERY": {
+        "samples": 160,
+        "context": 131,
+        "action": 131,
+        "both": 131,
+        "clarify": 26,
+        "steps": 600,
+        "expected": 720,
+        "with_confirmed_code": 720,
+        "with_local_prediction": 610,
+        "both_and_direct": 30
+      },
+      "INVEST": {
+        "samples": 160,
+        "context": 116,
+        "action": 116,
+        "both": 116,
+        "clarify": 30,
+        "steps": 360,
+        "expected": 600,
+        "with_confirmed_code": 600,
+        "with_local_prediction": 428,
+        "both_and_direct": 80
+      }
+    },
+    "total": {
+      "samples": 480,
+      "context": 351,
+      "action": 351,
+      "both": 351,
+      "clarify": 101,
+      "steps": 1440,
+      "expected": 1920,
+      "with_confirmed_code": 1920,
+      "with_local_prediction": 1452,
+      "both_and_direct": 178
+    }
+  },
+  "guided-eval": {
+    "basis": "6e3eadf59965",
+    "n": 48,
+    "purpose": "directed regression only",
+    "by_topic": {
+      "JOB": {
+        "before": {
+          "miss": 2,
+          "correct_change": 6,
+          "no_change": 6,
+          "wrong_proposal": 2
+        },
+        "current": {
+          "correct_change": 8,
+          "no_change": 8
+        }
+      },
+      "INVEST": {
+        "before": {
+          "miss": 2,
+          "correct_change": 6,
+          "no_change": 8
+        },
+        "current": {
+          "correct_change": 8,
+          "no_change": 8
+        }
+      },
+      "RECOVERY": {
+        "before": {
+          "correct_change": 8,
+          "no_change": 6,
+          "wrong_proposal": 2
+        },
+        "current": {
+          "correct_change": 8,
+          "no_change": 8
+        }
+      }
+    },
+    "errors": [
+      {
+        "arm": "before",
+        "case": "JOB-1",
+        "expected": "PART_PAID",
+        "got": null
+      },
+      {
+        "arm": "before",
+        "case": "JOB-3",
+        "expected": "SAME",
+        "got": null
+      },
+      {
+        "arm": "before",
+        "case": "JOB-11",
+        "expected": null,
+        "got": "UNPAID"
+      },
+      {
+        "arm": "before",
+        "case": "JOB-12",
+        "expected": null,
+        "got": "PART_PAID"
+      },
+      {
+        "arm": "before",
+        "case": "INVEST-1",
+        "expected": "DISPLAY",
+        "got": null
+      },
+      {
+        "arm": "before",
+        "case": "INVEST-3",
+        "expected": "FEE_EXTRA",
+        "got": null
+      },
+      {
+        "arm": "before",
+        "case": "RECOVERY-10",
+        "expected": null,
+        "got": "FEE_UNPAID"
+      },
+      {
+        "arm": "before",
+        "case": "RECOVERY-14",
+        "expected": null,
+        "got": "ACCESS_GIVEN"
+      }
+    ],
+    "sha256": "5821814594a3f3e0d632c5e4584ad20f168413b52424583903f80730f96542c7"
+  },
+  "job-eval": {
+    "base": "d1e16abf1540",
+    "sha256": "52266d5db955a47fbbe79fe968a4e9e3fe6e623730c569fe30d0dc45ba5a44a1",
+    "n": 60,
+    "groups": {
+      "amount": {
+        "previous": {
+          "miss": 6,
+          "correct": 6
+        },
+        "current": {
+          "correct": 12
+        }
+      },
+      "beneficiary": {
+        "previous": {
+          "correct": 10,
+          "miss": 2
+        },
+        "current": {
+          "correct": 12
+        }
+      },
+      "wrong_object": {
+        "previous": {
+          "wrong": 12
+        },
+        "current": {
+          "correct": 12
+        }
+      },
+      "non_assertion": {
+        "previous": {
+          "wrong": 5,
+          "correct": 7
+        },
+        "current": {
+          "correct": 12
+        }
+      },
+      "multi": {
+        "previous": {
+          "miss": 5,
+          "correct": 4,
+          "wrong": 3
+        },
+        "current": {
+          "correct": 12
+        }
+      }
+    },
+    "errors": [
+      {
+        "case": "amount-1",
+        "arm": "previous",
+        "got": "",
+        "expected": "PART_PAID"
+      },
+      {
+        "case": "amount-2",
+        "arm": "previous",
+        "got": "",
+        "expected": "PART_PAID"
+      },
+      {
+        "case": "amount-3",
+        "arm": "previous",
+        "got": "",
+        "expected": "PART_PAID"
+      },
+      {
+        "case": "amount-4",
+        "arm": "previous",
+        "got": "",
+        "expected": "PART_PAID"
+      },
+      {
+        "case": "amount-8",
+        "arm": "previous",
+        "got": "",
+        "expected": "UNPAID"
+      },
+      {
+        "case": "amount-10",
+        "arm": "previous",
+        "got": "",
+        "expected": "UNPAID"
+      },
+      {
+        "case": "beneficiary-7",
+        "arm": "previous",
+        "got": "",
+        "expected": "CHANGED"
+      },
+      {
+        "case": "beneficiary-10",
+        "arm": "previous",
+        "got": "",
+        "expected": "CHANGED"
+      },
+      {
+        "case": "wrong_object-1",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-2",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-3",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-4",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-5",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-6",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-7",
+        "arm": "previous",
+        "got": "CHANGED",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-8",
+        "arm": "previous",
+        "got": "CHANGED",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-9",
+        "arm": "previous",
+        "got": "CHANGED",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-10",
+        "arm": "previous",
+        "got": "CHANGED",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-11",
+        "arm": "previous",
+        "got": "CHANGED",
+        "expected": ""
+      },
+      {
+        "case": "wrong_object-12",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "non_assertion-1",
+        "arm": "previous",
+        "got": "PART_PAID",
+        "expected": ""
+      },
+      {
+        "case": "non_assertion-2",
+        "arm": "previous",
+        "got": "PART_PAID",
+        "expected": ""
+      },
+      {
+        "case": "non_assertion-3",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "non_assertion-6",
+        "arm": "previous",
+        "got": "PART_PAID",
+        "expected": ""
+      },
+      {
+        "case": "non_assertion-10",
+        "arm": "previous",
+        "got": "UNPAID",
+        "expected": ""
+      },
+      {
+        "case": "multi-1",
+        "arm": "previous",
+        "got": "",
+        "expected": "PART_PAID"
+      },
+      {
+        "case": "multi-2",
+        "arm": "previous",
+        "got": "",
+        "expected": "CHANGED"
+      },
+      {
+        "case": "multi-3",
+        "arm": "previous",
+        "got": "",
+        "expected": "SAME"
+      },
+      {
+        "case": "multi-4",
+        "arm": "previous",
+        "got": "",
+        "expected": "UNPAID"
+      },
+      {
+        "case": "multi-7",
+        "arm": "previous",
+        "got": "PART_PAID",
+        "expected": ""
+      },
+      {
+        "case": "multi-10",
+        "arm": "previous",
+        "got": "",
+        "expected": "UNPAID CHANGED"
+      },
+      {
+        "case": "multi-11",
+        "arm": "previous",
+        "got": "SAME",
+        "expected": "PART_PAID SAME"
+      },
+      {
+        "case": "multi-12",
+        "arm": "previous",
+        "got": "SAME",
+        "expected": "UNPAID SAME"
+      }
+    ]
+  },
+  "job-replay": {
+    "archive": "32b8faa59da048ebacffa666d399790c35f1a0cf",
+    "previous": "e60e5109eb3e",
+    "groups": 240,
+    "turn": "single edit after two confirmed facts",
+    "scores": {
+      "previous": {
+        "JOB": {
+          "n": 160,
+          "correct": 160,
+          "withdraw_correct": 80,
+          "no_repeat_on_accept": 160,
+          "edit_correct": 80
+        },
+        "RECOVERY": {
+          "n": 160,
+          "correct": 143,
+          "edit_correct": 76,
+          "no_repeat_on_accept": 143,
+          "withdraw_correct": 67,
+          "no_proposal": 17
+        },
+        "INVEST": {
+          "n": 160,
+          "no_proposal": 16,
+          "correct": 144,
+          "withdraw_correct": 80,
+          "no_repeat_on_accept": 144,
+          "edit_correct": 64
+        },
+        "total": {
+          "n": 480,
+          "correct": 447,
+          "withdraw_correct": 227,
+          "no_repeat_on_accept": 447,
+          "edit_correct": 220,
+          "no_proposal": 33
+        }
+      },
+      "current": {
+        "JOB": {
+          "n": 160,
+          "correct": 160,
+          "withdraw_correct": 80,
+          "no_repeat_on_accept": 160,
+          "edit_correct": 80
+        },
+        "RECOVERY": {
+          "n": 160,
+          "correct": 160,
+          "edit_correct": 80,
+          "no_repeat_on_accept": 160,
+          "withdraw_correct": 80
+        },
+        "INVEST": {
+          "n": 160,
+          "correct": 160,
+          "edit_correct": 80,
+          "no_repeat_on_accept": 160,
+          "withdraw_correct": 80
+        },
+        "total": {
+          "n": 480,
+          "correct": 480,
+          "withdraw_correct": 240,
+          "no_repeat_on_accept": 480,
+          "edit_correct": 240
+        }
+      }
+    }
+  },
+  "restore": {
+    "checks": 23,
+    "mismatches": [],
+    "blockers": [],
+    "result": "MATCH",
+    "review_archive": {
+      "linked": 27,
+      "verified": 29,
+      "items": 12,
+      "steps": 24,
+      "levels": {
+        "DIRECT_DRAFT": 24
+      },
+      "previous": {
+        "DIRECT_DRAFT": 19,
+        "CONDITIONAL": 1,
+        "SYNTHESIS": 4
+      },
+      "revised": {
+        "FEE_DEDUCT.terms": "secreview",
+        "FEE_DEDUCT.limit": "VN81-C0",
+        "SAME.limit": "VN81-S2",
+        "FEE_SENT.records": "VN81-C0",
+        "FEE_UNPAID.separate": "VN81-C0"
+      }
+    },
+    "llm_reservation": 0,
+    "ops_delivery": 0,
+    "snapshots": 1392,
+    "models": 2,
+    "sources": 1,
+    "trace_event": 43803,
+    "audit_event": 136,
+    "context_event": 386,
+    "advice": 144,
+    "backup_seconds": 2.974,
+    "archive_bytes": 5112218,
+    "restore_and_check_seconds": 15.571,
+    "isolated_alert": {
+      "reports": 2,
+      "incidents": 1,
+      "severity": "P0",
+      "owner": "RELEASER"
+    },
+    "drift": "BLOCKED"
+  },
+  "queue": {
+    "history_steps": 0,
+    "objects": 0,
+    "object_errors": 0,
+    "applied": 0,
+    "stale": 0,
+    "failed": 0,
+    "pending": 0,
+    "blocked": 0,
+    "ok": true
+  },
+  "recent_heartbeat": true,
+  "pg15_fsync_synchronous_commit": [
+    "on",
+    "on"
+  ],
+  "collector": {
+    "invalid": 0,
+    "partial": false,
+    "signal": "NORMAL"
+  },
+  "incidents": [
+    [
+      "COLLECTOR_STALE",
+      "OPEN",
+      "P2"
+    ]
+  ]
+}

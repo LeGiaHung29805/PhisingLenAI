@@ -1,0 +1,317 @@
+{
+  "edition": "SITE-VI-3.1",
+  "extends": "SITE-VI-3",
+  "state": "DRAFT_ONLY",
+  "questions": {
+    "Q01": [
+      "Trong tin riêng, người gửi có giục bạn làm ngay không?",
+      "Họ có thúc bạn làm gấp khi nhắn riêng không?"
+    ],
+    "Q03": [
+      "Trong tin riêng, họ có yêu cầu bạn đưa mật khẩu hoặc mã xác nhận không?",
+      "Họ có nhắn riêng đòi bạn gửi mật khẩu hoặc mã xác thực cho họ không?"
+    ],
+    "Q04": [
+      "Trong tin riêng, người gửi có tự nhận đại diện một tổ chức không?",
+      "Khi nhắn riêng, họ có nói mình thay mặt một đơn vị không?"
+    ],
+    "Q06": [
+      "Người gửi có nhắn riêng bảo bạn cài ứng dụng qua liên kết khác không?",
+      "Trong tin riêng, họ có đưa đường dẫn khác và yêu cầu bạn dùng nó để cài ứng dụng không?"
+    ],
+    "Q07": [
+      "Trong tin riêng, họ có hứa bạn sẽ được thêm quà hoặc lợi ích không?",
+      "Người gửi có nhắn riêng hứa thưởng thêm cho bạn không?"
+    ],
+    "Q08": [
+      "Bạn thấy đường dẫn này lần đầu ở đâu?",
+      "Lần đầu bạn nhận được đường dẫn này qua kênh nào?"
+    ],
+    "Q10": [
+      "Trước khi nhận liên kết, bạn có dự kiến khoản phí này không?",
+      "Bạn có biết về khoản phí này từ trước khi nhận đường dẫn không?"
+    ],
+    "Q12": [
+      "Kênh độc lập xác nhận những phần nào của yêu cầu?",
+      "Khi tự đối chiếu, bạn thấy yêu cầu khớp toàn bộ, một phần hay bị phủ nhận?"
+    ],
+    "Q14": [
+      "Bạn đã gửi mã xác nhận hoặc mật khẩu cho người liên hệ chưa?",
+      "Bạn đã chia sẻ mật khẩu hoặc mã xác thực với người gửi chưa?"
+    ],
+    "Q15": [
+      "Bạn đã tải hay cài ứng dụng được giới thiệu đến bước nào?",
+      "Ứng dụng họ yêu cầu đã cài xong, mới tải về hay chưa tải?"
+    ],
+    "Q18": [
+      "Nơi nhận tiền có khác thỏa thuận trước đây không?",
+      "So với thỏa thuận trước, bên nhận tiền có thay đổi không?"
+    ],
+    "Q19": [
+      "Bạn có tự tạo lệnh giao dịch này không?",
+      "Lệnh này có phải do bạn khởi tạo không?"
+    ],
+    "Q20": [
+      "Bạn đã đồng ý ghép thiết bị này chưa?",
+      "Bạn đã duyệt yêu cầu liên kết thiết bị này chưa?"
+    ],
+    "Q21": [
+      "Bưu gửi này có khớp với đơn bạn đang chờ không?",
+      "Khi đối chiếu với đơn đang chờ, bạn thấy thông tin bưu gửi có trùng không?"
+    ],
+    "Q22": [
+      "Bạn đã đối chiếu khoản phí giao lại trong đơn đến đâu?",
+      "Bạn thấy phí trong chi tiết đơn, chỉ trong tin nhắn hay chưa kiểm tra đơn?"
+    ],
+    "Q23": [
+      "Bạn đã tự nộp hồ sơ được nhắc tới chưa?",
+      "Hồ sơ này có phải do bạn nộp trước đó không?"
+    ],
+    "Q24": [
+      "Họ đề nghị bạn lấy ứng dụng từ nguồn nào?",
+      "Nguồn cài đặt họ đưa là tệp, kho ứng dụng hay trang tải trực tiếp?"
+    ],
+    "Q26": [
+      "Tình trạng nhận tiền công và điều kiện nạp thêm hiện thế nào?",
+      "Bạn đã nhận công, còn chờ hay bị yêu cầu nạp tiền để rút?"
+    ],
+    "Q27": [
+      "Họ hướng dẫn bạn xử lý đơn qua kênh nào?",
+      "Bạn được hướng dẫn dùng trang đơn hàng trên sàn hay trang gửi riêng?"
+    ],
+    "Q28": [
+      "Bạn đang giao dịch với vai trò nào trong đơn này?",
+      "Với đơn này, bạn bán hàng, mua hàng hay chờ hoàn tiền mua hàng?"
+    ],
+    "Q29": [
+      "Khi xem hoặc bình chọn, bạn có gặp yêu cầu đăng nhập tài khoản khác không?",
+      "Bạn chỉ xem, đã bình chọn không cần đăng nhập hay thấy yêu cầu đăng nhập tài khoản khác?"
+    ],
+    "Q30": [
+      "Bạn đã đối chiếu lời nhờ bình chọn qua kênh khác đến bước nào?",
+      "Bạn đã thử liên hệ riêng với người nhờ chưa và kết quả thế nào?"
+    ],
+    "Q31": [
+      "Việc kiểm tra với trường về chương trình này đang ở bước nào?",
+      "Bạn đã hỏi trường về chương trình chưa và kết quả thế nào?"
+    ],
+    "Q32": [
+      "Bạn đã gửi ảnh giấy tờ cho bên nhận hồ sơ hay mới chuẩn bị?",
+      "Bản chụp giấy tờ đã chuyển cho nơi nhận hồ sơ chưa?"
+    ],
+    "Q33": [
+      "Cơ sở lưu trú trả lời thế nào về mã đặt phòng?",
+      "Khi đối chiếu mã đặt phòng, bạn nhận được phản hồi gì từ nơi lưu trú?"
+    ],
+    "Q35": [
+      "Việc kiểm tra khoản rút ở tài khoản nhận tiền đang đến bước nào?",
+      "Bạn chưa kiểm tra, thấy tiền về hay chỉ thấy số dư trên trang?"
+    ],
+    "Q36": [
+      "Phí rút tiền được thông báo hoặc thu theo cách nào?",
+      "Bạn thấy phí niêm yết, bị trừ khi rút hay được yêu cầu chuyển riêng?"
+    ],
+    "Q37": [
+      "Bạn có tự đăng ký khoản vay này không?",
+      "Đơn vay đang nhắc tới có phải do bạn chủ động đăng ký không?"
+    ],
+    "Q38": [
+      "Bạn đã thấy khoản giải ngân trong tài khoản của mình hay mới nhận thông báo?",
+      "Bạn chỉ nhận tin báo hay đã kiểm tra thấy khoản vay vào tài khoản?"
+    ],
+    "Q39": [
+      "Bạn có tham gia chương trình này trước khi nhận thông báo không?",
+      "Trước khi được báo trúng, bạn từng dự chương trình này chưa?"
+    ],
+    "Q40": [
+      "Họ có yêu cầu trả phí trước khi nhận quà không?",
+      "Bạn có được yêu cầu chuyển tiền trước khi nhận giải không?"
+    ],
+    "Q41": [
+      "Ai liên hệ trước về việc lấy lại tiền?",
+      "Bạn chủ động liên hệ hay bên hỗ trợ tìm tới trước?"
+    ]
+  },
+  "add": [
+    {
+      "id": "Q22",
+      "code": "Q22_UNSEEN",
+      "value": "UNSEEN",
+      "label": "Chưa xem chi tiết đơn",
+      "kind": "CONTEXT",
+      "template_id": "T_Q22_UNSEEN",
+      "short": "Bạn chưa đối chiếu phí trong đơn. Hãy tự mở ứng dụng để kiểm tra.",
+      "guided": "Bạn mới biết về khoản phí. Hãy xem chi tiết đơn trước khi quyết định.",
+      "cues": [
+        "chưa mở đơn kiểm tra",
+        "chưa coi phí trong đơn"
+      ],
+      "exclude_when": "Nói đơn không có phí sau khi đã xem"
+    },
+    {
+      "id": "Q24",
+      "code": "Q24_WEB",
+      "value": "WEB",
+      "label": "Trang tải trực tiếp",
+      "kind": "CONTEXT",
+      "template_id": "T_Q24_WEB",
+      "short": "Bạn được chỉ tới một trang tải. Hãy kiểm tra nơi phát hành trước khi tải.",
+      "guided": "Nguồn được đề nghị là một website tải ứng dụng. Hãy đối chiếu với hướng dẫn của cơ quan liên quan.",
+      "cues": [
+        "tải thẳng từ website",
+        "trang web để tải app"
+      ],
+      "exclude_when": "Trang giới thiệu trỏ sang kho ứng dụng"
+    },
+    {
+      "id": "Q26",
+      "code": "Q26_WAIT",
+      "value": "WAIT",
+      "label": "Chưa nhận, chưa bị yêu cầu nạp",
+      "kind": "CONTEXT",
+      "template_id": "T_Q26_WAIT",
+      "short": "Bạn vẫn chờ tiền công và chưa được yêu cầu nạp. Hãy kiểm tra thời hạn trả công.",
+      "guided": "Khoản công chưa về. Bạn chưa thấy điều kiện nộp thêm, nên hãy đối chiếu lịch thanh toán đã thỏa thuận.",
+      "cues": [
+        "chưa được trả và chưa ai đòi nạp",
+        "đang chờ công không phải nộp thêm"
+      ],
+      "exclude_when": "Đã nhận công đợt trước"
+    },
+    {
+      "id": "Q28",
+      "code": "Q28_BUYING",
+      "value": "BUYING",
+      "label": "Người mua đang nhận hàng",
+      "kind": "CONTEXT",
+      "template_id": "T_Q28_BUYING",
+      "short": "Bạn mua hàng và đang chờ nhận. Hãy xem trạng thái giao trong đơn mua.",
+      "guided": "Bạn đang đợi hàng. Hãy đối chiếu thông báo với đơn đã đặt.",
+      "cues": [
+        "mua rồi chờ giao",
+        "bên mua đang đợi nhận"
+      ],
+      "exclude_when": "Đang chờ hoàn tiền"
+    },
+    {
+      "id": "Q29",
+      "code": "Q29_NO_LOGIN",
+      "value": "NO_LOGIN",
+      "label": "Đã bình chọn mà không đăng nhập",
+      "kind": "CONTEXT",
+      "template_id": "T_Q29_NO_LOGIN",
+      "short": "Bạn đã bình chọn mà không cần đăng nhập. Hãy kiểm tra riêng nếu có yêu cầu mới.",
+      "guided": "Lượt bình chọn của bạn không đòi đăng nhập. Hãy đối chiếu mọi bước phát sinh với thể lệ.",
+      "cues": [
+        "đã bỏ phiếu không cần đăng nhập",
+        "bình chọn xong không phải đăng nhập"
+      ],
+      "exclude_when": "Chỉ xem kết quả"
+    },
+    {
+      "id": "Q30",
+      "code": "Q30_AGREE",
+      "value": "AGREE",
+      "label": "Đã xác nhận có nhờ",
+      "kind": "CONTEXT",
+      "template_id": "T_Q30_AGREE",
+      "short": "Người quen xác nhận có nhờ bạn. Địa chỉ bình chọn vẫn cần được đối chiếu.",
+      "guided": "Bạn đã xác nhận lời nhờ. Hãy kiểm tra riêng nơi đăng nhập trước khi thao tác.",
+      "cues": [
+        "bạn xác nhận có nhờ",
+        "gọi lại bạn bảo đúng là có nhờ"
+      ],
+      "exclude_when": "Người nhắn tự xác nhận trong cùng cuộc trò chuyện"
+    },
+    {
+      "id": "Q30",
+      "code": "Q30_NOT_TRIED",
+      "value": "NOT_TRIED",
+      "label": "Chưa thử liên hệ",
+      "kind": "CONTEXT",
+      "template_id": "T_Q30_NOT_TRIED",
+      "short": "Bạn chưa thử liên hệ riêng. Hãy dùng một kênh đã biết để hỏi người nhờ.",
+      "guided": "Bạn chưa đối chiếu với người nhờ. Hãy liên hệ họ qua kênh quen thuộc.",
+      "cues": [
+        "chưa thử gọi bạn",
+        "chưa hỏi lại người nhờ"
+      ],
+      "exclude_when": "Đã gọi nhưng không nghe máy"
+    },
+    {
+      "id": "Q31",
+      "code": "Q31_CONFIRMED",
+      "value": "CONFIRMED",
+      "label": "Trường xác nhận có chương trình",
+      "kind": "CONTEXT",
+      "template_id": "T_Q31_CONFIRMED",
+      "short": "Trường xác nhận có chương trình. Hãy kiểm tra riêng nơi nhận hồ sơ.",
+      "guided": "Bạn đã xác nhận chương trình với trường. Địa chỉ tiếp nhận vẫn cần đối chiếu.",
+      "cues": [
+        "trường trả lời có chương trình",
+        "khoa xác nhận có đợt này"
+      ],
+      "exclude_when": "Chỉ người gửi tự xưng là trường"
+    },
+    {
+      "id": "Q31",
+      "code": "Q31_NOT_ASKED",
+      "value": "NOT_ASKED",
+      "label": "Chưa hỏi trường",
+      "kind": "CONTEXT",
+      "template_id": "T_Q31_NOT_ASKED",
+      "short": "Bạn chưa hỏi trường. Hãy đối chiếu với đầu mối đào tạo trước khi gửi hồ sơ.",
+      "guided": "Bạn chưa liên hệ trường để kiểm tra. Hãy tự tìm kênh của trường để hỏi về chương trình.",
+      "cues": [
+        "chưa hỏi trường",
+        "chưa liên hệ khoa"
+      ],
+      "exclude_when": "Đã hỏi và đang chờ"
+    },
+    {
+      "id": "Q33",
+      "code": "Q33_WAIT",
+      "value": "WAIT",
+      "label": "Đã hỏi, đang chờ",
+      "kind": "CONTEXT",
+      "template_id": "T_Q33_WAIT",
+      "short": "Bạn đang chờ nơi lưu trú phản hồi. Tạm dừng chuyển thêm trong lúc chờ.",
+      "guided": "Bạn đã hỏi về mã đặt chỗ. Hãy đợi phản hồi trước khi thanh toán thêm.",
+      "cues": [
+        "đã hỏi lễ tân đang đợi",
+        "khách sạn chưa trả lời sau khi hỏi"
+      ],
+      "exclude_when": "Đã trả lời không có phòng"
+    },
+    {
+      "id": "Q35",
+      "code": "Q35_UNCHECKED",
+      "value": "UNCHECKED",
+      "label": "Chưa kiểm tra tài khoản",
+      "kind": "CONTEXT",
+      "template_id": "T_Q35_UNCHECKED",
+      "short": "Bạn chưa kiểm tra tài khoản nhận tiền. Hãy tự mở ứng dụng để xem giao dịch.",
+      "guided": "Bạn chưa đối chiếu số tiền thực nhận. Hãy kiểm tra tài khoản của mình trước.",
+      "cues": [
+        "chưa vào xem tài khoản nhận",
+        "chưa kiểm tra tiền về"
+      ],
+      "exclude_when": "Đã kiểm tra nhưng tiền chưa về"
+    },
+    {
+      "id": "Q36",
+      "code": "Q36_DEDUCT",
+      "value": "DEDUCT",
+      "label": "Khấu trừ khi rút, không chuyển riêng",
+      "kind": "CONTEXT",
+      "template_id": "T_Q36_DEDUCT",
+      "short": "Theo bạn, phí được khấu trừ khi rút. Hãy đối chiếu mức phí với điều khoản.",
+      "guided": "Bạn mô tả phí trừ trực tiếp vào khoản rút. Hãy xem lại điều kiện áp dụng.",
+      "cues": [
+        "phí tự trừ khi rút",
+        "trừ thẳng vào tiền rút"
+      ],
+      "exclude_when": "Yêu cầu chuyển một khoản riêng"
+    }
+  ]
+}

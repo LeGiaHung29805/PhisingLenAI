@@ -1,0 +1,119 @@
+{
+  "revision": "0e6e2ea7991e8495d4b74983ac927be892f7dd76",
+  "sha256": {
+    "schema.json": "47394e147c12a4274251e89e6f02df2913f7698e2fdb3848c85ffda0cd6bccc5",
+    "web.py": "434367634ddbda1914dc3518427023ffcd6c4760ff242c5ddec67fd47b64da76"
+  },
+  "groups": {
+    "A": [
+      "url_length",
+      "hostname_length",
+      "etld1_length",
+      "path_length",
+      "query_length",
+      "path_depth",
+      "subdomain_count",
+      "query_param_count",
+      "dot_count",
+      "hyphen_count_domain",
+      "at_symbol_present",
+      "double_slash_in_path",
+      "underscore_count",
+      "percent_encoded_count",
+      "digit_count_domain",
+      "digit_ratio_url",
+      "uppercase_ratio_url",
+      "shannon_entropy_url",
+      "shannon_entropy_domain",
+      "has_raw_ip_host",
+      "is_punycode_xn",
+      "is_https",
+      "non_standard_port",
+      "is_url_shortener",
+      "is_free_hosting_platform",
+      "is_suspicious_tld",
+      "sensitive_kw_count_url",
+      "min_brand_levenshtein"
+    ],
+    "B": [
+      "html_byte_size",
+      "dom_tag_total_count",
+      "form_count",
+      "post_form_count",
+      "password_input_count",
+      "otp_pin_input_count",
+      "hidden_input_count",
+      "has_cross_domain_form_action",
+      "external_link_ratio",
+      "external_script_ratio",
+      "external_img_ratio",
+      "null_anchor_ratio",
+      "iframe_count",
+      "hidden_iframe_count",
+      "has_meta_refresh",
+      "has_inline_js_redirect",
+      "missing_title_tag",
+      "missing_favicon_link",
+      "missing_contact_policy_links",
+      "right_click_or_copy_disabled",
+      "urgency_kw_density_html",
+      "visible_text_to_html_ratio",
+      "base64_embedded_asset_count",
+      "dom_completeness_score"
+    ],
+    "C": [
+      "title_brand_matches_etld1",
+      "h1_brand_matches_etld1",
+      "logo_alt_matches_etld1",
+      "copyright_brand_matches_etld1",
+      "form_action_matches_host_etld1",
+      "favicon_domain_matches_etld1",
+      "claimed_bank_on_suspicious_tld",
+      "claimed_gov_not_gov_vn",
+      "brand_mentioned_in_subdomain_only",
+      "brand_claim_conflict_score"
+    ]
+  },
+  "B1": {
+    "linear_svc": [
+      "host_path_tfidf",
+      "scaled_A"
+    ],
+    "extra_trees": [
+      "A"
+    ],
+    "logistic_inputs": [
+      "svm_margin",
+      "extra_trees_positive_probability"
+    ],
+    "host_path_tfidf": {
+      "analyzer": "char",
+      "ngram_range": [
+        2,
+        5
+      ],
+      "n_features": 2097152,
+      "alternate_sign": false,
+      "lowercase": true,
+      "norm": null,
+      "min_df": 2,
+      "sublinear_tf": true,
+      "tfidf_norm": "l2"
+    },
+    "scaled_A": {
+      "clip": [
+        -5,
+        5
+      ],
+      "factor": 0.12
+    }
+  },
+  "B3": {
+    "catboost": [
+      "A",
+      "B",
+      "C"
+    ],
+    "calibration": "Platt"
+  }
+}

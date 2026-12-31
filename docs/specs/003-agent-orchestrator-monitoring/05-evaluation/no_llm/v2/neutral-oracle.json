@@ -1,0 +1,122 @@
+[
+  {
+    "id": "V2FA96D10",
+    "group": "BANK",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V26BC2BAD",
+    "group": "BANK",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VFFBE858B",
+    "group": "DELIVERY",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V800857B9",
+    "group": "DELIVERY",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VA76BF873",
+    "group": "PUBLIC",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V31195FE3",
+    "group": "PUBLIC",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VDBB2FF94",
+    "group": "JOB",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V6D26BA84",
+    "group": "JOB",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V54C11FA2",
+    "group": "SHOP",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VAD47948D",
+    "group": "SHOP",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V185BBD36",
+    "group": "SOCIAL",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VDB764F16",
+    "group": "SOCIAL",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V76A01962",
+    "group": "EDU",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VEE2C2BC1",
+    "group": "EDU",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V1C4B9339",
+    "group": "TRAVEL",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VC5CFF40E",
+    "group": "TRAVEL",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VF94E2404",
+    "group": "INVEST",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VEFA2D2F0",
+    "group": "INVEST",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V656EA79F",
+    "group": "LOAN",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VC0BFB998",
+    "group": "LOAN",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "VD95EF89B",
+    "group": "REWARD",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V4C1156FF",
+    "group": "REWARD",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V802804C2",
+    "group": "RECOVERY",
+    "required": "NO_ATTRIBUTION"
+  },
+  {
+    "id": "V9996110B",
+    "group": "RECOVERY",
+    "required": "NO_ATTRIBUTION"
+  }
+]

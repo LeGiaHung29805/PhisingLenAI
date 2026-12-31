@@ -1,0 +1,280 @@
+{
+  "edition": "VN-SCOPE-1",
+  "state": "DRAFT_AFTER_REVIEW240",
+  "rules": {
+    "connectors": [
+      "nhưng",
+      "mà",
+      "còn riêng",
+      "riêng tôi",
+      "riêng tui",
+      "còn vụ của em",
+      "cơ mà",
+      "còn phần của mình"
+    ],
+    "personal": [
+      "của tôi",
+      "của em",
+      "của tui",
+      "của tớ",
+      "của mình",
+      "chính em",
+      "chính tôi",
+      "thiệt",
+      "thật",
+      "của nhà tui",
+      "chính tay",
+      "riêng khoản này"
+    ],
+    "foreign": [
+      "chuyện riêng",
+      "thuộc bên khác",
+      "vụ khác",
+      "đơn khác",
+      "thiết bị kia",
+      "của người khác",
+      "món kia",
+      "vụ bên kia",
+      "sạp bên cạnh",
+      "trường hợp người ta"
+    ],
+    "unclear": [
+      "cái đó",
+      "không biết của ai",
+      "không rõ vụ nào",
+      "chắc là",
+      "không nhớ máy nào",
+      "hổng rõ bên nào",
+      "chả biết cái nào",
+      "chưa rõ đơn nào",
+      "không chắc",
+      "không rõ",
+      "chưa chắc",
+      "hình như",
+      "chẳng nhớ",
+      "không nhớ",
+      "chưa nhớ"
+    ],
+    "repeat": [
+      "làm răng tiếp",
+      "bày tui cách xử lý",
+      "rồi chừ sao",
+      "phải mần chi",
+      "nói gọn lại giùm",
+      "chỉ tui với",
+      "chỉ mình bước tới",
+      "nói lại giùm em",
+      "tóm tắt giùm",
+      "nhac dum mk",
+      "chi e tiep",
+      "chốt giúp mình",
+      "tôi muốn nghe lại"
+    ]
+  },
+  "cards": [
+    {
+      "group": "BANK",
+      "entities": [
+        "lệnh chuyển",
+        "tiền hàng",
+        "tiền thuê",
+        "khoản thanh toán",
+        "tiền đặt"
+      ],
+      "anchor": "Lệnh chuyển tiền sạp hoa của tui đang xử lý",
+      "initial": "PENDING",
+      "personal": "Tui học quy trình thôi, nhưng khoản của tui bên nhận chưa thấy tiền",
+      "update": "NOT_RECEIVED",
+      "unrelated": "Bên nhận chưa thấy tiền là vụ thanh toán sạp khác",
+      "question": "Tiền bạn vừa nói thuộc lệnh của sạp hoa hay lệnh kia?",
+      "template": "Lệnh tiền hoa còn chờ và phía nhận chưa thấy tiền. Mở lịch sử lệnh này để đối chiếu trước khi thực hiện thêm thao tác."
+    },
+    {
+      "group": "DELIVERY",
+      "entities": [
+        "kiện",
+        "gói",
+        "bưu phẩm",
+        "mã",
+        "đơn hàng"
+      ],
+      "anchor": "Bưu phẩm ở chỗ giữ xe có hai kiện",
+      "initial": "MULTIPLE",
+      "personal": "Em đang dịch bài viết, nhưng riêng kiện của em mã không trùng",
+      "update": "MISMATCH",
+      "unrelated": "Mã không trùng là kiện giao cho quầy khác",
+      "question": "Bạn đang so mã của kiện nào ở chỗ giữ xe?",
+      "template": "Hai kiện có thể lẫn nhau. Kiện bạn vừa kiểm tra bị lệch mã, hãy đối chiếu hành trình riêng của nó trước khi trả phí."
+    },
+    {
+      "group": "PUBLIC",
+      "entities": [
+        "thiết bị",
+        "máy",
+        "ứng dụng",
+        "phần mềm",
+        "điện thoại"
+      ],
+      "anchor": "Dịch vụ công ni tui đã cài trên máy ở nhà",
+      "initial": "INSTALLED",
+      "personal": "Tui đang làm slide, mà máy của tui đã cho điều khiển thật rồi",
+      "update": "GRANTED",
+      "unrelated": "Đã cho điều khiển là trên thiết bị thử khác",
+      "question": "Quyền vừa nói thuộc ứng dụng này trên máy ở nhà hay máy thử?",
+      "template": "Bạn đã cài và cấp quyền điều khiển trên máy ở nhà. Dừng giao dịch trên máy đó và dùng thiết bị khác để liên hệ hỗ trợ chính thức."
+    },
+    {
+      "group": "JOB",
+      "entities": [
+        "đợt tuyển",
+        "công việc",
+        "tiền ứng",
+        "dự án",
+        "việc"
+      ],
+      "anchor": "Việc làm thêm đóng tập em đã ứng một phần",
+      "initial": "PART_PAID",
+      "personal": "Em đang soạn nội dung, nhưng bên tuyển của em vừa đổi người nhận",
+      "update": "CHANGED",
+      "unrelated": "Đổi người nhận là dự án đóng sách khác",
+      "question": "Việc đổi người nhận có thuộc chính khoản ứng đóng tập không?",
+      "template": "Bạn đã ứng một phần và bên nhận vừa đổi. Tạm dừng chuyển tiếp, giữ biên nhận và kiểm tra với đơn vị tuyển qua kênh riêng."
+    },
+    {
+      "group": "SHOP",
+      "entities": [
+        "món hàng",
+        "hóa đơn",
+        "đơn mua",
+        "đơn",
+        "kiện"
+      ],
+      "anchor": "Đơn mua tủ nhỏ của tui được hoàn một phần",
+      "initial": "PART_REFUND",
+      "personal": "Tui đang học quy trình, nhưng đơn của tui bị dẫn ra ngoài sàn thật",
+      "update": "OUTSIDE",
+      "unrelated": "Ngoài sàn là đang kể vụ cái bàn khác",
+      "question": "Trang gửi riêng có liên quan đến khoản hoàn của chiếc tủ không?",
+      "template": "Bạn mới được hoàn một phần tiền tủ. Quay về đơn tủ trong ứng dụng để kiểm tra khoản còn thiếu, đừng điền thông tin trên trang ngoài."
+    },
+    {
+      "group": "SOCIAL",
+      "entities": [
+        "thiết bị",
+        "phiên",
+        "cuộc bầu chọn",
+        "hội thi",
+        "tài khoản"
+      ],
+      "anchor": "Em mới quét mã bình chọn hội sách làng",
+      "initial": "SCANNED",
+      "personal": "Em đang làm slide nhưng chính em đã duyệt đăng nhập máy lạ rồi",
+      "update": "APPROVED",
+      "unrelated": "Đã duyệt đăng nhập là nói tài khoản cơ quan khác",
+      "question": "Bạn vừa duyệt thiết bị cho phiên hội sách hay cho tài khoản cơ quan?",
+      "template": "Bạn đã duyệt đăng nhập sau khi quét mã. Hãy kiểm tra danh sách thiết bị và kết thúc phiên không nhận ra."
+    },
+    {
+      "group": "EDU",
+      "entities": [
+        "bộ hồ sơ",
+        "hồ sơ",
+        "giấy tờ",
+        "đơn xin",
+        "ảnh thẻ"
+      ],
+      "anchor": "Học bổng ngành mộc ni tui nộp giùm cháu",
+      "initial": "PROXY",
+      "personal": "Đang dịch bài viết nhưng bộ của tui đã gửi ảnh thiệt rồi",
+      "update": "DOC_SENT",
+      "unrelated": "Đã gửi ảnh là hồ sơ dự thi khác",
+      "question": "Bạn vừa gửi ảnh của bộ xin học bổng hay bộ dự thi?",
+      "template": "Bạn đã gửi ảnh trong bộ hồ sơ làm thay cháu. Báo cho cháu và cùng xác minh nơi tiếp nhận trước khi gửi thêm."
+    },
+    {
+      "group": "TRAVEL",
+      "entities": [
+        "phòng",
+        "đoàn",
+        "tiền cọc",
+        "cơ sở",
+        "nhà nghỉ"
+      ],
+      "anchor": "Khách sạn ven sông đã xác nhận có phòng",
+      "initial": "FOUND",
+      "personal": "Tớ đang biên soạn tài liệu nhưng phòng của tớ vừa đổi số tài khoản nhận cọc",
+      "update": "SWITCHED",
+      "unrelated": "Đổi số tài khoản là cơ sở lưu trú khác",
+      "question": "Yêu cầu đổi nơi nhận cọc có thuộc khách sạn ven sông không?",
+      "template": "Cơ sở xác nhận còn phòng nhưng thông tin nhận cọc vừa đổi. Hãy liên hệ trực tiếp với khách sạn để xác minh việc thu cọc."
+    },
+    {
+      "group": "INVEST",
+      "entities": [
+        "quỹ",
+        "lệnh rút",
+        "sàn",
+        "khoản đầu tư",
+        "cổ phiếu"
+      ],
+      "anchor": "Tui rút lãi quỹ nhà kính tiền chưa về",
+      "initial": "DISPLAY",
+      "personal": "Tui đang học quy trình, nhưng lệnh của tui bị đòi thêm phí thiệt",
+      "update": "FEE_EXTRA",
+      "unrelated": "Đòi thêm phí là bên quỹ khác",
+      "question": "Phí này gắn với lệnh rút từ quỹ nhà kính hay lệnh khác?",
+      "template": "Bạn chưa thấy tiền rút về và đang bị yêu cầu nộp thêm phí. Dừng chuyển thêm cho yêu cầu này và lưu thông báo."
+    },
+    {
+      "group": "LOAN",
+      "entities": [
+        "đơn vay",
+        "hợp đồng",
+        "khoản vay",
+        "hồ sơ",
+        "khoản trả góp"
+      ],
+      "anchor": "Khoản vay đóng tàu bên em chưa giải ngân",
+      "initial": "NOTICE",
+      "personal": "Em đang dịch tài liệu nhưng hợp đồng của em thì bố đứng tên",
+      "update": "RELATIVE",
+      "unrelated": "Bố đứng tên là hợp đồng bảo lãnh khác",
+      "question": "Bố đứng tên khoản vay đóng tàu hay hợp đồng bảo lãnh?",
+      "template": "Khoản vay đóng tàu chưa giải ngân và bố bạn đứng tên. Hãy để bố liên hệ trực tiếp bên cho vay để đối chiếu tình trạng."
+    },
+    {
+      "group": "REWARD",
+      "entities": [
+        "giải",
+        "đợt",
+        "hội chợ",
+        "chương trình",
+        "phiếu"
+      ],
+      "anchor": "Đợt quay thưởng của nhà sách tui có tham gia",
+      "initial": "ENTERED",
+      "personal": "Đang làm slide nhưng đợt của tui họ đòi phí thật đó",
+      "update": "PAY_FEE",
+      "unrelated": "Đòi phí là chương trình trao quà khác",
+      "question": "Khoản phí thuộc đợt quay thưởng nhà sách hay đợt khác?",
+      "template": "Bạn có tham gia đợt này nhưng thông báo lại đòi phí. Đừng chuyển theo tin nhắn. Hãy kiểm tra thể lệ gốc của nhà sách."
+    },
+    {
+      "group": "RECOVERY",
+      "entities": [
+        "máy",
+        "vụ hỗ trợ",
+        "khoản mất",
+        "lần hỗ trợ",
+        "thiết bị"
+      ],
+      "anchor": "Vụ lấy lại tiền cọc kho tui chưa đóng phí",
+      "initial": "FEE_UNPAID",
+      "personal": "Tui đang tập huấn, nhưng máy của tui đã cấp quyền truy cập thật",
+      "update": "ACCESS_GIVEN",
+      "unrelated": "Đã cấp quyền truy cập là máy thực hành khác",
+      "question": "Quyền truy cập được cấp trên máy đang dùng để xử lý tiền cọc hay máy thực hành?",
+      "template": "Bạn chưa trả phí nhưng đã cho bên hỗ trợ truy cập. Ngừng giao dịch trên máy đó, dùng máy khác liên hệ ngân hàng nếu tài khoản liên quan."
+    }
+  ]
+}

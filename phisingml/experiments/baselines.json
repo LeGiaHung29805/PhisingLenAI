@@ -1,0 +1,14 @@
+{
+  "source": "phreshphish/phreshphish",
+  "seed": 42,
+  "fpr_cap": 0.01,
+  "calibration": "Platt",
+  "max_depth": 6,
+  "trees": 180,
+  "learning_rate": 0.08,
+  "threads": 4,
+  "bootstrap": 2000,
+  "primary": "recall at validation FPR <= 1%, then lower FPR, then higher threshold",
+  "acceptance": {"macro_f1_b1": 0.84, "macro_f1_b3": 0.90, "auc_b3": 0.95,
+                 "ece": 0.05, "brier": 0.08, "p95_b1_ms": 150, "p95_b3_ms": 500}
+}

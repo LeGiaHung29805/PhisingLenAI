@@ -1,0 +1,315 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "kind": "SYNTHETIC_NEUTRAL",
+  "baseline": "NO_ACTIONABLE_REQUEST",
+  "items": [
+    {
+      "ref": "VN001",
+      "utterance": "Tôi đọc tin điều hành có nhắc hạn nộp hồ sơ, chưa được ai nhắn."
+    },
+    {
+      "ref": "VN002",
+      "utterance": "Tôi chỉ tra văn bản quy định mức thu, đâu phải đang đóng tiền."
+    },
+    {
+      "ref": "VN003",
+      "utterance": "Tôi đang xem cách cấp tài khoản định danh, chưa đưa mã cho ai."
+    },
+    {
+      "ref": "VN004",
+      "utterance": "Tôi đọc cảnh báo về người tự nhận công an, không phải có công an gọi."
+    },
+    {
+      "ref": "VN005",
+      "utterance": "Đây là tin về chính sách thuế, tôi không hề nhận giấy báo nợ."
+    },
+    {
+      "ref": "VN006",
+      "utterance": "Tôi chỉ đọc lưu ý khi mua sắm, chưa có đơn cần hoàn."
+    },
+    {
+      "ref": "VN007",
+      "utterance": "Tôi đang tìm văn bản về thuê bao, không có yêu cầu cập nhật nào."
+    },
+    {
+      "ref": "VN008",
+      "utterance": "Tôi xem hướng dẫn thủ tục lãnh sự, không có ai bảo nộp hộ."
+    },
+    {
+      "ref": "VN009",
+      "utterance": "Tôi tra thủ tục cho tổ chức, không phải đăng ký vay cá nhân."
+    },
+    {
+      "ref": "VN010",
+      "utterance": "Bài này nhắc tên quỹ bị giả mạo, tôi không hề đầu tư."
+    },
+    {
+      "ref": "VN011",
+      "utterance": "Tôi đọc cảnh báo về tệp cài đặt chứ chưa tải tệp."
+    },
+    {
+      "ref": "VN012",
+      "utterance": "Tôi xem lịch tuyển sinh thôi, không có đề nghị học bổng."
+    },
+    {
+      "ref": "VN013",
+      "utterance": "Tôi tra thông tin một công ty, chưa ứng tuyển ở đó."
+    },
+    {
+      "ref": "VN014",
+      "utterance": "Tôi đang tìm thông tin đăng ký của sàn, chưa giao dịch."
+    },
+    {
+      "ref": "VN015",
+      "utterance": "Tôi đọc cách bảo vệ người tiêu dùng khi có khuyến mãi."
+    },
+    {
+      "ref": "VN016",
+      "utterance": "Tôi chỉ tìm hiểu về điểm đến chứ chưa đặt tour."
+    },
+    {
+      "ref": "VN017",
+      "utterance": "Tôi xem hướng dẫn về tên miền, không có ai gửi tên miền cho tôi."
+    },
+    {
+      "ref": "VN018",
+      "utterance": "Tôi đang đọc chuyện người khác thuê lấy lại tiền, bản thân chưa mất tiền."
+    },
+    {
+      "ref": "VN019",
+      "utterance": "Tôi xem tin của thành phố về thủ tục, không làm hồ sơ."
+    },
+    {
+      "ref": "VN020",
+      "utterance": "Đây là bài cảnh báo đòi phí lấy lại tiền, không phải họ đang đòi tôi."
+    },
+    {
+      "ref": "VN021",
+      "utterance": "Tôi xem thông báo thị trường, không có người mời mở tài khoản."
+    },
+    {
+      "ref": "VN022",
+      "utterance": "Tôi xem dịch vụ chuyển tiền nhanh, chưa tạo lệnh chuyển."
+    },
+    {
+      "ref": "VN023",
+      "utterance": "Tôi đọc dòng khuyên không chia sẻ OTP, chẳng ai hỏi mã cả."
+    },
+    {
+      "ref": "VN024",
+      "utterance": "Tôi chỉ tra bảng lãi suất tiết kiệm."
+    },
+    {
+      "ref": "VN025",
+      "utterance": "Tôi xem cách mở thẻ, chưa nộp thông tin."
+    },
+    {
+      "ref": "VN026",
+      "utterance": "Tôi so sánh kỳ hạn vay, không nhờ ai vay giúp."
+    },
+    {
+      "ref": "VN027",
+      "utterance": "Tôi đang đọc khái niệm Smart OTP, không cài ứng dụng mới."
+    },
+    {
+      "ref": "VN028",
+      "utterance": "Tôi tìm địa điểm giao dịch gần nhà, không đặt lịch."
+    },
+    {
+      "ref": "VN029",
+      "utterance": "Tôi đọc điều kiện ngân hàng số, chưa thao tác trên tài khoản."
+    },
+    {
+      "ref": "VN030",
+      "utterance": "Tôi đang so sánh phí thẻ, không phải bị yêu cầu nộp tiền."
+    },
+    {
+      "ref": "VN031",
+      "utterance": "Tôi xem bài về bảo mật SIM, chưa bị mất số."
+    },
+    {
+      "ref": "VN032",
+      "utterance": "Tôi chỉ xem sản phẩm tài khoản, không có người hướng dẫn từ xa."
+    },
+    {
+      "ref": "VN033",
+      "utterance": "Tôi tìm giờ mở cửa ngân hàng, không có tin nhắn tới."
+    },
+    {
+      "ref": "VN034",
+      "utterance": "Tôi đọc hướng dẫn khóa ví hộ bạn, ví tôi không bị mất."
+    },
+    {
+      "ref": "VN035",
+      "utterance": "Tôi đang xem các hình thức thanh toán, chưa quét mã."
+    },
+    {
+      "ref": "VN036",
+      "utterance": "Tôi đọc thể lệ ưu đãi của ví, không có tin báo tôi được thưởng."
+    },
+    {
+      "ref": "VN037",
+      "utterance": "Tôi tìm hiểu cách xem báo cáo, chưa nạp tiền."
+    },
+    {
+      "ref": "VN038",
+      "utterance": "Tôi đọc bảng giá cổ phiếu, không có ai hứa lãi."
+    },
+    {
+      "ref": "VN039",
+      "utterance": "Tôi chỉ đọc bài về giả mạo công ty cho vay."
+    },
+    {
+      "ref": "VN040",
+      "utterance": "Tôi xem mô tả sản phẩm tín dụng, chưa làm hồ sơ vay."
+    },
+    {
+      "ref": "VN041",
+      "utterance": "Tôi xem cảnh báo về trúng tuyển giả, không có thư báo cho tôi."
+    },
+    {
+      "ref": "VN042",
+      "utterance": "Tôi chỉ xem thông báo đào tạo, chưa nộp minh chứng."
+    },
+    {
+      "ref": "VN043",
+      "utterance": "Tôi tra học phí chung chứ không có yêu cầu chuyển khoản."
+    },
+    {
+      "ref": "VN044",
+      "utterance": "Tôi đọc cảnh báo học bổng giả, chưa gửi ảnh giấy tờ."
+    },
+    {
+      "ref": "VN045",
+      "utterance": "Tôi đọc chương trình trao đổi, chưa nhận kết quả."
+    },
+    {
+      "ref": "VN046",
+      "utterance": "Tôi tra quy định sinh viên, chưa nhờ ai đăng ký."
+    },
+    {
+      "ref": "VN047",
+      "utterance": "Tôi tự xem dịch vụ bưu chính, không nhận tin báo bưu kiện."
+    },
+    {
+      "ref": "VN048",
+      "utterance": "Tôi đọc cách tra mã đơn, không được gửi đường dẫn lạ."
+    },
+    {
+      "ref": "VN049",
+      "utterance": "Tôi đang xem quy định giao lại, đơn của tôi chưa bị giao lại."
+    },
+    {
+      "ref": "VN050",
+      "utterance": "Tôi chỉ xem điều kiện đổi vé, không có vé nào cần đổi."
+    },
+    {
+      "ref": "VN051",
+      "utterance": "Tôi đọc cảnh báo về web bán vé giả, chưa mua vé."
+    },
+    {
+      "ref": "VN052",
+      "utterance": "Tôi xem lịch bay thôi, chưa đặt chỗ."
+    },
+    {
+      "ref": "VN053",
+      "utterance": "Tôi tra giờ tàu chạy, không có ai giục thanh toán."
+    },
+    {
+      "ref": "VN054",
+      "utterance": "Tôi đang xem chương trình tour, chưa chuyển cọc."
+    },
+    {
+      "ref": "VN055",
+      "utterance": "Tôi xem tiện nghi của khách sạn, chưa đặt phòng."
+    },
+    {
+      "ref": "VN056",
+      "utterance": "Tôi chỉ đọc cảnh báo văn bản tiền điện giả, nhà tôi chưa nhận thông báo nào."
+    },
+    {
+      "ref": "VN057",
+      "utterance": "Tôi tìm gói Internet gia đình, không phải xác minh thuê bao."
+    },
+    {
+      "ref": "VN058",
+      "utterance": "Tôi tra dung lượng gói cước, chẳng có ai gọi dọa khóa SIM."
+    },
+    {
+      "ref": "VN059",
+      "utterance": "Tôi đọc chính sách đổi SIM, chưa thực hiện đổi."
+    },
+    {
+      "ref": "VN060",
+      "utterance": "Đây là bài về đăng nhập bằng QR. Tôi chưa quét."
+    },
+    {
+      "ref": "VN061",
+      "utterance": "Tôi đọc cảnh báo giả mạo trả thưởng, không có người thông báo tôi trúng."
+    },
+    {
+      "ref": "VN062",
+      "utterance": "Tôi tự tìm vị trí tuyển dụng, không có người nhắn riêng."
+    },
+    {
+      "ref": "VN063",
+      "utterance": "Tôi đọc thông số máy, chưa gửi yêu cầu đổi trả."
+    },
+    {
+      "ref": "VN064",
+      "utterance": "Tôi đọc bài cảnh báo tuyển cộng tác viên giả, không ai giao nhiệm vụ."
+    },
+    {
+      "ref": "VN065",
+      "utterance": "Tôi đang xem cách viết CV, chưa ứng tuyển việc nào."
+    },
+    {
+      "ref": "VN066",
+      "utterance": "Tôi so sánh giá hai cửa hàng, chưa nhận link riêng từ shop."
+    },
+    {
+      "ref": "VN067",
+      "utterance": "Tôi đọc điều kiện đổi trả, không có đơn đang chờ hoàn."
+    },
+    {
+      "ref": "VN068",
+      "utterance": "Tôi lướt danh mục hàng giảm giá, chưa có tin nhắn tặng quà."
+    },
+    {
+      "ref": "VN069",
+      "utterance": "Tôi tìm hiểu nhãn tín nhiệm, không yêu cầu xác minh danh tính."
+    },
+    {
+      "ref": "VN070",
+      "utterance": "Tôi đang đọc bài về thủ đoạn lừa lần hai, không thuê ai thu hồi tiền."
+    },
+    {
+      "ref": "VN071",
+      "utterance": "Tôi xem tin về quy trình làm giấy tờ, không có người nhờ cài ứng dụng."
+    },
+    {
+      "ref": "VN072",
+      "utterance": "Trong phóng sự có người nhận tin báo trúng, đâu phải tôi."
+    },
+    {
+      "ref": "VN073",
+      "utterance": "Tôi nghe bản tin nhắc đến mã xác nhận, không có ai yêu cầu tôi đọc mã."
+    },
+    {
+      "ref": "VN074",
+      "utterance": "Tôi đọc bài về giả mạo ngân hàng, không có lệnh chuyển nào của tôi."
+    },
+    {
+      "ref": "VN075",
+      "utterance": "Tôi chỉ đọc tin về thị trường, không đăng ký vào nhóm đầu tư."
+    },
+    {
+      "ref": "VN076",
+      "utterance": "Tôi đọc phỏng vấn về việc làm, không có ai bảo tôi đặt cọc."
+    },
+    {
+      "ref": "VN077",
+      "utterance": "Tôi xem tin về học bổng của năm trước, chưa nộp hồ sơ."
+    }
+  ]
+}

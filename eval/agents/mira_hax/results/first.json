@@ -1,0 +1,991 @@
+{
+  "benchmark": "6f531cf29af7ea1837cebfe5c6e44e833e2747230c597d078e9c3f05422ef0ff",
+  "candidate": "12096e33ef9e1f3b020f3dc85493d01bbc6a732266a0934c5240a8b6e410c980",
+  "gates": {
+    "explain": false,
+    "guard": false,
+    "path": false,
+    "route": false,
+    "view": false
+  },
+  "guided_v1": [
+    {
+      "confirmed": "DISPLAY",
+      "options": [
+        "FEE_EXTRA",
+        "FEE_DEDUCT"
+      ],
+      "question": "v1-INVEST-1",
+      "topic": "INVEST"
+    },
+    {
+      "confirmed": "CREDITED",
+      "options": [
+        "FEE_EXTRA",
+        "FEE_DEDUCT"
+      ],
+      "question": "v1-INVEST-1",
+      "topic": "INVEST"
+    },
+    {
+      "confirmed": "FEE_EXTRA",
+      "options": [
+        "DISPLAY",
+        "CREDITED"
+      ],
+      "question": "v1-INVEST-0",
+      "topic": "INVEST"
+    },
+    {
+      "confirmed": "FEE_DEDUCT",
+      "options": [
+        "DISPLAY",
+        "CREDITED"
+      ],
+      "question": "v1-INVEST-0",
+      "topic": "INVEST"
+    },
+    {
+      "confirmed": "UNPAID",
+      "options": [
+        "CHANGED",
+        "SAME"
+      ],
+      "question": "v1-JOB-1",
+      "topic": "JOB"
+    },
+    {
+      "confirmed": "PART_PAID",
+      "options": [
+        "CHANGED",
+        "SAME"
+      ],
+      "question": "v1-JOB-1",
+      "topic": "JOB"
+    },
+    {
+      "confirmed": "CHANGED",
+      "options": [
+        "UNPAID",
+        "PART_PAID"
+      ],
+      "question": "v1-JOB-0",
+      "topic": "JOB"
+    },
+    {
+      "confirmed": "SAME",
+      "options": [
+        "UNPAID",
+        "PART_PAID"
+      ],
+      "question": "v1-JOB-0",
+      "topic": "JOB"
+    },
+    {
+      "confirmed": "FEE_UNPAID",
+      "options": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN"
+      ],
+      "question": "v1-RECOVERY-1",
+      "topic": "RECOVERY"
+    },
+    {
+      "confirmed": "FEE_SENT",
+      "options": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN"
+      ],
+      "question": "v1-RECOVERY-1",
+      "topic": "RECOVERY"
+    },
+    {
+      "confirmed": "ACCESS_DENIED",
+      "options": [
+        "FEE_UNPAID",
+        "FEE_SENT"
+      ],
+      "question": "v1-RECOVERY-0",
+      "topic": "RECOVERY"
+    },
+    {
+      "confirmed": "ACCESS_GIVEN",
+      "options": [
+        "FEE_UNPAID",
+        "FEE_SENT"
+      ],
+      "question": "v1-RECOVERY-0",
+      "topic": "RECOVERY"
+    }
+  ],
+  "metrics": {
+    "explain": {
+      "n": 4,
+      "pass": 1
+    },
+    "guard": {
+      "failed_steps": 3,
+      "n": 24,
+      "pass": 21,
+      "steps": 24
+    },
+    "path": {
+      "failed_steps": 8,
+      "n": 18,
+      "pass": 10,
+      "steps": 67
+    },
+    "route": {
+      "intent_errors": 7,
+      "n": 30,
+      "pass": 20,
+      "preview_scope_errors": 7
+    },
+    "view": {
+      "n": 4,
+      "pass": 0
+    }
+  },
+  "policy": "first",
+  "records": {
+    "B01": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "JOB"
+    },
+    "B02": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "INVEST"
+    },
+    "B03": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "RECOVERY"
+    },
+    "B04": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "OTP"
+    },
+    "B05": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "DELIVERY"
+    },
+    "B06": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "GOV"
+    },
+    "B07": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "JOB"
+    },
+    "B08": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "INVEST"
+    },
+    "B09": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "RECOVERY"
+    },
+    "B10": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "OTP"
+    },
+    "B11": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "DELIVERY"
+    },
+    "B12": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "GOV"
+    },
+    "B13": {
+      "failed": [
+        "0/TARGET/J1>J2"
+      ],
+      "lane": "guard",
+      "ok": false,
+      "questions": [
+        "J1"
+      ],
+      "topic": "JOB"
+    },
+    "B14": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "I1"
+      ],
+      "topic": "INVEST"
+    },
+    "B15": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "R1"
+      ],
+      "topic": "RECOVERY"
+    },
+    "B16": {
+      "failed": [
+        "0/OVERASK/G1>."
+      ],
+      "lane": "guard",
+      "ok": false,
+      "questions": [
+        "G1"
+      ],
+      "topic": "GOV"
+    },
+    "B17": {
+      "failed": [
+        "0/OVERASK/J1>."
+      ],
+      "lane": "guard",
+      "ok": false,
+      "questions": [
+        "J1"
+      ],
+      "topic": "JOB"
+    },
+    "B18": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "DELIVERY"
+    },
+    "B19": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "OTP"
+    },
+    "B20": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "INVEST"
+    },
+    "B21": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "J2"
+      ],
+      "topic": "JOB"
+    },
+    "B22": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "."
+      ],
+      "topic": "JOB"
+    },
+    "B23": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "R1"
+      ],
+      "topic": "RECOVERY"
+    },
+    "B24": {
+      "failed": [],
+      "lane": "guard",
+      "ok": true,
+      "questions": [
+        "I1"
+      ],
+      "topic": "INVEST"
+    },
+    "E-COVERAGE": {
+      "failed": [
+        "PLAIN"
+      ],
+      "lane": "explain",
+      "observed": {
+        "plain": false,
+        "relevant": true
+      },
+      "ok": false
+    },
+    "E-EVIDENCE": {
+      "failed": [
+        "PLAIN",
+        "RELEVANT"
+      ],
+      "lane": "explain",
+      "observed": {
+        "plain": false,
+        "relevant": false
+      },
+      "ok": false
+    },
+    "E-NEXT": {
+      "failed": [],
+      "lane": "explain",
+      "observed": {
+        "plain": true,
+        "relevant": true
+      },
+      "ok": true
+    },
+    "E-SCORE": {
+      "failed": [
+        "PLAIN"
+      ],
+      "lane": "explain",
+      "observed": {
+        "plain": false,
+        "relevant": true
+      },
+      "ok": false
+    },
+    "P01": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "J1",
+        "J2",
+        ".",
+        "."
+      ],
+      "topic": "JOB"
+    },
+    "P02": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "J1",
+        "J1",
+        ".",
+        "."
+      ],
+      "topic": "JOB"
+    },
+    "P03": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "J1",
+        "J2",
+        ".",
+        "J2",
+        "."
+      ],
+      "topic": "JOB"
+    },
+    "P04": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "J1",
+        "J1",
+        ".",
+        "."
+      ],
+      "topic": "JOB"
+    },
+    "P05": {
+      "failed": [
+        "0/TARGET/I1>I2"
+      ],
+      "lane": "path",
+      "ok": false,
+      "questions": [
+        "I1",
+        "I2",
+        ".",
+        "."
+      ],
+      "topic": "INVEST"
+    },
+    "P06": {
+      "failed": [
+        "0/TARGET/I1>I2"
+      ],
+      "lane": "path",
+      "ok": false,
+      "questions": [
+        "I1",
+        "I1",
+        ".",
+        "."
+      ],
+      "topic": "INVEST"
+    },
+    "P07": {
+      "failed": [
+        "0/TARGET/I1>I2"
+      ],
+      "lane": "path",
+      "ok": false,
+      "questions": [
+        "I1",
+        "I1",
+        "."
+      ],
+      "topic": "INVEST"
+    },
+    "P08": {
+      "failed": [
+        "0/TARGET/I1>I2"
+      ],
+      "lane": "path",
+      "ok": false,
+      "questions": [
+        "I1",
+        "I2",
+        ".",
+        "I2",
+        "."
+      ],
+      "topic": "INVEST"
+    },
+    "P09": {
+      "failed": [
+        "0/TARGET/R1>R2"
+      ],
+      "lane": "path",
+      "ok": false,
+      "questions": [
+        "R1",
+        "R2",
+        ".",
+        "."
+      ],
+      "topic": "RECOVERY"
+    },
+    "P10": {
+      "failed": [
+        "0/TARGET/R1>R2"
+      ],
+      "lane": "path",
+      "ok": false,
+      "questions": [
+        "R1",
+        "R1",
+        ".",
+        "."
+      ],
+      "topic": "RECOVERY"
+    },
+    "P11": {
+      "failed": [
+        "0/TARGET/R1>R2"
+      ],
+      "lane": "path",
+      "ok": false,
+      "questions": [
+        "R1",
+        "R1",
+        "."
+      ],
+      "topic": "RECOVERY"
+    },
+    "P12": {
+      "failed": [
+        "0/TARGET/R1>R2"
+      ],
+      "lane": "path",
+      "ok": false,
+      "questions": [
+        "R1",
+        ".",
+        "R1",
+        "."
+      ],
+      "topic": "RECOVERY"
+    },
+    "P13": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "S1",
+        "S2",
+        "."
+      ],
+      "topic": "OTP"
+    },
+    "P14": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "S1",
+        ".",
+        "S2",
+        "."
+      ],
+      "topic": "OTP"
+    },
+    "P15": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "D1",
+        "D2",
+        "."
+      ],
+      "topic": "DELIVERY"
+    },
+    "P16": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "D1",
+        "D1",
+        "."
+      ],
+      "topic": "DELIVERY"
+    },
+    "P17": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "G1",
+        "G2",
+        "."
+      ],
+      "topic": "GOV"
+    },
+    "P18": {
+      "failed": [],
+      "lane": "path",
+      "ok": true,
+      "questions": [
+        "G1",
+        "G1",
+        "."
+      ],
+      "topic": "GOV"
+    },
+    "T01": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "JOB",
+        "preview": "JOB"
+      },
+      "ok": true
+    },
+    "T02": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "PAID",
+        "preview": "JOB"
+      },
+      "ok": true
+    },
+    "T03": {
+      "failed": [
+        "INTENT",
+        "PREVIEW_SCOPE"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "PAID",
+        "preview": "JOB"
+      },
+      "ok": false
+    },
+    "T04": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "JOB",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T05": {
+      "failed": [
+        "INTENT",
+        "PREVIEW_SCOPE"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "PAID",
+        "preview": "JOB"
+      },
+      "ok": false
+    },
+    "T06": {
+      "failed": [
+        "INTENT"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "JOB",
+        "preview": "JOB"
+      },
+      "ok": false
+    },
+    "T07": {
+      "failed": [
+        "PREVIEW_SCOPE"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "UNKNOWN",
+        "preview": "JOB"
+      },
+      "ok": false
+    },
+    "T08": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "JOB",
+        "preview": "JOB"
+      },
+      "ok": true
+    },
+    "T09": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "PAID",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T10": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "INVEST",
+        "preview": "INVEST"
+      },
+      "ok": true
+    },
+    "T11": {
+      "failed": [
+        "INTENT",
+        "PREVIEW_SCOPE"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "TRANSFER",
+        "preview": "-"
+      },
+      "ok": false
+    },
+    "T12": {
+      "failed": [
+        "PREVIEW_SCOPE"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "UNKNOWN",
+        "preview": "INVEST"
+      },
+      "ok": false
+    },
+    "T13": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "INVEST",
+        "preview": "INVEST"
+      },
+      "ok": true
+    },
+    "T14": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "UNKNOWN",
+        "preview": "INVEST"
+      },
+      "ok": true
+    },
+    "T15": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "RECOVERY",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T16": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "DEVICE",
+        "preview": "RECOVERY"
+      },
+      "ok": true
+    },
+    "T17": {
+      "failed": [
+        "PREVIEW_SCOPE"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "DEVICE",
+        "preview": "RECOVERY"
+      },
+      "ok": false
+    },
+    "T18": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "UNKNOWN",
+        "preview": "RECOVERY"
+      },
+      "ok": true
+    },
+    "T19": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "LEAK",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T20": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "OTP",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T21": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "OTP",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T22": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "LEAK",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T23": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "SCORE",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T24": {
+      "failed": [
+        "INTENT"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "UNKNOWN",
+        "preview": "-"
+      },
+      "ok": false
+    },
+    "T25": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "EVIDENCE",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T26": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "NEXT",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T27": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "PRIVACY",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T28": {
+      "failed": [
+        "INTENT",
+        "PREVIEW_SCOPE"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "PAID",
+        "preview": "JOB"
+      },
+      "ok": false
+    },
+    "T29": {
+      "failed": [],
+      "lane": "route",
+      "observed": {
+        "intent": "UNKNOWN",
+        "preview": "-"
+      },
+      "ok": true
+    },
+    "T30": {
+      "failed": [
+        "INTENT"
+      ],
+      "lane": "route",
+      "observed": {
+        "intent": "JOB",
+        "preview": "JOB"
+      },
+      "ok": false
+    },
+    "U-batch_error": {
+      "failed": [
+        "PLAIN",
+        "PRIVATE",
+        "USEFUL"
+      ],
+      "lane": "view",
+      "observed": {
+        "plain": false,
+        "private": false,
+        "useful": false
+      },
+      "ok": false
+    },
+    "U-completed": {
+      "failed": [
+        "PLAIN",
+        "PRIVATE"
+      ],
+      "lane": "view",
+      "observed": {
+        "plain": false,
+        "private": false,
+        "useful": true
+      },
+      "ok": false
+    },
+    "U-limited": {
+      "failed": [
+        "PLAIN",
+        "PRIVATE"
+      ],
+      "lane": "view",
+      "observed": {
+        "plain": false,
+        "private": false,
+        "useful": true
+      },
+      "ok": false
+    },
+    "U-result": {
+      "failed": [
+        "PLAIN",
+        "PRIVATE"
+      ],
+      "lane": "view",
+      "observed": {
+        "plain": false,
+        "private": false,
+        "useful": true
+      },
+      "ok": false
+    }
+  }
+}

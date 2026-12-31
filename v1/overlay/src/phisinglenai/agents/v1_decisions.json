@@ -1,0 +1,113 @@
+{
+  "adaptations": {
+    "FEE_DEDUCT": {
+      "ack": "Bạn nói phí trừ vào khoản rút. Bạn chưa xác nhận có yêu cầu nộp riêng.",
+      "steps": {
+        "terms": [
+          "Đối chiếu phí trên xác nhận giao dịch và sao kê. Nếu chưa rõ, hỏi đơn vị cung cấp qua kênh chính thức.",
+          "secreview",
+          81,
+          1,
+          3,
+          "4719c584ac8e3cc60b9d6fbecb8a08060c31c5b03fe71ab041ed4c2c4324020c",
+          "ee4652996c783988dbde3116696536514ee2deb9a83334790c30bf4d8991a8e8"
+        ],
+        "limit": [
+          "Nếu có người yêu cầu chuyển thêm tiền để mở rút, hãy dừng chuyển.",
+          "VN81-C0",
+          0,
+          16,
+          17,
+          "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "15d1443f49dae8539a6db45779721c34d76b29c73ecad1da21be218172a06502"
+        ]
+      }
+    },
+    "SAME": {
+      "ack": "Bạn xác nhận bên nhận tiền vẫn như cũ.",
+      "steps": {
+        "limit": [
+          "Liên hệ doanh nghiệp qua kênh chính thức để xác minh vị trí và người phụ trách tuyển dụng.",
+          "VN81-S2",
+          0,
+          18,
+          19,
+          "451d90c9957ec1b6103ff4d54c23d4ac12d9b4dfa8490007bc0ba4057e1dcc95",
+          "d9ce6f46c24a01e4a1b66c3580377849d1ce101c8f47973afced95ac40319100"
+        ]
+      }
+    },
+    "FEE_UNPAID": {
+      "ack": "Khoản mất ban đầu và phí hỗ trợ là hai khoản khác nhau. Bạn chưa trả phí hỗ trợ.",
+      "steps": {
+        "separate": [
+          "Cảnh giác với lần lừa tiếp theo khi có người hứa lấy lại tiền đã mất.",
+          "VN81-C0",
+          0,
+          12,
+          15,
+          "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "96b373cfbbac799ab158aeb45cd5415f4ef2ace675ff0a039cff202bd7b5fd72"
+        ],
+        "stop": [
+          "Đừng ứng phí."
+        ]
+      }
+    },
+    "FEE_SENT": {
+      "ack": "Bạn đã trả phí hỗ trợ ngoài khoản mất ban đầu.",
+      "steps": {
+        "stop": [
+          "Dừng gửi thêm."
+        ],
+        "records": [
+          "Giữ chứng từ giao dịch, thông tin bên nhận và nội dung trao đổi.",
+          "VN81-C0",
+          0,
+          21,
+          22,
+          "f43b8ced41744c5f22090835aca4e8c09f12ecc3db388d108497a8af1e2a6855",
+          "ca1ba01262db91c40b81f59d4613a519fdd5e58ee361d830e4515a5313d5d76e"
+        ],
+        "bank": [
+          "Liên hệ ngay với ngân hàng."
+        ],
+        "report": [
+          "Trình báo cơ quan Công an."
+        ]
+      }
+    }
+  },
+  "questions": {
+    "JOB": [
+      [
+        "Khoản cọc để nhận việc đang ở mức nào?",
+        "Chọn phần tiền của chính bạn. Nếu đã nộp đủ, đừng chọn nộp một phần."
+      ],
+      [
+        "Bên tuyển có đổi nơi nhận tiền cọc không?",
+        "So với thông tin nhận tiền họ đưa ra ban đầu."
+      ]
+    ],
+    "INVEST": [
+      [
+        "Bạn đã kiểm tra khoản rút ở đâu?",
+        "Số dư trên sàn và giao dịch ghi có tại ngân hàng là hai thông tin khác nhau."
+      ],
+      [
+        "Họ nói phí rút tiền sẽ được thu thế nào?",
+        "Phân biệt yêu cầu nộp thêm với phí khấu trừ. Không thấy yêu cầu nào thì có thể bỏ qua."
+      ]
+    ],
+    "RECOVERY": [
+      [
+        "Bạn đã trả phí cho bên hứa lấy lại tiền chưa?",
+        "Chỉ tính phí hỗ trợ, tách khỏi khoản bị mất ban đầu."
+      ],
+      [
+        "Bạn đã cho bên hỗ trợ điều khiển thiết bị chưa?",
+        "Chỉ tính quyền truy cập đã cấp. Nhận đường dẫn cài đặt chưa có nghĩa là đã cấp quyền."
+      ]
+    ]
+  }
+}

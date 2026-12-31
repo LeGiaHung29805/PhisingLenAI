@@ -1,15 +1,22 @@
 <h1 align="center">PhisingLenAI</h1>
 
+[Bổ sung T032 và T033 sau M12](reports/cards-collection.md) · [Tiến độ và kiểm thử](docs/specs/002-hax-postgresql-handover/tasks.md)
+
 <p align="center">
   Nhận diện website giả mạo · Giải thích căn cứ · Hướng dẫn kiểm tra an toàn
 </p>
 
 <p align="center">
-  <strong>Dự án nghiên cứu · Đặc tả v4.1 · Đang phát triển</strong>
+  <strong>Dự án nghiên cứu · Đặc tả v4.1 · Frontend redesign v14</strong>
 </p>
 
 <p align="center">
-  <a href="docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html">Prototype mới</a> ·
+  <a href="PhisingLenAI-frontend-redesign-v14.zip">Tải frontend v14</a> ·
+  <a href="docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html">Trang người dùng</a> ·
+  <a href="docs/specs/v4.1/ENG02_Admin_Dashboard_2026-12-17.html">Trang quản trị</a> ·
+  <a href="reports/handover-acceptance.md">Nghiệm thu M12</a> ·
+  <a href="docs/specs/002-hax-postgresql-handover/quickstart.md">Chạy kiểm thử</a> ·
+  <a href="docs/OPERATIONS.md">Vận hành và phục hồi</a> ·
   <a href="TREE.md">Bản đồ thư mục</a> ·
   <a href="docs/BAN_GIAO_PHISINGLENAI_2026-12-17/">Bộ bàn giao</a> ·
   <a href="docs/specs/001-phishing-assessment/spec.md">Yêu cầu sản phẩm</a> ·
@@ -19,13 +26,31 @@
 
 ---
 
+## Giám sát và quản trị M11
+
+Trong ứng dụng React đã đăng nhập, mở **Hướng dẫn → Khu vực vận hành** hoặc `/#/admin`. Máy chủ xác minh vai và kiểm tra phiếu khi đọc dữ liệu riêng tư. Bản HTML v14 bên dưới dùng cho demo.
+
+[Bàn giao và kết quả kiểm thử](reports/m11-monitoring.md) · [Màn hình theo vai](frontend/src/features/admin/README.md) · [Cấp phiếu, theo dõi và xử lý sự cố](src/phisinglenai/observability/README.md) · [Công việc theo đặc tả](docs/specs/002-hax-postgresql-handover/tasks.md)
+
+## Xem giao diện frontend v14
+
+Bản redesign v14 dành cho nhánh `PhuongThao/frontend-redesign`. Hai trang trong bản phát hành là đúng giao diện đã kiểm tra trên localhost.
+
+1. Mở [PhisingLenAI-frontend-redesign-v14.zip](PhisingLenAI-frontend-redesign-v14.zip) và tải file xuống từ GitHub.
+2. Giải nén toàn bộ ZIP. Mở `ENG02_Workbench_Demo_2026-12-17.html` để xem trang người dùng và `ENG02_Admin_Dashboard_2026-12-17.html` để xem trang quản trị. File `phishlens-theme.css` cần nằm cùng thư mục.
+3. Để thử toàn bộ luồng đồng bộ giữa hai trang, mở terminal trong thư mục đã giải nén, chạy `python -m http.server 5173`, sau đó mở `http://127.0.0.1:5173/ENG02_Workbench_Demo_2026-12-17.html`.
+
+Nếu sử dụng mã nguồn, chạy `npm ci` rồi `npm run dev:demo` trong thư mục `frontend`. Mở `http://127.0.0.1:5174/ENG02_Workbench_Demo_2026-12-17.html`. Mã nguồn hai trang và CSS nằm trong `docs/specs/v4.1/`.
+
+Các chức năng và phạm vi đánh giá HAX của v14 được mô tả trong [báo cáo kiểm tra](docs/specs/v4.1/KET_QUA_KIEM_TRA_BAN_MOI.md).
+
 ## Dành cho người tiếp nhận dự án
 
 Bắt đầu với ba tài liệu sau để xem sản phẩm và biết phải làm tiếp ở đâu:
 
 | Mở tài liệu | Bạn sẽ biết gì? |
 |---|---|
-| **[Prototype mới](docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html)** | Xem thử các luồng người dùng, quản trị và nút **Các phần mới** |
+| **[Frontend v14](PhisingLenAI-frontend-redesign-v14.zip)** | Bản chạy sẵn gồm trang người dùng, trang quản trị và CSS dùng chung |
 | **[TREE.md — bản đồ thư mục](TREE.md)** | Từng thư mục dùng để làm gì và nơi cần sửa khi phát triển |
 | **[Thư mục bàn giao](docs/BAN_GIAO_PHISINGLENAI_2026-12-17/)** | Toàn bộ bản thử, chức năng user/admin, hướng dẫn backend, PostgreSQL và kết quả kiểm tra |
 
@@ -59,10 +84,14 @@ Các file HTML trong repository cần được mở bằng trình duyệt trên 
 |---|---|
 | Bản thử Workbench | Có luồng nhập dữ liệu, cảnh báo, hỏi đáp, lời khuyên và quản trị bằng dữ liệu giả |
 | Tài liệu thiết kế v4.1 | Có yêu cầu sản phẩm, kiến trúc, quy trình xử lý và tiêu chí nghiệm thu |
-| Giao diện React | Có trang khởi động, kiểm tra kết nối và mở các tài liệu thiết kế |
-| Phần xử lý FastAPI | Có `GET /api/v1/phishing/health`; các chức năng nghiệp vụ cần triển khai |
+| Giao diện React | [M4](frontend/src/features/assessment/README.md) đăng nhập OIDC, gửi một URL hoặc danh sách, xem lại bằng mã và đối chiếu bằng chứng trên API |
+| Giải thích dự đoán | [M6](reports/m6-xai.md) hiển thị đóng góp có dấu của B1/B3, đối chiếu E-ID với bản chụp và đọc lại cùng P1 |
+| Xác minh theo phiên | [M7](reports/m7-verification.md) nối hỏi đáp và dữ kiện P0 với PostgreSQL, có sửa, rút, xóa và khôi phục lệnh dọn. [M10](reports/m10-session-history.md) nối giao diện xác minh, lịch sử 30 ngày, tùy chọn và góp ý theo căn cứ |
+| Quản lý tri thức | [M8](reports/m8-knowledge.md) kiểm nguồn, tách người soạn và người duyệt, phát hành đồng thời hướng dẫn và câu hỏi. Có thu hồi, quay lui và tra cứu theo phiên |
+| Tư vấn theo ngữ cảnh | [M9](reports/m9-agent.md) chọn câu theo luật và đưa hướng dẫn đã duyệt. Đầu nối diễn giải mặc định tắt. [Vận hành](src/phisinglenai/agents/README.md) |
+| Phần xử lý FastAPI | Có [API assessment, probe, tra cứu trace và quản trị phiên bản](src/phisinglenai/api/README.md). [M5](src/phisinglenai/inference/README.md) đã kiểm chứng trọng số thật trên DB tạm. Mặc định chưa bật model |
 | Huấn luyện và đánh giá mô hình | Có cấu trúc thư mục và kế hoạch nghiên cứu; chưa có kết quả huấn luyện trong repository |
-| Lưu trữ, đăng nhập và kiểm tra quyền | Cần triển khai trước khi sử dụng với dữ liệu thật |
+| Lưu trữ, đăng nhập và kiểm tra quyền | Có [migration và pool PostgreSQL](src/phisinglenai/persistence/README.md), xác thực access token và kiểm quyền trên server. Cần cấu hình nhà cung cấp OIDC thật trước khi sử dụng |
 
 Luồng sử dụng được thiết kế theo năm bước:
 
@@ -80,9 +109,9 @@ Mở file sau bằng trình duyệt:
 docs/specs/v4.1/ENG02_Workbench_Demo_2026-12-17.html
 ```
 
-Chọn một tình huống mẫu để xem thử. Cách này không cần cài thư viện, chạy API hoặc cung cấp khóa dịch vụ. Chỉ dùng dữ liệu giả; tải lại trang sẽ đặt lại trạng thái bản thử.
+Chọn một tình huống mẫu để xem thử. Cách này không cần cài thư viện, chạy API hoặc cung cấp khóa dịch vụ. Chỉ dùng dữ liệu giả. Khi chạy qua cùng máy chủ cục bộ, lịch sử, tùy chọn và phản hồi được đồng bộ trong phiên trình duyệt.
 
-### Chạy khung ứng dụng
+### Chạy ứng dụng React và API
 
 **Cần có:** Python 3.12 hoặc 3.13, công cụ `uv`, Node.js từ 22.12 và npm.
 
@@ -93,7 +122,7 @@ Từ thư mục gốc dự án, mở hai terminal.
 ```powershell
 python scripts/setup_env.py
 uv sync --locked
-uv run --env-file .env uvicorn phisinglenai.api.main:app --reload
+uv run --env-file .env uvicorn phisinglenai.api.main:app --no-access-log --reload
 ```
 
 **Terminal 2 — giao diện**
@@ -104,7 +133,7 @@ npm ci
 npm run dev
 ```
 
-Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu hiển thị tình trạng kết nối và nút mở Workbench.
+Mở địa chỉ Vite in trong terminal, mặc định là `http://localhost:5173`. Trang đầu mở React. Cấu hình [OIDC và quyền theo tài khoản](docs/CONFIGURATION.md) để gọi API nghiệp vụ. Khi chưa cấu hình gói B1 và tri thức hợp lệ, `ready` trả 503. Có thể [chạy bộ kiểm tra M4](frontend/src/features/assessment/README.md) với PostgreSQL tạm và bộ dự đoán biệt lập. Workbench chỉ chạy ở lối demo riêng.
 
 Kiểm tra phần xử lý tại `http://127.0.0.1:8000/api/v1/phishing/health`. Kết quả mong đợi:
 

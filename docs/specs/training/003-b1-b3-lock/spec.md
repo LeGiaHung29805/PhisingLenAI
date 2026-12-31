@@ -1,0 +1,42 @@
+# Training 003 · Khóa kiến trúc B1 và B3 trước lượt 015
+
+[Đối chiếu 001–014](../../../../reports/ml-review-001-014.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Quy định chung](../README.md)
+
+## Quyết định Phase 5
+
+Từ lượt 015, dùng một hệ thống cho cả Việt Nam và quốc tế. Chọn tuyến theo dữ liệu có thể trích xuất. Không dùng quốc gia, nguồn dataset, nhãn ngôn ngữ, ID, fold, thời gian hoặc nhãn thật làm đầu vào. Mỗi yêu cầu hợp lệ nhận một điểm từ một tuyến. B2 chỉ phục vụ nghiên cứu.
+
+| Điều kiện | Tuyến | Thuật toán cố định | Đặc trưng |
+|---|---|---|---|
+| URL hợp lệ, snapshot đủ HTML và 62 giá trị hữu hạn | B3 chính | CatBoostClassifier và Platt | F07 gồm A + B + C |
+| URL hợp lệ, thiếu HTML hoặc không đủ B3, đủ đầu vào B1 | B1 dự phòng | LinearSVC và ExtraTreesClassifier kết hợp bằng hồi quy logistic | 28 cột A và n-gram ký tự của host, path |
+| Không trích xuất được B1 hợp lệ | Không chấm | Ghi lý do và tỷ lệ không có điểm | Không tính thành âm đúng |
+
+Khi đo B1 riêng, chấm mọi URL hợp lệ. Khi đo toàn tuyến, mỗi mẫu chỉ đi qua một tuyến. Không lấy trung bình hai tuyến hay chọn điểm cao hơn. B1 gồm hai bộ ước lượng nội bộ tạo một điểm chung. Không có mô hình thứ ba dành riêng cho Việt Nam.
+
+## Hợp đồng đặc trưng
+
+Khóa theo [schema.json](../../../../src/phisinglenai/features/schema.json) và [web.py](../../../../src/phisinglenai/features/web.py). Chỉ số dưới đây bắt đầu từ 0, cận phải bị loại. [Danh sách bắt buộc](features.json) ghi từng tên, thứ tự và SHA-256 nội dung Git dùng LF. Từ chối tráo cột, sai phiên bản extractor, thiếu giá trị hoặc tự điền số 0. Khóa cả tài nguyên tra cứu và phiên bản thư viện khi đóng gói.
+
+| Nhóm | Vị trí | Nội dung | Tuyến |
+|---|---|---|---|
+| A | [0, 28) | Cấu trúc URL, host, miền, giao thức, thương hiệu | B1 và B3 |
+| B | [28, 52) | HTML và DOM tĩnh, form, liên kết, script, văn bản | B3 |
+| C | [52, 62) | Tương tác thương hiệu, biểu mẫu và miền | B3 |
+
+### B1 · Cố định theo lượt 011
+
+1. Dùng [url_text](../../../../phisingml/training/b1_candidates.py) trên URL chuẩn hóa. Ghép host, một dấu cách và path. Bỏ query và fragment trong nhánh chữ. Vẫn giữ biến số về query trong A.
+2. Dùng [HashingVectorizer](../../../../phisingml/datasets/scale_freeze.py) theo ký tự thường, n-gram 2 đến 5, 2^21 ô, alternate_sign=False, norm=None, float32. Trong phần fit, giữ ô xuất hiện ở ít nhất hai hàng, học TF-IDF sublinear, IDF làm trơn, chuẩn L2. Lưu mặt nạ và IDF cùng model.
+3. [LinearSVC](../../../../phisingml/training/scale_011.py) nhận TF-IDF nối A sau StandardScaler, cắt về [−5, 5] rồi nhân 0,12. Mốc ban đầu C=1, dual=True, max_iter=5000. Extra Trees nhận A gốc, 400 cây, lá tối thiểu 2, max_features=sqrt. Giữ toàn bộ mẫu fit, không lấy mẫu 1:1.
+4. Trên calibration riêng, fit LogisticRegression theo đúng thứ tự biên quyết định SVM và xác suất dương Extra Trees, C tham chiếu 10000. Lấy xác suất lớp 1. Không dùng tỷ lệ 85/15 của thí nghiệm Việt Nam. Không chuyển ngưỡng 0,5929289009159101 sang bản fit mới.
+
+### B3 · Cố định theo CatBoost F07
+
+Dùng cả 62 cột, giữ tín hiệu script tĩnh J, hai cột từng hằng và 10 tương tác C. Không nối n-gram của B1 vào B3. Mốc [tuning-001](../../../../reports/p05-selection.md) có 180 vòng, sâu 6, learning rate 0,08, seed 42 và phân bố gốc. Theo [fit](../../../../phisingml/training/train_baselines.py), chặn xác suất vào [10⁻⁷, 1−10⁻⁷], lấy logit rồi fit Platt trên calibration đủ HTML. Không tái sử dụng ngưỡng cũ sau khi fit lại.
+
+## Phạm vi khóa và nghiệm thu
+
+- **SC-01** Mỗi tuyến dùng chung một bộ trọng số, hiệu chuẩn và ngưỡng cho hai thị trường. Khóa thuật toán, cách ghép và feature. Phase 5 chỉ chỉnh siêu tham số đã đăng ký, trọng số lớp, hiệu chuẩn và ngưỡng. Muốn đổi thuật toán hoặc feature phải nêu lỗi có bằng chứng, mở lại bước tương ứng và cập nhật spec trước khi chạy.
+- **SC-02** Đánh giá riêng B1, B3 đủ HTML, phần rơi về B1 và toàn tuyến. Tách quốc tế, Việt Nam và tổng hợp theo số đếm. Trên từng tập xác nhận mục tiêu phải có hai lớp và thỏa 5 × TP ≥ 4 × (TP + FN), 50 × FP < FP + TN. Báo thiếu dữ liệu nếu không đo được. Không bù một lát yếu bằng trung bình chung.
+- **SC-03** Chỉ tiêu lượt train là recall ≥ 80% và FPR < 2%. Vẫn báo mốc FPR ≤ 1% và kiểm các yêu cầu v4.1, hiệu chuẩn, XAI, độ trễ, lưu P1, âm khó và độ phủ theo [kế hoạch G2](../../../../phisingml/KE_HOACH_TRAIN.md). Chưa có bằng chứng xác nhận toàn tuyến với đúng cặp vừa khóa. G2 còn mở, test đóng. Chưa duyệt triển khai hay chuyển Phase 6.

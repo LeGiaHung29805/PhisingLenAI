@@ -1,0 +1,317 @@
+[
+  {
+    "id": "K01",
+    "domain": "BANK",
+    "phase": "REQUEST",
+    "requires": "Q19.UNSOLICITED",
+    "negative": "Q19.SELF",
+    "exception": "Lệnh do chính bạn tạo",
+    "support": "PARTIAL",
+    "sources": [
+      "G09"
+    ],
+    "leads": [
+      "S2"
+    ],
+    "claim": "Từ chối duyệt giao dịch theo cuộc gọi hỗ trợ bất ngờ.",
+    "gap": "Cần quy trình ngân hàng cho lệnh tự xuất hiện khi không có cuộc gọi.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K02",
+    "domain": "BANK",
+    "phase": "AFTER",
+    "requires": "Q20.APPROVED",
+    "negative": "Q20.PENDING",
+    "exception": "Mới nhận lời mời",
+    "support": "GAP",
+    "sources": [],
+    "leads": [
+      "S2",
+      "G12"
+    ],
+    "claim": "Chưa có căn cứ về thiết bị liên kết trong ứng dụng ngân hàng.",
+    "gap": "G12 chỉ hướng dẫn Tài khoản Google. Cần tài liệu đúng ngân hàng và cách hủy thiết bị.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K03",
+    "domain": "DELIVERY",
+    "phase": "REQUEST",
+    "requires": "Q21.DIFFERENT",
+    "negative": "Q21.MATCH",
+    "exception": "Mã bưu gửi trùng",
+    "support": "PARTIAL",
+    "sources": [
+      "S3"
+    ],
+    "leads": [
+      "V02"
+    ],
+    "claim": "Tra cứu bưu gửi qua kênh chính thức.",
+    "gap": "Thiếu chỉ dẫn kiểm lịch sử mua cụ thể khi mã không trùng.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K04",
+    "domain": "DELIVERY",
+    "phase": "REQUEST",
+    "requires": "Q22.MESSAGE_ONLY",
+    "negative": "Q22.IN_APP",
+    "exception": "Phí có trong đơn",
+    "support": "PARTIAL",
+    "sources": [
+      "G06",
+      "V02"
+    ],
+    "leads": [
+      "S3"
+    ],
+    "claim": "Thận trọng khi thông báo đơn đã chốt phát sinh phí qua tin nhắn.",
+    "gap": "S3 chỉ hỗ trợ kiểm bưu gửi. Thiếu quy định giao lại và cách đối chiếu trên đơn gốc.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K05",
+    "domain": "PUBLIC",
+    "phase": "REQUEST",
+    "requires": "Q23.NONE",
+    "negative": "Q23.OPENED",
+    "exception": "Có hồ sơ đã nộp",
+    "support": "GAP",
+    "sources": [],
+    "leads": [
+      "V01"
+    ],
+    "claim": "Chưa có quy trình xem hồ sơ chưa từng mở.",
+    "gap": "Cần hướng dẫn có vị trí tra cứu của cổng dịch vụ công cụ thể, không dùng trang chủ.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K06",
+    "domain": "PUBLIC",
+    "phase": "REQUEST",
+    "requires": "Q24.FILE",
+    "negative": "Q24.STORE",
+    "exception": "Đã cài hoặc tự tìm trong kho",
+    "support": "PARTIAL",
+    "sources": [
+      "V01"
+    ],
+    "leads": [
+      "S2"
+    ],
+    "claim": "Không cài phần mềm từ đường dẫn lạ do người gọi gửi.",
+    "gap": "Cần tài liệu cài đặt đúng dịch vụ. Không dùng khi đã cài.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K09",
+    "domain": "SHOP",
+    "phase": "REQUEST",
+    "requires": "Q27.OUTSIDE",
+    "negative": "Q27.ORDER_PAGE",
+    "exception": "Xử lý trong đơn",
+    "support": "PARTIAL",
+    "sources": [
+      "G06"
+    ],
+    "leads": [
+      "V02"
+    ],
+    "claim": "Ưu tiên kênh thanh toán bảo vệ của sàn.",
+    "gap": "Cần tài liệu của sàn về đường dẫn xem đúng đơn.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K10",
+    "domain": "SHOP",
+    "phase": "REQUEST",
+    "requires": "Q28.SELLER",
+    "negative": "Q28.BUYER",
+    "exception": "Người mua đợi hoàn",
+    "support": "DIRECT",
+    "sources": [
+      "G06"
+    ],
+    "leads": [
+      "V09"
+    ],
+    "claim": "Kiểm tra khoản tiền thực nhận trước khi giao hàng.",
+    "gap": "Chỉ áp dụng người bán. Không suy là đã nhận tiền từ biên lai. Không đặt tên màn hình doanh thu nếu chưa biết sàn.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K11",
+    "domain": "SOCIAL",
+    "phase": "REQUEST",
+    "requires": "Q29.REQUIRED",
+    "negative": "Q29.NO_LOGIN",
+    "exception": "Đã bình chọn không cần đăng nhập",
+    "support": "PARTIAL",
+    "sources": [
+      "S4"
+    ],
+    "leads": [
+      "G14"
+    ],
+    "claim": "Không nhập thông tin qua đường dẫn bình chọn lạ.",
+    "gap": "Cần bằng chứng về thể lệ và kênh kiểm của ban tổ chức.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K12",
+    "domain": "SOCIAL",
+    "phase": "VERIFIED",
+    "requires": "Q30.DENIED",
+    "negative": "Q30.UNREACHED",
+    "exception": "Chưa liên hệ được",
+    "support": "PARTIAL",
+    "sources": [
+      "S4",
+      "G11"
+    ],
+    "leads": [],
+    "claim": "Đối chiếu người nhờ qua số đã biết.",
+    "gap": "Hai nguồn nói về xác minh. Phần thông báo sau khi họ phủ nhận cần kiểm riêng.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K13",
+    "domain": "EDU",
+    "phase": "VERIFIED",
+    "requires": "Q31.DENIED",
+    "negative": "Q31.PENDING",
+    "exception": "Trường chưa trả lời",
+    "support": "PARTIAL",
+    "sources": [
+      "S5"
+    ],
+    "leads": [],
+    "claim": "Báo nghi vấn học bổng cho trường nếu là NEU.",
+    "gap": "Không áp đầu mối của NEU cho trường khác. Thiếu chứng cứ về giai đoạn sau phủ nhận.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K14",
+    "domain": "EDU",
+    "phase": "AFTER",
+    "requires": "Q32.SENT",
+    "negative": "Q32.LOCAL",
+    "exception": "Ảnh còn ở máy",
+    "support": "PARTIAL",
+    "sources": [
+      "S5"
+    ],
+    "leads": [],
+    "claim": "Liên hệ trường về chương trình và nghi vấn thu thập hồ sơ.",
+    "gap": "Cần quy trình xử lý giấy tờ đã gửi. Không hứa xóa hoặc thu hồi được ảnh.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K15",
+    "domain": "TRAVEL",
+    "phase": "VERIFIED",
+    "requires": "Q33.ABSENT",
+    "negative": "Q33.WAIT",
+    "exception": "Cơ sở chưa trả lời",
+    "support": "PARTIAL",
+    "sources": [
+      "S6",
+      "V03"
+    ],
+    "leads": [],
+    "claim": "Kiểm lại qua nơi lưu trú hoặc nền tảng đặt tin cậy.",
+    "gap": "Chưa chứng minh cách tra biên nhận khi nơi đặt phủ nhận.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K16",
+    "domain": "TRAVEL",
+    "phase": "REPEAT",
+    "requires": "Q34.REPEAT",
+    "negative": "Q34.RECEIPT",
+    "exception": "Chỉ xác nhận cọc lần đầu",
+    "support": "PARTIAL",
+    "sources": [
+      "V03"
+    ],
+    "leads": [
+      "S6",
+      "G10"
+    ],
+    "claim": "Cảnh giác khi được báo lỗi và yêu cầu thao tác lại sau đặt cọc.",
+    "gap": "Thiếu quy trình đối soát cọc lần đầu của ngân hàng và cơ sở lưu trú.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K19",
+    "domain": "LOAN",
+    "phase": "REQUEST",
+    "requires": "Q37.NOT_MINE",
+    "negative": "Q37.MY_REQUEST",
+    "exception": "Chính bạn đăng ký",
+    "support": "PARTIAL",
+    "sources": [
+      "V08"
+    ],
+    "leads": [
+      "G08"
+    ],
+    "claim": "Tự liên hệ Techcombank nếu đề nghị vay mạo danh ngân hàng này.",
+    "gap": "Chưa có quy trình cho hồ sơ do người khác lập hay ngân hàng khác.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K20",
+    "domain": "LOAN",
+    "phase": "VERIFIED",
+    "requires": "Q38.NOTICE",
+    "negative": "Q38.RECEIVED",
+    "exception": "Đã thấy tiền vào",
+    "support": "GAP",
+    "sources": [],
+    "leads": [
+      "V09",
+      "G08"
+    ],
+    "claim": "Chưa có căn cứ trực tiếp cho thông báo giải ngân và đòi hoàn khoản chưa nhận.",
+    "gap": "Biên lai bán hàng và phí vay trước giải ngân đều sai phạm vi. Cần nghiệp vụ bên cho vay.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K21",
+    "domain": "REWARD",
+    "phase": "REQUEST",
+    "requires": "Q39.NO_ENTRY",
+    "negative": "Q39.ENTERED",
+    "exception": "Có tham gia chương trình",
+    "support": "PARTIAL",
+    "sources": [
+      "V11"
+    ],
+    "leads": [
+      "V07"
+    ],
+    "claim": "Kiểm lại việc tham gia và danh tính bên trao trước khi cung cấp thông tin.",
+    "gap": "Cần thể lệ của chương trình cụ thể, không sao chép mức tiền hoặc kết luận pháp lý cũ.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K22",
+    "domain": "REWARD",
+    "phase": "REQUEST",
+    "requires": "Q40.PAY_FIRST",
+    "negative": "Q40.FREE",
+    "exception": "Không đòi phí",
+    "support": "PARTIAL",
+    "sources": [
+      "V07",
+      "V11"
+    ],
+    "leads": [],
+    "claim": "Không chuyển phí nhận quà khi chưa xác minh.",
+    "gap": "Thiếu thể lệ nơi trao. Không coi đơn vị cấp thưởng đã được xác minh.",
+    "state": "DRAFT_ONLY"
+  }
+]

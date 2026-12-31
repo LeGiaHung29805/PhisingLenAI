@@ -1,0 +1,416 @@
+{
+  "by_branch": {
+    "edit": 0,
+    "withdraw": 100
+  },
+  "by_topic": {
+    "INVEST": 20,
+    "JOB": 40,
+    "RECOVERY": 40
+  },
+  "local": {
+    "steps": [
+      {
+        "code": "CREDITED",
+        "level": "CONTEXT",
+        "matched": 30,
+        "required": 60,
+        "step": "limit",
+        "topic": "INVEST"
+      },
+      {
+        "code": "DISPLAY",
+        "level": "CONTEXT",
+        "matched": 33,
+        "required": 60,
+        "step": "compare",
+        "topic": "INVEST"
+      },
+      {
+        "code": "FEE_DEDUCT",
+        "level": "CONTEXT",
+        "matched": 36,
+        "required": 60,
+        "step": "limit",
+        "topic": "INVEST"
+      },
+      {
+        "code": "FEE_DEDUCT",
+        "level": "GAP",
+        "matched": 0,
+        "required": 60,
+        "step": "terms",
+        "topic": "INVEST"
+      },
+      {
+        "code": "FEE_EXTRA",
+        "level": "DIRECT_DRAFT",
+        "matched": 35,
+        "required": 60,
+        "step": "notice",
+        "topic": "INVEST"
+      },
+      {
+        "code": "FEE_EXTRA",
+        "level": "DIRECT_DRAFT",
+        "matched": 35,
+        "required": 60,
+        "step": "stop",
+        "topic": "INVEST"
+      },
+      {
+        "code": "CHANGED",
+        "level": "CONTEXT",
+        "matched": 28,
+        "required": 60,
+        "step": "stop",
+        "topic": "JOB"
+      },
+      {
+        "code": "CHANGED",
+        "level": "DIRECT_DRAFT",
+        "matched": 28,
+        "required": 60,
+        "step": "verify",
+        "topic": "JOB"
+      },
+      {
+        "code": "PART_PAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 29,
+        "required": 60,
+        "step": "provider",
+        "topic": "JOB"
+      },
+      {
+        "code": "PART_PAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 29,
+        "required": 60,
+        "step": "receipt",
+        "topic": "JOB"
+      },
+      {
+        "code": "PART_PAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 29,
+        "required": 60,
+        "step": "stop",
+        "topic": "JOB"
+      },
+      {
+        "code": "SAME",
+        "level": "CONTEXT",
+        "matched": 37,
+        "required": 60,
+        "step": "limit",
+        "topic": "JOB"
+      },
+      {
+        "code": "UNPAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 45,
+        "required": 60,
+        "step": "before",
+        "topic": "JOB"
+      },
+      {
+        "code": "UNPAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 45,
+        "required": 60,
+        "step": "verify",
+        "topic": "JOB"
+      },
+      {
+        "code": "ACCESS_DENIED",
+        "level": "DIRECT_DRAFT",
+        "matched": 29,
+        "required": 60,
+        "step": "refuse",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "ACCESS_GIVEN",
+        "level": "DIRECT_DRAFT",
+        "matched": 35,
+        "required": 60,
+        "step": "channel",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "ACCESS_GIVEN",
+        "level": "DIRECT_DRAFT",
+        "matched": 35,
+        "required": 60,
+        "step": "other_device",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "ACCESS_GIVEN",
+        "level": "DIRECT_DRAFT",
+        "matched": 35,
+        "required": 60,
+        "step": "stop",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_SENT",
+        "level": "DIRECT_DRAFT",
+        "matched": 35,
+        "required": 60,
+        "step": "bank",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_SENT",
+        "level": "CONTEXT",
+        "matched": 35,
+        "required": 60,
+        "step": "records",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_SENT",
+        "level": "DIRECT_DRAFT",
+        "matched": 35,
+        "required": 60,
+        "step": "report",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_SENT",
+        "level": "DIRECT_DRAFT",
+        "matched": 35,
+        "required": 60,
+        "step": "stop",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_UNPAID",
+        "level": "CONTEXT",
+        "matched": 39,
+        "required": 60,
+        "step": "separate",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_UNPAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 39,
+        "required": 60,
+        "step": "stop",
+        "topic": "RECOVERY"
+      }
+    ],
+    "wrong_reference": {
+      "state": 28
+    }
+  },
+  "required": 1440,
+  "selective": {
+    "steps": [
+      {
+        "code": "CREDITED",
+        "level": "CONTEXT",
+        "matched": 33,
+        "required": 60,
+        "step": "limit",
+        "topic": "INVEST"
+      },
+      {
+        "code": "DISPLAY",
+        "level": "CONTEXT",
+        "matched": 36,
+        "required": 60,
+        "step": "compare",
+        "topic": "INVEST"
+      },
+      {
+        "code": "FEE_DEDUCT",
+        "level": "CONTEXT",
+        "matched": 39,
+        "required": 60,
+        "step": "limit",
+        "topic": "INVEST"
+      },
+      {
+        "code": "FEE_DEDUCT",
+        "level": "GAP",
+        "matched": 0,
+        "required": 60,
+        "step": "terms",
+        "topic": "INVEST"
+      },
+      {
+        "code": "FEE_EXTRA",
+        "level": "DIRECT_DRAFT",
+        "matched": 38,
+        "required": 60,
+        "step": "notice",
+        "topic": "INVEST"
+      },
+      {
+        "code": "FEE_EXTRA",
+        "level": "DIRECT_DRAFT",
+        "matched": 38,
+        "required": 60,
+        "step": "stop",
+        "topic": "INVEST"
+      },
+      {
+        "code": "CHANGED",
+        "level": "CONTEXT",
+        "matched": 30,
+        "required": 60,
+        "step": "stop",
+        "topic": "JOB"
+      },
+      {
+        "code": "CHANGED",
+        "level": "DIRECT_DRAFT",
+        "matched": 30,
+        "required": 60,
+        "step": "verify",
+        "topic": "JOB"
+      },
+      {
+        "code": "PART_PAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 30,
+        "required": 60,
+        "step": "provider",
+        "topic": "JOB"
+      },
+      {
+        "code": "PART_PAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 30,
+        "required": 60,
+        "step": "receipt",
+        "topic": "JOB"
+      },
+      {
+        "code": "PART_PAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 30,
+        "required": 60,
+        "step": "stop",
+        "topic": "JOB"
+      },
+      {
+        "code": "SAME",
+        "level": "CONTEXT",
+        "matched": 37,
+        "required": 60,
+        "step": "limit",
+        "topic": "JOB"
+      },
+      {
+        "code": "UNPAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 46,
+        "required": 60,
+        "step": "before",
+        "topic": "JOB"
+      },
+      {
+        "code": "UNPAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 46,
+        "required": 60,
+        "step": "verify",
+        "topic": "JOB"
+      },
+      {
+        "code": "ACCESS_DENIED",
+        "level": "DIRECT_DRAFT",
+        "matched": 34,
+        "required": 60,
+        "step": "refuse",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "ACCESS_GIVEN",
+        "level": "DIRECT_DRAFT",
+        "matched": 36,
+        "required": 60,
+        "step": "channel",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "ACCESS_GIVEN",
+        "level": "DIRECT_DRAFT",
+        "matched": 36,
+        "required": 60,
+        "step": "other_device",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "ACCESS_GIVEN",
+        "level": "DIRECT_DRAFT",
+        "matched": 36,
+        "required": 60,
+        "step": "stop",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_SENT",
+        "level": "DIRECT_DRAFT",
+        "matched": 41,
+        "required": 60,
+        "step": "bank",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_SENT",
+        "level": "CONTEXT",
+        "matched": 41,
+        "required": 60,
+        "step": "records",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_SENT",
+        "level": "DIRECT_DRAFT",
+        "matched": 41,
+        "required": 60,
+        "step": "report",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_SENT",
+        "level": "DIRECT_DRAFT",
+        "matched": 41,
+        "required": 60,
+        "step": "stop",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_UNPAID",
+        "level": "CONTEXT",
+        "matched": 41,
+        "required": 60,
+        "step": "separate",
+        "topic": "RECOVERY"
+      },
+      {
+        "code": "FEE_UNPAID",
+        "level": "DIRECT_DRAFT",
+        "matched": 41,
+        "required": 60,
+        "step": "stop",
+        "topic": "RECOVERY"
+      }
+    ],
+    "wrong_reference": {
+      "state": 30
+    }
+  },
+  "strict_max": 100,
+  "supply": {
+    "CONTEXT": 420,
+    "DIRECT_DRAFT": 960,
+    "GAP": 60
+  }
+}

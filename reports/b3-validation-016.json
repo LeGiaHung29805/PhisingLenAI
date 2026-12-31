@@ -1,0 +1,120 @@
+{
+  "navigation_stress": {
+    "bytes": 129,
+    "n": 1554,
+    "forced_b3_critical": 1220,
+    "forced_b3_positive": 1333,
+    "url_positive": 499,
+    "added_over_url": 835,
+    "removed_over_url": 1,
+    "selected": "B1"
+  },
+  "parser": "static-v3/idna-3.22/psl-tldextract-5.4.0/selectolax-1.0.2",
+  "thresholds": [
+    0.5768211260464604,
+    0.8097757217068369
+  ],
+  "B1": {
+    "n": 1554,
+    "tp": 490,
+    "fn": 123,
+    "fp": 9,
+    "tn": 932,
+    "recall": 0.799347471451876,
+    "fpr": 0.009564293304994687
+  },
+  "B3_original": {
+    "n": 1543,
+    "tp": 501,
+    "fn": 110,
+    "fp": 12,
+    "tn": 920,
+    "recall": 0.8199672667757774,
+    "fpr": 0.012875536480686695
+  },
+  "original": {
+    "n": 1554,
+    "tp": 503,
+    "fn": 110,
+    "fp": 12,
+    "tn": 929,
+    "recall": 0.8205546492659054,
+    "fpr": 0.012752391073326248
+  },
+  "B3": {
+    "n": 1540,
+    "tp": 499,
+    "fn": 109,
+    "fp": 12,
+    "tn": 920,
+    "recall": 0.8207236842105263,
+    "fpr": 0.012875536480686695
+  },
+  "fallback": {
+    "n": 14,
+    "tp": 4,
+    "fn": 1,
+    "fp": 0,
+    "tn": 9,
+    "recall": 0.8,
+    "fpr": 0
+  },
+  "routed": {
+    "n": 1554,
+    "tp": 503,
+    "fn": 110,
+    "fp": 12,
+    "tn": 929,
+    "recall": 0.8205546492659054,
+    "fpr": 0.012752391073326248
+  },
+  "api_valid": {
+    "n": 1552,
+    "tp": 501,
+    "fn": 110,
+    "fp": 12,
+    "tn": 929,
+    "recall": 0.8199672667757774,
+    "fpr": 0.012752391073326248
+  },
+  "api_rejected": {
+    "n": 2,
+    "positive": 2
+  },
+  "tiny": {
+    "n": 4,
+    "tp": 3,
+    "fn": 0,
+    "fp": 1,
+    "tn": 0,
+    "recall": 1,
+    "fpr": 1
+  },
+  "vn_by_lang": {
+    "n": 0,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "recall": null,
+    "fpr": null
+  },
+  "vn_by_lang_B1": {
+    "n": 0,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "recall": null,
+    "fpr": null
+  },
+  "rerouted": {
+    "n": 3,
+    "tp": 2,
+    "fn": 1,
+    "fp": 0,
+    "tn": 0,
+    "recall": 0.6666666666666666,
+    "fpr": null
+  }
+}

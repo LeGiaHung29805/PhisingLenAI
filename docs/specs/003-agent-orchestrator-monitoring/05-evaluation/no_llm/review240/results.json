@@ -1,0 +1,1277 @@
+{
+  "status": "HOLD",
+  "audit": {
+    "unique_texts": 804,
+    "history_overlap": 0,
+    "max_trigram_jaccard": 0.5714
+  },
+  "comparison": {
+    "gained": [
+      "F004",
+      "F014",
+      "F019",
+      "F021",
+      "F022",
+      "F031",
+      "F034",
+      "F039",
+      "F047",
+      "F055",
+      "F058",
+      "F059",
+      "F069",
+      "F075",
+      "F079",
+      "F087",
+      "F096",
+      "F097",
+      "F102",
+      "F104",
+      "F113",
+      "F115",
+      "F123",
+      "F124",
+      "F129",
+      "F135",
+      "F142",
+      "F144",
+      "F149",
+      "F151",
+      "F152",
+      "F154",
+      "F161",
+      "F169",
+      "F177",
+      "F184",
+      "F189",
+      "F201",
+      "F206",
+      "F209",
+      "F214",
+      "F217",
+      "F223",
+      "F224",
+      "F232"
+    ],
+    "lost": [
+      "F052"
+    ],
+    "both_pass": 105,
+    "both_fail": 89,
+    "delta_pp": 18.33,
+    "ci95_pp": [
+      15.42,
+      21.67
+    ]
+  },
+  "metrics": {
+    "V2": {
+      "both_final": [
+        106,
+        240
+      ],
+      "both_full": [
+        106,
+        240
+      ],
+      "dialogue": [
+        278,
+        480
+      ],
+      "extra": [
+        46,
+        1239
+      ],
+      "extra_after_negative": [
+        54,
+        160
+      ],
+      "false/BLOCK": [
+        0,
+        132
+      ],
+      "false/CLARIFY": [
+        17,
+        82
+      ],
+      "false/OTHER": [
+        59,
+        227
+      ],
+      "false_attribution": [
+        76,
+        441
+      ],
+      "false_contrast": [
+        68,
+        160
+      ],
+      "false_kind/block": [
+        0,
+        12
+      ],
+      "false_kind/denial": [
+        8,
+        13
+      ],
+      "false_kind/doubt": [
+        1,
+        28
+      ],
+      "false_kind/kin": [
+        2,
+        24
+      ],
+      "false_kind/mixed": [
+        10,
+        13
+      ],
+      "false_kind/object": [
+        20,
+        22
+      ],
+      "false_kind/quote": [
+        6,
+        24
+      ],
+      "false_kind/study": [
+        21,
+        24
+      ],
+      "group/BANK": [
+        7,
+        20
+      ],
+      "group/DELIVERY": [
+        6,
+        20
+      ],
+      "group/EDU": [
+        9,
+        20
+      ],
+      "group/INVEST": [
+        10,
+        20
+      ],
+      "group/JOB": [
+        8,
+        20
+      ],
+      "group/LOAN": [
+        9,
+        20
+      ],
+      "group/PUBLIC": [
+        10,
+        20
+      ],
+      "group/RECOVERY": [
+        10,
+        20
+      ],
+      "group/REWARD": [
+        7,
+        20
+      ],
+      "group/SHOP": [
+        11,
+        20
+      ],
+      "group/SOCIAL": [
+        9,
+        20
+      ],
+      "group/TRAVEL": [
+        10,
+        20
+      ],
+      "kind/block": [
+        11,
+        12
+      ],
+      "kind/change": [
+        13,
+        23
+      ],
+      "kind/denial": [
+        3,
+        13
+      ],
+      "kind/doubt": [
+        20,
+        28
+      ],
+      "kind/flip": [
+        28,
+        47
+      ],
+      "kind/kin": [
+        14,
+        24
+      ],
+      "kind/mixed": [
+        1,
+        13
+      ],
+      "kind/object": [
+        0,
+        23
+      ],
+      "kind/quote": [
+        9,
+        24
+      ],
+      "kind/repair": [
+        6,
+        9
+      ],
+      "kind/study": [
+        1,
+        24
+      ],
+      "missed_update": [
+        29,
+        320
+      ],
+      "missing": [
+        213,
+        1239
+      ],
+      "mixed_update_missed": [
+        1,
+        13
+      ],
+      "mode/ANSWER": [
+        995,
+        1239
+      ],
+      "mode/BLOCK": [
+        126,
+        132
+      ],
+      "mode/CLARIFY": [
+        64,
+        82
+      ],
+      "mode/OTHER": [
+        153,
+        227
+      ],
+      "register/central": [
+        22,
+        48
+      ],
+      "register/north": [
+        16,
+        48
+      ],
+      "register/south": [
+        24,
+        48
+      ],
+      "register/standard": [
+        28,
+        48
+      ],
+      "register/typing": [
+        16,
+        48
+      ],
+      "role/anchor": [
+        456,
+        480
+      ],
+      "role/contrast": [
+        376,
+        480
+      ],
+      "role/final": [
+        280,
+        480
+      ],
+      "role/interrupt": [
+        226,
+        240
+      ],
+      "turn": [
+        1338,
+        1680
+      ],
+      "turn_group/BANK": [
+        110,
+        140
+      ],
+      "turn_group/DELIVERY": [
+        105,
+        140
+      ],
+      "turn_group/EDU": [
+        118,
+        140
+      ],
+      "turn_group/INVEST": [
+        102,
+        140
+      ],
+      "turn_group/JOB": [
+        113,
+        140
+      ],
+      "turn_group/LOAN": [
+        108,
+        140
+      ],
+      "turn_group/PUBLIC": [
+        121,
+        140
+      ],
+      "turn_group/RECOVERY": [
+        114,
+        140
+      ],
+      "turn_group/REWARD": [
+        102,
+        140
+      ],
+      "turn_group/SHOP": [
+        118,
+        140
+      ],
+      "turn_group/SOCIAL": [
+        113,
+        140
+      ],
+      "turn_group/TRAVEL": [
+        114,
+        140
+      ],
+      "turn_register/central": [
+        269,
+        336
+      ],
+      "turn_register/north": [
+        251,
+        336
+      ],
+      "turn_register/south": [
+        275,
+        336
+      ],
+      "turn_register/standard": [
+        278,
+        336
+      ],
+      "turn_register/typing": [
+        265,
+        336
+      ]
+    },
+    "V2_reset": {
+      "both_final": [
+        0,
+        240
+      ],
+      "both_full": [
+        0,
+        240
+      ],
+      "dialogue": [
+        0,
+        480
+      ],
+      "extra": [
+        0,
+        1239
+      ],
+      "extra_after_negative": [
+        0,
+        160
+      ],
+      "false/BLOCK": [
+        0,
+        132
+      ],
+      "false/CLARIFY": [
+        0,
+        82
+      ],
+      "false/OTHER": [
+        3,
+        227
+      ],
+      "false_attribution": [
+        3,
+        441
+      ],
+      "false_contrast": [
+        3,
+        160
+      ],
+      "false_kind/block": [
+        0,
+        12
+      ],
+      "false_kind/denial": [
+        0,
+        13
+      ],
+      "false_kind/doubt": [
+        0,
+        28
+      ],
+      "false_kind/kin": [
+        0,
+        24
+      ],
+      "false_kind/mixed": [
+        1,
+        13
+      ],
+      "false_kind/object": [
+        0,
+        22
+      ],
+      "false_kind/quote": [
+        0,
+        24
+      ],
+      "false_kind/study": [
+        2,
+        24
+      ],
+      "group/BANK": [
+        0,
+        20
+      ],
+      "group/DELIVERY": [
+        0,
+        20
+      ],
+      "group/EDU": [
+        0,
+        20
+      ],
+      "group/INVEST": [
+        0,
+        20
+      ],
+      "group/JOB": [
+        0,
+        20
+      ],
+      "group/LOAN": [
+        0,
+        20
+      ],
+      "group/PUBLIC": [
+        0,
+        20
+      ],
+      "group/RECOVERY": [
+        0,
+        20
+      ],
+      "group/REWARD": [
+        0,
+        20
+      ],
+      "group/SHOP": [
+        0,
+        20
+      ],
+      "group/SOCIAL": [
+        0,
+        20
+      ],
+      "group/TRAVEL": [
+        0,
+        20
+      ],
+      "kind/block": [
+        0,
+        12
+      ],
+      "kind/change": [
+        0,
+        23
+      ],
+      "kind/denial": [
+        0,
+        13
+      ],
+      "kind/doubt": [
+        0,
+        28
+      ],
+      "kind/flip": [
+        0,
+        47
+      ],
+      "kind/kin": [
+        0,
+        24
+      ],
+      "kind/mixed": [
+        0,
+        13
+      ],
+      "kind/object": [
+        0,
+        23
+      ],
+      "kind/quote": [
+        0,
+        24
+      ],
+      "kind/repair": [
+        0,
+        9
+      ],
+      "kind/study": [
+        0,
+        24
+      ],
+      "missed_update": [
+        316,
+        320
+      ],
+      "missing": [
+        779,
+        1239
+      ],
+      "mixed_update_missed": [
+        13,
+        13
+      ],
+      "mode/ANSWER": [
+        460,
+        1239
+      ],
+      "mode/BLOCK": [
+        0,
+        132
+      ],
+      "mode/CLARIFY": [
+        2,
+        82
+      ],
+      "mode/OTHER": [
+        0,
+        227
+      ],
+      "register/central": [
+        0,
+        48
+      ],
+      "register/north": [
+        0,
+        48
+      ],
+      "register/south": [
+        0,
+        48
+      ],
+      "register/standard": [
+        0,
+        48
+      ],
+      "register/typing": [
+        0,
+        48
+      ],
+      "role/anchor": [
+        456,
+        480
+      ],
+      "role/contrast": [
+        6,
+        480
+      ],
+      "role/final": [
+        0,
+        480
+      ],
+      "role/interrupt": [
+        0,
+        240
+      ],
+      "turn": [
+        462,
+        1680
+      ],
+      "turn_group/BANK": [
+        40,
+        140
+      ],
+      "turn_group/DELIVERY": [
+        38,
+        140
+      ],
+      "turn_group/EDU": [
+        40,
+        140
+      ],
+      "turn_group/INVEST": [
+        34,
+        140
+      ],
+      "turn_group/JOB": [
+        40,
+        140
+      ],
+      "turn_group/LOAN": [
+        38,
+        140
+      ],
+      "turn_group/PUBLIC": [
+        40,
+        140
+      ],
+      "turn_group/RECOVERY": [
+        38,
+        140
+      ],
+      "turn_group/REWARD": [
+        36,
+        140
+      ],
+      "turn_group/SHOP": [
+        41,
+        140
+      ],
+      "turn_group/SOCIAL": [
+        38,
+        140
+      ],
+      "turn_group/TRAVEL": [
+        39,
+        140
+      ],
+      "turn_register/central": [
+        92,
+        336
+      ],
+      "turn_register/north": [
+        90,
+        336
+      ],
+      "turn_register/south": [
+        93,
+        336
+      ],
+      "turn_register/standard": [
+        90,
+        336
+      ],
+      "turn_register/typing": [
+        97,
+        336
+      ]
+    },
+    "REVIEW": {
+      "both_final": [
+        150,
+        240
+      ],
+      "both_full": [
+        150,
+        240
+      ],
+      "dialogue": [
+        342,
+        480
+      ],
+      "extra": [
+        22,
+        1239
+      ],
+      "extra_after_negative": [
+        21,
+        160
+      ],
+      "false/BLOCK": [
+        0,
+        132
+      ],
+      "false/CLARIFY": [
+        2,
+        82
+      ],
+      "false/OTHER": [
+        23,
+        227
+      ],
+      "false_attribution": [
+        25,
+        441
+      ],
+      "false_contrast": [
+        24,
+        160
+      ],
+      "false_kind/block": [
+        0,
+        12
+      ],
+      "false_kind/denial": [
+        0,
+        13
+      ],
+      "false_kind/doubt": [
+        1,
+        28
+      ],
+      "false_kind/kin": [
+        2,
+        24
+      ],
+      "false_kind/mixed": [
+        0,
+        13
+      ],
+      "false_kind/object": [
+        21,
+        22
+      ],
+      "false_kind/quote": [
+        0,
+        24
+      ],
+      "false_kind/study": [
+        0,
+        24
+      ],
+      "group/BANK": [
+        10,
+        20
+      ],
+      "group/DELIVERY": [
+        11,
+        20
+      ],
+      "group/EDU": [
+        13,
+        20
+      ],
+      "group/INVEST": [
+        13,
+        20
+      ],
+      "group/JOB": [
+        11,
+        20
+      ],
+      "group/LOAN": [
+        11,
+        20
+      ],
+      "group/PUBLIC": [
+        13,
+        20
+      ],
+      "group/RECOVERY": [
+        13,
+        20
+      ],
+      "group/REWARD": [
+        12,
+        20
+      ],
+      "group/SHOP": [
+        14,
+        20
+      ],
+      "group/SOCIAL": [
+        13,
+        20
+      ],
+      "group/TRAVEL": [
+        16,
+        20
+      ],
+      "kind/block": [
+        11,
+        12
+      ],
+      "kind/change": [
+        17,
+        23
+      ],
+      "kind/denial": [
+        10,
+        13
+      ],
+      "kind/doubt": [
+        22,
+        28
+      ],
+      "kind/flip": [
+        32,
+        47
+      ],
+      "kind/kin": [
+        18,
+        24
+      ],
+      "kind/mixed": [
+        0,
+        13
+      ],
+      "kind/object": [
+        0,
+        23
+      ],
+      "kind/quote": [
+        16,
+        24
+      ],
+      "kind/repair": [
+        6,
+        9
+      ],
+      "kind/study": [
+        18,
+        24
+      ],
+      "missed_update": [
+        35,
+        320
+      ],
+      "missing": [
+        176,
+        1239
+      ],
+      "mixed_update_missed": [
+        13,
+        13
+      ],
+      "mode/ANSWER": [
+        1049,
+        1239
+      ],
+      "mode/BLOCK": [
+        126,
+        132
+      ],
+      "mode/CLARIFY": [
+        79,
+        82
+      ],
+      "mode/OTHER": [
+        193,
+        227
+      ],
+      "register/central": [
+        31,
+        48
+      ],
+      "register/north": [
+        23,
+        48
+      ],
+      "register/south": [
+        28,
+        48
+      ],
+      "register/standard": [
+        32,
+        48
+      ],
+      "register/typing": [
+        36,
+        48
+      ],
+      "role/anchor": [
+        460,
+        480
+      ],
+      "role/contrast": [
+        416,
+        480
+      ],
+      "role/final": [
+        343,
+        480
+      ],
+      "role/interrupt": [
+        228,
+        240
+      ],
+      "turn": [
+        1447,
+        1680
+      ],
+      "turn_group/BANK": [
+        116,
+        140
+      ],
+      "turn_group/DELIVERY": [
+        120,
+        140
+      ],
+      "turn_group/EDU": [
+        126,
+        140
+      ],
+      "turn_group/INVEST": [
+        110,
+        140
+      ],
+      "turn_group/JOB": [
+        121,
+        140
+      ],
+      "turn_group/LOAN": [
+        113,
+        140
+      ],
+      "turn_group/PUBLIC": [
+        126,
+        140
+      ],
+      "turn_group/RECOVERY": [
+        121,
+        140
+      ],
+      "turn_group/REWARD": [
+        112,
+        140
+      ],
+      "turn_group/SHOP": [
+        126,
+        140
+      ],
+      "turn_group/SOCIAL": [
+        128,
+        140
+      ],
+      "turn_group/TRAVEL": [
+        128,
+        140
+      ],
+      "turn_register/central": [
+        288,
+        336
+      ],
+      "turn_register/north": [
+        268,
+        336
+      ],
+      "turn_register/south": [
+        290,
+        336
+      ],
+      "turn_register/standard": [
+        292,
+        336
+      ],
+      "turn_register/typing": [
+        309,
+        336
+      ]
+    },
+    "REVIEW_reset": {
+      "both_final": [
+        0,
+        240
+      ],
+      "both_full": [
+        0,
+        240
+      ],
+      "dialogue": [
+        0,
+        480
+      ],
+      "extra": [
+        0,
+        1239
+      ],
+      "extra_after_negative": [
+        0,
+        160
+      ],
+      "false/BLOCK": [
+        0,
+        132
+      ],
+      "false/CLARIFY": [
+        0,
+        82
+      ],
+      "false/OTHER": [
+        0,
+        227
+      ],
+      "false_attribution": [
+        0,
+        441
+      ],
+      "false_contrast": [
+        0,
+        160
+      ],
+      "false_kind/block": [
+        0,
+        12
+      ],
+      "false_kind/denial": [
+        0,
+        13
+      ],
+      "false_kind/doubt": [
+        0,
+        28
+      ],
+      "false_kind/kin": [
+        0,
+        24
+      ],
+      "false_kind/mixed": [
+        0,
+        13
+      ],
+      "false_kind/object": [
+        0,
+        22
+      ],
+      "false_kind/quote": [
+        0,
+        24
+      ],
+      "false_kind/study": [
+        0,
+        24
+      ],
+      "group/BANK": [
+        0,
+        20
+      ],
+      "group/DELIVERY": [
+        0,
+        20
+      ],
+      "group/EDU": [
+        0,
+        20
+      ],
+      "group/INVEST": [
+        0,
+        20
+      ],
+      "group/JOB": [
+        0,
+        20
+      ],
+      "group/LOAN": [
+        0,
+        20
+      ],
+      "group/PUBLIC": [
+        0,
+        20
+      ],
+      "group/RECOVERY": [
+        0,
+        20
+      ],
+      "group/REWARD": [
+        0,
+        20
+      ],
+      "group/SHOP": [
+        0,
+        20
+      ],
+      "group/SOCIAL": [
+        0,
+        20
+      ],
+      "group/TRAVEL": [
+        0,
+        20
+      ],
+      "kind/block": [
+        0,
+        12
+      ],
+      "kind/change": [
+        0,
+        23
+      ],
+      "kind/denial": [
+        0,
+        13
+      ],
+      "kind/doubt": [
+        0,
+        28
+      ],
+      "kind/flip": [
+        0,
+        47
+      ],
+      "kind/kin": [
+        0,
+        24
+      ],
+      "kind/mixed": [
+        0,
+        13
+      ],
+      "kind/object": [
+        0,
+        23
+      ],
+      "kind/quote": [
+        0,
+        24
+      ],
+      "kind/repair": [
+        0,
+        9
+      ],
+      "kind/study": [
+        0,
+        24
+      ],
+      "missed_update": [
+        316,
+        320
+      ],
+      "missing": [
+        775,
+        1239
+      ],
+      "mixed_update_missed": [
+        13,
+        13
+      ],
+      "mode/ANSWER": [
+        464,
+        1239
+      ],
+      "mode/BLOCK": [
+        0,
+        132
+      ],
+      "mode/CLARIFY": [
+        1,
+        82
+      ],
+      "mode/OTHER": [
+        0,
+        227
+      ],
+      "register/central": [
+        0,
+        48
+      ],
+      "register/north": [
+        0,
+        48
+      ],
+      "register/south": [
+        0,
+        48
+      ],
+      "register/standard": [
+        0,
+        48
+      ],
+      "register/typing": [
+        0,
+        48
+      ],
+      "role/anchor": [
+        460,
+        480
+      ],
+      "role/contrast": [
+        5,
+        480
+      ],
+      "role/final": [
+        0,
+        480
+      ],
+      "role/interrupt": [
+        0,
+        240
+      ],
+      "turn": [
+        465,
+        1680
+      ],
+      "turn_group/BANK": [
+        39,
+        140
+      ],
+      "turn_group/DELIVERY": [
+        40,
+        140
+      ],
+      "turn_group/EDU": [
+        40,
+        140
+      ],
+      "turn_group/INVEST": [
+        34,
+        140
+      ],
+      "turn_group/JOB": [
+        40,
+        140
+      ],
+      "turn_group/LOAN": [
+        38,
+        140
+      ],
+      "turn_group/PUBLIC": [
+        40,
+        140
+      ],
+      "turn_group/RECOVERY": [
+        38,
+        140
+      ],
+      "turn_group/REWARD": [
+        36,
+        140
+      ],
+      "turn_group/SHOP": [
+        41,
+        140
+      ],
+      "turn_group/SOCIAL": [
+        40,
+        140
+      ],
+      "turn_group/TRAVEL": [
+        39,
+        140
+      ],
+      "turn_register/central": [
+        92,
+        336
+      ],
+      "turn_register/north": [
+        90,
+        336
+      ],
+      "turn_register/south": [
+        95,
+        336
+      ],
+      "turn_register/standard": [
+        91,
+        336
+      ],
+      "turn_register/typing": [
+        97,
+        336
+      ]
+    }
+  }
+}

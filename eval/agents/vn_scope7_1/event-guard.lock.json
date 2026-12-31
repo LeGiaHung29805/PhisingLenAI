@@ -1,0 +1,5 @@
+{
+  "eval/agents/vn_scope7_1/event-lab.lock.json": "b96e84ffb67e3962bf2a6e14ccaf61fb77fe808743fd3fd7f9585df749508400",
+  "eval/agents/vn_scope7_1/event_guard.py": "c4b43f3501d8de04efa351b17b574fdc424585b250ce985845660106d606a2de",
+  "docs/specs/003-agent-orchestrator-monitoring/03-knowledge-rag/scope7_1/event-guard.vi.json": "c5d52a17d09a6ad333b9831df03127bf834757011b199990257b044ec80c39d1"
+}

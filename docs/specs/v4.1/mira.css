@@ -1,0 +1,75 @@
+/* Shared by the Workbench and the signed-in client. All state labels are real text. */
+.mira {
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+  width: 76px;
+  background: url("./mira.webp") 0 0 / 400% 200% no-repeat;
+  mask-image: linear-gradient(black 87%, transparent 99%);
+}
+.mira[data-pose="processing"] { background-position: 33.3333% 0; }
+.mira[data-pose="clarifying"] { background-position: 66.6667% 0; }
+.mira[data-pose="explaining"] { background-position: 100% 0; }
+.mira[data-pose="warning"] { background-position: 0 100%; }
+.mira[data-pose="insufficient"] { background-position: 33.3333% 100%; }
+.mira[data-pose="completed"] { background-position: 66.6667% 100%; }
+.mira[data-pose="portrait"] { background-position: 100% 100%; }
+.mira-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 46%;
+  flex: none;
+  aspect-ratio: 1.2;
+}
+.mira-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 69%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  background: linear-gradient(140deg, #b7b1ff80, #cde4ff80);
+  box-shadow: 0 0 0 17px #ffffff40, 0 0 0 18px #ffffffad, 0 0 0 38px #c0bcff33;
+}
+.mira-stage .mira { width: 85%; }
+.mira-signature {
+  position: absolute;
+  left: 0;
+  bottom: 12%;
+  padding: 13px 18px;
+  border: 1px solid white;
+  border-radius: 20px 20px 4px;
+  background: #fffffff2;
+  box-shadow: 0 12px 28px #3427821a;
+  color: #484472;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.5;
+  text-align: left;
+}
+.mira-signature b { display: block; font-size: 21px; letter-spacing: -.04em; color: #1e3a8a; }
+.mira-signature b::after { content: " ✦"; color: #f59e0b; }
+.mira-identity { display: flex; align-items: center; gap: 12px; text-align: left; }
+.mira-identity .mira { background-color: #edeaff; border-radius: 50%; mask-image: none; }
+.mira-identity .mira[data-pose="warning"] { background-color: #ffedd5; }
+.mira-identity .mira[data-pose="completed"] { background-color: #d1fae5; }
+.mira-identity strong { display: block; color: #1e3a8a; font-size: 17px; line-height: 1.45; }
+.mira-identity small { display: block; margin: 0; font-size: 13px; color: #59567a; }
+.mira-answer {
+  margin: 12px 0;
+  border-radius: 4px 18px 18px;
+  padding: 14px 18px;
+  color: #31335e;
+  background: #f1efff;
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .mira-stage { width: min(95%, 265px); }
+  .mira-signature { font-size: 11px; padding: 8px 12px; }
+  .mira-signature b { font-size: 17px; }
+  .mira-identity .mira { width: 60px; }
+}

@@ -1,0 +1,86 @@
+{
+  "INVEST": {
+    "questions": [
+      "Khoản rút đã về tài khoản thực chưa?",
+      "Phí bị trừ vào khoản rút hay phải chuyển riêng?"
+    ],
+    "states": {
+      "DISPLAY": {
+        "ack": "Bạn chưa thấy khoản rút về tài khoản.",
+        "action": "Đối chiếu tiền thực nhận với con số nền tảng hiển thị.",
+        "slot": 0
+      },
+      "CREDITED": {
+        "ack": "Bạn đã nhận khoản rút đang xét.",
+        "action": "Không dùng lần nhận này để xác nhận các đề nghị nộp thêm.",
+        "slot": 0
+      },
+      "FEE_EXTRA": {
+        "ack": "Bạn được yêu cầu nộp riêng một khoản phí.",
+        "action": "Dừng chuyển tiền cho yêu cầu mở rút và lưu thông báo.",
+        "slot": 1
+      },
+      "FEE_DEDUCT": {
+        "ack": "Phí được mô tả là khấu trừ từ khoản rút.",
+        "action": "Đối chiếu mức phí với điều kiện công bố. Chưa có căn cứ nói bạn phải chuyển phí riêng.",
+        "slot": 1
+      }
+    }
+  },
+  "JOB": {
+    "questions": [
+      "Khoản ứng cho công việc này đã chuyển đến đâu?",
+      "Người tuyển có chuyển sang tài khoản nhận khác không?"
+    ],
+    "states": {
+      "UNPAID": {
+        "ack": "Bạn chưa trả khoản ứng nhận việc.",
+        "action": "Kiểm tra vị trí tuyển dụng qua đơn vị đăng tuyển trước khi nộp tiền.",
+        "slot": 0
+      },
+      "PART_PAID": {
+        "ack": "Bạn đã ứng một phần để nhận việc.",
+        "action": "Dừng khoản tiếp theo. Giữ biên nhận và liên hệ đơn vị thanh toán về phần đã trả.",
+        "slot": 0
+      },
+      "CHANGED": {
+        "ack": "Bên tuyển đã đổi nơi nhận tiền.",
+        "action": "Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+        "slot": 1
+      },
+      "SAME": {
+        "ack": "Nơi nhận tiền vẫn như cũ.",
+        "action": "Thông tin không đổi chưa xác minh được lời mời làm việc.",
+        "slot": 1
+      }
+    }
+  },
+  "RECOVERY": {
+    "questions": [
+      "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "Bạn đã cho bên hỗ trợ điều khiển máy chưa?"
+    ],
+    "states": {
+      "FEE_UNPAID": {
+        "ack": "Bạn chưa trả phí cho bên hỗ trợ.",
+        "action": "Tách khoản đã mất trước đó khỏi yêu cầu mới và đừng ứng phí.",
+        "slot": 0
+      },
+      "FEE_SENT": {
+        "ack": "Bạn đã trả phí hỗ trợ ngoài khoản mất ban đầu.",
+        "action": "Dừng gửi thêm. Lưu riêng chứng từ hai khoản và liên hệ ngân hàng cùng cơ quan tiếp nhận trình báo.",
+        "slot": 0
+      },
+      "ACCESS_DENIED": {
+        "ack": "Bạn chưa cấp quyền điều khiển máy cho bên hỗ trợ.",
+        "action": "Không cho bên lạ truy cập thiết bị để xử lý khoản tiền.",
+        "slot": 1
+      },
+      "ACCESS_GIVEN": {
+        "ack": "Bạn đã cho bên hỗ trợ truy cập thiết bị.",
+        "action": "Ngừng giao dịch trên thiết bị đó và dùng thiết bị khác liên hệ ngân hàng qua kênh chính thức.",
+        "slot": 1
+      }
+    }
+  }
+}

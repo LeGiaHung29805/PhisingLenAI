@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Rà 240 cặp · VN-SCOPE-5</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:1.45rem;max-width:1440px;background:#f3f6f7;color:#122f3f;font:16px/1.46 system-ui,sans-serif}
+h1{font-size:clamp(1.4rem,3vw,2rem);margin:.25rem 0 .8rem}h3{padding:.6rem 1rem;background:#edf2f8;margin:0}
+.kicker,label,small{font-size:.8rem;display:block}.kicker,label{letter-spacing:.04em;color:#456173;font-weight:650}.kicker{text-transform:uppercase}
+p{margin:.45rem 0}article,header,.turn{display:grid;gap:.7rem}article{grid-template-columns:repeat(4,1fr)}
+article div{background:#103948;color:#c3e9ec;padding:1rem;border-radius:10px}
+strong{font-size:1.42rem;display:block;color:#fff;font-variant-numeric:tabular-nums}
+header{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr auto;position:sticky;top:0;background:#f3f6f7;z-index:2;padding:.8rem 0;align-items:center}
+select,input,button{font:inherit;padding:.66rem .52rem;min-width:0;background:white;color:inherit;border:1px solid #a8bec6;border-radius:6px}
+button{cursor:pointer}button:hover{background:#e7f7f5}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #168979}
+nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-bottom:.8rem}#count{font-weight:bold}
+details{scroll-margin-top:6rem;background:white;margin-bottom:.65rem;border:1px solid #d4e2e7;border-radius:9px;overflow:hidden}
+summary{padding:.95rem;cursor:pointer}summary:hover,details[open] summary{background:#e3eff4}summary b{color:#00555e}
+summary span{border-radius:5px;padding:.22rem .45rem;background:#eaf1f6;font-size:.84rem;float:right;font-weight:bold}
+.losses{background:#ffe5dd;color:#922e0f}.gains{background:#cef0e2;color:#085e48}.both_failed{background:#ffefcd;color:#845017}
+.turn{grid-template-columns:1fr 1fr 1fr;padding:1rem;border-top:1px solid #d4e2e7}section{overflow-wrap:anywhere;padding:.7rem;border-radius:6px}
+.pass{background:#edf8f3}.fail{background:#fff0e5}.fail small,.fail label{color:#8c381a}.trace{font-size:.82rem;border-top:1px solid #cedde4;padding-top:.5rem;color:#305365}
+.trace small{margin-top:.15rem}.hide-trace .trace{display:none}
+@media(max-width:930px){article,header{grid-template-columns:1fr 1fr}header{position:static}body{font-size:15px;padding:.7rem}.turn{grid-template-columns:1fr;padding:.38rem;gap:.3rem}article div{padding:.7rem}strong{font-size:1.08rem}summary span{display:block;float:none;width:fit-content;margin-top:.4rem}}
+</style></head>
+<body><div class="kicker">PhisingLenAI · Thử nghiệm ngoại tuyến · HOLD</div>
+<h1>240 cặp hội thoại &nbsp; VN-SCOPE-4 → VN-SCOPE-5</h1>
+<article>{{stats}}</article>
+<p>Dữ liệu mô phỏng. Mỗi cặp có hai nhánh chỉ khác một lượt trước câu chốt. Thẻ truy xuất là gợi ý nội bộ. Câu trả lời có thể sai và chưa được duyệt để tư vấn.</p>
+<header>
+<input aria-label="Tìm kiếm" id="q" placeholder="Tìm mã, câu, lỗi">
+<select aria-label="Chủ đề" id="g"><option value="">Mọi chủ đề</option><option value="focus">Ba nhóm ưu tiên</option>{{groups}}</select>
+<select aria-label="Kết quả" id="o"><option value="">Mọi kết quả</option>{{output}}</select>
+<select aria-label="Phép thử" id="k"><option value="">Mọi phép thử</option>{{kinds}}</select>
+<select aria-label="Cách viết" id="s"><option value="">Mọi cách viết</option>{{styles}}</select>
+<button type="button" id="reset">Xóa lọc</button></header>
+<nav><span id="count" aria-live="polite">240 cặp</span><label><input id="trace" type="checkbox" checked> Xem truy xuất VN5</label><button type="button" id="close">Thu gọn tất cả</button></nav>
+<main>{{cases}}</main>
+<script>
+const el=id=>document.getElementById(id),all=[...document.querySelectorAll("details")];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const texts=all.map(x=>norm(x.textContent)), filters=["q","g","o","k","s"];
+function filter(){
+let n=0,q=norm(el('q').value.trim()),g=el('g').value,o=el('o').value,k=el('k').value,s=el('s').value;
+all.forEach((d,i)=>{const tags=d.dataset.tags.split(' ');
+const keep=(!g||g===d.dataset.group||(g==='focus'&&tags.includes(g)))&&(!o||tags.includes(o))
+&&(!k||k===d.dataset.kind)&&(!s||s===d.dataset.style)&&texts[i].includes(q);
+d.hidden=!keep;if(keep)n++});el('count').textContent=n+' cặp'}
+filters.forEach(id=>el(id).addEventListener("input",filter));
+el('reset').onclick=()=>{filters.forEach(id=>el(id).value='');filter()};
+el('trace').onchange=()=>document.body.classList.toggle("hide-trace",!el('trace').checked);
+el('close').onclick=()=>all.forEach(d=>d.open=false);
+function reveal(){const target=el(location.hash.slice(1)); if(target?.tagName==='DETAILS'){el('reset').click();target.open=true;target.scrollIntoView()}}
+window.addEventListener('hashchange',reveal);reveal();
+</script></body></html>

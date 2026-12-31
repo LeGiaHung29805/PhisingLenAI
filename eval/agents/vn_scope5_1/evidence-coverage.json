@@ -1,0 +1,163 @@
+{
+  "counts": {
+    "VN4": {
+      "ALL": {
+        "matched": 128,
+        "matched_context": 75,
+        "matched_direct_draft": 42,
+        "matched_gap": 11,
+        "potential_context": 250,
+        "potential_direct_draft": 79,
+        "potential_gap": 43,
+        "publishable": 0,
+        "required": 372
+      },
+      "INVEST": {
+        "matched": 44,
+        "matched_context": 22,
+        "matched_direct_draft": 11,
+        "matched_gap": 11,
+        "potential_context": 66,
+        "potential_direct_draft": 15,
+        "potential_gap": 43,
+        "publishable": 0,
+        "required": 124
+      },
+      "JOB": {
+        "matched": 43,
+        "matched_context": 22,
+        "matched_direct_draft": 21,
+        "potential_context": 92,
+        "potential_direct_draft": 32,
+        "publishable": 0,
+        "required": 124
+      },
+      "RECOVERY": {
+        "matched": 41,
+        "matched_context": 31,
+        "matched_direct_draft": 10,
+        "potential_context": 92,
+        "potential_direct_draft": 32,
+        "publishable": 0,
+        "required": 124
+      }
+    },
+    "VN5": {
+      "ALL": {
+        "matched": 245,
+        "matched_context": 161,
+        "matched_direct_draft": 54,
+        "matched_gap": 30,
+        "potential_context": 250,
+        "potential_direct_draft": 79,
+        "potential_gap": 43,
+        "publishable": 0,
+        "required": 372
+      },
+      "INVEST": {
+        "matched": 97,
+        "matched_context": 54,
+        "matched_direct_draft": 13,
+        "matched_gap": 30,
+        "potential_context": 66,
+        "potential_direct_draft": 15,
+        "potential_gap": 43,
+        "publishable": 0,
+        "required": 124
+      },
+      "JOB": {
+        "matched": 80,
+        "matched_context": 55,
+        "matched_direct_draft": 25,
+        "potential_context": 92,
+        "potential_direct_draft": 32,
+        "publishable": 0,
+        "required": 124
+      },
+      "RECOVERY": {
+        "matched": 68,
+        "matched_context": 52,
+        "matched_direct_draft": 16,
+        "potential_context": 92,
+        "potential_direct_draft": 32,
+        "publishable": 0,
+        "required": 124
+      }
+    },
+    "VN51": {
+      "ALL": {
+        "matched": 273,
+        "matched_context": 181,
+        "matched_direct_draft": 60,
+        "matched_gap": 32,
+        "potential_context": 250,
+        "potential_direct_draft": 79,
+        "potential_gap": 43,
+        "publishable": 0,
+        "required": 372
+      },
+      "INVEST": {
+        "matched": 100,
+        "matched_context": 55,
+        "matched_direct_draft": 13,
+        "matched_gap": 32,
+        "potential_context": 66,
+        "potential_direct_draft": 15,
+        "potential_gap": 43,
+        "publishable": 0,
+        "required": 124
+      },
+      "JOB": {
+        "matched": 94,
+        "matched_context": 68,
+        "matched_direct_draft": 26,
+        "potential_context": 92,
+        "potential_direct_draft": 32,
+        "publishable": 0,
+        "required": 124
+      },
+      "RECOVERY": {
+        "matched": 79,
+        "matched_context": 58,
+        "matched_direct_draft": 21,
+        "potential_context": 92,
+        "potential_direct_draft": 32,
+        "publishable": 0,
+        "required": 124
+      }
+    }
+  },
+  "not_direct_in_matched": {
+    "VN4": {
+      "CHANGED/stop": 13,
+      "CREDITED/limit": 16,
+      "DISPLAY/compare": 12,
+      "FEE_DEDUCT/limit": 11,
+      "FEE_DEDUCT/terms": 11,
+      "FEE_SENT/records": 19,
+      "FEE_UNPAID/separate": 12,
+      "SAME/limit": 9
+    },
+    "VN5": {
+      "CHANGED/stop": 30,
+      "CREDITED/limit": 41,
+      "DISPLAY/compare": 30,
+      "FEE_DEDUCT/limit": 30,
+      "FEE_DEDUCT/terms": 30,
+      "FEE_SENT/records": 21,
+      "FEE_UNPAID/separate": 31,
+      "SAME/limit": 25
+    },
+    "VN51": {
+      "CHANGED/stop": 38,
+      "CREDITED/limit": 44,
+      "DISPLAY/compare": 30,
+      "FEE_DEDUCT/limit": 32,
+      "FEE_DEDUCT/terms": 32,
+      "FEE_SENT/records": 26,
+      "FEE_UNPAID/separate": 32,
+      "SAME/limit": 30
+    }
+  },
+  "policy": "QUARANTINE"
+}

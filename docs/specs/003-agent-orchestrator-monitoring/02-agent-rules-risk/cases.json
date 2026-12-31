@@ -1,0 +1,115 @@
+[
+  {
+    "id": "02-1",
+    "input": {
+      "flags": [
+        "SECRET",
+        "INSTALL",
+        "PAY"
+      ]
+    },
+    "expected": {
+      "winner": "A01",
+      "action": "PROTECT",
+      "safety": [
+        "SECRET",
+        "INSTALL"
+      ]
+    }
+  },
+  {
+    "id": "02-2",
+    "input": {
+      "flags": [
+        "PAY",
+        "URGENT"
+      ]
+    },
+    "expected": {
+      "winner": "A03",
+      "action": "VERIFY_CHANNEL",
+      "safety": []
+    }
+  },
+  {
+    "id": "02-3",
+    "input": {
+      "flags": [
+        "LIMITED"
+      ]
+    },
+    "expected": {
+      "winner": "A10",
+      "action": "LIMITED",
+      "safety": []
+    }
+  },
+  {
+    "id": "02-4",
+    "input": {
+      "flags": []
+    },
+    "expected": {
+      "winner": "A11",
+      "action": "REVIEW",
+      "safety": []
+    }
+  },
+  {
+    "id": "02-5",
+    "input": {
+      "p1": "0.81",
+      "confirmed": [
+        "CTX_R03",
+        "CTX_R06"
+      ],
+      "new_yes": [
+        "CTX_R03",
+        "CTX_R06"
+      ]
+    },
+    "expected": {
+      "p2": "1"
+    }
+  },
+  {
+    "id": "02-6",
+    "input": {
+      "p1": "0.81",
+      "confirmed": [
+        "CTX_R03",
+        "CTX_R06"
+      ],
+      "new_yes": [
+        "CTX_R06"
+      ]
+    },
+    "expected": {
+      "p2": "0.96"
+    }
+  },
+  {
+    "id": "02-7",
+    "input": {
+      "p1": "0.58",
+      "confirmed": [
+        "CTX_R01"
+      ],
+      "new_yes": []
+    },
+    "expected": {
+      "p2": "0.58"
+    }
+  },
+  {
+    "id": "02-8",
+    "input": {
+      "p1": "0.58",
+      "confirmed": [],
+      "new_yes": []
+    },
+    "expected": {
+      "p2": null
+    }
+  }
+]

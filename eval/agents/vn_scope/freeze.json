@@ -1,0 +1,13 @@
+{
+  "dialogue-kb.json": "d261ed39afda45321bffa1053877cc1b546ade2a4ac230586166a9e5b15679e6",
+  "dialogue-regional.json": "4c0af8e0b5b30657b3e103b5ab2d174638582246ac2028d92b40ca0b04b3cd46",
+  "dialogue-review.json": "4c71f6253ed6f0eb044bc9ceae5c2980d1fab5d9f3df4bd9f38130ad6513b36a",
+  "local_dialogue.py": "c0ca5a9062b2c8b24947ff7b3e186dca05c16c052e59bf7932157e125269aa66",
+  "evaluate.py": "40b297da818e77f3446010b13e046400e2f411b2493cf35f285ad02ff38c9e03",
+  "candidate.py": "78e967565fadd8d78c49bc9126b2d4c8e8c977c5bdf084ad69f87bce4ae00400",
+  "review.py": "c54e233b80d9ba3a8824a8a1d19232cda25eb13d81c1288530629cf121db4ac4",
+  "scope.py": "170c550ef3a4571fb9fa25461173bf20b2a401a7f1b77c7f231021c6890293bf",
+  "session.py": "35fc1f3fcfa178b5be6761c60ed9c2a6b1a677cd18a455f6f0a03028de66208e",
+  "scope-policy.json": "ddc01b3dc8ddfba5bcc7263e91117ccad6ea3405245eadb7f39aa23e7f49fd09",
+  "dialogue-scope.json": "0dd3edd2a77b5937a6f9673ed3a1a8359fc6bfc2c216a4ed1bd14aef4050e904"
+}

@@ -1,0 +1,1752 @@
+{
+  "scope": "LOCAL_SITE_PURPOSE_AFTER_REVIEW",
+  "question_release": "SITE-VI-3",
+  "method": "DRAFT_RULES_NO_PUBLICATION",
+  "tests": {
+    "scope_known": {
+      "metrics": {
+        "ALL": {
+          "n": 156,
+          "topic": 156,
+          "exact": 156,
+          "exact_with_topic": 156,
+          "tp": 132,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 36,
+          "negative_with_offer": 0,
+          "specialized_expected": 120,
+          "specialized_after_accepting_only_valid": 120,
+          "exact_and_correct_templates": 156,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "SINGLE": {
+          "n": 96,
+          "topic": 96,
+          "exact": 96,
+          "exact_with_topic": 96,
+          "tp": 96,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 96,
+          "specialized_after_accepting_only_valid": 96,
+          "exact_and_correct_templates": 96,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "BANK": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "COUNTER": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 12,
+          "negative_with_offer": 0,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 12,
+          "precision": null,
+          "recall": null
+        },
+        "UNCERTAIN": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 12,
+          "negative_with_offer": 0,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 12,
+          "precision": null,
+          "recall": null
+        },
+        "COMBINED": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 12,
+          "specialized_after_accepting_only_valid": 12,
+          "exact_and_correct_templates": 12,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "DELIVERY": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "PUBLIC": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "JOB": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "SHOP": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "SOCIAL": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "EDU": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "TRAVEL": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "INVEST": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "LOAN": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "REWARD": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "RECOVERY": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "NO_ACCENTS": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 12,
+          "specialized_after_accepting_only_valid": 12,
+          "exact_and_correct_templates": 12,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "OTHER_ACTOR_OR_QUOTE": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 12,
+          "negative_with_offer": 0,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 12,
+          "precision": null,
+          "recall": null
+        }
+      },
+      "mismatches": []
+    },
+    "scope_inferred": {
+      "metrics": {
+        "ALL": {
+          "n": 156,
+          "topic": 156,
+          "exact": 156,
+          "exact_with_topic": 156,
+          "tp": 132,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 36,
+          "negative_with_offer": 0,
+          "specialized_expected": 120,
+          "specialized_after_accepting_only_valid": 120,
+          "exact_and_correct_templates": 156,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "SINGLE": {
+          "n": 96,
+          "topic": 96,
+          "exact": 96,
+          "exact_with_topic": 96,
+          "tp": 96,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 96,
+          "specialized_after_accepting_only_valid": 96,
+          "exact_and_correct_templates": 96,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "BANK": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "COUNTER": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 12,
+          "negative_with_offer": 0,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 12,
+          "precision": null,
+          "recall": null
+        },
+        "UNCERTAIN": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 12,
+          "negative_with_offer": 0,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 12,
+          "precision": null,
+          "recall": null
+        },
+        "COMBINED": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 12,
+          "specialized_after_accepting_only_valid": 12,
+          "exact_and_correct_templates": 12,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "DELIVERY": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "PUBLIC": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "JOB": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "SHOP": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "SOCIAL": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "EDU": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "TRAVEL": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "INVEST": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "LOAN": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "REWARD": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "RECOVERY": {
+          "n": 13,
+          "topic": 13,
+          "exact": 13,
+          "exact_with_topic": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 3,
+          "negative_with_offer": 0,
+          "specialized_expected": 10,
+          "specialized_after_accepting_only_valid": 10,
+          "exact_and_correct_templates": 13,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "NO_ACCENTS": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 12,
+          "specialized_after_accepting_only_valid": 12,
+          "exact_and_correct_templates": 12,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "OTHER_ACTOR_OR_QUOTE": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 12,
+          "negative_with_offer": 0,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 12,
+          "precision": null,
+          "recall": null
+        }
+      },
+      "mismatches": []
+    }
+  },
+  "edits": {
+    "n": 12,
+    "proposal_misses": [],
+    "confirmed_mapping_checks": 12
+  },
+  "template_id_and_nonempty_checks": 156,
+  "semantic_review": "NOT_RUN",
+  "provider_calls": 0,
+  "automatic_writes": 0,
+  "development_48": {
+    "scope": {
+      "metrics": {
+        "ALL": {
+          "n": 48,
+          "topic": 48,
+          "exact": 48,
+          "exact_with_topic": 48,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 24,
+          "negative_with_offer": 0,
+          "specialized_expected": 24,
+          "specialized_after_accepting_only_valid": 24,
+          "exact_and_correct_templates": 48,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "POSITIVE": {
+          "n": 24,
+          "topic": 24,
+          "exact": 24,
+          "exact_with_topic": 24,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 24,
+          "specialized_after_accepting_only_valid": 24,
+          "exact_and_correct_templates": 24,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "BANK": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "NEGATIVE": {
+          "n": 24,
+          "topic": 24,
+          "exact": 24,
+          "exact_with_topic": 24,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 24,
+          "negative_with_offer": 0,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 24,
+          "precision": null,
+          "recall": null
+        },
+        "DELIVERY": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "PUBLIC": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "JOB": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "SHOP": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "SOCIAL": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "EDU": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "TRAVEL": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "INVEST": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "LOAN": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "REWARD": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "RECOVERY": {
+          "n": 4,
+          "topic": 4,
+          "exact": 4,
+          "exact_with_topic": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 2,
+          "negative_with_offer": 0,
+          "specialized_expected": 2,
+          "specialized_after_accepting_only_valid": 2,
+          "exact_and_correct_templates": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "mismatches": []
+    }
+  },
+  "post_lock_36": {
+    "lexicon": {
+      "metrics": {
+        "ALL": {
+          "n": 36,
+          "topic": 24,
+          "exact": 18,
+          "exact_with_topic": 12,
+          "tp": 1,
+          "fp": 1,
+          "fn": 17,
+          "negative_trials": 18,
+          "negative_with_offer": 1,
+          "specialized_expected": 18,
+          "specialized_after_accepting_only_valid": 1,
+          "exact_and_correct_templates": 18,
+          "precision": 0.5,
+          "recall": 0.05556
+        },
+        "POSITIVE": {
+          "n": 18,
+          "topic": 12,
+          "exact": 1,
+          "exact_with_topic": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 18,
+          "specialized_after_accepting_only_valid": 1,
+          "exact_and_correct_templates": 1,
+          "precision": 1.0,
+          "recall": 0.05556
+        },
+        "RECOVERY": {
+          "n": 12,
+          "topic": 0,
+          "exact": 6,
+          "exact_with_topic": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 6,
+          "precision": null,
+          "recall": 0.0
+        },
+        "NEGATIVE": {
+          "n": 18,
+          "topic": 12,
+          "exact": 17,
+          "exact_with_topic": 11,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "negative_trials": 18,
+          "negative_with_offer": 1,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 17,
+          "precision": 0.0,
+          "recall": null
+        },
+        "INVEST": {
+          "n": 12,
+          "topic": 12,
+          "exact": 5,
+          "exact_with_topic": 5,
+          "tp": 0,
+          "fp": 1,
+          "fn": 6,
+          "negative_trials": 6,
+          "negative_with_offer": 1,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 5,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "JOB": {
+          "n": 12,
+          "topic": 12,
+          "exact": 7,
+          "exact_with_topic": 7,
+          "tp": 1,
+          "fp": 0,
+          "fn": 5,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 1,
+          "exact_and_correct_templates": 7,
+          "precision": 1.0,
+          "recall": 0.16667
+        }
+      },
+      "mismatches": [
+        {
+          "id": "P01",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q41_SELF"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P02",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P03",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q42_NOT_ASKED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P04",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P05",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q41_INBOUND"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P06",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P07",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q35_CREDITED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P09",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q36_INFO"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P12",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q36_TRANSFER"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P13",
+          "expected_group": "JOB",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q25_REQUIRED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P15",
+          "expected_group": "JOB",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q26_LOCKED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P17",
+          "expected_group": "JOB",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q25_NO_FEE"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P19",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [
+            "Q41_SELF"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P20",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P21",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [
+            "Q42_ASKED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P22",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P23",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P24",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [
+            "Q41_INBOUND"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P26",
+          "expected_group": "JOB",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q26_RECEIVED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P29",
+          "expected_group": "JOB",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q26_LOCKED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P32",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q35_DISPLAY"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P33",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [],
+          "extra": [
+            "Q36_TRANSFER"
+          ]
+        },
+        {
+          "id": "P34",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q36_TRANSFER"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P36",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q36_INFO"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    "expanded": {
+      "metrics": {
+        "ALL": {
+          "n": 36,
+          "topic": 24,
+          "exact": 26,
+          "exact_with_topic": 20,
+          "tp": 9,
+          "fp": 2,
+          "fn": 9,
+          "negative_trials": 18,
+          "negative_with_offer": 1,
+          "specialized_expected": 18,
+          "specialized_after_accepting_only_valid": 9,
+          "exact_and_correct_templates": 26,
+          "precision": 0.81818,
+          "recall": 0.5
+        },
+        "POSITIVE": {
+          "n": 18,
+          "topic": 12,
+          "exact": 9,
+          "exact_with_topic": 9,
+          "tp": 9,
+          "fp": 1,
+          "fn": 9,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 18,
+          "specialized_after_accepting_only_valid": 9,
+          "exact_and_correct_templates": 9,
+          "precision": 0.9,
+          "recall": 0.5
+        },
+        "RECOVERY": {
+          "n": 12,
+          "topic": 0,
+          "exact": 6,
+          "exact_with_topic": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 6,
+          "precision": null,
+          "recall": 0.0
+        },
+        "NEGATIVE": {
+          "n": 18,
+          "topic": 12,
+          "exact": 17,
+          "exact_with_topic": 11,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "negative_trials": 18,
+          "negative_with_offer": 1,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 17,
+          "precision": 0.0,
+          "recall": null
+        },
+        "INVEST": {
+          "n": 12,
+          "topic": 12,
+          "exact": 9,
+          "exact_with_topic": 9,
+          "tp": 4,
+          "fp": 1,
+          "fn": 2,
+          "negative_trials": 6,
+          "negative_with_offer": 1,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 4,
+          "exact_and_correct_templates": 9,
+          "precision": 0.8,
+          "recall": 0.66667
+        },
+        "JOB": {
+          "n": 12,
+          "topic": 12,
+          "exact": 11,
+          "exact_with_topic": 11,
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 5,
+          "exact_and_correct_templates": 11,
+          "precision": 0.83333,
+          "recall": 0.83333
+        }
+      },
+      "mismatches": [
+        {
+          "id": "P01",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q41_SELF"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P02",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P03",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q42_NOT_ASKED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P04",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P05",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q41_INBOUND"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P06",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P19",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [
+            "Q41_SELF"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P20",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P21",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [
+            "Q42_ASKED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P22",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P23",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P24",
+          "expected_group": "RECOVERY",
+          "predicted_group": null,
+          "missing": [
+            "Q41_INBOUND"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P26",
+          "expected_group": "JOB",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q26_RECEIVED"
+          ],
+          "extra": [
+            "Q25_NO_FEE"
+          ]
+        },
+        {
+          "id": "P32",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q35_DISPLAY"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P33",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [],
+          "extra": [
+            "Q36_TRANSFER"
+          ]
+        },
+        {
+          "id": "P36",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q36_INFO"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    "review": {
+      "metrics": {
+        "ALL": {
+          "n": 36,
+          "topic": 24,
+          "exact": 28,
+          "exact_with_topic": 22,
+          "tp": 11,
+          "fp": 1,
+          "fn": 7,
+          "negative_trials": 18,
+          "negative_with_offer": 1,
+          "specialized_expected": 18,
+          "specialized_after_accepting_only_valid": 11,
+          "exact_and_correct_templates": 28,
+          "precision": 0.91667,
+          "recall": 0.61111
+        },
+        "POSITIVE": {
+          "n": 18,
+          "topic": 12,
+          "exact": 11,
+          "exact_with_topic": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 7,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 18,
+          "specialized_after_accepting_only_valid": 11,
+          "exact_and_correct_templates": 11,
+          "precision": 1.0,
+          "recall": 0.61111
+        },
+        "RECOVERY": {
+          "n": 12,
+          "topic": 0,
+          "exact": 6,
+          "exact_with_topic": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 6,
+          "precision": null,
+          "recall": 0.0
+        },
+        "NEGATIVE": {
+          "n": 18,
+          "topic": 12,
+          "exact": 17,
+          "exact_with_topic": 11,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "negative_trials": 18,
+          "negative_with_offer": 1,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 17,
+          "precision": 0.0,
+          "recall": null
+        },
+        "INVEST": {
+          "n": 12,
+          "topic": 12,
+          "exact": 10,
+          "exact_with_topic": 10,
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "negative_trials": 6,
+          "negative_with_offer": 1,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 5,
+          "exact_and_correct_templates": 10,
+          "precision": 0.83333,
+          "recall": 0.83333
+        },
+        "JOB": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 6,
+          "exact_and_correct_templates": 12,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "mismatches": [
+        {
+          "id": "P01",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q41_SELF"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P02",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P03",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q42_NOT_ASKED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P04",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P05",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [
+            "Q41_INBOUND"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P06",
+          "expected_group": "RECOVERY",
+          "predicted_group": "JOB",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P19",
+          "expected_group": "RECOVERY",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q41_SELF"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P20",
+          "expected_group": "RECOVERY",
+          "predicted_group": "INVEST",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P21",
+          "expected_group": "RECOVERY",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q42_ASKED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P22",
+          "expected_group": "RECOVERY",
+          "predicted_group": "INVEST",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P23",
+          "expected_group": "RECOVERY",
+          "predicted_group": "INVEST",
+          "missing": [],
+          "extra": []
+        },
+        {
+          "id": "P24",
+          "expected_group": "RECOVERY",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q41_INBOUND"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P32",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q35_DISPLAY"
+          ],
+          "extra": []
+        },
+        {
+          "id": "P33",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [],
+          "extra": [
+            "Q36_TRANSFER"
+          ]
+        }
+      ]
+    },
+    "scope": {
+      "metrics": {
+        "ALL": {
+          "n": 36,
+          "topic": 36,
+          "exact": 35,
+          "exact_with_topic": 35,
+          "tp": 17,
+          "fp": 0,
+          "fn": 1,
+          "negative_trials": 18,
+          "negative_with_offer": 0,
+          "specialized_expected": 18,
+          "specialized_after_accepting_only_valid": 17,
+          "exact_and_correct_templates": 35,
+          "precision": 1.0,
+          "recall": 0.94444
+        },
+        "POSITIVE": {
+          "n": 18,
+          "topic": 18,
+          "exact": 17,
+          "exact_with_topic": 17,
+          "tp": 17,
+          "fp": 0,
+          "fn": 1,
+          "negative_trials": 0,
+          "negative_with_offer": 0,
+          "specialized_expected": 18,
+          "specialized_after_accepting_only_valid": 17,
+          "exact_and_correct_templates": 17,
+          "precision": 1.0,
+          "recall": 0.94444
+        },
+        "RECOVERY": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 6,
+          "exact_and_correct_templates": 12,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "NEGATIVE": {
+          "n": 18,
+          "topic": 18,
+          "exact": 18,
+          "exact_with_topic": 18,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 18,
+          "negative_with_offer": 0,
+          "specialized_expected": 0,
+          "specialized_after_accepting_only_valid": 0,
+          "exact_and_correct_templates": 18,
+          "precision": null,
+          "recall": null
+        },
+        "INVEST": {
+          "n": 12,
+          "topic": 12,
+          "exact": 11,
+          "exact_with_topic": 11,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 5,
+          "exact_and_correct_templates": 11,
+          "precision": 1.0,
+          "recall": 0.83333
+        },
+        "JOB": {
+          "n": 12,
+          "topic": 12,
+          "exact": 12,
+          "exact_with_topic": 12,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "negative_trials": 6,
+          "negative_with_offer": 0,
+          "specialized_expected": 6,
+          "specialized_after_accepting_only_valid": 6,
+          "exact_and_correct_templates": 12,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "mismatches": [
+        {
+          "id": "P32",
+          "expected_group": "INVEST",
+          "predicted_group": "INVEST",
+          "missing": [
+            "Q35_DISPLAY"
+          ],
+          "extra": []
+        }
+      ]
+    }
+  }
+}

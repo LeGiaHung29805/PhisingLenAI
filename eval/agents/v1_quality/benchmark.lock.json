@@ -1,0 +1,13 @@
+{
+  "eval/agents/v1_quality/__main__.py": "7bec4d96b4718b53ab5872ee1696c479a9ada6d94bad02e7eadfa6d968e7e501",
+  "eval/agents/v1_quality/anchors.json": "8030d1b3bbf7116055e28986510b839cb8fe1f7f42c86fa97af6a7c9b4295f3a",
+  "eval/agents/v1_quality/contract.py": "93433c4b599771e71894d2e100c3b2f4665e4e4f13aaf40e613e30a45277eb39",
+  "eval/agents/v1_quality/dialogs.json": "448f1674fe506252dd31028e56d3326e8a2b5bf1e80b1d0aed5b54ec58e81eee",
+  "eval/agents/v1_quality/expectations.json": "9b89a6a40958b1537abcce9e8ca335161c66edb7ff80c95b6e416a4e6c2cba0a",
+  "eval/agents/v1_quality/measure.py": "d51fecb9011e2a4002de443dd8330f1ec3cb5d54baf02b71e77e48646dc2b6ab",
+  "eval/agents/v1_quality/protocol.md": "2dfecbc3820d4526ad7cf8f5494b8055068cc8c56b5904bcccaa574f43dd801e",
+  "eval/agents/vn_scope8/rubric.py": "732e5c691b97cb00c01e29f604a29815b265cbce7f51c71dc48276c3b729f1ad",
+  "eval/agents/vn_scope82/input.json": "f13e854d799af2ecd8d79f2c66d8a19c648042b9707a00ee4fdf862944db51c8",
+  "eval/agents/vn_scope82/labels.json": "a868aceb70f7afa68f696fc106164d6b9e3012b2ad8f816f1f141431b3ac11c9",
+  "eval/agents/vn_scope82/oracle.json": "bfd8a6f51b4f7cd2bb2f4eb3f86760ceeae607e0846a9503097e2c0b86e2377d"
+}

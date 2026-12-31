@@ -1,0 +1,226 @@
+[
+  {
+    "id": "K07",
+    "domain": "JOB",
+    "phase": "REQUEST",
+    "requires": "Q25.REQUIRED",
+    "negative": "Q25.NO_FEE",
+    "exception": "Ứng tuyển miễn phí",
+    "support": "DIRECT",
+    "sources": [
+      "V04",
+      "G05"
+    ],
+    "leads": [
+      "G01"
+    ],
+    "claim": "Kiểm tra trực tiếp với đơn vị tuyển dụng và qua nguồn độc lập khi phải ứng tiền.",
+    "gap": "Không cam đoan công ty tồn tại hoặc điều khoản hợp pháp.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K08",
+    "domain": "JOB",
+    "phase": "REQUEST",
+    "requires": "Q26.LOCKED",
+    "negative": "Q26.WAIT",
+    "exception": "Chỉ đang chờ ngày trả",
+    "support": "PARTIAL",
+    "sources": [
+      "G05",
+      "G01"
+    ],
+    "leads": [
+      "V04"
+    ],
+    "claim": "Cảnh giác với việc phải nạp tiền của mình để hoàn thành nhiệm vụ nhận công.",
+    "gap": "Thiếu hướng dẫn lưu thỏa thuận, xử lý trường hợp đã nộp. Tách cọc và tiền nhiệm vụ.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K17",
+    "domain": "INVEST",
+    "phase": "VERIFIED",
+    "requires": "Q35.DISPLAY",
+    "negative": "Q35.UNCHECKED",
+    "exception": "Chưa kiểm tra hoặc đã ghi có",
+    "support": "PARTIAL",
+    "sources": [
+      "G04",
+      "G07"
+    ],
+    "leads": [
+      "V12"
+    ],
+    "claim": "Số dư hiển thị và các lần nhận lãi thử chưa chứng minh rút được tiền.",
+    "gap": "Cần nguồn hướng dẫn kiểm chứng tiền vào đúng tài khoản, không dùng ảnh thay ngân hàng.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K18",
+    "domain": "INVEST",
+    "phase": "REQUEST",
+    "requires": "Q36.TRANSFER",
+    "negative": "Q36.DEDUCT",
+    "exception": "Chỉ công bố phí hoặc khấu trừ",
+    "support": "PARTIAL",
+    "sources": [
+      "G02",
+      "G04"
+    ],
+    "leads": [
+      "G07",
+      "V12"
+    ],
+    "claim": "Nhận diện đòi nộp thêm tiền riêng để mở rút.",
+    "gap": "G02 và G04 cùng họ FBI. Cần nguồn độc lập và căn cứ đối chiếu điều khoản. Loại thông báo hoặc khấu trừ.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K23",
+    "domain": "RECOVERY",
+    "phase": "REQUEST",
+    "requires": "Q41.INBOUND",
+    "negative": "Q41.SELF",
+    "exception": "Tự liên hệ trước",
+    "support": "PARTIAL",
+    "sources": [
+      "V06",
+      "G03"
+    ],
+    "leads": [
+      "V05"
+    ],
+    "claim": "Cảnh giác với tiếp cận chủ động tự nhận cơ quan hoặc người thu hồi tài sản số.",
+    "gap": "Hai bối cảnh khác nhau. Không kết luận mọi người gọi là giả.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K24",
+    "domain": "RECOVERY",
+    "phase": "REQUEST",
+    "requires": "Q42.ASKED",
+    "negative": "Q42.NOT_ASKED",
+    "exception": "Không yêu cầu ứng trước",
+    "support": "PARTIAL",
+    "sources": [
+      "V05",
+      "G03"
+    ],
+    "leads": [
+      "G10"
+    ],
+    "claim": "Không ứng tiền cho người lạ hứa thu hồi tài sản số, cảnh giác lời chào thu phí.",
+    "gap": "G10 chỉ cho sự cố ngân hàng. Cần hướng dẫn tại Việt Nam cho giao dịch gốc và tách hai vụ.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K25",
+    "domain": "JOB",
+    "phase": "AFTER",
+    "requires": "Q43.PART_PAID",
+    "negative": "Q43.UNPAID",
+    "exception": "Chưa nộp hoặc đã nộp đủ",
+    "support": "GAP",
+    "sources": [],
+    "leads": [
+      "V04",
+      "G05",
+      "G10"
+    ],
+    "claim": "Chưa có căn cứ trực tiếp cho biên nhận cọc tuyển dụng trả một phần.",
+    "gap": "Cần hướng dẫn bảo toàn chứng từ tại Việt Nam và điều kiện đòi phần còn lại.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K26",
+    "domain": "JOB",
+    "phase": "AFTER",
+    "requires": "Q43.FULL",
+    "negative": "Q43.PART_PAID",
+    "exception": "Chỉ trả một phần",
+    "support": "GAP",
+    "sources": [],
+    "leads": [
+      "V04",
+      "G05"
+    ],
+    "claim": "Chưa có căn cứ về yêu cầu biên nhận sau khi đã nộp đủ.",
+    "gap": "Không suy từ nguồn mô tả việc được yêu cầu trả cọc.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K27",
+    "domain": "JOB",
+    "phase": "REPEAT",
+    "requires": "Q44.CHANGED",
+    "negative": "Q44.SAME",
+    "exception": "Chưa có người nhận ban đầu",
+    "support": "PARTIAL",
+    "sources": [
+      "V10"
+    ],
+    "leads": [
+      "G05"
+    ],
+    "claim": "Xác minh thay đổi thông tin thanh toán qua đầu mối biết trước trong bối cảnh đối tác.",
+    "gap": "Cần căn cứ riêng về đổi người nhận cọc tuyển dụng. Không trộn hai đối tượng.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K28",
+    "domain": "RECOVERY",
+    "phase": "AFTER",
+    "requires": "Q45.FEE_SENT",
+    "negative": "Q45.FEE_UNPAID",
+    "exception": "Chỉ mất tiền trong vụ đầu",
+    "support": "PARTIAL",
+    "sources": [
+      "G10"
+    ],
+    "leads": [
+      "V05",
+      "G16"
+    ],
+    "claim": "Nếu tài khoản ngân hàng bị ảnh hưởng, liên hệ ngân hàng ngay.",
+    "gap": "Cần hướng dẫn đúng nơi về tách chứng từ phí thu hồi, không hứa lấy lại tiền.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K29",
+    "domain": "RECOVERY",
+    "phase": "AFTER",
+    "requires": "Q46.VIEW",
+    "negative": "Q46.ACCESS_GIVEN",
+    "exception": "Đã cho điều khiển",
+    "support": "PARTIAL",
+    "sources": [
+      "V03"
+    ],
+    "leads": [
+      "G09"
+    ],
+    "claim": "Không tiếp tục chia sẻ màn hình theo lời mời hoàn tiền.",
+    "gap": "Khuyến cáo phòng ngừa chưa đủ làm hướng dẫn rà dữ liệu sau chia sẻ, không gán quyền điều khiển.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K30",
+    "domain": "RECOVERY",
+    "phase": "AFTER",
+    "requires": "Q46.ACCESS_GIVEN",
+    "negative": "Q46.VIEW",
+    "exception": "Chỉ cho xem màn hình",
+    "support": "PARTIAL",
+    "sources": [
+      "G15"
+    ],
+    "leads": [
+      "G09",
+      "G10"
+    ],
+    "claim": "Rà thiết bị Windows và tài khoản sau hỗ trợ giả.",
+    "gap": "Cần nguồn về ngắt phiên và dùng thiết bị tin cậy theo từng hệ điều hành.",
+    "state": "DRAFT_ONLY"
+  }
+]

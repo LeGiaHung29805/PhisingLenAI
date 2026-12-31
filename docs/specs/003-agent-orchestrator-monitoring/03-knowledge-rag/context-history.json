@@ -1,0 +1,123 @@
+{
+  "edition": "QB-VI-2",
+  "scope": "OFFLINE_ONLY",
+  "items": [
+    {
+      "id": "H01",
+      "session": "V1",
+      "revision": 1,
+      "op": "SET",
+      "option": "Q17_PENDING",
+      "previous": null,
+      "expected": {
+        "ORDER": "PENDING"
+      }
+    },
+    {
+      "id": "H02",
+      "session": "V1",
+      "revision": 2,
+      "op": "SET",
+      "option": "Q13_PARTIAL",
+      "previous": null,
+      "expected": {
+        "ORDER": "PENDING",
+        "PAID": "PARTIAL"
+      }
+    },
+    {
+      "id": "H03",
+      "session": "V2",
+      "revision": 1,
+      "op": "SET",
+      "option": "Q17_NONE",
+      "previous": null,
+      "expected": {
+        "ORDER": "NONE"
+      }
+    },
+    {
+      "id": "H04",
+      "session": "V1",
+      "revision": 3,
+      "op": "REPLACE",
+      "option": "Q13_NOT_DONE",
+      "previous": "H02",
+      "expected": {
+        "ORDER": "PENDING",
+        "PAID": "NOT_DONE"
+      }
+    },
+    {
+      "id": "H05",
+      "session": "V2",
+      "revision": 2,
+      "op": "SET",
+      "option": "Q13_NOT_DONE",
+      "previous": null,
+      "expected": {
+        "ORDER": "NONE",
+        "PAID": "NOT_DONE"
+      }
+    },
+    {
+      "id": "H06",
+      "session": "V1",
+      "revision": 4,
+      "op": "RETRACT",
+      "option": null,
+      "previous": "H04",
+      "expected": {
+        "ORDER": "PENDING"
+      }
+    },
+    {
+      "id": "H07",
+      "session": "V1",
+      "revision": 5,
+      "op": "SET",
+      "option": "Q03_UNKNOWN",
+      "previous": null,
+      "expected": {
+        "ORDER": "PENDING",
+        "CTX_R03": "UNKNOWN"
+      }
+    },
+    {
+      "id": "H08",
+      "session": "V1",
+      "revision": 6,
+      "op": "REPLACE",
+      "option": "Q03_NO",
+      "previous": "H07",
+      "expected": {
+        "ORDER": "PENDING",
+        "CTX_R03": "NO"
+      }
+    },
+    {
+      "id": "H09",
+      "session": "V1",
+      "revision": 7,
+      "op": "RETRACT",
+      "option": null,
+      "previous": "H08",
+      "expected": {
+        "ORDER": "PENDING"
+      }
+    },
+    {
+      "id": "H10",
+      "session": "V2",
+      "revision": 3,
+      "op": "SET",
+      "option": "Q11_SAME",
+      "previous": null,
+      "expected": {
+        "ORDER": "NONE",
+        "PAID": "NOT_DONE",
+        "CHECK_PATH": "SAME"
+      }
+    }
+  ]
+}

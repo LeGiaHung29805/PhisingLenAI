@@ -1,0 +1,499 @@
+{
+  "status": "QUARANTINE",
+  "raw_verified": true,
+  "documents": 23,
+  "positives": 34,
+  "negatives": 16,
+  "recall5": 0.9706,
+  "hit5": [
+    33,
+    34
+  ],
+  "precision1": [
+    33,
+    33
+  ],
+  "mrr5": 0.9706,
+  "negative_hits": [
+    0,
+    16
+  ],
+  "cases": [
+    {
+      "query": "BIDV có yêu cầu mình đưa mật khẩu và mã xác thực cho ai qua chat không?",
+      "expected": [
+        "K01"
+      ],
+      "results": [
+        "K01"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Nghi bị lừa thì khóa dịch vụ Vietcombank bằng cách nào?",
+      "expected": [
+        "K02"
+      ],
+      "results": [
+        "K02"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Bưu điện có nhắn xác nhận đơn rồi chuyển khoản qua tin nhắn lạ à?",
+      "expected": [
+        "K03"
+      ],
+      "results": [
+        "K03"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Lạ ghê tin đòi sửa địa chỉ bưu gửi để thu thập thông tin",
+      "expected": [
+        "K04"
+      ],
+      "results": [
+        "K04"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Có cảnh báo nào về tệp cài gửi riêng rồi xin quyền truy cập?",
+      "expected": [
+        "K05"
+      ],
+      "results": [
+        "K05"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Người gọi tự nhận cán bộ ép cài phần mềm dịch vụ công.",
+      "expected": [
+        "K06"
+      ],
+      "results": [
+        "K06"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Đối chiếu tin tuyển dụng ở TopCV trước khi chuyển tiền thế nào?",
+      "expected": [
+        "K07"
+      ],
+      "results": [
+        "K07"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Người nhận việc phải ứng tiền trước khi bắt đầu à?",
+      "expected": [
+        "K08"
+      ],
+      "results": [
+        "K08"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Tìm điều kiện đổi trả và hoàn tiền ở đâu trên trang mua hàng?",
+      "expected": [
+        "K09"
+      ],
+      "results": [
+        "K09"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Website giống hệt sàn, hỏi đủ thông tin cá nhân",
+      "expected": [
+        "K10"
+      ],
+      "results": [
+        "K10"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Liên kết bình chọn gửi vào nhóm để lấy thông tin đăng nhập",
+      "expected": [
+        "K12"
+      ],
+      "results": [
+        "K12"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Đại học QGHN khuyên xác minh đơn vị đào tạo thế nào trước khi gửi giấy?",
+      "expected": [
+        "K13"
+      ],
+      "results": [
+        "K13"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "NEU hướng dẫn bảo vệ thông tin định danh khi có người liên hệ tuyển sinh ra sao",
+      "expected": [
+        "K14"
+      ],
+      "results": [
+        "K14"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Cần kiểm tra người nhận cọc và kênh đặt phòng ra sao?",
+      "expected": [
+        "K15"
+      ],
+      "results": [
+        "K15"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Tìm cảnh báo của SSI về người mạo danh mời nạp tiền",
+      "expected": [
+        "K16"
+      ],
+      "results": [
+        "K16"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Người tự nhận bên Home Credit đòi chuyển tiền để hồ sơ được duyệt",
+      "expected": [
+        "K17",
+        "K19"
+      ],
+      "results": [
+        "K17",
+        "K19",
+        "K23"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Có cảnh báo nhân viên mạo danh làm giả hồ sơ giải ngân không?",
+      "expected": [
+        "K20"
+      ],
+      "results": [
+        "K20"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Nhà mạng đòi nộp phí nhận thưởng qua tin nhắn",
+      "expected": [
+        "K21"
+      ],
+      "results": [
+        "K21"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Tôi thấy thông báo trúng thưởng kèm điều kiện chi tiền",
+      "expected": [
+        "K22"
+      ],
+      "results": [
+        "K22"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Người liên hệ nạn nhân rồi đòi tiền xử lý hồ sơ thu hồi",
+      "expected": [
+        "K23"
+      ],
+      "results": [
+        "K23"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Bên dịch vụ kêu ứng phí, tiếp tục chuyển tiền",
+      "expected": [
+        "K24"
+      ],
+      "results": [
+        "K24"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "BIDV đã trừ tiền khi chuyển nhanh mà chưa có phản hồi, lặp lại giao dịch được không?",
+      "expected": [
+        "K25"
+      ],
+      "results": [
+        "K25"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "ma xac thuc va mat khau co duoc dua nguoi khac ko",
+      "expected": [
+        "K01"
+      ],
+      "results": [
+        "K01"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "binh chon co lien ket lay thong tin dang nhap",
+      "expected": [
+        "K12"
+      ],
+      "results": [
+        "K12"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "muon kiem tra kenh dat phong va nguoi nhan coc",
+      "expected": [
+        "K15"
+      ],
+      "results": [
+        "K15"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Họ bảo sửa địa chỉ bưu gửi, dẫn qua trang thu thập dữ liệu.",
+      "expected": [
+        "K04"
+      ],
+      "results": [
+        "K04"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Cảnh báo giả cán bộ bắt cài phần mềm công?",
+      "expected": [
+        "K06"
+      ],
+      "results": [
+        "K06"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Vietcombank huong dan khoa dich vu neu nghi bi lua",
+      "expected": [
+        "K02"
+      ],
+      "results": [
+        "K02"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "e tra dieu kien doi tra tren trang mua hang o dau",
+      "expected": [
+        "K09"
+      ],
+      "results": [
+        "K09"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Bưu điện có cảnh báo chuyển khoản từ kênh lạ không",
+      "expected": [
+        "K03"
+      ],
+      "results": [
+        "K03"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Ứng tiền trước khi đi làm có đáng lo?",
+      "expected": [
+        "K08"
+      ],
+      "results": [],
+      "recall": 0.0,
+      "rr": 0
+    },
+    {
+      "query": "Xác minh với đơn vị đào tạo trước khi gửi thông tin?",
+      "expected": [
+        "K13"
+      ],
+      "results": [
+        "K13"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "nghe noi nan nhan bi doi tien xu ly ho so thu hoi",
+      "expected": [
+        "K23"
+      ],
+      "results": [
+        "K23"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Trúng thưởng nhưng phải nộp phí nhà mạng thì sao",
+      "expected": [
+        "K21"
+      ],
+      "results": [
+        "K21"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "query": "Tôi muốn biết tỷ giá đô la của ngày mai",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Có xe khách nào còn vé tối nay không",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Điều kiện ra trường cần chứng chỉ nào?",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Thời tiết tỉnh nào đẹp để du lịch?",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Tôi cần phiếu thu tiền điện của tháng trước",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Thay thông tin giấy khai sinh thế nào?",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Bao giờ quán mở cửa bán hàng?",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Sửa địa chỉ nhận hóa đơn tiền nước mỗi tháng",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Mất bao lâu để chuyển tiền quốc tế từ châu Âu",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Cách cài phần mềm chỉnh sửa hình ảnh trên điện thoại",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Chính sách đổi trả phòng do thiên tai của một khách sạn cụ thể",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Nhận thưởng cuối năm của nhân viên theo quy định nào",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Tôi tìm mã xác thực lớp học trực tuyến",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Mất mật khẩu trò chơi, muốn khóa nhân vật lại",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Lãi suất vay bao nhiêu phần trăm?",
+      "expected": [],
+      "results": []
+    },
+    {
+      "query": "Làm sao xóa lịch sử duyệt web trên máy tính?",
+      "expected": [],
+      "results": []
+    }
+  ],
+  "before_tuning": {
+    "status": "QUARANTINE",
+    "raw_verified": true,
+    "documents": 23,
+    "positives": 34,
+    "negatives": 16,
+    "recall5": 1.0,
+    "hit5": [
+      34,
+      34
+    ],
+    "precision1": [
+      34,
+      38
+    ],
+    "mrr5": 1.0,
+    "negative_hits": [
+      4,
+      16
+    ]
+  }
+}

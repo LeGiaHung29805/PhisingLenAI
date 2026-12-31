@@ -1,0 +1,57 @@
+[
+  {
+    "id": "01-1",
+    "input": {
+      "p1": "0.3499",
+      "sensitive": false
+    },
+    "expected": {
+      "route": "SKIP",
+      "auto": 0
+    }
+  },
+  {
+    "id": "01-2",
+    "input": {
+      "p1": "0.35"
+    },
+    "expected": {
+      "route": "VERIFY",
+      "auto": 3
+    }
+  },
+  {
+    "id": "01-3",
+    "input": {
+      "p1": "0.65",
+      "sufficient": false
+    },
+    "expected": {
+      "route": "VERIFY",
+      "auto": 2
+    }
+  },
+  {
+    "id": "01-4",
+    "input": {
+      "p1": "0.85"
+    },
+    "expected": {
+      "route": "EXPLAIN_ONLY",
+      "auto": 0
+    }
+  },
+  {
+    "id": "01-5",
+    "input": {
+      "pending": "R01",
+      "remaining": 0,
+      "answer": "UNKNOWN",
+      "active": true
+    },
+    "expected": {
+      "accepted": true,
+      "confirmed_delta": 1
+    }
+  }
+]

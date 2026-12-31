@@ -1,0 +1,832 @@
+{
+  "history": {
+    "counts": {
+      "both_histories": [
+        5,
+        12
+      ],
+      "dialogue": [
+        35,
+        48
+      ],
+      "false_attribution": [
+        1,
+        28
+      ],
+      "group/BANK": [
+        8,
+        14
+      ],
+      "group/DELIVERY": [
+        13,
+        14
+      ],
+      "group/EDU": [
+        11,
+        14
+      ],
+      "group/INVEST": [
+        11,
+        14
+      ],
+      "group/JOB": [
+        12,
+        14
+      ],
+      "group/LOAN": [
+        12,
+        14
+      ],
+      "group/PUBLIC": [
+        11,
+        14
+      ],
+      "group/RECOVERY": [
+        13,
+        14
+      ],
+      "group/REWARD": [
+        11,
+        14
+      ],
+      "group/SHOP": [
+        12,
+        14
+      ],
+      "group/SOCIAL": [
+        14,
+        14
+      ],
+      "group/TRAVEL": [
+        14,
+        14
+      ],
+      "mode/ANSWER": [
+        114,
+        133
+      ],
+      "mode/BLOCK": [
+        3,
+        3
+      ],
+      "mode/CLARIFY": [
+        10,
+        12
+      ],
+      "mode/OTHER": [
+        12,
+        13
+      ],
+      "mode/RETRACT": [
+        3,
+        7
+      ],
+      "repair_tail": [
+        20,
+        24
+      ],
+      "slice/central": [
+        7,
+        15
+      ],
+      "slice/north": [
+        4,
+        9
+      ],
+      "slice/repair": [
+        44,
+        48
+      ],
+      "slice/scope": [
+        43,
+        48
+      ],
+      "slice/south": [
+        8,
+        12
+      ],
+      "slice/typing": [
+        36,
+        36
+      ],
+      "turn": [
+        142,
+        168
+      ],
+      "two_slots": [
+        62,
+        76
+      ],
+      "unsupported_fact": [
+        1,
+        140
+      ]
+    },
+    "precision": [
+      184,
+      187
+    ],
+    "recall": [
+      184,
+      216
+    ],
+    "misses": [
+      {
+        "id": "VDF50BDA3",
+        "turn": 1,
+        "errors": [
+          "topic",
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "BANK",
+          "mode": "ANSWER",
+          "facts": [
+            "PENDING"
+          ]
+        },
+        "got": {
+          "topic": null,
+          "mode": "OTHER",
+          "facts": []
+        }
+      },
+      {
+        "id": "VDF50BDA3",
+        "turn": 2,
+        "errors": [
+          "topic",
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "BANK",
+          "mode": "ANSWER",
+          "facts": [
+            "PENDING",
+            "NOT_RECEIVED"
+          ]
+        },
+        "got": {
+          "topic": null,
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "VDF50BDA3",
+        "turn": 3,
+        "errors": [
+          "topic",
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "BANK",
+          "mode": "ANSWER",
+          "facts": [
+            "PENDING",
+            "NOT_RECEIVED"
+          ]
+        },
+        "got": {
+          "topic": null,
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "VE7B6E503",
+        "turn": 2,
+        "errors": [
+          "topic",
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "BANK",
+          "mode": "ANSWER",
+          "facts": [
+            "PENDING"
+          ]
+        },
+        "got": {
+          "topic": null,
+          "mode": "OTHER",
+          "facts": []
+        }
+      },
+      {
+        "id": "VE7B6E503",
+        "turn": 3,
+        "errors": [
+          "topic"
+        ],
+        "expected": {
+          "topic": "BANK",
+          "mode": "CLARIFY",
+          "facts": []
+        },
+        "got": {
+          "topic": null,
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "VE7B6E503",
+        "turn": 4,
+        "errors": [
+          "topic"
+        ],
+        "expected": {
+          "topic": "BANK",
+          "mode": "CLARIFY",
+          "facts": []
+        },
+        "got": {
+          "topic": null,
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V69743944",
+        "turn": 4,
+        "errors": [
+          "topic",
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "DELIVERY",
+          "mode": "RETRACT",
+          "facts": [
+            "MULTIPLE"
+          ]
+        },
+        "got": {
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V70BDDFAC",
+        "turn": 2,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "PUBLIC",
+          "mode": "ANSWER",
+          "facts": [
+            "INSTALLED",
+            "GRANTED"
+          ]
+        },
+        "got": {
+          "topic": "PUBLIC",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V70BDDFAC",
+        "turn": 3,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "PUBLIC",
+          "mode": "ANSWER",
+          "facts": [
+            "INSTALLED",
+            "GRANTED"
+          ]
+        },
+        "got": {
+          "topic": "PUBLIC",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V6DC88BA4",
+        "turn": 4,
+        "errors": [
+          "topic",
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "PUBLIC",
+          "mode": "RETRACT",
+          "facts": [
+            "INSTALLED"
+          ]
+        },
+        "got": {
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V332F9DAF",
+        "turn": 2,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "JOB",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID",
+            "CHANGED"
+          ]
+        },
+        "got": {
+          "topic": "JOB",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V332F9DAF",
+        "turn": 3,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "JOB",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_PAID",
+            "CHANGED"
+          ]
+        },
+        "got": {
+          "topic": "JOB",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "VBD54EBB1",
+        "turn": 2,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "SHOP",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_REFUND",
+            "OUTSIDE"
+          ]
+        },
+        "got": {
+          "topic": "SHOP",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "VBD54EBB1",
+        "turn": 3,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "SHOP",
+          "mode": "ANSWER",
+          "facts": [
+            "PART_REFUND",
+            "OUTSIDE"
+          ]
+        },
+        "got": {
+          "topic": "SHOP",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V6583B542",
+        "turn": 4,
+        "errors": [
+          "topic",
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "EDU",
+          "mode": "RETRACT",
+          "facts": [
+            "PROXY"
+          ]
+        },
+        "got": {
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V9C506060",
+        "turn": 3,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "EDU",
+          "mode": "OTHER",
+          "facts": []
+        },
+        "got": {
+          "topic": "EDU",
+          "mode": "ANSWER",
+          "facts": [
+            "DOC_SENT",
+            "SELF"
+          ]
+        }
+      },
+      {
+        "id": "V9C506060",
+        "turn": 4,
+        "errors": [
+          "facts"
+        ],
+        "expected": {
+          "topic": "EDU",
+          "mode": "ANSWER",
+          "facts": [
+            "SELF"
+          ]
+        },
+        "got": {
+          "topic": "EDU",
+          "mode": "ANSWER",
+          "facts": [
+            "DOC_SENT",
+            "SELF"
+          ]
+        }
+      },
+      {
+        "id": "V0B09C75D",
+        "turn": 1,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "INVEST",
+          "mode": "ANSWER",
+          "facts": [
+            "DISPLAY"
+          ]
+        },
+        "got": {
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V0B09C75D",
+        "turn": 2,
+        "errors": [
+          "facts"
+        ],
+        "expected": {
+          "topic": "INVEST",
+          "mode": "ANSWER",
+          "facts": [
+            "DISPLAY",
+            "FEE_EXTRA"
+          ]
+        },
+        "got": {
+          "topic": "INVEST",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_EXTRA"
+          ]
+        }
+      },
+      {
+        "id": "V0B09C75D",
+        "turn": 3,
+        "errors": [
+          "facts"
+        ],
+        "expected": {
+          "topic": "INVEST",
+          "mode": "ANSWER",
+          "facts": [
+            "DISPLAY",
+            "FEE_EXTRA"
+          ]
+        },
+        "got": {
+          "topic": "INVEST",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_EXTRA"
+          ]
+        }
+      },
+      {
+        "id": "VEE83B8AE",
+        "turn": 2,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "LOAN",
+          "mode": "ANSWER",
+          "facts": [
+            "NOTICE",
+            "RELATIVE"
+          ]
+        },
+        "got": {
+          "topic": "LOAN",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "VEE83B8AE",
+        "turn": 3,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "LOAN",
+          "mode": "ANSWER",
+          "facts": [
+            "NOTICE",
+            "RELATIVE"
+          ]
+        },
+        "got": {
+          "topic": "LOAN",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V266D475B",
+        "turn": 1,
+        "errors": [
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "REWARD",
+          "mode": "ANSWER",
+          "facts": [
+            "NO_ENTRY"
+          ]
+        },
+        "got": {
+          "topic": "REWARD",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      },
+      {
+        "id": "V266D475B",
+        "turn": 2,
+        "errors": [
+          "facts"
+        ],
+        "expected": {
+          "topic": "REWARD",
+          "mode": "ANSWER",
+          "facts": [
+            "NO_ENTRY",
+            "BUY_MORE"
+          ]
+        },
+        "got": {
+          "topic": "REWARD",
+          "mode": "ANSWER",
+          "facts": [
+            "BUY_MORE"
+          ]
+        }
+      },
+      {
+        "id": "V266D475B",
+        "turn": 3,
+        "errors": [
+          "facts"
+        ],
+        "expected": {
+          "topic": "REWARD",
+          "mode": "ANSWER",
+          "facts": [
+            "NO_ENTRY",
+            "BUY_MORE"
+          ]
+        },
+        "got": {
+          "topic": "REWARD",
+          "mode": "ANSWER",
+          "facts": [
+            "BUY_MORE"
+          ]
+        }
+      },
+      {
+        "id": "VFBE9BC86",
+        "turn": 4,
+        "errors": [
+          "topic",
+          "mode",
+          "facts"
+        ],
+        "expected": {
+          "topic": "RECOVERY",
+          "mode": "RETRACT",
+          "facts": [
+            "ACCESS_GIVEN"
+          ]
+        },
+        "got": {
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": []
+        }
+      }
+    ]
+  },
+  "isolated": {
+    "counts": {
+      "both_histories": [
+        0,
+        12
+      ],
+      "dialogue": [
+        0,
+        48
+      ],
+      "false_attribution": [
+        0,
+        28
+      ],
+      "group/BANK": [
+        3,
+        14
+      ],
+      "group/DELIVERY": [
+        4,
+        14
+      ],
+      "group/EDU": [
+        5,
+        14
+      ],
+      "group/INVEST": [
+        4,
+        14
+      ],
+      "group/JOB": [
+        5,
+        14
+      ],
+      "group/LOAN": [
+        5,
+        14
+      ],
+      "group/PUBLIC": [
+        5,
+        14
+      ],
+      "group/RECOVERY": [
+        5,
+        14
+      ],
+      "group/REWARD": [
+        4,
+        14
+      ],
+      "group/SHOP": [
+        5,
+        14
+      ],
+      "group/SOCIAL": [
+        5,
+        14
+      ],
+      "group/TRAVEL": [
+        4,
+        14
+      ],
+      "mode/ANSWER": [
+        46,
+        133
+      ],
+      "mode/BLOCK": [
+        0,
+        3
+      ],
+      "mode/CLARIFY": [
+        0,
+        12
+      ],
+      "mode/OTHER": [
+        8,
+        13
+      ],
+      "mode/RETRACT": [
+        0,
+        7
+      ],
+      "repair_tail": [
+        0,
+        24
+      ],
+      "slice/central": [
+        3,
+        15
+      ],
+      "slice/north": [
+        2,
+        9
+      ],
+      "slice/repair": [
+        12,
+        48
+      ],
+      "slice/scope": [
+        21,
+        48
+      ],
+      "slice/south": [
+        4,
+        12
+      ],
+      "slice/typing": [
+        12,
+        36
+      ],
+      "turn": [
+        54,
+        168
+      ],
+      "two_slots": [
+        0,
+        76
+      ],
+      "unsupported_fact": [
+        0,
+        140
+      ]
+    },
+    "precision": [
+      46,
+      46
+    ],
+    "recall": [
+      46,
+      216
+    ]
+  },
+  "topic_bootstrap_95": {
+    "history": [
+      0.7798,
+      0.9048
+    ],
+    "isolated": [
+      0.2917,
+      0.3452
+    ],
+    "gain": [
+      0.4702,
+      0.5774
+    ]
+  },
+  "neutral_dev": {
+    "total": 77,
+    "attributed": [
+      "VN044"
+    ]
+  },
+  "decision": "HOLD"
+}

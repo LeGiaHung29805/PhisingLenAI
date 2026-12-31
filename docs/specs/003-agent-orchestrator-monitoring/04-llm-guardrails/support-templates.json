@@ -1,0 +1,78 @@
+{
+  "edition": "SITE-VI-3.1",
+  "state": "DRAFT_ONLY",
+  "items": [
+    {
+      "id": "AUX_CORRECT_WAIT",
+      "trigger": "PENDING",
+      "short": "Mình đang chờ bạn xác nhận lại điểm vừa sửa.",
+      "guided": "Phần bạn vừa đính chính đang chờ xác nhận. Mình tạm bỏ nhận định cũ về điểm này."
+    },
+    {
+      "id": "AUX_WRONG_SCOPE",
+      "trigger": "SCOPE_UNCLEAR",
+      "short": "Chưa rõ bạn nói về lần nào. Mình sẽ tách hai lần này.",
+      "guided": "Có thể đang có hai sự việc. Mình chưa dùng kết quả lần trước cho lần đang hỏi."
+    },
+    {
+      "id": "AUX_OTHER",
+      "trigger": "OTHER_ACTOR",
+      "short": "Mình hiểu đây là chuyện của người khác.",
+      "guided": "Bạn đang kể lại việc của người khác. Mình chưa coi đó là thao tác của bạn."
+    },
+    {
+      "id": "AUX_QUOTED",
+      "trigger": "QUOTE_ONLY",
+      "short": "Đây là lời trích dẫn trong nội dung bạn đang xem.",
+      "guided": "Đoạn bạn nhắc là lời dẫn. Riêng đoạn đó chưa cho thấy bạn được yêu cầu thao tác."
+    },
+    {
+      "id": "AUX_PART_CHECK",
+      "trigger": "Q12_PARTIAL",
+      "short": "Bạn mới đối chiếu được một phần yêu cầu.",
+      "guided": "Theo bạn, chỉ một phần thông tin khớp. Hãy kiểm tra riêng phần còn lại."
+    },
+    {
+      "id": "AUX_DIFFERENT",
+      "trigger": "Q12_DENY",
+      "short": "Kênh bạn tự tìm đã phủ nhận yêu cầu. Hãy dừng lại.",
+      "guided": "Bạn đã đối chiếu và nhận phản hồi phủ nhận. Đừng tiếp tục làm theo yêu cầu này."
+    },
+    {
+      "id": "AUX_NEW_PAYEE",
+      "trigger": "Q18_CHANGED",
+      "short": "Bên nhận đã thay đổi. Hãy đối chiếu lại trước khi chuyển.",
+      "guided": "Bạn cho biết nơi nhận tiền khác thỏa thuận. Hãy xác nhận thay đổi bằng kênh độc lập."
+    },
+    {
+      "id": "AUX_SAME_SENDER",
+      "trigger": "Q11_SAME",
+      "short": "Bạn mới hỏi lại chính người gửi.",
+      "guided": "Bạn đã kiểm tra với người gửi. Hãy đối chiếu thêm qua một kênh bạn tự tìm."
+    },
+    {
+      "id": "AUX_FORM",
+      "trigger": "Q16_SUBMITTED",
+      "short": "Bạn đã gửi biểu mẫu. Chưa rõ loại dữ liệu đã gửi.",
+      "guided": "Bạn đã gửi thông tin qua biểu mẫu. Mình chưa có căn cứ xác định bạn đã gửi mã hay mật khẩu."
+    },
+    {
+      "id": "AUX_NO_FIT",
+      "trigger": "NO_OPTION",
+      "short": "Bạn có thể bỏ qua nếu các lựa chọn đều chưa đúng.",
+      "guided": "Nếu chưa có lựa chọn phù hợp, bạn có thể bỏ qua ý này mà không cần chọn gần đúng."
+    },
+    {
+      "id": "AUX_WITHDRAWN",
+      "trigger": "RETRACT_COMMITTED",
+      "short": "Đã bỏ thông tin bạn vừa rút khỏi lời khuyên.",
+      "guided": "Mình đã cập nhật hướng dẫn và không dùng lại thông tin bạn vừa rút."
+    },
+    {
+      "id": "AUX_NO_SOURCE",
+      "trigger": "SOURCE_UNAVAILABLE",
+      "short": "Mình chưa đối chiếu được nguồn cho phần này.",
+      "guided": "Nguồn cần kiểm tra hiện chưa dùng được. Mình chỉ giữ những hướng dẫn có căn cứ độc lập."
+    }
+  ]
+}

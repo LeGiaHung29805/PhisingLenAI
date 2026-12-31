@@ -1,0 +1,373 @@
+{
+  "PENDING": {
+    "topic": "BANK",
+    "ack": "chờ xử lý",
+    "require": [
+      "kiểm tra|tra cứu|đối chiếu~trạng thái|lệnh~lịch sử giao dịch",
+      "lịch sử giao dịch~trước khi|rồi mới~lệnh|chuyển"
+    ]
+  },
+  "DEBITED": {
+    "topic": "BANK",
+    "ack": "đã bị trừ tiền",
+    "require": [
+      "đừng|không|tránh~chuyển lại|chuyển lần nữa",
+      "ngân hàng~tra soát|kiểm tra lại"
+    ]
+  },
+  "NOT_RECEIVED": {
+    "topic": "BANK",
+    "ack": "bên nhận~chưa thấy",
+    "require": [
+      "đối chiếu|kiểm tra~giao dịch~ngân hàng",
+      "thay vì|không|đừng~tin nhắn"
+    ]
+  },
+  "RECEIVED": {
+    "topic": "BANK",
+    "ack": "phía nhận đã thấy",
+    "require": [
+      "đối chiếu|xem|kiểm tra~lịch sử giao dịch",
+      "không cần|không|đừng~chuyển thêm|chuyển lại"
+    ]
+  },
+  "MULTIPLE": {
+    "topic": "DELIVERY",
+    "ack": "nhiều kiện",
+    "require": [
+      "tách|kiểm tra riêng~từng kiện~mã~vận chuyển",
+      "đừng chỉ|không chỉ~tên người nhận"
+    ]
+  },
+  "ONE": {
+    "topic": "DELIVERY",
+    "ack": "một kiện cụ thể",
+    "require": [
+      "đối chiếu|kiểm tra~hành trình|lộ trình~vận chuyển|giao hàng"
+    ]
+  },
+  "MISMATCH": {
+    "topic": "DELIVERY",
+    "ack": "mã bưu gửi không khớp",
+    "require": [
+      "đừng|không~sửa địa chỉ|đổi địa chỉ~trả phí|nộp phí~mã khác|mã sai"
+    ]
+  },
+  "MATCH": {
+    "topic": "DELIVERY",
+    "ack": "mã kiện trùng",
+    "require": [
+      "đối chiếu|xác minh~khoản thu|phí~sửa địa chỉ|đổi địa chỉ~giao hàng|vận chuyển"
+    ]
+  },
+  "REQUESTED": {
+    "topic": "PUBLIC",
+    "ack": "chưa có xác nhận~cấp quyền",
+    "require": [
+      "không|đừng~bật trợ năng|cấp quyền trợ năng",
+      "kiểm tra|xác minh~nguồn~cơ quan"
+    ]
+  },
+  "GRANTED": {
+    "topic": "PUBLIC",
+    "ack": "đã cấp quyền~thiết bị",
+    "require": [
+      "dừng|ngừng~thao tác nhạy cảm|giao dịch~máy này|thiết bị này",
+      "thiết bị khác|máy khác~hỗ trợ chính thức",
+      "báo|liên hệ~ngân hàng~nếu|khi~tài khoản"
+    ]
+  },
+  "DOWNLOADED": {
+    "topic": "PUBLIC",
+    "ack": "mới tải tệp",
+    "require": [
+      "không|đừng~mở tệp|cài tệp",
+      "kiểm tra|xác minh~nguồn phát hành|nguồn cài"
+    ]
+  },
+  "INSTALLED": {
+    "topic": "PUBLIC",
+    "ack": "ứng dụng~được cài",
+    "require": [
+      "dừng|ngừng~thao tác~ứng dụng",
+      "đối chiếu|xác minh~cơ quan~độc lập|tự tìm"
+    ]
+  },
+  "UNPAID": {
+    "topic": "JOB",
+    "ack": "chưa trả~ứng",
+    "require": [
+      "kiểm tra|xác minh~vị trí|việc~đăng tuyển|tuyển dụng~trước khi~nộp tiền|ứng tiền"
+    ]
+  },
+  "PART_PAID": {
+    "topic": "JOB",
+    "ack": "đã ứng một phần",
+    "require": [
+      "dừng|ngừng~khoản tiếp|chuyển tiếp",
+      "giữ|lưu~biên nhận|chứng từ",
+      "liên hệ~đơn vị thanh toán|bên thanh toán"
+    ]
+  },
+  "CHANGED": {
+    "topic": "JOB",
+    "ack": "bên tuyển~đổi",
+    "require": [
+      "xác minh|kiểm tra~độc lập~bên tuyển",
+      "đừng|không~chuyển~thay đổi|tin nhắn"
+    ]
+  },
+  "SAME": {
+    "topic": "JOB",
+    "ack": "nơi nhận tiền vẫn",
+    "require": [
+      "không đổi|như cũ~chưa xác minh|chưa chứng minh~lời mời|việc"
+    ]
+  },
+  "PART_REFUND": {
+    "topic": "SHOP",
+    "ack": "mới nhận lại~phần tiền",
+    "require": [
+      "đối chiếu|kiểm tra~từng món|từng mục~còn thiếu~lịch sử~đơn gốc"
+    ]
+  },
+  "FULL_REFUND": {
+    "topic": "SHOP",
+    "ack": "nhận đủ~hoàn",
+    "require": [
+      "kiểm tra|xem~giao dịch~đơn gốc",
+      "dừng|ngừng|từ chối~trả phí|nộp phí"
+    ]
+  },
+  "OUTSIDE": {
+    "topic": "SHOP",
+    "ack": "kênh ngoài sàn",
+    "require": [
+      "quay về|mở lại~đơn mua gốc|đơn gốc~hỗ trợ",
+      "không|đừng~nhập~trang gửi riêng|link riêng"
+    ]
+  },
+  "IN_APP": {
+    "topic": "SHOP",
+    "ack": "xử lý~đơn trên sàn",
+    "require": [
+      "tra cứu|xem|kiểm tra~điều kiện~đổi trả~đúng đơn|đơn gốc"
+    ]
+  },
+  "SCANNED": {
+    "topic": "SOCIAL",
+    "ack": "mới quét mã|chưa có xác nhận duyệt phiên",
+    "require": [
+      "đừng|không~duyệt~lạ",
+      "xem|kiểm tra~thông tin~thiết bị"
+    ]
+  },
+  "APPROVED": {
+    "topic": "SOCIAL",
+    "ack": "đã duyệt đăng nhập",
+    "require": [
+      "kiểm tra|xem~danh sách thiết bị",
+      "chấm dứt|đóng|đăng xuất~phiên~không nhận ra|lạ",
+      "liên hệ~hỗ trợ chính thức"
+    ]
+  },
+  "DENIED": {
+    "topic": "SOCIAL",
+    "ack": "phủ nhận lời nhờ",
+    "require": [
+      "dừng|ngừng~làm theo~tin",
+      "báo|cảnh báo~mạo danh"
+    ]
+  },
+  "AGREED": {
+    "topic": "SOCIAL",
+    "ack": "người quen xác nhận",
+    "require": [
+      "lời nhờ~chưa xác nhận|không xác nhận~trang đăng nhập~thiết bị"
+    ]
+  },
+  "PROXY": {
+    "topic": "EDU",
+    "ack": "hồ sơ thay",
+    "require": [
+      "cùng~người đứng tên~xác nhận|xác minh~nơi tiếp nhận|nơi nhận~trường",
+      "không cần|đừng~gửi~giấy tờ"
+    ]
+  },
+  "SELF": {
+    "topic": "EDU",
+    "ack": "là người đứng tên",
+    "require": [
+      "đối chiếu|xác minh~nơi tiếp nhận|nơi nhận~trường~tự tìm|độc lập"
+    ]
+  },
+  "DOC_SENT": {
+    "topic": "EDU",
+    "ack": "ảnh giấy tờ~được gửi",
+    "require": [
+      "dừng|ngừng~gửi thêm",
+      "lưu|giữ~nơi nhận~trường",
+      "báo~người đứng tên~nếu cần|khi cần"
+    ]
+  },
+  "DOC_LOCAL": {
+    "topic": "EDU",
+    "ack": "chưa có xác nhận~gửi ảnh",
+    "require": [
+      "chỉ nộp|chỉ gửi~sau khi~xác minh|kiểm tra~nơi nhận"
+    ]
+  },
+  "FOUND": {
+    "topic": "TRAVEL",
+    "ack": "cơ sở xác nhận~đặt chỗ",
+    "require": [
+      "đặt chỗ~không tự xác minh|không chứng minh~thu tiền|thanh toán"
+    ]
+  },
+  "ABSENT": {
+    "topic": "TRAVEL",
+    "ack": "cơ sở không tìm",
+    "require": [
+      "dừng|ngừng~thanh toán",
+      "giữ|lưu~xác nhận đặt phòng~đối chiếu|kiểm tra"
+    ]
+  },
+  "SWITCHED": {
+    "topic": "TRAVEL",
+    "ack": "nhận tiền cọc~thay đổi",
+    "require": [
+      "đừng|không~chuyển~số mới|tài khoản mới",
+      "kiểm tra|xác minh~cơ sở~độc lập|tự tìm"
+    ]
+  },
+  "UNCHANGED": {
+    "topic": "TRAVEL",
+    "ack": "nơi nhận cọc vẫn",
+    "require": [
+      "đối chiếu|kiểm tra~điều kiện thu cọc~không chỉ~tên người nhận"
+    ]
+  },
+  "DISPLAY": {
+    "topic": "INVEST",
+    "ack": "chưa thấy khoản rút",
+    "require": [
+      "đối chiếu|so sánh~thực nhận~nền tảng|hiển thị"
+    ]
+  },
+  "CREDITED": {
+    "topic": "INVEST",
+    "ack": "đã nhận khoản rút",
+    "require": [
+      "không dùng|đừng dùng~lần nhận~xác nhận~nộp thêm"
+    ]
+  },
+  "FEE_EXTRA": {
+    "topic": "INVEST",
+    "ack": "nộp riêng~phí",
+    "require": [
+      "dừng|ngừng~chuyển tiền~mở rút",
+      "lưu|giữ~thông báo"
+    ]
+  },
+  "FEE_DEDUCT": {
+    "topic": "INVEST",
+    "ack": "khấu trừ~khoản rút",
+    "require": [
+      "đối chiếu|kiểm tra~mức phí~công bố",
+      "chưa có căn cứ|không có căn cứ~chuyển phí riêng"
+    ]
+  },
+  "NOTICE": {
+    "topic": "LOAN",
+    "ack": "chưa thấy~giải ngân",
+    "require": [
+      "kiểm tra|xác minh~hồ sơ~bên cho vay",
+      "không|đừng~đóng tiền|chuyển tiền~duyệt"
+    ]
+  },
+  "DISBURSED": {
+    "topic": "LOAN",
+    "ack": "có khoản tiền vào",
+    "require": [
+      "đối chiếu|kiểm tra~nguồn tiền~ngân hàng~trước khi~chuyển tiếp"
+    ]
+  },
+  "OWN": {
+    "topic": "LOAN",
+    "ack": "hồ sơ vay đứng tên mình",
+    "require": [
+      "đối chiếu|kiểm tra~hợp đồng",
+      "không|đừng~cung cấp~dữ liệu|thông tin~lạ"
+    ]
+  },
+  "RELATIVE": {
+    "topic": "LOAN",
+    "ack": "đứng tên người thân",
+    "require": [
+      "người đứng tên~liên hệ~trực tiếp~cho vay",
+      "đừng|không~xác nhận thay"
+    ]
+  },
+  "ENTERED": {
+    "topic": "REWARD",
+    "ack": "có tham gia",
+    "require": [
+      "so|đối chiếu~thông báo~thể lệ~đúng đợt~trước khi"
+    ]
+  },
+  "NO_ENTRY": {
+    "topic": "REWARD",
+    "ack": "chưa tham gia",
+    "require": [
+      "không|đừng~đưa thông tin|cung cấp thông tin~trả tiền|chuyển tiền~báo trúng"
+    ]
+  },
+  "BUY_MORE": {
+    "topic": "REWARD",
+    "ack": "mua thêm hàng",
+    "require": [
+      "dừng|ngừng~đặt hàng",
+      "kiểm tra|xác minh~điều kiện~tổ chức"
+    ]
+  },
+  "PAY_FEE": {
+    "topic": "REWARD",
+    "ack": "trả phí~nhận quà",
+    "require": [
+      "đừng|không~chuyển phí|nộp phí~tin báo",
+      "đối chiếu|kiểm tra~điều lệ~chính thức"
+    ]
+  },
+  "FEE_UNPAID": {
+    "topic": "RECOVERY",
+    "ack": "chưa trả phí",
+    "require": [
+      "tách|phân biệt~đã mất~yêu cầu mới",
+      "đừng|không~ứng phí"
+    ]
+  },
+  "FEE_SENT": {
+    "topic": "RECOVERY",
+    "ack": "đã trả phí~hỗ trợ",
+    "require": [
+      "dừng|ngừng~gửi thêm",
+      "lưu|giữ~chứng từ~hai khoản",
+      "liên hệ~ngân hàng~trình báo"
+    ]
+  },
+  "ACCESS_DENIED": {
+    "topic": "RECOVERY",
+    "ack": "chưa cấp quyền~điều khiển",
+    "require": [
+      "không|đừng~cho~lạ~truy cập~thiết bị"
+    ]
+  },
+  "ACCESS_GIVEN": {
+    "topic": "RECOVERY",
+    "ack": "đã cho~truy cập thiết bị",
+    "require": [
+      "ngừng|dừng~giao dịch~thiết bị đó|máy đó",
+      "thiết bị khác|máy khác~liên hệ~ngân hàng~chính thức"
+    ]
+  }
+}

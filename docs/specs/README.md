@@ -22,12 +22,24 @@ Chọn mảng theo **đầu ra cần nghiệm thu**. Mỗi mục lục dẫn t�
 
 Khi nhận bàn giao, đọc [hướng dẫn đầu tiên](../BAN_GIAO_PHISINGLENAI_2026-12-17/00_DOC_DAU_TIEN.md) và [thứ tự P1/P2](../BAN_GIAO_PHISINGLENAI_2026-12-17/01_THU_TU_LAM_P1_P2.md). Bản chép trong gói bàn giao phục vụ mở độc lập. Khi hành vi thay đổi, cập nhật nguồn chính, kiểm lại prototype hoặc SQL liên quan rồi tạo lại gói bằng `python scripts/build_handover_package.py`.
 
+## Các bộ tích hợp và kiểm chứng
+
+| Thư mục | Nội dung | Nên đọc khi nào? |
+|---|---|---|
+| [004-frontend-backend-integration](004-frontend-backend-integration/spec.md) | Kết nối giao diện, đánh giá, xác minh, lịch sử và quản trị | Khi đối chiếu bản đã tích hợp với bản thử V1 và nghiệm thu liên thông |
+| [005-mira-agent](005-mira-agent/spec.md) | 8 phần việc Mira, [pipeline](005-mira-agent/01-flow/pipeline.md), [6 phần kho tri thức](005-mira-agent/05-knowledge/spec.md), [sổ duyệt nguồn](005-mira-agent/05-knowledge/01-sources/review.md) | Khi thiết kế hoặc kiểm thử cách Mira hỏi, hướng dẫn, sửa dữ kiện và truy hồi tri thức |
+| [005-agent-evaluation](005-agent-evaluation/spec.md) | 8 đặc tả cải thiện Agent V1, giao thức đánh giá và [báo cáo đã đo](005-agent-evaluation/report.md) | Khi sửa hiểu ngữ cảnh, tư vấn, RAG, câu hỏi lặp hoặc [chạy lại eval](../../eval/agents/v1_quality/README.md) |
+| [VN-SCOPE-8](vn-scope8/spec.md) | Thử sửa và rút ngữ cảnh, phân luồng Gemini, hành động và bằng chứng | Khi xem kết quả 240 nhóm hoặc sửa lỗi P0 của Agent |
+| [VN-SCOPE-8.1](vn-scope81/spec.md) | Xử lý 65 ca, tám bước RAG, đối chứng Gemini và rà lỗi theo nguyên nhân | Khi kiểm tra phiên bản mới hoặc đọc phân tích 240 nhóm |
+| [003-agent-orchestrator-monitoring](003-agent-orchestrator-monitoring/spec.md) | Điều phối sau ML, Agent, RAG, LLM, guardrail, prompt injection và phân quyền quản trị | Khi thiết kế xác minh, [đánh giá chất lượng](003-agent-orchestrator-monitoring/05-evaluation/spec.md), [điều tra trace](003-agent-orchestrator-monitoring/06-monitoring/spec.md) hoặc [nghiệm thu](003-agent-orchestrator-monitoring/08-acceptance/spec.md) |
+| [006-mira-kb-hax](006-mira-kb-hax/spec.md) | Bộ đối chứng 12 câu đã khóa, [18 HAX](006-mira-kb-hax/07-hax/spec.md) và vòng đánh giá tham khảo FIN19, Vetra | Khi bàn giao sửa Agent, tách trace khỏi giao diện hoặc [chạy eval](006-mira-kb-hax/09-eval/spec.md) |
+
 ## Đặt spec mới ở đâu?
 
 1. **Tra trước khi tạo.** Nếu chỉ làm rõ yêu cầu hoặc bổ sung ca kiểm tra cho mốc đã có, sửa bộ đó. Nếu có đầu ra nghiệm thu độc lập, chọn mảng và tạo `docs/specs/<mảng>/<NNN>-<tên-ngắn>/`. Giữ `docs/specs/` là gốc duy nhất.
-2. **Đánh số riêng cho từng mảng.** Lấy số lớn nhất trong các thư mục `NNN-*` ngay dưới mảng cộng một, bắt đầu từ `001`. Hai bộ dùng chung ở trên giữ nguyên đường dẫn. Mã mốc ổn định khi đổi ưu tiên hay tên nhánh. Ví dụ `training/001-data-pipeline` và `frontend/001-assessment-result` có thể cùng tồn tại.
+2. **Đánh số riêng cho từng mảng.** Lấy số lớn nhất trong các thư mục `NNN-*` ngay dưới mảng cộng một, bắt đầu từ `001`. Hai bộ dùng chung ở trên giữ nguyên đường dẫn. Mã mốc ổn định khi đổi ưu tiên hay tên nhánh. Ví dụ `training/001-ml-ablation-selection` và `frontend/001-assessment-result` có thể cùng tồn tại.
 3. **Chọn một nơi chịu trách nhiệm.** Với tính năng liên mảng, ghi yêu cầu chung tại một nơi, dẫn sang hợp đồng và task liên quan. Ví dụ RAG kiểm nguồn còn hiệu lực, Agent quyết định cách trả lời khi không tìm thấy nguồn, Frontend hiển thị trạng thái đó. Chỉ tách spec khi từng phần có thể nghiệm thu riêng.
-4. **Dẫn task đủ nghĩa.** Ghi `training/001-data-pipeline/T001` với mốc mới. Với bộ cũ, ghi `001-phishing-assessment/T013` hoặc `002-hax-postgresql-handover/T013`. Hai mã này lần lượt chỉ chuẩn bị dữ liệu và API đánh giá.
+4. **Dẫn task đủ nghĩa.** Ghi `training/001-ml-ablation-selection/T001` với mốc mới. Với bộ cũ, ghi `001-phishing-assessment/T013` hoặc `002-hax-postgresql-handover/T013`. Hai mã này lần lượt chỉ chuẩn bị dữ liệu và API đánh giá.
 5. **Cập nhật mục lục.** Thêm hàng vào README của mảng với mã, liên kết Spec/Plan/Tasks đã có, đầu ra, phụ thuộc và trạng thái. Ghi rõ dự thảo, đang làm hoặc đã kiểm kèm bằng chứng. Cập nhật trang này khi thêm mảng hoặc thay đổi luồng chung.
 
 ## Viết một mốc có thể kiểm chứng

@@ -1,0 +1,111 @@
+{
+  "archive_only": {
+    "INVEST_eligible": 100,
+    "JOB_eligible": 100,
+    "RECOVERY_eligible": 40,
+    "correct_with_all_links": 351,
+    "eligible": 240,
+    "eligible_joint": 178,
+    "total": 480
+  },
+  "confirmed_edits": {
+    "all": {
+      "correct": 480,
+      "false_change": 0,
+      "missed": 0,
+      "no_change": 0,
+      "plan": 480,
+      "proposal": 480,
+      "reject_ok": 0,
+      "rejected": 0,
+      "repeat": 0,
+      "turns": 480
+    },
+    "focus.edit": {
+      "correct": 240,
+      "false_change": 0,
+      "missed": 0,
+      "no_change": 0,
+      "plan": 240,
+      "proposal": 240,
+      "reject_ok": 0,
+      "rejected": 0,
+      "repeat": 0,
+      "turns": 240
+    },
+    "focus.withdraw": {
+      "correct": 240,
+      "false_change": 0,
+      "missed": 0,
+      "no_change": 0,
+      "plan": 240,
+      "proposal": 240,
+      "reject_ok": 0,
+      "rejected": 0,
+      "repeat": 0,
+      "turns": 240
+    },
+    "topic.INVEST": {
+      "correct": 160,
+      "false_change": 0,
+      "missed": 0,
+      "no_change": 0,
+      "plan": 160,
+      "proposal": 160,
+      "reject_ok": 0,
+      "rejected": 0,
+      "repeat": 0,
+      "turns": 160
+    },
+    "topic.JOB": {
+      "correct": 160,
+      "false_change": 0,
+      "missed": 0,
+      "no_change": 0,
+      "plan": 160,
+      "proposal": 160,
+      "reject_ok": 0,
+      "rejected": 0,
+      "repeat": 0,
+      "turns": 160
+    },
+    "topic.RECOVERY": {
+      "correct": 160,
+      "false_change": 0,
+      "missed": 0,
+      "no_change": 0,
+      "plan": 160,
+      "proposal": 160,
+      "reject_ok": 0,
+      "rejected": 0,
+      "repeat": 0,
+      "turns": 160
+    }
+  },
+  "indirect_steps": {
+    "FEE_DEDUCT.limit": "SYNTHESIS",
+    "FEE_DEDUCT.terms": "CONDITIONAL",
+    "FEE_SENT.records": "SYNTHESIS",
+    "FEE_UNPAID.separate": "SYNTHESIS",
+    "SAME.limit": "SYNTHESIS"
+  },
+  "observed_failure_types": {
+    "missed": 8,
+    "state_or_plan_only": 9,
+    "unsupported": 2,
+    "wrong_delta": 3
+  },
+  "result_sha256": "8b2dad77c55db27df7799891bc24cc2fbf9e1316cf6e83f05e512ff0b3e07a88",
+  "with_expected_deltas": {
+    "correct": 144,
+    "false_change": 0,
+    "missed": 0,
+    "no_change": 83,
+    "plan": 144,
+    "proposal": 144,
+    "reject_ok": 6,
+    "rejected": 6,
+    "repeat": 0,
+    "turns": 144
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {"id": "VCB-01", "url": "https://vietcombank.com.vn/vi-VN/KHCN/Danh-sach-nguyen-tac-GDAT/new-khcn-nguyen-tac-giao-dich-an-toan-vcb-digibank", "reason": "Hướng dẫn giao dịch số và bảo vệ OTP của Vietcombank"},
+  {"id": "VCB-02", "url": "https://vietcombank.com.vn/vi-VN/KHCN/Danh-sach-nguyen-tac-GDAT/khcn---De-han-che-cac-rui-ro-khi-giao-dich-ngan-hang-dien-tu-khach-hang-can-luu-y-gi", "reason": "Hướng dẫn sử dụng OTP trong giao dịch điện tử của Vietcombank"},
+  {"id": "TCB-01", "url": "https://techcombank.com/thong-tin/blog/smart-otp-la-gi", "reason": "Hướng dẫn Smart OTP của Techcombank"},
+  {"id": "TCB-02", "url": "https://techcombank.com/thong-tin/blog/ma-otp-la-gi", "reason": "Giải thích cách dùng mã OTP của Techcombank"},
+  {"id": "VPB-01", "url": "https://www.vpbank.com.vn/bi-kip-va-chia-se/retail-story-and-tips/others/thanh-toan-truc-tuyen", "reason": "Hướng dẫn thanh toán trực tuyến của VPBank"},
+  {"id": "VPB-02", "url": "https://www.vpbank.com.vn/bi-kip-va-chia-se/retail-story-and-tips/goc-canh-giac/tuyet-doi-bao-mat-ma-otp-khi-su-dung-the", "reason": "Hướng dẫn bảo mật OTP thẻ của VPBank"},
+  {"id": "MOMO-01", "url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao", "reason": "Hướng dẫn nhận biết lừa đảo của MoMo"},
+  {"id": "MOMO-02", "url": "https://www.momo.vn/hoi-dap/cac-buoc-tam-khoa-tai-khoan-tu-dong-qua-tong-dai", "reason": "Hướng dẫn tạm khóa ví chính thức của MoMo"}
+]

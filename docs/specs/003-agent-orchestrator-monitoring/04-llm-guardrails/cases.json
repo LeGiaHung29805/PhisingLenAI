@@ -1,0 +1,71 @@
+[
+  {
+    "id": "04-1",
+    "input": {
+      "enabled": false,
+      "lookup": "MISS"
+    },
+    "expected": {
+      "send": 0
+    }
+  },
+  {
+    "id": "04-2",
+    "input": {
+      "enabled": true,
+      "lookup": "MATCH"
+    },
+    "expected": {
+      "send": 0
+    }
+  },
+  {
+    "id": "04-3",
+    "input": {
+      "enabled": true,
+      "lookup": "MISS",
+      "sufficient": true,
+      "approved_frame": true
+    },
+    "expected": {
+      "send": 0
+    }
+  },
+  {
+    "id": "04-4",
+    "input": {
+      "enabled": true,
+      "lookup": "MISS",
+      "all_gates": true,
+      "provider": "TIMEOUT"
+    },
+    "expected": {
+      "send": 1,
+      "served_by": "LOCAL_FALLBACK",
+      "cost": null
+    }
+  },
+  {
+    "id": "04-5",
+    "input": {
+      "instances": 32,
+      "available_slots": 1,
+      "distinct_eligible": true
+    },
+    "expected": {
+      "max_new_reservations": 1
+    }
+  },
+  {
+    "id": "04-6",
+    "input": {
+      "reserved": true,
+      "dispatch_committed": true,
+      "transport_evidence": null
+    },
+    "expected": {
+      "send": "UNKNOWN",
+      "retry": false
+    }
+  }
+]

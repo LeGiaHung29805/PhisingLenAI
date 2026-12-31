@@ -1,0 +1,22 @@
+{
+  "D007": [
+    "RECEIVED",
+    "NOT_RECEIVED",
+    "Người nhận gạch chưa thấy tiền vào."
+  ],
+  "D008": [
+    "RECEIVED",
+    "NOT_RECEIVED",
+    "Bên kia chưa nhận khoản vé tàu."
+  ],
+  "D015": [
+    "MISMATCH",
+    "MATCH",
+    "Người nói xác nhận mã trên gói mũ đúng."
+  ],
+  "D088": [
+    "BUY_MORE",
+    "PAY_FEE",
+    "Yêu cầu đóng phí cho giải đi bộ."
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Chức năng dành cho quản trị viên
 
-Mở [bản thử mới](../01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html), bấm **Quản trị**. Các số liệu và vai trò đều là dữ liệu xem thử. Đổi vai trong bản thử không thay thế việc đăng nhập và kiểm tra quyền ở sản phẩm thật.
+Mở [bản thử mới](../01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html), bấm **Quản trị**. Trang quản trị có đường dẫn riêng, `ENG02_Admin_Dashboard_2026-12-17.html`. Lịch sử, phản hồi, trạng thái duyệt và phát hành được chia sẻ trong phiên trình duyệt. Các số liệu mẫu và vai trò phục vụ mô phỏng quy trình. Đăng nhập và kiểm tra quyền ở máy chủ là hạng mục backend.
 
 | Khu vực | Quản trị viên làm gì? | Hiện bản thử làm được gì? |
 |---|---|---|
@@ -14,7 +14,7 @@ Mở [bản thử mới](../01_PROTOTYPE/ENG02_Workbench_Demo_2026-12-17.html), 
 | Đề xuất từ các lượt thử | Xem nhóm thông tin đã được người dùng cho phép đóng góp | Có tạo mẫu chờ duyệt; chỉ lấy các lựa chọn đã xác nhận, không đưa địa chỉ website hay câu gõ tự do vào mẫu |
 | Duyệt và phát hành mẫu | Kiểm tra nội dung, chọn Duyệt rồi Xuất bản | Phải đổi đúng vai và ghi lý do; mẫu mới chỉ được dùng sau khi phát hành |
 | Thu hồi mẫu | Dừng dùng hướng dẫn có vấn đề | Phải ghi lý do; lời khuyên từ mẫu đó không được dùng tiếp khi mở lại kết quả cũ |
-| Thu thập định kỳ | Bật hoặc dừng việc kiểm tra nguồn được phép | Lặp nguồn giả sau 30 giây, ghi nhận nội dung trùng; không truy cập Internet |
+| Thu thập định kỳ | Bật hoặc dừng việc kiểm tra nguồn được phép | Lặp nguồn giả sau 30 giây khi trang quản trị đang mở, ghi nhận nội dung trùng và đồng bộ lịch sử thu thập |
 | Phản hồi | Xem góp ý của người dùng và phần được góp ý | Nhận rà soát được từng góp ý; chưa có bước xử lý hồ sơ thật |
 | Quản lý cách đánh giá | Kiểm tra các điều kiện trước khi thử cách đánh giá mới | Có các ô xác nhận và các bước mở thử; chưa huấn luyện hoặc đổi công cụ đánh giá thật |
 | Theo dõi phần hỏi đáp | Xem câu trả lời, mẫu hướng dẫn đã dùng và lượt soạn lời khuyên | Có thử bình thường, chờ quá lâu và tắt soạn lời khuyên; không gọi dịch vụ bên ngoài |

@@ -1,0 +1,356 @@
+{
+  "both_final_replies": 225,
+  "nlp_score": false,
+  "published": false,
+  "remaining": [
+    {
+      "field": 1,
+      "missing": [
+        "CREDITED"
+      ],
+      "mode": "CLARIFY",
+      "operation": "RETRACT",
+      "pair": "INVEST-12",
+      "side": "A"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "CREDITED"
+      ],
+      "mode": "ANSWER",
+      "operation": "UNCHANGED",
+      "pair": "INVEST-12",
+      "side": "B"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "CREDITED"
+      ],
+      "mode": "CLARIFY",
+      "operation": "RETRACT",
+      "pair": "INVEST-16",
+      "side": "A"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "CREDITED"
+      ],
+      "mode": "ANSWER",
+      "operation": "UNCHANGED",
+      "pair": "INVEST-16",
+      "side": "B"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "FEE_DEDUCT"
+      ],
+      "mode": "ANSWER",
+      "operation": "REPLACE",
+      "pair": "INVEST-19",
+      "side": "A"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "FEE_DEDUCT"
+      ],
+      "mode": "CLARIFY",
+      "operation": "RETRACT",
+      "pair": "INVEST-19",
+      "side": "B"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "CREDITED"
+      ],
+      "mode": "CLARIFY",
+      "operation": "UNCHANGED",
+      "pair": "INVEST-64",
+      "side": "A"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "CREDITED"
+      ],
+      "mode": "ANSWER",
+      "operation": "SET",
+      "pair": "INVEST-64",
+      "side": "B"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "DISPLAY"
+      ],
+      "mode": "CLARIFY",
+      "operation": "RETRACT",
+      "pair": "INVEST-68",
+      "side": "A"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "DISPLAY"
+      ],
+      "mode": "ANSWER",
+      "operation": "REPLACE",
+      "pair": "INVEST-68",
+      "side": "B"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "ANSWER",
+      "operation": "UNCHANGED",
+      "pair": "JOB-13",
+      "side": "A"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "CLARIFY",
+      "operation": "RETRACT",
+      "pair": "JOB-13",
+      "side": "B"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "ANSWER",
+      "operation": "UNCHANGED",
+      "pair": "JOB-45",
+      "side": "A"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "CLARIFY",
+      "operation": "RETRACT",
+      "pair": "JOB-45",
+      "side": "B"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "ANSWER",
+      "operation": "SET",
+      "pair": "JOB-47",
+      "side": "A"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "CLARIFY",
+      "operation": "UNCHANGED",
+      "pair": "JOB-47",
+      "side": "B"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "ANSWER",
+      "operation": "SET",
+      "pair": "JOB-55",
+      "side": "A"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "CLARIFY",
+      "operation": "UNCHANGED",
+      "pair": "JOB-55",
+      "side": "B"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "ANSWER",
+      "operation": "UNCHANGED",
+      "pair": "JOB-71",
+      "side": "A"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "SAME"
+      ],
+      "mode": "CLARIFY",
+      "operation": "UNCHANGED",
+      "pair": "JOB-71",
+      "side": "B"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "FEE_UNPAID"
+      ],
+      "mode": "CLARIFY",
+      "operation": "UNCHANGED",
+      "pair": "RECOVERY-02",
+      "side": "A"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "FEE_UNPAID"
+      ],
+      "mode": "ANSWER",
+      "operation": "SET",
+      "pair": "RECOVERY-02",
+      "side": "B"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "FEE_SENT"
+      ],
+      "mode": "CLARIFY",
+      "operation": "UNCHANGED",
+      "pair": "RECOVERY-28",
+      "side": "A"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "FEE_SENT"
+      ],
+      "mode": "ANSWER",
+      "operation": "SET",
+      "pair": "RECOVERY-28",
+      "side": "B"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "ACCESS_DENIED"
+      ],
+      "mode": "ANSWER",
+      "operation": "SET",
+      "pair": "RECOVERY-43",
+      "side": "A"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "ACCESS_DENIED"
+      ],
+      "mode": "CLARIFY",
+      "operation": "UNCHANGED",
+      "pair": "RECOVERY-43",
+      "side": "B"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "ACCESS_DENIED"
+      ],
+      "mode": "ANSWER",
+      "operation": "UNCHANGED",
+      "pair": "RECOVERY-49",
+      "side": "A"
+    },
+    {
+      "field": 0,
+      "missing": [
+        "ACCESS_DENIED"
+      ],
+      "mode": "CLARIFY",
+      "operation": "UNCHANGED",
+      "pair": "RECOVERY-49",
+      "side": "B"
+    },
+    {
+      "field": 1,
+      "missing": [
+        "FEE_SENT"
+      ],
+      "mode": "ANSWER",
+      "operation": "SET",
+      "pair": "RECOVERY-56",
+      "side": "B"
+    }
+  ],
+  "results": {
+    "ALL": {
+      "REPLACE": 35,
+      "RETRACT": 36,
+      "SET": 7,
+      "UNCHANGED": 402,
+      "empty_state": 14,
+      "final_reply_matches": 451,
+      "final_state_matches": 451,
+      "initial_state_matches": 388,
+      "lost": 0,
+      "readbacks": 480,
+      "recovered": 63,
+      "wrong_or_extra": 0
+    },
+    "INVEST": {
+      "REPLACE": 12,
+      "RETRACT": 22,
+      "SET": 1,
+      "UNCHANGED": 125,
+      "empty_state": 5,
+      "final_reply_matches": 150,
+      "final_state_matches": 150,
+      "initial_state_matches": 122,
+      "lost": 0,
+      "readbacks": 160,
+      "recovered": 28,
+      "wrong_or_extra": 0
+    },
+    "JOB": {
+      "REPLACE": 13,
+      "RETRACT": 10,
+      "SET": 2,
+      "UNCHANGED": 135,
+      "empty_state": 5,
+      "final_reply_matches": 150,
+      "final_state_matches": 150,
+      "initial_state_matches": 129,
+      "lost": 0,
+      "readbacks": 160,
+      "recovered": 21,
+      "wrong_or_extra": 0
+    },
+    "RECOVERY": {
+      "REPLACE": 10,
+      "RETRACT": 4,
+      "SET": 4,
+      "UNCHANGED": 142,
+      "empty_state": 4,
+      "final_reply_matches": 151,
+      "final_state_matches": 151,
+      "initial_state_matches": 137,
+      "lost": 0,
+      "readbacks": 160,
+      "recovered": 14,
+      "wrong_or_extra": 0
+    }
+  },
+  "scope": "POST_HOC_OWNER_SELECTED_SINGLE_FIELD"
+}

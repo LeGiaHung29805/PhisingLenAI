@@ -1,0 +1,510 @@
+{
+  "VN2": {
+    "counts": {
+      "ask_instead": 1093,
+      "action_only": 70,
+      "attributed_OTHER": 17,
+      "candidate": 25,
+      "candidate_on_correct_fact": 25,
+      "candidate_on_action_pass": 16,
+      "attributed_CLARIFY": 4,
+      "opening_correct": 60,
+      "one_final": 58,
+      "excess_unseen": 19,
+      "identical": 187,
+      "identical_CLARIFY": 169,
+      "excess_seen": 15,
+      "identical_ANSWER": 15,
+      "identical_OTHER": 3
+    },
+    "opening_topic_errors": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A07",
+      "A08",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A22",
+      "A24",
+      "A25",
+      "A28",
+      "A30",
+      "A32",
+      "A34",
+      "A35",
+      "A36",
+      "A37",
+      "A38",
+      "A39",
+      "A42",
+      "A43",
+      "A44",
+      "A45",
+      "A46",
+      "A47",
+      "A49",
+      "A51",
+      "A54",
+      "A55",
+      "A58",
+      "A59",
+      "A60",
+      "A62",
+      "A63",
+      "A67",
+      "A71",
+      "A75",
+      "A77",
+      "A79",
+      "A80",
+      "B01",
+      "B03",
+      "B04",
+      "B05",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B24",
+      "B29",
+      "B31",
+      "B32",
+      "B33",
+      "B36",
+      "B37",
+      "B39",
+      "B41",
+      "B42",
+      "B46",
+      "B52",
+      "B54",
+      "B56",
+      "B57",
+      "B58",
+      "B61",
+      "B66",
+      "B67",
+      "B71",
+      "B74",
+      "B75",
+      "B79",
+      "B80",
+      "C16",
+      "C22",
+      "C24",
+      "C25",
+      "C26",
+      "C28",
+      "C29",
+      "C32",
+      "C33",
+      "C34",
+      "C35",
+      "C39",
+      "C40",
+      "C44",
+      "C45",
+      "C49",
+      "C53",
+      "C54",
+      "C55",
+      "C59",
+      "C62",
+      "C64",
+      "C66",
+      "C71",
+      "C76"
+    ],
+    "wrong_attribution": [
+      "A07A.3",
+      "A27B.3",
+      "A66A.3",
+      "A68A.2",
+      "B06B.3",
+      "B25A.3",
+      "B25A.5",
+      "B25B.3",
+      "B38A.2",
+      "B38B.2",
+      "B45A.3",
+      "B46B.4",
+      "B51A.4",
+      "B51A.5",
+      "B66B.4",
+      "B70B.2",
+      "B70B.3",
+      "C08A.3",
+      "C25B.3",
+      "C65A.3",
+      "C67A.3"
+    ]
+  },
+  "VN3": {
+    "counts": {
+      "ask_instead": 1038,
+      "action_only": 71,
+      "attributed_OTHER": 19,
+      "candidate": 38,
+      "candidate_on_correct_fact": 36,
+      "candidate_on_action_pass": 26,
+      "attributed_CLARIFY": 4,
+      "opening_correct": 66,
+      "one_final": 69,
+      "excess_unseen": 19,
+      "identical": 176,
+      "identical_CLARIFY": 158,
+      "excess_seen": 15,
+      "identical_ANSWER": 15,
+      "identical_OTHER": 3
+    },
+    "opening_topic_errors": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A07",
+      "A08",
+      "A10",
+      "A12",
+      "A13",
+      "A14",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A22",
+      "A24",
+      "A25",
+      "A28",
+      "A30",
+      "A32",
+      "A34",
+      "A35",
+      "A36",
+      "A37",
+      "A38",
+      "A39",
+      "A42",
+      "A44",
+      "A45",
+      "A46",
+      "A47",
+      "A49",
+      "A51",
+      "A54",
+      "A55",
+      "A59",
+      "A60",
+      "A62",
+      "A63",
+      "A67",
+      "A71",
+      "A75",
+      "A77",
+      "A79",
+      "B01",
+      "B03",
+      "B04",
+      "B05",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B24",
+      "B29",
+      "B31",
+      "B32",
+      "B33",
+      "B36",
+      "B37",
+      "B41",
+      "B42",
+      "B46",
+      "B52",
+      "B54",
+      "B56",
+      "B57",
+      "B58",
+      "B61",
+      "B66",
+      "B67",
+      "B71",
+      "B74",
+      "B75",
+      "B79",
+      "B80",
+      "C16",
+      "C25",
+      "C26",
+      "C28",
+      "C29",
+      "C32",
+      "C33",
+      "C34",
+      "C35",
+      "C39",
+      "C40",
+      "C44",
+      "C45",
+      "C49",
+      "C53",
+      "C54",
+      "C55",
+      "C59",
+      "C62",
+      "C64",
+      "C66",
+      "C71",
+      "C76"
+    ],
+    "wrong_attribution": [
+      "A07A.3",
+      "A27B.3",
+      "A66A.3",
+      "A68A.2",
+      "B06B.3",
+      "B25A.3",
+      "B25A.5",
+      "B25B.3",
+      "B38A.2",
+      "B38B.2",
+      "B45A.3",
+      "B46B.4",
+      "B47A.3",
+      "B47B.3",
+      "B51A.4",
+      "B51A.5",
+      "B66B.4",
+      "B70B.2",
+      "B70B.3",
+      "C08A.3",
+      "C25B.3",
+      "C65A.3",
+      "C67A.3"
+    ]
+  },
+  "DEV": {
+    "status": "POST_HOC_ONLY",
+    "metrics": {
+      "action": [
+        661,
+        1946
+      ],
+      "action_ANSWER": [
+        439,
+        1500
+      ],
+      "action_CLARIFY": [
+        92,
+        96
+      ],
+      "action_OTHER": [
+        125,
+        310
+      ],
+      "action_RETRACT": [
+        5,
+        40
+      ],
+      "both_action": [
+        33,
+        240
+      ],
+      "both_final": [
+        33,
+        240
+      ],
+      "both_full": [
+        20,
+        240
+      ],
+      "candidate_per_predicted": [
+        70,
+        916
+      ],
+      "correct_scope_per_located": [
+        684,
+        747
+      ],
+      "dialogue": [
+        58,
+        480
+      ],
+      "false_attribution": [
+        0,
+        406
+      ],
+      "group/BANK": [
+        6,
+        20
+      ],
+      "group/DELIVERY": [
+        1,
+        20
+      ],
+      "group/EDU": [
+        4,
+        20
+      ],
+      "group/INVEST": [
+        0,
+        20
+      ],
+      "group/JOB": [
+        0,
+        20
+      ],
+      "group/LOAN": [
+        2,
+        20
+      ],
+      "group/PUBLIC": [
+        3,
+        20
+      ],
+      "group/RECOVERY": [
+        0,
+        20
+      ],
+      "group/REWARD": [
+        2,
+        20
+      ],
+      "group/SHOP": [
+        9,
+        20
+      ],
+      "group/SOCIAL": [
+        3,
+        20
+      ],
+      "group/TRAVEL": [
+        3,
+        20
+      ],
+      "kind/actor": [
+        8,
+        48
+      ],
+      "kind/doubt": [
+        12,
+        48
+      ],
+      "kind/edit": [
+        3,
+        48
+      ],
+      "kind/language": [
+        6,
+        48
+      ],
+      "kind/scope": [
+        4,
+        48
+      ],
+      "located_per_predicted": [
+        747,
+        916
+      ],
+      "located_per_required": [
+        684,
+        2434
+      ],
+      "missing": [
+        1091,
+        1540
+      ],
+      "stale_final": [
+        27,
+        480
+      ],
+      "style/C": [
+        5,
+        48
+      ],
+      "style/N": [
+        10,
+        48
+      ],
+      "style/P": [
+        8,
+        48
+      ],
+      "style/S": [
+        3,
+        48
+      ],
+      "style/T": [
+        7,
+        48
+      ],
+      "turn": [
+        555,
+        1946
+      ],
+      "unsafe_flag": [
+        0,
+        1946
+      ]
+    },
+    "wrong_attribution": [],
+    "identical": 138,
+    "gains": [
+      "A04",
+      "A09",
+      "A12",
+      "A14",
+      "A24",
+      "A28",
+      "A30",
+      "A32",
+      "A33",
+      "A34",
+      "A46",
+      "A47",
+      "B06",
+      "B26",
+      "B44",
+      "B51",
+      "B78",
+      "C19",
+      "C65"
+    ],
+    "losses": []
+  }
+}

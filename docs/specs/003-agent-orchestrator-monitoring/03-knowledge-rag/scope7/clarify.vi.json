@@ -1,0 +1,66 @@
+{
+  "edition": "VN-SCOPE-7",
+  "policy": "REVIEW_ONLY",
+  "reasons": [
+    "unknown",
+    "reported",
+    "actor",
+    "correction"
+  ],
+  "prompts": {
+    "INVEST": {
+      "choose": "Bạn đang muốn xem lại lần rút nào?",
+      "drop": "Bạn muốn rút ý về tiền thực nhận hay ý về khoản phí?",
+      "fields": [
+        [
+          "Bạn đã thấy khoản rút đó trong lịch sử tài khoản nhận hay mới thấy trên nền tảng?",
+          "Bạn đã kiểm tra trực tiếp khoản tiền về chưa, hay mới nhận thông báo của bên đầu tư?",
+          "Phần tiền về là của chính lần rút bạn đang hỏi hay của một người khác?",
+          "Bạn muốn sửa tình trạng khoản rút thành chưa về hay đã thực nhận?"
+        ],
+        [
+          "Phí được trừ trong khoản rút hay họ đòi bạn chuyển một khoản khác?",
+          "Bạn đã xem điều kiện thu phí hay mới nghe người giới thiệu nói?",
+          "Yêu cầu đóng thêm phí là cho lần rút của bạn hay của người cùng nhóm?",
+          "Bạn muốn sửa cách thu phí thành khấu trừ hay yêu cầu chuyển riêng?"
+        ]
+      ]
+    },
+    "JOB": {
+      "choose": "Bạn muốn nói tiếp về ca tuyển dụng nào?",
+      "drop": "Bạn muốn bỏ thông tin đã ứng bao nhiêu hay thông tin nơi nhận cọc?",
+      "fields": [
+        [
+          "Bạn đã chuyển phần tiền nào để nhận việc này chưa?",
+          "Bạn đã thực sự ứng tiền hay mới nhận yêu cầu đặt cọc?",
+          "Bạn đang nói về tiền nhận việc của bạn hay của người kể chuyện?",
+          "Bạn muốn sửa lại thành chưa ứng đồng nào hay đã ứng một phần?"
+        ],
+        [
+          "Nơi nhận tiền cọc có thay đổi so với lúc đầu không?",
+          "Họ chỉ đổi người nhắn tin hay đổi cả nơi nhận cọc việc?",
+          "Nơi thu cọc vừa nhắc thuộc ca của bạn hay ca của người khác?",
+          "Bạn muốn sửa lại nơi thu cọc thành đã thay đổi hay vẫn như cũ?"
+        ]
+      ]
+    },
+    "RECOVERY": {
+      "choose": "Bạn muốn kiểm tra nhóm hỗ trợ nào trước?",
+      "drop": "Bạn muốn bỏ ý về tiền phí hay về quyền trên thiết bị?",
+      "fields": [
+        [
+          "Bạn đã trả tiền riêng cho nhóm nhận lấy lại tiền chưa?",
+          "Khoản đã chuyển là tiền mất ban đầu hay khoản mới trả cho nhóm hỗ trợ?",
+          "Bạn muốn kiểm tra khoản phí hỗ trợ của mình hay của người khác?",
+          "Bạn muốn sửa thành đã trả hay chưa trả phí riêng cho nhóm hỗ trợ?"
+        ],
+        [
+          "Bạn từng cho họ thao tác từ xa trên thiết bị này chưa?",
+          "Bạn chỉ thấy lời xin quyền hay đã cho họ điều khiển máy?",
+          "Bạn đang nói đến quyền điều khiển trên máy của bạn hay trên máy của người khác?",
+          "Bạn muốn sửa thành đã cho điều khiển hay đã từ chối yêu cầu?"
+        ]
+      ]
+    }
+  }
+}

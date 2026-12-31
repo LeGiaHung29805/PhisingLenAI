@@ -1,0 +1,8 @@
+# VN-SCOPE-2 · Giao thức khóa trước
+
+Đối chiếu với VN-SCOPE-1 (scope.py, không dùng bản sau sửa). Ghim cả hai chương trình, bộ chấm, mọi KB cần nạp, thiết kế hiện tại theo đường dẫn đầy đủ và SHA-256 UTF-8 sau chuyển CRLF về LF. Commit trước khi soạn lô 96 cặp, sau đó commit riêng đầu vào và nhãn trước dự đoán. Không cập nhật nhãn cho kết quả chính.
+
+- Mỗi nhóm website có tám cặp về diễn đạt, khác chủ, câu nhiều vế, đổi đối tượng, thay đổi thời gian, đính chính, rút ý và chưa chắc. Mỗi nhánh 4–7 lượt. Hai lịch sử trong cặp cùng câu đầu và câu cuối nhưng đáp án cuối khác nhau. Tình huống giả lập mới do cùng người viết, có thể dùng chung cấu trúc. Không dùng chương trình nhận diện hay mã KB để sinh câu. Tách lô mới khỏi 72 và 240 cặp đã xem, kiểm trùng cả câu chuẩn hóa. Không gọi đây là 96 chiến dịch website độc lập hay E2 do hai người chấm.
+- Dùng stdin từng hội thoại, chuỗi và null, không gửi ID hay nhãn. Tách tiến trình Python với -I -S. Chặn mạng, subprocess và mở tệp sau khi nạp. So mỗi ứng viên có lịch sử và reset từng lượt. Chỉ cha mở oracle sau bốn lần chạy. Dừng nếu thiếu dự đoán, lệch khóa, trùng ví dụ hoặc vi phạm biên.
+- Tiêu chí chính là cả hai câu cuối đúng nguyên chủ đề, mode, tập dữ kiện và câu dựng theo mẫu chung. Thống kê đúng từng lượt, toàn hội thoại, cả hai hội thoại, gán sai khi cần dừng, thiếu ý, thừa ở câu cuối, đúng theo từng trục và chủ đề. Khoảng percentile 95% thăm dò trên chênh lệch theo cặp, bootstrap 12 cụm chủ đề có hoàn trả, 10.000 lần seed 624. Phân tích lỗi không thay phiên bản.
+- Chỉ chứng minh tương thích với mẫu hành động đã ghim. Đánh giá độc lập hành động trong thực tế, phiên có xác nhận qua API, lô E2 có quyền và giám sát provider vẫn là các cổng riêng. Không mở phát hành nếu còn sai gán hoặc thiếu cổng.

@@ -1,0 +1,25 @@
+{
+ "edition": "VN71-MANUAL-1",
+ "state": "DRAFT_LOCAL",
+ "modes": {
+    "SET": "Thêm dữ kiện",
+    "REPLACE": "Sửa dữ kiện",
+    "RETRACT": "Rút riêng ý này",
+    "UNCHANGED": "Giữ nguyên",
+    "UNRESOLVED": "Tôi chưa chắc"
+ },
+ "fields": {
+    "INVEST": [
+     {"title": "Tiền rút thực nhận", "options": {"DISPLAY": "Chỉ thấy tiền trên nền tảng", "CREDITED": "Đã thấy khoản rút vào tài khoản nhận"}},
+     {"title": "Cách thu phí rút tiền", "options": {"FEE_DEDUCT": "Trừ phí trong số tiền rút", "FEE_EXTRA": "Yêu cầu chuyển phí riêng"}}
+    ],
+    "JOB": [
+     {"title": "Khoản ứng để nhận việc", "options": {"UNPAID": "Tôi chưa ứng tiền", "PART_PAID": "Tôi đã ứng một phần"}},
+     {"title": "Nơi nhận tiền ứng", "options": {"SAME": "Vẫn là bên nhận ban đầu", "CHANGED": "Họ đã thay đổi nơi nhận tiền"}}
+    ],
+    "RECOVERY": [
+     {"title": "Phí mới cho bên hứa lấy lại tiền", "options": {"FEE_UNPAID": "Tôi chưa gửi phí này", "FEE_SENT": "Tôi đã gửi phí này"}},
+     {"title": "Quyền điều khiển thiết bị", "options": {"ACCESS_DENIED": "Tôi đã từ chối cho họ điều khiển", "ACCESS_GIVEN": "Tôi đã cấp quyền điều khiển"}}
+    ]
+ }
+}

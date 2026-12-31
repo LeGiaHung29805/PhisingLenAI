@@ -1,0 +1,21 @@
+{
+  "space": {
+    "provider": "google",
+    "model": "gemini-embedding-2",
+    "revision": "batch-20261227",
+    "template": "search-result-v1",
+    "dimensions": 768
+  },
+  "schema": "PROFILE-COSINE-1",
+  "pin": "df5e409b5fa65d8c48c9fbcafc966c415c8c0b4a91d24d7749c636738cba6155",
+  "corpus": "814cd35facaddba15d46ddd588e32e28e4e09e5977b2ebccd10ca35f9110b0c4",
+  "mode": "OFFLINE_PROFILE_ONLY",
+  "local_control_pin": "f7fcfb0099e017cfe630e9a59dc30363d5321d8c5e7076be7aa3293fc6fac3ae",
+  "local_control_space": {
+    "provider": "local",
+    "model": "char-ngram",
+    "revision": "1",
+    "template": "nfkc-casefold-3-5",
+    "dimensions": 2048
+  }
+}

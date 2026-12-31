@@ -1,0 +1,443 @@
+{
+  "release": "synthetic-01",
+  "scope": "TEST_ONLY",
+  "questions": [
+    {
+      "id": "J1",
+      "topic": "JOB",
+      "target": "deposit",
+      "priority": 20,
+      "prompt": "Bạn đã chuyển khoản cọc để nhận việc đến mức nào?",
+      "why": "Mình cần biết có khoản đã gửi để hướng dẫn giữ biên nhận.",
+      "help": "Chỉ tính tiền bạn đã chuyển cho công việc đang hỏi.",
+      "options": [
+        {
+          "code": "UNPAID",
+          "label": "Chưa chuyển",
+          "card": "VERIFY_JOB"
+        },
+        {
+          "code": "PART_PAID",
+          "label": "Đã chuyển một phần",
+          "card": "STOP_AND_SAVE"
+        },
+        {
+          "code": "FULL",
+          "label": "Đã chuyển đủ",
+          "card": "PAYMENT_HELP"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "topic": "JOB",
+      "target": "beneficiary",
+      "priority": 10,
+      "prompt": "Nơi nhận tiền cọc có thay đổi không?",
+      "why": "Nếu bên tuyển đổi nơi nhận, bạn nên kiểm tra lại qua một kênh khác.",
+      "help": "Chỉ xét nơi bên tuyển yêu cầu bạn chuyển tiền, không tính tài khoản nhận lương của bạn.",
+      "options": [
+        {
+          "code": "CHANGED",
+          "label": "Đã đổi",
+          "card": "CHECK_NEW_RECIPIENT"
+        },
+        {
+          "code": "SAME",
+          "label": "Vẫn như ban đầu",
+          "card": "VERIFY_JOB"
+        },
+        {
+          "code": "FIRST",
+          "label": "Chưa có thông tin để so sánh",
+          "card": null
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "topic": "INVEST",
+      "target": "receipt",
+      "priority": 10,
+      "prompt": "Bạn đã thấy tiền rút lần này ở đâu?",
+      "why": "Thông báo trên sàn chưa xác nhận tiền đã về tài khoản.",
+      "help": "Chỉ xét lần rút đang hỏi.",
+      "options": [
+        {
+          "code": "DISPLAY",
+          "label": "Chỉ hiện trên sàn",
+          "card": "VERIFY_RECEIPT"
+        },
+        {
+          "code": "CREDITED",
+          "label": "Đã ghi có tại ngân hàng",
+          "card": "PAYOUT_LIMIT"
+        },
+        {
+          "code": "PENDING",
+          "label": "Ngân hàng báo đang xử lý",
+          "card": "CHECK_PENDING"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "topic": "INVEST",
+      "target": "fee",
+      "priority": 20,
+      "prompt": "Họ nói phí rút tiền sẽ được thu thế nào?",
+      "why": "Việc cần làm phụ thuộc vào việc có yêu cầu chuyển tiền riêng hay không.",
+      "help": "Chỉ chọn điều họ đã nói rõ, không cần đoán.",
+      "options": [
+        {
+          "code": "FEE_EXTRA",
+          "label": "Yêu cầu nộp riêng",
+          "card": "STOP_EXTRA"
+        },
+        {
+          "code": "FEE_DEDUCT",
+          "label": "Trừ vào khoản rút",
+          "card": "CHECK_FEE"
+        },
+        {
+          "code": "NO_FEE",
+          "label": "Họ nói không thu phí",
+          "card": "VERIFY_TERMS"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "topic": "RECOVERY",
+      "target": "recovery_fee",
+      "priority": 10,
+      "prompt": "Bạn đã trả phí cho bên hứa lấy lại tiền chưa?",
+      "why": "Nếu đã trả phí, cần giữ thêm chứng từ của lần này.",
+      "help": "Không tính số tiền đã mất ban đầu.",
+      "options": [
+        {
+          "code": "FEE_UNPAID",
+          "label": "Chưa trả",
+          "card": "NO_ADVANCE"
+        },
+        {
+          "code": "FEE_SENT",
+          "label": "Đã trả phí",
+          "card": "RECOVERY_HELP"
+        },
+        {
+          "code": "QUOTE_ONLY",
+          "label": "Mới hỏi giá",
+          "card": "VERIFY_SERVICE"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "topic": "RECOVERY",
+      "target": "access",
+      "priority": 30,
+      "prompt": "Bạn đã cho bên hỗ trợ làm gì trên thiết bị?",
+      "why": "Nếu họ điều khiển được máy, cần ưu tiên bảo vệ thiết bị.",
+      "help": "Chọn mức truy cập cao nhất bạn biết chắc. Không nhập mã kết nối.",
+      "options": [
+        {
+          "code": "ACCESS_DENIED",
+          "label": "Đã từ chối truy cập",
+          "card": "REFUSE_REMOTE"
+        },
+        {
+          "code": "INSTALL",
+          "label": "Chỉ cài ứng dụng",
+          "card": "CHECK_APP"
+        },
+        {
+          "code": "VIEW",
+          "label": "Chỉ chia sẻ màn hình",
+          "card": "STOP_SHARING"
+        },
+        {
+          "code": "ACCESS_GIVEN",
+          "label": "Đã cho điều khiển máy",
+          "card": "OTHER_DEVICE"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "topic": "OTP",
+      "target": "secret_use",
+      "priority": 30,
+      "prompt": "Bạn đã làm gì với mã xác thực?",
+      "why": "Chỉ cần biết mã có bị lộ để chọn bước bảo vệ tài khoản.",
+      "help": "Không nhập mã hoặc mật khẩu ở đây.",
+      "options": [
+        {
+          "code": "NO_SHARE",
+          "label": "Chưa nhập hay gửi",
+          "card": "KEEP_SECRET"
+        },
+        {
+          "code": "ENTERED",
+          "label": "Đã nhập vào trang lạ",
+          "card": "SECURE_ACCOUNT"
+        },
+        {
+          "code": "READ",
+          "label": "Đã đọc hoặc gửi cho người khác",
+          "card": "CONTACT_ISSUER"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "topic": "OTP",
+      "target": "channel",
+      "priority": 10,
+      "prompt": "Bạn nhận yêu cầu cung cấp mã qua đâu?",
+      "why": "Cách kiểm tra độc lập phụ thuộc kênh liên hệ.",
+      "help": "Không gửi số điện thoại hay nội dung tin nhắn.",
+      "options": [
+        {
+          "code": "PHONE",
+          "label": "Cuộc gọi",
+          "card": "END_CALL"
+        },
+        {
+          "code": "CHAT",
+          "label": "Tin nhắn",
+          "card": "CHECK_SENDER"
+        },
+        {
+          "code": "PAGE",
+          "label": "Trang đang mở",
+          "card": "CLOSE_PAGE"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "topic": "DELIVERY",
+      "target": "payment",
+      "priority": 20,
+      "prompt": "Yêu cầu liên quan đến kiện hàng là gì?",
+      "why": "Mình sẽ chọn cách kiểm tra phù hợp với yêu cầu đó.",
+      "help": "Không gửi mã vận đơn hay địa chỉ nhà.",
+      "options": [
+        {
+          "code": "REDIRECT",
+          "label": "Đổi địa chỉ giao",
+          "card": "VERIFY_SHIPMENT"
+        },
+        {
+          "code": "SMALL_FEE",
+          "label": "Nộp thêm phí",
+          "card": "NO_EXTRA_SHIPPING"
+        },
+        {
+          "code": "CARD",
+          "label": "Nhập thông tin thẻ",
+          "card": "PROTECT_CARD"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "DELIVERY",
+      "target": "shipment",
+      "priority": 10,
+      "prompt": "Bạn đã kiểm tra đơn hàng qua đâu?",
+      "why": "Đơn hàng thật có thể bị người khác lợi dụng.",
+      "help": "Không cần gửi ảnh đơn hàng.",
+      "options": [
+        {
+          "code": "OFFICIAL",
+          "label": "Ứng dụng quen dùng",
+          "card": "CHECK_ORDER_CHANNEL"
+        },
+        {
+          "code": "LINK",
+          "label": "Liên kết được gửi",
+          "card": "OPEN_KNOWN_APP"
+        },
+        {
+          "code": "NO_ORDER",
+          "label": "Không có đơn hàng",
+          "card": "IGNORE_DELIVERY"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "topic": "GOV",
+      "target": "request",
+      "priority": 20,
+      "prompt": "Người tự xưng là cán bộ yêu cầu bạn làm gì?",
+      "why": "Một số yêu cầu cần dừng thao tác ngay.",
+      "help": "Không ghi số giấy tờ hoặc tên cá nhân.",
+      "options": [
+        {
+          "code": "APK",
+          "label": "Cài ứng dụng từ liên kết",
+          "card": "AVOID_INSTALL"
+        },
+        {
+          "code": "PAY",
+          "label": "Chuyển tiền",
+          "card": "STOP_TRANSFER"
+        },
+        {
+          "code": "PAPERS",
+          "label": "Gửi giấy tờ",
+          "card": "STOP_DOCUMENTS"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "topic": "GOV",
+      "target": "verification",
+      "priority": 10,
+      "prompt": "Bạn đã đối chiếu yêu cầu này qua kênh nào?",
+      "why": "Cần phân biệt kênh do bạn tìm với kênh bên kia cung cấp.",
+      "help": "Không nhập số liên hệ.",
+      "options": [
+        {
+          "code": "SELF",
+          "label": "Kênh chính thức tự tìm",
+          "card": "RECHECK_SCOPE"
+        },
+        {
+          "code": "SUPPLIED",
+          "label": "Kênh họ đưa",
+          "card": "INDEPENDENT_CHECK"
+        },
+        {
+          "code": "NOT_YET",
+          "label": "Chưa kiểm tra",
+          "card": "FIND_OFFICIAL"
+        },
+        {
+          "code": "UNSURE",
+          "label": "Chưa rõ",
+          "card": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Trường hợp khác",
+          "card": null
+        }
+      ]
+    }
+  ]
+}

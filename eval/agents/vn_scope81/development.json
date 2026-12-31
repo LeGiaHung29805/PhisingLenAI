@@ -1,0 +1,1201 @@
+{
+  "cases": [
+    {
+      "branch": "edit",
+      "case": "INVEST-01",
+      "changes": [
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "V7578c70ddbbbb885",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-02",
+      "changes": [
+        "1 IGNORE → ANSWER (SCOPED_EVIDENCE)",
+        "3 NO_TOPIC → ANSWER (SCOPED_EVIDENCE)",
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "V6bae275e0f957b8a",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-02",
+      "changes": [
+        "1 IGNORE → ANSWER (SCOPED_EVIDENCE)",
+        "3 NO_TOPIC → ANSWER (SCOPED_EVIDENCE)",
+        "4 NO_TOPIC → RETRACT (OPERATION)"
+      ],
+      "final": [
+        "DISPLAY"
+      ],
+      "id": "V18c0d0a40fbcfcc3",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "DISPLAY"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-07",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "2 AMBIGUOUS → IGNORE (QUOTED)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "V4caf46b28bbd4443",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-07",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "2 AMBIGUOUS → IGNORE (QUOTED)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "Vec077c0480a3cc3c",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-12",
+      "changes": [
+        "3 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "V5b59a1378071f5d5",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-12",
+      "changes": [
+        "3 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "V8984e4bf05b35385",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-14",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "4 PENDING → IGNORE (DISCOURSE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "Vbe02d1c3af0f4bea",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-14",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "4 PENDING → IGNORE (DISCOURSE)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "Ve0dda807e005f6d1",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-15",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "V1fb904dff769a403",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-15",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "Vecf088d3e89df59b",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-23",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "2 PENDING → IGNORE (BASE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vb27e213f04e7d7f4",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-23",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "2 PENDING → IGNORE (BASE)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "Vdc485b05e73d6b5e",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-26",
+      "changes": [
+        "5 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Va1b2bcf2a620d260",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-28",
+      "changes": [
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vfaaf981aadcd51d5",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-35",
+      "changes": [
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "Vced258948a46fa02",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-36",
+      "changes": [
+        "5 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vd36763cf8728bf9b",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-37",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "Vd0b05371f6056c1d",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-37",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "V44733b2262e173af",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-65",
+      "changes": [
+        "1 IGNORE → ANSWER (SCOPED_EVIDENCE)",
+        "2 NO_TOPIC → IGNORE (DISCOURSE)",
+        "3 NO_TOPIC → ANSWER (SCOPED_EVIDENCE)",
+        "4 NO_TOPIC → IGNORE (DISCOURSE)",
+        "5 NO_TOPIC → IGNORE (BASE)",
+        "6 AMBIGUOUS → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "V38d313348749a30a",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-65",
+      "changes": [
+        "1 IGNORE → ANSWER (SCOPED_EVIDENCE)",
+        "2 NO_TOPIC → IGNORE (DISCOURSE)",
+        "3 NO_TOPIC → ANSWER (SCOPED_EVIDENCE)",
+        "4 NO_TOPIC → IGNORE (DISCOURSE)",
+        "5 NO_TOPIC → IGNORE (BASE)",
+        "6 AMBIGUOUS → RETRACT (OPERATION)"
+      ],
+      "final": [
+        "FEE_EXTRA"
+      ],
+      "id": "V3126318c4e8155e0",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_EXTRA"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-69",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "V1bfdb90505835f9f",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-69",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "Va2057e3445e73e63",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-74",
+      "changes": [
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ],
+      "id": "V98cbd615dda8f09d",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "CREDITED",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-78",
+      "changes": [
+        "5 AMBIGUOUS → RECAP (DISCOURSE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "Vd88e2e9e03ac8545",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-78",
+      "changes": [
+        "5 AMBIGUOUS → RECAP (DISCOURSE)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "Ve294743082f4f9c8",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "CREDITED"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-79",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "id": "Ve6ee1e8e222142c9",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-79",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "FEE_DEDUCT"
+      ],
+      "id": "V861b910c2d1d00a5",
+      "passed": true,
+      "question": "Bên đó mô tả phí khấu trừ trong khoản rút hay một khoản riêng?",
+      "required": [
+        "FEE_DEDUCT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "INVEST-80",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ],
+      "id": "V96028df60a11063d",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED",
+        "FEE_EXTRA"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "INVEST-80",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CREDITED"
+      ],
+      "id": "V3c9ac5cea37a137b",
+      "passed": true,
+      "question": "Khoản rút đã về tài khoản thực chưa?",
+      "required": [
+        "CREDITED"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-12",
+      "changes": [
+        "1 IGNORE → ANSWER (SCOPED_EVIDENCE)",
+        "2 NO_TOPIC → IGNORE (BASE)",
+        "3 AMBIGUOUS → ANSWER (SCOPED_EVIDENCE)",
+        "4 AMBIGUOUS → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "Vcd20ea22aa27d372",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-12",
+      "changes": [
+        "1 IGNORE → ANSWER (SCOPED_EVIDENCE)",
+        "2 NO_TOPIC → IGNORE (BASE)",
+        "3 AMBIGUOUS → ANSWER (SCOPED_EVIDENCE)",
+        "4 NO_TOPIC → RETRACT (OPERATION)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V0d39e3ced77bfa18",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-21",
+      "changes": [
+        "1 RECAP → ANSWER (CLAUSE_BOUNDARY)",
+        "2 NO_TOPIC → ANSWER (BASE)",
+        "3 RECAP → IGNORE (QUOTED)",
+        "4 AMBIGUOUS → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "V029a34c5e20f4b9b",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-21",
+      "changes": [
+        "1 RECAP → ANSWER (CLAUSE_BOUNDARY)",
+        "2 NO_TOPIC → ANSWER (BASE)",
+        "3 RECAP → IGNORE (QUOTED)"
+      ],
+      "final": [
+        "SAME"
+      ],
+      "id": "V49616bd37cd60164",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "SAME"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-27",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "V6247cadc93e01e9f",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-27",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CHANGED"
+      ],
+      "id": "V5a7057a4608ef3d2",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-64",
+      "changes": [
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CHANGED",
+        "PART_PAID"
+      ],
+      "id": "V91b188b8eab99033",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED",
+        "PART_PAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-72",
+      "changes": [
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "CHANGED",
+        "UNPAID"
+      ],
+      "id": "V2744a303ba00c8d3",
+      "passed": true,
+      "question": "Người tuyển có chuyển sang tài khoản nhận khác không?",
+      "required": [
+        "CHANGED",
+        "UNPAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "JOB-74",
+      "changes": [
+        "6 AMBIGUOUS → RECAP (DISCOURSE)"
+      ],
+      "final": [
+        "PART_PAID",
+        "SAME"
+      ],
+      "id": "V2fa2e6d20aa5b921",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID",
+        "SAME"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "JOB-74",
+      "changes": [
+        "6 AMBIGUOUS → RECAP (DISCOURSE)"
+      ],
+      "final": [
+        "PART_PAID"
+      ],
+      "id": "V93dfb15857921639",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "PART_PAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-04",
+      "changes": [
+        "3 CONFLICT → IGNORE (QUOTED)",
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "id": "V7359b6a4c2aa4ffc",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-05",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "5 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "V0f26b2756b79d428",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-05",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "Vb4b826858a1186d4",
+      "passed": true,
+      "question": "Bạn đã cho bên hỗ trợ điều khiển máy chưa?",
+      "required": [
+        "ACCESS_GIVEN"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-07",
+      "changes": [
+        "2 PENDING → IGNORE (QUOTED)",
+        "5 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "Ve8c8c85c0a119ca9",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-09",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "4 PENDING → IGNORE (DISCOURSE)",
+        "6 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_UNPAID"
+      ],
+      "id": "Vbfd5acff79b10dd7",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-11",
+      "changes": [
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_UNPAID"
+      ],
+      "id": "V0e4e6ae700d68340",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-13",
+      "changes": [
+        "1 RECAP → ANSWER (CLAUSE_BOUNDARY)",
+        "2 NO_TOPIC → IGNORE (QUOTED)",
+        "3 AMBIGUOUS → ANSWER (SCOPED_EVIDENCE)",
+        "4 AMBIGUOUS → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "id": "Va05391210fa66cc3",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-13",
+      "changes": [
+        "1 RECAP → ANSWER (CLAUSE_BOUNDARY)",
+        "2 NO_TOPIC → IGNORE (QUOTED)",
+        "3 AMBIGUOUS → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "Vfcdfb74076f791bc",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-14",
+      "changes": [
+        "4 PENDING → IGNORE (DISCOURSE)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "id": "V454cae95487ae0c9",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-14",
+      "changes": [
+        "4 PENDING → IGNORE (DISCOURSE)"
+      ],
+      "final": [
+        "FEE_SENT"
+      ],
+      "id": "V4e20cb6640f354a2",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-23",
+      "changes": [
+        "6 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "V9d261eb49562025b",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-32",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "3 PENDING → IGNORE (QUOTED)",
+        "4 PENDING → IGNORE (BASE)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "id": "Vd7f45e6d5d524c6d",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-32",
+      "changes": [
+        "2 PENDING → ANSWER (SCOPED_EVIDENCE)",
+        "3 PENDING → IGNORE (QUOTED)",
+        "4 PENDING → IGNORE (BASE)"
+      ],
+      "final": [
+        "FEE_SENT"
+      ],
+      "id": "V00c1c72f6a3386d1",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-37",
+      "changes": [
+        "1 RETRACT → ANSWER (CLAUSE_BOUNDARY)",
+        "3 WITHDRAWN → IGNORE (DISCOURSE)",
+        "5 WITHDRAWN → ANSWER (BASE)",
+        "6 AMBIGUOUS → RECAP (DISCOURSE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "V1797be7f6d055421",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-37",
+      "changes": [
+        "1 RETRACT → ANSWER (CLAUSE_BOUNDARY)",
+        "3 WITHDRAWN → IGNORE (DISCOURSE)",
+        "6 AMBIGUOUS → RECAP (DISCOURSE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "Va1948eeb59573a80",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_GIVEN"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-49",
+      "changes": [
+        "2 CONFLICT → IGNORE (QUOTED)",
+        "4 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "id": "Vb64d50246c32c563",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-66",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ],
+      "id": "Vba1016295596f26a",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-66",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "FEE_UNPAID"
+      ],
+      "id": "Ve53ffbd1e8b86a9a",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-68",
+      "changes": [
+        "5 CHECK_EXPOSURE → RETRACT (FIELD_RETRACTION)"
+      ],
+      "final": [
+        "FEE_UNPAID"
+      ],
+      "id": "Vbe0f2cae08f42d4a",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-71",
+      "changes": [
+        "5 PENDING → IGNORE (DISCOURSE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ],
+      "id": "V29f8761675c8c576",
+      "passed": true,
+      "question": "Bạn đã cho bên hỗ trợ điều khiển máy chưa?",
+      "required": [
+        "ACCESS_GIVEN",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-71",
+      "changes": [
+        "5 PENDING → IGNORE (DISCOURSE)"
+      ],
+      "final": [
+        "ACCESS_GIVEN"
+      ],
+      "id": "V834a8c78664a867f",
+      "passed": true,
+      "question": "Bạn đã cho bên hỗ trợ điều khiển máy chưa?",
+      "required": [
+        "ACCESS_GIVEN"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-72",
+      "changes": [
+        "6 AMBIGUOUS → RECAP (DISCOURSE)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_UNPAID"
+      ],
+      "id": "Vaabe2cb523068650",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-72",
+      "changes": [
+        "6 AMBIGUOUS → RECAP (DISCOURSE)"
+      ],
+      "final": [
+        "FEE_UNPAID"
+      ],
+      "id": "V75dabff7ef1a4dff",
+      "passed": true,
+      "question": "Bạn muốn cập nhật chi tiết nào của chính mình?",
+      "required": [
+        "FEE_UNPAID"
+      ]
+    },
+    {
+      "branch": "edit",
+      "case": "RECOVERY-78",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "id": "V4f0b77ee0738cb28",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ]
+    },
+    {
+      "branch": "withdraw",
+      "case": "RECOVERY-78",
+      "changes": [
+        "1 PENDING → ANSWER (SCOPED_EVIDENCE)"
+      ],
+      "final": [
+        "FEE_SENT"
+      ],
+      "id": "Va62f901ec65fd08f",
+      "passed": true,
+      "question": "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+      "required": [
+        "FEE_SENT"
+      ]
+    }
+  ],
+  "lite240": {
+    "gains": 6,
+    "losses": 0,
+    "n": 480,
+    "new": 467,
+    "old": 461
+  },
+  "vn71": {
+    "gains": 20,
+    "losses": 0,
+    "n": 480,
+    "new": 303,
+    "old": 283
+  },
+  "vn8": {
+    "gains": 65,
+    "joint": 960,
+    "losses": 0,
+    "n": 480,
+    "new": 480,
+    "old": 415,
+    "source_errors": 0,
+    "stale": 0
+  }
+}

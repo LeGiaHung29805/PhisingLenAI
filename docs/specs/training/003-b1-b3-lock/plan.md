@@ -1,0 +1,21 @@
+# Kế hoạch Phase 5 · Sau khi khóa kiến trúc
+
+[Spec](spec.md) · [Công việc](tasks.md) · [Đối chiếu 14 lượt](../../../../reports/ml-review-001-014.md)
+
+## Lượt 015 dự kiến · Kiểm chứng đầu vào chung và tuning B1
+
+**Trạng thái**. Chưa gửi job. Kế hoạch này thay đề xuất tối ưu một SVM Việt Nam riêng trong nhật ký 014. Giữ B3 cố định trong lượt này. Thứ tự dưới đây tránh mở thêm vòng benchmark.
+
+1. **Nguồn và dữ liệu**. Kiểm SHA của [manifest 011](../../../../reports/scale-011.json), [schema](features.json), ID nhóm, quyền sử dụng, mốc thu thập, nhãn và giao thức gốc. Chỉ dùng phần train hợp lệ để tuning. Cách ly miền, URL chuẩn hóa, hash và cụm nội dung xuyên nguồn trước khi gộp. Tách cả thành phần liên thông. Dùng chỉ mục chống trùng đã xác minh, không mở test. Cấm dùng lại confirmation 004, 010, 011, challenge PhishVN hoặc operating để chọn cấu hình.
+2. **T019**. Ghi số mẫu mỗi lớp theo nguồn trước và sau lọc. B1 cần URL HTTP(S) gốc và đủ A. B3 cần thêm snapshot đủ B và C cùng thời điểm. Không tự gán scheme cho URL thiếu giao thức, điền HTML giả hoặc đổi schema xuống 27 biến. Chỉ gộp dữ liệu VN khi có cả hai lớp đủ điều kiện và đã dành riêng nhóm xác nhận mới. Nếu chưa đủ, công bố thiếu hụt, chỉ chạy phần phát triển quốc tế hợp lệ và để trống kết quả VN. Không tạo model VN riêng.
+3. **Tái lập**. Đối chiếu trích xuất ở train và inference trên fixture ngoại tuyến, kiểm cột, thứ tự, n-gram, mặt nạ và hai đầu vào logistic. Chạy smoke test trong job. Khi dùng lại bundle 011, kiểm SHA theo [CSV 011](../../../../reports/kaggle-011.csv). Nếu tệp gộp, chỉ truyền chỉ mục train vào quy trình tuning. Dừng khi sai hash, giao nhóm, thiếu lớp, không hội tụ hoặc sai tái lập.
+4. **Phạm vi tuning**. Kaggle riêng tư, CPU được phép cho LinearSVC và Extra Trees, không tự mua tài nguyên. Dự toán tối đa 3 giờ cho một job. Optuna GridSampler seed 42, 6 cấu hình gồm C của LinearSVC thuộc {0,25 · 1 · 4} và class_weight thuộc {None, balanced}. Mốc C=1, None. Các tham số khác giữ theo spec. Giữ đủ âm. Cố định năm fold theo nhóm trong train. Ở lần quay i, dùng 3 fold fit, fold i+1 theo modulo 5 fit logistic trên hai điểm, fold i chấm để sàng lọc. Học mọi phép biến đổi chỉ trên phần fit. Có thể dùng lại Extra Trees trong cùng fold và seed vì chỉ thay SVM.
+5. **Chọn cấu hình**. Trên mỗi fold chấm, đo recall tối đa ở FPR < 1,5% từ các nhóm điểm đồng hạng. Đây là chỉ số sàng lọc. Xếp theo recall trung bình cao nhất, rồi FPR trung bình thấp nhất, ưu tiên mốc gốc nếu hòa. Nếu đủ hai nguồn, dùng recall trung bình của nguồn yếu hơn tại cùng ngưỡng thỏa ngân sách từng nguồn. Kiểm tra đủ hai lớp từng nguồn trong mỗi fold trước khi dùng tiêu chí này. Chạy lại mốc và cấu hình dẫn đầu trên cùng fold với seed mô hình 2026 và 2027. Không chọn seed thuận lợi. Thiếu trial hoặc hết giờ thì báo chưa hoàn tất.
+6. **Đầu ra**. Ghi từng trial, số vòng SVM thực, mốc số cây, thời gian, CPU, RAM, thiết bị, log loss đánh giá, metric train và validation theo [quy định từ 013](https://github.com/LeGiaHung29805/PhisingLenAI/blob/422e413609162a1a5624ec817026ff47742c9e73/docs/specs/training/README.md). Xuất hyperparameters.json, training_history.csv, trials.csv, metrics.csv và learning_curve.png. Liên kết job theo phiên bản, báo cáo, hai nhật ký và checklist. Không dùng điểm sàng lọc để xét merge.
+
+## Sau 015 · Điều kiện trước Phase 6
+
+- Fit cấu hình đã chọn trên train, hiệu chuẩn trên calibration riêng không giao nhóm. B3 giữ CatBoost F07. Khóa hash bundle, phiên bản thư viện và kiểm quyết định sau nạp lại.
+- Dùng validation phát triển tách biệt. Chọn ngưỡng B1 trước rồi B3 theo ngân sách còn lại sau các ca rơi về B1. Quy tắc p ≥ t, giữ nguyên nhóm đồng điểm, tối đa recall với FPR < 1,5% để có dư địa, hòa chọn FPR nhỏ hơn rồi ngưỡng cao hơn. Báo thêm mốc ≤ 1%. Nếu không có nghiệm, ghi chưa đạt.
+- Giữ nguyên cặp ngưỡng khi xác nhận trên nhóm mới chưa dùng, báo theo SC-02, CI 95% bootstrap theo nhóm, Macro-F1, ROC-AUC, PR-AUC, ECE, Brier và tỷ lệ không chấm được. Phân biệt B1 chạy riêng, B3 riêng và toàn tuyến. Không dùng kết quả này để chỉnh rồi chấm lại cùng tập.
+- Kiểm độ trễ API, lưu P1, hard negatives, hạ cấp B1 và E-ID. Không gán TreeSHAP của nhánh cây cho toàn bộ tổ hợp B1. Ghi rõ phần giải thích còn thiếu. Chỉ đề nghị mở test khi G2 đạt và có phê duyệt riêng.

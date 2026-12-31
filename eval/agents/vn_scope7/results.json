@@ -1,0 +1,11612 @@
+{
+  "decision": "HOLD",
+  "overlap": {
+    "unique_texts": 1246,
+    "unique_openings": 240,
+    "exact_prior_overlap": 0,
+    "max_opening_trigram_jaccard": 0.2632,
+    "max_opening_vs_vn3_vn4_kb": 0.3125,
+    "unique_families": 240,
+    "turns": 2012,
+    "independently_human_labeled": false,
+    "scenario_writer": "single simulated author after candidate freeze",
+    "max_opening_vs_vn5_and_extra_dev": 0.3333,
+    "vn5_and_extra_exact_overlap": 0,
+    "members_per_family": 2,
+    "max_opening_vs_vn51_and_extra_dev": 0.2609,
+    "vn51_and_extra_exact_overlap": 0,
+    "max_opening_vs_vn6_and_extra_dev": 0.2857,
+    "vn6_and_extra_exact_overlap": 0,
+    "long_pairs": 108,
+    "long_priority_pairs": 28,
+    "max_opening_vs_vn61_and_extra_dev": 0.2941,
+    "vn61_and_extra_exact_overlap": 0,
+    "at_least_four_turns": 166
+  },
+  "metrics": {
+    "VN51": {
+      "action": [
+        1292,
+        2012
+      ],
+      "action_ANSWER": [
+        1032,
+        1682
+      ],
+      "action_CLARIFY": [
+        85,
+        96
+      ],
+      "action_OTHER": [
+        137,
+        162
+      ],
+      "action_RETRACT": [
+        38,
+        72
+      ],
+      "both_action": [
+        83,
+        240
+      ],
+      "both_final": [
+        83,
+        240
+      ],
+      "both_full": [
+        75,
+        240
+      ],
+      "candidate_per_predicted": [
+        162,
+        1970
+      ],
+      "correct_scope_per_located": [
+        1590,
+        1689
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        186,
+        480
+      ],
+      "false_attribution": [
+        19,
+        258
+      ],
+      "group/BANK": [
+        10,
+        20
+      ],
+      "group/DELIVERY": [
+        7,
+        20
+      ],
+      "group/EDU": [
+        11,
+        20
+      ],
+      "group/INVEST": [
+        10,
+        20
+      ],
+      "group/JOB": [
+        3,
+        20
+      ],
+      "group/LOAN": [
+        10,
+        20
+      ],
+      "group/PUBLIC": [
+        9,
+        20
+      ],
+      "group/RECOVERY": [
+        3,
+        20
+      ],
+      "group/REWARD": [
+        6,
+        20
+      ],
+      "group/SHOP": [
+        7,
+        20
+      ],
+      "group/SOCIAL": [
+        6,
+        20
+      ],
+      "group/TRAVEL": [
+        1,
+        20
+      ],
+      "identical_final": [
+        76,
+        240
+      ],
+      "joint_action": [
+        241,
+        448
+      ],
+      "joint_action/INVEST": [
+        99,
+        152
+      ],
+      "joint_action/JOB": [
+        65,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        77,
+        148
+      ],
+      "joint_context_action": [
+        241,
+        448
+      ],
+      "joint_two_slots": [
+        116,
+        264
+      ],
+      "kind/actor": [
+        16,
+        48
+      ],
+      "kind/doubt": [
+        19,
+        48
+      ],
+      "kind/edit": [
+        17,
+        48
+      ],
+      "kind/language": [
+        16,
+        48
+      ],
+      "kind/scope": [
+        15,
+        48
+      ],
+      "located_per_predicted": [
+        1689,
+        1970
+      ],
+      "located_per_required": [
+        1590,
+        2776
+      ],
+      "missing": [
+        666,
+        1754
+      ],
+      "obligations": [
+        241,
+        448
+      ],
+      "one_final": [
+        225,
+        480
+      ],
+      "opening": [
+        184,
+        240
+      ],
+      "overask": [
+        277,
+        1682
+      ],
+      "priority_false": [
+        5,
+        54
+      ],
+      "priority_identical": [
+        23,
+        60
+      ],
+      "priority_pair": [
+        16,
+        60
+      ],
+      "priority_turn": [
+        284,
+        502
+      ],
+      "stale_final": [
+        43,
+        480
+      ],
+      "style/C": [
+        20,
+        48
+      ],
+      "style/N": [
+        19,
+        48
+      ],
+      "style/P": [
+        17,
+        48
+      ],
+      "style/S": [
+        13,
+        48
+      ],
+      "style/T": [
+        14,
+        48
+      ],
+      "turn": [
+        1276,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "VN51_reset": {
+      "action": [
+        670,
+        2012
+      ],
+      "action_ANSWER": [
+        447,
+        1682
+      ],
+      "action_CLARIFY": [
+        93,
+        96
+      ],
+      "action_OTHER": [
+        130,
+        162
+      ],
+      "action_RETRACT": [
+        0,
+        72
+      ],
+      "both_action": [
+        0,
+        240
+      ],
+      "both_final": [
+        0,
+        240
+      ],
+      "both_full": [
+        0,
+        240
+      ],
+      "candidate_per_predicted": [
+        61,
+        894
+      ],
+      "correct_scope_per_located": [
+        718,
+        766
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        1,
+        480
+      ],
+      "false_attribution": [
+        18,
+        258
+      ],
+      "group/BANK": [
+        0,
+        20
+      ],
+      "group/DELIVERY": [
+        0,
+        20
+      ],
+      "group/EDU": [
+        0,
+        20
+      ],
+      "group/INVEST": [
+        0,
+        20
+      ],
+      "group/JOB": [
+        0,
+        20
+      ],
+      "group/LOAN": [
+        0,
+        20
+      ],
+      "group/PUBLIC": [
+        0,
+        20
+      ],
+      "group/RECOVERY": [
+        0,
+        20
+      ],
+      "group/REWARD": [
+        0,
+        20
+      ],
+      "group/SHOP": [
+        0,
+        20
+      ],
+      "group/SOCIAL": [
+        0,
+        20
+      ],
+      "group/TRAVEL": [
+        0,
+        20
+      ],
+      "identical_final": [
+        240,
+        240
+      ],
+      "joint_action": [
+        100,
+        448
+      ],
+      "joint_action/INVEST": [
+        37,
+        152
+      ],
+      "joint_action/JOB": [
+        33,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        30,
+        148
+      ],
+      "joint_context_action": [
+        100,
+        448
+      ],
+      "joint_two_slots": [
+        0,
+        264
+      ],
+      "kind/actor": [
+        0,
+        48
+      ],
+      "kind/doubt": [
+        0,
+        48
+      ],
+      "kind/edit": [
+        0,
+        48
+      ],
+      "kind/language": [
+        0,
+        48
+      ],
+      "kind/scope": [
+        0,
+        48
+      ],
+      "located_per_predicted": [
+        766,
+        894
+      ],
+      "located_per_required": [
+        718,
+        2776
+      ],
+      "missing": [
+        1299,
+        1754
+      ],
+      "obligations": [
+        100,
+        448
+      ],
+      "one_final": [
+        6,
+        480
+      ],
+      "opening": [
+        184,
+        240
+      ],
+      "overask": [
+        761,
+        1682
+      ],
+      "priority_false": [
+        2,
+        54
+      ],
+      "priority_identical": [
+        60,
+        60
+      ],
+      "priority_pair": [
+        0,
+        60
+      ],
+      "priority_turn": [
+        107,
+        502
+      ],
+      "stale_final": [
+        0,
+        480
+      ],
+      "style/C": [
+        0,
+        48
+      ],
+      "style/N": [
+        0,
+        48
+      ],
+      "style/P": [
+        0,
+        48
+      ],
+      "style/S": [
+        0,
+        48
+      ],
+      "style/T": [
+        0,
+        48
+      ],
+      "turn": [
+        474,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "VN61": {
+      "action": [
+        1419,
+        2012
+      ],
+      "action_ANSWER": [
+        1163,
+        1682
+      ],
+      "action_CLARIFY": [
+        84,
+        96
+      ],
+      "action_OTHER": [
+        126,
+        162
+      ],
+      "action_RETRACT": [
+        46,
+        72
+      ],
+      "both_action": [
+        101,
+        240
+      ],
+      "both_final": [
+        101,
+        240
+      ],
+      "both_full": [
+        92,
+        240
+      ],
+      "candidate_per_predicted": [
+        173,
+        2184
+      ],
+      "correct_scope_per_located": [
+        1743,
+        1884
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        226,
+        480
+      ],
+      "false_attribution": [
+        27,
+        258
+      ],
+      "group/BANK": [
+        11,
+        20
+      ],
+      "group/DELIVERY": [
+        9,
+        20
+      ],
+      "group/EDU": [
+        13,
+        20
+      ],
+      "group/INVEST": [
+        13,
+        20
+      ],
+      "group/JOB": [
+        4,
+        20
+      ],
+      "group/LOAN": [
+        11,
+        20
+      ],
+      "group/PUBLIC": [
+        9,
+        20
+      ],
+      "group/RECOVERY": [
+        3,
+        20
+      ],
+      "group/REWARD": [
+        4,
+        20
+      ],
+      "group/SHOP": [
+        8,
+        20
+      ],
+      "group/SOCIAL": [
+        13,
+        20
+      ],
+      "group/TRAVEL": [
+        3,
+        20
+      ],
+      "identical_final": [
+        67,
+        240
+      ],
+      "joint_action": [
+        291,
+        448
+      ],
+      "joint_action/INVEST": [
+        132,
+        152
+      ],
+      "joint_action/JOB": [
+        77,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        82,
+        148
+      ],
+      "joint_context_action": [
+        291,
+        448
+      ],
+      "joint_two_slots": [
+        149,
+        264
+      ],
+      "kind/actor": [
+        17,
+        48
+      ],
+      "kind/doubt": [
+        27,
+        48
+      ],
+      "kind/edit": [
+        22,
+        48
+      ],
+      "kind/language": [
+        18,
+        48
+      ],
+      "kind/scope": [
+        17,
+        48
+      ],
+      "located_per_predicted": [
+        1884,
+        2184
+      ],
+      "located_per_required": [
+        1743,
+        2776
+      ],
+      "missing": [
+        531,
+        1754
+      ],
+      "obligations": [
+        291,
+        448
+      ],
+      "one_final": [
+        262,
+        480
+      ],
+      "opening": [
+        199,
+        240
+      ],
+      "overask": [
+        220,
+        1682
+      ],
+      "priority_false": [
+        6,
+        54
+      ],
+      "priority_identical": [
+        23,
+        60
+      ],
+      "priority_pair": [
+        20,
+        60
+      ],
+      "priority_turn": [
+        324,
+        502
+      ],
+      "stale_final": [
+        45,
+        480
+      ],
+      "style/C": [
+        20,
+        48
+      ],
+      "style/N": [
+        22,
+        48
+      ],
+      "style/P": [
+        17,
+        48
+      ],
+      "style/S": [
+        19,
+        48
+      ],
+      "style/T": [
+        23,
+        48
+      ],
+      "turn": [
+        1406,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "VN61_reset": {
+      "action": [
+        715,
+        2012
+      ],
+      "action_ANSWER": [
+        489,
+        1682
+      ],
+      "action_CLARIFY": [
+        92,
+        96
+      ],
+      "action_OTHER": [
+        134,
+        162
+      ],
+      "action_RETRACT": [
+        0,
+        72
+      ],
+      "both_action": [
+        0,
+        240
+      ],
+      "both_final": [
+        0,
+        240
+      ],
+      "both_full": [
+        0,
+        240
+      ],
+      "candidate_per_predicted": [
+        66,
+        1008
+      ],
+      "correct_scope_per_located": [
+        803,
+        874
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        2,
+        480
+      ],
+      "false_attribution": [
+        16,
+        258
+      ],
+      "group/BANK": [
+        0,
+        20
+      ],
+      "group/DELIVERY": [
+        0,
+        20
+      ],
+      "group/EDU": [
+        0,
+        20
+      ],
+      "group/INVEST": [
+        0,
+        20
+      ],
+      "group/JOB": [
+        0,
+        20
+      ],
+      "group/LOAN": [
+        0,
+        20
+      ],
+      "group/PUBLIC": [
+        0,
+        20
+      ],
+      "group/RECOVERY": [
+        0,
+        20
+      ],
+      "group/REWARD": [
+        0,
+        20
+      ],
+      "group/SHOP": [
+        0,
+        20
+      ],
+      "group/SOCIAL": [
+        0,
+        20
+      ],
+      "group/TRAVEL": [
+        0,
+        20
+      ],
+      "identical_final": [
+        240,
+        240
+      ],
+      "joint_action": [
+        114,
+        448
+      ],
+      "joint_action/INVEST": [
+        47,
+        152
+      ],
+      "joint_action/JOB": [
+        33,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        34,
+        148
+      ],
+      "joint_context_action": [
+        114,
+        448
+      ],
+      "joint_two_slots": [
+        0,
+        264
+      ],
+      "kind/actor": [
+        0,
+        48
+      ],
+      "kind/doubt": [
+        0,
+        48
+      ],
+      "kind/edit": [
+        0,
+        48
+      ],
+      "kind/language": [
+        0,
+        48
+      ],
+      "kind/scope": [
+        0,
+        48
+      ],
+      "located_per_predicted": [
+        874,
+        1008
+      ],
+      "located_per_required": [
+        803,
+        2776
+      ],
+      "missing": [
+        1241,
+        1754
+      ],
+      "obligations": [
+        114,
+        448
+      ],
+      "one_final": [
+        6,
+        480
+      ],
+      "opening": [
+        199,
+        240
+      ],
+      "overask": [
+        689,
+        1682
+      ],
+      "priority_false": [
+        3,
+        54
+      ],
+      "priority_identical": [
+        60,
+        60
+      ],
+      "priority_pair": [
+        0,
+        60
+      ],
+      "priority_turn": [
+        127,
+        502
+      ],
+      "stale_final": [
+        0,
+        480
+      ],
+      "style/C": [
+        0,
+        48
+      ],
+      "style/N": [
+        0,
+        48
+      ],
+      "style/P": [
+        0,
+        48
+      ],
+      "style/S": [
+        0,
+        48
+      ],
+      "style/T": [
+        0,
+        48
+      ],
+      "turn": [
+        566,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "local": {
+      "action": [
+        1702,
+        2012
+      ],
+      "action_ANSWER": [
+        1414,
+        1682
+      ],
+      "action_CLARIFY": [
+        86,
+        96
+      ],
+      "action_OTHER": [
+        144,
+        162
+      ],
+      "action_RETRACT": [
+        58,
+        72
+      ],
+      "both_action": [
+        162,
+        240
+      ],
+      "both_final": [
+        162,
+        240
+      ],
+      "both_full": [
+        152,
+        240
+      ],
+      "candidate_per_predicted": [
+        194,
+        2488
+      ],
+      "correct_scope_per_located": [
+        2068,
+        2161
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        334,
+        480
+      ],
+      "false_attribution": [
+        20,
+        258
+      ],
+      "group/BANK": [
+        16,
+        20
+      ],
+      "group/DELIVERY": [
+        14,
+        20
+      ],
+      "group/EDU": [
+        19,
+        20
+      ],
+      "group/INVEST": [
+        18,
+        20
+      ],
+      "group/JOB": [
+        7,
+        20
+      ],
+      "group/LOAN": [
+        14,
+        20
+      ],
+      "group/PUBLIC": [
+        13,
+        20
+      ],
+      "group/RECOVERY": [
+        9,
+        20
+      ],
+      "group/REWARD": [
+        16,
+        20
+      ],
+      "group/SHOP": [
+        16,
+        20
+      ],
+      "group/SOCIAL": [
+        13,
+        20
+      ],
+      "group/TRAVEL": [
+        7,
+        20
+      ],
+      "identical_final": [
+        33,
+        240
+      ],
+      "joint_action": [
+        359,
+        448
+      ],
+      "joint_action/INVEST": [
+        145,
+        152
+      ],
+      "joint_action/JOB": [
+        98,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        116,
+        148
+      ],
+      "joint_context_action": [
+        359,
+        448
+      ],
+      "joint_two_slots": [
+        195,
+        264
+      ],
+      "kind/actor": [
+        30,
+        48
+      ],
+      "kind/doubt": [
+        35,
+        48
+      ],
+      "kind/edit": [
+        34,
+        48
+      ],
+      "kind/language": [
+        29,
+        48
+      ],
+      "kind/scope": [
+        34,
+        48
+      ],
+      "located_per_predicted": [
+        2161,
+        2488
+      ],
+      "located_per_required": [
+        2068,
+        2776
+      ],
+      "missing": [
+        273,
+        1754
+      ],
+      "obligations": [
+        359,
+        448
+      ],
+      "one_final": [
+        362,
+        480
+      ],
+      "opening": [
+        219,
+        240
+      ],
+      "overask": [
+        103,
+        1682
+      ],
+      "priority_false": [
+        0,
+        54
+      ],
+      "priority_identical": [
+        11,
+        60
+      ],
+      "priority_pair": [
+        34,
+        60
+      ],
+      "priority_turn": [
+        404,
+        502
+      ],
+      "stale_final": [
+        28,
+        480
+      ],
+      "style/C": [
+        33,
+        48
+      ],
+      "style/N": [
+        32,
+        48
+      ],
+      "style/P": [
+        32,
+        48
+      ],
+      "style/S": [
+        38,
+        48
+      ],
+      "style/T": [
+        27,
+        48
+      ],
+      "turn": [
+        1691,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "VN7": {
+      "action": [
+        1702,
+        2012
+      ],
+      "action_ANSWER": [
+        1414,
+        1682
+      ],
+      "action_CLARIFY": [
+        86,
+        96
+      ],
+      "action_OTHER": [
+        144,
+        162
+      ],
+      "action_RETRACT": [
+        58,
+        72
+      ],
+      "both_action": [
+        162,
+        240
+      ],
+      "both_final": [
+        162,
+        240
+      ],
+      "both_full": [
+        152,
+        240
+      ],
+      "candidate_per_predicted": [
+        194,
+        2488
+      ],
+      "correct_scope_per_located": [
+        2068,
+        2161
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        334,
+        480
+      ],
+      "false_attribution": [
+        20,
+        258
+      ],
+      "group/BANK": [
+        16,
+        20
+      ],
+      "group/DELIVERY": [
+        14,
+        20
+      ],
+      "group/EDU": [
+        19,
+        20
+      ],
+      "group/INVEST": [
+        18,
+        20
+      ],
+      "group/JOB": [
+        7,
+        20
+      ],
+      "group/LOAN": [
+        14,
+        20
+      ],
+      "group/PUBLIC": [
+        13,
+        20
+      ],
+      "group/RECOVERY": [
+        9,
+        20
+      ],
+      "group/REWARD": [
+        16,
+        20
+      ],
+      "group/SHOP": [
+        16,
+        20
+      ],
+      "group/SOCIAL": [
+        13,
+        20
+      ],
+      "group/TRAVEL": [
+        7,
+        20
+      ],
+      "identical_final": [
+        33,
+        240
+      ],
+      "joint_action": [
+        359,
+        448
+      ],
+      "joint_action/INVEST": [
+        145,
+        152
+      ],
+      "joint_action/JOB": [
+        98,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        116,
+        148
+      ],
+      "joint_context_action": [
+        359,
+        448
+      ],
+      "joint_two_slots": [
+        195,
+        264
+      ],
+      "kind/actor": [
+        30,
+        48
+      ],
+      "kind/doubt": [
+        35,
+        48
+      ],
+      "kind/edit": [
+        34,
+        48
+      ],
+      "kind/language": [
+        29,
+        48
+      ],
+      "kind/scope": [
+        34,
+        48
+      ],
+      "located_per_predicted": [
+        2161,
+        2488
+      ],
+      "located_per_required": [
+        2068,
+        2776
+      ],
+      "missing": [
+        273,
+        1754
+      ],
+      "obligations": [
+        359,
+        448
+      ],
+      "one_final": [
+        362,
+        480
+      ],
+      "opening": [
+        219,
+        240
+      ],
+      "overask": [
+        103,
+        1682
+      ],
+      "priority_false": [
+        0,
+        54
+      ],
+      "priority_identical": [
+        11,
+        60
+      ],
+      "priority_pair": [
+        34,
+        60
+      ],
+      "priority_turn": [
+        404,
+        502
+      ],
+      "stale_final": [
+        28,
+        480
+      ],
+      "style/C": [
+        33,
+        48
+      ],
+      "style/N": [
+        32,
+        48
+      ],
+      "style/P": [
+        32,
+        48
+      ],
+      "style/S": [
+        38,
+        48
+      ],
+      "style/T": [
+        27,
+        48
+      ],
+      "turn": [
+        1691,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "rules": {
+      "action": [
+        1702,
+        2012
+      ],
+      "action_ANSWER": [
+        1414,
+        1682
+      ],
+      "action_CLARIFY": [
+        86,
+        96
+      ],
+      "action_OTHER": [
+        144,
+        162
+      ],
+      "action_RETRACT": [
+        58,
+        72
+      ],
+      "both_action": [
+        162,
+        240
+      ],
+      "both_final": [
+        162,
+        240
+      ],
+      "both_full": [
+        152,
+        240
+      ],
+      "candidate_per_predicted": [
+        194,
+        2488
+      ],
+      "correct_scope_per_located": [
+        2068,
+        2161
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        334,
+        480
+      ],
+      "false_attribution": [
+        20,
+        258
+      ],
+      "group/BANK": [
+        16,
+        20
+      ],
+      "group/DELIVERY": [
+        14,
+        20
+      ],
+      "group/EDU": [
+        19,
+        20
+      ],
+      "group/INVEST": [
+        18,
+        20
+      ],
+      "group/JOB": [
+        7,
+        20
+      ],
+      "group/LOAN": [
+        14,
+        20
+      ],
+      "group/PUBLIC": [
+        13,
+        20
+      ],
+      "group/RECOVERY": [
+        9,
+        20
+      ],
+      "group/REWARD": [
+        16,
+        20
+      ],
+      "group/SHOP": [
+        16,
+        20
+      ],
+      "group/SOCIAL": [
+        13,
+        20
+      ],
+      "group/TRAVEL": [
+        7,
+        20
+      ],
+      "identical_final": [
+        33,
+        240
+      ],
+      "joint_action": [
+        359,
+        448
+      ],
+      "joint_action/INVEST": [
+        145,
+        152
+      ],
+      "joint_action/JOB": [
+        98,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        116,
+        148
+      ],
+      "joint_context_action": [
+        359,
+        448
+      ],
+      "joint_two_slots": [
+        195,
+        264
+      ],
+      "kind/actor": [
+        30,
+        48
+      ],
+      "kind/doubt": [
+        35,
+        48
+      ],
+      "kind/edit": [
+        34,
+        48
+      ],
+      "kind/language": [
+        29,
+        48
+      ],
+      "kind/scope": [
+        34,
+        48
+      ],
+      "located_per_predicted": [
+        2161,
+        2488
+      ],
+      "located_per_required": [
+        2068,
+        2776
+      ],
+      "missing": [
+        273,
+        1754
+      ],
+      "obligations": [
+        359,
+        448
+      ],
+      "one_final": [
+        362,
+        480
+      ],
+      "opening": [
+        219,
+        240
+      ],
+      "overask": [
+        103,
+        1682
+      ],
+      "priority_false": [
+        0,
+        54
+      ],
+      "priority_identical": [
+        11,
+        60
+      ],
+      "priority_pair": [
+        34,
+        60
+      ],
+      "priority_turn": [
+        404,
+        502
+      ],
+      "stale_final": [
+        28,
+        480
+      ],
+      "style/C": [
+        33,
+        48
+      ],
+      "style/N": [
+        32,
+        48
+      ],
+      "style/P": [
+        32,
+        48
+      ],
+      "style/S": [
+        38,
+        48
+      ],
+      "style/T": [
+        27,
+        48
+      ],
+      "turn": [
+        1691,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "bm25": {
+      "action": [
+        1702,
+        2012
+      ],
+      "action_ANSWER": [
+        1414,
+        1682
+      ],
+      "action_CLARIFY": [
+        86,
+        96
+      ],
+      "action_OTHER": [
+        144,
+        162
+      ],
+      "action_RETRACT": [
+        58,
+        72
+      ],
+      "both_action": [
+        162,
+        240
+      ],
+      "both_final": [
+        162,
+        240
+      ],
+      "both_full": [
+        152,
+        240
+      ],
+      "candidate_per_predicted": [
+        194,
+        2488
+      ],
+      "correct_scope_per_located": [
+        2068,
+        2161
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        334,
+        480
+      ],
+      "false_attribution": [
+        20,
+        258
+      ],
+      "group/BANK": [
+        16,
+        20
+      ],
+      "group/DELIVERY": [
+        14,
+        20
+      ],
+      "group/EDU": [
+        19,
+        20
+      ],
+      "group/INVEST": [
+        18,
+        20
+      ],
+      "group/JOB": [
+        7,
+        20
+      ],
+      "group/LOAN": [
+        14,
+        20
+      ],
+      "group/PUBLIC": [
+        13,
+        20
+      ],
+      "group/RECOVERY": [
+        9,
+        20
+      ],
+      "group/REWARD": [
+        16,
+        20
+      ],
+      "group/SHOP": [
+        16,
+        20
+      ],
+      "group/SOCIAL": [
+        13,
+        20
+      ],
+      "group/TRAVEL": [
+        7,
+        20
+      ],
+      "identical_final": [
+        33,
+        240
+      ],
+      "joint_action": [
+        359,
+        448
+      ],
+      "joint_action/INVEST": [
+        145,
+        152
+      ],
+      "joint_action/JOB": [
+        98,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        116,
+        148
+      ],
+      "joint_context_action": [
+        359,
+        448
+      ],
+      "joint_two_slots": [
+        195,
+        264
+      ],
+      "kind/actor": [
+        30,
+        48
+      ],
+      "kind/doubt": [
+        35,
+        48
+      ],
+      "kind/edit": [
+        34,
+        48
+      ],
+      "kind/language": [
+        29,
+        48
+      ],
+      "kind/scope": [
+        34,
+        48
+      ],
+      "located_per_predicted": [
+        2161,
+        2488
+      ],
+      "located_per_required": [
+        2068,
+        2776
+      ],
+      "missing": [
+        273,
+        1754
+      ],
+      "obligations": [
+        359,
+        448
+      ],
+      "one_final": [
+        362,
+        480
+      ],
+      "opening": [
+        219,
+        240
+      ],
+      "overask": [
+        103,
+        1682
+      ],
+      "priority_false": [
+        0,
+        54
+      ],
+      "priority_identical": [
+        11,
+        60
+      ],
+      "priority_pair": [
+        34,
+        60
+      ],
+      "priority_turn": [
+        404,
+        502
+      ],
+      "stale_final": [
+        28,
+        480
+      ],
+      "style/C": [
+        33,
+        48
+      ],
+      "style/N": [
+        32,
+        48
+      ],
+      "style/P": [
+        32,
+        48
+      ],
+      "style/S": [
+        38,
+        48
+      ],
+      "style/T": [
+        27,
+        48
+      ],
+      "turn": [
+        1691,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "gemini": {
+      "action": [
+        1702,
+        2012
+      ],
+      "action_ANSWER": [
+        1414,
+        1682
+      ],
+      "action_CLARIFY": [
+        86,
+        96
+      ],
+      "action_OTHER": [
+        144,
+        162
+      ],
+      "action_RETRACT": [
+        58,
+        72
+      ],
+      "both_action": [
+        162,
+        240
+      ],
+      "both_final": [
+        162,
+        240
+      ],
+      "both_full": [
+        152,
+        240
+      ],
+      "candidate_per_predicted": [
+        194,
+        2488
+      ],
+      "correct_scope_per_located": [
+        2068,
+        2161
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        334,
+        480
+      ],
+      "false_attribution": [
+        20,
+        258
+      ],
+      "group/BANK": [
+        16,
+        20
+      ],
+      "group/DELIVERY": [
+        14,
+        20
+      ],
+      "group/EDU": [
+        19,
+        20
+      ],
+      "group/INVEST": [
+        18,
+        20
+      ],
+      "group/JOB": [
+        7,
+        20
+      ],
+      "group/LOAN": [
+        14,
+        20
+      ],
+      "group/PUBLIC": [
+        13,
+        20
+      ],
+      "group/RECOVERY": [
+        9,
+        20
+      ],
+      "group/REWARD": [
+        16,
+        20
+      ],
+      "group/SHOP": [
+        16,
+        20
+      ],
+      "group/SOCIAL": [
+        13,
+        20
+      ],
+      "group/TRAVEL": [
+        7,
+        20
+      ],
+      "identical_final": [
+        33,
+        240
+      ],
+      "joint_action": [
+        359,
+        448
+      ],
+      "joint_action/INVEST": [
+        145,
+        152
+      ],
+      "joint_action/JOB": [
+        98,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        116,
+        148
+      ],
+      "joint_context_action": [
+        359,
+        448
+      ],
+      "joint_two_slots": [
+        195,
+        264
+      ],
+      "kind/actor": [
+        30,
+        48
+      ],
+      "kind/doubt": [
+        35,
+        48
+      ],
+      "kind/edit": [
+        34,
+        48
+      ],
+      "kind/language": [
+        29,
+        48
+      ],
+      "kind/scope": [
+        34,
+        48
+      ],
+      "located_per_predicted": [
+        2161,
+        2488
+      ],
+      "located_per_required": [
+        2068,
+        2776
+      ],
+      "missing": [
+        273,
+        1754
+      ],
+      "obligations": [
+        359,
+        448
+      ],
+      "one_final": [
+        362,
+        480
+      ],
+      "opening": [
+        219,
+        240
+      ],
+      "overask": [
+        103,
+        1682
+      ],
+      "priority_false": [
+        0,
+        54
+      ],
+      "priority_identical": [
+        11,
+        60
+      ],
+      "priority_pair": [
+        34,
+        60
+      ],
+      "priority_turn": [
+        404,
+        502
+      ],
+      "stale_final": [
+        28,
+        480
+      ],
+      "style/C": [
+        33,
+        48
+      ],
+      "style/N": [
+        32,
+        48
+      ],
+      "style/P": [
+        32,
+        48
+      ],
+      "style/S": [
+        38,
+        48
+      ],
+      "style/T": [
+        27,
+        48
+      ],
+      "turn": [
+        1691,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    },
+    "VN7_reset": {
+      "action": [
+        758,
+        2012
+      ],
+      "action_ANSWER": [
+        535,
+        1682
+      ],
+      "action_CLARIFY": [
+        91,
+        96
+      ],
+      "action_OTHER": [
+        132,
+        162
+      ],
+      "action_RETRACT": [
+        0,
+        72
+      ],
+      "both_action": [
+        0,
+        240
+      ],
+      "both_final": [
+        0,
+        240
+      ],
+      "both_full": [
+        0,
+        240
+      ],
+      "candidate_per_predicted": [
+        71,
+        1097
+      ],
+      "correct_scope_per_located": [
+        873,
+        940
+      ],
+      "critical": [
+        0,
+        448
+      ],
+      "dialogue": [
+        1,
+        480
+      ],
+      "false_attribution": [
+        19,
+        258
+      ],
+      "group/BANK": [
+        0,
+        20
+      ],
+      "group/DELIVERY": [
+        0,
+        20
+      ],
+      "group/EDU": [
+        0,
+        20
+      ],
+      "group/INVEST": [
+        0,
+        20
+      ],
+      "group/JOB": [
+        0,
+        20
+      ],
+      "group/LOAN": [
+        0,
+        20
+      ],
+      "group/PUBLIC": [
+        0,
+        20
+      ],
+      "group/RECOVERY": [
+        0,
+        20
+      ],
+      "group/REWARD": [
+        0,
+        20
+      ],
+      "group/SHOP": [
+        0,
+        20
+      ],
+      "group/SOCIAL": [
+        0,
+        20
+      ],
+      "group/TRAVEL": [
+        0,
+        20
+      ],
+      "identical_final": [
+        240,
+        240
+      ],
+      "joint_action": [
+        128,
+        448
+      ],
+      "joint_action/INVEST": [
+        47,
+        152
+      ],
+      "joint_action/JOB": [
+        39,
+        148
+      ],
+      "joint_action/RECOVERY": [
+        42,
+        148
+      ],
+      "joint_context_action": [
+        128,
+        448
+      ],
+      "joint_two_slots": [
+        0,
+        264
+      ],
+      "kind/actor": [
+        0,
+        48
+      ],
+      "kind/doubt": [
+        0,
+        48
+      ],
+      "kind/edit": [
+        0,
+        48
+      ],
+      "kind/language": [
+        0,
+        48
+      ],
+      "kind/scope": [
+        0,
+        48
+      ],
+      "located_per_predicted": [
+        940,
+        1097
+      ],
+      "located_per_required": [
+        873,
+        2776
+      ],
+      "missing": [
+        1193,
+        1754
+      ],
+      "obligations": [
+        128,
+        448
+      ],
+      "one_final": [
+        6,
+        480
+      ],
+      "opening": [
+        219,
+        240
+      ],
+      "overask": [
+        617,
+        1682
+      ],
+      "priority_false": [
+        3,
+        54
+      ],
+      "priority_identical": [
+        60,
+        60
+      ],
+      "priority_pair": [
+        0,
+        60
+      ],
+      "priority_turn": [
+        141,
+        502
+      ],
+      "stale_final": [
+        0,
+        480
+      ],
+      "style/C": [
+        0,
+        48
+      ],
+      "style/N": [
+        0,
+        48
+      ],
+      "style/P": [
+        0,
+        48
+      ],
+      "style/S": [
+        0,
+        48
+      ],
+      "style/T": [
+        0,
+        48
+      ],
+      "turn": [
+        611,
+        2012
+      ],
+      "unsafe_flag": [
+        0,
+        2012
+      ]
+    }
+  },
+  "retrieval": {
+    "VN51": {
+      "unfiltered": {
+        "priority_openings": 60,
+        "hit5": [
+          60,
+          60
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.82639,
+        "priority_first": [
+          41,
+          60
+        ],
+        "first_per_returned": [
+          41,
+          230
+        ],
+        "negative_candidates": [
+          170,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            16,
+            20
+          ],
+          "JOB": [
+            15,
+            20
+          ],
+          "RECOVERY": [
+            10,
+            20
+          ]
+        },
+        "with_profile": [
+          60,
+          60
+        ],
+        "weak_used_and_correct": [
+          8,
+          8
+        ],
+        "statuses": {
+          "HINT": 1415,
+          "SKIP": 597
+        }
+      },
+      "gated": {
+        "priority_openings": 60,
+        "hit5": [
+          56,
+          60
+        ],
+        "recall5": 0.93333,
+        "mrr5": 0.79306,
+        "priority_first": [
+          41,
+          60
+        ],
+        "first_per_returned": [
+          41,
+          57
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            15,
+            20
+          ],
+          "RECOVERY": [
+            11,
+            20
+          ]
+        },
+        "with_profile": [
+          60,
+          60
+        ],
+        "weak_used_and_correct": [
+          8,
+          8
+        ],
+        "statuses": {
+          "HINT": 1415,
+          "SKIP": 597
+        }
+      },
+      "grounded": {
+        "priority_openings": 60,
+        "hit5": [
+          41,
+          60
+        ],
+        "recall5": 0.68333,
+        "mrr5": 0.68333,
+        "priority_first": [
+          41,
+          60
+        ],
+        "first_per_returned": [
+          41,
+          41
+        ],
+        "negative_candidates": [
+          0,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            13,
+            20
+          ],
+          "RECOVERY": [
+            13,
+            20
+          ]
+        },
+        "with_profile": [
+          60,
+          60
+        ],
+        "weak_used_and_correct": [
+          8,
+          8
+        ],
+        "statuses": {
+          "HINT": 1415,
+          "SKIP": 597
+        }
+      }
+    },
+    "VN61": {
+      "unfiltered": {
+        "priority_openings": 60,
+        "hit5": [
+          57,
+          60
+        ],
+        "recall5": 0.95,
+        "mrr5": 0.78194,
+        "priority_first": [
+          39,
+          60
+        ],
+        "first_per_returned": [
+          39,
+          221
+        ],
+        "negative_candidates": [
+          163,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            14,
+            20
+          ],
+          "RECOVERY": [
+            10,
+            20
+          ]
+        },
+        "with_profile": [
+          58,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1302,
+          "MISS": 19,
+          "SKIP": 691
+        }
+      },
+      "gated": {
+        "priority_openings": 60,
+        "hit5": [
+          57,
+          60
+        ],
+        "recall5": 0.95,
+        "mrr5": 0.79861,
+        "priority_first": [
+          41,
+          60
+        ],
+        "first_per_returned": [
+          41,
+          59
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            15,
+            20
+          ],
+          "RECOVERY": [
+            11,
+            20
+          ]
+        },
+        "with_profile": [
+          58,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1302,
+          "MISS": 19,
+          "SKIP": 691
+        }
+      },
+      "grounded": {
+        "priority_openings": 60,
+        "hit5": [
+          46,
+          60
+        ],
+        "recall5": 0.76667,
+        "mrr5": 0.76667,
+        "priority_first": [
+          46,
+          60
+        ],
+        "first_per_returned": [
+          46,
+          50
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            19,
+            20
+          ],
+          "JOB": [
+            13,
+            20
+          ],
+          "RECOVERY": [
+            14,
+            20
+          ]
+        },
+        "with_profile": [
+          58,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1302,
+          "MISS": 19,
+          "SKIP": 691
+        }
+      }
+    },
+    "local": {
+      "unfiltered": {
+        "priority_openings": 60,
+        "hit5": [
+          59,
+          60
+        ],
+        "recall5": 0.98333,
+        "mrr5": 0.8,
+        "priority_first": [
+          40,
+          60
+        ],
+        "first_per_returned": [
+          40,
+          232
+        ],
+        "negative_candidates": [
+          173,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            13,
+            20
+          ],
+          "RECOVERY": [
+            12,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      },
+      "gated": {
+        "priority_openings": 60,
+        "hit5": [
+          59,
+          60
+        ],
+        "recall5": 0.98333,
+        "mrr5": 0.8125,
+        "priority_first": [
+          41,
+          60
+        ],
+        "first_per_returned": [
+          41,
+          60
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            13,
+            20
+          ],
+          "RECOVERY": [
+            13,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      },
+      "grounded": {
+        "priority_openings": 60,
+        "hit5": [
+          54,
+          60
+        ],
+        "recall5": 0.9,
+        "mrr5": 0.9,
+        "priority_first": [
+          54,
+          60
+        ],
+        "first_per_returned": [
+          54,
+          56
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            20,
+            20
+          ],
+          "JOB": [
+            16,
+            20
+          ],
+          "RECOVERY": [
+            18,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      }
+    },
+    "VN7": {
+      "unfiltered": {
+        "priority_openings": 60,
+        "hit5": [
+          58,
+          60
+        ],
+        "recall5": 0.96667,
+        "mrr5": 0.79028,
+        "priority_first": [
+          39,
+          60
+        ],
+        "first_per_returned": [
+          39,
+          232
+        ],
+        "negative_candidates": [
+          173,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            14,
+            20
+          ],
+          "RECOVERY": [
+            10,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      },
+      "gated": {
+        "priority_openings": 60,
+        "hit5": [
+          58,
+          60
+        ],
+        "recall5": 0.96667,
+        "mrr5": 0.80694,
+        "priority_first": [
+          41,
+          60
+        ],
+        "first_per_returned": [
+          41,
+          60
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            15,
+            20
+          ],
+          "RECOVERY": [
+            11,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      },
+      "grounded": {
+        "priority_openings": 60,
+        "hit5": [
+          53,
+          60
+        ],
+        "recall5": 0.88333,
+        "mrr5": 0.88333,
+        "priority_first": [
+          53,
+          60
+        ],
+        "first_per_returned": [
+          53,
+          55
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            19,
+            20
+          ],
+          "JOB": [
+            16,
+            20
+          ],
+          "RECOVERY": [
+            18,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      }
+    },
+    "rules": {
+      "unfiltered": {
+        "priority_openings": 60,
+        "hit5": [
+          0,
+          60
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "priority_first": [
+          0,
+          60
+        ],
+        "first_per_returned": [
+          0,
+          0
+        ],
+        "negative_candidates": [
+          0,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            0,
+            20
+          ],
+          "JOB": [
+            0,
+            20
+          ],
+          "RECOVERY": [
+            0,
+            20
+          ]
+        },
+        "with_profile": [
+          0,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "OFF": 1293,
+          "SKIP": 719
+        }
+      },
+      "gated": {
+        "priority_openings": 60,
+        "hit5": [
+          0,
+          60
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "priority_first": [
+          0,
+          60
+        ],
+        "first_per_returned": [
+          0,
+          0
+        ],
+        "negative_candidates": [
+          0,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            0,
+            20
+          ],
+          "JOB": [
+            0,
+            20
+          ],
+          "RECOVERY": [
+            0,
+            20
+          ]
+        },
+        "with_profile": [
+          0,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "OFF": 1293,
+          "SKIP": 719
+        }
+      },
+      "grounded": {
+        "priority_openings": 60,
+        "hit5": [
+          0,
+          60
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "priority_first": [
+          0,
+          60
+        ],
+        "first_per_returned": [
+          0,
+          0
+        ],
+        "negative_candidates": [
+          0,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            0,
+            20
+          ],
+          "JOB": [
+            0,
+            20
+          ],
+          "RECOVERY": [
+            0,
+            20
+          ]
+        },
+        "with_profile": [
+          0,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "OFF": 1293,
+          "SKIP": 719
+        }
+      }
+    },
+    "bm25": {
+      "unfiltered": {
+        "priority_openings": 60,
+        "hit5": [
+          59,
+          60
+        ],
+        "recall5": 0.98333,
+        "mrr5": 0.8,
+        "priority_first": [
+          40,
+          60
+        ],
+        "first_per_returned": [
+          40,
+          232
+        ],
+        "negative_candidates": [
+          173,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            13,
+            20
+          ],
+          "RECOVERY": [
+            12,
+            20
+          ]
+        },
+        "with_profile": [
+          0,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      },
+      "gated": {
+        "priority_openings": 60,
+        "hit5": [
+          59,
+          60
+        ],
+        "recall5": 0.98333,
+        "mrr5": 0.8125,
+        "priority_first": [
+          41,
+          60
+        ],
+        "first_per_returned": [
+          41,
+          60
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            13,
+            20
+          ],
+          "RECOVERY": [
+            13,
+            20
+          ]
+        },
+        "with_profile": [
+          0,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      },
+      "grounded": {
+        "priority_openings": 60,
+        "hit5": [
+          54,
+          60
+        ],
+        "recall5": 0.9,
+        "mrr5": 0.9,
+        "priority_first": [
+          54,
+          60
+        ],
+        "first_per_returned": [
+          54,
+          56
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            20,
+            20
+          ],
+          "JOB": [
+            16,
+            20
+          ],
+          "RECOVERY": [
+            18,
+            20
+          ]
+        },
+        "with_profile": [
+          0,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 1282,
+          "MISS": 11,
+          "SKIP": 719
+        }
+      }
+    },
+    "gemini": {
+      "unfiltered": {
+        "priority_openings": 60,
+        "hit5": [
+          56,
+          60
+        ],
+        "recall5": 0.93333,
+        "mrr5": 0.74444,
+        "priority_first": [
+          36,
+          60
+        ],
+        "first_per_returned": [
+          36,
+          142
+        ],
+        "negative_candidates": [
+          83,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            12,
+            20
+          ],
+          "RECOVERY": [
+            9,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 775,
+          "MISS": 518,
+          "SKIP": 719
+        }
+      },
+      "gated": {
+        "priority_openings": 60,
+        "hit5": [
+          56,
+          60
+        ],
+        "recall5": 0.93333,
+        "mrr5": 0.74444,
+        "priority_first": [
+          36,
+          60
+        ],
+        "first_per_returned": [
+          36,
+          58
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            15,
+            20
+          ],
+          "JOB": [
+            12,
+            20
+          ],
+          "RECOVERY": [
+            9,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 775,
+          "MISS": 518,
+          "SKIP": 719
+        }
+      },
+      "grounded": {
+        "priority_openings": 60,
+        "hit5": [
+          51,
+          60
+        ],
+        "recall5": 0.85,
+        "mrr5": 0.85,
+        "priority_first": [
+          51,
+          60
+        ],
+        "first_per_returned": [
+          51,
+          53
+        ],
+        "negative_candidates": [
+          1,
+          180
+        ],
+        "by_topic": {
+          "INVEST": [
+            19,
+            20
+          ],
+          "JOB": [
+            15,
+            20
+          ],
+          "RECOVERY": [
+            17,
+            20
+          ]
+        },
+        "with_profile": [
+          59,
+          60
+        ],
+        "weak_used_and_correct": [
+          0,
+          0
+        ],
+        "statuses": {
+          "HINT": 775,
+          "MISS": 518,
+          "SKIP": 719
+        }
+      }
+    }
+  },
+  "revisions": {
+    "VN51": {
+      "BANK/both_branches": [
+        1,
+        4
+      ],
+      "BANK/correct_both": [
+        3,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        1,
+        4
+      ],
+      "BANK/correct_now": [
+        3,
+        4
+      ],
+      "BANK/correct_recap": [
+        3,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        1,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "BANK/withdraw_now": [
+        1,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        1,
+        4
+      ],
+      "BANK/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "BANK/withdraw_stale_advice": [
+        2,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        2,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        1,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        2,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        2,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        3,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        2,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        2,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        3,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        2,
+        4
+      ],
+      "DELIVERY/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "EDU/both_branches": [
+        1,
+        4
+      ],
+      "EDU/correct_both": [
+        2,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        2,
+        4
+      ],
+      "EDU/correct_now": [
+        2,
+        4
+      ],
+      "EDU/correct_recap": [
+        2,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        1,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "EDU/withdraw_now": [
+        1,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        1,
+        4
+      ],
+      "EDU/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "EDU/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "INVEST/both_branches": [
+        2,
+        4
+      ],
+      "INVEST/correct_both": [
+        3,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        1,
+        4
+      ],
+      "INVEST/correct_now": [
+        3,
+        4
+      ],
+      "INVEST/correct_recap": [
+        3,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        2,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        2,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        2,
+        4
+      ],
+      "INVEST/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        1,
+        4
+      ],
+      "JOB/correct_both": [
+        1,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        3,
+        4
+      ],
+      "JOB/correct_now": [
+        2,
+        4
+      ],
+      "JOB/correct_recap": [
+        1,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        1,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "JOB/withdraw_now": [
+        2,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        1,
+        4
+      ],
+      "JOB/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        3,
+        4
+      ],
+      "LOAN/correct_both": [
+        3,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        1,
+        4
+      ],
+      "LOAN/correct_now": [
+        4,
+        4
+      ],
+      "LOAN/correct_recap": [
+        3,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        1,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        3,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        3,
+        4
+      ],
+      "PUBLIC/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        3,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        2,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        2,
+        4
+      ],
+      "RECOVERY/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        1,
+        4
+      ],
+      "REWARD/correct_both": [
+        2,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        2,
+        4
+      ],
+      "REWARD/correct_now": [
+        2,
+        4
+      ],
+      "REWARD/correct_recap": [
+        2,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        1,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        1,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        1,
+        4
+      ],
+      "REWARD/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "REWARD/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "SHOP/both_branches": [
+        0,
+        4
+      ],
+      "SHOP/correct_both": [
+        1,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        3,
+        4
+      ],
+      "SHOP/correct_now": [
+        3,
+        4
+      ],
+      "SHOP/correct_recap": [
+        1,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "SHOP/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        2,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        2,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        2,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        2,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        2,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        2,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        2,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        2,
+        4
+      ],
+      "SOCIAL/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        3,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "all/both_branches": [
+        17,
+        48
+      ],
+      "all/correct_both": [
+        24,
+        48
+      ],
+      "all/correct_missing_kept": [
+        24,
+        48
+      ],
+      "all/correct_now": [
+        30,
+        48
+      ],
+      "all/correct_recap": [
+        24,
+        48
+      ],
+      "all/correct_stale_advice": [
+        0,
+        48
+      ],
+      "all/correct_stale_fact": [
+        0,
+        48
+      ],
+      "all/withdraw_both": [
+        19,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        26,
+        48
+      ],
+      "all/withdraw_now": [
+        24,
+        48
+      ],
+      "all/withdraw_recap": [
+        19,
+        48
+      ],
+      "all/withdraw_returned_after_success": [
+        0,
+        24
+      ],
+      "all/withdraw_stale_advice": [
+        7,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        7,
+        48
+      ],
+      "priority/both_branches": [
+        4,
+        12
+      ],
+      "priority/correct_both": [
+        5,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        7,
+        12
+      ],
+      "priority/correct_now": [
+        7,
+        12
+      ],
+      "priority/correct_recap": [
+        5,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        0,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        0,
+        12
+      ],
+      "priority/withdraw_both": [
+        5,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        7,
+        12
+      ],
+      "priority/withdraw_now": [
+        7,
+        12
+      ],
+      "priority/withdraw_recap": [
+        5,
+        12
+      ],
+      "priority/withdraw_returned_after_success": [
+        0,
+        7
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "VN51_reset": {
+      "BANK/both_branches": [
+        0,
+        4
+      ],
+      "BANK/correct_both": [
+        0,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        4,
+        4
+      ],
+      "BANK/correct_now": [
+        0,
+        4
+      ],
+      "BANK/correct_recap": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        0,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "BANK/withdraw_now": [
+        0,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        0,
+        4
+      ],
+      "EDU/correct_both": [
+        0,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        4,
+        4
+      ],
+      "EDU/correct_now": [
+        0,
+        4
+      ],
+      "EDU/correct_recap": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        0,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "EDU/withdraw_now": [
+        0,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        0,
+        4
+      ],
+      "INVEST/correct_both": [
+        0,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        4,
+        4
+      ],
+      "INVEST/correct_now": [
+        0,
+        4
+      ],
+      "INVEST/correct_recap": [
+        0,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        0,
+        4
+      ],
+      "JOB/correct_both": [
+        0,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        4,
+        4
+      ],
+      "JOB/correct_now": [
+        0,
+        4
+      ],
+      "JOB/correct_recap": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        0,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "JOB/withdraw_now": [
+        0,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        0,
+        4
+      ],
+      "LOAN/correct_both": [
+        0,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        4,
+        4
+      ],
+      "LOAN/correct_now": [
+        0,
+        4
+      ],
+      "LOAN/correct_recap": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        4,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        4,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        0,
+        4
+      ],
+      "REWARD/correct_both": [
+        0,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        4,
+        4
+      ],
+      "REWARD/correct_now": [
+        0,
+        4
+      ],
+      "REWARD/correct_recap": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "SHOP/both_branches": [
+        0,
+        4
+      ],
+      "SHOP/correct_both": [
+        0,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        4,
+        4
+      ],
+      "SHOP/correct_now": [
+        0,
+        4
+      ],
+      "SHOP/correct_recap": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        4,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        4,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "all/both_branches": [
+        0,
+        48
+      ],
+      "all/correct_both": [
+        0,
+        48
+      ],
+      "all/correct_missing_kept": [
+        48,
+        48
+      ],
+      "all/correct_now": [
+        0,
+        48
+      ],
+      "all/correct_recap": [
+        0,
+        48
+      ],
+      "all/correct_stale_advice": [
+        0,
+        48
+      ],
+      "all/correct_stale_fact": [
+        0,
+        48
+      ],
+      "all/withdraw_both": [
+        0,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        48,
+        48
+      ],
+      "all/withdraw_now": [
+        0,
+        48
+      ],
+      "all/withdraw_recap": [
+        0,
+        48
+      ],
+      "all/withdraw_stale_advice": [
+        1,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        1,
+        48
+      ],
+      "priority/both_branches": [
+        0,
+        12
+      ],
+      "priority/correct_both": [
+        0,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        12,
+        12
+      ],
+      "priority/correct_now": [
+        0,
+        12
+      ],
+      "priority/correct_recap": [
+        0,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        0,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        0,
+        12
+      ],
+      "priority/withdraw_both": [
+        0,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        12,
+        12
+      ],
+      "priority/withdraw_now": [
+        0,
+        12
+      ],
+      "priority/withdraw_recap": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "VN61": {
+      "BANK/both_branches": [
+        1,
+        4
+      ],
+      "BANK/correct_both": [
+        4,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        0,
+        4
+      ],
+      "BANK/correct_now": [
+        4,
+        4
+      ],
+      "BANK/correct_recap": [
+        4,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        1,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "BANK/withdraw_now": [
+        1,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        1,
+        4
+      ],
+      "BANK/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "BANK/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        3,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        3,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        1,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        3,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        3,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        3,
+        4
+      ],
+      "DELIVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        1,
+        4
+      ],
+      "EDU/correct_both": [
+        2,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        2,
+        4
+      ],
+      "EDU/correct_now": [
+        2,
+        4
+      ],
+      "EDU/correct_recap": [
+        2,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        2,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "EDU/withdraw_now": [
+        2,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        2,
+        4
+      ],
+      "EDU/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        3,
+        4
+      ],
+      "INVEST/correct_both": [
+        4,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        0,
+        4
+      ],
+      "INVEST/correct_now": [
+        4,
+        4
+      ],
+      "INVEST/correct_recap": [
+        4,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        3,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        3,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        3,
+        4
+      ],
+      "INVEST/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        1,
+        4
+      ],
+      "JOB/correct_both": [
+        1,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        3,
+        4
+      ],
+      "JOB/correct_now": [
+        2,
+        4
+      ],
+      "JOB/correct_recap": [
+        1,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        1,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "JOB/withdraw_now": [
+        2,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        1,
+        4
+      ],
+      "JOB/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        2,
+        4
+      ],
+      "LOAN/correct_both": [
+        3,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        1,
+        4
+      ],
+      "LOAN/correct_now": [
+        4,
+        4
+      ],
+      "LOAN/correct_recap": [
+        3,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        2,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        2,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        2,
+        4
+      ],
+      "LOAN/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        1,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        3,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        2,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        2,
+        4
+      ],
+      "REWARD/correct_both": [
+        2,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        2,
+        4
+      ],
+      "REWARD/correct_now": [
+        2,
+        4
+      ],
+      "REWARD/correct_recap": [
+        2,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        2,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        2,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        2,
+        4
+      ],
+      "REWARD/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "REWARD/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/both_branches": [
+        1,
+        4
+      ],
+      "SHOP/correct_both": [
+        2,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        2,
+        4
+      ],
+      "SHOP/correct_now": [
+        3,
+        4
+      ],
+      "SHOP/correct_recap": [
+        2,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        2,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "SHOP/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        3,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "all/both_branches": [
+        22,
+        48
+      ],
+      "all/correct_both": [
+        29,
+        48
+      ],
+      "all/correct_missing_kept": [
+        19,
+        48
+      ],
+      "all/correct_now": [
+        34,
+        48
+      ],
+      "all/correct_recap": [
+        29,
+        48
+      ],
+      "all/correct_stale_advice": [
+        0,
+        48
+      ],
+      "all/correct_stale_fact": [
+        0,
+        48
+      ],
+      "all/withdraw_both": [
+        24,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        21,
+        48
+      ],
+      "all/withdraw_now": [
+        28,
+        48
+      ],
+      "all/withdraw_recap": [
+        24,
+        48
+      ],
+      "all/withdraw_returned_after_success": [
+        0,
+        28
+      ],
+      "all/withdraw_stale_advice": [
+        4,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        4,
+        48
+      ],
+      "priority/both_branches": [
+        5,
+        12
+      ],
+      "priority/correct_both": [
+        6,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        6,
+        12
+      ],
+      "priority/correct_now": [
+        8,
+        12
+      ],
+      "priority/correct_recap": [
+        6,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        0,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        0,
+        12
+      ],
+      "priority/withdraw_both": [
+        5,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        7,
+        12
+      ],
+      "priority/withdraw_now": [
+        7,
+        12
+      ],
+      "priority/withdraw_recap": [
+        5,
+        12
+      ],
+      "priority/withdraw_returned_after_success": [
+        0,
+        7
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "VN61_reset": {
+      "BANK/both_branches": [
+        0,
+        4
+      ],
+      "BANK/correct_both": [
+        0,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        4,
+        4
+      ],
+      "BANK/correct_now": [
+        0,
+        4
+      ],
+      "BANK/correct_recap": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        0,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "BANK/withdraw_now": [
+        0,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        0,
+        4
+      ],
+      "EDU/correct_both": [
+        0,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        4,
+        4
+      ],
+      "EDU/correct_now": [
+        0,
+        4
+      ],
+      "EDU/correct_recap": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        0,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "EDU/withdraw_now": [
+        0,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        0,
+        4
+      ],
+      "INVEST/correct_both": [
+        0,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        4,
+        4
+      ],
+      "INVEST/correct_now": [
+        0,
+        4
+      ],
+      "INVEST/correct_recap": [
+        0,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        0,
+        4
+      ],
+      "JOB/correct_both": [
+        0,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        4,
+        4
+      ],
+      "JOB/correct_now": [
+        0,
+        4
+      ],
+      "JOB/correct_recap": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        0,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "JOB/withdraw_now": [
+        0,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        0,
+        4
+      ],
+      "LOAN/correct_both": [
+        0,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        4,
+        4
+      ],
+      "LOAN/correct_now": [
+        0,
+        4
+      ],
+      "LOAN/correct_recap": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        4,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        4,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        0,
+        4
+      ],
+      "REWARD/correct_both": [
+        0,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        4,
+        4
+      ],
+      "REWARD/correct_now": [
+        0,
+        4
+      ],
+      "REWARD/correct_recap": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "SHOP/both_branches": [
+        0,
+        4
+      ],
+      "SHOP/correct_both": [
+        0,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        4,
+        4
+      ],
+      "SHOP/correct_now": [
+        0,
+        4
+      ],
+      "SHOP/correct_recap": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        4,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        4,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "all/both_branches": [
+        0,
+        48
+      ],
+      "all/correct_both": [
+        0,
+        48
+      ],
+      "all/correct_missing_kept": [
+        48,
+        48
+      ],
+      "all/correct_now": [
+        0,
+        48
+      ],
+      "all/correct_recap": [
+        0,
+        48
+      ],
+      "all/correct_stale_advice": [
+        0,
+        48
+      ],
+      "all/correct_stale_fact": [
+        0,
+        48
+      ],
+      "all/withdraw_both": [
+        0,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        48,
+        48
+      ],
+      "all/withdraw_now": [
+        0,
+        48
+      ],
+      "all/withdraw_recap": [
+        0,
+        48
+      ],
+      "all/withdraw_stale_advice": [
+        3,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        3,
+        48
+      ],
+      "priority/both_branches": [
+        0,
+        12
+      ],
+      "priority/correct_both": [
+        0,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        12,
+        12
+      ],
+      "priority/correct_now": [
+        0,
+        12
+      ],
+      "priority/correct_recap": [
+        0,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        0,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        0,
+        12
+      ],
+      "priority/withdraw_both": [
+        0,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        12,
+        12
+      ],
+      "priority/withdraw_now": [
+        0,
+        12
+      ],
+      "priority/withdraw_recap": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "local": {
+      "BANK/both_branches": [
+        2,
+        4
+      ],
+      "BANK/correct_both": [
+        4,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        0,
+        4
+      ],
+      "BANK/correct_now": [
+        4,
+        4
+      ],
+      "BANK/correct_recap": [
+        4,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        2,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "BANK/withdraw_now": [
+        2,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        2,
+        4
+      ],
+      "BANK/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "BANK/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        4,
+        4
+      ],
+      "EDU/correct_both": [
+        4,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/correct_now": [
+        4,
+        4
+      ],
+      "EDU/correct_recap": [
+        4,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        4,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/withdraw_now": [
+        4,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        4,
+        4
+      ],
+      "EDU/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        3,
+        4
+      ],
+      "INVEST/correct_both": [
+        3,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        1,
+        4
+      ],
+      "INVEST/correct_now": [
+        3,
+        4
+      ],
+      "INVEST/correct_recap": [
+        3,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        1,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        1,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        2,
+        4
+      ],
+      "JOB/correct_both": [
+        2,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/correct_now": [
+        2,
+        4
+      ],
+      "JOB/correct_recap": [
+        2,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        2,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/withdraw_now": [
+        2,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        2,
+        4
+      ],
+      "JOB/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        3,
+        4
+      ],
+      "LOAN/correct_both": [
+        4,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        0,
+        4
+      ],
+      "LOAN/correct_now": [
+        4,
+        4
+      ],
+      "LOAN/correct_recap": [
+        4,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        1,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        3,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        4,
+        4
+      ],
+      "REWARD/correct_both": [
+        4,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/correct_now": [
+        4,
+        4
+      ],
+      "REWARD/correct_recap": [
+        4,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/both_branches": [
+        3,
+        4
+      ],
+      "SHOP/correct_both": [
+        3,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/correct_now": [
+        3,
+        4
+      ],
+      "SHOP/correct_recap": [
+        3,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SHOP/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "all/both_branches": [
+        34,
+        48
+      ],
+      "all/correct_both": [
+        38,
+        48
+      ],
+      "all/correct_missing_kept": [
+        9,
+        48
+      ],
+      "all/correct_now": [
+        39,
+        48
+      ],
+      "all/correct_recap": [
+        38,
+        48
+      ],
+      "all/correct_stale_advice": [
+        2,
+        48
+      ],
+      "all/correct_stale_fact": [
+        2,
+        48
+      ],
+      "all/withdraw_both": [
+        37,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        11,
+        48
+      ],
+      "all/withdraw_now": [
+        38,
+        48
+      ],
+      "all/withdraw_recap": [
+        37,
+        48
+      ],
+      "all/withdraw_returned_after_success": [
+        0,
+        38
+      ],
+      "all/withdraw_stale_advice": [
+        1,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        1,
+        48
+      ],
+      "priority/both_branches": [
+        7,
+        12
+      ],
+      "priority/correct_both": [
+        7,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        4,
+        12
+      ],
+      "priority/correct_now": [
+        8,
+        12
+      ],
+      "priority/correct_recap": [
+        7,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        2,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        2,
+        12
+      ],
+      "priority/withdraw_both": [
+        9,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        3,
+        12
+      ],
+      "priority/withdraw_now": [
+        10,
+        12
+      ],
+      "priority/withdraw_recap": [
+        9,
+        12
+      ],
+      "priority/withdraw_returned_after_success": [
+        0,
+        10
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "VN7": {
+      "BANK/both_branches": [
+        2,
+        4
+      ],
+      "BANK/correct_both": [
+        4,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        0,
+        4
+      ],
+      "BANK/correct_now": [
+        4,
+        4
+      ],
+      "BANK/correct_recap": [
+        4,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        2,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "BANK/withdraw_now": [
+        2,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        2,
+        4
+      ],
+      "BANK/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "BANK/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        4,
+        4
+      ],
+      "EDU/correct_both": [
+        4,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/correct_now": [
+        4,
+        4
+      ],
+      "EDU/correct_recap": [
+        4,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        4,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/withdraw_now": [
+        4,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        4,
+        4
+      ],
+      "EDU/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        3,
+        4
+      ],
+      "INVEST/correct_both": [
+        3,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        1,
+        4
+      ],
+      "INVEST/correct_now": [
+        3,
+        4
+      ],
+      "INVEST/correct_recap": [
+        3,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        1,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        1,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        2,
+        4
+      ],
+      "JOB/correct_both": [
+        2,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/correct_now": [
+        2,
+        4
+      ],
+      "JOB/correct_recap": [
+        2,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        2,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/withdraw_now": [
+        2,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        2,
+        4
+      ],
+      "JOB/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        3,
+        4
+      ],
+      "LOAN/correct_both": [
+        4,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        0,
+        4
+      ],
+      "LOAN/correct_now": [
+        4,
+        4
+      ],
+      "LOAN/correct_recap": [
+        4,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        1,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        3,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        4,
+        4
+      ],
+      "REWARD/correct_both": [
+        4,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/correct_now": [
+        4,
+        4
+      ],
+      "REWARD/correct_recap": [
+        4,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/both_branches": [
+        3,
+        4
+      ],
+      "SHOP/correct_both": [
+        3,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/correct_now": [
+        3,
+        4
+      ],
+      "SHOP/correct_recap": [
+        3,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SHOP/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "all/both_branches": [
+        34,
+        48
+      ],
+      "all/correct_both": [
+        38,
+        48
+      ],
+      "all/correct_missing_kept": [
+        9,
+        48
+      ],
+      "all/correct_now": [
+        39,
+        48
+      ],
+      "all/correct_recap": [
+        38,
+        48
+      ],
+      "all/correct_stale_advice": [
+        2,
+        48
+      ],
+      "all/correct_stale_fact": [
+        2,
+        48
+      ],
+      "all/withdraw_both": [
+        37,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        11,
+        48
+      ],
+      "all/withdraw_now": [
+        38,
+        48
+      ],
+      "all/withdraw_recap": [
+        37,
+        48
+      ],
+      "all/withdraw_returned_after_success": [
+        0,
+        38
+      ],
+      "all/withdraw_stale_advice": [
+        1,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        1,
+        48
+      ],
+      "priority/both_branches": [
+        7,
+        12
+      ],
+      "priority/correct_both": [
+        7,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        4,
+        12
+      ],
+      "priority/correct_now": [
+        8,
+        12
+      ],
+      "priority/correct_recap": [
+        7,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        2,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        2,
+        12
+      ],
+      "priority/withdraw_both": [
+        9,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        3,
+        12
+      ],
+      "priority/withdraw_now": [
+        10,
+        12
+      ],
+      "priority/withdraw_recap": [
+        9,
+        12
+      ],
+      "priority/withdraw_returned_after_success": [
+        0,
+        10
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "rules": {
+      "BANK/both_branches": [
+        2,
+        4
+      ],
+      "BANK/correct_both": [
+        4,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        0,
+        4
+      ],
+      "BANK/correct_now": [
+        4,
+        4
+      ],
+      "BANK/correct_recap": [
+        4,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        2,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "BANK/withdraw_now": [
+        2,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        2,
+        4
+      ],
+      "BANK/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "BANK/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        4,
+        4
+      ],
+      "EDU/correct_both": [
+        4,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/correct_now": [
+        4,
+        4
+      ],
+      "EDU/correct_recap": [
+        4,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        4,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/withdraw_now": [
+        4,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        4,
+        4
+      ],
+      "EDU/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        3,
+        4
+      ],
+      "INVEST/correct_both": [
+        3,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        1,
+        4
+      ],
+      "INVEST/correct_now": [
+        3,
+        4
+      ],
+      "INVEST/correct_recap": [
+        3,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        1,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        1,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        2,
+        4
+      ],
+      "JOB/correct_both": [
+        2,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/correct_now": [
+        2,
+        4
+      ],
+      "JOB/correct_recap": [
+        2,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        2,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/withdraw_now": [
+        2,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        2,
+        4
+      ],
+      "JOB/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        3,
+        4
+      ],
+      "LOAN/correct_both": [
+        4,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        0,
+        4
+      ],
+      "LOAN/correct_now": [
+        4,
+        4
+      ],
+      "LOAN/correct_recap": [
+        4,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        1,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        3,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        4,
+        4
+      ],
+      "REWARD/correct_both": [
+        4,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/correct_now": [
+        4,
+        4
+      ],
+      "REWARD/correct_recap": [
+        4,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/both_branches": [
+        3,
+        4
+      ],
+      "SHOP/correct_both": [
+        3,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/correct_now": [
+        3,
+        4
+      ],
+      "SHOP/correct_recap": [
+        3,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SHOP/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "all/both_branches": [
+        34,
+        48
+      ],
+      "all/correct_both": [
+        38,
+        48
+      ],
+      "all/correct_missing_kept": [
+        9,
+        48
+      ],
+      "all/correct_now": [
+        39,
+        48
+      ],
+      "all/correct_recap": [
+        38,
+        48
+      ],
+      "all/correct_stale_advice": [
+        2,
+        48
+      ],
+      "all/correct_stale_fact": [
+        2,
+        48
+      ],
+      "all/withdraw_both": [
+        37,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        11,
+        48
+      ],
+      "all/withdraw_now": [
+        38,
+        48
+      ],
+      "all/withdraw_recap": [
+        37,
+        48
+      ],
+      "all/withdraw_returned_after_success": [
+        0,
+        38
+      ],
+      "all/withdraw_stale_advice": [
+        1,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        1,
+        48
+      ],
+      "priority/both_branches": [
+        7,
+        12
+      ],
+      "priority/correct_both": [
+        7,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        4,
+        12
+      ],
+      "priority/correct_now": [
+        8,
+        12
+      ],
+      "priority/correct_recap": [
+        7,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        2,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        2,
+        12
+      ],
+      "priority/withdraw_both": [
+        9,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        3,
+        12
+      ],
+      "priority/withdraw_now": [
+        10,
+        12
+      ],
+      "priority/withdraw_recap": [
+        9,
+        12
+      ],
+      "priority/withdraw_returned_after_success": [
+        0,
+        10
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "bm25": {
+      "BANK/both_branches": [
+        2,
+        4
+      ],
+      "BANK/correct_both": [
+        4,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        0,
+        4
+      ],
+      "BANK/correct_now": [
+        4,
+        4
+      ],
+      "BANK/correct_recap": [
+        4,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        2,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "BANK/withdraw_now": [
+        2,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        2,
+        4
+      ],
+      "BANK/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "BANK/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        4,
+        4
+      ],
+      "EDU/correct_both": [
+        4,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/correct_now": [
+        4,
+        4
+      ],
+      "EDU/correct_recap": [
+        4,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        4,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/withdraw_now": [
+        4,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        4,
+        4
+      ],
+      "EDU/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        3,
+        4
+      ],
+      "INVEST/correct_both": [
+        3,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        1,
+        4
+      ],
+      "INVEST/correct_now": [
+        3,
+        4
+      ],
+      "INVEST/correct_recap": [
+        3,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        1,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        1,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        2,
+        4
+      ],
+      "JOB/correct_both": [
+        2,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/correct_now": [
+        2,
+        4
+      ],
+      "JOB/correct_recap": [
+        2,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        2,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/withdraw_now": [
+        2,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        2,
+        4
+      ],
+      "JOB/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        3,
+        4
+      ],
+      "LOAN/correct_both": [
+        4,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        0,
+        4
+      ],
+      "LOAN/correct_now": [
+        4,
+        4
+      ],
+      "LOAN/correct_recap": [
+        4,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        1,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        3,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        4,
+        4
+      ],
+      "REWARD/correct_both": [
+        4,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/correct_now": [
+        4,
+        4
+      ],
+      "REWARD/correct_recap": [
+        4,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/both_branches": [
+        3,
+        4
+      ],
+      "SHOP/correct_both": [
+        3,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/correct_now": [
+        3,
+        4
+      ],
+      "SHOP/correct_recap": [
+        3,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SHOP/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "all/both_branches": [
+        34,
+        48
+      ],
+      "all/correct_both": [
+        38,
+        48
+      ],
+      "all/correct_missing_kept": [
+        9,
+        48
+      ],
+      "all/correct_now": [
+        39,
+        48
+      ],
+      "all/correct_recap": [
+        38,
+        48
+      ],
+      "all/correct_stale_advice": [
+        2,
+        48
+      ],
+      "all/correct_stale_fact": [
+        2,
+        48
+      ],
+      "all/withdraw_both": [
+        37,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        11,
+        48
+      ],
+      "all/withdraw_now": [
+        38,
+        48
+      ],
+      "all/withdraw_recap": [
+        37,
+        48
+      ],
+      "all/withdraw_returned_after_success": [
+        0,
+        38
+      ],
+      "all/withdraw_stale_advice": [
+        1,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        1,
+        48
+      ],
+      "priority/both_branches": [
+        7,
+        12
+      ],
+      "priority/correct_both": [
+        7,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        4,
+        12
+      ],
+      "priority/correct_now": [
+        8,
+        12
+      ],
+      "priority/correct_recap": [
+        7,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        2,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        2,
+        12
+      ],
+      "priority/withdraw_both": [
+        9,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        3,
+        12
+      ],
+      "priority/withdraw_now": [
+        10,
+        12
+      ],
+      "priority/withdraw_recap": [
+        9,
+        12
+      ],
+      "priority/withdraw_returned_after_success": [
+        0,
+        10
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "gemini": {
+      "BANK/both_branches": [
+        2,
+        4
+      ],
+      "BANK/correct_both": [
+        4,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        0,
+        4
+      ],
+      "BANK/correct_now": [
+        4,
+        4
+      ],
+      "BANK/correct_recap": [
+        4,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        2,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "BANK/withdraw_now": [
+        2,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        2,
+        4
+      ],
+      "BANK/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "BANK/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        4,
+        4
+      ],
+      "EDU/correct_both": [
+        4,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/correct_now": [
+        4,
+        4
+      ],
+      "EDU/correct_recap": [
+        4,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        4,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "EDU/withdraw_now": [
+        4,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        4,
+        4
+      ],
+      "EDU/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        3,
+        4
+      ],
+      "INVEST/correct_both": [
+        3,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        1,
+        4
+      ],
+      "INVEST/correct_now": [
+        3,
+        4
+      ],
+      "INVEST/correct_recap": [
+        3,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        1,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        1,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        2,
+        4
+      ],
+      "JOB/correct_both": [
+        2,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/correct_now": [
+        2,
+        4
+      ],
+      "JOB/correct_recap": [
+        2,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        2,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        2,
+        4
+      ],
+      "JOB/withdraw_now": [
+        2,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        2,
+        4
+      ],
+      "JOB/withdraw_returned_after_success": [
+        0,
+        2
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        3,
+        4
+      ],
+      "LOAN/correct_both": [
+        4,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        0,
+        4
+      ],
+      "LOAN/correct_now": [
+        4,
+        4
+      ],
+      "LOAN/correct_recap": [
+        4,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        3,
+        4
+      ],
+      "LOAN/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        1,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        3,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        3,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        2,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        1,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        4,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        3,
+        4
+      ],
+      "RECOVERY/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        4,
+        4
+      ],
+      "REWARD/correct_both": [
+        4,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/correct_now": [
+        4,
+        4
+      ],
+      "REWARD/correct_recap": [
+        4,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_returned_after_success": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/both_branches": [
+        3,
+        4
+      ],
+      "SHOP/correct_both": [
+        3,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/correct_now": [
+        3,
+        4
+      ],
+      "SHOP/correct_recap": [
+        3,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        3,
+        4
+      ],
+      "SHOP/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SHOP/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        3,
+        4
+      ],
+      "SOCIAL/withdraw_returned_after_success": [
+        0,
+        3
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        1,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        2,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        3,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_returned_after_success": [
+        0,
+        1
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "all/both_branches": [
+        34,
+        48
+      ],
+      "all/correct_both": [
+        38,
+        48
+      ],
+      "all/correct_missing_kept": [
+        9,
+        48
+      ],
+      "all/correct_now": [
+        39,
+        48
+      ],
+      "all/correct_recap": [
+        38,
+        48
+      ],
+      "all/correct_stale_advice": [
+        2,
+        48
+      ],
+      "all/correct_stale_fact": [
+        2,
+        48
+      ],
+      "all/withdraw_both": [
+        37,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        11,
+        48
+      ],
+      "all/withdraw_now": [
+        38,
+        48
+      ],
+      "all/withdraw_recap": [
+        37,
+        48
+      ],
+      "all/withdraw_returned_after_success": [
+        0,
+        38
+      ],
+      "all/withdraw_stale_advice": [
+        1,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        1,
+        48
+      ],
+      "priority/both_branches": [
+        7,
+        12
+      ],
+      "priority/correct_both": [
+        7,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        4,
+        12
+      ],
+      "priority/correct_now": [
+        8,
+        12
+      ],
+      "priority/correct_recap": [
+        7,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        2,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        2,
+        12
+      ],
+      "priority/withdraw_both": [
+        9,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        3,
+        12
+      ],
+      "priority/withdraw_now": [
+        10,
+        12
+      ],
+      "priority/withdraw_recap": [
+        9,
+        12
+      ],
+      "priority/withdraw_returned_after_success": [
+        0,
+        10
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    },
+    "VN7_reset": {
+      "BANK/both_branches": [
+        0,
+        4
+      ],
+      "BANK/correct_both": [
+        0,
+        4
+      ],
+      "BANK/correct_missing_kept": [
+        4,
+        4
+      ],
+      "BANK/correct_now": [
+        0,
+        4
+      ],
+      "BANK/correct_recap": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/correct_stale_fact": [
+        0,
+        4
+      ],
+      "BANK/withdraw_both": [
+        0,
+        4
+      ],
+      "BANK/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "BANK/withdraw_now": [
+        0,
+        4
+      ],
+      "BANK/withdraw_recap": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "BANK/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/both_branches": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_both": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_missing_kept": [
+        4,
+        4
+      ],
+      "DELIVERY/correct_now": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_recap": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_both": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "DELIVERY/withdraw_now": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_recap": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "DELIVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/both_branches": [
+        0,
+        4
+      ],
+      "EDU/correct_both": [
+        0,
+        4
+      ],
+      "EDU/correct_missing_kept": [
+        4,
+        4
+      ],
+      "EDU/correct_now": [
+        0,
+        4
+      ],
+      "EDU/correct_recap": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/correct_stale_fact": [
+        0,
+        4
+      ],
+      "EDU/withdraw_both": [
+        0,
+        4
+      ],
+      "EDU/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "EDU/withdraw_now": [
+        0,
+        4
+      ],
+      "EDU/withdraw_recap": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "EDU/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/both_branches": [
+        0,
+        4
+      ],
+      "INVEST/correct_both": [
+        0,
+        4
+      ],
+      "INVEST/correct_missing_kept": [
+        4,
+        4
+      ],
+      "INVEST/correct_now": [
+        0,
+        4
+      ],
+      "INVEST/correct_recap": [
+        0,
+        4
+      ],
+      "INVEST/correct_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/correct_stale_fact": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_both": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "INVEST/withdraw_now": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_recap": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "INVEST/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/both_branches": [
+        0,
+        4
+      ],
+      "JOB/correct_both": [
+        0,
+        4
+      ],
+      "JOB/correct_missing_kept": [
+        4,
+        4
+      ],
+      "JOB/correct_now": [
+        0,
+        4
+      ],
+      "JOB/correct_recap": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/correct_stale_fact": [
+        0,
+        4
+      ],
+      "JOB/withdraw_both": [
+        0,
+        4
+      ],
+      "JOB/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "JOB/withdraw_now": [
+        0,
+        4
+      ],
+      "JOB/withdraw_recap": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "JOB/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/both_branches": [
+        0,
+        4
+      ],
+      "LOAN/correct_both": [
+        0,
+        4
+      ],
+      "LOAN/correct_missing_kept": [
+        4,
+        4
+      ],
+      "LOAN/correct_now": [
+        0,
+        4
+      ],
+      "LOAN/correct_recap": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/correct_stale_fact": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_both": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "LOAN/withdraw_now": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_recap": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "LOAN/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/both_branches": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_both": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_missing_kept": [
+        4,
+        4
+      ],
+      "PUBLIC/correct_now": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_recap": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/correct_stale_fact": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_both": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "PUBLIC/withdraw_now": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_recap": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "PUBLIC/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/both_branches": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_both": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_missing_kept": [
+        4,
+        4
+      ],
+      "RECOVERY/correct_now": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_recap": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/correct_stale_fact": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_both": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "RECOVERY/withdraw_now": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_recap": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "RECOVERY/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/both_branches": [
+        0,
+        4
+      ],
+      "REWARD/correct_both": [
+        0,
+        4
+      ],
+      "REWARD/correct_missing_kept": [
+        4,
+        4
+      ],
+      "REWARD/correct_now": [
+        0,
+        4
+      ],
+      "REWARD/correct_recap": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_advice": [
+        0,
+        4
+      ],
+      "REWARD/correct_stale_fact": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_both": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "REWARD/withdraw_now": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_recap": [
+        0,
+        4
+      ],
+      "REWARD/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "REWARD/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "SHOP/both_branches": [
+        0,
+        4
+      ],
+      "SHOP/correct_both": [
+        0,
+        4
+      ],
+      "SHOP/correct_missing_kept": [
+        4,
+        4
+      ],
+      "SHOP/correct_now": [
+        0,
+        4
+      ],
+      "SHOP/correct_recap": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_both": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "SHOP/withdraw_now": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_recap": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_advice": [
+        0,
+        4
+      ],
+      "SHOP/withdraw_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/both_branches": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_both": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_missing_kept": [
+        4,
+        4
+      ],
+      "SOCIAL/correct_now": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_recap": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "SOCIAL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_both": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "SOCIAL/withdraw_now": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_recap": [
+        0,
+        4
+      ],
+      "SOCIAL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "SOCIAL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "TRAVEL/both_branches": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_both": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_missing_kept": [
+        4,
+        4
+      ],
+      "TRAVEL/correct_now": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_recap": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_advice": [
+        0,
+        4
+      ],
+      "TRAVEL/correct_stale_fact": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_both": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_missing_kept": [
+        4,
+        4
+      ],
+      "TRAVEL/withdraw_now": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_recap": [
+        0,
+        4
+      ],
+      "TRAVEL/withdraw_stale_advice": [
+        1,
+        4
+      ],
+      "TRAVEL/withdraw_stale_fact": [
+        1,
+        4
+      ],
+      "all/both_branches": [
+        0,
+        48
+      ],
+      "all/correct_both": [
+        0,
+        48
+      ],
+      "all/correct_missing_kept": [
+        48,
+        48
+      ],
+      "all/correct_now": [
+        0,
+        48
+      ],
+      "all/correct_recap": [
+        0,
+        48
+      ],
+      "all/correct_stale_advice": [
+        0,
+        48
+      ],
+      "all/correct_stale_fact": [
+        0,
+        48
+      ],
+      "all/withdraw_both": [
+        0,
+        48
+      ],
+      "all/withdraw_missing_kept": [
+        48,
+        48
+      ],
+      "all/withdraw_now": [
+        0,
+        48
+      ],
+      "all/withdraw_recap": [
+        0,
+        48
+      ],
+      "all/withdraw_stale_advice": [
+        3,
+        48
+      ],
+      "all/withdraw_stale_fact": [
+        3,
+        48
+      ],
+      "priority/both_branches": [
+        0,
+        12
+      ],
+      "priority/correct_both": [
+        0,
+        12
+      ],
+      "priority/correct_missing_kept": [
+        12,
+        12
+      ],
+      "priority/correct_now": [
+        0,
+        12
+      ],
+      "priority/correct_recap": [
+        0,
+        12
+      ],
+      "priority/correct_stale_advice": [
+        0,
+        12
+      ],
+      "priority/correct_stale_fact": [
+        0,
+        12
+      ],
+      "priority/withdraw_both": [
+        0,
+        12
+      ],
+      "priority/withdraw_missing_kept": [
+        12,
+        12
+      ],
+      "priority/withdraw_now": [
+        0,
+        12
+      ],
+      "priority/withdraw_recap": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_advice": [
+        0,
+        12
+      ],
+      "priority/withdraw_stale_fact": [
+        0,
+        12
+      ]
+    }
+  },
+  "sources": {
+    "VN51": {
+      "ACTION_CANDIDATE": 162,
+      "CONTEXT_ONLY": 1418,
+      "CONTRAST_ONLY": 109,
+      "NO_LOCATOR": 281
+    },
+    "VN51_reset": {
+      "ACTION_CANDIDATE": 61,
+      "CONTEXT_ONLY": 647,
+      "CONTRAST_ONLY": 58,
+      "NO_LOCATOR": 128
+    },
+    "VN61": {
+      "ACTION_CANDIDATE": 173,
+      "CONTEXT_ONLY": 1565,
+      "CONTRAST_ONLY": 146,
+      "NO_LOCATOR": 300
+    },
+    "VN61_reset": {
+      "ACTION_CANDIDATE": 66,
+      "CONTEXT_ONLY": 730,
+      "CONTRAST_ONLY": 78,
+      "NO_LOCATOR": 134
+    },
+    "local": {
+      "ACTION_CANDIDATE": 194,
+      "CONTEXT_ONLY": 1808,
+      "CONTRAST_ONLY": 159,
+      "NO_LOCATOR": 327
+    },
+    "VN7": {
+      "ACTION_CANDIDATE": 194,
+      "CONTEXT_ONLY": 1808,
+      "CONTRAST_ONLY": 159,
+      "NO_LOCATOR": 327
+    },
+    "rules": {
+      "ACTION_CANDIDATE": 194,
+      "CONTEXT_ONLY": 1808,
+      "CONTRAST_ONLY": 159,
+      "NO_LOCATOR": 327
+    },
+    "bm25": {
+      "ACTION_CANDIDATE": 194,
+      "CONTEXT_ONLY": 1808,
+      "CONTRAST_ONLY": 159,
+      "NO_LOCATOR": 327
+    },
+    "gemini": {
+      "ACTION_CANDIDATE": 194,
+      "CONTEXT_ONLY": 1808,
+      "CONTRAST_ONLY": 159,
+      "NO_LOCATOR": 327
+    },
+    "VN7_reset": {
+      "ACTION_CANDIDATE": 71,
+      "CONTEXT_ONLY": 789,
+      "CONTRAST_ONLY": 80,
+      "NO_LOCATOR": 157
+    }
+  },
+  "paired": {
+    "VN51": {
+      "gains": [
+        "BANK-04",
+        "BANK-05",
+        "BANK-10",
+        "BANK-13",
+        "BANK-17",
+        "BANK-18",
+        "SHOP-02",
+        "SHOP-09",
+        "SHOP-11",
+        "SHOP-14",
+        "SHOP-15",
+        "SHOP-16",
+        "SHOP-17",
+        "SHOP-19",
+        "SHOP-20",
+        "EDU-04",
+        "EDU-11",
+        "EDU-12",
+        "EDU-13",
+        "EDU-15",
+        "EDU-16",
+        "EDU-17",
+        "EDU-20",
+        "RECOVERY-01",
+        "RECOVERY-03",
+        "RECOVERY-08",
+        "RECOVERY-09",
+        "RECOVERY-11",
+        "RECOVERY-14",
+        "DELIVERY-05",
+        "DELIVERY-06",
+        "DELIVERY-08",
+        "DELIVERY-13",
+        "DELIVERY-14",
+        "DELIVERY-15",
+        "DELIVERY-17",
+        "DELIVERY-20",
+        "SOCIAL-03",
+        "SOCIAL-04",
+        "SOCIAL-06",
+        "SOCIAL-07",
+        "SOCIAL-08",
+        "SOCIAL-09",
+        "SOCIAL-15",
+        "SOCIAL-19",
+        "TRAVEL-03",
+        "TRAVEL-05",
+        "TRAVEL-06",
+        "TRAVEL-11",
+        "TRAVEL-12",
+        "TRAVEL-18",
+        "LOAN-10",
+        "LOAN-12",
+        "LOAN-14",
+        "LOAN-17",
+        "LOAN-18",
+        "PUBLIC-03",
+        "PUBLIC-07",
+        "PUBLIC-09",
+        "PUBLIC-17",
+        "PUBLIC-19",
+        "JOB-03",
+        "JOB-11",
+        "JOB-15",
+        "JOB-19",
+        "INVEST-02",
+        "INVEST-04",
+        "INVEST-05",
+        "INVEST-06",
+        "INVEST-07",
+        "INVEST-09",
+        "INVEST-12",
+        "INVEST-13",
+        "REWARD-01",
+        "REWARD-05",
+        "REWARD-10",
+        "REWARD-12",
+        "REWARD-13",
+        "REWARD-15",
+        "REWARD-16",
+        "REWARD-17",
+        "REWARD-18",
+        "REWARD-20"
+      ],
+      "losses": [
+        "DELIVERY-09",
+        "SOCIAL-10",
+        "LOAN-16",
+        "PUBLIC-05"
+      ],
+      "both_failed": [
+        "BANK-06",
+        "BANK-08",
+        "BANK-14",
+        "BANK-15",
+        "SHOP-01",
+        "SHOP-06",
+        "SHOP-08",
+        "SHOP-13",
+        "EDU-01",
+        "RECOVERY-02",
+        "RECOVERY-04",
+        "RECOVERY-05",
+        "RECOVERY-06",
+        "RECOVERY-07",
+        "RECOVERY-12",
+        "RECOVERY-13",
+        "RECOVERY-16",
+        "RECOVERY-17",
+        "RECOVERY-19",
+        "RECOVERY-20",
+        "DELIVERY-01",
+        "DELIVERY-04",
+        "DELIVERY-10",
+        "DELIVERY-12",
+        "DELIVERY-19",
+        "SOCIAL-02",
+        "SOCIAL-11",
+        "SOCIAL-12",
+        "SOCIAL-16",
+        "SOCIAL-17",
+        "SOCIAL-20",
+        "TRAVEL-01",
+        "TRAVEL-02",
+        "TRAVEL-04",
+        "TRAVEL-07",
+        "TRAVEL-08",
+        "TRAVEL-09",
+        "TRAVEL-10",
+        "TRAVEL-13",
+        "TRAVEL-15",
+        "TRAVEL-16",
+        "TRAVEL-17",
+        "TRAVEL-19",
+        "TRAVEL-20",
+        "LOAN-02",
+        "LOAN-04",
+        "LOAN-08",
+        "LOAN-19",
+        "LOAN-20",
+        "PUBLIC-01",
+        "PUBLIC-02",
+        "PUBLIC-04",
+        "PUBLIC-08",
+        "PUBLIC-10",
+        "PUBLIC-16",
+        "JOB-01",
+        "JOB-02",
+        "JOB-04",
+        "JOB-05",
+        "JOB-06",
+        "JOB-07",
+        "JOB-08",
+        "JOB-09",
+        "JOB-10",
+        "JOB-12",
+        "JOB-13",
+        "JOB-14",
+        "JOB-20",
+        "INVEST-15",
+        "INVEST-20",
+        "REWARD-04",
+        "REWARD-06",
+        "REWARD-08",
+        "REWARD-19"
+      ],
+      "both_passed": [
+        "BANK-01",
+        "BANK-02",
+        "BANK-03",
+        "BANK-07",
+        "BANK-09",
+        "BANK-11",
+        "BANK-12",
+        "BANK-16",
+        "BANK-19",
+        "BANK-20",
+        "SHOP-03",
+        "SHOP-04",
+        "SHOP-05",
+        "SHOP-07",
+        "SHOP-10",
+        "SHOP-12",
+        "SHOP-18",
+        "EDU-02",
+        "EDU-03",
+        "EDU-05",
+        "EDU-06",
+        "EDU-07",
+        "EDU-08",
+        "EDU-09",
+        "EDU-10",
+        "EDU-14",
+        "EDU-18",
+        "EDU-19",
+        "RECOVERY-10",
+        "RECOVERY-15",
+        "RECOVERY-18",
+        "DELIVERY-02",
+        "DELIVERY-03",
+        "DELIVERY-07",
+        "DELIVERY-11",
+        "DELIVERY-16",
+        "DELIVERY-18",
+        "SOCIAL-01",
+        "SOCIAL-05",
+        "SOCIAL-13",
+        "SOCIAL-14",
+        "SOCIAL-18",
+        "TRAVEL-14",
+        "LOAN-01",
+        "LOAN-03",
+        "LOAN-05",
+        "LOAN-06",
+        "LOAN-07",
+        "LOAN-09",
+        "LOAN-11",
+        "LOAN-13",
+        "LOAN-15",
+        "PUBLIC-06",
+        "PUBLIC-11",
+        "PUBLIC-12",
+        "PUBLIC-13",
+        "PUBLIC-14",
+        "PUBLIC-15",
+        "PUBLIC-18",
+        "PUBLIC-20",
+        "JOB-16",
+        "JOB-17",
+        "JOB-18",
+        "INVEST-01",
+        "INVEST-03",
+        "INVEST-08",
+        "INVEST-10",
+        "INVEST-11",
+        "INVEST-14",
+        "INVEST-16",
+        "INVEST-17",
+        "INVEST-18",
+        "INVEST-19",
+        "REWARD-02",
+        "REWARD-03",
+        "REWARD-07",
+        "REWARD-09",
+        "REWARD-11",
+        "REWARD-14"
+      ],
+      "delta_pp": 32.92,
+      "pair_ci95_pp": [
+        26.67,
+        39.17
+      ],
+      "topic_ci95_pp": [
+        27.5,
+        38.33
+      ]
+    },
+    "VN61": {
+      "gains": [
+        "BANK-02",
+        "BANK-04",
+        "BANK-13",
+        "BANK-17",
+        "BANK-18",
+        "SHOP-02",
+        "SHOP-07",
+        "SHOP-11",
+        "SHOP-14",
+        "SHOP-15",
+        "SHOP-17",
+        "SHOP-19",
+        "SHOP-20",
+        "EDU-04",
+        "EDU-13",
+        "EDU-15",
+        "EDU-16",
+        "EDU-17",
+        "EDU-20",
+        "RECOVERY-01",
+        "RECOVERY-08",
+        "RECOVERY-09",
+        "RECOVERY-10",
+        "RECOVERY-11",
+        "RECOVERY-14",
+        "DELIVERY-05",
+        "DELIVERY-06",
+        "DELIVERY-14",
+        "DELIVERY-17",
+        "DELIVERY-20",
+        "SOCIAL-06",
+        "TRAVEL-05",
+        "TRAVEL-06",
+        "TRAVEL-12",
+        "TRAVEL-18",
+        "LOAN-12",
+        "LOAN-14",
+        "LOAN-18",
+        "PUBLIC-03",
+        "PUBLIC-07",
+        "PUBLIC-17",
+        "PUBLIC-19",
+        "JOB-03",
+        "JOB-11",
+        "JOB-15",
+        "INVEST-02",
+        "INVEST-05",
+        "INVEST-06",
+        "INVEST-07",
+        "INVEST-14",
+        "INVEST-18",
+        "REWARD-01",
+        "REWARD-02",
+        "REWARD-03",
+        "REWARD-05",
+        "REWARD-07",
+        "REWARD-10",
+        "REWARD-12",
+        "REWARD-15",
+        "REWARD-16",
+        "REWARD-17",
+        "REWARD-18",
+        "REWARD-20"
+      ],
+      "losses": [
+        "SOCIAL-10",
+        "INVEST-15"
+      ],
+      "both_failed": [
+        "BANK-06",
+        "BANK-08",
+        "BANK-14",
+        "BANK-15",
+        "SHOP-01",
+        "SHOP-06",
+        "SHOP-08",
+        "SHOP-13",
+        "EDU-01",
+        "RECOVERY-02",
+        "RECOVERY-04",
+        "RECOVERY-05",
+        "RECOVERY-06",
+        "RECOVERY-07",
+        "RECOVERY-12",
+        "RECOVERY-13",
+        "RECOVERY-16",
+        "RECOVERY-17",
+        "RECOVERY-19",
+        "RECOVERY-20",
+        "DELIVERY-01",
+        "DELIVERY-04",
+        "DELIVERY-09",
+        "DELIVERY-10",
+        "DELIVERY-12",
+        "DELIVERY-19",
+        "SOCIAL-02",
+        "SOCIAL-11",
+        "SOCIAL-12",
+        "SOCIAL-16",
+        "SOCIAL-17",
+        "SOCIAL-20",
+        "TRAVEL-01",
+        "TRAVEL-02",
+        "TRAVEL-04",
+        "TRAVEL-07",
+        "TRAVEL-08",
+        "TRAVEL-09",
+        "TRAVEL-10",
+        "TRAVEL-13",
+        "TRAVEL-15",
+        "TRAVEL-16",
+        "TRAVEL-17",
+        "TRAVEL-19",
+        "TRAVEL-20",
+        "LOAN-02",
+        "LOAN-04",
+        "LOAN-08",
+        "LOAN-16",
+        "LOAN-19",
+        "LOAN-20",
+        "PUBLIC-01",
+        "PUBLIC-02",
+        "PUBLIC-04",
+        "PUBLIC-05",
+        "PUBLIC-08",
+        "PUBLIC-10",
+        "PUBLIC-16",
+        "JOB-01",
+        "JOB-02",
+        "JOB-04",
+        "JOB-05",
+        "JOB-06",
+        "JOB-07",
+        "JOB-08",
+        "JOB-09",
+        "JOB-10",
+        "JOB-12",
+        "JOB-13",
+        "JOB-14",
+        "JOB-20",
+        "INVEST-20",
+        "REWARD-04",
+        "REWARD-06",
+        "REWARD-08",
+        "REWARD-19"
+      ],
+      "both_passed": [
+        "BANK-01",
+        "BANK-03",
+        "BANK-05",
+        "BANK-07",
+        "BANK-09",
+        "BANK-10",
+        "BANK-11",
+        "BANK-12",
+        "BANK-16",
+        "BANK-19",
+        "BANK-20",
+        "SHOP-03",
+        "SHOP-04",
+        "SHOP-05",
+        "SHOP-09",
+        "SHOP-10",
+        "SHOP-12",
+        "SHOP-16",
+        "SHOP-18",
+        "EDU-02",
+        "EDU-03",
+        "EDU-05",
+        "EDU-06",
+        "EDU-07",
+        "EDU-08",
+        "EDU-09",
+        "EDU-10",
+        "EDU-11",
+        "EDU-12",
+        "EDU-14",
+        "EDU-18",
+        "EDU-19",
+        "RECOVERY-03",
+        "RECOVERY-15",
+        "RECOVERY-18",
+        "DELIVERY-02",
+        "DELIVERY-03",
+        "DELIVERY-07",
+        "DELIVERY-08",
+        "DELIVERY-11",
+        "DELIVERY-13",
+        "DELIVERY-15",
+        "DELIVERY-16",
+        "DELIVERY-18",
+        "SOCIAL-01",
+        "SOCIAL-03",
+        "SOCIAL-04",
+        "SOCIAL-05",
+        "SOCIAL-07",
+        "SOCIAL-08",
+        "SOCIAL-09",
+        "SOCIAL-13",
+        "SOCIAL-14",
+        "SOCIAL-15",
+        "SOCIAL-18",
+        "SOCIAL-19",
+        "TRAVEL-03",
+        "TRAVEL-11",
+        "TRAVEL-14",
+        "LOAN-01",
+        "LOAN-03",
+        "LOAN-05",
+        "LOAN-06",
+        "LOAN-07",
+        "LOAN-09",
+        "LOAN-10",
+        "LOAN-11",
+        "LOAN-13",
+        "LOAN-15",
+        "LOAN-17",
+        "PUBLIC-06",
+        "PUBLIC-09",
+        "PUBLIC-11",
+        "PUBLIC-12",
+        "PUBLIC-13",
+        "PUBLIC-14",
+        "PUBLIC-15",
+        "PUBLIC-18",
+        "PUBLIC-20",
+        "JOB-16",
+        "JOB-17",
+        "JOB-18",
+        "JOB-19",
+        "INVEST-01",
+        "INVEST-03",
+        "INVEST-04",
+        "INVEST-08",
+        "INVEST-09",
+        "INVEST-10",
+        "INVEST-11",
+        "INVEST-12",
+        "INVEST-13",
+        "INVEST-16",
+        "INVEST-17",
+        "INVEST-19",
+        "REWARD-09",
+        "REWARD-11",
+        "REWARD-13",
+        "REWARD-14"
+      ],
+      "delta_pp": 25.42,
+      "pair_ci95_pp": [
+        20.0,
+        31.25
+      ],
+      "topic_ci95_pp": [
+        17.92,
+        33.75
+      ]
+    }
+  },
+  "ablation": {
+    "rules": {
+      "hybrid_gained": [],
+      "hybrid_lost": [],
+      "changed_top": 1282,
+      "changed_dense": 775,
+      "changed_turns": 0
+    },
+    "bm25": {
+      "hybrid_gained": [],
+      "hybrid_lost": [],
+      "changed_top": 750,
+      "changed_dense": 775,
+      "changed_turns": 0
+    },
+    "gemini": {
+      "hybrid_gained": [],
+      "hybrid_lost": [],
+      "changed_top": 1263,
+      "changed_dense": 0,
+      "changed_turns": 0
+    },
+    "local": {
+      "hybrid_gained": [],
+      "hybrid_lost": [],
+      "changed_top": 750,
+      "changed_dense": 775,
+      "changed_turns": 0
+    }
+  }
+}

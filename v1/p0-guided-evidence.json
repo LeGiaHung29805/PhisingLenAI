@@ -1,0 +1,1363 @@
+{
+  "build_sha256": "c36cf0c075ecdd7fbed159b34bebb61572ef135517a3cd8ea77ea2324fd91fe4",
+  "pg16": {
+    "pytest": 895,
+    "operations": 60,
+    "http": {
+      "POST /api/v1/phishing/analyze": {
+        "200": 413,
+        "401": 2,
+        "403": 2,
+        "404": 4,
+        "409": 3,
+        "410": 1,
+        "422": 12,
+        "503": 37
+      },
+      "POST /api/v1/phishing/analyze/batch": {
+        "200": 4,
+        "401": 2,
+        "422": 4,
+        "429": 1
+      },
+      "POST /api/v1/phishing/verify/start": {
+        "200": 263,
+        "401": 2,
+        "404": 2,
+        "409": 1,
+        "410": 3,
+        "422": 3
+      },
+      "POST /api/v1/phishing/verify/answer": {
+        "200": 323,
+        "401": 2,
+        "403": 2,
+        "404": 1,
+        "409": 25,
+        "410": 8,
+        "422": 14,
+        "500": 2
+      },
+      "GET /api/v1/phishing/assessments/{id}": {
+        "200": 236,
+        "401": 2,
+        "404": 7,
+        "410": 9,
+        "422": 1
+      },
+      "DELETE /api/v1/phishing/assessments/{id}": {
+        "204": 7,
+        "401": 2,
+        "404": 1,
+        "410": 1,
+        "422": 1
+      },
+      "POST /api/v1/phishing/feedback": {
+        "202": 16,
+        "401": 2,
+        "404": 1,
+        "409": 1,
+        "410": 2,
+        "422": 11
+      },
+      "GET /api/v1/phishing/health": {
+        "200": 6
+      },
+      "GET /api/v1/phishing/ready": {
+        "200": 4,
+        "503": 20
+      },
+      "GET /api/v1/admin/monitoring/traces/{id}": {
+        "200": 82,
+        "401": 2,
+        "403": 8,
+        "404": 21,
+        "422": 4,
+        "503": 2
+      },
+      "POST /api/v1/admin/knowledge/review": {
+        "200": 142,
+        "401": 2,
+        "403": 1,
+        "409": 3
+      },
+      "POST /api/v1/admin/knowledge/publish": {
+        "200": 138,
+        "401": 2,
+        "409": 6,
+        "503": 1
+      },
+      "POST /api/v1/admin/models/promote": {
+        "200": 5,
+        "401": 2,
+        "403": 4,
+        "409": 6,
+        "422": 1
+      },
+      "POST /api/v1/admin/rollback": {
+        "200": 6,
+        "401": 2,
+        "403": 2,
+        "409": 6
+      },
+      "DELETE /api/v1/phishing/verify/sessions/{id}": {
+        "204": 11,
+        "401": 2,
+        "404": 1,
+        "422": 1
+      },
+      "GET /api/v1/context/cards": {
+        "200": 4,
+        "401": 1,
+        "403": 1,
+        "422": 1
+      },
+      "POST /api/v1/context/decision": {
+        "200": 4,
+        "401": 1,
+        "403": 3,
+        "404": 3,
+        "409": 1,
+        "422": 1
+      },
+      "GET /api/v1/phishing/assessments": {
+        "200": 7,
+        "401": 2,
+        "422": 5
+      },
+      "DELETE /api/v1/phishing/assessments": {
+        "202": 7,
+        "401": 2,
+        "422": 8
+      },
+      "GET /api/v1/phishing/deletions/{id}": {
+        "200": 6,
+        "401": 2,
+        "404": 1
+      },
+      "GET /api/v1/phishing/preferences": {
+        "200": 21,
+        "401": 2
+      },
+      "PATCH /api/v1/phishing/preferences": {
+        "200": 81,
+        "401": 2,
+        "409": 2,
+        "422": 4
+      },
+      "GET /api/v1/phishing/releases/current": {
+        "200": 6,
+        "401": 2,
+        "503": 7
+      },
+      "GET /api/v1/phishing/assessments/{assessment}/sessions/{session}/context": {
+        "200": 87,
+        "401": 3,
+        "403": 10,
+        "404": 2,
+        "410": 2,
+        "422": 1,
+        "429": 1
+      },
+      "DELETE /api/v1/phishing/assessments/{assessment}/sessions/{session}/context": {
+        "200": 2,
+        "401": 2,
+        "404": 1,
+        "409": 1
+      },
+      "POST /api/v1/phishing/assessments/{assessment}/sessions/{session}/context/proposals": {
+        "201": 102,
+        "401": 2,
+        "409": 2,
+        "422": 3
+      },
+      "POST /api/v1/phishing/assessments/{assessment}/sessions/{session}/context/confirm": {
+        "200": 84,
+        "401": 2,
+        "409": 9,
+        "410": 1,
+        "503": 1
+      },
+      "GET /api/v1/admin/monitoring/summary": {
+        "200": 13,
+        "401": 1
+      },
+      "GET /api/v1/admin/monitoring/traces": {
+        "200": 26,
+        "401": 1,
+        "403": 5,
+        "409": 3,
+        "422": 6
+      },
+      "GET /api/v1/admin/agentops": {
+        "200": 32,
+        "401": 1
+      },
+      "GET /api/v1/admin/llmops": {
+        "200": 4,
+        "401": 1
+      },
+      "GET /api/v1/admin/users": {
+        "200": 1,
+        "401": 1,
+        "404": 2,
+        "422": 1
+      },
+      "PATCH /api/v1/admin/users/{id}/state": {
+        "200": 3,
+        "401": 1,
+        "403": 2,
+        "409": 2,
+        "422": 1
+      },
+      "PUT /api/v1/admin/users/{id}/roles": {
+        "200": 2,
+        "401": 1,
+        "403": 3
+      },
+      "GET /api/v1/admin/sources": {
+        "200": 2,
+        "401": 2,
+        "403": 1,
+        "422": 1
+      },
+      "POST /api/v1/admin/sources": {
+        "200": 120,
+        "401": 2,
+        "403": 1,
+        "409": 2,
+        "422": 6
+      },
+      "PATCH /api/v1/admin/sources/{id}": {
+        "200": 123,
+        "401": 2,
+        "403": 1,
+        "409": 2,
+        "422": 1
+      },
+      "POST /api/v1/admin/knowledge/drafts": {
+        "200": 143,
+        "401": 2,
+        "403": 1,
+        "409": 3,
+        "422": 11
+      },
+      "GET /api/v1/admin/knowledge/releases": {
+        "200": 196,
+        "401": 2,
+        "403": 1,
+        "422": 1,
+        "503": 1
+      },
+      "POST /api/v1/admin/knowledge/revoke": {
+        "200": 19,
+        "401": 2,
+        "409": 3
+      },
+      "GET /api/v1/admin/feedback": {
+        "200": 1,
+        "401": 1
+      },
+      "POST /api/v1/admin/feedback/{id}/review": {
+        "200": 2,
+        "401": 1,
+        "403": 1,
+        "409": 1,
+        "503": 1
+      },
+      "GET /api/v1/admin/models": {
+        "200": 14,
+        "401": 2,
+        "403": 1,
+        "422": 4
+      },
+      "GET /api/v1/admin/ml/runs": {
+        "200": 1,
+        "401": 1,
+        "403": 1
+      },
+      "GET /api/v1/admin/collection/jobs": {
+        "200": 7,
+        "401": 1
+      },
+      "POST /api/v1/admin/collection/jobs": {
+        "200": 5,
+        "401": 1,
+        "403": 1,
+        "409": 2,
+        "422": 2
+      },
+      "POST /api/v1/admin/collection/jobs/{id}/stop": {
+        "200": 1,
+        "401": 1,
+        "409": 1
+      },
+      "GET /api/v1/admin/access": {
+        "200": 1,
+        "401": 2,
+        "403": 1
+      },
+      "GET /api/v1/admin/monitoring/compare": {
+        "200": 1,
+        "401": 1,
+        "404": 1
+      },
+      "GET /api/v1/admin/knowledge/gaps": {
+        "200": 2,
+        "401": 1,
+        "403": 2,
+        "422": 1
+      },
+      "POST /api/v1/admin/users/{id}/proposals": {
+        "200": 1,
+        "401": 1
+      },
+      "GET /api/v1/admin/monitoring/incidents": {
+        "200": 3,
+        "401": 1
+      },
+      "POST /api/v1/admin/monitoring/incidents/{id}/transition": {
+        "200": 10,
+        "401": 1,
+        "403": 4,
+        "409": 10
+      },
+      "GET /api/v1/admin/monitoring/controls": {
+        "200": 4,
+        "401": 1
+      },
+      "POST /api/v1/admin/monitoring/controls": {
+        "200": 8,
+        "401": 1,
+        "403": 2,
+        "409": 6
+      },
+      "GET /api/v1/admin/audit-events": {
+        "200": 2,
+        "401": 1,
+        "403": 1,
+        "422": 3
+      },
+      "GET /api/v1/admin/monitoring/quality": {
+        "200": 2,
+        "401": 1,
+        "403": 1,
+        "422": 2
+      },
+      "POST /api/v1/admin/monitoring/exports": {
+        "202": 5,
+        "401": 1,
+        "403": 1,
+        "409": 1,
+        "422": 1
+      },
+      "GET /api/v1/admin/monitoring/exports/{id}": {
+        "200": 1,
+        "401": 1
+      },
+      "GET /api/v1/admin/monitoring/exports/{id}/download": {
+        "200": 2,
+        "401": 1,
+        "403": 1,
+        "404": 2,
+        "410": 3,
+        "503": 1
+      }
+    },
+    "scenarios": [
+      "bias-counterpair",
+      "boundary-0.3499",
+      "boundary-0.35",
+      "boundary-0.6499",
+      "boundary-0.65",
+      "boundary-0.8499",
+      "boundary-0.85",
+      "delete-budget",
+      "duplicate-event",
+      "edit-answer",
+      "feedback-evidence",
+      "flow-guide",
+      "flow-job",
+      "flow-otp",
+      "flow-parcel",
+      "flow-qr",
+      "flow-short",
+      "foreign-owner",
+      "global-off",
+      "html-too-large",
+      "kb-new-session",
+      "new-events",
+      "no-model",
+      "resume",
+      "revoked",
+      "timeout"
+    ],
+    "burst": [
+      {
+        "concurrency": 1,
+        "n": 60,
+        "elapsed_s": 2.106,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 33.32,
+        "p95_ms": 46.83,
+        "p99_ms": 61.52,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 60,
+        "elapsed_s": 0.498,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 62.83,
+        "p95_ms": 109.0,
+        "p99_ms": 241.59,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 30,
+        "n": 60,
+        "elapsed_s": 0.413,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 118.86,
+        "p95_ms": 180.12,
+        "p99_ms": 198.94,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 1,
+        "n": 60,
+        "elapsed_s": 2.665,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 41.61,
+        "p95_ms": 63.5,
+        "p99_ms": 82.85,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 60,
+        "elapsed_s": 0.505,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 79.43,
+        "p95_ms": 87.25,
+        "p99_ms": 117.27,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 30,
+        "n": 60,
+        "elapsed_s": 0.485,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 131.97,
+        "p95_ms": 202.37,
+        "p99_ms": 273.83,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 30,
+        "elapsed_s": 2.474,
+        "codes": {
+          "200": 30
+        },
+        "p50_ms": 764.21,
+        "p95_ms": 983.21,
+        "p99_ms": 1191.71,
+        "mode": "SUPPORT",
+        "accounts": 10
+      }
+    ],
+    "replay-016": {
+      "scenario": "run016",
+      "mode": "RESEARCH_ONLY",
+      "synthetic_pairs": 12,
+      "assessments": 24,
+      "checked_traces": 24,
+      "ingress": {
+        "expected": 170,
+        "complete": 170,
+        "unregistered": 0
+      },
+      "grounded": 98,
+      "signals": 114,
+      "invalid_links": 0,
+      "context": {
+        "proposed": 7,
+        "accepted": 7,
+        "pending": 0,
+        "expired": 0,
+        "invalidated": 0,
+        "missing": 0,
+        "acceptance": 1.0,
+        "expiry_rate": 0.0,
+        "writes": 11,
+        "write_failures": 0,
+        "write_rejected": 0,
+        "failure_rate": 0.0,
+        "committed": 11,
+        "edit_rate": 0.0,
+        "withdrawal_rate": 0.0
+      },
+      "advice": [
+        {
+          "code": "GENERAL",
+          "n": 17
+        },
+        {
+          "code": "TEMPLATE",
+          "n": 7
+        }
+      ],
+      "lookup": [
+        {
+          "code": "OFF",
+          "n": 17
+        },
+        {
+          "code": "MATCH",
+          "n": 7
+        }
+      ],
+      "rereads": 48,
+      "zero": 24,
+      "reserved": 0,
+      "sent": 0
+    },
+    "trace-window": {
+      "scenario": "A-03",
+      "method": "local_serial_testclient",
+      "attempts": 2001,
+      "events": 6003,
+      "late_arrivals": 1,
+      "page_limit": 100,
+      "pages": 20,
+      "distinct": 2000,
+      "partial": true,
+      "exact_outside_cap": 1,
+      "refreshed": 2002,
+      "elapsed_ms": {
+        "summary": {
+          "n": 2,
+          "p50_ms": 212.12,
+          "p95_ms": 476.29,
+          "p99_ms": 476.29
+        },
+        "search_first": {
+          "n": 2,
+          "p50_ms": 17.61,
+          "p95_ms": 260.49,
+          "p99_ms": 260.49
+        },
+        "search_next": {
+          "n": 19,
+          "p50_ms": 40.98,
+          "p95_ms": 61.21,
+          "p99_ms": 61.21
+        },
+        "detail": {
+          "n": 21,
+          "p50_ms": 18.83,
+          "p95_ms": 21.54,
+          "p99_ms": 22.79
+        }
+      }
+    },
+    "triage": {
+      "correct": 20,
+      "rejected": 20,
+      "audited": 40,
+      "extra_sends": 0,
+      "automated_get_p95_ms": 24.66
+    },
+    "revocation": {
+      "n": 20,
+      "first_read_blocked": 20,
+      "sends": 0,
+      "after_ack_get_ms": {
+        "p50": 11.49,
+        "p95": 13.94,
+        "maximum": 18.07
+      }
+    }
+  },
+  "pg18": {
+    "pytest": 895,
+    "operations": 60,
+    "http": {
+      "POST /api/v1/phishing/analyze": {
+        "200": 413,
+        "401": 2,
+        "403": 2,
+        "404": 4,
+        "409": 3,
+        "410": 1,
+        "422": 12,
+        "503": 37
+      },
+      "POST /api/v1/phishing/analyze/batch": {
+        "200": 4,
+        "401": 2,
+        "422": 4,
+        "429": 1
+      },
+      "POST /api/v1/phishing/verify/start": {
+        "200": 263,
+        "401": 2,
+        "404": 2,
+        "409": 1,
+        "410": 3,
+        "422": 3
+      },
+      "POST /api/v1/phishing/verify/answer": {
+        "200": 323,
+        "401": 2,
+        "403": 2,
+        "404": 1,
+        "409": 25,
+        "410": 8,
+        "422": 14,
+        "500": 2
+      },
+      "GET /api/v1/phishing/assessments/{id}": {
+        "200": 236,
+        "401": 2,
+        "404": 7,
+        "410": 9,
+        "422": 1
+      },
+      "DELETE /api/v1/phishing/assessments/{id}": {
+        "204": 7,
+        "401": 2,
+        "404": 1,
+        "410": 1,
+        "422": 1
+      },
+      "POST /api/v1/phishing/feedback": {
+        "202": 16,
+        "401": 2,
+        "404": 1,
+        "409": 1,
+        "410": 2,
+        "422": 11
+      },
+      "GET /api/v1/phishing/health": {
+        "200": 6
+      },
+      "GET /api/v1/phishing/ready": {
+        "200": 4,
+        "503": 20
+      },
+      "GET /api/v1/admin/monitoring/traces/{id}": {
+        "200": 82,
+        "401": 2,
+        "403": 8,
+        "404": 21,
+        "422": 4,
+        "503": 2
+      },
+      "POST /api/v1/admin/knowledge/review": {
+        "200": 142,
+        "401": 2,
+        "403": 1,
+        "409": 3
+      },
+      "POST /api/v1/admin/knowledge/publish": {
+        "200": 138,
+        "401": 2,
+        "409": 6,
+        "503": 1
+      },
+      "POST /api/v1/admin/models/promote": {
+        "200": 5,
+        "401": 2,
+        "403": 4,
+        "409": 6,
+        "422": 1
+      },
+      "POST /api/v1/admin/rollback": {
+        "200": 6,
+        "401": 2,
+        "403": 2,
+        "409": 6
+      },
+      "DELETE /api/v1/phishing/verify/sessions/{id}": {
+        "204": 11,
+        "401": 2,
+        "404": 1,
+        "422": 1
+      },
+      "GET /api/v1/context/cards": {
+        "200": 4,
+        "401": 1,
+        "403": 1,
+        "422": 1
+      },
+      "POST /api/v1/context/decision": {
+        "200": 4,
+        "401": 1,
+        "403": 3,
+        "404": 3,
+        "409": 1,
+        "422": 1
+      },
+      "GET /api/v1/phishing/assessments": {
+        "200": 7,
+        "401": 2,
+        "422": 5
+      },
+      "DELETE /api/v1/phishing/assessments": {
+        "202": 7,
+        "401": 2,
+        "422": 8
+      },
+      "GET /api/v1/phishing/deletions/{id}": {
+        "200": 6,
+        "401": 2,
+        "404": 1
+      },
+      "GET /api/v1/phishing/preferences": {
+        "200": 21,
+        "401": 2
+      },
+      "PATCH /api/v1/phishing/preferences": {
+        "200": 81,
+        "401": 2,
+        "409": 2,
+        "422": 4
+      },
+      "GET /api/v1/phishing/releases/current": {
+        "200": 6,
+        "401": 2,
+        "503": 7
+      },
+      "GET /api/v1/phishing/assessments/{assessment}/sessions/{session}/context": {
+        "200": 87,
+        "401": 3,
+        "403": 10,
+        "404": 2,
+        "410": 2,
+        "422": 1,
+        "429": 1
+      },
+      "DELETE /api/v1/phishing/assessments/{assessment}/sessions/{session}/context": {
+        "200": 2,
+        "401": 2,
+        "404": 1,
+        "409": 1
+      },
+      "POST /api/v1/phishing/assessments/{assessment}/sessions/{session}/context/proposals": {
+        "201": 102,
+        "401": 2,
+        "409": 2,
+        "422": 3
+      },
+      "POST /api/v1/phishing/assessments/{assessment}/sessions/{session}/context/confirm": {
+        "200": 84,
+        "401": 2,
+        "409": 9,
+        "410": 1,
+        "503": 1
+      },
+      "GET /api/v1/admin/monitoring/summary": {
+        "200": 13,
+        "401": 1
+      },
+      "GET /api/v1/admin/monitoring/traces": {
+        "200": 26,
+        "401": 1,
+        "403": 5,
+        "409": 3,
+        "422": 6
+      },
+      "GET /api/v1/admin/agentops": {
+        "200": 32,
+        "401": 1
+      },
+      "GET /api/v1/admin/llmops": {
+        "200": 4,
+        "401": 1
+      },
+      "GET /api/v1/admin/users": {
+        "200": 1,
+        "401": 1,
+        "404": 2,
+        "422": 1
+      },
+      "PATCH /api/v1/admin/users/{id}/state": {
+        "200": 3,
+        "401": 1,
+        "403": 2,
+        "409": 2,
+        "422": 1
+      },
+      "PUT /api/v1/admin/users/{id}/roles": {
+        "200": 2,
+        "401": 1,
+        "403": 3
+      },
+      "GET /api/v1/admin/sources": {
+        "200": 2,
+        "401": 2,
+        "403": 1,
+        "422": 1
+      },
+      "POST /api/v1/admin/sources": {
+        "200": 120,
+        "401": 2,
+        "403": 1,
+        "409": 2,
+        "422": 6
+      },
+      "PATCH /api/v1/admin/sources/{id}": {
+        "200": 123,
+        "401": 2,
+        "403": 1,
+        "409": 2,
+        "422": 1
+      },
+      "POST /api/v1/admin/knowledge/drafts": {
+        "200": 143,
+        "401": 2,
+        "403": 1,
+        "409": 3,
+        "422": 11
+      },
+      "GET /api/v1/admin/knowledge/releases": {
+        "200": 196,
+        "401": 2,
+        "403": 1,
+        "422": 1,
+        "503": 1
+      },
+      "POST /api/v1/admin/knowledge/revoke": {
+        "200": 19,
+        "401": 2,
+        "409": 3
+      },
+      "GET /api/v1/admin/feedback": {
+        "200": 1,
+        "401": 1
+      },
+      "POST /api/v1/admin/feedback/{id}/review": {
+        "200": 2,
+        "401": 1,
+        "403": 1,
+        "409": 1,
+        "503": 1
+      },
+      "GET /api/v1/admin/models": {
+        "200": 14,
+        "401": 2,
+        "403": 1,
+        "422": 4
+      },
+      "GET /api/v1/admin/ml/runs": {
+        "200": 1,
+        "401": 1,
+        "403": 1
+      },
+      "GET /api/v1/admin/collection/jobs": {
+        "200": 7,
+        "401": 1
+      },
+      "POST /api/v1/admin/collection/jobs": {
+        "200": 5,
+        "401": 1,
+        "403": 1,
+        "409": 2,
+        "422": 2
+      },
+      "POST /api/v1/admin/collection/jobs/{id}/stop": {
+        "200": 1,
+        "401": 1,
+        "409": 1
+      },
+      "GET /api/v1/admin/access": {
+        "200": 1,
+        "401": 2,
+        "403": 1
+      },
+      "GET /api/v1/admin/monitoring/compare": {
+        "200": 1,
+        "401": 1,
+        "404": 1
+      },
+      "GET /api/v1/admin/knowledge/gaps": {
+        "200": 2,
+        "401": 1,
+        "403": 2,
+        "422": 1
+      },
+      "POST /api/v1/admin/users/{id}/proposals": {
+        "200": 1,
+        "401": 1
+      },
+      "GET /api/v1/admin/monitoring/incidents": {
+        "200": 3,
+        "401": 1
+      },
+      "POST /api/v1/admin/monitoring/incidents/{id}/transition": {
+        "200": 10,
+        "401": 1,
+        "403": 4,
+        "409": 10
+      },
+      "GET /api/v1/admin/monitoring/controls": {
+        "200": 4,
+        "401": 1
+      },
+      "POST /api/v1/admin/monitoring/controls": {
+        "200": 8,
+        "401": 1,
+        "403": 2,
+        "409": 6
+      },
+      "GET /api/v1/admin/audit-events": {
+        "200": 2,
+        "401": 1,
+        "403": 1,
+        "422": 3
+      },
+      "GET /api/v1/admin/monitoring/quality": {
+        "200": 2,
+        "401": 1,
+        "403": 1,
+        "422": 2
+      },
+      "POST /api/v1/admin/monitoring/exports": {
+        "202": 5,
+        "401": 1,
+        "403": 1,
+        "409": 1,
+        "422": 1
+      },
+      "GET /api/v1/admin/monitoring/exports/{id}": {
+        "200": 1,
+        "401": 1
+      },
+      "GET /api/v1/admin/monitoring/exports/{id}/download": {
+        "200": 2,
+        "401": 1,
+        "403": 1,
+        "404": 2,
+        "410": 3,
+        "503": 1
+      }
+    },
+    "scenarios": [
+      "bias-counterpair",
+      "boundary-0.3499",
+      "boundary-0.35",
+      "boundary-0.6499",
+      "boundary-0.65",
+      "boundary-0.8499",
+      "boundary-0.85",
+      "delete-budget",
+      "duplicate-event",
+      "edit-answer",
+      "feedback-evidence",
+      "flow-guide",
+      "flow-job",
+      "flow-otp",
+      "flow-parcel",
+      "flow-qr",
+      "flow-short",
+      "foreign-owner",
+      "global-off",
+      "html-too-large",
+      "kb-new-session",
+      "new-events",
+      "no-model",
+      "resume",
+      "revoked",
+      "timeout"
+    ],
+    "burst": [
+      {
+        "concurrency": 1,
+        "n": 60,
+        "elapsed_s": 3.849,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 63.34,
+        "p95_ms": 75.85,
+        "p99_ms": 85.2,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 60,
+        "elapsed_s": 0.66,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 80.84,
+        "p95_ms": 130.64,
+        "p99_ms": 158.32,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 30,
+        "n": 60,
+        "elapsed_s": 0.681,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 96.75,
+        "p95_ms": 190.84,
+        "p99_ms": 258.54,
+        "mode": "B1",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          0
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 1,
+        "n": 60,
+        "elapsed_s": 3.273,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 51.99,
+        "p95_ms": 70.77,
+        "p99_ms": 83.07,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 60,
+        "elapsed_s": 0.627,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 97.39,
+        "p95_ms": 120.86,
+        "p99_ms": 136.1,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 30,
+        "n": 60,
+        "elapsed_s": 0.612,
+        "codes": {
+          "200": 60
+        },
+        "p50_ms": 147.78,
+        "p95_ms": 276.01,
+        "p99_ms": 400.13,
+        "mode": "B3",
+        "users": 30,
+        "workers": 6,
+        "html_bytes": [
+          31,
+          36,
+          42,
+          43
+        ],
+        "parity": 60
+      },
+      {
+        "concurrency": 10,
+        "n": 30,
+        "elapsed_s": 3.002,
+        "codes": {
+          "200": 30
+        },
+        "p50_ms": 933.2,
+        "p95_ms": 1236.61,
+        "p99_ms": 1280.5,
+        "mode": "SUPPORT",
+        "accounts": 10
+      }
+    ],
+    "replay-016": {
+      "scenario": "run016",
+      "mode": "RESEARCH_ONLY",
+      "synthetic_pairs": 12,
+      "assessments": 24,
+      "checked_traces": 24,
+      "ingress": {
+        "expected": 170,
+        "complete": 170,
+        "unregistered": 0
+      },
+      "grounded": 98,
+      "signals": 114,
+      "invalid_links": 0,
+      "context": {
+        "proposed": 7,
+        "accepted": 7,
+        "pending": 0,
+        "expired": 0,
+        "invalidated": 0,
+        "missing": 0,
+        "acceptance": 1.0,
+        "expiry_rate": 0.0,
+        "writes": 11,
+        "write_failures": 0,
+        "write_rejected": 0,
+        "failure_rate": 0.0,
+        "committed": 11,
+        "edit_rate": 0.0,
+        "withdrawal_rate": 0.0
+      },
+      "advice": [
+        {
+          "code": "GENERAL",
+          "n": 17
+        },
+        {
+          "code": "TEMPLATE",
+          "n": 7
+        }
+      ],
+      "lookup": [
+        {
+          "code": "OFF",
+          "n": 17
+        },
+        {
+          "code": "MATCH",
+          "n": 7
+        }
+      ],
+      "rereads": 48,
+      "zero": 24,
+      "reserved": 0,
+      "sent": 0
+    },
+    "trace-window": {
+      "scenario": "A-03",
+      "method": "local_serial_testclient",
+      "attempts": 2001,
+      "events": 6003,
+      "late_arrivals": 1,
+      "page_limit": 100,
+      "pages": 20,
+      "distinct": 2000,
+      "partial": true,
+      "exact_outside_cap": 1,
+      "refreshed": 2002,
+      "elapsed_ms": {
+        "summary": {
+          "n": 2,
+          "p50_ms": 306.06,
+          "p95_ms": 567.4,
+          "p99_ms": 567.4
+        },
+        "search_first": {
+          "n": 2,
+          "p50_ms": 27.74,
+          "p95_ms": 381.19,
+          "p99_ms": 381.19
+        },
+        "search_next": {
+          "n": 19,
+          "p50_ms": 44.44,
+          "p95_ms": 55.93,
+          "p99_ms": 55.93
+        },
+        "detail": {
+          "n": 21,
+          "p50_ms": 30.77,
+          "p95_ms": 34.97,
+          "p99_ms": 36.01
+        }
+      }
+    },
+    "triage": {
+      "correct": 20,
+      "rejected": 20,
+      "audited": 40,
+      "extra_sends": 0,
+      "automated_get_p95_ms": 43.49
+    },
+    "revocation": {
+      "n": 20,
+      "first_read_blocked": 20,
+      "sends": 0,
+      "after_ack_get_ms": {
+        "p50": 19.62,
+        "p95": 25.86,
+        "maximum": 34.17
+      }
+    }
+  },
+  "user": {
+    "axe": 31,
+    "widths": [
+      360,
+      390,
+      1024,
+      1440
+    ],
+    "views": [
+      "01-login",
+      "02-empty",
+      "03-result",
+      "04-evidence",
+      "05-mobile",
+      "06-denied",
+      "07-mobile-result",
+      "08-fallback",
+      "10-trace",
+      "11-missing",
+      "12-batch",
+      "13-no-evidence",
+      "14-critical",
+      "m10-settings-desktop",
+      "v1-context-edit-desktop",
+      "m10-confirm-desktop",
+      "m12-version-desktop",
+      "m10-edit-desktop",
+      "m10-history-desktop",
+      "m10-feedback-desktop",
+      "m12-concise-desktop",
+      "m10-delete-desktop",
+      "m10-settings-mobile",
+      "v1-context-edit-mobile",
+      "m10-confirm-mobile",
+      "m12-version-mobile",
+      "m10-edit-mobile",
+      "m10-history-mobile",
+      "m10-feedback-mobile",
+      "m12-concise-mobile",
+      "m10-delete-mobile"
+    ]
+  },
+  "admin": {
+    "axe": 20,
+    "widths": [
+      360,
+      1440
+    ],
+    "views": [
+      "m11-01-dashboard",
+      "m11-02-compare",
+      "m11-03-before-p1",
+      "m11-04-503",
+      "m11-05-agentops",
+      "m11-06-llmops",
+      "m11-07-incidents",
+      "m11-08-confirm",
+      "m11-20-jobs-empty",
+      "m11-18-collection",
+      "m11-19-cards",
+      "m11-21-cards-mobile",
+      "m11-09-knowledge",
+      "m11-10-mobile",
+      "m11-16-release-history",
+      "m11-11-audit",
+      "m11-12-trace-mobile",
+      "m11-13-quality",
+      "m11-15-download",
+      "m11-14-denied"
+    ]
+  },
+  "xai": {
+    "axe": 6,
+    "widths": [
+      390,
+      1440
+    ],
+    "views": [
+      "real-B1-1440",
+      "real-B3-1440",
+      "observations-only-1440",
+      "real-B1-390",
+      "real-B3-390",
+      "observations-only-390"
+    ]
+  }
+}

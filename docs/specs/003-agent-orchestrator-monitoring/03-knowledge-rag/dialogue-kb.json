@@ -1,0 +1,1009 @@
+{
+  "edition": "VN-DIALOGUE-1",
+  "state": "DRAFT_ONLY",
+  "base": "SITE-VI-3.1",
+  "sources": {
+    "BIDV": "https://bidv.com.vn/vn/hoi-va-dap",
+    "MOMO": "https://developers.momo.vn/v3/vi/docs/payment/api/payment-api/refund/"
+  },
+  "groups": {
+    "BANK": {
+      "topic": [
+        "ngân hàng",
+        "lệnh chuyển",
+        "giao dịch",
+        "biến động số dư",
+        "lệnh ck",
+        "lệnh chuyển khoản",
+        "chuyển tiền ngân hàng",
+        "trừ tiền"
+      ],
+      "questions": [
+        "Trạng thái của lệnh chuyển trên ứng dụng ngân hàng hiện ra sao?",
+        "Bên nhận đã báo nhận tiền chưa?"
+      ],
+      "states": {
+        "PENDING": {
+          "slot": 0,
+          "cues": [
+            "đang xử lý",
+            "đang chờ xử lý",
+            "lệnh chờ",
+            "chờ xử lý",
+            "lệnh đang treo"
+          ],
+          "ack": "Lệnh chuyển còn chờ xử lý.",
+          "action": "Kiểm tra trạng thái trong lịch sử giao dịch trước khi tạo lệnh khác.",
+          "reference": "BIDV"
+        },
+        "DEBITED": {
+          "slot": 0,
+          "cues": [
+            "đã trừ tiền",
+            "bị trừ tiền",
+            "trừ tiền rồi",
+            "đã trừ vào tài khoản",
+            "tiền đã bị trừ",
+            "trừ tiền r",
+            "đã trừ rồi"
+          ],
+          "ack": "Tài khoản đã bị trừ tiền.",
+          "action": "Đừng chuyển lại cùng khoản. Nếu trạng thái chưa khớp, yêu cầu ngân hàng tra soát.",
+          "reference": "BIDV"
+        },
+        "NOT_RECEIVED": {
+          "slot": 1,
+          "cues": [
+            "bên kia chưa nhận",
+            "người nhận chưa nhận",
+            "chưa thấy tiền vào",
+            "bên nhận chưa thấy",
+            "bên nhận chưa nhận",
+            "đầu kia chưa nhận",
+            "người ta chưa nhận",
+            "bên kia chưa thấy tiền",
+            "bên nhận chưa báo có",
+            "bên nhận chưa có tiền"
+          ],
+          "ack": "Bên nhận báo chưa thấy tiền.",
+          "action": "Đối chiếu đúng giao dịch với ngân hàng thay vì dựa vào tin nhắn.",
+          "reference": "BIDV"
+        },
+        "RECEIVED": {
+          "slot": 1,
+          "cues": [
+            "bên kia nhận rồi",
+            "người nhận đã nhận",
+            "bên nhận báo có",
+            "đã thấy tiền vào",
+            "bên kia đã nhận",
+            "bên nhận đã nhận"
+          ],
+          "ack": "Bạn cho biết phía nhận đã thấy tiền.",
+          "action": "Đối chiếu với lịch sử giao dịch, không cần chuyển thêm cho cùng yêu cầu.",
+          "reference": "BIDV"
+        }
+      }
+    },
+    "DELIVERY": {
+      "topic": [
+        "giao hàng",
+        "kiện hàng",
+        "bưu kiện",
+        "shipper",
+        "bưu gửi",
+        "mã vận đơn"
+      ],
+      "questions": [
+        "Bạn đang đối chiếu một kiện cụ thể hay có nhiều kiện dễ lẫn?",
+        "Mã trên tin có trùng với kiện đang kiểm tra không?"
+      ],
+      "states": {
+        "MULTIPLE": {
+          "slot": 0,
+          "cues": [
+            "hai kiện",
+            "nhiều kiện",
+            "mấy kiện",
+            "hai đơn",
+            "đơn trùng tên",
+            "trùng tên người nhận",
+            "trùng tên"
+          ],
+          "ack": "Có nhiều kiện có thể bị nhầm.",
+          "action": "Tách từng kiện bằng mã trong ứng dụng của bên vận chuyển, đừng chỉ so tên người nhận.",
+          "reference": "EX003:21"
+        },
+        "ONE": {
+          "slot": 0,
+          "cues": [
+            "chỉ một kiện",
+            "một kiện thôi",
+            "chỉ có một đơn",
+            "đúng một kiện"
+          ],
+          "ack": "Bạn đang kiểm tra một kiện cụ thể.",
+          "action": "Đối chiếu thông báo với hành trình của kiện đó ở kênh vận chuyển.",
+          "reference": "EX003:22"
+        },
+        "MISMATCH": {
+          "slot": 1,
+          "cues": [
+            "mã khác",
+            "khác mã",
+            "mã không khớp",
+            "sai mã",
+            "mã không trùng"
+          ],
+          "ack": "Mã bưu gửi không khớp.",
+          "action": "Đừng sửa địa chỉ hoặc trả phí theo thông báo có mã khác.",
+          "reference": "EX013:90"
+        },
+        "MATCH": {
+          "slot": 1,
+          "cues": [
+            "mã đúng",
+            "đúng mã",
+            "mã trùng",
+            "mã khớp"
+          ],
+          "ack": "Mã kiện trùng với đơn đang xét.",
+          "action": "Vẫn cần đối chiếu khoản thu hoặc yêu cầu sửa địa chỉ riêng với đơn vị giao hàng.",
+          "reference": "EX013:92"
+        }
+      }
+    },
+    "PUBLIC": {
+      "topic": [
+        "dịch vụ công",
+        "vssid",
+        "định danh",
+        "cán bộ thuế",
+        "bảo hiểm xã hội",
+        "vneid"
+      ],
+      "questions": [
+        "Ứng dụng đã được cấp quyền trợ năng hoặc điều khiển máy chưa?",
+        "Tệp đã cài xong hay mới tải về?"
+      ],
+      "states": {
+        "REQUESTED": {
+          "slot": 0,
+          "cues": [
+            "đòi quyền trợ năng",
+            "hỏi quyền trợ năng",
+            "chưa cấp quyền",
+            "chưa bật trợ năng",
+            "chưa cho điều khiển",
+            "chưa bật quyền",
+            "chưa cho truy cập"
+          ],
+          "ack": "Chưa có xác nhận đã cấp quyền cho ứng dụng.",
+          "action": "Không bật trợ năng theo yêu cầu lạ. Kiểm tra nguồn ứng dụng qua cơ quan liên quan.",
+          "reference": "EX021:15"
+        },
+        "GRANTED": {
+          "slot": 0,
+          "cues": [
+            "đã cấp quyền",
+            "đã bật trợ năng",
+            "bật trợ năng rồi",
+            "đã cho điều khiển",
+            "cho điều khiển máy rồi"
+          ],
+          "ack": "Bạn đã cấp quyền truy cập thiết bị.",
+          "action": "Dừng thao tác nhạy cảm trên máy này. Dùng thiết bị khác liên hệ hỗ trợ chính thức, báo ngân hàng nếu có liên quan tài khoản.",
+          "reference": "EX021:16"
+        },
+        "DOWNLOADED": {
+          "slot": 1,
+          "cues": [
+            "mới tải",
+            "chỉ tải",
+            "tải về thôi"
+          ],
+          "ack": "Bạn mới tải tệp về.",
+          "action": "Không mở tệp để cài. Hãy kiểm tra nguồn phát hành.",
+          "reference": "EX018:18"
+        },
+        "INSTALLED": {
+          "slot": 1,
+          "cues": [
+            "đã cài",
+            "cài rồi",
+            "cài xong"
+          ],
+          "ack": "Ứng dụng đã được cài.",
+          "action": "Dừng thao tác trong ứng dụng và đối chiếu với cơ quan qua kênh độc lập.",
+          "reference": "EX018:18"
+        }
+      }
+    },
+    "JOB": {
+      "topic": [
+        "cộng tác viên",
+        "tuyển dụng",
+        "nhận việc",
+        "làm nhiệm vụ",
+        "việc online"
+      ],
+      "questions": [
+        "Khoản ứng cho công việc này đã chuyển đến đâu?",
+        "Người tuyển có chuyển sang tài khoản nhận khác không?"
+      ],
+      "states": {
+        "UNPAID": {
+          "slot": 0,
+          "cues": [
+            "chưa chuyển",
+            "chưa đóng",
+            "chưa ứng",
+            "chưa đặt cọc",
+            "chưa chuyển khoản"
+          ],
+          "ack": "Bạn chưa trả khoản ứng nhận việc.",
+          "action": "Kiểm tra vị trí tuyển dụng qua đơn vị đăng tuyển trước khi nộp tiền.",
+          "reference": "VN064:22"
+        },
+        "PART_PAID": {
+          "slot": 0,
+          "cues": [
+            "chuyển một phần",
+            "đã ứng một phần",
+            "đóng một nửa",
+            "chuyển nửa",
+            "trả một phần"
+          ],
+          "ack": "Bạn đã ứng một phần để nhận việc.",
+          "action": "Dừng khoản tiếp theo. Giữ biên nhận và liên hệ đơn vị thanh toán về phần đã trả.",
+          "reference": "EX009:93"
+        },
+        "CHANGED": {
+          "slot": 1,
+          "cues": [
+            "đổi tài khoản",
+            "đổi số tài khoản",
+            "đổi người nhận",
+            "đổi bên nhận",
+            "đổi stk"
+          ],
+          "ack": "Bên tuyển đã đổi nơi nhận tiền.",
+          "action": "Xác minh độc lập bên tuyển, đừng chuyển theo thông tin thay đổi trong tin nhắn.",
+          "reference": "VN064:15"
+        },
+        "SAME": {
+          "slot": 1,
+          "cues": [
+            "vẫn tài khoản cũ",
+            "không đổi tài khoản",
+            "vẫn người nhận cũ",
+            "không đổi stk"
+          ],
+          "ack": "Nơi nhận tiền vẫn như cũ.",
+          "action": "Thông tin không đổi chưa xác minh được lời mời làm việc.",
+          "reference": "EX009:93"
+        }
+      }
+    },
+    "SHOP": {
+      "topic": [
+        "hoàn tiền",
+        "đổi trả",
+        "đơn mua",
+        "sàn thương mại",
+        "hoàn hàng"
+      ],
+      "questions": [
+        "Khoản hoàn thực sự về tài khoản ở mức nào?",
+        "Bạn yêu cầu hoàn ngay trong đơn hay qua trang gửi riêng?"
+      ],
+      "states": {
+        "PART_REFUND": {
+          "slot": 0,
+          "cues": [
+            "hoàn một phần",
+            "hoàn một nửa",
+            "hoàn nửa",
+            "nhận lại một phần",
+            "mới về một nửa"
+          ],
+          "ack": "Bạn mới nhận lại một phần tiền.",
+          "action": "Đối chiếu từng món và số tiền còn thiếu trong lịch sử hoàn của đơn gốc.",
+          "reference": "MOMO"
+        },
+        "FULL_REFUND": {
+          "slot": 0,
+          "cues": [
+            "hoàn đủ",
+            "hoàn hết",
+            "đã nhận lại đủ",
+            "đã về đủ"
+          ],
+          "ack": "Bạn cho biết đã nhận đủ khoản hoàn.",
+          "action": "Kiểm tra giao dịch trong đơn gốc và dừng yêu cầu trả phí để nhận lại chính khoản đó.",
+          "reference": "MOMO"
+        },
+        "OUTSIDE": {
+          "slot": 1,
+          "cues": [
+            "ngoài sàn",
+            "link riêng",
+            "trang riêng",
+            "ngoài ứng dụng"
+          ],
+          "ack": "Bạn được hướng sang một kênh ngoài sàn.",
+          "action": "Hãy quay về đơn mua gốc để hỏi hỗ trợ, không nhập dữ liệu qua trang gửi riêng.",
+          "reference": "EX005:17"
+        },
+        "IN_APP": {
+          "slot": 1,
+          "cues": [
+            "trong đơn",
+            "trên sàn",
+            "trong ứng dụng",
+            "ngay trên app"
+          ],
+          "ack": "Bạn đang xử lý từ đơn trên sàn.",
+          "action": "Tra cứu điều kiện đổi trả của đúng đơn ngay tại đó.",
+          "reference": "VN006:107"
+        }
+      }
+    },
+    "SOCIAL": {
+      "topic": [
+        "bình chọn",
+        "mạng xã hội",
+        "zalo",
+        "facebook",
+        "đăng nhập qr"
+      ],
+      "questions": [
+        "Bạn mới quét hay đã bấm duyệt đăng nhập trên máy lạ?",
+        "Người quen trả lời thế nào khi liên hệ qua kênh khác?"
+      ],
+      "states": {
+        "SCANNED": {
+          "slot": 0,
+          "cues": [
+            "mới quét",
+            "chỉ quét",
+            "quét xong chưa duyệt",
+            "quét thôi"
+          ],
+          "ack": "Bạn mới quét mã. Chưa có xác nhận duyệt phiên.",
+          "action": "Đừng duyệt phiên lạ. Xem kỹ thông tin thiết bị hiển thị.",
+          "reference": "VN060:147"
+        },
+        "APPROVED": {
+          "slot": 0,
+          "cues": [
+            "đã duyệt đăng nhập",
+            "đã bấm đăng nhập",
+            "duyệt rồi",
+            "đã cho đăng nhập"
+          ],
+          "ack": "Bạn đã duyệt đăng nhập.",
+          "action": "Kiểm tra danh sách thiết bị, chấm dứt phiên không nhận ra và liên hệ hỗ trợ chính thức.",
+          "reference": "VN060:152"
+        },
+        "DENIED": {
+          "slot": 1,
+          "cues": [
+            "không hề nhờ",
+            "không có nhờ",
+            "phủ nhận",
+            "phủ nhận lời nhờ",
+            "bạn nói không nhờ"
+          ],
+          "ack": "Người quen đã phủ nhận lời nhờ.",
+          "action": "Dừng làm theo tin và báo cho họ về người đang mạo danh.",
+          "reference": "EX014:22"
+        },
+        "AGREED": {
+          "slot": 1,
+          "cues": [
+            "có nhờ",
+            "xác nhận đúng là nhờ",
+            "đúng có nhờ"
+          ],
+          "ack": "Người quen xác nhận đã nhờ bạn.",
+          "action": "Lời nhờ có thật chưa xác nhận trang đăng nhập hay thiết bị nhận quyền.",
+          "reference": "EX014:22"
+        }
+      }
+    },
+    "EDU": {
+      "topic": [
+        "học bổng",
+        "du học",
+        "trường đại học",
+        "hồ sơ nhập học",
+        "phòng đào tạo"
+      ],
+      "questions": [
+        "Hồ sơ là của bạn hay bạn nộp thay người thân?",
+        "Ảnh giấy tờ của hồ sơ đã gửi chưa?"
+      ],
+      "states": {
+        "PROXY": {
+          "slot": 0,
+          "cues": [
+            "nộp hộ",
+            "nộp thay",
+            "làm hộ",
+            "làm giúp",
+            "nộp giúp",
+            "làm thay"
+          ],
+          "ack": "Bạn đang làm hồ sơ thay người khác.",
+          "action": "Cùng người đứng tên xác nhận nơi tiếp nhận với trường. Không cần gửi giấy tờ ở đây.",
+          "reference": "VN041:172"
+        },
+        "SELF": {
+          "slot": 0,
+          "cues": [
+            "hồ sơ của tôi",
+            "cho chính mình",
+            "cho chính tôi",
+            "đứng tên tôi",
+            "em đứng tên",
+            "hồ sơ của em"
+          ],
+          "ack": "Bạn là người đứng tên hồ sơ.",
+          "action": "Đối chiếu nơi tiếp nhận với trường qua kênh tự tìm.",
+          "reference": "VN041:172"
+        },
+        "DOC_SENT": {
+          "slot": 1,
+          "cues": [
+            "đã gửi ảnh",
+            "đã nộp ảnh",
+            "gửi ảnh rồi",
+            "đã tải ảnh lên"
+          ],
+          "ack": "Ảnh giấy tờ của hồ sơ này đã được gửi.",
+          "action": "Dừng gửi thêm. Lưu thông tin nơi nhận để đối chiếu với trường và báo cho người đứng tên nếu cần.",
+          "reference": "EX020:59"
+        },
+        "DOC_LOCAL": {
+          "slot": 1,
+          "cues": [
+            "chưa gửi ảnh",
+            "chưa nộp ảnh",
+            "mới chụp",
+            "chưa tải ảnh"
+          ],
+          "ack": "Chưa có xác nhận đã gửi ảnh giấy tờ.",
+          "action": "Chỉ nộp sau khi xác minh đúng nơi nhận hồ sơ.",
+          "reference": "VN041:171"
+        }
+      }
+    },
+    "TRAVEL": {
+      "topic": [
+        "đặt phòng",
+        "khách sạn",
+        "homestay",
+        "nhà nghỉ",
+        "cọc phòng"
+      ],
+      "questions": [
+        "Cơ sở lưu trú có xác nhận đặt chỗ không?",
+        "Tài khoản nhận cọc có thay đổi không?"
+      ],
+      "states": {
+        "FOUND": {
+          "slot": 0,
+          "cues": [
+            "xác nhận có phòng",
+            "tìm thấy mã",
+            "có tên trong danh sách",
+            "xác nhận có đặt phòng"
+          ],
+          "ack": "Cơ sở xác nhận có đặt chỗ.",
+          "action": "Xác nhận đặt chỗ không tự xác minh yêu cầu thu tiền mới.",
+          "reference": "EX006:103"
+        },
+        "ABSENT": {
+          "slot": 0,
+          "cues": [
+            "không có đặt phòng",
+            "không thấy mã",
+            "không tìm thấy mã",
+            "không có phòng đã đặt"
+          ],
+          "ack": "Cơ sở không tìm thấy đặt chỗ.",
+          "action": "Dừng thanh toán và giữ lại xác nhận đặt phòng để đối chiếu.",
+          "reference": "EX015:11"
+        },
+        "SWITCHED": {
+          "slot": 1,
+          "cues": [
+            "đổi tài khoản",
+            "đổi stk",
+            "đổi nơi nhận",
+            "đổi người nhận",
+            "đổi bên nhận"
+          ],
+          "ack": "Thông tin nhận tiền cọc đã thay đổi.",
+          "action": "Đừng chuyển theo số mới trong tin. Hãy kiểm tra với cơ sở qua kênh độc lập.",
+          "reference": "EX015:11"
+        },
+        "UNCHANGED": {
+          "slot": 1,
+          "cues": [
+            "vẫn tài khoản cũ",
+            "không đổi tài khoản",
+            "vẫn người nhận cũ",
+            "không đổi stk"
+          ],
+          "ack": "Nơi nhận cọc vẫn như trước.",
+          "action": "Đối chiếu cả điều kiện thu cọc, không chỉ tên người nhận.",
+          "reference": "EX006:103"
+        }
+      }
+    },
+    "INVEST": {
+      "topic": [
+        "đầu tư",
+        "chứng khoán",
+        "rút lãi",
+        "quỹ đầu tư",
+        "sàn đầu tư"
+      ],
+      "questions": [
+        "Khoản rút đã về tài khoản thực chưa?",
+        "Phí bị trừ vào khoản rút hay phải chuyển riêng?"
+      ],
+      "states": {
+        "DISPLAY": {
+          "slot": 0,
+          "cues": [
+            "chỉ hiện trên sàn",
+            "mới hiện trên web",
+            "tiền chưa về",
+            "chưa về tài khoản"
+          ],
+          "ack": "Bạn chưa thấy khoản rút về tài khoản.",
+          "action": "Đối chiếu tiền thực nhận với con số nền tảng hiển thị.",
+          "reference": "EX002:12"
+        },
+        "CREDITED": {
+          "slot": 0,
+          "cues": [
+            "đã về tài khoản",
+            "đã nhận tiền rút",
+            "tiền về rồi"
+          ],
+          "ack": "Bạn đã nhận khoản rút đang xét.",
+          "action": "Không dùng lần nhận này để xác nhận các đề nghị nộp thêm.",
+          "reference": "EX002:12"
+        },
+        "FEE_EXTRA": {
+          "slot": 1,
+          "cues": [
+            "chuyển phí riêng",
+            "nộp phí trước",
+            "đóng phí mới rút",
+            "chuyển thêm phí",
+            "bắt nộp thêm"
+          ],
+          "ack": "Bạn được yêu cầu nộp riêng một khoản phí.",
+          "action": "Dừng chuyển tiền cho yêu cầu mở rút và lưu thông báo.",
+          "reference": "EX002:17"
+        },
+        "FEE_DEDUCT": {
+          "slot": 1,
+          "cues": [
+            "trừ thẳng",
+            "khấu trừ",
+            "trừ vào khoản rút",
+            "trừ trực tiếp"
+          ],
+          "ack": "Phí được mô tả là khấu trừ từ khoản rút.",
+          "action": "Đối chiếu mức phí với điều kiện công bố. Chưa có căn cứ nói bạn phải chuyển phí riêng.",
+          "reference": "EX002:17"
+        }
+      }
+    },
+    "LOAN": {
+      "topic": [
+        "khoản vay",
+        "giải ngân",
+        "vay tiền",
+        "hồ sơ vay",
+        "vay online"
+      ],
+      "questions": [
+        "Khoản vay đã vào tài khoản hay chỉ có thông báo?",
+        "Ai đứng tên hồ sơ vay?"
+      ],
+      "states": {
+        "NOTICE": {
+          "slot": 0,
+          "cues": [
+            "mới báo duyệt",
+            "chỉ báo duyệt",
+            "tiền chưa về",
+            "chưa giải ngân",
+            "chưa có tiền vào"
+          ],
+          "ack": "Bạn chưa thấy khoản giải ngân thực nhận.",
+          "action": "Kiểm tra tình trạng hồ sơ qua kênh của bên cho vay, không đóng tiền để được duyệt theo tin nhắn.",
+          "reference": "VN039:22"
+        },
+        "DISBURSED": {
+          "slot": 0,
+          "cues": [
+            "tiền vào rồi",
+            "đã vào tài khoản",
+            "đã nhận tiền vay",
+            "đã nhận khoản vay"
+          ],
+          "ack": "Bạn cho biết đã có khoản tiền vào tài khoản.",
+          "action": "Đối chiếu nguồn tiền với ngân hàng trước khi xử lý yêu cầu chuyển tiếp.",
+          "reference": "EX011:28"
+        },
+        "OWN": {
+          "slot": 1,
+          "cues": [
+            "tôi đứng tên",
+            "hồ sơ của tôi",
+            "chính tôi đăng ký",
+            "tôi tự vay",
+            "tôi tự đăng ký",
+            "em đứng tên"
+          ],
+          "ack": "Bạn cho biết hồ sơ vay đứng tên mình.",
+          "action": "Đối chiếu đúng hợp đồng, không cung cấp thêm dữ liệu cho người liên hệ lạ.",
+          "reference": "EX011:22"
+        },
+        "RELATIVE": {
+          "slot": 1,
+          "cues": [
+            "người nhà đứng tên",
+            "mẹ đứng tên",
+            "bố đứng tên",
+            "ba đứng tên",
+            "vợ đứng tên",
+            "chồng đứng tên"
+          ],
+          "ack": "Hồ sơ vay đứng tên người thân.",
+          "action": "Để người đứng tên liên hệ trực tiếp với bên cho vay. Đừng xác nhận thay qua tin nhắn.",
+          "reference": "EX011:22"
+        }
+      }
+    },
+    "REWARD": {
+      "topic": [
+        "trúng thưởng",
+        "nhận quà",
+        "nhận giải",
+        "dự thưởng",
+        "quay số"
+      ],
+      "questions": [
+        "Bạn có tham gia đúng chương trình này không?",
+        "Họ yêu cầu mua thêm hàng hay trả phí nhận quà?"
+      ],
+      "states": {
+        "ENTERED": {
+          "slot": 0,
+          "cues": [
+            "có tham gia",
+            "đã tham gia",
+            "đã dự",
+            "có dự",
+            "đã đăng ký"
+          ],
+          "ack": "Bạn có tham gia chương trình.",
+          "action": "So thông báo với thể lệ của đúng đợt trước khi thực hiện thêm điều kiện.",
+          "reference": "EX010:98"
+        },
+        "NO_ENTRY": {
+          "slot": 0,
+          "cues": [
+            "chưa tham gia",
+            "không tham gia",
+            "không dự",
+            "chưa đăng ký"
+          ],
+          "ack": "Bạn chưa tham gia chương trình được nhắc tới.",
+          "action": "Không đưa thông tin hoặc trả tiền theo tin báo trúng.",
+          "reference": "EX004:5"
+        },
+        "BUY_MORE": {
+          "slot": 1,
+          "cues": [
+            "phải mua thêm",
+            "đòi mua thêm",
+            "bắt mua thêm",
+            "đặt thêm đơn"
+          ],
+          "ack": "Bạn được yêu cầu mua thêm hàng để nhận giải.",
+          "action": "Tạm dừng đặt hàng và kiểm tra điều kiện gốc với đơn vị tổ chức.",
+          "reference": "EX010:100"
+        },
+        "PAY_FEE": {
+          "slot": 1,
+          "cues": [
+            "phải đóng phí",
+            "đòi phí",
+            "trả phí trước",
+            "thu phí trước",
+            "nộp phí"
+          ],
+          "ack": "Bạn được yêu cầu trả phí để nhận quà.",
+          "action": "Đừng chuyển phí theo tin báo. Hãy đối chiếu điều lệ qua kênh chính thức.",
+          "reference": "EX004:5"
+        }
+      }
+    },
+    "RECOVERY": {
+      "topic": [
+        "lấy lại tiền",
+        "thu hồi tiền",
+        "thu hồi vốn",
+        "gỡ tiền bị treo",
+        "đòi tiền hộ"
+      ],
+      "questions": [
+        "Bạn đã chuyển phí cho lần hỗ trợ này chưa?",
+        "Bạn đã cho bên hỗ trợ điều khiển máy chưa?"
+      ],
+      "states": {
+        "FEE_UNPAID": {
+          "slot": 0,
+          "cues": [
+            "chưa chuyển phí",
+            "chưa trả phí",
+            "chưa đóng phí",
+            "chưa nộp phí"
+          ],
+          "ack": "Bạn chưa trả phí cho bên hỗ trợ.",
+          "action": "Tách khoản đã mất trước đó khỏi yêu cầu mới và đừng ứng phí.",
+          "reference": "VN018:92"
+        },
+        "FEE_SENT": {
+          "slot": 0,
+          "cues": [
+            "đã chuyển phí",
+            "trả phí rồi",
+            "chuyển phí rồi",
+            "đã nộp phí"
+          ],
+          "ack": "Bạn đã trả phí hỗ trợ ngoài khoản mất ban đầu.",
+          "action": "Dừng gửi thêm. Lưu riêng chứng từ hai khoản và liên hệ ngân hàng cùng cơ quan tiếp nhận trình báo.",
+          "reference": "VN020:10"
+        },
+        "ACCESS_DENIED": {
+          "slot": 1,
+          "cues": [
+            "chưa cho điều khiển",
+            "từ chối điều khiển",
+            "chưa cấp quyền"
+          ],
+          "ack": "Bạn chưa cấp quyền điều khiển máy cho bên hỗ trợ.",
+          "action": "Không cho bên lạ truy cập thiết bị để xử lý khoản tiền.",
+          "reference": "EX011:47"
+        },
+        "ACCESS_GIVEN": {
+          "slot": 1,
+          "cues": [
+            "đã cho điều khiển",
+            "đã cấp quyền",
+            "cho điều khiển rồi"
+          ],
+          "ack": "Bạn đã cho bên hỗ trợ truy cập thiết bị.",
+          "action": "Ngừng giao dịch trên thiết bị đó và dùng thiết bị khác liên hệ ngân hàng qua kênh chính thức.",
+          "reference": "EX021:16"
+        }
+      }
+    }
+  },
+  "aliases": {
+    "tui": "tôi",
+    "tớ": "tôi",
+    "mình": "tôi",
+    "bữa ni": "hôm nay",
+    "chừ": "giờ",
+    "rùi": "rồi",
+    "ròi": "rồi",
+    "ròy": "rồi",
+    "hông": "không",
+    "hổng": "không",
+    "hong": "không",
+    "khum": "không",
+    "ko": "không",
+    "k": "không",
+    "kh": "không",
+    "chx": "chưa",
+    "ch": "chưa",
+    "ck": "chuyển khoản",
+    "tk": "tài khoản",
+    "st k": "stk",
+    "chuyne": "chuyển",
+    "chuyển khaon": "chuyển khoản",
+    "giao dịhc": "giao dịch",
+    "quyèn": "quyền",
+    "cai dat": "cài",
+    "tìên": "tiền",
+    "đăg nhập": "đăng nhập",
+    "học bổngg": "học bổng",
+    "khach sanh": "khách sạn",
+    "tug thuong": "trúng thưởng",
+    "phsi": "phí",
+    "trợ năg": "trợ năng",
+    "bật quyền trợ năng": "bật trợ năng",
+    "trừ tiền ùi": "trừ tiền rồi",
+    "đổi số tk": "đổi số tài khoản",
+    "đổi tk": "đổi tài khoản",
+    "mần giùm": "làm giúp",
+    "nộp giùm": "nộp hộ",
+    "làm giùm": "làm giúp",
+    "nộp dùm": "nộp hộ",
+    "chuyển phân nửa": "chuyển nửa",
+    "hoàn phân nửa": "hoàn một nửa",
+    "hoàn có nửa": "hoàn một nửa",
+    "họ kêu": "họ bảo",
+    "chưa có chuyển": "chưa chuyển",
+    "chưa hề chuyển": "chưa chuyển",
+    "chưa có gửi": "chưa gửi",
+    "chưa có cấp": "chưa cấp",
+    "chưa có bật": "chưa bật",
+    "chua co nop": "chưa nộp",
+    "hoàn đc một phần": "hoàn một phần",
+    "hỏng có": "không có",
+    "chuyểnn": "chuyển",
+    "bưu kiênn": "bưu kiện",
+    "giao hangg": "giao hàng",
+    "dv công": "dịch vụ công",
+    "ctv": "cộng tác viên",
+    "chưa có nhận": "chưa nhận",
+    "nhânn": "nhận",
+    "răng chừ": "giờ sao",
+    "tề": "",
+    "rứa thì": "vậy",
+    "chừ răng": "giờ sao",
+    "chuyêrn": "chuyển",
+    "chuyeen": "chuyển",
+    "trợ nag": "trợ năng",
+    "trợ năng r": "trợ năng rồi",
+    "trừ tièn": "trừ tiền",
+    "tài khoanr": "tài khoản",
+    "khg": "không",
+    "chwa": "chưa",
+    "chuaaj": "chưa",
+    "chưa có nhận được": "chưa nhận được",
+    "học bôgn": "học bổng",
+    "đỏi": "đổi",
+    "giảii ngân": "giải ngân",
+    "hoàn tiềnn": "hoàn tiền",
+    "đơn ni": "đơn này",
+    "phải ck": "phải chuyển",
+    "chưa ck": "chưa chuyển",
+    "chuyển được một nửa": "chuyển nửa",
+    "chuyển một nửa": "chuyển nửa",
+    "nộp giúp": "nộp hộ",
+    "trả có nửa": "trả một phần",
+    "cài r": "cài rồi",
+    "duyệt r": "duyệt rồi"
+  },
+  "stop": [
+    "không nhớ",
+    "không biết",
+    "chưa chắc",
+    "chẳng rõ",
+    "chưa rõ",
+    "hình như",
+    "không chắc",
+    "chưa biết",
+    "không rõ",
+    "không phải là",
+    "chẳng nhớ",
+    "chưa nhớ",
+    "không phải chưa",
+    "không phải không",
+    "không hẳn",
+    "nghe nói",
+    "có lẽ",
+    "không có nghĩa",
+    "không nói",
+    "đâu có",
+    "chưa từng",
+    "lần trước",
+    "lần này",
+    "hôm qua",
+    "trước đó",
+    "hay là",
+    "hay chưa",
+    "chưa nhỉ",
+    "đơn khác",
+    "khoản khác",
+    "đổi sang việc khác",
+    "không biết răng",
+    "không rành",
+    "không dám chắc",
+    "chả nhớ",
+    "không biết mô",
+    "chưa xác định",
+    "lúc trước",
+    "không chắc chắn",
+    "chưa phân biệt",
+    "không có nhớ",
+    "chưa dám chắc",
+    "không rõ mô",
+    "không nhớ nổi",
+    "chưa nhớ ra",
+    "hồi trước",
+    "cái khác",
+    "lệnh khác",
+    "khác rồi",
+    "chưa biết được",
+    "đang phân vân",
+    "khong phai toi"
+  ],
+  "quoted": [
+    "nghe kể",
+    "đọc báo",
+    "trong bài",
+    "ví dụ",
+    "bài báo",
+    "bạn tôi",
+    "chuyện của",
+    "trích dẫn",
+    "nếu",
+    "giả sử",
+    "hỏi hộ",
+    "hỏi giúp",
+    "chị tôi",
+    "anh tôi",
+    "người khác kể",
+    "mẹ tôi",
+    "trên báo",
+    "giả dụ",
+    "bạn em",
+    "bạn ấy",
+    "thằng bạn",
+    "con bạn",
+    "bạn tau",
+    "bạn tớ",
+    "chị em kể",
+    "bài cảnh báo",
+    "bản tin"
+  ],
+  "retract": [
+    "rút lại",
+    "bỏ thông tin",
+    "xóa ý",
+    "thôi đừng tính",
+    "bỏ ý",
+    "bỏ câu vừa rồi"
+  ],
+  "repeat": [
+    "nhắc lại",
+    "nói lại",
+    "giờ làm sao",
+    "vậy làm gì",
+    "rồi sao nữa",
+    "rồi sao",
+    "nói gọn",
+    "tóm lại",
+    "làm răng đây",
+    "giờ sao",
+    "làm chi tiếp",
+    "giờ phải làm gì"
+  ],
+  "correction": [
+    "đính chính",
+    "sửa lại",
+    "nói nhầm",
+    "nhầm rồi",
+    "kiểm tra lại",
+    "xem lại",
+    "thực ra",
+    "thật ra",
+    "nhầm nha",
+    "nói lộn"
+  ]
+}

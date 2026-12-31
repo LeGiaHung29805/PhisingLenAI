@@ -1,0 +1,50 @@
+{
+  "edition": "VN-SOURCE-SUPPLEMENT-1",
+  "review": "QUARANTINE",
+  "license": "UNREVIEWED",
+  "items": [
+    {
+      "url": "https://bidv.com.vn/vn/hoi-va-dap",
+      "fetched_at": "2026-12-26T15:57:37.649195+00:00",
+      "size": 298390,
+      "sha256": "d3163097f28d0265b0595a35266f86a0e5aaed19eb003f362eaf5c97a1a0c72a",
+      "count": 394,
+      "id": "K25",
+      "group": "BANK",
+      "source": "BIDV",
+      "citation_mode": "CONTEXT_ONLY",
+      "locators": [
+        {
+          "index": 278,
+          "sha256": "db4076fc3df6ba846448f39858f3692749c3fcd012a1f6dd6e9abe02914a1975"
+        },
+        {
+          "index": 280,
+          "sha256": "fef262f5e811b6f05ffb108974d9e5640f32bbe103032fbc95a7b616922e6297"
+        }
+      ],
+      "context_note": "BIDV hướng dẫn không lặp lại giao dịch chuyển nhanh đã bị trừ tiền khi chưa có phản hồi kết quả từ ngân hàng thụ hưởng.",
+      "requires": [
+        "BIDV",
+        "FAST_TRANSFER",
+        "DEBITED",
+        "RESULT_UNAVAILABLE"
+      ],
+      "excludes": [
+        "chưa ghi nợ",
+        "ngân hàng khác",
+        "cam kết hoàn tiền"
+      ]
+    },
+    {
+      "id": "K26",
+      "group": "SHOP",
+      "source": "MOMO",
+      "url": "https://developers.momo.vn/v3/vi/docs/payment/api/payment-api/refund/",
+      "citation_mode": "HOLD",
+      "reason": "TLS_ERROR_NO_SNAPSHOT",
+      "context_note": "Tài liệu cho nhà phát triển phân biệt hoàn một phần và hoàn toàn bộ. Chưa xác minh được snapshot cục bộ. Không dùng làm chính sách của sàn hay bằng chứng tiền đã về.",
+      "locators": []
+    }
+  ]
+}

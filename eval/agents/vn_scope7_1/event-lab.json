@@ -1,0 +1,58 @@
+{
+  "scope": "DRAFT_CHIPS_ONLY",
+  "auto_writes": 0,
+  "provider_calls": 0,
+  "patterns": {
+    "n": 24,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "exact": 24,
+    "multi": [
+      0,
+      0
+    ],
+    "misses": []
+  },
+  "asserted_vs_other": {
+    "n": 48,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "exact": 48,
+    "multi": [
+      0,
+      0
+    ],
+    "misses": []
+  },
+  "D01": {
+    "n": 18,
+    "tp": 14,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.933333,
+    "recall": 1.0,
+    "f1": 0.965517,
+    "exact": 17,
+    "multi": [
+      1,
+      1
+    ],
+    "misses": [
+      {
+        "id": "EVAL4",
+        "missing": [],
+        "extra": [
+          "Q03_YES"
+        ]
+      }
+    ]
+  }
+}

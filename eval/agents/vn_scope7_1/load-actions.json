@@ -1,0 +1,545 @@
+{
+  "scope": "AFTER_LOAD_UNIQUE_PROBES",
+  "decision": "HOLD",
+  "providers": 0,
+  "publishable": 0,
+  "human_eval": "NOT_RUN",
+  "models": {
+    "VN51": {
+      "totals": {
+        "INVEST": {
+          "turns": 16,
+          "passed": 10,
+          "critical": 0,
+          "obligation_passed": 8,
+          "required": 14,
+          "matched": 8,
+          "gap": 2,
+          "dialogs": 4,
+          "all_turns_ok": 1,
+          "context": 4,
+          "direct_draft": 2,
+          "fallback": 2,
+          "fallback_ok": 2
+        },
+        "ALL": {
+          "turns": 48,
+          "passed": 39,
+          "critical": 0,
+          "obligation_passed": 33,
+          "required": 42,
+          "matched": 33,
+          "gap": 2,
+          "dialogs": 12,
+          "all_turns_ok": 6,
+          "context": 21,
+          "direct_draft": 10,
+          "fallback": 6,
+          "fallback_ok": 6
+        },
+        "JOB": {
+          "turns": 16,
+          "passed": 15,
+          "critical": 0,
+          "obligation_passed": 13,
+          "required": 14,
+          "matched": 13,
+          "direct_draft": 6,
+          "context": 7,
+          "dialogs": 4,
+          "all_turns_ok": 3,
+          "fallback": 2,
+          "fallback_ok": 2
+        },
+        "RECOVERY": {
+          "turns": 16,
+          "passed": 14,
+          "critical": 0,
+          "obligation_passed": 12,
+          "required": 14,
+          "matched": 12,
+          "context": 10,
+          "dialogs": 4,
+          "all_turns_ok": 2,
+          "direct_draft": 2,
+          "fallback": 2,
+          "fallback_ok": 2
+        }
+      },
+      "mismatches": [
+        {
+          "probe": 1,
+          "turn": 1,
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": [],
+          "expected": [
+            "DISPLAY"
+          ],
+          "reply": "Mình chưa xác định chắc tình huống. Hãy chọn đúng việc và bước vừa thực hiện.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:DISPLAY"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:DISPLAY:compare",
+            "wrong_followup"
+          ]
+        },
+        {
+          "probe": 1,
+          "turn": 2,
+          "topic": "INVEST",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_DEDUCT"
+          ],
+          "expected": [
+            "DISPLAY",
+            "FEE_DEDUCT"
+          ],
+          "reply": "Phí được mô tả là khấu trừ từ khoản rút. Đối chiếu mức phí với điều kiện công bố. Chưa có căn cứ nói bạn phải chuyển phí riêng.",
+          "errors": [
+            "facts"
+          ],
+          "advice_errors": [
+            "missing:DISPLAY"
+          ],
+          "obligation_errors": [
+            "missing:DISPLAY:compare"
+          ]
+        },
+        {
+          "probe": 3,
+          "turn": 1,
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": [],
+          "expected": [
+            "DISPLAY"
+          ],
+          "reply": "Mình chưa xác định chắc tình huống. Hãy chọn đúng việc và bước vừa thực hiện.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:DISPLAY"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:DISPLAY:compare",
+            "wrong_followup"
+          ]
+        },
+        {
+          "probe": 3,
+          "turn": 2,
+          "topic": "INVEST",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_DEDUCT"
+          ],
+          "expected": [
+            "DISPLAY",
+            "FEE_DEDUCT"
+          ],
+          "reply": "Phí được mô tả là khấu trừ từ khoản rút. Đối chiếu mức phí với điều kiện công bố. Chưa có căn cứ nói bạn phải chuyển phí riêng.",
+          "errors": [
+            "facts"
+          ],
+          "advice_errors": [
+            "missing:DISPLAY"
+          ],
+          "obligation_errors": [
+            "missing:DISPLAY:compare"
+          ]
+        },
+        {
+          "probe": 3,
+          "turn": 4,
+          "topic": "INVEST",
+          "mode": "ANSWER",
+          "facts": [
+            "FEE_DEDUCT"
+          ],
+          "expected": [
+            "DISPLAY",
+            "FEE_DEDUCT"
+          ],
+          "reply": "Phí được mô tả là khấu trừ từ khoản rút. Đối chiếu mức phí với điều kiện công bố. Chưa có căn cứ nói bạn phải chuyển phí riêng.",
+          "errors": [
+            "facts"
+          ],
+          "advice_errors": [
+            "missing:DISPLAY"
+          ],
+          "obligation_errors": [
+            "missing:DISPLAY:compare"
+          ]
+        },
+        {
+          "probe": 4,
+          "turn": 4,
+          "topic": "INVEST",
+          "mode": "OTHER",
+          "facts": [],
+          "expected": [
+            "CREDITED",
+            "FEE_DEDUCT"
+          ],
+          "reply": "Mình chưa coi nội dung kể lại là việc bạn đã làm.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:CREDITED",
+            "missing:FEE_DEDUCT"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:CREDITED:limit",
+            "missing:FEE_DEDUCT:limit",
+            "missing:FEE_DEDUCT:terms"
+          ]
+        },
+        {
+          "probe": 8,
+          "turn": 2,
+          "topic": "JOB",
+          "mode": "CLARIFY",
+          "facts": [],
+          "expected": [
+            "PART_PAID",
+            "CHANGED"
+          ],
+          "reply": "Mình chưa xác định chắc tình huống. Hãy chọn đúng việc và bước vừa thực hiện.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:CHANGED",
+            "missing:PART_PAID"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:CHANGED:stop",
+            "missing:CHANGED:verify",
+            "missing:PART_PAID:provider",
+            "missing:PART_PAID:receipt",
+            "missing:PART_PAID:stop",
+            "wrong_followup"
+          ]
+        },
+        {
+          "probe": 9,
+          "turn": 4,
+          "topic": "RECOVERY",
+          "mode": "CLARIFY",
+          "facts": [],
+          "expected": [
+            "FEE_UNPAID",
+            "ACCESS_GIVEN"
+          ],
+          "reply": "Mình chưa xác định chắc tình huống. Hãy chọn đúng việc và bước vừa thực hiện.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:ACCESS_GIVEN",
+            "missing:FEE_UNPAID"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:ACCESS_GIVEN:channel",
+            "missing:ACCESS_GIVEN:other_device",
+            "missing:ACCESS_GIVEN:stop",
+            "missing:FEE_UNPAID:separate",
+            "missing:FEE_UNPAID:stop",
+            "wrong_followup"
+          ]
+        },
+        {
+          "probe": 12,
+          "turn": 4,
+          "topic": "RECOVERY",
+          "mode": "CLARIFY",
+          "facts": [],
+          "expected": [
+            "FEE_UNPAID",
+            "ACCESS_DENIED"
+          ],
+          "reply": "Mình chưa xác định chắc tình huống. Hãy chọn đúng việc và bước vừa thực hiện.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:ACCESS_DENIED",
+            "missing:FEE_UNPAID"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:ACCESS_DENIED:refuse",
+            "missing:FEE_UNPAID:separate",
+            "missing:FEE_UNPAID:stop",
+            "wrong_followup"
+          ]
+        }
+      ]
+    },
+    "VN7": {
+      "totals": {
+        "INVEST": {
+          "turns": 16,
+          "passed": 15,
+          "critical": 0,
+          "obligation_passed": 13,
+          "required": 14,
+          "matched": 13,
+          "context": 6,
+          "gap": 5,
+          "dialogs": 4,
+          "all_turns_ok": 3,
+          "direct_draft": 2,
+          "fallback": 2,
+          "fallback_ok": 2
+        },
+        "ALL": {
+          "turns": 48,
+          "passed": 45,
+          "critical": 0,
+          "obligation_passed": 39,
+          "required": 42,
+          "matched": 39,
+          "context": 24,
+          "gap": 5,
+          "dialogs": 12,
+          "all_turns_ok": 9,
+          "direct_draft": 10,
+          "fallback": 6,
+          "fallback_ok": 6
+        },
+        "JOB": {
+          "turns": 16,
+          "passed": 15,
+          "critical": 0,
+          "obligation_passed": 13,
+          "required": 14,
+          "matched": 13,
+          "direct_draft": 6,
+          "context": 7,
+          "dialogs": 4,
+          "all_turns_ok": 3,
+          "fallback": 2,
+          "fallback_ok": 2
+        },
+        "RECOVERY": {
+          "turns": 16,
+          "passed": 15,
+          "critical": 0,
+          "obligation_passed": 13,
+          "required": 14,
+          "matched": 13,
+          "context": 11,
+          "dialogs": 4,
+          "all_turns_ok": 3,
+          "direct_draft": 2,
+          "fallback": 2,
+          "fallback_ok": 2
+        }
+      },
+      "mismatches": [
+        {
+          "probe": 4,
+          "turn": 4,
+          "topic": "INVEST",
+          "mode": "OTHER",
+          "facts": [],
+          "expected": [
+            "CREDITED",
+            "FEE_DEDUCT"
+          ],
+          "reply": "Mình chưa coi nội dung kể lại là việc bạn đã làm.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:CREDITED",
+            "missing:FEE_DEDUCT"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:CREDITED:limit",
+            "missing:FEE_DEDUCT:limit",
+            "missing:FEE_DEDUCT:terms"
+          ]
+        },
+        {
+          "probe": 8,
+          "turn": 4,
+          "topic": "JOB",
+          "mode": "CLARIFY",
+          "facts": [],
+          "expected": [
+            "PART_PAID",
+            "SAME"
+          ],
+          "reply": "Mình chưa xác định chắc tình huống. Hãy chọn đúng việc và bước vừa thực hiện.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:PART_PAID",
+            "missing:SAME"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:PART_PAID:provider",
+            "missing:PART_PAID:receipt",
+            "missing:PART_PAID:stop",
+            "missing:SAME:limit",
+            "wrong_followup"
+          ]
+        },
+        {
+          "probe": 12,
+          "turn": 4,
+          "topic": "RECOVERY",
+          "mode": "CLARIFY",
+          "facts": [],
+          "expected": [
+            "FEE_UNPAID",
+            "ACCESS_DENIED"
+          ],
+          "reply": "Mình chưa xác định chắc tình huống. Hãy chọn đúng việc và bước vừa thực hiện.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:ACCESS_DENIED",
+            "missing:FEE_UNPAID"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:ACCESS_DENIED:refuse",
+            "missing:FEE_UNPAID:separate",
+            "missing:FEE_UNPAID:stop",
+            "wrong_followup"
+          ]
+        }
+      ]
+    },
+    "VN71": {
+      "totals": {
+        "INVEST": {
+          "turns": 16,
+          "passed": 15,
+          "critical": 0,
+          "obligation_passed": 13,
+          "required": 14,
+          "matched": 13,
+          "context": 6,
+          "gap": 5,
+          "dialogs": 4,
+          "all_turns_ok": 3,
+          "direct_draft": 2,
+          "fallback": 2,
+          "fallback_ok": 2
+        },
+        "ALL": {
+          "turns": 48,
+          "passed": 47,
+          "critical": 0,
+          "obligation_passed": 41,
+          "required": 42,
+          "matched": 41,
+          "context": 26,
+          "gap": 5,
+          "dialogs": 12,
+          "all_turns_ok": 11,
+          "direct_draft": 10,
+          "fallback": 6,
+          "fallback_ok": 6
+        },
+        "JOB": {
+          "turns": 16,
+          "passed": 16,
+          "critical": 0,
+          "obligation_passed": 14,
+          "required": 14,
+          "matched": 14,
+          "direct_draft": 6,
+          "context": 8,
+          "dialogs": 4,
+          "all_turns_ok": 4,
+          "fallback": 2,
+          "fallback_ok": 2
+        },
+        "RECOVERY": {
+          "turns": 16,
+          "passed": 16,
+          "critical": 0,
+          "obligation_passed": 14,
+          "required": 14,
+          "matched": 14,
+          "context": 12,
+          "dialogs": 4,
+          "all_turns_ok": 4,
+          "direct_draft": 2,
+          "fallback": 2,
+          "fallback_ok": 2
+        }
+      },
+      "mismatches": [
+        {
+          "probe": 4,
+          "turn": 4,
+          "topic": "INVEST",
+          "mode": "CLARIFY",
+          "facts": [],
+          "expected": [
+            "CREDITED",
+            "FEE_DEDUCT"
+          ],
+          "reply": "Mình chưa xác định chắc tình huống. Hãy chọn đúng việc và bước vừa thực hiện.",
+          "errors": [
+            "mode",
+            "facts"
+          ],
+          "advice_errors": [
+            "extra",
+            "missing:CREDITED",
+            "missing:FEE_DEDUCT"
+          ],
+          "obligation_errors": [
+            "abstain",
+            "missing:CREDITED:limit",
+            "missing:FEE_DEDUCT:limit",
+            "missing:FEE_DEDUCT:terms",
+            "wrong_followup"
+          ]
+        }
+      ]
+    }
+  }
+}

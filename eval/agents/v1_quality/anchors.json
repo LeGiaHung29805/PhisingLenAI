@@ -1,0 +1,426 @@
+{
+  "ACCESS_DENIED.refuse": {
+    "action": "4b3a872982d1bcbbbc651b80092db7c486b6b92eaa8b4170eb9211b1d101da76",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A14",
+        6,
+        11,
+        12,
+        "453a0ad3c19c9b8deff41c46b1f640f3d8d047cc05ed348f2efb606891edac4d",
+        "7754c7449ef233e5ff82dbf96cc71697dbba52fbfac8c03f6861fccafb394920"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "ACCESS_GIVEN.channel": {
+    "action": "e3f8554ca4dde1cb076f0184ce8822ca0c1edd30332295f7851de8d395bd4cb4",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A14",
+        6,
+        13,
+        14,
+        "dd962b4847b48e0269d123202ff50e3f60e108c51568a23b49bec66d6464e824",
+        "7754c7449ef233e5ff82dbf96cc71697dbba52fbfac8c03f6861fccafb394920"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "ACCESS_GIVEN.other_device": {
+    "action": "e3f8554ca4dde1cb076f0184ce8822ca0c1edd30332295f7851de8d395bd4cb4",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A14",
+        6,
+        16,
+        17,
+        "3468b35662078c357f5b462fcf45bd962cf8466d18b02030d7ea7afc440c8973",
+        "7754c7449ef233e5ff82dbf96cc71697dbba52fbfac8c03f6861fccafb394920"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "ACCESS_GIVEN.stop": {
+    "action": "e3f8554ca4dde1cb076f0184ce8822ca0c1edd30332295f7851de8d395bd4cb4",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A13",
+        125,
+        2,
+        3,
+        "feddc149f72453d3d3f26fea8e183f5e2d30879c468f5030e64923572b7954f9",
+        "a9743dbea8961fe0d0983b3a047fa90d328530e73e7e573e2b4078cd515e6c85"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "CHANGED.stop": {
+    "action": "2b81b5b2228f3ba6681953474bdd135e0640895dd5f1626a02729fca22c43fd5",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "VN81-D0",
+        0,
+        11,
+        12,
+        "b52fc1d7f90494be37971e5f3db020ab88ecede9fafe35680701441e78aa0b86",
+        "e6c8dc2f324882303c0bfb120931400592549314ae5b6102169f44ab4f4dce9e"
+      ],
+      [
+        "VN81-S2",
+        0,
+        20,
+        21,
+        "32f5bf97a18268bf1d95ef51ecf0db3db774be3ef8e049411846de13c3ebe6f2",
+        "9edd0b8b52b8957e0077b85f89c664718a333fee02ec9a79a78ba40ee4dc837a"
+      ]
+    ],
+    "topic": "JOB"
+  },
+  "CHANGED.verify": {
+    "action": "2b81b5b2228f3ba6681953474bdd135e0640895dd5f1626a02729fca22c43fd5",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A04",
+        13,
+        0,
+        1,
+        "5eab2c32b700d97388811583b10f16accec373370646578994fbf501127b9c64",
+        "e2e1c6f4cefea522ad9cc57615be4673076e719aeb90a08d567c5328b2d0c104"
+      ]
+    ],
+    "topic": "JOB"
+  },
+  "CREDITED.limit": {
+    "action": "45649dfabd3ca5059abc99c07826cd505ae43f940650fee022cbea9a1635ba72",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "VN81-C0",
+        0,
+        10,
+        11,
+        "285eab12f622da87523a4b3f94cae6cbf552e0270a04a2172bd6c8a06a1d2998",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ],
+      [
+        "VN81-C0",
+        0,
+        6,
+        8,
+        "e65c91eeda78614bb98fd24eec96341526415a5e9bf0114d6c390218045962f7",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ]
+    ],
+    "topic": "INVEST"
+  },
+  "DISPLAY.compare": {
+    "action": "78d8a0b9cf1a741b3f347eb3a8848b2805622fb9d165fcfc2652b606ebb3f0b0",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "VN81-D4",
+        94,
+        0,
+        2,
+        "65dcffa99e7286d7fe3a3c4896476d18d46c7fb63a15c39a3844f8194586186e",
+        "10cfe4ddd69ec0ec564d973b472b3cc2701bb9402c8bde4ab258f02c61aa93a6"
+      ],
+      [
+        "VN81-C0",
+        0,
+        10,
+        11,
+        "285eab12f622da87523a4b3f94cae6cbf552e0270a04a2172bd6c8a06a1d2998",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ]
+    ],
+    "topic": "INVEST"
+  },
+  "FEE_DEDUCT.limit": {
+    "action": "c846b497b76f9e98bde997d33714ba1b18fbf179a295a02ca252fc7209f432ab",
+    "level": "SYNTHESIS",
+    "spans": [
+      [
+        "VN81-C0",
+        0,
+        16,
+        17,
+        "15d1443f49dae8539a6db45779721c34d76b29c73ecad1da21be218172a06502",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ],
+      [
+        "VN81-C0",
+        0,
+        7,
+        8,
+        "08f01defa60c69ea979e50a25f20462738037958443b88a6ec8d9fa27b67ccb3",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ]
+    ],
+    "topic": "INVEST"
+  },
+  "FEE_DEDUCT.terms": {
+    "action": "c846b497b76f9e98bde997d33714ba1b18fbf179a295a02ca252fc7209f432ab",
+    "level": "CONDITIONAL",
+    "spans": [
+      [
+        "VN81-C0",
+        0,
+        11,
+        12,
+        "7658e21288326a7e1dfe69dcdf12a30059e8b2f4c324129dca7e81e0e90ca362",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ],
+      [
+        "VN81-G3",
+        155,
+        0,
+        1,
+        "3c96ce36b30f7f57357e7348c5ed8b1a374ae9085a1f934ad60f03c53723752f",
+        "ad608c1fc0fdc83396513bbb6a2965a6360b429f347dc2c7a0610736f11e306b"
+      ]
+    ],
+    "topic": "INVEST"
+  },
+  "FEE_EXTRA.notice": {
+    "action": "6f0c8cc4ee38a378fd1bbb61452b389cba144ad6b162fbe3b871cddd560f0b9a",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A16",
+        6,
+        26,
+        27,
+        "c7eead46ba03d379636bb83b01bde24a8c2d9f56242e4492d938c3af889196bc",
+        "774dadb93daf67dc3ef929c00e3fd315951a054f1827302e9cae0d730d840c06"
+      ]
+    ],
+    "topic": "INVEST"
+  },
+  "FEE_EXTRA.stop": {
+    "action": "6f0c8cc4ee38a378fd1bbb61452b389cba144ad6b162fbe3b871cddd560f0b9a",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A15",
+        24,
+        9,
+        10,
+        "8279dabecb5d6be0f4fe31e5cab66aa03b8948ff755b43262aed05d13a479dab",
+        "55a363f4aa3061003bc5141928f49fdaa11dcb2b23be57c42209f6648fbbc9f0"
+      ]
+    ],
+    "topic": "INVEST"
+  },
+  "FEE_SENT.bank": {
+    "action": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A13",
+        126,
+        0,
+        1,
+        "264ac76f5da5dcc93d1feaddb03cf69853c899b3ac744a1f84cf52327099a36d",
+        "a9743dbea8961fe0d0983b3a047fa90d328530e73e7e573e2b4078cd515e6c85"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "FEE_SENT.records": {
+    "action": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+    "level": "SYNTHESIS",
+    "spans": [
+      [
+        "VN81-C0",
+        0,
+        21,
+        22,
+        "ca1ba01262db91c40b81f59d4613a519fdd5e58ee361d830e4515a5313d5d76e",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ],
+      [
+        "VN81-B2",
+        0,
+        15,
+        16,
+        "a62c5ec329a4593f74bdeaba726fbc27c0a7fd0cfd014b6714e156310230a449",
+        "36cf2a0575d02f712b48fa2ad8f2841612822c0447bf2485e84dc439cadbdf0e"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "FEE_SENT.report": {
+    "action": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A06",
+        11,
+        0,
+        1,
+        "786d7e4cdf292cd22bdc31b1098532b09746c1477f170e19864752fda27a2666",
+        "7254fc6c858db9079f596e7bf0ecf6716a0326e465df0b1947f7a3470ac3a2bc"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "FEE_SENT.stop": {
+    "action": "9aa5abf12e22681c58433f3f16cecca9b9270ee8b14e5ba43211c4474f1efa98",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A13",
+        126,
+        1,
+        2,
+        "fe01a6b2befc42247bd64ad052bd8cc0d5e378a7165644e58e6f8b130e2a34bd",
+        "a9743dbea8961fe0d0983b3a047fa90d328530e73e7e573e2b4078cd515e6c85"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "FEE_UNPAID.separate": {
+    "action": "58deb330bb1d1181573387b2ca45d9a5f98f8fb3832f7e7a59bb7005929d9b11",
+    "level": "SYNTHESIS",
+    "spans": [
+      [
+        "VN81-C0",
+        0,
+        12,
+        15,
+        "96b373cfbbac799ab158aeb45cd5415f4ef2ace675ff0a039cff202bd7b5fd72",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ],
+      [
+        "VN81-C0",
+        0,
+        15,
+        16,
+        "2b43ecc809faeac63590c29d95f7f4708659d480c39789b6e5dff1e6de406e15",
+        "b62dcd9348bdeb58610238fb05612d8289452fc2bb428f1b763b77475afb273e"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "FEE_UNPAID.stop": {
+    "action": "58deb330bb1d1181573387b2ca45d9a5f98f8fb3832f7e7a59bb7005929d9b11",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A06",
+        10,
+        2,
+        3,
+        "b61015645292ffd6b714c4d4333be71e87f6613d67a0d3dca3c3328bec6c6fb2",
+        "7254fc6c858db9079f596e7bf0ecf6716a0326e465df0b1947f7a3470ac3a2bc"
+      ]
+    ],
+    "topic": "RECOVERY"
+  },
+  "PART_PAID.provider": {
+    "action": "cf141e6da45aa7d546947bf4e34bacd6315d7008fe9cf46544ee02acea55c7be",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A05",
+        11,
+        2,
+        3,
+        "58627526d58e47702c5de2498876c183029b6c356ae2ce08d74566f7e9b65ddf",
+        "a9087235323d9642bc50fd4d113da920439611759ffaff36bf5bb1ffdfafd878"
+      ]
+    ],
+    "topic": "JOB"
+  },
+  "PART_PAID.receipt": {
+    "action": "cf141e6da45aa7d546947bf4e34bacd6315d7008fe9cf46544ee02acea55c7be",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A13",
+        126,
+        0,
+        1,
+        "264ac76f5da5dcc93d1feaddb03cf69853c899b3ac744a1f84cf52327099a36d",
+        "a9743dbea8961fe0d0983b3a047fa90d328530e73e7e573e2b4078cd515e6c85"
+      ]
+    ],
+    "topic": "JOB"
+  },
+  "PART_PAID.stop": {
+    "action": "cf141e6da45aa7d546947bf4e34bacd6315d7008fe9cf46544ee02acea55c7be",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A05",
+        11,
+        0,
+        3,
+        "e819c167674ba69dd815a7165141c06346288b055cf1b2cb9071839bd8d931d6",
+        "a9087235323d9642bc50fd4d113da920439611759ffaff36bf5bb1ffdfafd878"
+      ]
+    ],
+    "topic": "JOB"
+  },
+  "SAME.limit": {
+    "action": "d5510ac50defdd6123426dfcbdc603f3d9f0e33ef830bce8dd46260d4bdfcaac",
+    "level": "SYNTHESIS",
+    "spans": [
+      [
+        "VN81-S2",
+        0,
+        18,
+        19,
+        "d9ce6f46c24a01e4a1b66c3580377849d1ce101c8f47973afced95ac40319100",
+        "9edd0b8b52b8957e0077b85f89c664718a333fee02ec9a79a78ba40ee4dc837a"
+      ],
+      [
+        "VN81-D0",
+        0,
+        17,
+        18,
+        "7cd40fe8f80a5d03433063b4a43a23dd822383a05dc72447b7a308a7d8921dae",
+        "e6c8dc2f324882303c0bfb120931400592549314ae5b6102169f44ab4f4dce9e"
+      ]
+    ],
+    "topic": "JOB"
+  },
+  "UNPAID.before": {
+    "action": "7d23d26279ee7f812e3c321da75c6f4f853522fca02fe9092cdbbc8d288897e9",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A07",
+        45,
+        0,
+        1,
+        "d9e1d964b443226259154775edeeeb9d21284a09cd87726ecdb89e27278a9945",
+        "cfdc5188a91fd8c12e8e324da69339ec7bbe31ce2d5d3d9233129c0bb8df4cb3"
+      ]
+    ],
+    "topic": "JOB"
+  },
+  "UNPAID.verify": {
+    "action": "7d23d26279ee7f812e3c321da75c6f4f853522fca02fe9092cdbbc8d288897e9",
+    "level": "DIRECT_DRAFT",
+    "spans": [
+      [
+        "A03",
+        19,
+        0,
+        1,
+        "180d31ed94438142ca95952f25144cb5ddf8e86f91a04e1664e2f26f0573c371",
+        "2fa641ed9b51754508e92993d49893983bab1816288b18b06193465d8b3fa4ef"
+      ]
+    ],
+    "topic": "JOB"
+  }
+}

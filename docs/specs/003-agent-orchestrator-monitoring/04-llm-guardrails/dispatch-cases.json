@@ -1,0 +1,285 @@
+[
+  {
+    "id": "local",
+    "cap": 0,
+    "steps": [
+      "1A:ok"
+    ],
+    "expected": {
+      "reserved": 0,
+      "sent": 0,
+      "unknown": 0,
+      "accepted": 0
+    }
+  },
+  {
+    "id": "legacy",
+    "cap": 1,
+    "steps": [
+      "1A:ok",
+      "2B:ok"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "two_then_cap",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "2B:ok",
+      "3C:ok"
+    ],
+    "expected": {
+      "reserved": 2,
+      "sent": 2,
+      "unknown": 0,
+      "accepted": 2
+    }
+  },
+  {
+    "id": "duplicate_tabs",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "1A:ok",
+      "2B:ok",
+      "2B:ok"
+    ],
+    "expected": {
+      "reserved": 2,
+      "sent": 2,
+      "unknown": 0,
+      "accepted": 2
+    }
+  },
+  {
+    "id": "same_meaning",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "2A:ok",
+      "3A:ok"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "no_click",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "2B:auto"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "late_first",
+    "cap": 2,
+    "steps": [
+      "1A:template",
+      "2B:ok"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "first_timeout",
+    "cap": 2,
+    "steps": [
+      "1A:timeout",
+      "2B:ok"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 0
+    }
+  },
+  {
+    "id": "unknown",
+    "cap": 2,
+    "steps": [
+      "1A:unknown",
+      "2B:ok"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 0,
+      "unknown": 1,
+      "accepted": 0
+    }
+  },
+  {
+    "id": "cancel",
+    "cap": 2,
+    "steps": [
+      "1A:cancel",
+      "2B:ok"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 0,
+      "unknown": 0,
+      "accepted": 0
+    }
+  },
+  {
+    "id": "rejected",
+    "cap": 2,
+    "steps": [
+      "1A:reject",
+      "2B:ok"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 0
+    }
+  },
+  {
+    "id": "stale",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "2B:late",
+      "3C:ok"
+    ],
+    "expected": {
+      "reserved": 2,
+      "sent": 2,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "no_projection",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "2B:private"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "revoked_source",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "2B:revoked"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "sufficient_local",
+    "cap": 2,
+    "steps": [
+      "1A:template",
+      "2B:template"
+    ],
+    "expected": {
+      "reserved": 0,
+      "sent": 0,
+      "unknown": 0,
+      "accepted": 0
+    }
+  },
+  {
+    "id": "retract",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "2B:retract"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "stale_tab",
+    "cap": 2,
+    "steps": [
+      "2A:ok",
+      "1B:ok"
+    ],
+    "expected": {
+      "reserved": 1,
+      "sent": 1,
+      "unknown": 0,
+      "accepted": 1
+    }
+  },
+  {
+    "id": "hint",
+    "cap": 2,
+    "steps": [
+      "1A:hint"
+    ],
+    "expected": {
+      "reserved": 0,
+      "sent": 0,
+      "unknown": 0,
+      "accepted": 0
+    }
+  },
+  {
+    "id": "service_error",
+    "cap": 2,
+    "steps": [
+      "1A:error"
+    ],
+    "expected": {
+      "reserved": 0,
+      "sent": 0,
+      "unknown": 0,
+      "accepted": 0
+    }
+  },
+  {
+    "id": "timeout_second",
+    "cap": 2,
+    "steps": [
+      "1A:ok",
+      "2B:timeout",
+      "3C:ok"
+    ],
+    "expected": {
+      "reserved": 2,
+      "sent": 2,
+      "unknown": 0,
+      "accepted": 1
+    }
+  }
+]

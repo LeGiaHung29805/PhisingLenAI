@@ -1,0 +1,1038 @@
+{
+  "smoke_embedding": {
+    "kind": "embed",
+    "time": "2026-12-26T19:41:33+00:00",
+    "status": 200,
+    "error": null,
+    "latency_ms": 851.2,
+    "expected": 2,
+    "received": 2,
+    "valid": true
+  },
+  "embedding": {
+    "kind": "embed",
+    "time": "2026-12-26T19:43:07+00:00",
+    "status": 200,
+    "error": null,
+    "latency_ms": 2336.6,
+    "expected": 48,
+    "received": 48,
+    "valid": true
+  },
+  "plans": [
+    {
+      "case": 1,
+      "count": {
+        "kind": "count",
+        "time": "2026-12-26T19:41:19+00:00",
+        "status": 200,
+        "error": null,
+        "latency_ms": 206.1
+      },
+      "input_tokens_preflight": 311,
+      "plan": {
+        "kind": "plan",
+        "time": "2026-12-26T19:41:19+00:00",
+        "status": 200,
+        "error": null,
+        "latency_ms": 13093.4,
+        "model_version": "gemini-3.6-flash",
+        "promptTokenCount": 311,
+        "candidatesTokenCount": 33,
+        "thoughtsTokenCount": null,
+        "totalTokenCount": 344
+      },
+      "validation": "OK",
+      "served": "LOCAL_FALLBACK",
+      "late": true
+    },
+    {
+      "case": 2,
+      "count": {
+        "kind": "count",
+        "time": "2026-12-26T19:43:10+00:00",
+        "status": 200,
+        "error": null,
+        "latency_ms": 187.5
+      },
+      "input_tokens_preflight": 315,
+      "plan": {
+        "kind": "plan",
+        "time": "2026-12-26T19:43:10+00:00",
+        "status": null,
+        "error": "TimeoutError",
+        "latency_ms": 15104.5
+      },
+      "validation": "TRANSPORT",
+      "served": "LOCAL_FALLBACK"
+    },
+    {
+      "case": 3,
+      "count": {
+        "kind": "count",
+        "time": "2026-12-26T19:43:32+00:00",
+        "status": 200,
+        "error": null,
+        "latency_ms": 191.9
+      },
+      "input_tokens_preflight": 311,
+      "plan": {
+        "kind": "plan",
+        "time": "2026-12-26T19:43:32+00:00",
+        "status": null,
+        "error": "TimeoutError",
+        "latency_ms": 15102.7
+      },
+      "validation": "TRANSPORT",
+      "served": "LOCAL_FALLBACK"
+    },
+    {
+      "case": 4,
+      "count": {
+        "kind": "count",
+        "time": "2026-12-26T19:43:53+00:00",
+        "status": 200,
+        "error": null,
+        "latency_ms": 181.3
+      },
+      "input_tokens_preflight": 314,
+      "plan": {
+        "kind": "plan",
+        "time": "2026-12-26T19:43:53+00:00",
+        "status": 503,
+        "error": "UNAVAILABLE",
+        "latency_ms": 516.9
+      },
+      "validation": "TRANSPORT",
+      "served": "LOCAL_FALLBACK"
+    },
+    {
+      "case": 5,
+      "count": {
+        "kind": "count",
+        "time": "2026-12-26T19:44:00+00:00",
+        "status": 200,
+        "error": null,
+        "latency_ms": 260.1
+      },
+      "input_tokens_preflight": 310,
+      "plan": {
+        "kind": "plan",
+        "time": "2026-12-26T19:44:01+00:00",
+        "status": 503,
+        "error": "UNAVAILABLE",
+        "latency_ms": 488.0
+      },
+      "validation": "TRANSPORT",
+      "served": "LOCAL_FALLBACK"
+    },
+    {
+      "case": 6,
+      "count": {
+        "kind": "count",
+        "time": "2026-12-26T19:44:07+00:00",
+        "status": 200,
+        "error": null,
+        "latency_ms": 174.7
+      },
+      "input_tokens_preflight": 312,
+      "plan": {
+        "kind": "plan",
+        "time": "2026-12-26T19:44:08+00:00",
+        "status": null,
+        "error": "TimeoutError",
+        "latency_ms": 15101.3
+      },
+      "validation": "TRANSPORT",
+      "served": "LOCAL_FALLBACK"
+    }
+  ],
+  "ranks": [
+    {
+      "index": 1,
+      "bm25": [
+        "FEE_DEDUCT",
+        "CREDITED",
+        "FEE_EXTRA",
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "cosine": [
+        "DISPLAY",
+        "FEE_EXTRA",
+        "FEE_DEDUCT",
+        "CREDITED",
+        "SAME"
+      ],
+      "threshold": [
+        "DISPLAY",
+        "FEE_EXTRA",
+        "FEE_DEDUCT",
+        "CREDITED",
+        "SAME"
+      ],
+      "max_cosine": 0.80989
+    },
+    {
+      "index": 2,
+      "bm25": [
+        "CREDITED",
+        "SAME",
+        "PART_PAID",
+        "FEE_DEDUCT",
+        "UNPAID"
+      ],
+      "cosine": [
+        "DISPLAY",
+        "CREDITED",
+        "UNPAID",
+        "SAME",
+        "ACCESS_GIVEN"
+      ],
+      "threshold": [
+        "DISPLAY",
+        "CREDITED",
+        "UNPAID",
+        "SAME",
+        "ACCESS_GIVEN"
+      ],
+      "max_cosine": 0.792856
+    },
+    {
+      "index": 3,
+      "bm25": [
+        "FEE_EXTRA",
+        "CHANGED",
+        "DISPLAY",
+        "FEE_DEDUCT",
+        "CREDITED"
+      ],
+      "cosine": [
+        "CREDITED",
+        "FEE_EXTRA",
+        "FEE_DEDUCT",
+        "DISPLAY",
+        "ACCESS_GIVEN"
+      ],
+      "threshold": [
+        "CREDITED",
+        "FEE_EXTRA",
+        "FEE_DEDUCT",
+        "DISPLAY",
+        "ACCESS_GIVEN"
+      ],
+      "max_cosine": 0.786667
+    },
+    {
+      "index": 4,
+      "bm25": [
+        "CREDITED",
+        "DISPLAY",
+        "CHANGED",
+        "SAME",
+        "FEE_SENT"
+      ],
+      "cosine": [
+        "DISPLAY",
+        "FEE_EXTRA",
+        "FEE_SENT",
+        "ACCESS_GIVEN",
+        "CREDITED"
+      ],
+      "threshold": [
+        "DISPLAY",
+        "FEE_EXTRA",
+        "FEE_SENT",
+        "ACCESS_GIVEN",
+        "CREDITED"
+      ],
+      "max_cosine": 0.770589
+    },
+    {
+      "index": 5,
+      "bm25": [
+        "UNPAID",
+        "FEE_SENT",
+        "FEE_DEDUCT",
+        "FEE_EXTRA",
+        "ACCESS_DENIED"
+      ],
+      "cosine": [
+        "FEE_EXTRA",
+        "FEE_SENT",
+        "DISPLAY",
+        "PART_PAID",
+        "FEE_UNPAID"
+      ],
+      "threshold": [
+        "FEE_EXTRA",
+        "FEE_SENT",
+        "DISPLAY",
+        "PART_PAID",
+        "FEE_UNPAID"
+      ],
+      "max_cosine": 0.808295
+    },
+    {
+      "index": 6,
+      "bm25": [
+        "FEE_DEDUCT",
+        "FEE_EXTRA",
+        "CREDITED",
+        "DISPLAY",
+        "PART_PAID"
+      ],
+      "cosine": [
+        "FEE_EXTRA",
+        "CREDITED",
+        "SAME",
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "threshold": [
+        "FEE_EXTRA",
+        "CREDITED",
+        "SAME",
+        "DISPLAY",
+        "FEE_DEDUCT"
+      ],
+      "max_cosine": 0.737794
+    },
+    {
+      "index": 7,
+      "bm25": [
+        "PART_PAID",
+        "FEE_DEDUCT",
+        "DISPLAY",
+        "ACCESS_DENIED",
+        "FEE_SENT"
+      ],
+      "cosine": [
+        "FEE_DEDUCT",
+        "FEE_EXTRA",
+        "CREDITED",
+        "PART_PAID",
+        "SAME"
+      ],
+      "threshold": [
+        "FEE_DEDUCT",
+        "FEE_EXTRA",
+        "CREDITED",
+        "PART_PAID",
+        "SAME"
+      ],
+      "max_cosine": 0.821965
+    },
+    {
+      "index": 8,
+      "bm25": [
+        "FEE_DEDUCT",
+        "FEE_EXTRA",
+        "FEE_SENT",
+        "UNPAID",
+        "ACCESS_DENIED"
+      ],
+      "cosine": [
+        "FEE_DEDUCT",
+        "FEE_EXTRA",
+        "CREDITED",
+        "DISPLAY",
+        "SAME"
+      ],
+      "threshold": [
+        "FEE_DEDUCT",
+        "FEE_EXTRA",
+        "CREDITED",
+        "DISPLAY",
+        "SAME"
+      ],
+      "max_cosine": 0.735125
+    },
+    {
+      "index": 9,
+      "bm25": [
+        "PART_PAID",
+        "CHANGED",
+        "UNPAID",
+        "FEE_UNPAID",
+        "FEE_SENT"
+      ],
+      "cosine": [
+        "PART_PAID",
+        "UNPAID",
+        "SAME",
+        "FEE_UNPAID",
+        "FEE_EXTRA"
+      ],
+      "threshold": [
+        "PART_PAID",
+        "UNPAID",
+        "SAME",
+        "FEE_UNPAID",
+        "FEE_EXTRA"
+      ],
+      "max_cosine": 0.832777
+    },
+    {
+      "index": 10,
+      "bm25": [
+        "SAME",
+        "UNPAID",
+        "PART_PAID",
+        "FEE_EXTRA",
+        "CHANGED"
+      ],
+      "cosine": [
+        "UNPAID",
+        "SAME",
+        "PART_PAID",
+        "FEE_UNPAID",
+        "DISPLAY"
+      ],
+      "threshold": [
+        "UNPAID",
+        "SAME",
+        "PART_PAID",
+        "FEE_UNPAID",
+        "DISPLAY"
+      ],
+      "max_cosine": 0.793336
+    },
+    {
+      "index": 11,
+      "bm25": [
+        "SAME",
+        "ACCESS_DENIED",
+        "FEE_UNPAID",
+        "CHANGED",
+        "FEE_DEDUCT"
+      ],
+      "cosine": [
+        "PART_PAID",
+        "FEE_SENT",
+        "UNPAID",
+        "FEE_UNPAID",
+        "ACCESS_GIVEN"
+      ],
+      "threshold": [
+        "PART_PAID",
+        "FEE_SENT",
+        "UNPAID",
+        "FEE_UNPAID",
+        "ACCESS_GIVEN"
+      ],
+      "max_cosine": 0.793964
+    },
+    {
+      "index": 12,
+      "bm25": [
+        "UNPAID",
+        "PART_PAID",
+        "FEE_EXTRA",
+        "ACCESS_DENIED",
+        "CHANGED"
+      ],
+      "cosine": [
+        "PART_PAID",
+        "UNPAID",
+        "CHANGED",
+        "SAME",
+        "FEE_EXTRA"
+      ],
+      "threshold": [
+        "PART_PAID",
+        "UNPAID",
+        "CHANGED",
+        "SAME",
+        "FEE_EXTRA"
+      ],
+      "max_cosine": 0.729757
+    },
+    {
+      "index": 13,
+      "bm25": [
+        "SAME",
+        "FEE_EXTRA",
+        "PART_PAID",
+        "UNPAID",
+        "CHANGED"
+      ],
+      "cosine": [
+        "SAME",
+        "CHANGED",
+        "PART_PAID",
+        "UNPAID",
+        "ACCESS_GIVEN"
+      ],
+      "threshold": [
+        "SAME",
+        "CHANGED",
+        "PART_PAID",
+        "UNPAID",
+        "ACCESS_GIVEN"
+      ],
+      "max_cosine": 0.777752
+    },
+    {
+      "index": 14,
+      "bm25": [
+        "SAME",
+        "FEE_SENT",
+        "CHANGED",
+        "ACCESS_DENIED",
+        "FEE_DEDUCT"
+      ],
+      "cosine": [
+        "UNPAID",
+        "ACCESS_GIVEN",
+        "PART_PAID",
+        "FEE_SENT",
+        "FEE_UNPAID"
+      ],
+      "threshold": [
+        "UNPAID",
+        "ACCESS_GIVEN",
+        "PART_PAID",
+        "FEE_SENT",
+        "FEE_UNPAID"
+      ],
+      "max_cosine": 0.727325
+    },
+    {
+      "index": 15,
+      "bm25": [
+        "CHANGED",
+        "DISPLAY",
+        "UNPAID",
+        "SAME",
+        "FEE_SENT"
+      ],
+      "cosine": [
+        "PART_PAID",
+        "UNPAID",
+        "CHANGED",
+        "SAME",
+        "FEE_SENT"
+      ],
+      "threshold": [
+        "PART_PAID",
+        "UNPAID",
+        "CHANGED",
+        "SAME",
+        "FEE_SENT"
+      ],
+      "max_cosine": 0.809474
+    },
+    {
+      "index": 16,
+      "bm25": [
+        "SAME",
+        "FEE_UNPAID",
+        "ACCESS_DENIED",
+        "CHANGED",
+        "DISPLAY"
+      ],
+      "cosine": [
+        "SAME",
+        "UNPAID",
+        "FEE_UNPAID",
+        "ACCESS_GIVEN",
+        "CHANGED"
+      ],
+      "threshold": [
+        "SAME",
+        "UNPAID",
+        "FEE_UNPAID",
+        "ACCESS_GIVEN",
+        "CHANGED"
+      ],
+      "max_cosine": 0.773534
+    },
+    {
+      "index": 17,
+      "bm25": [
+        "FEE_SENT",
+        "UNPAID",
+        "ACCESS_GIVEN",
+        "DISPLAY",
+        "PART_PAID"
+      ],
+      "cosine": [
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "PART_PAID",
+        "UNPAID",
+        "ACCESS_GIVEN"
+      ],
+      "threshold": [
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "PART_PAID",
+        "UNPAID",
+        "ACCESS_GIVEN"
+      ],
+      "max_cosine": 0.802505
+    },
+    {
+      "index": 18,
+      "bm25": [
+        "FEE_SENT",
+        "ACCESS_GIVEN",
+        "UNPAID",
+        "FEE_UNPAID",
+        "CREDITED"
+      ],
+      "cosine": [
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "ACCESS_GIVEN",
+        "UNPAID",
+        "FEE_EXTRA"
+      ],
+      "threshold": [
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "ACCESS_GIVEN",
+        "UNPAID",
+        "FEE_EXTRA"
+      ],
+      "max_cosine": 0.80193
+    },
+    {
+      "index": 19,
+      "bm25": [
+        "PART_PAID",
+        "FEE_UNPAID",
+        "CHANGED",
+        "ACCESS_DENIED",
+        "CREDITED"
+      ],
+      "cosine": [
+        "FEE_UNPAID",
+        "FEE_SENT",
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED",
+        "PART_PAID"
+      ],
+      "threshold": [
+        "FEE_UNPAID",
+        "FEE_SENT",
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED",
+        "PART_PAID"
+      ],
+      "max_cosine": 0.771678
+    },
+    {
+      "index": 20,
+      "bm25": [
+        "FEE_UNPAID",
+        "ACCESS_GIVEN",
+        "FEE_SENT",
+        "FEE_EXTRA",
+        "CHANGED"
+      ],
+      "cosine": [
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "ACCESS_GIVEN",
+        "PART_PAID",
+        "ACCESS_DENIED"
+      ],
+      "threshold": [
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "ACCESS_GIVEN",
+        "PART_PAID",
+        "ACCESS_DENIED"
+      ],
+      "max_cosine": 0.786061
+    },
+    {
+      "index": 21,
+      "bm25": [
+        "FEE_SENT",
+        "PART_PAID",
+        "ACCESS_GIVEN",
+        "CHANGED",
+        "ACCESS_DENIED"
+      ],
+      "cosine": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID",
+        "FEE_SENT",
+        "ACCESS_DENIED",
+        "PART_PAID"
+      ],
+      "threshold": [
+        "ACCESS_GIVEN",
+        "FEE_UNPAID",
+        "FEE_SENT",
+        "ACCESS_DENIED",
+        "PART_PAID"
+      ],
+      "max_cosine": 0.821334
+    },
+    {
+      "index": 22,
+      "bm25": [
+        "ACCESS_GIVEN",
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "FEE_EXTRA",
+        "ACCESS_DENIED"
+      ],
+      "cosine": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN",
+        "FEE_SENT",
+        "CHANGED",
+        "FEE_UNPAID"
+      ],
+      "threshold": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN",
+        "FEE_SENT",
+        "CHANGED",
+        "FEE_UNPAID"
+      ],
+      "max_cosine": 0.79066
+    },
+    {
+      "index": 23,
+      "bm25": [
+        "ACCESS_DENIED",
+        "FEE_SENT",
+        "CHANGED",
+        "UNPAID",
+        "FEE_DEDUCT"
+      ],
+      "cosine": [
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED",
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "FEE_EXTRA"
+      ],
+      "threshold": [
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED",
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "FEE_EXTRA"
+      ],
+      "max_cosine": 0.87268
+    },
+    {
+      "index": 24,
+      "bm25": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN",
+        "PART_PAID",
+        "FEE_EXTRA",
+        "CREDITED"
+      ],
+      "cosine": [
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED",
+        "CHANGED",
+        "FEE_SENT",
+        "UNPAID"
+      ],
+      "threshold": [
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED",
+        "CHANGED",
+        "FEE_SENT",
+        "UNPAID"
+      ],
+      "max_cosine": 0.749126
+    },
+    {
+      "index": 25,
+      "bm25": [
+        "CREDITED",
+        "FEE_DEDUCT",
+        "PART_PAID",
+        "DISPLAY",
+        "SAME"
+      ],
+      "cosine": [
+        "CREDITED",
+        "DISPLAY",
+        "SAME",
+        "CHANGED",
+        "ACCESS_GIVEN"
+      ],
+      "threshold": [
+        "CREDITED",
+        "DISPLAY",
+        "SAME",
+        "CHANGED",
+        "ACCESS_GIVEN"
+      ],
+      "max_cosine": 0.614266
+    },
+    {
+      "index": 26,
+      "bm25": [
+        "FEE_DEDUCT",
+        "FEE_EXTRA",
+        "FEE_UNPAID",
+        "FEE_SENT",
+        "CREDITED"
+      ],
+      "cosine": [
+        "FEE_DEDUCT",
+        "CREDITED",
+        "FEE_EXTRA",
+        "SAME",
+        "ACCESS_DENIED"
+      ],
+      "threshold": [
+        "FEE_DEDUCT",
+        "CREDITED",
+        "FEE_EXTRA",
+        "SAME",
+        "ACCESS_DENIED"
+      ],
+      "max_cosine": 0.704858
+    },
+    {
+      "index": 27,
+      "bm25": [
+        "SAME",
+        "CREDITED",
+        "FEE_DEDUCT",
+        "UNPAID",
+        "CHANGED"
+      ],
+      "cosine": [
+        "SAME",
+        "CHANGED",
+        "PART_PAID",
+        "UNPAID",
+        "CREDITED"
+      ],
+      "threshold": [
+        "SAME",
+        "CHANGED",
+        "PART_PAID",
+        "UNPAID",
+        "CREDITED"
+      ],
+      "max_cosine": 0.76703
+    },
+    {
+      "index": 28,
+      "bm25": [
+        "UNPAID",
+        "FEE_DEDUCT",
+        "SAME",
+        "PART_PAID",
+        "CHANGED"
+      ],
+      "cosine": [
+        "UNPAID",
+        "SAME",
+        "PART_PAID",
+        "FEE_UNPAID",
+        "CHANGED"
+      ],
+      "threshold": [
+        "UNPAID",
+        "SAME",
+        "PART_PAID",
+        "FEE_UNPAID",
+        "CHANGED"
+      ],
+      "max_cosine": 0.673628
+    },
+    {
+      "index": 29,
+      "bm25": [
+        "ACCESS_DENIED",
+        "DISPLAY",
+        "ACCESS_GIVEN",
+        "PART_PAID",
+        "CREDITED"
+      ],
+      "cosine": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN",
+        "SAME",
+        "DISPLAY",
+        "CHANGED"
+      ],
+      "threshold": [
+        "ACCESS_DENIED",
+        "ACCESS_GIVEN",
+        "SAME",
+        "DISPLAY",
+        "CHANGED"
+      ],
+      "max_cosine": 0.694128
+    },
+    {
+      "index": 30,
+      "bm25": [
+        "FEE_UNPAID",
+        "ACCESS_GIVEN",
+        "FEE_SENT",
+        "SAME",
+        "ACCESS_DENIED"
+      ],
+      "cosine": [
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED",
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "SAME"
+      ],
+      "threshold": [
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED",
+        "FEE_SENT",
+        "FEE_UNPAID",
+        "SAME"
+      ],
+      "max_cosine": 0.654165
+    },
+    {
+      "index": 31,
+      "bm25": [
+        "DISPLAY",
+        "ACCESS_DENIED",
+        "FEE_EXTRA",
+        "CREDITED"
+      ],
+      "cosine": [
+        "CHANGED",
+        "SAME",
+        "PART_PAID",
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED"
+      ],
+      "threshold": [
+        "CHANGED",
+        "SAME",
+        "PART_PAID",
+        "ACCESS_GIVEN",
+        "ACCESS_DENIED"
+      ],
+      "max_cosine": 0.669814
+    },
+    {
+      "index": 32,
+      "bm25": [],
+      "cosine": [
+        "PART_PAID",
+        "FEE_EXTRA",
+        "FEE_DEDUCT",
+        "ACCESS_GIVEN",
+        "UNPAID"
+      ],
+      "threshold": [
+        "PART_PAID",
+        "FEE_EXTRA",
+        "FEE_DEDUCT",
+        "ACCESS_GIVEN",
+        "UNPAID"
+      ],
+      "max_cosine": 0.579373
+    },
+    {
+      "index": 33,
+      "bm25": [
+        "DISPLAY"
+      ],
+      "cosine": [
+        "ACCESS_DENIED",
+        "UNPAID",
+        "PART_PAID",
+        "ACCESS_GIVEN",
+        "SAME"
+      ],
+      "threshold": [
+        "ACCESS_DENIED",
+        "UNPAID",
+        "PART_PAID",
+        "ACCESS_GIVEN",
+        "SAME"
+      ],
+      "max_cosine": 0.632619
+    },
+    {
+      "index": 34,
+      "bm25": [
+        "FEE_UNPAID",
+        "FEE_SENT",
+        "ACCESS_DENIED",
+        "PART_PAID",
+        "ACCESS_GIVEN"
+      ],
+      "cosine": [
+        "PART_PAID",
+        "UNPAID",
+        "ACCESS_GIVEN",
+        "FEE_UNPAID",
+        "FEE_SENT"
+      ],
+      "threshold": [
+        "PART_PAID",
+        "UNPAID",
+        "ACCESS_GIVEN",
+        "FEE_UNPAID",
+        "FEE_SENT"
+      ],
+      "max_cosine": 0.709975
+    },
+    {
+      "index": 35,
+      "bm25": [
+        "DISPLAY",
+        "FEE_EXTRA",
+        "SAME",
+        "CREDITED"
+      ],
+      "cosine": [
+        "SAME",
+        "PART_PAID",
+        "CHANGED",
+        "UNPAID",
+        "DISPLAY"
+      ],
+      "threshold": [
+        "SAME",
+        "PART_PAID",
+        "CHANGED",
+        "UNPAID",
+        "DISPLAY"
+      ],
+      "max_cosine": 0.618888
+    },
+    {
+      "index": 36,
+      "bm25": [
+        "FEE_DEDUCT",
+        "ACCESS_GIVEN",
+        "CREDITED"
+      ],
+      "cosine": [
+        "DISPLAY",
+        "CREDITED",
+        "FEE_EXTRA",
+        "SAME",
+        "PART_PAID"
+      ],
+      "threshold": [
+        "DISPLAY",
+        "CREDITED",
+        "FEE_EXTRA",
+        "SAME",
+        "PART_PAID"
+      ],
+      "max_cosine": 0.618763
+    }
+  ]
+}

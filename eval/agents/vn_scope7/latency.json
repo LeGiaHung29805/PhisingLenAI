@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-27T08:19:58+00:00",
+  "python": "3.12.10",
+  "platform": "win32",
+  "scope": "serial_local_Agent.step_only",
+  "warmup": 1,
+  "repeats": 4,
+  "turns": 2012,
+  "matched_isolated_output": true,
+  "setup_us": 317680.0,
+  "routes": {
+    "rules": {
+      "n": 8048,
+      "p50_us": 1748.0,
+      "p95_us": 2903.6,
+      "p99_us": 3480.0
+    },
+    "sparse": {
+      "n": 8048,
+      "p50_us": 1806.6,
+      "p95_us": 3539.3,
+      "p99_us": 4574.4
+    },
+    "dense": {
+      "n": 8048,
+      "p50_us": 1809.5,
+      "p95_us": 3538.2,
+      "p99_us": 4637.5
+    },
+    "hybrid": {
+      "n": 8048,
+      "p50_us": 1790.1,
+      "p95_us": 3423.2,
+      "p99_us": 4050.0
+    }
+  }
+}

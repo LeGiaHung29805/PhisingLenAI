@@ -1,0 +1,55 @@
+{
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "shards": {
+    "train-010.parquet": "2248103f6867733767b12abbe7f39d2e0c8f9872be1c2889f7fe12c7ba8fd9ed",
+    "train-030.parquet": "b75045291d54c0854929d284733ceeeccbfda149964a852f5a7d0f90fef1ea22",
+    "train-050.parquet": "1c3c98c903909617af11206af2c0cbe2c49a8c03f5612c9bab217efbdd704819"
+  },
+  "excluded": [
+    "train-000.parquet",
+    "train-001.parquet",
+    "train-014.parquet",
+    "train-028.parquet",
+    "train-042.parquet",
+    "train-054.parquet",
+    "test-000.parquet",
+    "test-001.parquet",
+    "test-002.parquet",
+    "test-003.parquet",
+    "test-004.parquet",
+    "test-005.parquet",
+    "test-006.parquet",
+    "test-007.parquet",
+    "test-008.parquet",
+    "test-009.parquet",
+    "test-010.parquet",
+    "test-011.parquet",
+    "test-012.parquet",
+    "test-013.parquet",
+    "test-014.parquet",
+    "test-015.parquet",
+    "test-016.parquet",
+    "test-017.parquet",
+    "test-018.parquet",
+    "test-019.parquet",
+    "test-020.parquet",
+    "train-007.parquet",
+    "train-027.parquet",
+    "train-047.parquet"
+  ],
+  "counts": {
+    "source_rows": 28344,
+    "group_overlap": 21012,
+    "invalid": 223,
+    "duplicates_or_conflicts": 29
+  },
+  "groups": 6922,
+  "n": 7080,
+  "positive": 1894,
+  "split_hash": "57d6d7d7d60ce4dd8d635bdc5393443955dfbddd512a1359f990486ba041f477",
+  "files": {
+    "confirm010-keys.npz": "57d6d7d7d60ce4dd8d635bdc5393443955dfbddd512a1359f990486ba041f477",
+    "confirm010.npz": "224f2ff790aff2966e0fc0ebef68aa57a5657b124a6cb9bac5a37cf36006e5a1",
+    "numeric010.npy": "950b3e06796c9d405130aa8b32a1d36fb92cd1616143975c5984402407eed2e8"
+  }
+}

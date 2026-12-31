@@ -1,0 +1,7 @@
+{
+  "dialogue-kb.json": "d261ed39afda45321bffa1053877cc1b546ade2a4ac230586166a9e5b15679e6",
+  "dialogue-regional.json": "4c0af8e0b5b30657b3e103b5ab2d174638582246ac2028d92b40ca0b04b3cd46",
+  "local_dialogue.py": "c0ca5a9062b2c8b24947ff7b3e186dca05c16c052e59bf7932157e125269aa66",
+  "evaluate.py": "fadd71628cda1861d1ce94ac844a75a00a349b7b6c0c5ac0391ec552e4c3bcd5",
+  "candidate.py": "78e967565fadd8d78c49bc9126b2d4c8e8c977c5bdf084ad69f87bce4ae00400"
+}

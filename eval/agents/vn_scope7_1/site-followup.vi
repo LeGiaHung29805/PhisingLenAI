@@ -1,0 +1,60 @@
+BANK|Màn hình ngân hàng chờ xác nhận giao dịch trên điện thoại.
+Q19_SELF|Chính tôi tạo khoản chi hồi sớm cho cửa hàng.
+Q20_APPROVED|Em đã bấm duyệt thiet bi tối qua lúc đổi máy.
+-|Đây là tin mẫu hướng dẫn cách khách đã chấp thuận thiết bị.
+-|Em chưa chắc đã bấm duyệt máy lạ hay bấm vào xem.
+DELIVERY|Khách nhận tin theo dõi bưu kiện và yêu cầu phí vận chuyển.
+Q21_DIFFERENT|Tui đang đợi đơn khác, cái mã trên giấy dán hộp là của tiệm nào á.
+Q22_IN_APP|Em xem lại rồi, đơn có ghi phí cho lần giao mới nè.
+-|Chị tôi bảo phí có trong chi tiết đơn của chỉ.
+-|Tui chưa rõ phí trong đơn có giống số họ vừa nhắn.
+PUBLIC|Trang dịch vụ công đề nghị làm thủ tục định danh.
+Q23_OPENED|Tôi đã gửi hồ sơ cấp lại giấy tờ hồi đầu tuần.
+Q24_FILE|Họ gửi riêng một file cài cho ba má, cháu nhận tin đó.
+-|Cháu chỉ đọc bài báo nói họ hay gửi bộ cài riêng.
+-|Tôi quên mất đã gửi hồ sơ chưa, mới thấy tin báo.
+JOB|Tuyển dụng việc làm đóng gói tại nhà có tiền công theo tuần.
+Q25_REQUIRED|Bên xưởng bắt ứng vốn cho khâu mua bao bì trước khi giao việc.
+Q26_RECEIVED|Đợt này mình đã nhận lương không cần đóng gì thêm.
+-|Tui nghe kể phải ứng tiền nhận việc chớ có ai nhắn cho tui đâu.
+-|Họ gửi ví dụ về người đã lĩnh mà không cần nạp.
+SHOP|Một gian hàng trên sàn mua bán đề nghị thực hiện hoàn tiền.
+Q27_OUTSIDE|Khách gửi link riêng bảo tui bấm vô mà nhận hoàn.
+Q28_SELLER|Minh la nguoi ban tai gian hang do tu lau.
+-|Đây là lời trích của chủ shop, tôi là người bán.
+-|Tui chưa biết có phải liên kết ngoài sàn không nữa.
+SOCIAL|Thông báo bình chọn qua tài khoản mạng xã hội.
+Q29_REQUIRED|Để ủng hộ đội lớp em, trang bắt đăng nhập lại.
+Q30_DENIED|Chính chủ phủ nhận vụ kêu gọi bấm phiếu bữa ni.
+-|Trong ví dụ bạn mình nói không hề nhờ ai bình chọn giúp.
+-|Con không rõ nó bắt đăng nhập để bỏ phiếu hay coi kết quả.
+EDU|Thông báo học bổng trên trang sinh viên của khoa.
+Q31_PENDING|Em vẫn chờ khoa xác minh vụ ưu tiên trước hạn.
+Q32_LOCAL|Ảnh vẫn chỉ ở máy em, chưa đưa lên cổng đâu nè.
+-|Anh tôi đã nộp bản chụp bằng tốt nghiệp của ảnh.
+-|Nếu em đã gửi ảnh bằng cấp thì cần làm gì.
+TRAVEL|Lễ tân khách sạn gửi trang đặt phòng cho chuyến đi.
+Q33_FOUND|Em gọi lại thì lễ tân xác nhận có phòng đã đặt cho em.
+Q34_REPEAT|Chỗ nghỉ nói nội dung sai rồi yêu cầu đặt cọc thêm lần nữa.
+-|Tôi đang trích lời khách bị yêu cầu đặt cọc lại tối trước.
+-|Nhà em chưa chắc khách sạn có tên tôi, họ bảo để tra.
+INVEST|Ứng dụng đầu tư hiển thị lãi và cho rút vốn từ danh mục.
+Q35_DISPLAY|Em xem tài khoản vẫn chưa có đồng nào từ đợt bán trái phiếu ni.
+Q36_TRANSFER|Họ đòi chuyển thêm phí giữ hạn trước khi giải phóng số dư.
+-|Chỉ đọc lời mẫu kể rằng tiền đã vào tài khoản của khách.
+-|Mình chưa rõ đây là khoản trừ tại chỗ hay bắt nộp riêng.
+LOAN|Hồ sơ vay mở trên cổng tín dụng có thông báo giải ngân.
+Q37_NOT_MINE|Tui chưa hề đăng ký vay qua chỗ này hồi nào hết trơn.
+Q38_RECEIVED|Khoản vay tháng này đã vào tài khoản tiền gửi của mình rồi.
+-|Đây là ví dụ người chưa hề đăng ký vay mà vẫn nhận thông báo.
+-|Mình không biết tiền giải ngân đã vào tài khoản hay còn bị treo.
+REWARD|Trang quay thưởng báo chủ tài khoản vừa trúng giải.
+Q39_ENTERED|Tháng ni em đã tham gia quay thưởng tại siêu thị lần đầu.
+Q40_PAY_FIRST|Bên trao quà bắt nộp phi vận chuyển trước lúc phát.
+-|Bài báo kể người trúng phải chuyển phí mới phát quà.
+-|Tôi không rõ đấy là phí nhận quà hay tiền mua hàng hồi sáng.
+RECOVERY|Bên dịch vụ quảng bá lấy lại tiền cho người tham gia đầu tư bị mất.
+Q41_INBOUND|Bên hỗ trợ chủ động nhắn cho nhà em trước qua nhóm cư dân.
+Q42_NOT_ASKED|Chưa ai yêu cầu phí lấy lại khoản chuyển nhầm của tui.
+-|Chuyện của bạn mình, bên đó tìm tới trước để hứa lấy lại tiền.
+-|Hình như họ đòi phí trước nhưng tôi chưa phân biệt với khoản cũ.

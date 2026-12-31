@@ -1,0 +1,64 @@
+{
+  "status": "DRAFT_OFFLINE",
+  "edition": "REPLY-VI-2",
+  "previews": [
+    {
+      "case": 1,
+      "templates": [
+        "PROTECT",
+        "CODE",
+        "NO_ID",
+        "TIMEOUT"
+      ],
+      "short": "Dừng nhập hoặc chia sẻ mã và mật khẩu. Bạn cho biết người gửi yêu cầu mã xác nhận hoặc mật khẩu. Chưa xác nhận được danh tính bên liên hệ. Phần giải thích bổ sung đã quá hạn. Hướng dẫn chính vẫn có sẵn."
+    },
+    {
+      "case": 2,
+      "templates": [
+        "STOP_INSTALL",
+        "LINK_INSTALL",
+        "NO_ID",
+        "TIMEOUT"
+      ],
+      "short": "Dừng cài đặt từ liên kết này. Bạn cho biết họ yêu cầu cài ứng dụng từ liên kết khác. Chưa xác nhận được danh tính bên liên hệ. Phần giải thích bổ sung đã quá hạn. Hướng dẫn chính vẫn có sẵn."
+    },
+    {
+      "case": 3,
+      "templates": [
+        "VERIFY_CHANNEL",
+        "PRESS",
+        "NO_ID",
+        "TIMEOUT"
+      ],
+      "short": "Tạm dừng và đối chiếu yêu cầu bằng kênh bạn tự tìm. Bạn cho biết người gửi đang giục làm ngay. Chưa xác nhận được danh tính bên liên hệ. Phần giải thích bổ sung đã quá hạn. Hướng dẫn chính vẫn có sẵn."
+    },
+    {
+      "case": 4,
+      "templates": [
+        "PROTECT",
+        "CODE",
+        "NO_ID"
+      ],
+      "short": "Dừng nhập hoặc chia sẻ mã và mật khẩu. Bạn cho biết người gửi yêu cầu mã xác nhận hoặc mật khẩu. Chưa xác nhận được danh tính bên liên hệ."
+    },
+    {
+      "case": 5,
+      "templates": [
+        "STOP_INSTALL",
+        "PRESS",
+        "NO_ID"
+      ],
+      "short": "Dừng cài đặt từ liên kết này. Bạn cho biết người gửi đang giục làm ngay. Chưa xác nhận được danh tính bên liên hệ."
+    },
+    {
+      "case": 6,
+      "templates": [
+        "PROTECT",
+        "PRESS",
+        "NO_ID",
+        "TIMEOUT"
+      ],
+      "short": "Dừng nhập hoặc chia sẻ mã và mật khẩu. Bạn cho biết người gửi đang giục làm ngay. Chưa xác nhận được danh tính bên liên hệ. Phần giải thích bổ sung đã quá hạn. Hướng dẫn chính vẫn có sẵn."
+    }
+  ]
+}

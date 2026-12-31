@@ -1,0 +1,2 @@
+# Assembly digests and the native build seal must survive Windows checkout.
+* text=auto eol=lf

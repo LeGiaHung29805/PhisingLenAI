@@ -15,6 +15,8 @@ Liên kết spec, plan, tasks với nhau và với mục lục mảng. Báo mã 
 
 ## 1. Công bố nhánh trước khi sửa
 
+Với ML, đọc `docs/next_turn/README.md` và bản ghi liên quan, bài học cùng tên trong `docs/rut_kinh_nghiem/`, rồi đối chiếu `docs/specs/training/README.md`, spec, plan, tasks và kế hoạch sáu phase. Sau mỗi lượt train, ghi run ID, trạng thái, kết quả, giới hạn và bước tiếp theo vào hai nhật ký có liên kết qua lại. Cập nhật checklist theo bằng chứng.
+
 - Kiểm tra `git status --short --branch`, `git branch -avv`, `git worktree list` và diff đã/chưa stage. Bảo toàn thay đổi của người dùng. Xác minh ref từ xa nếu có origin, cập nhật ref cần dùng trước khi phân nhánh. Tránh tự reset nhánh có commit riêng.
 - Dùng `develop` làm gốc. Nếu chỉ có `origin/develop`, tạo nhánh theo dõi. Nếu chưa có cả hai, xác minh tình trạng `main` rồi tạo `develop` cục bộ từ bản main đã xác minh, báo rõ nguồn. Không suy ra nhánh chưa tồn tại khi không truy cập được remote.
 - Ghi cho người dùng từng phần, tên nhánh đầy đủ, nhánh đích và phạm vi. Dùng tên ngắn không dấu, chữ thường, phân tách bằng gạch ngang. Tái sử dụng nhánh đang làm nếu đúng phạm vi. Chỉ tạo nhánh cho việc thực hiện lần này. Không sửa trực tiếp trên `main` hoặc `develop`.
@@ -56,7 +58,9 @@ Rà diff theo file, gồm file mới và nội dung stage. Kiểm `git diff --ch
 ## 3. Duyệt từng lần tích hợp
 
 1. Báo từng nhánh theo mẫu bên dưới. Kiểm tra diff với đích cập nhật, xung đột, trạng thái test và CI nếu có. Nếu thiếu kiểm tra cần thiết, nêu phần còn thiếu và giữ nguyên nhánh.
-2. Khi đạt, hỏi trực tiếp “Bạn có đồng ý merge `<nhánh>@<SHA>` vào `develop` không?” và **chờ xác nhận rõ ràng**. Chỉ merge đúng phần đã được duyệt. Không coi im lặng, test xanh hay yêu cầu triển khai là đồng ý. Nếu nội dung thay đổi sau duyệt, kiểm thử và xin duyệt lại phần thay đổi. Nếu đích đổi, rà lại tích hợp và chạy lại kiểm tra bị ảnh hưởng.
+2. Người dùng đã duyệt trước cho các nhánh train ML. Sau mỗi lượt, ghi CSV và hai nhật ký, kiểm thử, rà bí mật và push lên chính nhánh train cả khi chưa đạt. Tự merge vào `develop` khi đạt điều kiện ở bước 1 và mô hình mục tiêu đã đạt recall ≥ 80% và FPR < 2% trên tập xác nhận tách nhóm với ngưỡng khóa theo spec. Xét số đếm chưa làm tròn. Báo riêng B1, B1 Việt Nam và tuyến kết hợp. Không dùng kết quả chọn ngưỡng hoặc tuyến khác để thay bằng chứng còn thiếu. Rà cả các commit phụ thuộc trước khi tích hợp. Quyền này không mở test cuối, không triển khai model và không áp dụng cho `main`.
+
+   Với các nhánh khác, khi đạt, hỏi trực tiếp “Bạn có đồng ý merge `<nhánh>@<SHA>` vào `develop` không?” và **chờ xác nhận rõ ràng**. Chỉ merge đúng phần đã được duyệt. Không coi im lặng, test xanh hay yêu cầu triển khai là đồng ý. Nếu nội dung thay đổi sau duyệt, kiểm thử và xin duyệt lại phần thay đổi. Nếu đích đổi, rà lại tích hợp và chạy lại kiểm tra bị ảnh hưởng.
 3. Chỉ push, mở PR hoặc thao tác remote khi được phép. Tôn trọng branch protection, review và CI bắt buộc. Sau merge, xác minh SHA và trạng thái local/remote tương ứng, báo kết quả. Không tự xóa nhánh.
 4. Trên **đúng SHA của develop sau tích hợp**, chạy lại `uv run --locked pytest` và `npm --prefix frontend run build` với dependency theo lockfile. Kiểm thử tích hợp các phần thay đổi cùng nhau, kiểm tra lỗi hồi quy, CI và các vấn đề còn mở. Nếu lỗi, giữ main nguyên trạng và sửa trên nhánh riêng qua cùng quy trình.
 5. Chỉ đề xuất `develop → main` khi bộ kiểm tra trên đạt, không còn lỗi chặn phát hành và đã rà toàn bộ diff với main. Báo SHA, danh sách thay đổi, kiểm thử, giới hạn và cách quay lui. Xin xác nhận riêng trước khi merge vào main. Quyền merge vào develop chỉ áp dụng cho develop. Không merge nhánh công việc thẳng vào main. Sau phát hành, kiểm tra lại SHA và smoke test trên main.
