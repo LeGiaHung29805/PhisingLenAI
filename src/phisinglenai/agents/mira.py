@@ -82,46 +82,51 @@ def lookup(conn, env, intent, assessment):
 def explain(item, intent, evidence_id=None):
     if not item:
         return "Bạn hãy kiểm tra một liên kết hoặc mở một lượt trong Lịch sử. Mình cần kết quả đó để giải thích đúng trường hợp của bạn.", []
-    point = item["p1"]
-    risk = LEVELS[point["level"]]
-    score = f'{point["score"] * 100:.2f}'.replace(".", ",")
+    current = (item.get("session") or {}).get("guidance")
+    risk = LEVELS[current["level"] if current else item["p1"]["level"]]
     ids = [e["id"] for e in item["evidence"]]
     if evidence_id:
         if evidence_id not in ids:
             return "Mình không thấy mã này trong kết quả đang mở. Hãy chọn một căn cứ bên dưới.", ids[:3]
         ids = [evidence_id]
-    scope = ("B1 chỉ xét địa chỉ URL." if item["mode"] == "B1" else "B3 xét địa chỉ URL cùng nội dung HTML.")
+    scope = ("Mình chỉ kiểm tra địa chỉ liên kết." if item["mode"] == "B1"
+             else "Mình đã xem địa chỉ và nội dung trang bạn cung cấp.")
     if item["coverage"].get("reason") == "HTML_INSUFFICIENT":
-        scope += " Đoạn HTML chưa đủ cấu trúc để đánh giá cả trang. Bạn có thể kiểm tra lại với bản chụp đầy đủ hơn."
+        scope += " Bản chụp chưa đủ để đánh giá cả trang."
     if intent == Intent.COVERAGE:
         return scope, []
     if intent == Intent.NEXT:
+        if current:
+            return " ".join(current["actions"]), []
         caution = "Hãy dừng thao tác. " if risk in ("cao", "rất cao") else ""
-        return caution + "Đối chiếu tên miền và liên hệ bên gửi qua kênh độc lập. Không chia sẻ mật khẩu hoặc OTP. Điểm thấp cũng không bảo đảm an toàn.", ids[:1]
-    if intent == Intent.SCORE:
-        message = f"Điểm mô hình là {score}% (mức {risk}). {scope} Điểm này không phải kết luận chắc chắn."
+        return caution + "Tự mở ứng dụng chính thức để kiểm tra yêu cầu. Không chia sẻ mật khẩu hoặc mã xác thực.", ids[:1]
+    message = f"Rủi ro {risk}. "
+    if current:
+        message += " ".join(current["reasons"]) + " " + current["actions"][0]
     else:
-        message = "Chọn mã căn cứ để đối chiếu với dữ liệu đã kiểm tra."
-    if ids and intent in (Intent.SCORE, Intent.EVIDENCE):
-        signal = next((a for a in item.get("attribution") or [] if a["evidence_id"] == ids[0]), None)
-        if signal and signal["contribution"]:
-            direction = "tăng" if signal["contribution"] > 0 else "giảm"
-            message += f" Dấu hiệu {ids[0]} góp phần làm {direction} điểm so với mốc tham chiếu. Một dấu hiệu riêng lẻ chưa đủ kết luận."
-    if not ids:
-        message += " Chưa có căn cứ đã kiểm chứng để chỉ ra dấu hiệu cụ thể."
+        message += scope + " "
+        rules = item.get("rule_hits") or []
+        if "CROSS_DOMAIN_FORM" in rules:
+            message += "Biểu mẫu gửi dữ liệu sang địa chỉ khác. Hãy kiểm tra nơi nhận trước khi điền."
+        elif {"PASSWORD_FIELD", "OTP_FIELD"}.intersection(rules):
+            message += "Trang có ô nhập thông tin đăng nhập hoặc mã xác thực. Hãy tự mở ứng dụng chính thức để đăng nhập."
+        else:
+            message += "Hãy đối chiếu tên miền với địa chỉ chính thức trước khi tiếp tục."
     return message, ids[:3]
 
 
 @router.get("/mira/chat")
 def chat(request: Request, actor: Annotated[Principal, Depends(require_role("USER"))],
-         intent: Intent, assessment_id: UUID | None = None,
+         intent: Intent, assessment_id: UUID,
          evidence_id: Annotated[str | None, Query(pattern=r"^E[0-9]{2,3}$")] = None):
     if len(request.query_params.multi_items()) != len(request.query_params) or (
         set(request.query_params) - {"intent", "assessment_id", "evidence_id"}
     ) or (evidence_id and (intent != Intent.EVIDENCE or assessment_id is None)):
         raise Failure(422)
     state = request.app.state
-    item = state.assessments.get(actor, request.state.trace, assessment_id) if assessment_id else None
+    item = state.assessments.get(actor, request.state.trace, assessment_id)
+    if item["p1"]["level"] == "LOW":
+        raise Failure(422)
     message = GUIDANCE.get(intent)
     refs, ids = [], []
     source = "LOCAL"
@@ -141,7 +146,7 @@ def chat(request: Request, actor: Annotated[Principal, Depends(require_role("USE
             source = "ASSESSMENT"
             session = item.get("session") or {}
             if intent == Intent.NEXT and session.get("advice_mode") in ("EXPLAIN", "TEMPLATE") and session.get("advice"):
-                message = session["advice"]
+                message = (message + "\n\n" if session.get("guidance") else "") + session["advice"]
                 refs = [s for s in session.get("citations", []) if s.startswith(("ITEM:", "CARD:"))]
                 ids = [s for s in session.get("citations", []) if s in {e["id"] for e in item["evidence"]}]
                 source = "GEMINI" if session["advice_mode"] == "EXPLAIN" else "RAG" if refs else source

@@ -217,47 +217,50 @@ def run_scenario(row, case, admin):
             if result["route"] == "SKIP":
                 error(api.post(START, json=start), 422)
                 start.update(deep_check=True)
-            first = valid(api.post(START, json=start))
-            if name in FLOWS + BOUNDS:
-                seen = []
-                end = first
-                while end["state"] == "ACTIVE":
-                    assert end["pending_question_id"] not in seen
-                    seen.append(end["pending_question_id"])
-                    assert len(seen) <= row["expected_turn_limit"]
-                    end = finish(api, end, "UNKNOWN")
-                assert end["advice"] and not receiver.calls
+                error(api.post(START, json=start), 422)
+                assert "session" not in ok(api.get(READ + aid))
             else:
-                second = finish(api, first, "YES")
-                cmd = submit(second, answer="NO")
-                end = valid(api.post(ANSWER, json=cmd))
-                assert valid(api.post(ANSWER, json=cmd)) == end
-                if name == "timeout":
-                    assert end["fallback_reason"] == "TIMEOUT"
-                    assert ledger(case, aid) == ("TIMEOUT", 1, expected["tokens"], None)
-                    assert len(receiver.calls) == expected["sent"] == 1
-                if name == "revoked":
-                    assert end["lookup"] == "MATCH" and end["citations"]
-                    post(admin, REVOKE, revoke(bank, version(admin)), "RevokeReceipt")
-                    stopped = ok(api.get(READ + aid))["session"]
-                    assert stopped["lookup"] == expected["lookup"] and not stopped["citations"]
-                    assert stopped["advice_mode"] == "GENERAL" and not receiver.calls
-                if name == "delete-budget":
-                    assert end["advice_mode"] == "EXPLAIN"
-                    assert (
-                        api.delete(
-                            DELETE + first["session_id"], headers={"Idempotency-Key": key()}
-                        ).status_code
-                        == 204
-                    )
-                    error(api.post(ANSWER, json=cmd), expected["replay_http"])
-                    assert ledger(case, aid)[1] == 1 and len(receiver.calls) == 1
-                    assert ok(api.get(READ + aid))["verification_closed"]
-                    with case.db.owner.connect() as db:
-                        assert not db.execute(
-                            "SELECT 1 FROM app.answer_revision WHERE session_id=%s",
-                            (first["session_id"],),
-                        ).fetchone()
+                first = valid(api.post(START, json=start))
+                if name in FLOWS + BOUNDS:
+                    seen = []
+                    end = first
+                    while end["state"] == "ACTIVE":
+                        assert end["pending_question_id"] not in seen
+                        seen.append(end["pending_question_id"])
+                        assert len(seen) <= row["expected_turn_limit"]
+                        end = finish(api, end, "UNKNOWN")
+                    assert end["advice"] and not receiver.calls
+                else:
+                    second = finish(api, first, "YES")
+                    cmd = submit(second, answer="NO")
+                    end = valid(api.post(ANSWER, json=cmd))
+                    assert valid(api.post(ANSWER, json=cmd)) == end
+                    if name == "timeout":
+                        assert end["fallback_reason"] == "TIMEOUT"
+                        assert ledger(case, aid) == ("TIMEOUT", 1, expected["tokens"], None)
+                        assert len(receiver.calls) == expected["sent"] == 1
+                    if name == "revoked":
+                        assert end["lookup"] == "MATCH" and end["citations"]
+                        post(admin, REVOKE, revoke(bank, version(admin)), "RevokeReceipt")
+                        stopped = ok(api.get(READ + aid))["session"]
+                        assert stopped["lookup"] == expected["lookup"] and not stopped["citations"]
+                        assert stopped["advice_mode"] == "GENERAL" and not receiver.calls
+                    if name == "delete-budget":
+                        assert end["advice_mode"] == "EXPLAIN"
+                        assert (
+                            api.delete(
+                                DELETE + first["session_id"], headers={"Idempotency-Key": key()}
+                            ).status_code
+                            == 204
+                        )
+                        error(api.post(ANSWER, json=cmd), expected["replay_http"])
+                        assert ledger(case, aid)[1] == 1 and len(receiver.calls) == 1
+                        assert ok(api.get(READ + aid))["verification_closed"]
+                        with case.db.owner.connect() as db:
+                            assert not db.execute(
+                                "SELECT 1 FROM app.answer_revision WHERE session_id=%s",
+                                (first["session_id"],),
+                            ).fetchone()
         reread = ok(api.get(READ + aid))
         assert all(reread[k] == v for k, v in result.items())
         assert len(receiver.calls) == int(name in ("delete-budget", "timeout"))

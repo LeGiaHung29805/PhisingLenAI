@@ -147,7 +147,12 @@ def test_disallowed_routes_never_spend(admin, case, condition):
     with client(case, receiver if condition != "local" else None) as api:
         if condition != "enabled_late":
             consent(api, True)
-        original, session = begin(api, include=condition != "no_request", deep=condition == "low")
+        if condition == "low":
+            aid = ok(api.post(ANALYZE, json=request(html=HTML, include_explanation=True)))["assessment_id"]
+            error(api.post(START, json=dict(assessment_id=aid, deep_check=True, idempotency_key=key())), 422)
+            assert not receiver.calls and ledger(case, aid) is None
+            return
+        original, session = begin(api, include=condition != "no_request")
         if condition == "enabled_late":
             consent(api, True)
         if condition in ("opt_out", "off_then_on"):

@@ -35,7 +35,7 @@ export function Preferences(account: Account) {
   return <section className="personal">
     <a href="#/" className="back"><ArrowLeft size={17}/>Kiểm tra liên kết</a>
     <h1>Tùy chọn</h1>
-    <p>Mỗi thay đổi được lưu ngay cho tài khoản của bạn. Điểm rủi ro ban đầu luôn được giữ nguyên.</p>
+    <p>Mỗi thay đổi được lưu ngay cho tài khoản của bạn. Bạn có thể đổi lại bất cứ lúc nào.</p>
     <div className="card options">
       <h2 className="row"><Settings2 size={20}/>Xác minh và dữ liệu</h2>
       {value && options.map(([key, title, detail]) => <div className="preference" key={key}>

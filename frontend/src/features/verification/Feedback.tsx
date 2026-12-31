@@ -17,7 +17,7 @@ export function Feedback({ account, item, session }: { account: Account; item: A
   const [kind, setKind] = useState<Kind>('UNCLEAR')
   const [sent, setSent] = useState<string[]>([])
   const choices = new Map([['ASSESSMENT', 'Kết quả kiểm tra']])
-  for (const e of item.evidence) choices.set(e.id, e.id + ' · ' + e.source)
+  item.evidence.forEach((e, i) => choices.set(e.id, (e.source === 'URL' ? 'Địa chỉ' : 'Nội dung trang') + ' · Mục ' + (i + 1)))
   for (const q of session?.answers ?? []) choices.set('QUESTION:' + q.question_id, 'Câu hỏi · ' + (q.prompt || q.question_id))
   if (session?.pending_question_id) choices.set('QUESTION:' + session.pending_question_id, 'Câu hỏi · ' + session.next_question)
   if (session?.advice && session.state !== 'EXPIRED') choices.set('ADVICE', 'Hướng dẫn sau xác minh')
@@ -37,7 +37,7 @@ export function Feedback({ account, item, session }: { account: Account; item: A
   return <details className="feedback">
     <summary><MessageSquareText size={16}/>Góp ý về lượt này</summary>
     {current === 'UNCLEAR' && <p>Nếu bạn đã bật “Ghi nhớ cách trình bày”, góp ý “Khó hiểu” sẽ bật chế độ ngắn gọn cho các lượt sau. Bạn có thể đổi lại trong Tùy chọn.</p>}
-    <p>Chỉ gửi loại góp ý và mục bạn chọn để chờ thẩm định. Góp ý không thay đổi điểm hay tự trở thành nhãn huấn luyện.</p>
+    <p>Chỉ gửi loại góp ý và mục bạn chọn để chờ thẩm định. Góp ý không thay đổi kết quả hiện tại.</p>
     <div className="feedback-fields">
       <label>Mục cần góp ý<select value={active} disabled={busy} onChange={e => {
         clear(); setTarget(e.target.value); setKind('UNCLEAR')

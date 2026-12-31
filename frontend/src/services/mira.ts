@@ -5,7 +5,7 @@ export type Query = paths['/api/v1/phishing/mira/chat']['get']['parameters']['qu
 export type Intent = Query['intent']
 
 // Only a closed set of topics leaves the browser. A question is never a confirmed fact.
-export function classify(input: string, previous?: Intent, scoped = false): Query {
+export function classify(input: string, previous?: Intent, scoped = false): Omit<Query, 'assessment_id'> {
   const s = input.normalize('NFD').toLowerCase().replace(/\p{M}/gu, '').replace(/đ/g, 'd')
     .replace(/[^a-z0-9]+/g, ' ').trim()
   const id = s.match(/\be(\d{2,3})\b/)

@@ -2,12 +2,18 @@
 
 [Hợp đồng](../../../docs/specs/002-hax-postgresql-handover/contracts/api.md) · [Kế hoạch](../../../docs/KE_HOACH_TICH_HOP.md) · [Bằng chứng kiểm thử](../../../reports/m7-verification.md)
 
+## Cảnh báo theo tình huống
+
+[Quy tắc](guidance.py) tính lại mức cảnh báo cho hành động khi đọc phiên. Mức này không thấp hơn mức ban đầu và không thay đổi P1, điểm thử nghiệm hoặc số lượt hỏi. Khi không có thông tin làm thay đổi hướng dẫn, giao diện dùng mức ban đầu. Chat yêu cầu mã lượt thuộc chính người dùng với mức ban đầu từ trung bình trở lên.
+
+Chỉ dùng câu đã xác nhận còn hiệu lực. Đe dọa, yêu cầu chia sẻ mã hoặc cài ứng dụng qua liên kết riêng khiến mức cảnh báo ít nhất là cao. Hối thúc kèm người lạ hoặc hứa thưởng cũng đưa lên cao. Với tiền cọc, chỉ kết hợp việc đã trả và thay người nhận trong cùng vụ việc. Mức rất cao áp dụng cho trường hợp đó, đã trả phí thu hồi hoặc đã cấp quyền điều khiển. Đây là quy tắc phòng ngừa, chưa được hiệu chỉnh thành xác suất. Khi sửa, rút hay xóa, chỉ những thông tin còn hiệu lực mới tiếp tục được xét.
+
 ## Cách gọi
 
 Các đường dẫn dưới đây dùng tiền tố `/api/v1/phishing`. [API](../api/routes/verification.py) chỉ nhận token OIDC của người dùng có quyền USER đang hoạt động. Chủ lượt được xác định lại từ PostgreSQL. Mỗi yêu cầu có quota và trace riêng. Không đưa token, câu trả lời hay khóa lặp vào log.
 
 1. Lấy `assessment_id` từ kết quả phân tích. Gửi `POST /verify/start` với ID này và `idempotency_key`. Khi tiếp tục có thể gửi thêm `resume_session_id`. Mỗi lượt chỉ có một phiên, hết hạn sau 24 giờ kể từ lúc mở. Bên gọi phải kiểm `invite_verify` trước khi mời. API phân tích không tự mở phiên.
-2. Đọc `next_question`, `why`, `pending_question_id`, `turn_id` và `session_version`. Số `remaining_turns` tính các câu mới còn có thể đưa ra sau câu đang chờ. Dưới 0,35 chỉ hỏi một câu khi có `deep_check=true`. Từ 0,35 đến dưới 0,65 hỏi tối đa ba câu. Từ 0,65 đến dưới 0,85 hỏi tối đa hai câu. Từ 0,85 chỉ trả hướng dẫn chung.
+2. Đọc `next_question`, `why`, `pending_question_id`, `turn_id` và `session_version`. Số `remaining_turns` tính các câu mới còn có thể đưa ra sau câu đang chờ. Mức thấp bị từ chối với HTTP 422 kể cả khi gửi `deep_check=true`. Từ 0,35 đến dưới 0,65 hỏi tối đa ba câu. Từ 0,65 đến dưới 0,85 hỏi tối đa hai câu. Từ 0,85 chỉ trả hướng dẫn chung.
 3. Gửi `POST /verify/answer` với `session_id`, `session_version`, `question_id`, khóa mới và `answer` thuộc YES, NO, UNKNOWN hoặc `skip=true`. Khi sửa trước lúc kết thúc, lấy `question_id` và `replaces_turn_id` từ phần tử tương ứng trong `answers`. Câu chờ giữ nguyên khi sửa. Phiên đã kết thúc chỉ cho đọc, phát lại và xóa.
 4. Khai báo bổ sung qua `/assessments/{assessment}/sessions/{session}/context`. `GET` trả mã còn hiệu lực. `POST /proposals` tạo bản xem trước một ý, tối đa 10 phút và không vượt hạn phiên. `POST /confirm` nhận bộ ba `request_id`, `proposal_id`, `revision`. Rút một ý bằng đề xuất `retract=true` rồi xác nhận. [Bộ nhận diện cục bộ](../../../frontend/src/services/verification.ts) chỉ gợi ý lựa chọn từ câu ngắn rõ nghĩa. Trường hợp mơ hồ phải tự chọn. Chỉ gửi mã sau khi người dùng xác nhận, không gửi văn bản tự do.
 5. `revision` và `session_version` dùng chung một bộ đếm. Khi mất phản hồi, gửi lại nguyên nội dung và khóa. Phát lại lệnh xác minh trả phiên hiện tại. Xác nhận P0 trả biên nhận của lần ghi đầu. Đề xuất đã bị thay hoặc hết hạn trả 409. Sau 409 đọc `GET /assessments/{id}` và kiểm lại trước khi tạo lệnh mới. Khác chủ trả 404. Chủ dùng lại phiên đã xóa nhận 410.

@@ -147,7 +147,7 @@ def test_mapping_new_event_replacement_and_withdrawal(flow, case):
     result = ok(client.get(READ + original["assessment_id"]))
     current = result.pop("session")
     assert current["pending_question_id"] == "q02" and result == original
-    assert current["answers"] == [] and "fact" not in current
+    assert current["answers"] == [] and "fact" not in current and "guidance" not in current
     error(client.post(ANSWER, json=submit(current, question_id="q03", answer="YES",
                                           replaces_turn_id=first["turn_id"])), 409)
 
@@ -161,6 +161,9 @@ def test_route_limit_enforced(flow, case, score, limit):
     if score < .35:
         error(client.post(START, json=body), 422)
         body["deep_check"] = True
+        error(client.post(START, json=body), 422)
+        assert "session" not in ok(client.get(READ + original["assessment_id"]))
+        return
     current = valid(client.post(START, json=body))
     assert valid(client.post(START, json=body)) == current
     asked = []
@@ -524,6 +527,9 @@ def test_mira_option_is_scoped_and_survives_replay_reload_and_edit(flow, case):
     assert valid(client.post(ANSWER, json=choice)) == second
     error(client.post(ANSWER, json=dict(choice, option_code="CTX_R03_SEND")), 409)
     previous = second["answers"][0]
+    assert second["guidance"]["level"] == "HIGH" and second["guidance"]["raised"]
+    assert "mã xác thực" in second["guidance"]["reasons"][0]
+    assert ok(client.get(READ + original["assessment_id"]))["session"]["guidance"] == second["guidance"]
     assert previous["option_code"] == "CTX_R03_READ" and previous["options"] == first["options"]
     assert second["options"][0]["code"] == "CTX_R01_THREAT"
     edited = valid(client.post(ANSWER, json=submit(
@@ -531,6 +537,7 @@ def test_mira_option_is_scoped_and_survives_replay_reload_and_edit(flow, case):
         answer="UNKNOWN", option_code="CTX_R03_PAGE",
     )))
     assert edited["turn_id"] == second["turn_id"]
+    assert "guidance" not in edited
     assert edited["answers"][0]["option_code"] == "CTX_R03_PAGE"
     assert inspect_session(case, edited)[2] == Decimal(".58")
     result = ok(client.get(READ + original["assessment_id"]))

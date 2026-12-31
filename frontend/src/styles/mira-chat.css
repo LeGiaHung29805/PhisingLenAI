@@ -16,16 +16,33 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
 .mira-steps .done { color: #146a5b; }
 .mira-steps .done span { background: #d7f5ed; border-color: transparent; }
 .mira-steps .done::after { background: #b0ded7; }
-.mira-entry, .mira-case {
+.mira-entry {
   display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(390px, 1fr);
   gap: 20px 24px; align-items: start;
 }
-.mira-case { grid-template-rows: auto 1fr; }
-.mira-case .score-top { grid-template-columns: auto minmax(0, 1fr); gap: 18px; }
-.mira-case .score aside { grid-column: 1 / -1; padding: 14px 18px; }
-.mira-case .findings, .mira-case .metadata, .mira-panel .feedback-fields { grid-template-columns: minmax(0, 1fr); }
-.mira-data { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.mira-case .mira-panel { grid-row: 1 / span 2; grid-column: 2; }
+.mira-panel .feedback-fields { grid-template-columns: minmax(0, 1fr); }
+.risk-summary { min-width: 0; line-height: 1.55; align-self: start; }
+.risk-heading { display: flex; align-items: center; gap: 15px; }
+.risk-heading > span {
+  display: grid; place-items: center; flex: none; width: 58px; height: 58px; border-radius: 19px;
+  color: var(--risk); background: color-mix(in srgb, var(--risk) 9%, white);
+}
+.risk-heading h2 { color: var(--risk); font-size: clamp(1.35rem, 2vw, 1.75rem); margin: 0; }
+.risk-heading p { margin: 1px 0 0; font-size: .84rem; }
+.risk-summary .risk-reason { font-weight: 600; margin-top: 16px; }
+.risk-summary aside { margin: 20px 0 16px; }
+.risk-summary ol { padding: 0; list-style: none; counter-reset: step; }
+.risk-summary li { margin: 12px 0 0; font-size: .94rem; }
+.risk-summary ol li { counter-increment: step; display: flex; gap: 10px; }
+.risk-summary ol li::before {
+  content: counter(step); flex: none; font-weight: 700; font-size: .82rem; display: grid; place-items: center;
+  width: 24px; height: 24px; border-radius: 50%; color: #5136b4; background: #e8e3ff;
+}
+.risk-summary .risk-limit { color: #525976; }
+.risk-why { border-top: 1px solid #e3e5f1; margin-top: 18px; padding-top: 16px; }
+.risk-why summary { cursor: pointer; color: #533ab6; font-weight: 650; font-size: .94rem; }
+.risk-why ul { padding-left: 20px; }
+
 .mira-panel.placeholder, .mira-panel.verify {
   padding: 0; display: block; text-align: left; background: white; overflow: clip;
   border-color: #dcdcf6; font-size: 14px;
@@ -91,7 +108,7 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
 .mc-note { color: #59627e; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; margin-top: 10px; }
 @media (max-width: 980px) {
   main.wrap:has(.mira-steps) { width: calc(100% - 36px); }
-  .mira-case, .mira-entry { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .mira-entry { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .mira-case .mira-panel { grid-row: auto; grid-column: auto; }
   .mira-hero .mira-stage { width: 170px; }
 }
@@ -128,3 +145,54 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
   padding: 0; accent-color: #5742db;
 }
 .question .mira-options label:has(:disabled) { cursor: wait; opacity: .72; }
+
+/* One reading column for verification, including questions and the conclusion. */
+main.wrap:has(.mira-case) { width: min(1320px, 100% - 48px); padding-block: 18px; }
+.mira-case .mira-panel { min-height: calc(100dvh - 240px); overflow: visible; }
+.mira-case .mira-guide { border-radius: 20px 20px 0 0; padding: 10px 28px; }
+.mira-case .mira-guide .mira { width: 68px; min-width: 60px; }
+.mira-case .mc-body, .mira-case .mc-management {
+  width: min(100%, 1024px); margin: 0 auto; padding-inline: clamp(16px, 3vw, 38px);
+  line-height: 1.6; font-size: 16px;
+}
+.mira-case .risk-summary {
+  padding: 18px 22px; border: 0; border-left: 4px solid var(--risk); border-radius: 4px 20px 20px;
+  box-shadow: none; background: color-mix(in srgb, var(--risk) 4%, white); margin-bottom: 20px;
+}
+.mira-case .risk-summary p { font-size: .98rem; color: #303658; font-weight: 400; }
+.mira-case .risk-heading p { margin: 0; font-size: .86rem; }
+.mira-case .risk-heading h2 { font-size: 1.45rem; }
+.mira-case .risk-summary aside { background: transparent; padding: 0; margin: 14px 0 4px; }
+.mira-case .risk-summary h3 { font-size: 1rem; margin: 16px 0 0; }
+.mira-case .risk-summary ol { margin: 0; }
+.mira-case .risk-summary li { margin: 6px 0; }
+.mira-case .risk-why { padding-top: 10px; margin-bottom: 0; }
+.mira-case .risk-summary .advice { padding: 0; border: none; background: transparent; }
+.mira-case .past { padding: 0; background: transparent; font-size: .98rem; }
+.mira-turn .mc-bubble { width: fit-content; max-width: 90%; }
+.mira-turn .mc-mine { display: flex; align-items: center; gap: 10px; }
+.mira-turn .mc-mine b { color: white; font-weight: 500; }
+.mira-turn .mc-mine button { padding: 4px 8px; min-height: 32px; color: white; background: #ffffff20; }
+.mira-turn .mc-mine button:hover { background: #362a81; }
+.mira-case .question label { max-width: none; }
+.mira-case .mc-log { max-height: none; }
+.mira-case .question .mira-answer { padding: 14px 18px; border-radius: 4px 18px 18px; }
+.mira-case .question .mira-answer h2 { font-size: 1.1rem; }
+.mira-case .mira-options label { min-height: 46px; font-size: .96rem; }
+.mira-case .mc-body > [aria-live]:empty { display: none; }
+.mira-case .risk-summary, .mira-case .question-heading { scroll-margin-top: 18px; }
+@media (max-width: 700px) {
+  main.wrap:has(.mira-case) { width: calc(100% - 24px); }
+  .mira-case .mira-guide { padding: 10px 12px; }
+  .mira-case .mira-guide .mira { width: 54px; min-width: 54px; }
+  .mira-case .mira-guide .row { gap: 4px; }
+  .mira-case .mira-guide .mira-identity { gap: 8px; }
+  .mira-case .mira-guide .mira-identity strong { font-size: 14px; }
+  .mira-case .mira-guide .secondary { padding-inline: 7px; }
+  .mira-case .risk-summary { padding: 14px 12px; }
+  .mira-case .risk-heading { gap: 10px; }
+  .mira-case .risk-heading h2 { font-size: 1.15rem; }
+  .mira-case .risk-heading > span { width: 38px; height: 38px; border-radius: 12px; }
+  .mira-case .risk-heading svg { width: 24px; }
+  .mira-case .risk-heading p { font-size: .8rem; }
+}

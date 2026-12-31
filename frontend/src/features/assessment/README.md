@@ -6,8 +6,8 @@
 
 1. Chạy API với PostgreSQL đã nâng đến 0010, quyền runtime, JWKS và nhà cung cấp OIDC. Đặt biến công khai trong `frontend/.env`. Từ gốc dự án chạy `npm --prefix frontend ci` rồi `npm --prefix frontend run dev`. Trang `/` là React. Cấu hình phục vụ mặc định báo chưa sẵn sàng phân tích khi chưa cấu hình gói M5 hợp lệ. Vẫn có thể đọc kết quả có sẵn theo quyền.
 2. Đăng nhập rồi chọn **Một URL** hoặc **Danh sách**. Từng URL phải bắt đầu bằng `http://` hoặc `https://`. Bỏ mật khẩu, mã xác thực và thông tin cá nhân trước khi gửi. Giao diện che truy vấn và phần sau dấu # khi rời ô nhập. Không mở trang đích. Có thể bổ sung HTML hoặc mã bản chụp của chính mình cho một URL. Nếu HTML vượt 2 MiB, mô hình chỉ dùng URL. Toàn bộ JSON giới hạn 4 MiB. Mỗi mục trong danh sách 1–100 URL tính một lượt.
-3. Xem mức rủi ro, phạm vi tính điểm và hành động gợi ý. Nhãn thiếu mô hình hoặc căn cứ được ghi **Chưa đủ căn cứ**. Mở từng E-ID để đối chiếu trích đoạn, nguồn, vị trí và mã bản chụp. Tất cả nội dung được hiển thị dưới dạng chữ. Hướng dẫn tĩnh không gọi Agent hoặc LLM.
-4. Lưu **Mã lượt kiểm tra** để tra trong mục **Xem lại** hoặc tải lại `/#/assessments/{id}`. Khi tải lại, ứng dụng xin lại quyền qua phiên SSO và đọc bằng GET. Nếu phiên SSO không còn, cần đăng nhập. Tài khoản khác nhận 404. Mã truy vết gốc thuộc lúc tạo kết quả. Mã của yêu cầu hiện tại thay đổi sau mỗi lần đọc.
+3. Mức thấp hiển thị một lưu ý ngắn. Từ mức trung bình, Mira mở cuộc trò chuyện trong trang kết quả. Xem lý do, chọn câu trả lời rồi xác nhận. Mức cảnh báo có thể tăng khi có thêm thông tin. Kết luận gồm hành động trước mắt, cách phòng tránh và cách xử lý nếu đã nhập thông tin.
+4. Vào **Lịch sử** để mở lại lượt. Ứng dụng kiểm tra quyền của chủ lượt và đọc lại phiên bằng GET. Lịch sử ghi rõ mức ban đầu. Trong phiên, kết quả phản ánh các câu trả lời còn hiệu lực.
 5. Nếu không nhận được phản hồi, chọn **Thử lại** trong cùng tab để dùng lại khóa và nội dung. Không tự gửi lại. Khi còn `Retry-After`, nút chờ đủ thời gian. Thay đổi dữ liệu sẽ tạo khóa mới. Khóa, nội dung và access token chỉ ở bộ nhớ. Tải lại hoặc đăng xuất sẽ mất bản nháp chưa nhận kết quả.
 6. Khi cần chẩn đoán, SUPPORT hoặc AUDITOR mở `/#/support`, nhập mã truy vết của yêu cầu lỗi. [API](../../../../src/phisinglenai/api/routes/traces.py) kiểm quyền trên máy chủ và ghi `TRACE_READ`. Mã đối chiếu trên màn hình khớp với `app.audit_event.trace_id`. Trace thiếu sự kiện được báo riêng, không coi là thành công.
 
@@ -54,10 +54,10 @@ uv run --locked --group ml pytest -q --show-capture=no frontend/tests/test_asses
 
 Phạm vi M4 chỉ gồm T014 và tra cứu một trace phục vụ nghiệm thu. Các bài thử dùng mô hình và issuer cách ly. Chưa xác nhận SSO thật, chất lượng ML, XAI đầy đủ, phiên xác minh M7, lịch sử M10 hoặc dashboard M11. Số lượt HTTP trong báo cáo không đại diện cho 26 kịch bản nghiệm thu M12. Khi cần quay lui, dùng lại bản build và API trước M4. Mốc này không thay đổi lược đồ DB.
 
-## Đọc biểu đồ M6
+## Căn cứ và mức cảnh báo
 
-[Biểu đồ](Explanation.tsx) sắp tối đa năm dấu hiệu theo mức ảnh hưởng tuyệt đối, có chữ Tăng/Giảm và cùng trục 0 trong một lượt. Đơn vị là thang nội bộ trước khi quy đổi sang P1. Mở **Cách tính và mốc tham chiếu** để xem số gốc, thang đo và các phần chưa hiển thị. Mã E-ID đưa tiêu điểm bàn phím tới quan sát tương ứng, kể cả trong danh sách. Dấu hiệu thiếu vị trí có lý do riêng. Các mã luật hiện tách khỏi đóng góp của mô hình.
+[Trang kết quả](AssessmentReport.tsx) hiển thị dấu hiệu gắn với hành động người dùng có thể thực hiện. Điểm, phiên bản, mã truy vết, nhãn dưới ngưỡng và dữ liệu thô được giữ ngoài nội dung tư vấn. Các tệp kiểm thử mang tên chart vẫn được ghi để đối chiếu với các đợt trước, nay chụp phần giải thích bằng lời.
 
 [Kiểm tra dữ liệu](../../services/xai.ts) đối chiếu lược đồ, số đo, mã tham chiếu, tổng và thứ tự trước khi hiển thị. Lượt cũ không có XAI vẫn dùng được. Lượt bị lỗi XAI đã được máy chủ đánh dấu giữ P1. Phản hồi mâu thuẫn bị chặn. Không hiển thị HTML hay tạo liên kết đến trang đã kiểm tra.
 
-[Báo cáo và cách tái lập](../../../../reports/m6-xai.md) dùng hai worker và PostgreSQL tạm. CI bổ sung `M6_TEST_MODELS=1` riêng cho bộ test trình duyệt dùng gói tối giản. Khi kiểm tra riêng với trọng số 016, dùng `M5_REPLAY_ROOT` và có thể bật `M6_TIMING=1` để đo từ lúc bấm tới khi thấy biểu đồ. Các biến này chỉ phục vụ kiểm thử.
+[Báo cáo và cách tái lập](../../../../reports/m6-xai.md) dùng hai worker và PostgreSQL tạm. CI bổ sung `M6_TEST_MODELS=1` riêng cho bộ test trình duyệt dùng gói tối giản. Khi kiểm tra riêng với trọng số 016, dùng `M5_REPLAY_ROOT` và có thể bật `M6_TIMING=1` để đo từ lúc bấm tới khi thấy mức cảnh báo. Các biến này chỉ phục vụ kiểm thử.

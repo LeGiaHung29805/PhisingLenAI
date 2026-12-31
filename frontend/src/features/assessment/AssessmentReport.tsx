@@ -1,63 +1,50 @@
 import { useId, useState } from 'react'
-import { AlertCircle, Check, Clipboard, Eye, Info, Lightbulb, ScanSearch, ShieldAlert } from 'lucide-react'
+import { Check, Clipboard, Info, Lightbulb, ShieldCheck, ShieldAlert } from 'lucide-react'
 import { messageFor, type Assessment, type Report } from '../../services/assessment'
-import { masked } from './input'
 import { VerificationPage } from '../verification/VerificationPage'
-import type { Account } from '../../services/history'
-import { Explanation } from './Explanation'
-import { signals } from '../../services/xai'
+import type { Account, Session } from '../../services/history'
 
 const levels = {
-  LOW: ['thấp', 'Hãy kiểm tra lại tên miền và người gửi trước khi cung cấp thông tin. Điểm thấp vẫn có thể bỏ sót rủi ro.'],
-  MEDIUM: ['trung bình', 'Tạm dừng trước khi mở. Hãy xác minh yêu cầu qua ứng dụng chính thức hoặc một kênh bạn đã biết.'],
-  HIGH: ['cao', 'Không mở liên kết, nhập mật khẩu hoặc chuyển tiền. Liên hệ trực tiếp với tổ chức qua kênh chính thức.'],
-  CRITICAL: ['rất cao', 'Dừng thao tác ngay. Không cung cấp mã xác thực hay cài đặt ứng dụng. Nếu đã nhập thông tin, liên hệ đơn vị liên quan để bảo vệ tài khoản.'],
+  LOW: ['thấp', 'Đối chiếu địa chỉ với trang chính thức trước khi nhập thông tin.'],
+  MEDIUM: ['trung bình', 'Tạm dừng và kiểm tra yêu cầu qua một kênh bạn đã biết.'],
+  HIGH: ['cao', 'Dừng thao tác trên trang. Đừng nhập mật khẩu, gửi mã hoặc chuyển tiền.'],
+  CRITICAL: ['rất cao', 'Dừng ngay. Nếu đã cung cấp thông tin, dùng thiết bị tin cậy để bảo vệ tài khoản.'],
 }
-const reasons: Record<string, string> = {
-  URL_ONLY: 'Bạn chỉ gửi địa chỉ. Hệ thống chưa đọc nội dung trang.',
-  HTML_OK: 'Mô hình sử dụng địa chỉ và bản chụp HTML.',
-  HTML_TOO_LARGE: 'Mã HTML vượt 2 MiB.',
-  HTML_INSUFFICIENT: 'Đoạn HTML chưa đủ cấu trúc để đánh giá cả trang. Hãy bổ sung bản chụp đầy đủ.',
-  HTML_EMPTY: 'Mã HTML trống.',
-  HTML_INVALID: 'Không thể đọc mã HTML.',
-  B3_TIMEOUT: 'Phân tích HTML quá thời gian chờ.',
-  B3_UNAVAILABLE: 'Chưa có mô hình phân tích HTML phù hợp.',
-  B3_FAILED: 'Mô hình phân tích HTML chưa trả được kết quả.',
+const rules: Record<string, [string, string]> = {
+  CROSS_DOMAIN_FORM: ['Biểu mẫu gửi dữ liệu tới địa chỉ khác.', 'Kiểm tra nơi nhận dữ liệu trước khi điền biểu mẫu.'],
+  OTP_FIELD: ['Trang có ô nhập mã xác thực hoặc mã PIN.', 'Chỉ xác nhận giao dịch do chính bạn khởi tạo trong ứng dụng chính thức.'],
+  PASSWORD_FIELD: ['Trang có ô nhập mật khẩu.', 'Tự mở ứng dụng hoặc trang chính thức để đăng nhập.'],
+  SHORT_URL: ['Địa chỉ rút gọn có thể che nơi bạn sẽ đến.', 'Yêu cầu người gửi cung cấp địa chỉ đầy đủ.'],
+  IP_HOST: ['Liên kết dùng dãy số thay cho tên miền.', 'Tìm địa chỉ chính thức của tổ chức từ một nguồn độc lập.'],
+  NON_STANDARD_PORT: ['Địa chỉ dẫn đến một dịch vụ ít gặp trên trang này.', 'Hỏi trực tiếp tổ chức xem đây có phải địa chỉ của họ.'],
 }
-const rules: Record<string, string> = {
-  IP_HOST: 'Liên kết dùng địa chỉ IP thay cho tên miền.',
-  NON_STANDARD_PORT: 'Liên kết dùng cổng khác cổng mặc định.',
-  SHORT_URL: 'Liên kết đi qua dịch vụ rút gọn.',
-  CROSS_DOMAIN_FORM: 'Đích của biểu mẫu là tên miền khác hoặc địa chỉ IP.',
-  PASSWORD_FIELD: 'Trang có ô nhập mật khẩu.',
-  OTP_FIELD: 'Trang có ô nhập mã OTP hoặc PIN.',
+const effects: Record<string, string> = {
+  PASSWORD_FIELD: 'Nếu đây là trang giả, người gửi có thể dùng mật khẩu của bạn để đăng nhập.',
+  OTP_FIELD: 'Nếu nhập mã vào trang giả, bạn có thể vô tình cho phép một giao dịch.',
+  CROSS_DOMAIN_FORM: 'Thông tin bạn điền có thể đến tay người khác.',
+  SHORT_URL: 'Bạn chưa thể biết trang nào sẽ mở ra.',
+  IP_HOST: 'Bạn khó nhận biết đó có phải trang của tổ chức mà bạn định truy cập.',
+  NON_STANDARD_PORT: 'Bạn cần kiểm tra với tổ chức trước khi dùng dịch vụ này.',
 }
 
-function describe(excerpt: string) {
-  const match = /^([a-z0-9_]+) = (\d+(?:\.\d+)?(?:e[+-]?\d+)?)( \(\d+\/\d+\))?$/.exec(excerpt)
-  if (!match) return masked(excerpt)
-  const n = match[2]
-  switch (match[1]) {
-    case 'hostname_length': return 'Tên máy chủ dài ' + n + ' ký tự'
-    case 'html_byte_size': return 'Bản chụp HTML có ' + n + ' byte'
-    case 'url_length': return 'Địa chỉ dài ' + n + ' ký tự'
-    case 'path_length': return 'Đường dẫn dài ' + n + ' ký tự'
-    case 'query_length': return 'Chuỗi truy vấn dài ' + n + ' ký tự'
-    case 'subdomain_count': return 'Có ' + n + ' tên miền phụ'
-    case 'is_https': return n === '1' ? 'Dùng HTTPS' : 'Không dùng HTTPS'
-    default: return Object.hasOwn(signals, match[1])
-      ? signals[match[1]] + ' · ' + n.replace('.', ',') + (match[3] ?? '') : masked(excerpt)
-  }
+function explainLink(a: Assessment) {
+  const observed = new Set(a.evidence.map(e => e.excerpt))
+  if (observed.has('at_symbol_present = 1')) return 'Liên kết có dấu @. Tên ở phía trước dấu này có thể khiến bạn nhầm trang mình sắp mở.'
+  if (observed.has('is_https = 0')) return 'Kết nối đến địa chỉ này không được mã hóa. Người khác có thể đọc thông tin bạn gửi qua trang.'
+  if (observed.has('is_punycode_xn = 1')) return 'Tên trang có ký tự đặc biệt. Hai địa chỉ trông rất giống nhau vẫn có thể dẫn đến hai nơi khác nhau.'
+  return a.mode === 'B1'
+    ? 'Mình chưa xác minh được ai đứng sau liên kết này. Chỉ nhìn địa chỉ thì chưa biết trang sẽ yêu cầu bạn làm gì.'
+    : 'Mình thấy dấu hiệu cần kiểm tra thêm nhưng chưa thể xác nhận ai đứng sau trang này. Đừng dựa vào tên hay logo trên trang để quyết định.'
 }
 
-const labelNames = {
-  T01: 'Thu thập thông tin', T02: 'Mạo danh', T03: 'Yêu cầu phí giả',
-  T04: 'Việc làm hoặc đầu tư', T05: 'Cài đặt ứng dụng', T06: 'Nhận thưởng', T07: 'Liên kết qua mã QR',
-}
-const states = { SUSPECTED: 'Nghi vấn', BELOW_THRESHOLD: 'Dưới ngưỡng', ABSTAIN: 'Chưa đủ căn cứ' }
-const versions = {
-  bundle: 'Gói mô hình', kb: 'Kho tri thức', questions: 'Bộ câu hỏi', extractor: 'Bộ trích xuất',
-  calibration: 'Hiệu chuẩn', taxonomy: 'Bộ nhãn', policy: 'Chính sách', schema: 'Lược đồ',
+const suggestions = {
+  T01: 'Giữ kín thông tin cá nhân, mật khẩu và mã xác thực.',
+  T02: 'Xác minh người đại diện qua số liên hệ do bạn tự tìm.',
+  T03: 'Đừng chuyển phí trước khi xác minh nơi thu tiền.',
+  T04: 'Không nộp cọc để nhận việc hoặc mở khóa tiền đầu tư.',
+  T05: 'Chỉ cài ứng dụng từ nhà phát hành đã xác minh.',
+  T06: 'Kiểm tra chương trình nhận thưởng trên kênh chính thức.',
+  T07: 'Kiểm tra địa chỉ đích trước khi mở liên kết từ mã QR.',
 }
 const steps: Record<string, string> = {
   request_received: 'Tiếp nhận', access_checked: 'Kiểm tra quyền', idempotency_checked: 'Đối chiếu khóa',
@@ -88,143 +75,86 @@ export function CopyId({ title, value }: { title: string; value: string }) {
   </div>
 }
 
-function Score({ a }: { a: Assessment }) {
-  const { score, level } = a.p1
-  const [risk, guidance] = levels[level]
-  const { reason, dom, text } = a.coverage
-  const limited = a.status === 'DEGRADED'
-  const exact = String(score).replace('.', ',')
-  const display = exact.length <= 6 ? exact : score < 0.0001 ? '<0,0001' : exact.slice(0, 6) + '…'
-  const scope = reason && Object.hasOwn(reasons, reason) ? reasons[reason] : ''
-  return <div className={'card score ' + level}>
-    <div className="score-top">
-      <div className="gauge">
-        <svg aria-hidden="true" viewBox="0 0 104 104">
-          <circle cx="52" cy="52" r="46" opacity=".13"/>
-          <circle cx="52" cy="52" r="46" pathLength="1" strokeDasharray={`${score} 1`} transform="rotate(-90 52 52)"/>
-        </svg>
-        <strong className={display.length > 4 ? 'precise' : ''} title={exact}>{display}</strong>
-        <small>Điểm P1</small>
-      </div>
-      <div className="verdict">
-        <div className="row small-heading"><ScanSearch size={17} aria-hidden="true"/>Dự đoán của mô hình {a.mode}</div>
-        <h2>Rủi ro {risk}</h2>
-        <p>{scope} {a.mode === 'B1' && reason !== 'URL_ONLY' && 'Điểm chỉ dựa trên URL.'}</p>
-        <div className="coverage row">
-          <span>URL</span>
-          <span className={dom && reason !== 'HTML_INSUFFICIENT' ? '' : 'missing'}>{reason === 'HTML_INSUFFICIENT' ? 'HTML chưa đủ' : dom ? 'Có cấu trúc trang' : 'Thiếu cấu trúc trang'}</span>
-          <span className={text ? '' : 'missing'}>{text ? 'Có văn bản' : 'Thiếu văn bản'}</span>
-        </div>
-      </div>
-      <aside>
-        <h3 className="row"><Lightbulb size={20} aria-hidden="true"/>Việc nên làm</h3>
-        <p>{guidance}</p>
-      </aside>
-    </div>
-    {limited && <div className="notice row"><AlertCircle size={18} aria-hidden="true"/>
-      <span><strong>Phân tích hạn chế.</strong> {a.evidence.length ? 'Phạm vi đánh giá đã bị thu hẹp.'
-        : 'Chưa có căn cứ được xác nhận cho dự đoán này.'}</span>
-    </div>}
-  </div>
-}
-
 type Controls = { account: Account; reload: () => void; concise: boolean }
 
-function Facts({ a, trace, controls }: { a: Assessment; trace: string; controls?: Controls }) {
-  const [expanded, setExpanded] = useState(false)
-  const hidden = controls?.concise && !expanded
-  const prefix = useId()
-  const hits = a.rule_hits?.filter(code => Object.hasOwn(rules, code)
-    && (!a.rule_evidence || Object.hasOwn(a.rule_evidence, code))) ?? []
-  function open(id: string) {
-    const node = document.getElementById(prefix + id) as HTMLDetailsElement | null
+function RiskSummary({ a, session, id, concise }: {
+  a: Assessment; session?: Session; id: string; concise?: boolean
+}) {
+  const current = a.p1.level === 'LOW' ? undefined : session?.guidance
+  const level = current?.level ?? a.p1.level
+  const [risk, first] = levels[level]
+  const severe = level === 'HIGH' || level === 'CRITICAL'
+  const hits = Object.keys(rules).filter(code => a.rule_hits?.includes(code)
+    && (!a.rule_evidence || Object.hasOwn(a.rule_evidence, code)))
+  const extra = a.labels.find(label => label.state === 'SUSPECTED')
+  const scope = a.coverage.reason === 'HTML_INSUFFICIENT'
+    ? 'Bản chụp chưa đủ để đánh giá cả trang. Mình chỉ kiểm tra địa chỉ liên kết.'
+    : a.mode === 'B1' ? 'Mình chỉ kiểm tra địa chỉ liên kết, chưa đánh giá nội dung trang.'
+    : 'Mình đã xem địa chỉ và nội dung trang bạn cung cấp.'
+  const done = a.route === 'EXPLAIN_ONLY' || (!!session && session.state !== 'ACTIVE')
+  const subtitle = current?.raised ? 'Tăng từ mức ' + levels[a.p1.level][0] + ' sau khi bạn xác nhận'
+    : current ? 'Đã xét thông tin bạn cung cấp' : severe ? 'Dừng thao tác ngay' : 'Hãy kiểm tra trước khi tiếp tục'
+  const why = current?.reasons.join(' ') || (hits.length
+    ? rules[hits[0]][0] + ' ' + effects[hits[0]] : explainLink(a))
+  const steps = current ? [...current.actions] : [first]
+  if (current && severe && !current.raised) steps.unshift(first)
+  if (hits.length) steps.push(rules[hits[0]][1])
+  else if (extra) steps.push(suggestions[extra.id])
+  else if (!current) steps.push('Nếu có yêu cầu bất thường, hãy gọi số công khai của tổ chức để xác minh.')
+  const reasons = hits.map(code => rules[code][0])
+  if (level === 'LOW') return <section className="card score risk-summary LOW" aria-label="Kết quả kiểm tra">
+    <div className="risk-heading" role="status"><span><ShieldCheck size={32}/></span>
+      <div><h2>Rủi ro thấp</h2><p>{first} Kết quả này không bảo đảm trang an toàn.</p></div>
+    </div>
+    {a.status === 'DEGRADED' && <p className="risk-limit">{scope}</p>}
+  </section>
+  return <section className={'card score risk-summary ' + level} aria-label="Kết quả kiểm tra">
+    <div className="risk-heading" role="status" aria-atomic="true">
+      <span><ShieldAlert size={32} aria-hidden="true"/></span>
+      <div><h2>Rủi ro {risk}</h2><p>{subtitle}</p></div>
+    </div>
+    {done && <h3 className="advice">{session?.state === 'EXPIRED' ? 'Phiên đã hết hạn' :
+      session?.stop_reason === 'SKIPPED' ? 'Đã dừng xác minh' : 'Kết luận của Mira'}</h3>}
+    <p className="risk-reason">{why}</p>
+    <aside>
+      <h3 className="row"><Lightbulb size={20} aria-hidden="true"/>Việc nên làm</h3>
+      <ol>{[...new Set(steps)].map(step => <li key={step}>{step}</li>)}</ol>
+      {done && <>
+        <h3>Để tránh gặp lại</h3>
+        <p>Lưu sẵn trang chính thức vào dấu trang. Lần sau, hãy tự mở ứng dụng hoặc dùng dấu trang đó để đăng nhập.</p>
+        <h3>Nếu bạn đã nhập thông tin</h3>
+        <p>Đổi mật khẩu từ thiết bị tin cậy và đăng xuất các phiên lạ. Nếu đã gửi mã hoặc chuyển tiền, gọi ngay ngân hàng qua số trên thẻ và giữ lại tin nhắn.</p>
+        {session?.advice_mode && session.advice_mode !== 'GENERAL' && session.advice &&
+          <p className="risk-specific">{session.advice}</p>}
+      </>}
+    </aside>
+    {(a.status === 'DEGRADED' || a.coverage.reason === 'HTML_INSUFFICIENT') && <p className="risk-limit">{a.mode === 'B1'
+      ? scope : 'Một phần dữ liệu chưa thể kiểm tra. Hãy xác minh qua kênh độc lập.'}</p>}
+    <details id={id} className="risk-why">
+      <summary>{concise ? 'Xem bằng chứng và chi tiết' : 'Vì sao Mira khuyên như vậy?'}</summary>
+      <p>{scope}</p>
+      {reasons.length > 0 && <ul>{reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
+      <p>{current ? 'Mình đã xét những gì bạn vừa xác nhận cùng với kết quả kiểm tra liên kết. Bạn có thể xem lại câu trả lời trong cuộc trò chuyện.'
+        : 'Một dấu hiệu riêng lẻ chưa đủ để kết luận trang lừa đảo. Mình khuyên bạn kiểm tra lại trước khi làm theo yêu cầu.'}</p>
+      {a.snapshot_expired && <p>Bản chụp đã hết hạn. Bạn có thể kiểm tra lại với bản mới.</p>}
+    </details>
+  </section>
+}
+
+function Facts({ a, controls }: { a: Assessment; controls?: Controls }) {
+  const id = useId()
+  function open() {
+    const node = document.getElementById(id) as HTMLDetailsElement | null
     if (!node) return
-    if (hidden) {
-      setExpanded(true)
-      requestAnimationFrame(() => { node.open = true; node.querySelector('summary')?.focus() })
-      return
-    }
     node.open = true
     node.querySelector('summary')?.focus()
     node.scrollIntoView({ block: 'nearest' })
   }
-  const details = <>
-    {controls?.concise && <button className="secondary" aria-expanded={!hidden} onClick={() => setExpanded(!expanded)}>
-      {hidden ? 'Xem bằng chứng và chi tiết' : 'Thu gọn chi tiết'}
-    </button>}
-    <div hidden={hidden} className="details-group">
-    <Explanation a={a} open={open}/>
-    <div className="findings">
-      <section className="card block">
-        <h3 className="row"><Eye size={20} aria-hidden="true"/>Dữ liệu quan sát được</h3>
-        <p>{a.evidence.length ? 'Mở từng mục để đối chiếu nguồn và bản chụp.' : 'Chưa có bằng chứng để hiển thị.'}</p>
-        {a.snapshot_expired && <p>Bản HTML gốc đã hết hạn. Chỉ còn số liệu đã che và thông tin phiên bản.</p>}
-        {a.evidence.map(e => <details key={e.id} id={prefix + e.id}>
-          <summary><span className="tag">{e.id}</span> {e.source} · <bdi>{describe(e.excerpt)}</bdi></summary>
-          <dl>
-            <div><dt>Trích đoạn</dt><dd><bdi>{masked(e.excerpt)}</bdi></dd></div>
-            <div><dt>Vị trí</dt><dd><bdi>{masked(e.locator)}</bdi></dd></div>
-          </dl>
-          <CopyId title="Mã bản chụp" value={e.snapshot_id}/>
-        </details>)}
-        {hits.length > 0 && <div className="rule-hits">
-          <strong>Ghi nhận từ quy tắc</strong>
-          <ul>{hits.map(code => {
-            const ref = a.rule_evidence?.[code]
-            return <li key={code}>{rules[code]} {ref &&
-              <button className="tag" aria-label={'Xem bằng chứng ' + ref + ' cho ' + rules[code]}
-                onClick={() => open(ref)}>{ref}</button>}</li>
-          })}</ul>
-          <small>Riêng từng dấu hiệu chưa đủ để kết luận trang lừa đảo.</small>
-        </div>}
-      </section>
-      <section className="card block">
-        <h3 className="row"><ShieldAlert size={20} aria-hidden="true"/>Dấu hiệu dự đoán</h3>
-        <p>{a.labels.some(label => label.state !== 'ABSTAIN')
-          ? 'Mỗi dấu hiệu được đánh giá riêng, có thể có sai sót.'
-          : 'Chưa đủ căn cứ để kết luận về từng dấu hiệu.'}</p>
-        {a.labels.map(label => <details key={label.id}>
-          <summary>
-            {labelNames[label.id]}
-            <span className={'prediction ' + label.state}>{states[label.state]}</span>
-          </summary>
-          {label.state === 'ABSTAIN'
-            ? <p>{label.id} · Thiếu mô hình hoặc bằng chứng để kết luận.</p>
-            : <>
-                <p>{label.id} · {label.model} · Điểm {label.score} · Ngưỡng {label.threshold}</p>
-                <div className="row links">Căn cứ
-                  {label.evidence_ids.map(id => <button key={id} className="tag" onClick={() => open(id)}>{id}</button>)}
-                </div>
-              </>}
-        </details>)}
-      </section>
-    </div>
-    </div>
-    <div className="card block metadata">
-      <CopyId title="Mã lượt kiểm tra" value={a.assessment_id}/>
-      <details>
-        <summary>Thông tin kỹ thuật</summary>
-        <div className="technical">
-          <CopyId title="Mã truy vết gốc" value={a.trace_id}/>
-          <CopyId title="Mã truy vết yêu cầu" value={trace}/>
-          <dl>
-            {a.coverage.reason && Object.hasOwn(reasons, a.coverage.reason) &&
-              <div><dt>Mã trạng thái đầu vào</dt><dd><code>{a.coverage.reason}</code></dd></div>}
-            <div><dt>Điểm P1 gốc</dt><dd>{a.p1.score}</dd></div>
-            <div><dt>Hướng xử lý</dt><dd>{a.route} · Tối đa {a.max_turns} câu</dd></div>
-            {(Object.keys(versions) as (keyof typeof versions)[]).map(k =>
-              <div key={k}><dt>{versions[k]}</dt><dd>{a.versions[k]}</dd></div>)}
-          </dl>
-        </div>
-      </details>
-    </div>
-  </>
   if (controls) return <VerificationPage item={a} account={controls.account} reload={controls.reload}
-    open={open} score={<Score a={a}/>}>{details}</VerificationPage>
+    open={open} summary={session => <RiskSummary a={a} session={session} id={id} concise={controls.concise}/>}/>
   return <>
-    <Score a={a}/>
+    <RiskSummary a={a} id={id} session={a.session ?? undefined}/>
     <a className="back" href={'#/assessments/'+a.assessment_id}>Mở lượt để xác minh và góp ý</a>
-    {details}
   </>
 }
 
@@ -251,19 +181,17 @@ function TraceReport({ data, trace, audit }: Extract<Report, { kind: 'trace' }>)
 
 export function AssessmentReport({ report, retryBatch, ...controls }: Controls & { report: Report; retryBatch?: () => void }) {
   if (report.kind === 'trace') return <TraceReport {...report}/>
-  if (report.kind === 'result') return <Facts key={report.data.assessment_id} a={report.data} trace={report.trace} controls={controls}/>
+  if (report.kind === 'result') return <Facts key={report.data.assessment_id} a={report.data} controls={controls}/>
   return <div className="batch">
     <div className="card block">
       <strong>{report.data.filter(r => r.result).length}/{report.data.length} liên kết có kết quả</strong>
       <p>Thứ tự trùng với danh sách đã gửi. Mở từng mục để xem chi tiết.</p>
-      <CopyId title="Mã truy vết danh sách" value={report.trace}/>
       {retryBatch && <button className="secondary" onClick={retryBatch}>Thử lại danh sách với cùng khóa</button>}
     </div>
     {report.data.map(row => <details className="card block" key={row.index}>
-      <summary>Liên kết {row.index + 1} · {row.result ? 'Rủi ro ' + levels[row.result.p1.level][0] : 'Chưa có kết quả'}</summary>
-      {row.result ? <Facts a={row.result} trace={report.trace}/> : <>
+      <summary>Liên kết {row.index + 1} · {row.result ? 'Rủi ro ' + levels[row.result.session?.guidance?.level ?? row.result.p1.level][0] : 'Chưa có kết quả'}</summary>
+      {row.result ? <Facts a={row.result}/> : <>
         <p>{messageFor(row.error.code)}</p>
-        <CopyId title="Mã truy vết" value={row.error.trace_id}/>
       </>}
     </details>)}
   </div>

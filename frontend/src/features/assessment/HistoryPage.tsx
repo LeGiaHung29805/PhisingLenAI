@@ -21,7 +21,7 @@ export function ConfirmDelete({ scope, accept, cancel }: {
     <h2 id="confirm-title">{scope === 'session' ? 'Xóa phần xác minh?' : scope === 'all'
       ? 'Xóa toàn bộ lịch sử?' : 'Xóa lượt kiểm tra này?'}</h2>
     {scope === 'session'
-      ? <p>Câu trả lời và hướng dẫn theo ngữ cảnh sẽ bị xóa. Điểm ban đầu và bằng chứng vẫn còn. Bạn không thể mở lại phiên này.</p>
+      ? <p>Câu trả lời và hướng dẫn theo ngữ cảnh sẽ bị xóa. Kết quả ban đầu và bằng chứng vẫn còn. Bạn không thể mở lại phiên này.</p>
       : <p>{scope === 'all' && 'Chỉ xóa những lượt đã có khi máy chủ nhận yêu cầu. '}
         Kết quả, bản chụp và phiên xác minh sẽ bị xóa. Góp ý chỉ còn loại và nhóm đối tượng, đã tách khỏi tài khoản.</p>}
     <p>Thao tác này không thể hoàn tác. Hạn mức đã dùng vẫn được giữ. Mẫu tổng hợp đã công bố không tự bị xóa. Bạn có thể yêu cầu rà soát.</p>
@@ -98,10 +98,10 @@ export function HistoryPage(account: Account) {
       </div>}
       {!!rows.length && <ul>{rows.map(({ assessment_id: id, created_at, level, mode }) =>
         <li key={id}>
-          <span className={'risk-pill '+level}>{risks[level]}</span>
+          <span className={'risk-pill '+level}>Ban đầu · {risks[level]}</span>
           <a href={'#/assessments/'+id}>
             <time dateTime={created_at}>{dates.format(new Date(created_at))}</time>
-            <small>{mode === 'B1' ? 'URL' : 'Bản chụp'} · {id.slice(0, 8)}</small>
+            <small>{mode === 'B1' ? 'URL' : 'Bản chụp'}</small>
             <ArrowUpRight size={18}/>
           </a>
           <button className="icon" aria-label={'Xóa lượt ' + id.slice(0, 8)} disabled={busy || loadingJob}
