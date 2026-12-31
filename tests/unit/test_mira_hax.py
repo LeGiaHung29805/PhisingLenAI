@@ -188,9 +188,9 @@ def test_cycle_distinguishes_arms_from_same_arm_over_time():
 def test_handover_examples_match_the_bank_and_cover_hax():
     import re
 
-    spec = (probe.ROOT / "docs/specs/006-mira-kb-hax/spec.md").read_text(
-        encoding="utf8"
-    )
+    root = probe.ROOT / "docs/specs/006-mira-kb-hax"
+    spec = (root / "06-contract/spec.md").read_text(encoding="utf8")
+    hax = (root / "07-hax/spec.md").read_text(encoding="utf8")
     payload, answer = [
         json.loads(raw) for raw in re.findall(r"```json\n(.*?)\n```", spec, re.DOTALL)
     ]
@@ -204,7 +204,7 @@ def test_handover_examples_match_the_bank_and_cover_hax():
     assert answer["issue_id"] == plan["issue_id"]
     assert answer["session_version"] == payload["session_version"]
     assert answer["option_code"] in {o["code"] for o in plan["options"]}
-    matrix = spec.split("### 7.3.", 1)[1].split("### 7.4.", 1)[0]
+    matrix = hax.split("### 7.3.", 1)[1].split("### 7.4.", 1)[0]
     assert re.findall(r"^\| G(\d+) · ", matrix, re.MULTILINE) == [
         str(i) for i in range(1, 19)
     ]

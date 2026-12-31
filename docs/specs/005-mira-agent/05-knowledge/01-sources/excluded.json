@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S1",
+    "url": "https://thads.moj.gov.vn/haugiang/noidung/tintuc/Lists/HoatDongCuaCuc/Attachments/190/C%E1%BA%A8M%20NANG%20NH%E1%BA%ACN%20DI%E1%BB%86N%20L%E1%BB%AAA%20%C4%90%E1%BA%A2O%20TR%E1%BB%B0C%20TUY%E1%BA%BEN.pdf#page=5",
+    "decision": "HOLD",
+    "reason": "HEAD 403, không đọc được cẩm nang. Chưa có đoạn nào được dùng."
+  },
+  {
+    "id": "X01",
+    "url": "https://consumer.ftc.gov/consumer-alerts/2024/12/task-scams-create-illusion-making-money",
+    "decision": "HOLD",
+    "reason": "GET 403 khi kiểm bài về nhiệm vụ. Không suy ra nội dung từ tiêu đề."
+  },
+  {
+    "id": "X02",
+    "url": "https://www.vietcombank.com.vn/vi-VN/Trang-thong-tin-dien-tu/canh-bao-rui-ro",
+    "decision": "REJECT",
+    "reason": "Chuyển tới Error 404 dù trạng thái cuối 200. Loại địa chỉ này, giữ riêng S2."
+  },
+  {
+    "id": "X03",
+    "url": "https://support.google.com/accounts/answer/10130420?hl=vi",
+    "decision": "REJECT",
+    "reason": "Nội dung cuối là ứng dụng được liên kết, không chứng minh cách xử lý OTP."
+  },
+  {
+    "id": "X04",
+    "url": "https://dichvucong.gov.vn/p/home/dvc-trang-chu.html",
+    "decision": "REJECT",
+    "reason": "Trang chủ không có đoạn kiểm được về tra cứu hồ sơ. Không đủ cho K05."
+  },
+  {
+    "id": "X05",
+    "url": "https://www.fca.org.uk/consumers/recovery-room-scams",
+    "decision": "HOLD",
+    "reason": "GET 403, trang kiểm tra truy cập. Không dùng làm chứng cứ."
+  },
+  {
+    "id": "X06",
+    "url": "https://www.scamwatch.gov.au/what-to-do-if-youve-been-scammed",
+    "decision": "HOLD",
+    "reason": "GET 403. Không ghi nguồn này làm bằng chứng thay nguồn đã đọc."
+  }
+]

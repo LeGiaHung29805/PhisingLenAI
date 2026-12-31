@@ -1,0 +1,35 @@
+# 2. Bằng chứng từ ba dự án
+
+[Chỉ mục 006](../spec.md) · [Thiết kế Mira mới](../../005-mira-agent/spec.md)
+
+
+### 2.1. FIN19
+
+Đã đọc hai tài liệu được cung cấp trong thư mục Fin-19, `FIN19_01_Project_Proposal_v0.3.docx` mục giải pháp và ví dụ giao dịch, cùng `FIN19_Software_Project_Proposal_6_tuan.docx` mục chức năng và yêu cầu an toàn. Hai bản nói về ví VND mô phỏng, backend chấm rủi ro, phân biệt tự khai với căn cứ, Agent chỉ đọc, có mẫu khi lỗi và tối đa hai câu làm rõ trong phạm vi đề xuất. Những con số về điểm giao dịch của FIN19 không dùng cho liên kết phishing.
+
+Đã đọc trực tiếp mã FIN19 ở hai mốc. Đường dẫn dưới đây ghim revision để người có quyền đọc kho đối chiếu. Không sao chép nguyên ngân hàng câu hỏi hay dữ liệu của dự án tham chiếu.
+
+| Bằng chứng | Hành vi rút ra cho Mira |
+|---|---|
+| [Ngân hàng trên develop](https://github.com/AI20K-Build-Phase-Cohort-5/P-031/blob/1f9ba959f23e2e2e05efdedf71c1805c844f848c/src/agents/question_bank/resources/question_bank_v0.5_draft.json) có 36 câu, 180 lựa chọn. [Bản d6c4926f](https://github.com/AI20K-Build-Phase-Cohort-5/P-031/blob/d6c4926fc2ca14a60dbbed4403734ebce9bb8947/src/agents/question_bank/resources/question_bank_v0.5_draft.json) có 39 câu, 195 lựa chọn, 22 FACT, 10 HYBRID, 7 CONTEXT. Cả hai là bản nháp. | Mỗi lựa chọn có mã nghĩa riêng. Tách “được yêu cầu đọc mã” khỏi “đã đọc mã”. Không ép mọi miền có đúng 5 phương án. |
+| [Kiểm dữ kiện đã trả lời](https://github.com/AI20K-Build-Phase-Cohort-5/P-031/blob/d6c4926fc2ca14a60dbbed4403734ebce9bb8947/src/agents/question_bank/semantic_answers.py) và [bộ chọn](https://github.com/AI20K-Build-Phase-Cohort-5/P-031/blob/d6c4926fc2ca14a60dbbed4403734ebce9bb8947/src/agents/question_bank/selector.py) kiểm đích chính, điều kiện áp dụng, nhóm trùng và lợi ích quyết định. | Đổi câu chữ không tạo quyền hỏi lại. Dữ kiện có cùng nghĩa từ lựa chọn tay và bổ sung tự do sau xác nhận dùng chung khóa. Tách cơ chế yêu cầu khỏi kết quả đã xảy ra. |
+| [Điều kiện dừng](https://github.com/AI20K-Build-Phase-Cohort-5/P-031/blob/d6c4926fc2ca14a60dbbed4403734ebce9bb8947/src/agents/question_bank/stop_evaluator.py) theo ý người dùng, đủ căn cứ, hết ngân sách, hết câu liên quan, lợi ích thấp. [Theo dõi engine](https://github.com/AI20K-Build-Phase-Cohort-5/P-031/blob/d6c4926fc2ca14a60dbbed4403734ebce9bb8947/src/api/engine_monitoring.py) cho phép truy nguyên quyết định. | Tách lý do vận hành khỏi lời người dùng cần nghe. Bản selector tham chiếu có ngân sách cấu hình 2–5, mặc định 3. Mira dùng giới hạn của chính M7. |
+
+### 2.2. Vetra và Vee
+
+| Bằng chứng tại `develop@6bbde50e51b1` | Hành vi rút ra cho Mira |
+|---|---|
+| [Bộ câu mẫu](https://github.com/LeGiaHung29805/VetraDeepfake/blob/6bbde50e51b10e83f0eef9f667bfc7106956b73e/specs/agent/004-agent-question-bank/samples/questions.json) có 18 câu, 94 lựa chọn, 16 câu chủ động, 2 câu tự mở. Q16, Q17, Q19 gắn thẻ điều kiện. | Điều kiện có mặt, loại trừ, lý do, trợ giúp và cách chọn là dữ liệu có phiên bản. Q19 phân biệt trả tiền tại quầy, từ xa, QR chỉ để xem. Áp dụng cách phân tách đó cho loại phí, nơi nhận tiền và quyền truy cập thiết bị. |
+| [engine.py](https://github.com/LeGiaHung29805/VetraDeepfake/blob/6bbde50e51b10e83f0eef9f667bfc7106956b73e/backend/app/vee/engine.py) có `changes_primary_card`, `next_question`. [service.py](https://github.com/LeGiaHung29805/VetraDeepfake/blob/6bbde50e51b10e83f0eef9f667bfc7106956b73e/backend/app/vee/service.py) kiểm câu vẫn được phép hiển thị. | Trên cùng bản quyền đọc, thử lựa chọn, so thẻ chính trước và sau, chặn hỏi khi cần dừng khẩn cấp. Vetra áp dụng điều kiện thẻ cho một số câu. Thiết kế này mở rộng phép kiểm cho câu ngữ cảnh tự động của Mira. |
+| [session.py](https://github.com/LeGiaHung29805/VetraDeepfake/blob/6bbde50e51b10e83f0eef9f667bfc7106956b73e/backend/app/vee/session.py) và [context_questions.py](https://github.com/LeGiaHung29805/VetraDeepfake/blob/6bbde50e51b10e83f0eef9f667bfc7106956b73e/backend/app/vee/context_questions.py) gắn lần phát câu với hành động. Với Q11, lọc “một phần” khi thao tác không chia được. | Chỉ hỏi về đúng khoản tiền, lần rút hay thiết bị đang xét. Không hiện “đã làm một phần” cho việc đọc một mã xác thực. Kiểm lại lựa chọn trên server theo đúng lần phát câu. |
+| [Vòng đời tri thức](https://github.com/LeGiaHung29805/VetraDeepfake/blob/6bbde50e51b10e83f0eef9f667bfc7106956b73e/backend/app/vee/published_knowledge.py), [Eval V2](https://github.com/LeGiaHung29805/VetraDeepfake/blob/6bbde50e51b10e83f0eef9f667bfc7106956b73e/specs/agent/007-agent-evaluation/spec.md) | Có bản chờ duyệt và bản đang dùng, chấm theo tình huống, bộ kín do bên khác giữ. Phân biệt thử kỹ thuật, số đo có người thật và quyết định phát hành. |
+
+### 2.3. Chỗ đứt trong Mira hiện tại
+
+| Bề mặt đã đối chiếu | Kết quả quan sát | Hệ quả |
+|---|---|---|
+| [MiraChat](../../../../frontend/src/features/verification/MiraChat.tsx) và [bộ phân loại](../../../../frontend/src/services/mira.ts) | `starters` và `scoped` mỗi bên ba gợi ý cố định. `classify` gửi mã chủ đề, `factTopic` chọn đường xem trước khi đang xác minh. | Thêm câu vào KB chưa làm dãy gợi ý thay đổi. Hỏi chung và khai một dữ kiện có thể bị gán nhầm. |
+| [API Mira](../../../../src/phisinglenai/agents/mira.py) | `GET /mira/chat` có tra KB. Năm ý định JOB, PAID, INVEST, RECOVERY, DEVICE ánh xạ sẵn tới năm mã ví dụ. `lookup` đọc đúng một hướng dẫn. `explain` dùng mã căn cứ và thuật ngữ mô hình. | Câu hỏi có KB trả ví dụ, nhưng chưa lấy tập câu ứng viên kèm lựa chọn theo trường thiếu. Ví dụ về nộp phí không được biến thành lời xác nhận người dùng đã nộp. |
+| [M7](../../../../src/phisinglenai/verification/service.py), [M9](../../../../src/phisinglenai/agents/selection.py), [schema M8](../../../../src/phisinglenai/knowledge/contracts.py) | M7 lấy bộ câu đã ghim. V3 có thể ưu tiên theo thẻ và dấu hiệu OTP, V2 giữ thứ tự mặc định. M8 có 1–7 câu theo mã nguy cơ. `Question` không chứa mảng đáp án phong phú. [VerificationPage](../../../../frontend/src/features/verification/VerificationPage.tsx) dùng Có, Không, Không rõ. | Có cơ chế xếp câu theo KB ở một đường khác. Không thể chỉ bật V3 rồi kỳ vọng chat có thêm lựa chọn. |
+| [Bộ chọn V1](../../../../v1/overlay/src/phisinglenai/agents/guided.py) và [ContextPanel](../../../../frontend/src/features/verification/ContextPanel.tsx) | Bản lắp có luồng ngữ cảnh riêng theo object A, hai trường mỗi miền, hai mã mỗi trường. 12 lần gọi thực với một mã đã xác nhận đều trả hai lựa chọn nghiệp vụ. | Không biểu diễn được nộp đủ, chỉ cài ứng dụng, ngân hàng đang xử lý. Phải mở rộng schema thay vì gắn nhãn mới lên mã cũ. |
+| [Kết quả](../../../../frontend/src/features/assessment/AssessmentReport.tsx), [lỗi yêu cầu](../../../../frontend/src/features/assessment/AssessmentPage.tsx), [MiraGuide](../../../../frontend/src/features/verification/MiraGuide.tsx) | Trang đơn có mã lượt và phần kỹ thuật mở rộng. Danh sách và một số lỗi hiện mã truy vết trực tiếp. Tư vấn có thể hiện ITEM, CARD và E-ID. | Việc đưa vào mục có thể mở rộng vẫn để người dùng tiếp xúc mã thô. HAX yêu cầu giải thích có thể kiểm chứng, không đòi người dùng đọc thông tin vận hành. |

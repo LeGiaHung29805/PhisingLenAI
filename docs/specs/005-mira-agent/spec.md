@@ -4,16 +4,16 @@
 
 **Yêu cầu** Viết lại phần trợ lý của PhisingLenAI sau khi đối chiếu toàn bộ Agent Vetra. Người nhận liên kết cần biết nên dừng việc gì, vì sao và cách tự kiểm tra, ngay cả khi không muốn trả lời thêm.
 
-**Ví dụ để duyệt.** Trang có ô mã xác thực. Điều đó chỉ chứng minh có ô nhập. Nếu người dùng nói có người nhắn riêng, Mira có thể hỏi [Q03](04-questions.md#q03). Chọn “Chỉ nhập trên trang họ gửi” mô tả *yêu cầu*. Khi người dùng xác nhận **đã nhập trên trang họ gửi**, Mira chuyển sang hướng dẫn bảo vệ tài khoản. Chọn “Đọc cho họ” thì cảnh báo ngay, không ép trả lời tiếp.
+**Ví dụ để duyệt.** Trang có ô mã xác thực. Điều đó chỉ chứng minh có ô nhập. Nếu người dùng nói có người nhắn riêng, Mira có thể hỏi [Q03](04-questions/spec.md#q03). Chọn “Chỉ nhập trên trang họ gửi” mô tả *yêu cầu*. Khi người dùng xác nhận **đã nhập trên trang họ gửi**, Mira chuyển sang hướng dẫn bảo vệ tài khoản. Chọn “Đọc cho họ” thì cảnh báo ngay, không ép trả lời tiếp.
 
 | Đọc theo công việc | Nội dung cần quyết định |
 |---|---|
 | [Căn cứ và khoảng cách](research.md) | Phiên bản nào đang phục vụ, tài liệu nào chỉ là mẫu |
-| [01 · Điều phối](01-flow.md) · [02 · Dữ kiện](02-evidence.md) · [03 · Luật](03-rules.md) | Hỏi lúc nào, việc nào cần dừng và điều gì thay đổi sau khi sửa |
-| [04 · Ngân hàng câu hỏi](04-questions.md) · [Danh mục máy đọc](questions.json) | 49 câu, 194 lựa chọn, 12 nhóm website, chọn một hoặc nhiều ý |
-| [05 · Kho tri thức](05-knowledge.md) · [40 thẻ ứng viên](cards.md) | Quyền nguồn, điều kiện dùng thẻ, xếp hạng, thu hồi và khoảng trống |
-| [06 · Giao diện và lời đáp](06-experience.md) | 18 nguyên tắc HAX, mẫu phản hồi và ranh giới Gemini |
-| [07 · Đánh giá](07-evaluation.md) · [08 · Giám sát](08-monitoring.md) | Ca đối chứng, ngưỡng nghiệm thu, điều tra và ngừng phát hành |
+| [01 · Điều phối](01-flow/spec.md) · [02 · Dữ kiện](02-evidence/spec.md) · [03 · Luật](03-rules/spec.md) | Hỏi lúc nào, việc nào cần dừng và điều gì thay đổi sau khi sửa |
+| [04 · Ngân hàng câu hỏi](04-questions/spec.md) · [Danh mục máy đọc](questions.json) | 49 câu, 194 lựa chọn, 12 nhóm website, chọn một hoặc nhiều ý |
+| [05 · Kho tri thức](05-knowledge/spec.md) · [40 thẻ ứng viên](05-knowledge/02-claims/cards.md) | Quyền nguồn, điều kiện dùng thẻ, xếp hạng, thu hồi và khoảng trống |
+| [06 · Giao diện và lời đáp](06-experience/spec.md) | 18 nguyên tắc HAX, mẫu phản hồi và ranh giới Gemini |
+| [07 · Đánh giá](07-evaluation/spec.md) · [08 · Giám sát](08-monitoring/spec.md) | Ca đối chứng, ngưỡng nghiệm thu, điều tra và ngừng phát hành |
 | [Hợp đồng chuyển đổi](contracts.md) · [Kiểm tra tài liệu](checklists/requirements.md) | Tương thích phiên hiện tại, kiểm chứng danh mục và thứ tự triển khai |
 
 ## User Scenarios & Testing
@@ -50,7 +50,7 @@
 
 ### Edge Cases
 
-Hai liên kết trong một danh sách, hai bên nhận tiền, người kể hộ, lời cảnh báo trích dẫn, hành động chưa xảy ra, thông tin mâu thuẫn, bản chụp quá ngắn, rút quyền giữa hai lần đọc, gửi lặp sau mất mạng, hết hạn lúc sửa và hai thẻ cho lời khuyên trái nhau đều có [ca nghiệm thu](07-evaluation.md).
+Hai liên kết trong một danh sách, hai bên nhận tiền, người kể hộ, lời cảnh báo trích dẫn, hành động chưa xảy ra, thông tin mâu thuẫn, bản chụp quá ngắn, rút quyền giữa hai lần đọc, gửi lặp sau mất mạng, hết hạn lúc sửa và hai thẻ cho lời khuyên trái nhau đều có [ca nghiệm thu](07-evaluation/spec.md).
 
 ## Requirements
 

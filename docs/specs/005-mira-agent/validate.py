@@ -17,7 +17,7 @@ def series(prefix, n):
     return [f"{prefix}{i:02}" for i in range(1, n + 1)]
 
 
-docs = {f.name: f.read_text(encoding="utf-8") for f in ROOT.rglob("*.md")}
+docs = {f.relative_to(ROOT).as_posix(): f.read_text(encoding="utf-8") for f in ROOT.rglob("*.md")}
 data = json.loads((ROOT / "questions.json").read_text(encoding="utf-8"))
 check(data["state"] == "DRAFT_ONLY", "Unexpected publication status")
 questions = {q["id"]: q for q in data["items"]}
@@ -25,7 +25,7 @@ check(len(data["items"]) == 49 and list(questions) == series("Q", 49), "Question
 check(len({q["field"] for q in questions.values()}) == 49, "Duplicate field")
 domains = {q["domain"] for q in questions.values()} - {"BASE"}
 check(len(domains) == 12, "Domains")
-catalog = docs["04-questions.md"]
+catalog = docs["04-questions/spec.md"]
 valid = set()
 for i, (qid, q) in enumerate(questions.items(), 1):
     block = catalog.split(f"## {qid}\n", 1)[1].split("\n## ", 1)[0]
@@ -56,7 +56,7 @@ check(len(sets) == 64 and sum(
 ) == 17, "Multi-select")
 
 cards = [list(map(str.strip, row.strip("|").split("|")))
-         for row in docs["cards.md"].splitlines() if re.match(r"\| K\d\d ", row)]
+         for row in docs["05-knowledge/02-claims/cards.md"].splitlines() if re.match(r"\| K\d\d ", row)]
 check([r[0] for r in cards] == series("K", 40), "Card IDs")
 for card, domain, yes, no, exclusion, advice, source in cards:
     check(yes in valid and no in valid and yes[:3] == no[:3] and yes != no, card)
@@ -64,8 +64,8 @@ for card, domain, yes, no, exclusion, advice, source in cards:
     check(re.fullmatch("S[1-6]", source), card)
 check(all(sum(r[1] == d for r in cards) >= 2 for d in domains), "Domain coverage")
 
-for filename, prefix, n in [("spec.md", "FR", 12), ("07-evaluation.md", "A", 24),
-                            ("06-experience.md", "H", 18), ("03-rules.md", "L", 14)]:
+for filename, prefix, n in [("spec.md", "FR", 12), ("07-evaluation/spec.md", "A", 24),
+                            ("06-experience/spec.md", "H", 18), ("03-rules/spec.md", "L", 14)]:
     ids = re.findall(r"^\| (" + prefix + r"\d\d) \|", docs[filename], re.M)
     check(ids == series(prefix, n), filename)
 mapped = set()
@@ -76,7 +76,7 @@ for line in docs["spec.md"].splitlines():
         for first, last in refs:
             mapped.update(range(int(first), int(last or first) + 1))
 check(mapped == set(range(1, 25)), "Acceptance coverage")
-check(docs["requirements.md"].count("- [x]") == 16, "Checklist")
+check(docs["checklists/requirements.md"].count("- [x]") == 16, "Checklist")
 question, answer = map(json.loads, re.findall(r"\x60{3}json\n(.*?)\n\x60{3}", docs["contracts.md"], re.S))
 sample = question["question"]
 original = questions[sample["id"]]
@@ -91,7 +91,7 @@ check(answer["question_id"] == sample["id"] and
 
 links = 0
 for file in ROOT.rglob("*.md"):
-    body = docs[file.name]
+    body = docs[file.relative_to(ROOT).as_posix()]
     check("[NEEDS CLARIFICATION" not in body and "TODO" not in body, file)
     for code in re.findall(r"\bQ\d\d\.[A-Z][A-Z_]+\b", body):
         check(code in valid, code)
@@ -103,7 +103,8 @@ for file in ROOT.rglob("*.md"):
         check(target.is_file(), f"{file.name} -> {link}")
         if anchor:
             headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M)
-            check(anchor in {h.lower() for h in headings}, link)
+            check(anchor in {h.lower() for h in headings} or
+                  f'<a id="{anchor}"></a>' in target.read_text(encoding="utf-8"), link)
         links += 1
 print(f"OK: {links} local links, 49 questions, 194 options, 17/64 Q49 sets, 40 cards")
 print("OK: 12 domains, 14 rules, 18 HAX, 12 requirements, 24 case groups, 16 checklist items")

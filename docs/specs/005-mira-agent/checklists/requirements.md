@@ -29,4 +29,4 @@
 
 ## Cách kiểm lại
 
-Từ thư mục gốc chạy `python docs/specs/005-mira-agent/validate.py` với Python 3.11 trở lên. Kiểm tra các tệp cục bộ, không cần mạng, không gọi mô hình. Liên kết tham chiếu GitHub được kiểm tra đường dẫn theo cây Git tại thời điểm biên soạn. Các ô trên đánh giá độ đầy đủ của tài liệu. [Nghiệm thu ứng dụng](../07-evaluation.md), duyệt nguồn, thử người dùng và phát hành là các bước riêng chưa thực hiện.
+Từ thư mục gốc chạy `python docs/specs/005-mira-agent/validate.py` với Python 3.11 trở lên. Kiểm tra các tệp cục bộ, không cần mạng, không gọi mô hình. Liên kết tham chiếu GitHub được kiểm tra đường dẫn theo cây Git tại thời điểm biên soạn. Các ô trên đánh giá độ đầy đủ của tài liệu. [Nghiệm thu ứng dụng](../07-evaluation/spec.md), duyệt nguồn, thử người dùng và phát hành là các bước riêng chưa thực hiện.

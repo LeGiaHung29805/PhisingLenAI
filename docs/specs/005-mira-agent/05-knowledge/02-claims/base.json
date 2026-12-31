@@ -1,0 +1,178 @@
+[
+  {
+    "id": "K31",
+    "domain": "BASE",
+    "phase": "REQUEST",
+    "requires": "Q03.READ",
+    "negative": "Q03.SELF",
+    "exception": "Chỉ tự nhập hoặc đã tiết lộ",
+    "support": "DIRECT",
+    "sources": [
+      "S2",
+      "G14"
+    ],
+    "leads": [
+      "V02"
+    ],
+    "claim": "Giữ kín mã bảo mật, không đọc mã theo yêu cầu của người liên hệ.",
+    "gap": "Chỉ áp phần bảo vệ chung. Không lấy cách khóa của dịch vụ khác.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K32",
+    "domain": "BASE",
+    "phase": "REQUEST",
+    "requires": "Q03.SEND",
+    "negative": "Q03.NONE",
+    "exception": "Không yêu cầu hoặc đã gửi",
+    "support": "PARTIAL",
+    "sources": [
+      "S2",
+      "G14"
+    ],
+    "leads": [],
+    "claim": "Không chia sẻ mã bảo mật, kể cả khi nằm trong ảnh.",
+    "gap": "Chưa chứng minh màn hình kiểm yêu cầu trong ứng dụng cụ thể.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K33",
+    "domain": "BASE",
+    "phase": "REQUEST",
+    "requires": "Q03.PAGE",
+    "negative": "Q03.SELF",
+    "exception": "Đã nhập hoặc tự mở ứng dụng",
+    "support": "PARTIAL",
+    "sources": [
+      "S2",
+      "G14"
+    ],
+    "leads": [],
+    "claim": "Tạm dừng nhập thông tin tại liên kết do người khác chuyển hướng.",
+    "gap": "Không dùng nếu nhập rồi hoặc tự mở app đúng kênh. Kiểm từng đích đăng nhập.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K34",
+    "domain": "BASE",
+    "phase": "AFTER",
+    "requires": "Q14.DONE",
+    "negative": "Q14.NOT_DONE",
+    "exception": "Mới bị hỏi",
+    "support": "PARTIAL",
+    "sources": [
+      "S2",
+      "G10",
+      "G12"
+    ],
+    "leads": [],
+    "claim": "Bảo vệ tài khoản đã bị ảnh hưởng theo đúng nhà cung cấp.",
+    "gap": "Rẽ nhánh ngân hàng và Google. Ba nguồn khác phạm vi không tự đủ hai họ cho cùng thủ tục.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K35",
+    "domain": "BASE",
+    "phase": "AFTER",
+    "requires": "Q47.PAGE",
+    "negative": "Q47.NONE",
+    "exception": "Chưa nhập hoặc tự mở ứng dụng",
+    "support": "PARTIAL",
+    "sources": [
+      "G12",
+      "G15"
+    ],
+    "leads": [
+      "G14"
+    ],
+    "claim": "Rà soát truy cập lạ hoặc thông tin đã lộ trong phạm vi sản phẩm được hỗ trợ.",
+    "gap": "Thiếu nguồn khớp loại thông tin đã nhập và dịch vụ cụ thể.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K36",
+    "domain": "BASE",
+    "phase": "AFTER",
+    "requires": "Q15.DONE",
+    "negative": "Q15.DOWNLOADED",
+    "exception": "Chỉ tải tệp",
+    "support": "PARTIAL",
+    "sources": [
+      "G13"
+    ],
+    "leads": [
+      "G15"
+    ],
+    "claim": "Xem lại quyền ứng dụng trên Android.",
+    "gap": "Cần hỗ trợ đúng thiết bị. Không áp cho trường hợp chỉ tải về.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K37",
+    "domain": "BASE",
+    "phase": "VERIFIED",
+    "requires": "Q12.PARTIAL",
+    "negative": "Q12.AGREE",
+    "exception": "Tất cả chi tiết đã khớp",
+    "support": "GAP",
+    "sources": [],
+    "leads": [
+      "V10"
+    ],
+    "claim": "Chưa có căn cứ cho một phần thông tin khớp nói chung.",
+    "gap": "Cần biết phần nào lệch. Không diễn giải thành đã đổi nơi nhận.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K38",
+    "domain": "BASE",
+    "phase": "REPEAT",
+    "requires": "Q18.CHANGED",
+    "negative": "Q18.NO_PRIOR",
+    "exception": "Chưa từng thỏa thuận",
+    "support": "DIRECT",
+    "sources": [
+      "V10"
+    ],
+    "leads": [
+      "S2"
+    ],
+    "claim": "Kiểm lại thay đổi thanh toán với đối tác bằng liên hệ tự xác minh.",
+    "gap": "Chỉ trong phạm vi thay đổi thanh toán với đối tác đã có. Chưa đủ cho mọi yêu cầu cá nhân.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K39",
+    "domain": "BASE",
+    "phase": "AFTER",
+    "requires": "Q13.PARTIAL",
+    "negative": "Q13.NOT_DONE",
+    "exception": "Chưa trả hoặc trả đủ",
+    "support": "GAP",
+    "sources": [],
+    "leads": [
+      "V10",
+      "G10"
+    ],
+    "claim": "Chưa có nguồn phù hợp cho tính phần còn lại sau thanh toán một phần.",
+    "gap": "Không đề xuất trả tiếp. Cần quy trình đối soát chứng từ có thẩm quyền.",
+    "state": "DRAFT_ONLY"
+  },
+  {
+    "id": "K40",
+    "domain": "BASE",
+    "phase": "REQUEST",
+    "requires": "Q49.SHARE",
+    "negative": "Q49.NONE",
+    "exception": "Đã chia sẻ hoặc cho điều khiển",
+    "support": "PARTIAL",
+    "sources": [
+      "V03",
+      "G09"
+    ],
+    "leads": [],
+    "claim": "Không cho người lạ xem hoặc điều khiển thiết bị theo yêu cầu hoàn tiền hoặc hỗ trợ.",
+    "gap": "Bỏ cách nói có thể hiểu rằng chỉ cần đóng ứng dụng riêng tư là được phép chia sẻ.",
+    "state": "DRAFT_ONLY"
+  }
+]

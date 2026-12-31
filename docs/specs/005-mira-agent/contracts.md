@@ -1,6 +1,6 @@
 # Phụ lục kỹ thuật · Chuyển phiên xác minh sang lựa chọn có nghĩa
 
-[Đặc tả](spec.md) · [Căn cứ](research.md) · [Hồi quy](07-evaluation.md)
+[Đặc tả](spec.md) · [Căn cứ](research.md) · [Hồi quy](07-evaluation/spec.md)
 
 ## Vì sao người dùng chỉ thấy ba nút
 
@@ -66,7 +66,7 @@ Sau khi xem trước và xác nhận, gửi một lệnh.
 | RECOVERY | FEE_UNPAID, FEE_SENT | Q45.FEE_UNPAID, Q45.FEE_SENT |
 | RECOVERY | ACCESS_DENIED, ACCESS_GIVEN | Q46.ACCESS_DENIED, Q46.ACCESS_GIVEN |
 
-Không tự di chuyển phiên. Giữ nguyên nhãn cũ nếu không có đối chiếu chắc chắn. Không gộp FULL vào PART_PAID, VIEW vào ACCESS_GIVEN hay INFO vào DEDUCT. Cột chiếu trong [danh mục](04-questions.md) chỉ dành cho bảy trường đã có, không đủ để tái dựng lịch sử chi tiết.
+Không tự di chuyển phiên. Giữ nguyên nhãn cũ nếu không có đối chiếu chắc chắn. Không gộp FULL vào PART_PAID, VIEW vào ACCESS_GIVEN hay INFO vào DEDUCT. Cột chiếu trong [danh mục](04-questions/spec.md) chỉ dành cho bảy trường đã có, không đủ để tái dựng lịch sử chi tiết.
 
 ## Thứ tự chuyển đổi
 
