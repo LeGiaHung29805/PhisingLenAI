@@ -77,6 +77,7 @@ def assemble():
         "frontend/src/styles/mira-chat.css",
         "frontend/src/app/App.tsx",
         "frontend/src/app/Mira.tsx",
+        "frontend/src/app/miraMotion.ts",
         "frontend/src/features/admin/ReferenceCheck.tsx",
         "frontend/src/features/admin/KnowledgeReview.tsx",
         "frontend/src/features/admin/Reports.tsx",

@@ -22,3 +22,17 @@
   .placeholder .mira { width: 145px; }
   .welcome .mira-stage { width: min(92%, 245px); }
 }
+
+.mira { position: relative; }
+.mira canvas { display: block; width: 100%; height: auto; visibility: hidden; }
+.mira[data-animated] { background-image: none; }
+.mira[data-animated] canvas { visibility: visible; }
+.mira-identity .mira canvas { border-radius: inherit; }
+.mira .mira-toggle {
+  position: absolute; z-index: 1; top: 5%; right: 0; padding: 0;
+  width: 27px; height: 27px; min-height: 0; border-radius: 50%;
+  display: grid; place-items: center; background: #fffe; color: #4936a8;
+  border: 1px solid #d4ccfb; box-shadow: 0 2px 6px #301d8912;
+}
+.mira-identity .mira-toggle { top: auto; bottom: 0; right: -3px; width: 24px; height: 24px; }
+.mira .mira-toggle:hover { color: white; background: #5843cc; }

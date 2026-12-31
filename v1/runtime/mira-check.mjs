@@ -328,7 +328,7 @@ async function checkFlows() {
   console.log('PASS invalid address rejected before POST')
   const item = await scan(samples[11], 'B1')
   const score = await page.locator('.gauge strong').innerText()
-  await page.locator('.mira-guide button').click()
+  await page.locator('.mira-guide button.secondary').click()
   const proof = await page.locator('.findings details[open] summary:focus .tag').innerText()
   assert(item.evidence.some(row => row.id === proof))
   console.log('PASS evidence', proof)
