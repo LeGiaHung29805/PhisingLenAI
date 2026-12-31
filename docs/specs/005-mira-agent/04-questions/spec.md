@@ -1,5 +1,7 @@
 # 04 · Ngân hàng câu hỏi của Mira
 
+[Thuật toán chọn và chống trùng](selector.md) · Điểm nối là [dịch vụ xác minh](../../../../src/phisinglenai/verification/service.py). Chạy A06–A12 trên cả hai đường nhập.
+
 [Đặc tả](../spec.md) · [Bản dữ liệu](../questions.json) · [Điều kiện dùng thẻ](../05-knowledge/02-claims/cards.md)
 
 MIRA-QB-1 là bản thiết kế độc lập. 18 câu nền Q01–18, 24 câu chuyên đề Q19–42, bốn câu đi sâu Q43–46 và ba câu dùng chung Q47–49. 194 lựa chọn gồm 49 “Tôi chưa rõ”. Mỗi câu có từ ba đến sáu lựa chọn. Số câu trong kho không phải số câu phải trả lời.

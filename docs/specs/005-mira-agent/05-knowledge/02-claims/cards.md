@@ -2,7 +2,7 @@
 
 [Kho và quy trình duyệt](../spec.md) · [Tra câu](../../04-questions/spec.md) · [Luật](../../03-rules/spec.md)
 
-**MIRA-CARDS-1 · DRAFT_ONLY · 0 thẻ được duyệt trong bộ này.** Mỗi hàng là một giả thuyết nội dung cần kiểm chứng. Không nạp vào kho đang chạy. Cột nguồn chỉ đề xuất nơi bắt đầu rà, chưa chứng minh mệnh đề. Cần tìm thêm nguồn chuyên ngành cho hành động sau sự cố.
+**MIRA-CARDS-1 · DRAFT_ONLY · 0 thẻ được duyệt phát hành.** Xem [kết quả thẩm định mới theo mệnh đề](review.md) trước khi biên tập. Mỗi hàng là một giả thuyết nội dung cần kiểm chứng. Không nạp vào kho đang chạy. Cột nguồn chỉ đề xuất nơi bắt đầu rà, chưa chứng minh mệnh đề. Cần tìm thêm nguồn chuyên ngành cho hành động sau sự cố.
 
 Điều kiện tối thiểu là đáp án đã xác nhận của đúng người, việc và thời điểm. Với Q49 xét tư cách thành viên trong tập. Cột đối chứng thay đáp án cùng câu, phải loại thẻ. Cột loại trừ bổ sung chặn cả khi điều kiện dương vẫn còn. Không dùng lời khuyên phòng ngừa như thể sự cố chưa xảy ra. Khi đã xảy ra, ưu tiên luật bảo vệ và thẻ hậu quả. Không có thẻ phù hợp vẫn nhận được hướng dẫn từ luật.
 
@@ -47,9 +47,11 @@
 | K37 | BASE | Q12.PARTIAL | Q12.AGREE | Tất cả chi tiết đã khớp | Đối chiếu riêng phần còn thiếu, nhất là bên nhận và điều kiện thanh toán. | S1 |
 | K38 | BASE | Q18.CHANGED | Q18.NO_PRIOR | Chưa từng thỏa thuận | Gọi lại qua số đã biết để xác minh người nhận mới trước khi chuyển. | S1 |
 | K39 | BASE | Q13.PARTIAL | Q13.NOT_DONE | Chưa trả hoặc trả đủ | Đối chiếu phần đã trả và số còn lại với chứng từ gốc trước khi thanh toán tiếp. | S1 |
-| K40 | BASE | Q49.SHARE | Q49.NONE | Đã chia sẻ hoặc cho điều khiển | Trước khi cho xem màn hình, kiểm tra người yêu cầu và đóng các mục chứa thông tin riêng. | S1 |
+| K40 | BASE | Q49.SHARE | Q49.NONE | Đã chia sẻ hoặc cho điều khiển | Không chia sẻ màn hình để nhận hoàn tiền từ người lạ. Tự xác minh qua nơi cung cấp dịch vụ. | S1 |
 
-## Đầu mối cần thẩm định
+## Đầu mối ban đầu trước vòng thẩm định
+
+[Quyết định mới](../01-sources/review.md) thay thế cột đầu mối về phạm vi dùng. K40 đã thu hẹp vì chỉ đóng ứng dụng riêng tư chưa đủ bảo vệ người nhận lời mời chia sẻ màn hình.
 
 Kế thừa mã từ sổ nguồn của [003](../../research.md). S1 là cẩm nang 24 hình thức lừa đảo trực tuyến, S2 là nguyên tắc an toàn giao dịch của Vietcombank, S3 là cảnh báo giao hàng của Công an Thanh Hóa, S4 và S6 là cảnh báo bình chọn và đặt phòng của Đà Nẵng, S5 là cảnh báo học bổng của Khoa CNTT NEU. Tất cả là REFERENCE_ONLY. Ví dụ S3 nói về cập nhật địa chỉ, chưa đủ làm căn cứ cho phí giao lại K04. Không coi S1 là nguồn cho mọi nghiệp vụ.
 

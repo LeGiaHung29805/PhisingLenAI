@@ -1,5 +1,7 @@
 # 08 · Giám sát một quyết định của Mira
 
+[Nơi ghi dấu vết](../../../../src/phisinglenai/observability/service.py) · [Giao diện truy vết](../../../../frontend/src/features/admin/TraceView.tsx) · [Diễn tập thu hồi](../05-knowledge/04-release/spec.md). Kiểm A21–A24 và đối chiếu với màn hình người dùng.
+
 [Ca nghiệm thu](../07-evaluation/spec.md) · [Kho tri thức](../05-knowledge/spec.md)
 
 ## Ba màn hình vận hành

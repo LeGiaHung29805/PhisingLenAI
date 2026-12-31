@@ -90,8 +90,8 @@ check(answer["question_id"] == sample["id"] and
       all(sample["id"] + "." + code in valid for code in answer["codes"]), "Command")
 
 links = 0
-for file in ROOT.rglob("*.md"):
-    body = docs[file.relative_to(ROOT).as_posix()]
+for file in [*ROOT.rglob("*.md"), *(ROOT.parent / "006-mira-kb-hax").rglob("*.md")]:
+    body = file.read_text(encoding="utf-8")
     check("[NEEDS CLARIFICATION" not in body and "TODO" not in body, file)
     for code in re.findall(r"\bQ\d\d\.[A-Z][A-Z_]+\b", body):
         check(code in valid, code)

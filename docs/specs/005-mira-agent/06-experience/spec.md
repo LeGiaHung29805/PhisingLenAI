@@ -1,5 +1,7 @@
 # 06 · Mira trong quy trình và cách diễn đạt
 
+[Mẫu trả lời có điều kiện](replies.md) · Nối [MiraChat](../../../../frontend/src/features/verification/MiraChat.tsx) và [lời giải thích](../../../../frontend/src/features/assessment/Explanation.tsx). Kiểm A03, A18–A22.
+
 [Đặc tả](../spec.md) · [Luồng hiện tại](../../../../v1/mira-flow.md) · [Điều phối](../01-flow/spec.md)
 
 Ở màn hình rộng, giữ Mira cạnh kết quả đang mở. Trên điện thoại, đặt khối tương tác sau điểm và giới hạn, trước danh sách căn cứ dài. Cảnh báo khẩn luôn ở trước câu hỏi. Từ thẻ kết quả đến căn cứ và quay lại vẫn giữ vị trí đọc, câu đang hỏi và phần chưa gửi. Không mở một phòng chat dùng chung nhiều liên kết.

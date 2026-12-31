@@ -1,5 +1,7 @@
 # 03 · Quy tắc hướng dẫn và điều kiện dừng
 
+[Ca đối chứng và điều kiện dừng](cases.md) · Dùng [chính sách](../../../../src/phisinglenai/verification/policy.py) để đối chiếu phép tính trước khi sửa bộ luật.
+
 [Đặc tả](../spec.md) · [Dữ kiện](../02-evidence/spec.md) · [Thẻ](../05-knowledge/02-claims/cards.md)
 
 P1 quyết định phạm vi câu hỏi theo [01](../01-flow/spec.md). Hành động dưới đây là việc nên làm tiếp theo, tách biệt với mức rủi ro của mô hình. Áp dụng theo từng việc đã xác định. Với nhiều việc, ưu tiên **Bảo vệ → Tạm dừng → Đối chiếu → Chưa đủ → Hướng dẫn chung**. Hòa thì thứ tự trong bảng, vẫn giữ các bước bảo vệ khác có căn cứ. Mỗi kết luận phải lưu luật, việc và dữ kiện trực tiếp.
