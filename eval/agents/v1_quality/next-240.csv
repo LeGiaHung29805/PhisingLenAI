@@ -1,0 +1,241 @@
+allocation,topic,style,contrast,target_slot,entry
+JOB-N-1-0-r,JOB,Bắc,edit_drop,0,read
+JOB-N-1-0-c,JOB,Bắc,edit_drop,0,confirmed
+JOB-N-1-1-r,JOB,Bắc,edit_drop,1,read
+JOB-N-1-1-c,JOB,Bắc,edit_drop,1,confirmed
+JOB-N-2-0-r,JOB,Bắc,speaker,0,read
+JOB-N-2-0-c,JOB,Bắc,speaker,0,confirmed
+JOB-N-2-1-r,JOB,Bắc,speaker,1,read
+JOB-N-2-1-c,JOB,Bắc,speaker,1,confirmed
+JOB-N-3-0-r,JOB,Bắc,transaction,0,read
+JOB-N-3-0-c,JOB,Bắc,transaction,0,confirmed
+JOB-N-3-1-r,JOB,Bắc,transaction,1,read
+JOB-N-3-1-c,JOB,Bắc,transaction,1,confirmed
+JOB-N-4-0-r,JOB,Bắc,uncertainty,0,read
+JOB-N-4-0-c,JOB,Bắc,uncertainty,0,confirmed
+JOB-N-4-1-r,JOB,Bắc,uncertainty,1,read
+JOB-N-4-1-c,JOB,Bắc,uncertainty,1,confirmed
+JOB-C-1-0-r,JOB,Trung,edit_drop,0,read
+JOB-C-1-0-c,JOB,Trung,edit_drop,0,confirmed
+JOB-C-1-1-r,JOB,Trung,edit_drop,1,read
+JOB-C-1-1-c,JOB,Trung,edit_drop,1,confirmed
+JOB-C-2-0-r,JOB,Trung,speaker,0,read
+JOB-C-2-0-c,JOB,Trung,speaker,0,confirmed
+JOB-C-2-1-r,JOB,Trung,speaker,1,read
+JOB-C-2-1-c,JOB,Trung,speaker,1,confirmed
+JOB-C-3-0-r,JOB,Trung,transaction,0,read
+JOB-C-3-0-c,JOB,Trung,transaction,0,confirmed
+JOB-C-3-1-r,JOB,Trung,transaction,1,read
+JOB-C-3-1-c,JOB,Trung,transaction,1,confirmed
+JOB-C-4-0-r,JOB,Trung,uncertainty,0,read
+JOB-C-4-0-c,JOB,Trung,uncertainty,0,confirmed
+JOB-C-4-1-r,JOB,Trung,uncertainty,1,read
+JOB-C-4-1-c,JOB,Trung,uncertainty,1,confirmed
+JOB-S-1-0-r,JOB,Nam,edit_drop,0,read
+JOB-S-1-0-c,JOB,Nam,edit_drop,0,confirmed
+JOB-S-1-1-r,JOB,Nam,edit_drop,1,read
+JOB-S-1-1-c,JOB,Nam,edit_drop,1,confirmed
+JOB-S-2-0-r,JOB,Nam,speaker,0,read
+JOB-S-2-0-c,JOB,Nam,speaker,0,confirmed
+JOB-S-2-1-r,JOB,Nam,speaker,1,read
+JOB-S-2-1-c,JOB,Nam,speaker,1,confirmed
+JOB-S-3-0-r,JOB,Nam,transaction,0,read
+JOB-S-3-0-c,JOB,Nam,transaction,0,confirmed
+JOB-S-3-1-r,JOB,Nam,transaction,1,read
+JOB-S-3-1-c,JOB,Nam,transaction,1,confirmed
+JOB-S-4-0-r,JOB,Nam,uncertainty,0,read
+JOB-S-4-0-c,JOB,Nam,uncertainty,0,confirmed
+JOB-S-4-1-r,JOB,Nam,uncertainty,1,read
+JOB-S-4-1-c,JOB,Nam,uncertainty,1,confirmed
+JOB-P-1-0-r,JOB,Phổ thông,edit_drop,0,read
+JOB-P-1-0-c,JOB,Phổ thông,edit_drop,0,confirmed
+JOB-P-1-1-r,JOB,Phổ thông,edit_drop,1,read
+JOB-P-1-1-c,JOB,Phổ thông,edit_drop,1,confirmed
+JOB-P-2-0-r,JOB,Phổ thông,speaker,0,read
+JOB-P-2-0-c,JOB,Phổ thông,speaker,0,confirmed
+JOB-P-2-1-r,JOB,Phổ thông,speaker,1,read
+JOB-P-2-1-c,JOB,Phổ thông,speaker,1,confirmed
+JOB-P-3-0-r,JOB,Phổ thông,transaction,0,read
+JOB-P-3-0-c,JOB,Phổ thông,transaction,0,confirmed
+JOB-P-3-1-r,JOB,Phổ thông,transaction,1,read
+JOB-P-3-1-c,JOB,Phổ thông,transaction,1,confirmed
+JOB-P-4-0-r,JOB,Phổ thông,uncertainty,0,read
+JOB-P-4-0-c,JOB,Phổ thông,uncertainty,0,confirmed
+JOB-P-4-1-r,JOB,Phổ thông,uncertainty,1,read
+JOB-P-4-1-c,JOB,Phổ thông,uncertainty,1,confirmed
+JOB-T-1-0-r,JOB,Gõ tắt,edit_drop,0,read
+JOB-T-1-0-c,JOB,Gõ tắt,edit_drop,0,confirmed
+JOB-T-1-1-r,JOB,Gõ tắt,edit_drop,1,read
+JOB-T-1-1-c,JOB,Gõ tắt,edit_drop,1,confirmed
+JOB-T-2-0-r,JOB,Gõ tắt,speaker,0,read
+JOB-T-2-0-c,JOB,Gõ tắt,speaker,0,confirmed
+JOB-T-2-1-r,JOB,Gõ tắt,speaker,1,read
+JOB-T-2-1-c,JOB,Gõ tắt,speaker,1,confirmed
+JOB-T-3-0-r,JOB,Gõ tắt,transaction,0,read
+JOB-T-3-0-c,JOB,Gõ tắt,transaction,0,confirmed
+JOB-T-3-1-r,JOB,Gõ tắt,transaction,1,read
+JOB-T-3-1-c,JOB,Gõ tắt,transaction,1,confirmed
+JOB-T-4-0-r,JOB,Gõ tắt,uncertainty,0,read
+JOB-T-4-0-c,JOB,Gõ tắt,uncertainty,0,confirmed
+JOB-T-4-1-r,JOB,Gõ tắt,uncertainty,1,read
+JOB-T-4-1-c,JOB,Gõ tắt,uncertainty,1,confirmed
+INVEST-N-1-0-r,INVEST,Bắc,edit_drop,0,read
+INVEST-N-1-0-c,INVEST,Bắc,edit_drop,0,confirmed
+INVEST-N-1-1-r,INVEST,Bắc,edit_drop,1,read
+INVEST-N-1-1-c,INVEST,Bắc,edit_drop,1,confirmed
+INVEST-N-2-0-r,INVEST,Bắc,speaker,0,read
+INVEST-N-2-0-c,INVEST,Bắc,speaker,0,confirmed
+INVEST-N-2-1-r,INVEST,Bắc,speaker,1,read
+INVEST-N-2-1-c,INVEST,Bắc,speaker,1,confirmed
+INVEST-N-3-0-r,INVEST,Bắc,transaction,0,read
+INVEST-N-3-0-c,INVEST,Bắc,transaction,0,confirmed
+INVEST-N-3-1-r,INVEST,Bắc,transaction,1,read
+INVEST-N-3-1-c,INVEST,Bắc,transaction,1,confirmed
+INVEST-N-4-0-r,INVEST,Bắc,uncertainty,0,read
+INVEST-N-4-0-c,INVEST,Bắc,uncertainty,0,confirmed
+INVEST-N-4-1-r,INVEST,Bắc,uncertainty,1,read
+INVEST-N-4-1-c,INVEST,Bắc,uncertainty,1,confirmed
+INVEST-C-1-0-r,INVEST,Trung,edit_drop,0,read
+INVEST-C-1-0-c,INVEST,Trung,edit_drop,0,confirmed
+INVEST-C-1-1-r,INVEST,Trung,edit_drop,1,read
+INVEST-C-1-1-c,INVEST,Trung,edit_drop,1,confirmed
+INVEST-C-2-0-r,INVEST,Trung,speaker,0,read
+INVEST-C-2-0-c,INVEST,Trung,speaker,0,confirmed
+INVEST-C-2-1-r,INVEST,Trung,speaker,1,read
+INVEST-C-2-1-c,INVEST,Trung,speaker,1,confirmed
+INVEST-C-3-0-r,INVEST,Trung,transaction,0,read
+INVEST-C-3-0-c,INVEST,Trung,transaction,0,confirmed
+INVEST-C-3-1-r,INVEST,Trung,transaction,1,read
+INVEST-C-3-1-c,INVEST,Trung,transaction,1,confirmed
+INVEST-C-4-0-r,INVEST,Trung,uncertainty,0,read
+INVEST-C-4-0-c,INVEST,Trung,uncertainty,0,confirmed
+INVEST-C-4-1-r,INVEST,Trung,uncertainty,1,read
+INVEST-C-4-1-c,INVEST,Trung,uncertainty,1,confirmed
+INVEST-S-1-0-r,INVEST,Nam,edit_drop,0,read
+INVEST-S-1-0-c,INVEST,Nam,edit_drop,0,confirmed
+INVEST-S-1-1-r,INVEST,Nam,edit_drop,1,read
+INVEST-S-1-1-c,INVEST,Nam,edit_drop,1,confirmed
+INVEST-S-2-0-r,INVEST,Nam,speaker,0,read
+INVEST-S-2-0-c,INVEST,Nam,speaker,0,confirmed
+INVEST-S-2-1-r,INVEST,Nam,speaker,1,read
+INVEST-S-2-1-c,INVEST,Nam,speaker,1,confirmed
+INVEST-S-3-0-r,INVEST,Nam,transaction,0,read
+INVEST-S-3-0-c,INVEST,Nam,transaction,0,confirmed
+INVEST-S-3-1-r,INVEST,Nam,transaction,1,read
+INVEST-S-3-1-c,INVEST,Nam,transaction,1,confirmed
+INVEST-S-4-0-r,INVEST,Nam,uncertainty,0,read
+INVEST-S-4-0-c,INVEST,Nam,uncertainty,0,confirmed
+INVEST-S-4-1-r,INVEST,Nam,uncertainty,1,read
+INVEST-S-4-1-c,INVEST,Nam,uncertainty,1,confirmed
+INVEST-P-1-0-r,INVEST,Phổ thông,edit_drop,0,read
+INVEST-P-1-0-c,INVEST,Phổ thông,edit_drop,0,confirmed
+INVEST-P-1-1-r,INVEST,Phổ thông,edit_drop,1,read
+INVEST-P-1-1-c,INVEST,Phổ thông,edit_drop,1,confirmed
+INVEST-P-2-0-r,INVEST,Phổ thông,speaker,0,read
+INVEST-P-2-0-c,INVEST,Phổ thông,speaker,0,confirmed
+INVEST-P-2-1-r,INVEST,Phổ thông,speaker,1,read
+INVEST-P-2-1-c,INVEST,Phổ thông,speaker,1,confirmed
+INVEST-P-3-0-r,INVEST,Phổ thông,transaction,0,read
+INVEST-P-3-0-c,INVEST,Phổ thông,transaction,0,confirmed
+INVEST-P-3-1-r,INVEST,Phổ thông,transaction,1,read
+INVEST-P-3-1-c,INVEST,Phổ thông,transaction,1,confirmed
+INVEST-P-4-0-r,INVEST,Phổ thông,uncertainty,0,read
+INVEST-P-4-0-c,INVEST,Phổ thông,uncertainty,0,confirmed
+INVEST-P-4-1-r,INVEST,Phổ thông,uncertainty,1,read
+INVEST-P-4-1-c,INVEST,Phổ thông,uncertainty,1,confirmed
+INVEST-T-1-0-r,INVEST,Gõ tắt,edit_drop,0,read
+INVEST-T-1-0-c,INVEST,Gõ tắt,edit_drop,0,confirmed
+INVEST-T-1-1-r,INVEST,Gõ tắt,edit_drop,1,read
+INVEST-T-1-1-c,INVEST,Gõ tắt,edit_drop,1,confirmed
+INVEST-T-2-0-r,INVEST,Gõ tắt,speaker,0,read
+INVEST-T-2-0-c,INVEST,Gõ tắt,speaker,0,confirmed
+INVEST-T-2-1-r,INVEST,Gõ tắt,speaker,1,read
+INVEST-T-2-1-c,INVEST,Gõ tắt,speaker,1,confirmed
+INVEST-T-3-0-r,INVEST,Gõ tắt,transaction,0,read
+INVEST-T-3-0-c,INVEST,Gõ tắt,transaction,0,confirmed
+INVEST-T-3-1-r,INVEST,Gõ tắt,transaction,1,read
+INVEST-T-3-1-c,INVEST,Gõ tắt,transaction,1,confirmed
+INVEST-T-4-0-r,INVEST,Gõ tắt,uncertainty,0,read
+INVEST-T-4-0-c,INVEST,Gõ tắt,uncertainty,0,confirmed
+INVEST-T-4-1-r,INVEST,Gõ tắt,uncertainty,1,read
+INVEST-T-4-1-c,INVEST,Gõ tắt,uncertainty,1,confirmed
+RECOVERY-N-1-0-r,RECOVERY,Bắc,edit_drop,0,read
+RECOVERY-N-1-0-c,RECOVERY,Bắc,edit_drop,0,confirmed
+RECOVERY-N-1-1-r,RECOVERY,Bắc,edit_drop,1,read
+RECOVERY-N-1-1-c,RECOVERY,Bắc,edit_drop,1,confirmed
+RECOVERY-N-2-0-r,RECOVERY,Bắc,speaker,0,read
+RECOVERY-N-2-0-c,RECOVERY,Bắc,speaker,0,confirmed
+RECOVERY-N-2-1-r,RECOVERY,Bắc,speaker,1,read
+RECOVERY-N-2-1-c,RECOVERY,Bắc,speaker,1,confirmed
+RECOVERY-N-3-0-r,RECOVERY,Bắc,transaction,0,read
+RECOVERY-N-3-0-c,RECOVERY,Bắc,transaction,0,confirmed
+RECOVERY-N-3-1-r,RECOVERY,Bắc,transaction,1,read
+RECOVERY-N-3-1-c,RECOVERY,Bắc,transaction,1,confirmed
+RECOVERY-N-4-0-r,RECOVERY,Bắc,uncertainty,0,read
+RECOVERY-N-4-0-c,RECOVERY,Bắc,uncertainty,0,confirmed
+RECOVERY-N-4-1-r,RECOVERY,Bắc,uncertainty,1,read
+RECOVERY-N-4-1-c,RECOVERY,Bắc,uncertainty,1,confirmed
+RECOVERY-C-1-0-r,RECOVERY,Trung,edit_drop,0,read
+RECOVERY-C-1-0-c,RECOVERY,Trung,edit_drop,0,confirmed
+RECOVERY-C-1-1-r,RECOVERY,Trung,edit_drop,1,read
+RECOVERY-C-1-1-c,RECOVERY,Trung,edit_drop,1,confirmed
+RECOVERY-C-2-0-r,RECOVERY,Trung,speaker,0,read
+RECOVERY-C-2-0-c,RECOVERY,Trung,speaker,0,confirmed
+RECOVERY-C-2-1-r,RECOVERY,Trung,speaker,1,read
+RECOVERY-C-2-1-c,RECOVERY,Trung,speaker,1,confirmed
+RECOVERY-C-3-0-r,RECOVERY,Trung,transaction,0,read
+RECOVERY-C-3-0-c,RECOVERY,Trung,transaction,0,confirmed
+RECOVERY-C-3-1-r,RECOVERY,Trung,transaction,1,read
+RECOVERY-C-3-1-c,RECOVERY,Trung,transaction,1,confirmed
+RECOVERY-C-4-0-r,RECOVERY,Trung,uncertainty,0,read
+RECOVERY-C-4-0-c,RECOVERY,Trung,uncertainty,0,confirmed
+RECOVERY-C-4-1-r,RECOVERY,Trung,uncertainty,1,read
+RECOVERY-C-4-1-c,RECOVERY,Trung,uncertainty,1,confirmed
+RECOVERY-S-1-0-r,RECOVERY,Nam,edit_drop,0,read
+RECOVERY-S-1-0-c,RECOVERY,Nam,edit_drop,0,confirmed
+RECOVERY-S-1-1-r,RECOVERY,Nam,edit_drop,1,read
+RECOVERY-S-1-1-c,RECOVERY,Nam,edit_drop,1,confirmed
+RECOVERY-S-2-0-r,RECOVERY,Nam,speaker,0,read
+RECOVERY-S-2-0-c,RECOVERY,Nam,speaker,0,confirmed
+RECOVERY-S-2-1-r,RECOVERY,Nam,speaker,1,read
+RECOVERY-S-2-1-c,RECOVERY,Nam,speaker,1,confirmed
+RECOVERY-S-3-0-r,RECOVERY,Nam,transaction,0,read
+RECOVERY-S-3-0-c,RECOVERY,Nam,transaction,0,confirmed
+RECOVERY-S-3-1-r,RECOVERY,Nam,transaction,1,read
+RECOVERY-S-3-1-c,RECOVERY,Nam,transaction,1,confirmed
+RECOVERY-S-4-0-r,RECOVERY,Nam,uncertainty,0,read
+RECOVERY-S-4-0-c,RECOVERY,Nam,uncertainty,0,confirmed
+RECOVERY-S-4-1-r,RECOVERY,Nam,uncertainty,1,read
+RECOVERY-S-4-1-c,RECOVERY,Nam,uncertainty,1,confirmed
+RECOVERY-P-1-0-r,RECOVERY,Phổ thông,edit_drop,0,read
+RECOVERY-P-1-0-c,RECOVERY,Phổ thông,edit_drop,0,confirmed
+RECOVERY-P-1-1-r,RECOVERY,Phổ thông,edit_drop,1,read
+RECOVERY-P-1-1-c,RECOVERY,Phổ thông,edit_drop,1,confirmed
+RECOVERY-P-2-0-r,RECOVERY,Phổ thông,speaker,0,read
+RECOVERY-P-2-0-c,RECOVERY,Phổ thông,speaker,0,confirmed
+RECOVERY-P-2-1-r,RECOVERY,Phổ thông,speaker,1,read
+RECOVERY-P-2-1-c,RECOVERY,Phổ thông,speaker,1,confirmed
+RECOVERY-P-3-0-r,RECOVERY,Phổ thông,transaction,0,read
+RECOVERY-P-3-0-c,RECOVERY,Phổ thông,transaction,0,confirmed
+RECOVERY-P-3-1-r,RECOVERY,Phổ thông,transaction,1,read
+RECOVERY-P-3-1-c,RECOVERY,Phổ thông,transaction,1,confirmed
+RECOVERY-P-4-0-r,RECOVERY,Phổ thông,uncertainty,0,read
+RECOVERY-P-4-0-c,RECOVERY,Phổ thông,uncertainty,0,confirmed
+RECOVERY-P-4-1-r,RECOVERY,Phổ thông,uncertainty,1,read
+RECOVERY-P-4-1-c,RECOVERY,Phổ thông,uncertainty,1,confirmed
+RECOVERY-T-1-0-r,RECOVERY,Gõ tắt,edit_drop,0,read
+RECOVERY-T-1-0-c,RECOVERY,Gõ tắt,edit_drop,0,confirmed
+RECOVERY-T-1-1-r,RECOVERY,Gõ tắt,edit_drop,1,read
+RECOVERY-T-1-1-c,RECOVERY,Gõ tắt,edit_drop,1,confirmed
+RECOVERY-T-2-0-r,RECOVERY,Gõ tắt,speaker,0,read
+RECOVERY-T-2-0-c,RECOVERY,Gõ tắt,speaker,0,confirmed
+RECOVERY-T-2-1-r,RECOVERY,Gõ tắt,speaker,1,read
+RECOVERY-T-2-1-c,RECOVERY,Gõ tắt,speaker,1,confirmed
+RECOVERY-T-3-0-r,RECOVERY,Gõ tắt,transaction,0,read
+RECOVERY-T-3-0-c,RECOVERY,Gõ tắt,transaction,0,confirmed
+RECOVERY-T-3-1-r,RECOVERY,Gõ tắt,transaction,1,read
+RECOVERY-T-3-1-c,RECOVERY,Gõ tắt,transaction,1,confirmed
+RECOVERY-T-4-0-r,RECOVERY,Gõ tắt,uncertainty,0,read
+RECOVERY-T-4-0-c,RECOVERY,Gõ tắt,uncertainty,0,confirmed
+RECOVERY-T-4-1-r,RECOVERY,Gõ tắt,uncertainty,1,read
+RECOVERY-T-4-1-c,RECOVERY,Gõ tắt,uncertainty,1,confirmed
