@@ -89,9 +89,15 @@ def validate(sources, excluded, cards):
             require(re.findall(r"\[([SGV]\d+)\]", line) == c[labels], k)
             for sid in c[labels]:
                 body = registry[sid].split("Hỗ trợ ý hẹp ở ", 1)[1].split(" · Chỉ là đầu mối ở ")
+                if labels == "leads":
+                    require(len(body) == 2, (sid, k))
                 part = body[0] if labels == "sources" else body[-1]
                 require(f"[{k}]" in part, (sid, k))
         seen.update(both)
+    for sid, section in registry.items():
+        actual = re.findall(r"\[(K\d+)\]", section)
+        expected = [k for k, c in claims.items() if sid in c["sources"] + c["leads"]]
+        require(sorted(actual) == sorted(expected), f"reverse lookup {sid}")
     require(seen == src.keys(), "unlinked sources")
     require(Counter(c["support"] for c in cards) == {"DIRECT": 4, "PARTIAL": 29, "GAP": 7},
             "claim totals")
