@@ -10,6 +10,7 @@ from sqlalchemy import text
 from phisinglenai.api.dependencies import Principal, check_active, require_role
 from phisinglenai.api.errors import Failure
 from phisinglenai.api.middleware import BASE
+from phisinglenai.verification.safety import initial_view
 
 router = APIRouter(prefix=BASE)
 
@@ -95,23 +96,15 @@ def explain(item, intent, evidence_id=None):
         scope += " Bản chụp chưa đủ để đánh giá cả trang."
     if intent == Intent.COVERAGE:
         return scope, []
+    plan = (item.get("session") or {}).get("safety") or initial_view(item)
+    steps = [plan["now"], *(current["actions"] if current else []), plan["verify"]]
     if intent == Intent.NEXT:
-        if current:
-            return " ".join(current["actions"]), []
-        caution = "Hãy dừng thao tác. " if risk in ("cao", "rất cao") else ""
-        return caution + "Tự mở ứng dụng chính thức để kiểm tra yêu cầu. Không chia sẻ mật khẩu hoặc mã xác thực.", ids[:1]
+        return " ".join(dict.fromkeys(steps)), ids[:1]
     message = f"Rủi ro {risk}. "
     if current:
-        message += " ".join(current["reasons"]) + " " + current["actions"][0]
+        message += " ".join(current["reasons"]) + " " + plan["now"]
     else:
-        message += scope + " "
-        rules = item.get("rule_hits") or []
-        if "CROSS_DOMAIN_FORM" in rules:
-            message += "Biểu mẫu gửi dữ liệu sang địa chỉ khác. Hãy kiểm tra nơi nhận trước khi điền."
-        elif {"PASSWORD_FIELD", "OTP_FIELD"}.intersection(rules):
-            message += "Trang có ô nhập thông tin đăng nhập hoặc mã xác thực. Hãy tự mở ứng dụng chính thức để đăng nhập."
-        else:
-            message += "Hãy đối chiếu tên miền với địa chỉ chính thức trước khi tiếp tục."
+        message += " ".join(filter(None, (scope, plan.get("possibility"), plan["now"], plan["verify"])))
     return message, ids[:3]
 
 
@@ -146,7 +139,7 @@ def chat(request: Request, actor: Annotated[Principal, Depends(require_role("USE
             source = "ASSESSMENT"
             session = item.get("session") or {}
             if intent == Intent.NEXT and session.get("advice_mode") in ("EXPLAIN", "TEMPLATE") and session.get("advice"):
-                message = (message + "\n\n" if session.get("guidance") else "") + session["advice"]
+                message += "\n\n" + session["advice"]
                 refs = [s for s in session.get("citations", []) if s.startswith(("ITEM:", "CARD:"))]
                 ids = [s for s in session.get("citations", []) if s in {e["id"] for e in item["evidence"]}]
                 source = "GEMINI" if session["advice_mode"] == "EXPLAIN" else "RAG" if refs else source

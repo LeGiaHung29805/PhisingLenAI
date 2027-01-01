@@ -532,13 +532,22 @@ def test_mira_option_is_scoped_and_survives_replay_reload_and_edit(flow, case):
     assert ok(client.get(READ + original["assessment_id"]))["session"]["guidance"] == second["guidance"]
     assert previous["option_code"] == "CTX_R03_READ" and previous["options"] == first["options"]
     assert second["options"][0]["code"] == "CTX_R01_THREAT"
+    assert "đọc mã" in second["options"][0]["example"]
+    assert "người gọi" in second["safety"]["now"]
+    assert second["guidance"]["actions"][0] == second["safety"]["now"]
     edited = valid(client.post(ANSWER, json=submit(
         second, question_id=previous["question_id"], replaces_turn_id=previous["turn_id"],
         answer="UNKNOWN", option_code="CTX_R03_PAGE",
     )))
     assert edited["turn_id"] == second["turn_id"]
     assert "guidance" not in edited
+    assert "đọc mã" not in edited["options"][0]["example"]
+    assert "trang" in edited["safety"]["now"] and "người gọi" not in edited["safety"]["now"]
     assert edited["answers"][0]["option_code"] == "CTX_R03_PAGE"
+    reply = valid(client.get("/api/v1/phishing/mira/chat", params=dict(
+        intent="NEXT", assessment_id=original["assessment_id"])), "MiraReply")
+    assert reply["message"].startswith(edited["safety"]["now"])
+    assert "người gọi" not in reply["message"]
     assert inspect_session(case, edited)[2] == Decimal(".58")
     result = ok(client.get(READ + original["assessment_id"]))
     assert result["session"] == edited and result["p1"] == original["p1"]

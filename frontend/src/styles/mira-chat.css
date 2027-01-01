@@ -47,7 +47,7 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
   padding: 0; display: block; text-align: left; background: white; overflow: clip;
   border-color: #dcdcf6; font-size: 14px;
 }
-.mira-hero, .mira-panel .mira-guide {
+.mira-hero {
   background: radial-gradient(circle at 72% 0%, #e2d9ff, transparent 62%), linear-gradient(124deg,#f5f4ff,#e3f2ff);
   border-bottom: 1px solid #e0e1f6;
 }
@@ -56,10 +56,6 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
 .mira-hero .mira-signature { left: -18%; bottom: 12%; padding: 9px 14px; font-size: 12px; }
 .mira-hero .mira-signature b { font-size: 19px; }
 .mira-hero { overflow: hidden; }
-.mira-panel .mira-guide { padding: 16px 22px; margin: 0; }
-.mira-panel .mira-guide .secondary { font-size: 13px; padding: 8px 10px; min-height: 40px; }
-.mira-panel .mira-guide .mira { background-color: white; width: 80px; }
-.mira-panel .mira-guide details, .mira-lead { margin-top: 10px; }
 .mc-body { padding: 20px 22px 16px; }
 .mc-body > .mira-answer, .mira-panel .question .mira-answer { margin: 0 0 15px; font-size: 15px; }
 .mc-body h2 { font-size: 18px; }
@@ -109,7 +105,6 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
 @media (max-width: 980px) {
   main.wrap:has(.mira-steps) { width: calc(100% - 36px); }
   .mira-entry { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .mira-case .mira-panel { grid-row: auto; grid-column: auto; }
   .mira-hero .mira-stage { width: 170px; }
 }
 @media (max-width: 640px) {
@@ -119,8 +114,7 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
   .mira-steps li::after { display: none; }
   .mira-steps span { width: 27px; height: 27px; }
   .mira-case .score-top { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .mira-panel .mira-guide, .mc-body { padding: 15px; }
-  .mira-panel .mira-guide .mira { width: 60px; }
+  .mc-body { padding: 15px; }
   .mc-form textarea { font-size: 16px; }
   .mc-note { font-size: 11px; }
   .mc-body .choices button { font-size: 13px; }
@@ -146,11 +140,45 @@ main.wrap:has(.mira-steps) { padding-block: 30px; width: min(1160px, 100% - 64px
 }
 .question .mira-options label:has(:disabled) { cursor: wait; opacity: .72; }
 
-/* One reading column for verification, including questions and the conclusion. */
+/* The rail stays visible across turns, independently of the conversation. */
 main.wrap:has(.mira-case) { width: min(1320px, 100% - 48px); padding-block: 18px; }
 .mira-case .mira-panel { min-height: calc(100dvh - 240px); overflow: visible; }
-.mira-case .mira-guide { border-radius: 20px 20px 0 0; padding: 10px 28px; }
-.mira-case .mira-guide .mira { width: 68px; min-width: 60px; }
+.mira-case {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(284px, 26vw, 352px);
+  align-items: start; gap: 20px;
+}
+.mira-case .mira-panel { grid-area: 1/1; min-width: 0; }
+.mira-case .mira-guide {
+  grid-area: 1/2; display: grid; gap: 14px; top: 16px; position: sticky;
+  margin: 0; padding: 0; border: 0; min-width: 0; z-index: 2;
+}
+.mira-case .rail-risk {
+  display: flex; align-items: center; gap: 12px; padding: 15px 20px;
+  background: color-mix(in srgb, var(--risk) 7%, white); color: var(--risk);
+  border: 1px solid color-mix(in srgb, var(--risk) 32%, white); border-radius: 16px;
+}
+.mira-case .rail-risk strong { color: inherit; font-size: 1.12rem; }
+.mira-case .rail-risk small { margin-top: 2px; color: inherit; }
+.mira-case .score.HIGH { --risk: #b2223e; }
+.rail-profile {
+  padding: 24px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #ebe6ff 1%, #f3f5ff 46%, white 74%);
+}
+.rail-profile .mira-identity { flex-direction: column; text-align: center; gap: 15px; }
+.rail-profile .mira-identity .mira {
+  width: clamp(156px, 21vh, 206px); border-radius: 50%; margin: 0; background-color: white;
+  box-shadow: 0 0 0 5px white, 0 0 0 6px #e1dafe, 0 7px 24px #3b318421;
+}
+.rail-profile .mira-identity .mira-toggle { width: 34px; height: 34px; right: 3%; bottom: 2%; }
+.rail-profile .mira-identity strong { color: var(--ink); font-size: 1.24rem; }
+.rail-profile .mira-identity small { font-size: .92rem; margin-top: 4px; }
+.rail-profile small::before {
+  content: ''; display: inline-block; margin-right: 8px; border-radius: 50%; width: 8px; height: 8px;
+  background: #12806b; box-shadow: 0 0 0 3px #def7f1;
+}
+.rail-check { padding: 20px; line-height: 1.5; }
+.rail-check p { font-size: .92rem; margin: 6px 0 16px; color: #535975; }
+.rail-check .secondary { gap: 4px; width: 100%; min-height: 42px; }
 .mira-case .mc-body, .mira-case .mc-management {
   width: min(100%, 1024px); margin: 0 auto; padding-inline: clamp(16px, 3vw, 38px);
   line-height: 1.6; font-size: 16px;
@@ -167,7 +195,10 @@ main.wrap:has(.mira-case) { width: min(1320px, 100% - 48px); padding-block: 18px
 .mira-case .risk-summary ol { margin: 0; }
 .mira-case .risk-summary li { margin: 6px 0; }
 .mira-case .risk-why { padding-top: 10px; margin-bottom: 0; }
-.mira-case .risk-summary .advice { padding: 0; border: none; background: transparent; }
+.mira-case .risk-summary :is(.advice, .safety-topic) {
+  padding: 0; border: none; background: transparent; margin: 0;
+  font-size: 1.16rem; color: var(--risk);
+}
 .mira-case .past { padding: 0; background: transparent; font-size: .98rem; }
 .mira-turn .mc-bubble { width: fit-content; max-width: 90%; }
 .mira-turn .mc-mine { display: flex; align-items: center; gap: 10px; }
@@ -181,18 +212,74 @@ main.wrap:has(.mira-case) { width: min(1320px, 100% - 48px); padding-block: 18px
 .mira-case .mira-options label { min-height: 46px; font-size: .96rem; }
 .mira-case .mc-body > [aria-live]:empty { display: none; }
 .mira-case .risk-summary, .mira-case .question-heading { scroll-margin-top: 18px; }
-@media (max-width: 700px) {
+
+.mira-case .risk-summary.ongoing { padding: 12px 18px; margin-bottom: 16px; }
+.mira-case .risk-heading, .mira-case .ongoing .safety-steps h3 {
+  position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%);
+}
+.mira-case .ongoing .risk-reason, .mira-case .ongoing aside, .mira-case .ongoing .risk-why { margin-top: 0; }
+.mira-case .ongoing .risk-why { padding: 0; border: 0; }
+.mira-case .ongoing > details { margin-block: 5px 0; }
+.mira-case .ongoing summary { font-size: .88rem; }
+.mira-case .ongoing ol li:first-child { font-weight: 650; color: var(--risk); }
+.mira-case .ongoing ol li::before { display: none; }
+.mira-case .mira-options label { padding: 9px 16px; font-weight: 600; }
+.mira-case .mira-options small { display: block; margin: 2px 0 0; font-size: .86rem; font-weight: 400; color: #535b78; }
+.mira-case .question .mira-answer details { margin: 4px 0 0; }
+.mira-case .question .mira-answer summary { font-size: .89rem; }
+.mira-case .question .mira-answer h2 { margin-bottom: 0; }
+.mira-case .mc-body { padding-block: 24px; }
+.mira-case .question .past b { background: none; padding: 0; margin: 0; }
+.mira-case .mc-bubble { font-size: .98rem; }
+.mira-case .mc-form textarea { font-size: 1rem; }
+.mira-case .mc-chips button { font-size: .9rem; min-height: 44px; }
+.risk-summary .safety-steps li:first-child { color: var(--ink); font-weight: 650; }
+.risk-summary .safety-recovery { background: white; padding: 14px 18px; border-radius: 14px; margin-top: 16px; border: 1px solid #dedff1; }
+.risk-summary .safety-recovery h3 { margin-top: 0; }
+.risk-summary .safety-recovery svg { flex: none; }
+.safety-sources { margin-top: 14px; display: grid; gap: 6px; font-size: .92rem; }
+.safety-sources a { color: #4834a7; text-decoration: underline; text-underline-offset: 3px; }
+.safety-sources svg { vertical-align: middle; }
+.risk-summary.LOW h3 { margin: 16px 0 0; font-size: 1rem; }
+@media (max-height: 700px) {
+  .mira-case .rail-profile .mira { width: 120px; }
+  .mira-case .rail-check p { display: none; }
+  .rail-check .secondary { margin-top: 8px; }
+}
+@media (max-width: 850px) {
   main.wrap:has(.mira-case) { width: calc(100% - 24px); }
-  .mira-case .mira-guide { padding: 10px 12px; }
-  .mira-case .mira-guide .mira { width: 54px; min-width: 54px; }
-  .mira-case .mira-guide .row { gap: 4px; }
-  .mira-case .mira-guide .mira-identity { gap: 8px; }
-  .mira-case .mira-guide .mira-identity strong { font-size: 14px; }
-  .mira-case .mira-guide .secondary { padding-inline: 7px; }
-  .mira-case .risk-summary { padding: 14px 12px; }
+  .mira-case { display: block; }
+  .mira-case .mira-guide {
+    display: flex; align-items: center; gap: 10px; top: 0; padding: 10px 12px;
+    border: 1px solid #dddef0; border-radius: 16px; background: white; margin-bottom: 12px;
+    box-shadow: 0 6px 22px #2926560d;
+  }
+  .mira-case .rail-risk { flex: 1; gap: 6px; padding: 0; border: 0; background: white; }
+  .mira-case .rail-risk strong { font-size: 1rem; }
+  .mira-case .rail-risk svg { display: none; }
+  .mira-case .rail-risk small { font-size: .78rem; }
+  .mira-case .rail-profile, .mira-case .rail-check { padding: 0; background: none; border: 0; box-shadow: none; }
+  .mira-case .rail-check p, .mira-case .rail-check strong, .rail-profile .mira-identity > div { display: none; }
+  .mira-case .rail-check .secondary { font-size: .8rem; min-height: 42px; padding-inline: 9px; margin: 0; }
+  .mira-case .rail-check svg { display: none; }
+  .mira-case .rail-profile { order: -1; overflow: visible; }
+  .mira-case .mira-guide .mira { width: 54px; box-shadow: none; }
+  .mira-case .mira-guide .mira-toggle { width: 26px; height: 26px; right: -6px; bottom: -4px; }
+  .mira-case .mc-body { padding: 14px; }
+  .mira-case .risk-summary, .mira-case .risk-summary.ongoing { padding: 12px; }
   .mira-case .risk-heading { gap: 10px; }
   .mira-case .risk-heading h2 { font-size: 1.15rem; }
   .mira-case .risk-heading > span { width: 38px; height: 38px; border-radius: 12px; }
   .mira-case .risk-heading svg { width: 24px; }
   .mira-case .risk-heading p { font-size: .8rem; }
+  .mira-case .mira-options label { padding: 10px; }
+  .mira-case .question .confirm-selection {
+    display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 10px 4px;
+    position: sticky; bottom: 0; z-index: 1; border-top: 1px solid #e4e1f9; background: white;
+  }
+  .mira-case .confirm-selection .primary { flex: 1; }
+  .mira-case .confirm-selection .quiet { width: auto; }
+  .mira-case .question :is(input, textarea, summary) { scroll-margin-bottom: 84px; }
+  .mira-case .risk-summary .safety-recovery { padding: 12px; }
+  .mira-case :is(.risk-summary, .question-heading, summary, input, button, textarea, .mc-log > div) { scroll-margin-top: 92px; }
 }

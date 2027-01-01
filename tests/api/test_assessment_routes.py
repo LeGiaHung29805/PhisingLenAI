@@ -92,7 +92,12 @@ def test_item_failures_and_traces_are_independent(authorized, monkeypatch, capsy
     assert [item["error"]["code"] for item in items[:-1]] == [
         "INVALID_REQUEST", "REQUEST_IN_PROGRESS", "UNAVAILABLE", "UNAVAILABLE", "INTERNAL_ERROR",
     ]
-    assert items[1]["error"]["retryable"] and items[-1]["result"] == EXAMPLES["Assessment"]
+    assert items[1]["error"]["retryable"]
+    result = items[-1]["result"]
+    schema_for("MiraSafety").validate(result["safety"])
+    assert result["safety"]["source"] == "phishing"
+    assert result == {**EXAMPLES["Assessment"], "safety": result["safety"]}
+    assert "safety" not in EXAMPLES["Assessment"]
     assert check.call_count == charge.call_count == 5
     assert all(call.args[1] == principal.id for call in charge.call_args_list)
     logs = capsys.readouterr().out

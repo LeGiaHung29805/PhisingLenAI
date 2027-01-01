@@ -87,7 +87,7 @@ async function checkContext(item) {
       await page.locator('.supplement summary').click()
       await page.getByLabel('Nhóm tình huống').selectOption('JOB')
       await page.getByLabel('Câu bổ sung hoặc đính chính').fill(line)
-      await click('Tìm mã và xem trước')
+      await click('Xem lại cách Mira hiểu')
     }
     const reply = await proposal
     assert.equal(reply.status(), 201)

@@ -1,3 +1,4 @@
+import { validSafety } from './safety.ts'
 import { validSession } from './verification.ts'
 import { validXai } from './xai.ts'
 import { createApiClient } from './api.ts'
@@ -33,7 +34,7 @@ const versionKeys = ['bundle', 'kb', 'questions', 'extractor', 'calibration', 't
 // OpenAPI types guard our code at compile time. Check the actual wire data before rendering a verdict.
 export function validAssessment(value: unknown): value is Assessment {
   const a = value as Assessment
-  if (!a || !validId(a.assessment_id) || !validId(a.trace_id) || a.p2_shadow !== null
+  if (!a || !validSafety(a.safety) || !validId(a.assessment_id) || !validId(a.trace_id) || a.p2_shadow !== null
     || (a.verification_closed !== undefined && typeof a.verification_closed !== 'boolean')
     || (a.verification_closed && a.session != null)
     || (a.invite_verify !== undefined && typeof a.invite_verify !== 'boolean')

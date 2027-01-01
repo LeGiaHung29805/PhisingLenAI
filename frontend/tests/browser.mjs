@@ -640,6 +640,8 @@ async function historyJourney(page, role) {
   const q1 = 'Người gửi có thúc giục bạn làm ngay không?'
   const q2 = 'Người gửi liên kết có phải người lạ không?'
   await heading(page, q1)
+  await page.locator('.mira-options small').filter({hasText: 'khóa tài khoản'}).waitFor()
+  const continuous = await page.locator('.mira-guide canvas').elementHandle()
   await capture(page, 'risk-medium-' + role)
   await page.getByText('Nhập câu trả lời ngắn').click()
   const input = page.getByPlaceholder('Ví dụ, tôi không biết')
@@ -660,7 +662,11 @@ async function historyJourney(page, role) {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const canvas = avatar.locator('canvas')
   await avatar.evaluate(el => el.scrollIntoView({block: 'center'}))
-  await button(page, 'Tạm dừng hoạt ảnh Mira').waitFor()
+  await button(page, 'Tạm dừng hoạt ảnh Mira').waitFor().catch(async error => {
+    console.error('motion', await avatar.evaluate(el => [el.offsetWidth, el.dataset.animated,
+      matchMedia('(prefers-reduced-motion: reduce)').matches, document.visibilityState]))
+    throw error
+  })
   const snapshot = () => canvas.evaluate(n => n.toDataURL())
   const initialFrame = await snapshot()
   await page.waitForFunction(previous =>
@@ -694,6 +700,8 @@ async function historyJourney(page, role) {
   assert.equal(seen[0].option_code, 'CTX_R01_THREAT')
   await heading(page, 'Rủi ro cao')
   await page.locator('.risk-reason').filter({ hasText: /đe dọa/ }).waitFor()
+  assert(await continuous.evaluate(el => el === document.querySelector('.mira-guide canvas')))
+  await page.locator('.mira-options small').filter({hasText:'dọa khóa tài khoản'}).waitFor()
   await capture(page, 'risk-raised-' + role)
   // This legacy UI fixture has no managed knowledge document. Inject only the
   // public current-version response. PostgreSQL changes are exercised in M12.
@@ -715,6 +723,7 @@ async function historyJourney(page, role) {
   await heading(page, q2)
   await heading(page, 'Rủi ro trung bình')
   assert(!/đe dọa/.test(await page.locator('.risk-reason').innerText()))
+  assert(!await page.locator('.mira-options small').filter({hasText:'dọa khóa tài khoản'}).count())
   assert.equal(seen[2].answer, 'NO')
   assert(seen[2].replaces_turn_id)
   await page.locator('.past b').getByText('Không hối thúc tôi', { exact: true }).waitFor()
@@ -788,12 +797,26 @@ async function historyJourney(page, role) {
   assert(!await button(page, 'Bắt đầu xác minh').count())
   await click('Tự kiểm tra thêm')
   await heading(page, q1)
+  await page.evaluate(() => scrollTo(0, 0))
   await capture(page, 'mira-before-' + role)
+  await page.locator('.risk-summary').evaluate(el => el.scrollIntoView({ block: 'start' }))
+  // Record only the synthetic, signed-in verification. No login or account settings.
+  const recordMira = role === 'desktop' && process.env.MIRA_RECORD === '1'
+  if (recordMira) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await button(page, 'Tạm dừng hoạt ảnh Mira').waitFor()
+    await page.screencast.start({ path: join(output, 'mira-verify.webm'), size: page.viewportSize(), fps: 25 })
+    await page.waitForTimeout(2200)
+  }
   await page.getByRole('radio', { name: 'Giục tôi làm ngay, không đe dọa' }).check()
+  if (recordMira) await page.waitForTimeout(1200)
   await click('Xác nhận')
   await heading(page, q2)
   await heading(page, 'Rủi ro trung bình')
+  await page.locator('.mira-options small').filter({hasText:'giục tôi làm ngay'}).waitFor()
+  if (recordMira) await page.waitForTimeout(2200)
   await page.getByRole('radio', { name: 'Người lạ liên hệ lần đầu' }).check()
+  if (recordMira) await page.waitForTimeout(1100)
   await click('Xác nhận')
   await heading(page, 'Kết luận của Mira')
   await heading(page, 'Rủi ro cao')
@@ -801,7 +824,19 @@ async function historyJourney(page, role) {
   assert.equal(await page.locator('.past button').count(), 0)
   assert.equal(await page.locator('.mira-turn').count(), 2)
   assert(!/Điểm P1|E01|Dưới ngưỡng|Thông tin kỹ thuật/.test(await body(page)))
+  await page.locator('.safety-steps').filter({ hasText:'Đừng mở liên kết hay chuyển tiền' }).waitFor()
+  assert(await page.locator('.safety-recovery').getByText('Nếu bạn đã chuyển tiền').count())
+  if (recordMira) {
+    await page.waitForTimeout(4400)
+    await page.screencast.stop()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+  }
+  await page.screenshot({path: join(output, 'mira-conclusion-' + role + '.png')})
+  await page.evaluate(() => scrollTo(0, 0))
   await capture(page, 'mira-final-' + role)
+  await page.getByRole('button', { name: 'Tôi đã chuyển tiền, cần làm gì?' }).click()
+  await page.locator('.mc-line .mc-bubble').filter({hasText:'biên lai'}).waitFor()
+  await heading(page, 'Rủi ro cao')
   await page.getByRole('button', {name: 'Vì sao có cảnh báo này?'}).click()
   await page.locator('.mc-line .mc-bubble').filter({hasText:'Rủi ro cao'}).waitFor()
   await page.reload()

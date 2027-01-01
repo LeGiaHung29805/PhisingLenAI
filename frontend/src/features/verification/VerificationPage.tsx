@@ -34,8 +34,8 @@ function Transcript({ session, edit }: { session: Session; edit?: (item: Past) =
   </div>
 }
 
-function Question({ session: s, busy, submit }: {
-  session: Session; busy: boolean; submit: (body: Answer) => void
+function Question({ session: s, busy, submit, children }: {
+  session: Session; busy: boolean; submit: (body: Answer) => void; children: ReactNode
 }) {
   const confirmButton = useRef<HTMLButtonElement>(null)
   const [editing, setEditing] = useState<Past>()
@@ -62,10 +62,11 @@ function Question({ session: s, busy, submit }: {
     else if (choice) submit({ ...command, answer: choice, ...(selected ? { option_code: selected.code } : {}),
       ...(editing ? { replaces_turn_id: editing.turn_id } : {}) })
   }
-  if (contextPlan(s) && !s.answers?.length) return null
+  if (contextPlan(s) && !s.answers?.length) return children
   return <fieldset className="question" disabled={busy}>
     <legend className="sr-only">Xác minh theo ngữ cảnh</legend>
     <Transcript session={s} edit={reset}/>
+    {children}
     {(!contextPlan(s) || editing) && <>
     <div className="question-heading row between">
       <span className="row"><CircleHelp size={18}/>{editing ? 'Sửa câu trả lời' : 'Xác minh thêm'}</span>
@@ -77,14 +78,14 @@ function Question({ session: s, busy, submit }: {
     </div>
     {options ? <div className="mira-options" role="radiogroup" aria-label="Chọn một câu trả lời">
       {options.map(option => <label key={option.code}>
-        <input type="radio" name={'choice-' + s.session_id} checked={selected?.code === option.code}
+        <input type="radio" aria-label={option.label} aria-describedby={option.example ? option.code : undefined} name={'choice-' + s.session_id} checked={selected?.code === option.code}
           onChange={() => {
             setSkip(false)
             select(option)
             setChoice(option.answer)
             setDraft('')
           }}/>
-        <span>{option.label}</span>
+        <span>{option.label}{option.example && <small id={option.code}>{option.example}</small>}</span>
       </label>)}
     </div> : <div className="choices" role="group" aria-label="Chọn câu trả lời">
       {(Object.keys(labels) as Choice[]).map(value => <button className="secondary" key={value}
@@ -106,7 +107,7 @@ function Question({ session: s, busy, submit }: {
             : !editing && ' Phiên có thể kết thúc khi đã đủ thông tin.'}</>
         : draft ? 'Gửi để hỏi thêm hoặc chọn một câu trả lời ở trên.' : 'Chỉ lưu lựa chọn sau khi bạn xác nhận.'}
     </div>
-    <div className="actions">
+    <div className={'actions' + (selected ? ' confirm-selection' : '')}>
       <button ref={confirmButton} className="primary" disabled={!choice && !skip} onClick={confirm}>
         {skip ? 'Xác nhận bỏ qua' : editing ? 'Xác nhận sửa' : last ? 'Xác nhận và kết thúc' : 'Xác nhận'}
       </button>
@@ -204,16 +205,17 @@ export function VerificationPage({ account, item, reload, open, summary }: Props
   return <>
     <MiraSteps step={step} limited={limited}/>
     <div className="mira-case" ref={resultPanel}>
+      <MiraGuide item={item} session={session} open={open}/>
       <section className="card verify mira-panel" aria-label="Cùng Mira kiểm chứng">
         <MiraChat key={session?.session_version ?? 'initial'} revision={session?.session_version} review={reviewStatement} account={account} item={item} open={open} closed={closed}
-          header={<MiraGuide item={item} session={session} open={open}/>}
+          plan={session?.safety ?? item.safety}
           answering={active && !contextPlan(session)} locked={busy || !!error || contextBusy}>
           <div aria-live="polite">{busy ? 'Đang cập nhật phiên…' : noticeText}</div>
           {session && !active && <Transcript session={session}/>}
-          {summary(session)}
+          {!active && summary(session)}
           {session ? <>
             {active ? <Question key={generation} session={session} busy={busy || !!error || contextBusy}
-              submit={change}/> : null}
+              submit={change}>{summary(session)}</Question> : null}
             {active && <ContextPanel input={contextInput} key={session.session_id + '-' + session.session_version}
               account={account} assessment={item.assessment_id} session={session}
               locked={busy || !!error} pauseQuestion={pauseQuestion} refresh={reload} submit={change}/>}

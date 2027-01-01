@@ -114,8 +114,7 @@ def explanation(prompt, style):
     if style == "BRIEF":
         return "Theo thông tin bạn xác nhận, " + action[0].lower() + action[1:]
     if style == "STEPS":
-        return (f"1. {action} 2. Đối chiếu dấu hiệu {', '.join(prompt.evidence)} "
-                "trong kết quả ban đầu. 3. Kiểm tra qua kênh chính thức do bạn tự tìm.")
+        return f"{action} Hãy tự tìm kênh chính thức của đơn vị liên quan để hỏi lại yêu cầu."
     raise ValueError("Invalid presentation")
 
 

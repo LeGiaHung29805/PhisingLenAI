@@ -4269,6 +4269,9 @@
                 "type": "null"
               }
             ]
+          },
+          "safety": {
+            "$ref": "#/components/schemas/MiraSafety"
           }
         },
         "required": [
@@ -4747,6 +4750,9 @@
                 }
               }
             }
+          },
+          "safety": {
+            "$ref": "#/components/schemas/MiraSafety"
           }
         },
         "required": [
@@ -10178,6 +10184,59 @@
               "NO",
               "UNKNOWN"
             ]
+          },
+          "example": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      },
+      "MiraSafety": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "now",
+          "verify",
+          "prevent",
+          "condition",
+          "recovery",
+          "source"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "now": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verify": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prevent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recovery": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "possibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
           }
         }
       }

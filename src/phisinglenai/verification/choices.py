@@ -59,9 +59,82 @@ _BANK = {
 }
 
 
-def options(field):
-    return [dict(code=field + "_" + key, label=label, answer=answer)
-            for key, label, answer in _BANK[field]]
+# Examples explain a choice. They are never persisted as facts, included in a
+# transcript or sent to the provider. The label alone is what the user confirms.
+_EXAMPLES = {
+    "CTX_R01_THREAT": "Ví dụ, dọa khóa tài khoản, phạt tiền hoặc hủy đơn.",
+    "CTX_R01_RUSH": "Gọi liên tục, đếm ngược hoặc nói chỉ còn vài phút.",
+    "CTX_R01_REMIND": "Nhắc ngày thanh toán đã ghi trong hợp đồng.",
+    "CTX_R01_NO_PRESSURE": "Tôi có thể tự kiểm tra và trả lời sau.",
+    "CTX_R01_UNSURE": "Tôi chưa đọc hết tin hoặc không nhớ họ nói gì.",
+    "CTX_R02_STRANGER": "Số điện thoại mới, tôi chưa từng trao đổi với người này.",
+    "CTX_R02_FAMILIAR": "Tôi nhận ra người thân, bạn bè hoặc đồng nghiệp.",
+    "CTX_R02_ACCOUNT": "Tên và ảnh quen nhưng lời nhắn khác thường.",
+    "CTX_R02_SELF_FOUND": "Ví dụ, tôi thấy quảng cáo hoặc tự tìm trên mạng.",
+    "CTX_R02_UNSURE": "Tin đã chuyển tiếp, tôi không biết người gửi ban đầu.",
+    "CTX_R03_READ": "Họ chờ trên điện thoại để tôi đọc từng số.",
+    "CTX_R03_SEND": "Họ bảo chuyển tiếp tin nhắn hoặc chụp màn hình có mã.",
+    "CTX_R03_PAGE": "Tôi thấy ô nhập mã, họ không bảo đọc hay nhắn lại.",
+    "CTX_R03_NO_SHARE": "Họ không hỏi mã hoặc mật khẩu của tôi.",
+    "CTX_R03_UNSURE": "Tôi chưa rõ mã dùng cho việc gì hoặc ai nhận.",
+    "CTX_R04_BANK": "Ví dụ, bộ phận khóa thẻ hay hỗ trợ ví điện tử.",
+    "CTX_R04_PUBLIC": "Ví dụ, công an, tòa án hoặc cơ quan thuế.",
+    "CTX_R04_ORG": "Ví dụ, công ty tuyển dụng, đơn vị giao hàng, nhà mạng.",
+    "CTX_R04_PERSONAL": "Họ chỉ nói đang nhờ việc riêng.",
+    "CTX_R04_UNSURE": "Họ không nói rõ tên đơn vị hoặc chức vụ.",
+    "CTX_R05_OFFICIAL": "Tôi tự vào ứng dụng hoặc gọi số in trên thẻ.",
+    "CTX_R05_CALLBACK": "Tôi gọi bằng số đã lưu trước khi nhận tin.",
+    "CTX_R05_SAME": "Tôi chỉ nhắn lại trong cùng cuộc trò chuyện.",
+    "CTX_R05_NOT_CHECKED": "Tôi mới nhận tin và chưa hỏi lại ai.",
+    "CTX_R05_UNSURE": "Ví dụ, tôi gọi số ghi ngay trong tin nhắn.",
+    "CTX_R06_LINK": "Họ gửi thêm đường dẫn tải tệp cài đặt qua chat.",
+    "CTX_R06_HERE": "Họ chỉ vào nút tải trên chính trang tôi đang kiểm tra.",
+    "CTX_R06_STORE": "Tôi tự tìm tên ứng dụng trên App Store hoặc Google Play.",
+    "CTX_R06_NO_INSTALL": "Tôi không được yêu cầu tải hay cài gì.",
+    "CTX_R06_UNSURE": "Tôi thấy nút tải nhưng không biết nó dẫn đi đâu.",
+    "CTX_R07_CASH": "Ví dụ, thưởng nóng, trả hoa hồng hoặc hoàn tiền.",
+    "CTX_R07_GIFT": "Ví dụ, tặng điện thoại, phiếu mua hàng hoặc suất ưu tiên.",
+    "CTX_R07_REPEAT": "Nội dung giống điều đã ghi trên trang.",
+    "CTX_R07_NO_OFFER": "Họ không đưa ra phần thưởng nào khác.",
+    "CTX_R07_UNSURE": "Tôi chưa rõ quyền lợi được hứa thêm là gì.",
+}
+
+# Specialize later choices without changing their reviewed meaning.
+_FOLLOWUPS = {
+    "CTX_R01_THREAT": {
+        "CTX_R02_STRANGER": "Ví dụ, một số lạ gọi lần đầu và dọa khóa tài khoản.",
+        "CTX_R03_READ": "Ví dụ, yêu cầu đọc mã ngay để tránh bị khóa tài khoản.",
+        "CTX_R06_LINK": "Ví dụ, gửi đường dẫn cài ứng dụng để tránh bị phạt.",
+    },
+    "CTX_R01_RUSH": {
+        "CTX_R02_STRANGER": "Ví dụ, người chưa từng gặp gọi liên tục giục tôi làm ngay.",
+        "CTX_R03_SEND": "Ví dụ, giục tôi chụp ngay tin nhắn trước khi mã hết hạn.",
+        "CTX_R06_LINK": "Ví dụ, giục tôi cài ngay từ đường dẫn trong chat.",
+    },
+    "CTX_R04_BANK": {
+        "CTX_R03_READ": "Ví dụ, yêu cầu đọc mã để hủy một giao dịch lạ.",
+        "CTX_R05_OFFICIAL": "Tôi tự gọi số in trên thẻ ngân hàng để hỏi về yêu cầu này.",
+        "CTX_R06_LINK": "Ví dụ, gửi riêng đường dẫn cập nhật ứng dụng ngân hàng.",
+    },
+    "CTX_R03_READ": {
+        "CTX_R01_THREAT": "Ví dụ, dọa khóa thẻ nếu tôi không đọc mã ngay.",
+        "CTX_R06_LINK": "Ví dụ, bảo cài ứng dụng từ tin nhắn để lấy mã đọc cho họ.",
+    },
+    "CTX_R02_ACCOUNT": {
+        "CTX_R05_CALLBACK": "Tôi gọi vào số đã lưu của người quen để hỏi có đúng họ vừa nhắn không.",
+    },
+}
+
+
+def options(field, answers=()):
+    hints = {key: value for a in answers
+             for key, value in _FOLLOWUPS.get(a["option_code"], {}).items()}
+    items = []
+    for key, label, answer in _BANK[field]:
+        code = field + "_" + key
+        items.append(dict(code=code, label=label, answer=answer,
+                          example=hints.get(code, _EXAMPLES[code])))
+    return items
 
 
 def validate_option(field, code, answer):

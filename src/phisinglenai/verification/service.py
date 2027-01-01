@@ -16,6 +16,7 @@ from phisinglenai.persistence.history import missing
 
 from .choices import options, validate_option
 from .guidance import guidance
+from .safety import contextual
 from .policy import Fact, WEIGHTS, latest, select_question, shadow
 from .transaction import receipt, transaction
 
@@ -179,7 +180,11 @@ def _view(cur, s, unavailable=None, *, remember=False):
                and facts[a["context_code"]].revision == a["revision"]]
     current = guidance(s["p1"], facts, answers, s["live_heads"])
     if current:
+        result["safety"] = current.pop("safety")
         result["guidance"] = current
+    if guide := contextual(answers, s["live_heads"]):
+        if not current or current["level"] == "MEDIUM":
+            result["safety"] = guide._asdict()
     result["answers"] = [
         dict(question_id=a["question_id"], prompt=a["prompt"], turn_id=a["turn_id"], answer=a["answer"],
              origin="SELF_DECLARED", options=options(a["context_code"]),
@@ -192,7 +197,7 @@ def _view(cur, s, unavailable=None, *, remember=False):
         question = next((q for q in _questions(cur, s) if q["id"] == s["pending_question_id"]), None)
         if not question or not s["pending_turn_id"]:
             raise Failure(503)
-        result.update(options=options(question["context_code"]), next_question=question["prompt"], why=question["why"],
+        result.update(options=options(question["context_code"], answers), next_question=question["prompt"], why=question["why"],
                       pending_question_id=question["id"], turn_id=s["pending_turn_id"],
                       remaining_turns=s["turn_limit"] - s["turn_count"])
     else:

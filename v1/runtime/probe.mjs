@@ -494,7 +494,7 @@ async function userScreen() {
   }
   const say = async (line) => {
     await page.getByLabel('Câu bổ sung hoặc đính chính').fill(line)
-    await page.getByRole('button', { name: 'Tìm mã và xem trước' }).click()
+    await page.getByRole('button', { name: 'Xem lại cách Mira hiểu' }).click()
   }
   let proposed = []
   page.on('request', (r) => {

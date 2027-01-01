@@ -1,3 +1,4 @@
+import { validSafety } from './safety.ts'
 import type { components } from './api.generated'
 
 type Session = components['schemas']['Session']
@@ -23,13 +24,15 @@ function validOptions(options: Session['options']) {
   if (options === undefined) return true // Prior API versions have only the projection.
   return Array.isArray(options) && options.length === 5
     && options.every(o => o && typeof o.code === 'string' && /^CTX_R0[1-7]_[A-Z_]+$/.test(o.code)
+      && (o.example === undefined || (text(o.example) && o.example.length <= 120))
       && text(o.label) && o.label.length <= 120 && ['YES', 'NO', 'UNKNOWN'].includes(o.answer))
     && new Set(options.map(o => o.code)).size === 5
     && new Set(options.map(o => o.label)).size === 5
 }
 
 export function validSession(s: Session, validId: (v: unknown) => boolean) {
-  if (!s || !validOptions(s.options) || !validId(s.session_id) || !Number.isSafeInteger(s.session_version) || s.session_version < 0
+  if (!s || !validSafety(s.safety) || (s.safety && (s.state === 'EXPIRED' || s.stop_reason === 'SOURCE_UNAVAILABLE'))
+    || !validOptions(s.options) || !validId(s.session_id) || !Number.isSafeInteger(s.session_version) || s.session_version < 0
     || s.p2_shadow !== null || !Number.isInteger(s.remaining_turns) || s.remaining_turns < 0 || s.remaining_turns > 3
     || (s.why !== undefined && !text(s.why)) || (s.fact !== undefined && !fact(s.fact))
     || (s.expires_at != null && (!text(s.expires_at) || !Number.isFinite(Date.parse(s.expires_at))))) return false

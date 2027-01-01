@@ -4,16 +4,18 @@
 
 ## Dùng thử
 
-1. Ở **Kiểm tra**, nhập một liên kết thử hoặc chọn HTML. Mira giải thích cách kiểm tra và có thể trả lời các câu như “Nhà tuyển dụng đòi tiền cọc thì sao?”.
-2. Ở **Đối chiếu**, hỏi “Vì sao có điểm này?” hoặc chọn mã căn cứ để mở dấu hiệu trong kết quả. Với danh sách, mở từng lượt trước khi xác minh.
-3. Ở **Xác minh**, chọn Có, Không hoặc Không rõ, hoặc gõ câu trả lời. Xem trước, sửa hoặc bỏ qua trước khi xác nhận. Ở bản V1, thử “Tôi ứng tuyển, tôi đã ứng một nửa tiền cọc.” để đề xuất dữ kiện bằng bộ đọc tiếng Việt trên máy. Có thể sửa hoặc rút từng ý trong phiên. Các lượt chỉ giải thích sẽ không có bước hỏi thêm.
-4. Ở **Hướng dẫn**, xem lại dữ kiện đã xác nhận, lời khuyên và nguồn nếu có. Hỏi “Bước tiếp theo?” để đọc lại hướng dẫn. Nếu nguồn bị thu hồi, máy chủ kiểm tra lại trước khi trả lời. Điểm P1 giữ nguyên.
+1. Ở **Kiểm tra**, gửi liên kết thử hoặc kèm HTML. Mức thấp chỉ có kết luận, hướng dẫn và góp ý. Từ mức trung bình có thể hỏi Mira. Mức rất cao chuyển thẳng tới hướng dẫn khẩn.
+2. Ở **Đối chiếu**, xem cảnh báo cạnh Mira và chọn “Xem lý do”. Nút tạm dừng ở cạnh nhân vật cho phép dừng và tiếp tục hoạt ảnh. Khi thiết bị bật giảm chuyển động, giao diện dùng ảnh tĩnh.
+3. Ở **Xác minh**, chọn một trong năm cách trả lời của câu hỏi chuẩn. Ví dụ nhỏ bên dưới có thể thay đổi theo những gì bạn đã xác nhận. Bạn cũng có thể nhập câu ngắn, sửa hoặc dừng. Thử “Tôi ứng tuyển, tôi đã ứng một nửa tiền cọc.” trên V1 để xem cách Mira hiểu trước khi lưu. Câu hỏi chuyên biệt về sự việc dùng các lựa chọn của kho đang phục vụ.
+4. Ở **Hướng dẫn**, xem lại câu trả lời, lý do, việc cần làm trước, cách kiểm chứng và cách phòng tránh. Nếu bạn đã chuyển tiền hoặc cung cấp thông tin, đọc mục xử lý sự cố phù hợp. Câu hỏi “Bước tiếp theo?” dùng hướng dẫn hiện tại.
+
+Để quay ca kiểm thử bằng dữ liệu tổng hợp, đặt biến môi trường `MIRA_RECORD=1` khi chạy `frontend/tests/test_assessment_browser.py` với cấu hình mặc định và PostgreSQL thử nghiệm. Tệp `mira-verify.webm` nằm trong thư mục bằng chứng `M4_EVIDENCE_DIR`. Đoạn quay bắt đầu sau đăng nhập và dừng ở kết luận của Mira. Không dùng tài khoản thật cho kịch bản này.
 
 ## Phạm vi và quyền riêng tư
 
 - Câu hỏi tự do được phân loại trên thiết bị theo các chủ đề hỗ trợ. Endpoint `GET /api/v1/phishing/mira/chat` nhận mã chủ đề, cùng mã lượt và mã căn cứ khi cần. Endpoint này chỉ đọc. Lệnh xác nhận và sửa dùng API phiên có kiểm tra phiên bản và khóa chống gửi lặp.
 - Tin nhắn chỉ ở trong bộ nhớ thẻ hiện tại, tối đa 30 lượt mỗi kết quả và 20 ngữ cảnh gần nhất. Đăng xuất hoặc tải lại sẽ xóa văn bản. Lịch sử trên máy chủ cho phép mở lại kết quả và các lựa chọn đã xác nhận còn hiệu lực.
-- Kho tri thức cung cấp ví dụ có điều kiện từ các mục đã công bố. Mira hiển thị nguồn khi tra cứu thành công. Khi thiếu nguồn, Mira chỉ đưa ra hướng dẫn chung. Câu hỏi tự do không tự động xác nhận dữ kiện.
+- Kho tri thức cung cấp ví dụ có điều kiện từ các mục đã công bố. Mira hiển thị nguồn khi tra cứu thành công. Khi thiếu nguồn tra cứu, Mira vẫn có thể dùng [hướng dẫn cục bộ](../src/phisinglenai/verification/README.md) theo tình huống. Câu hỏi tự do không tự động xác nhận dữ kiện.
 - Gemini chỉ chọn cách trình bày lời khuyên khi phiên đủ điều kiện và người dùng đồng ý ở cả **Tùy chọn → Cho phép diễn giải bên ngoài** và **Yêu cầu diễn giải ngoài cho lượt này**. Máy chủ gửi mã hành động, cờ dữ kiện và số lượng căn cứ. Văn bản trò chuyện, URL, HTML và tài liệu gốc không đi tới Gemini. Khi cần thêm bằng chứng hoặc khi nhà cung cấp lỗi, dùng hướng dẫn cục bộ.
 
 ## Khởi động và kiểm thử

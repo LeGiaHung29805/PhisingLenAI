@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from sqlalchemy.exc import SQLAlchemyError
 
 from phisinglenai.persistence import history
+from phisinglenai.verification.safety import initial_view
 
 from ..dependencies import Principal, charge, check_active, require_role
 from ..errors import Failure
@@ -44,14 +45,19 @@ class Batch(BaseModel):
     items: list[Any] = Field(min_length=1, max_length=100)
 
 
+def _with_safety(item):
+    # Presentation only. Never write a precaution into the immutable result.
+    return {**item, "safety": initial_view(item)}
+
+
 @router.post("/analyze")
 def analyze(request: Request, body: AnalyzeInput, principal: Principal = Depends(user)):
-    return request.app.state.assessments.analyze(principal, request.state.trace, **body.model_dump())
+    return _with_safety(request.app.state.assessments.analyze(principal, request.state.trace, **body.model_dump()))
 
 
 @router.get("/assessments/{id}")
 def read_assessment(request: Request, id: UUID, principal: Principal = Depends(user)):
-    return request.app.state.assessments.get(principal, request.state.trace, id)
+    return _with_safety(request.app.state.assessments.get(principal, request.state.trace, id))
 
 
 def _run_item(request: Request, principal: Principal, index: int, raw: Any) -> dict:
@@ -81,7 +87,7 @@ def _run_item(request: Request, principal: Principal, index: int, raw: Any) -> d
         failure = Failure(500)
     else:
         trace.finish(200)
-        return {"index": index, "result": result}
+        return {"index": index, "result": _with_safety(result)}
     trace.finish(failure.status, reason_code=failure.code)
     return {"index": index, "error": failure.payload(trace.trace_id)}
 

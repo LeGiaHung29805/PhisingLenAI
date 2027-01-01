@@ -15,7 +15,7 @@ const states = {
 
 export type MiraPose = keyof typeof states
 
-export function Mira({ pose }: { pose: MiraPose | 'portrait' }) {
+export function Mira({ pose, persistent = false }: { pose: MiraPose | 'portrait'; persistent?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [paused, pause] = useState(false)
   const drawn = useRef<typeof pose | undefined>(undefined)
@@ -25,17 +25,29 @@ export function Mira({ pose }: { pose: MiraPose | 'portrait' }) {
   const [visible, setVisible] = useState(false)
   const [small, setSmall] = useState(false)
   useEffect(() => {
-    const node = canvas.current!
+    const node = canvas.current!.parentElement!
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const update = () => reduce(media.matches)
+    update()
     media.addEventListener('change', update)
+    // A sticky guide stays on screen while the document is visible, even
+    // when its question is replaced. Never test visibility of a hidden canvas.
+    if (persistent) {
+      const sync = () => setVisible(!document.hidden)
+      sync()
+      document.addEventListener('visibilitychange', sync)
+      return () => {
+        document.removeEventListener('visibilitychange', sync)
+        media.removeEventListener('change', update)
+      }
+    }
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting)
       setSmall(entry.boundingClientRect.width < 48)
     })
     observer.observe(node)
     return () => { observer.disconnect(); media.removeEventListener('change', update) }
-  }, [])
+  }, [persistent])
 
   useEffect(() => {
     const node = canvas.current!
@@ -78,7 +90,7 @@ export function MiraWelcome({ pose = 'portrait' }: { pose?: MiraPose | 'portrait
 
 export function MiraIdentity({ pose }: { pose: MiraPose }) {
   return <div className="mira-identity">
-    <Mira pose={pose}/>
+    <Mira pose={pose} persistent/>
     <div><strong>Mira · Trợ lý AI</strong><small>{states[pose]}</small></div>
   </div>
 }

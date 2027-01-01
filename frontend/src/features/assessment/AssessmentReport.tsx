@@ -1,22 +1,17 @@
 import { useId, useState } from 'react'
-import { Check, Clipboard, Info, Lightbulb, ShieldCheck, ShieldAlert } from 'lucide-react'
+import { Check, Clipboard, Info, ArrowUpRight, LifeBuoy, ShieldCheck, ShieldAlert } from 'lucide-react'
 import { messageFor, type Assessment, type Report } from '../../services/assessment'
+import { riskText, sources } from '../../services/safety'
 import { VerificationPage } from '../verification/VerificationPage'
 import type { Account, Session } from '../../services/history'
 
-const levels = {
-  LOW: ['thấp', 'Đối chiếu địa chỉ với trang chính thức trước khi nhập thông tin.'],
-  MEDIUM: ['trung bình', 'Tạm dừng và kiểm tra yêu cầu qua một kênh bạn đã biết.'],
-  HIGH: ['cao', 'Dừng thao tác trên trang. Đừng nhập mật khẩu, gửi mã hoặc chuyển tiền.'],
-  CRITICAL: ['rất cao', 'Dừng ngay. Nếu đã cung cấp thông tin, dùng thiết bị tin cậy để bảo vệ tài khoản.'],
-}
-const rules: Record<string, [string, string]> = {
-  CROSS_DOMAIN_FORM: ['Biểu mẫu gửi dữ liệu tới địa chỉ khác.', 'Kiểm tra nơi nhận dữ liệu trước khi điền biểu mẫu.'],
-  OTP_FIELD: ['Trang có ô nhập mã xác thực hoặc mã PIN.', 'Chỉ xác nhận giao dịch do chính bạn khởi tạo trong ứng dụng chính thức.'],
-  PASSWORD_FIELD: ['Trang có ô nhập mật khẩu.', 'Tự mở ứng dụng hoặc trang chính thức để đăng nhập.'],
-  SHORT_URL: ['Địa chỉ rút gọn có thể che nơi bạn sẽ đến.', 'Yêu cầu người gửi cung cấp địa chỉ đầy đủ.'],
-  IP_HOST: ['Liên kết dùng dãy số thay cho tên miền.', 'Tìm địa chỉ chính thức của tổ chức từ một nguồn độc lập.'],
-  NON_STANDARD_PORT: ['Địa chỉ dẫn đến một dịch vụ ít gặp trên trang này.', 'Hỏi trực tiếp tổ chức xem đây có phải địa chỉ của họ.'],
+const rules: Record<string, string> = {
+  CROSS_DOMAIN_FORM: 'Biểu mẫu gửi thông tin tới địa chỉ khác.',
+  OTP_FIELD: 'Trang có ô nhập mã xác thực hoặc mã PIN.',
+  PASSWORD_FIELD: 'Trang có ô nhập mật khẩu.',
+  SHORT_URL: 'Địa chỉ rút gọn có thể che nơi bạn sẽ đến.',
+  IP_HOST: 'Liên kết dùng dãy số thay cho tên miền.',
+  NON_STANDARD_PORT: 'Địa chỉ dẫn đến một dịch vụ ít gặp trên trang này.',
 }
 const effects: Record<string, string> = {
   PASSWORD_FIELD: 'Nếu đây là trang giả, người gửi có thể dùng mật khẩu của bạn để đăng nhập.',
@@ -37,15 +32,6 @@ function explainLink(a: Assessment) {
     : 'Mình thấy dấu hiệu cần kiểm tra thêm nhưng chưa thể xác nhận ai đứng sau trang này. Đừng dựa vào tên hay logo trên trang để quyết định.'
 }
 
-const suggestions = {
-  T01: 'Giữ kín thông tin cá nhân, mật khẩu và mã xác thực.',
-  T02: 'Xác minh người đại diện qua số liên hệ do bạn tự tìm.',
-  T03: 'Đừng chuyển phí trước khi xác minh nơi thu tiền.',
-  T04: 'Không nộp cọc để nhận việc hoặc mở khóa tiền đầu tư.',
-  T05: 'Chỉ cài ứng dụng từ nhà phát hành đã xác minh.',
-  T06: 'Kiểm tra chương trình nhận thưởng trên kênh chính thức.',
-  T07: 'Kiểm tra địa chỉ đích trước khi mở liên kết từ mã QR.',
-}
 const steps: Record<string, string> = {
   request_received: 'Tiếp nhận', access_checked: 'Kiểm tra quyền', idempotency_checked: 'Đối chiếu khóa',
   snapshot_checked: 'Kiểm tra bản chụp', bundle_selected: 'Chọn mô hình', inference_finished: 'Tính điểm',
@@ -82,62 +68,78 @@ function RiskSummary({ a, session, id, concise }: {
 }) {
   const current = a.p1.level === 'LOW' ? undefined : session?.guidance
   const level = current?.level ?? a.p1.level
-  const [risk, first] = levels[level]
-  const severe = level === 'HIGH' || level === 'CRITICAL'
+  const plan = session?.safety ?? a.safety
+  const low = level === 'LOW'
+  const active = session?.state === 'ACTIVE'
+  const done = low || a.route === 'EXPLAIN_ONLY' || !!a.verification_closed || (!!session && !active)
   const hits = Object.keys(rules).filter(code => a.rule_hits?.includes(code)
     && (!a.rule_evidence || Object.hasOwn(a.rule_evidence, code)))
-  const extra = a.labels.find(label => label.state === 'SUSPECTED')
   const scope = a.coverage.reason === 'HTML_INSUFFICIENT'
     ? 'Bản chụp chưa đủ để đánh giá cả trang. Mình chỉ kiểm tra địa chỉ liên kết.'
     : a.mode === 'B1' ? 'Mình chỉ kiểm tra địa chỉ liên kết, chưa đánh giá nội dung trang.'
     : 'Mình đã xem địa chỉ và nội dung trang bạn cung cấp.'
-  const done = a.route === 'EXPLAIN_ONLY' || (!!session && session.state !== 'ACTIVE')
-  const subtitle = current?.raised ? 'Tăng từ mức ' + levels[a.p1.level][0] + ' sau khi bạn xác nhận'
-    : current ? 'Đã xét thông tin bạn cung cấp' : severe ? 'Dừng thao tác ngay' : 'Hãy kiểm tra trước khi tiếp tục'
-  const why = current?.reasons.join(' ') || (hits.length
-    ? rules[hits[0]][0] + ' ' + effects[hits[0]] : explainLink(a))
-  const steps = current ? [...current.actions] : [first]
-  if (current && severe && !current.raised) steps.unshift(first)
-  if (hits.length) steps.push(rules[hits[0]][1])
-  else if (extra) steps.push(suggestions[extra.id])
-  else if (!current) steps.push('Nếu có yêu cầu bất thường, hãy gọi số công khai của tổ chức để xác minh.')
-  const reasons = hits.map(code => rules[code][0])
-  if (level === 'LOW') return <section className="card score risk-summary LOW" aria-label="Kết quả kiểm tra">
-    <div className="risk-heading" role="status"><span><ShieldCheck size={32}/></span>
-      <div><h2>Rủi ro thấp</h2><p>{first} Kết quả này không bảo đảm trang an toàn.</p></div>
-    </div>
-    {a.status === 'DEGRADED' && <p className="risk-limit">{scope}</p>}
-  </section>
-  return <section className={'card score risk-summary ' + level} aria-label="Kết quả kiểm tra">
+  const subtitle = current?.raised ? 'Tăng từ mức ' + riskText[a.p1.level] + ' sau khi bạn xác nhận'
+    : low ? 'Kết quả này không bảo đảm trang an toàn.' : plan?.title
+  const why = current?.reasons[0] ?? (hits.length
+    ? rules[hits[0]] + ' ' + effects[hits[0]] : a.safety?.possibility ?? explainLink(a))
+  const fallback = low ? 'Đối chiếu địa chỉ với trang chính thức trước khi nhập thông tin.'
+    : 'Tạm dừng thao tác. Đừng gửi mã hoặc chuyển tiền khi chưa xác minh người nhận.'
+  const actions = [...new Set([plan?.now ?? current?.actions[0] ?? fallback, ...current?.actions ?? []])]
+  const details = current?.reasons.slice(1) ?? []
+  const references = plan ? [plan.source, ...(['bank', 'otp', 'device'].includes(plan.source) ? ['vn'] : []), 'help'] : []
+  const Icon = low ? ShieldCheck : ShieldAlert
+  const limited = a.status === 'DEGRADED' || a.coverage.reason === 'HTML_INSUFFICIENT'
+  const conclusion = session?.state === 'EXPIRED' ? 'Phiên đã hết hạn'
+    : session?.stop_reason === 'SKIPPED' ? 'Đã dừng xác minh'
+    : session?.stop_reason === 'SOURCE_UNAVAILABLE' ? 'Kết quả kiểm tra ban đầu' : 'Kết luận của Mira'
+  return <section className={'card score risk-summary ' + level + (active ? ' ongoing' : '')} aria-label="Kết quả kiểm tra">
     <div className="risk-heading" role="status" aria-atomic="true">
-      <span><ShieldAlert size={32} aria-hidden="true"/></span>
-      <div><h2>Rủi ro {risk}</h2><p>{subtitle}</p></div>
+      <span><Icon size={30} aria-hidden="true"/></span>
+      <div><h2>Rủi ro {riskText[level]}</h2>{subtitle && <p>{subtitle}</p>}</div>
     </div>
-    {done && <h3 className="advice">{session?.state === 'EXPIRED' ? 'Phiên đã hết hạn' :
-      session?.stop_reason === 'SKIPPED' ? 'Đã dừng xác minh' : 'Kết luận của Mira'}</h3>}
-    <p className="risk-reason">{why}</p>
-    <aside>
-      <h3 className="row"><Lightbulb size={20} aria-hidden="true"/>Việc nên làm</h3>
-      <ol>{[...new Set(steps)].map(step => <li key={step}>{step}</li>)}</ol>
-      {done && <>
-        <h3>Để tránh gặp lại</h3>
-        <p>Lưu sẵn trang chính thức vào dấu trang. Lần sau, hãy tự mở ứng dụng hoặc dùng dấu trang đó để đăng nhập.</p>
-        <h3>Nếu bạn đã nhập thông tin</h3>
-        <p>Đổi mật khẩu từ thiết bị tin cậy và đăng xuất các phiên lạ. Nếu đã gửi mã hoặc chuyển tiền, gọi ngay ngân hàng qua số trên thẻ và giữ lại tin nhắn.</p>
-        {session?.advice_mode && session.advice_mode !== 'GENERAL' && session.advice &&
-          <p className="risk-specific">{session.advice}</p>}
-      </>}
+    {done && <h3 className="advice">{conclusion}</h3>}
+    {!active && !done && plan && <h3 className="safety-topic">{plan.title}</h3>}
+    {low ? <p className="risk-reason">{scope} Hiện mình chưa thấy đủ dấu hiệu để cảnh báo cao hơn.</p>
+      : <p className="risk-reason">{why}</p>}
+    {details.map(text => <p key={text}>{text}</p>)}
+    <aside className="safety-steps">
+      <h3>Việc nên làm{done ? '' : ' ngay'}</h3>
+      <ol>{actions.map(step => <li key={step}>{step}</li>)}
+        {done && plan && <li>{plan.verify}</li>}
+      </ol>
     </aside>
-    {(a.status === 'DEGRADED' || a.coverage.reason === 'HTML_INSUFFICIENT') && <p className="risk-limit">{a.mode === 'B1'
+    {plan && (done ? <>
+      <div className="safety-recovery">
+        <h3 className="row"><LifeBuoy size={19} aria-hidden="true"/>{plan.condition}</h3>
+        <p>{plan.recovery}</p>
+      </div>
+      <h3>Để tránh gặp lại</h3>
+      <p>{plan.prevent}</p>
+    </> : <details className="safety-help">
+      <summary>{plan.condition}</summary><p>{plan.recovery}</p>
+    </details>)}
+    {limited && !low && <p className="risk-limit">{a.mode === 'B1'
       ? scope : 'Một phần dữ liệu chưa thể kiểm tra. Hãy xác minh qua kênh độc lập.'}</p>}
-    <details id={id} className="risk-why">
+    {!low && <details id={id} className="risk-why">
       <summary>{concise ? 'Xem bằng chứng và chi tiết' : 'Vì sao Mira khuyên như vậy?'}</summary>
-      <p>{scope}</p>
-      {reasons.length > 0 && <ul>{reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
-      <p>{current ? 'Mình đã xét những gì bạn vừa xác nhận cùng với kết quả kiểm tra liên kết. Bạn có thể xem lại câu trả lời trong cuộc trò chuyện.'
-        : 'Một dấu hiệu riêng lẻ chưa đủ để kết luận trang lừa đảo. Mình khuyên bạn kiểm tra lại trước khi làm theo yêu cầu.'}</p>
+      {!limited && <p>{scope}</p>}
+      {hits.length > 0 && <ul>{hits.map(code => <li key={code}>{rules[code]} {effects[code]}</li>)}</ul>}
+      {current && <p>Mình đã xét câu trả lời bạn xác nhận cùng kết quả kiểm tra ban đầu.</p>}
+      <p>Mình chưa xác minh được danh tính người gửi. Một dấu hiệu riêng lẻ chưa đủ để kết luận trang lừa đảo.</p>
       {a.snapshot_expired && <p>Bản chụp đã hết hạn. Bạn có thể kiểm tra lại với bản mới.</p>}
-    </details>
+      {plan && !done && <>
+        <p>{plan.verify}</p>
+        <h3>Để tránh gặp lại</h3>
+        <p>{plan.prevent}</p>
+      </>}
+      {session?.advice_mode && session.advice_mode !== 'GENERAL' && session.advice &&
+        <p className="risk-specific">{session.advice}</p>}
+      {references.length > 0 && <div className="safety-sources">
+        <strong>Hướng dẫn tham khảo</strong>
+        {references.map(key => <a key={key} target="_blank" rel="noopener noreferrer" href={sources[key][1]}>
+          {sources[key][0]} <ArrowUpRight size={15} aria-hidden="true"/></a>)}
+      </div>}
+    </details>}
   </section>
 }
 
@@ -189,7 +191,7 @@ export function AssessmentReport({ report, retryBatch, ...controls }: Controls &
       {retryBatch && <button className="secondary" onClick={retryBatch}>Thử lại danh sách với cùng khóa</button>}
     </div>
     {report.data.map(row => <details className="card block" key={row.index}>
-      <summary>Liên kết {row.index + 1} · {row.result ? 'Rủi ro ' + levels[row.result.session?.guidance?.level ?? row.result.p1.level][0] : 'Chưa có kết quả'}</summary>
+      <summary>Liên kết {row.index + 1} · {row.result ? 'Rủi ro ' + riskText[row.result.session?.guidance?.level ?? row.result.p1.level] : 'Chưa có kết quả'}</summary>
       {row.result ? <Facts a={row.result}/> : <>
         <p>{messageFor(row.error.code)}</p>
       </>}

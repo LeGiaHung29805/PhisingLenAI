@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUp, Check, ChevronRight, LockKeyhole, Trash2 } from 'lucide-react'
+import { followup, type Safety } from '../../services/safety'
 import { Mira } from '../../app/Mira'
 import { createApiClient } from '../../services/api'
 import type { Assessment } from '../../services/assessment'
@@ -10,7 +11,7 @@ import '../../styles/mira-chat.css'
 type Turn = { revision?: number; text: string; query: Query; reply?: Reply; error?: string }
 type Props = {
   account: Account; item: Assessment; locked?: boolean
-  revision?: number; open?: () => void; header?: ReactNode; children?: ReactNode
+  revision?: number; open?: () => void; plan?: Safety; children?: ReactNode
   review?: (text: string) => boolean; answering?: boolean; closed?: boolean
 }
 const Store = createContext<Map<string, Turn[]> | null>(null)
@@ -61,9 +62,10 @@ export function MiraComposer({ preview, value, update }: {
 }
 
 const modes = { LOCAL: 'Mira', RAG: 'Kho tri thức', ASSESSMENT: 'Kết quả đã lưu', GEMINI: 'Diễn giải qua Gemini' }
-const scoped = ['Vì sao có cảnh báo này?', 'Tôi đã gửi mã OTP, làm gì bây giờ?', 'Bước tiếp theo?']
 
-export function MiraChat({ revision, review, account, item, closed, open, locked, header, children, answering }: Props) {
+
+export function MiraChat({ revision, review, account, item, closed, open, locked, plan, children, answering }: Props) {
+  const scoped = ['Vì sao có cảnh báo này?', followup(plan), 'Bước tiếp theo?']
   const store = useMiraHistory()
   const scope = item.assessment_id
   const scroll = useRef<HTMLDivElement>(null)
@@ -77,7 +79,9 @@ export function MiraChat({ revision, review, account, item, closed, open, locked
     if (closed) { active.current?.abort(); store.delete(scope); setLog([]) }
   }, [closed, scope, store])
   useEffect(() => {
-    if (scroll.current) scroll.current.scrollTop = scroll.current.scrollHeight
+    if (scroll.current && log.length) {
+      scroll.current.children[log.length - 1]?.scrollIntoView({ block: 'nearest' })
+    }
   }, [log, waiting])
   function save(next: Turn[]) {
     setLog(next)
@@ -128,7 +132,6 @@ export function MiraChat({ revision, review, account, item, closed, open, locked
     }
   }
   return <Conversation.Provider value={{ busy, send }}>
-    {header}
     <div className="mc-body">
       {children}
       {!!log.length && <div className="mc">

@@ -2621,6 +2621,7 @@ export interface components {
             citations?: string[];
             stop_reason?: string;
             session?: components["schemas"]["Session"] | null;
+            safety?: components["schemas"]["MiraSafety"];
         };
         Batch: {
             items: components["schemas"]["Input"][];
@@ -2727,6 +2728,7 @@ export interface components {
                 reasons: string[];
                 actions: string[];
             };
+            safety?: components["schemas"]["MiraSafety"];
         };
         Feedback: {
             /** Format: uuid */
@@ -3687,6 +3689,17 @@ export interface components {
             label: string;
             /** @enum {string} */
             answer: "YES" | "NO" | "UNKNOWN";
+            example?: string;
+        };
+        MiraSafety: {
+            title: string;
+            now: string;
+            verify: string;
+            prevent: string;
+            condition: string;
+            recovery: string;
+            source: string;
+            possibility?: string;
         };
     };
     responses: {

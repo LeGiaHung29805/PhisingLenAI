@@ -220,7 +220,7 @@ export function ContextPanel({ input, account, assessment, session, locked, paus
       {plan.confirmed.length > 0 && <p>Đã xác nhận · {plan.confirmed.map(name).join(' · ')}</p>}
       {plan.text && <>
         <p>{plan.text}</p>
-        <small style={{overflowWrap:'anywhere'}}>Mục tham chiếu · {plan.refs?.join(' · ')}</small>
+        <small>Hướng dẫn từ kho tri thức cho tình huống này.</small>
       </>}
       {!draft && <>
         <h3>{plan.prompt}</h3>
@@ -250,7 +250,7 @@ export function ContextPanel({ input, account, assessment, session, locked, paus
       {import.meta.env.VITE_LOCAL_AGENT === '1' && <fieldset style={{ minWidth: 0 }}>
         <legend>Diễn đạt bằng lời của bạn</legend>
         <p id="local-note">Câu chỉ được xử lý trên thiết bị. Không nhập mật khẩu, mã xác thực hoặc số tài khoản.
-          Khi xem trước, trình duyệt gửi mã dữ kiện đề xuất. Bạn quyết định có lưu hay không.</p>
+          Khi xem trước, trình duyệt chỉ gửi lựa chọn tương ứng. Bạn quyết định có lưu hay không.</p>
         <label>Nhóm tình huống
           <select style={{ width: '100%' }} disabled={disabled} value={topic}
             onChange={e => {setTopic(e.target.value); setLine(''); message('')}}>
@@ -264,7 +264,7 @@ export function ContextPanel({ input, account, assessment, session, locked, paus
             disabled={!topic || disabled} onChange={e => setLine(e.target.value)}/>
         </label>
         <button className="secondary" type="button" disabled={!topic || !line.trim() || disabled}
-          onClick={() => void interpret(topic, line)}>Tìm mã và xem trước</button>
+          onClick={() => void interpret(topic, line)}>Xem lại cách Mira hiểu</button>
       </fieldset>}
       <label>Dữ kiện của bạn
         <select style={{width:'100%',maxWidth:'100%'}} value={selected} disabled={disabled}

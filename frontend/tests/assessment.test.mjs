@@ -4,6 +4,7 @@ import test from 'node:test'
 import { masked, prepare, validAddress } from '../src/features/assessment/input.ts'
 import { checkedSession, historyApi, validPage, validPreferences } from '../src/services/history.ts'
 import { classify, factTopic } from '../src/services/mira.ts'
+import { followup, sources, validSafety } from '../src/services/safety.ts'
 import { previewChoice } from '../src/services/verification.ts'
 import { requestAssessment, validAssessment, validId } from '../src/services/assessment.ts'
 
@@ -389,4 +390,20 @@ test('Mira distinguishes self-declarations from questions before local review', 
   assert.equal(factTopic('Tôi chưa nộp cọc thì sao?'), undefined)
   assert.equal(factTopic('Nếu tôi chuyển tiền cọc'), undefined)
   assert.equal(factTopic('Tôi đã lộ OTP', 'JOB'), undefined)
+})
+
+test('contextual safety renders allowlisted references and usable follow-up questions', () => {
+  const plan = {title:'t', now:'a', verify:'v', prevent:'p', condition:'if', recovery:'b', source:'otp'}
+  assert(validSafety(plan))
+  assert(validAssessment({...item, safety:plan}))
+  assert(!validAssessment({...item, safety:{...plan, now:[]}}))
+  assert(!validSafety({...plan, source:'constructor'}))
+  assert(!validSafety({...plan, source:'https://example.invalid'}))
+  for (const [source, [, url]] of Object.entries(sources)) {
+    assert(url.startsWith('https://'))
+    assert.notEqual(classify(followup({...plan, source})).intent, 'UNKNOWN')
+  }
+  assert.equal(classify(followup(plan)).intent, 'LEAK')
+  assert.equal(classify(followup({...plan,source:'pressure'})).intent, 'TRANSFER')
+  assert.equal(classify(followup({...plan,source:'device'})).intent, 'DEVICE')
 })

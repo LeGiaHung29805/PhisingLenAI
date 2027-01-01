@@ -8,6 +8,17 @@
 
 Chỉ dùng câu đã xác nhận còn hiệu lực. Đe dọa, yêu cầu chia sẻ mã hoặc cài ứng dụng qua liên kết riêng khiến mức cảnh báo ít nhất là cao. Hối thúc kèm người lạ hoặc hứa thưởng cũng đưa lên cao. Với tiền cọc, chỉ kết hợp việc đã trả và thay người nhận trong cùng vụ việc. Mức rất cao áp dụng cho trường hợp đó, đã trả phí thu hồi hoặc đã cấp quyền điều khiển. Đây là quy tắc phòng ngừa, chưa được hiệu chỉnh thành xác suất. Khi sửa, rút hay xóa, chỉ những thông tin còn hiệu lực mới tiếp tục được xét.
 
+## Lời khuyên và ví dụ trong lựa chọn
+
+[Hướng dẫn cục bộ](safety.py) được trả về trong `Assessment.safety` cho kết quả ban đầu, kể cả lượt theo danh sách. Một phiên còn hiệu lực có thể bổ sung `Session.safety` để ưu tiên việc cần làm theo câu trả lời đã xác nhận. Trường này tách khỏi `Session.guidance` vì một lựa chọn có thể giúp chọn cách xử lý mà không tăng mức cảnh báo. Khi phiên hết hạn, bị xóa hoặc nguồn không còn dùng được, chỉ dùng hướng dẫn ban đầu.
+
+- Hỏi đọc mã qua điện thoại và hỏi gửi ảnh qua tin nhắn dẫn tới cách từ chối khác nhau. Chọn “Chỉ yêu cầu nhập trên trang họ gửi” không xác nhận đã nhập mã.
+- Nếu nhiều nguy cơ cùng xuất hiện, ưu tiên ngắt quyền điều khiển máy và bảo vệ tiền đã chuyển. Giữ các hành động còn lại, không ghép hai lần nộp cọc của hai sự việc thành một.
+- [Ví dụ](choices.py) minh họa từng lựa chọn. Khi sửa hoặc rút câu trả lời, tính lại ví dụ cho câu tiếp theo. Không dùng nội dung ví dụ như thông tin đã khai.
+- Các [liên kết tham khảo](../../../frontend/src/services/safety.ts) được chọn từ danh sách định trước. Đây là tài liệu tham khảo cho lời khuyên cục bộ. Bản tri thức RAG được công bố, thu hồi, kiểm quyền và trích dẫn qua quy trình riêng. Không cho mô hình, người gửi hoặc trang nghi vấn cung cấp địa chỉ nguồn.
+
+Xem [hướng dẫn chạy và quay lại luồng xác minh](../../../v1/mira-flow.md) và [tiêu chí trải nghiệm 005](../../../docs/specs/005-mira-agent/06-experience/spec.md).
+
 ## Cách gọi
 
 Các đường dẫn dưới đây dùng tiền tố `/api/v1/phishing`. [API](../api/routes/verification.py) chỉ nhận token OIDC của người dùng có quyền USER đang hoạt động. Chủ lượt được xác định lại từ PostgreSQL. Mỗi yêu cầu có quota và trace riêng. Không đưa token, câu trả lời hay khóa lặp vào log.
