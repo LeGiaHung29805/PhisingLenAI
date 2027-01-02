@@ -12,4 +12,4 @@ Phạm vi gồm vòng đời nguồn, thẻ tri thức và chất lượng truy 
 | [002](../002-hax-postgresql-handover/tasks.md) | T023–T024 | Kiểm nguồn và phát hành phiên bản | Chỉ truy xuất nguồn đã phát hành, còn hiệu lực |
 | [002](../002-hax-postgresql-handover/tasks.md) | T032–T033 | Quản lý thẻ ngữ cảnh và thu thập nguồn | Truy vết được nguồn, quyền dùng và thời hạn |
 | [002](../002-hax-postgresql-handover/tasks.md) | T035, T038 | Đo Recall@5 và kiểm việc chặn nguồn | Thử nguồn hết hạn, thu hồi và trường hợp không tìm thấy |
-| [005 Agent V1](../005-agent-evaluation/tasks.md) | EV04 | [Chạy lại ba tiêu chí RAG](../../../eval/agents/v1_quality/README.md) | [Đã đối chiếu](../../../eval/agents/v1_quality/baseline/rag-receipt.json) kết quả công khai với 29 bản lưu. Hai tiêu chí chất lượng còn trượt |
+| [005 Agent V1](../005-agent-evaluation/tasks.md) | EV04 | [Kho 29 bản gốc](../../../data/raw/agent-vn/v1-sources/README.md) · [Chạy ba tiêu chí RAG với --bundled](../../../eval/agents/v1_quality/README.md) | [Đã đối chiếu](../../../eval/agents/v1_quality/baseline/rag-receipt.json) cả 29 bản lưu. Hai tiêu chí chất lượng còn trượt |

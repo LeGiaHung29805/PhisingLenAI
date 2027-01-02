@@ -98,7 +98,7 @@ Dùng [trình tổng hợp kiểm thử](../receipts.py) với bốn thư mục 
 
 ### Đầu vào riêng của V1
 
-- Worktree thử nghiệm này đã có `data/raw/agent-vn/v1-sources/`, gồm các tệp `<mã nguồn>.html.gz`. Đây là dữ liệu máy cục bộ được Git bỏ qua. Khi tái lập trên máy được phép sử dụng bản lưu, chép đúng 16 tệp A01–A16 từ kho vn5-sources, 6 tệp VN81 từ vn81-sources và 7 tệp theo [manifest bổ sung](../overlay/src/phisinglenai/agents/v1_review.json). Không tự thay bằng trang tải lại. Nội dung thay đổi cần bản mới được kiểm tra. Bản sao của kho chỉ được dùng để đối chiếu. Không đặt trong thư mục web.
+- [Kho EV04 trong Git](../../data/raw/agent-vn/v1-sources/README.md) gồm 16 tệp A01–A16, 6 tệp VN81 và 7 tệp theo [manifest bổ sung](../overlay/src/phisinglenai/agents/v1_review.json). [Lệnh kiểm chứng --bundled](../../eval/agents/v1_quality/README.md) luôn đọc trực tiếp `data/raw/agent-vn/v1-sources/`, kể cả khi cụm V1 đang ưu tiên kho đã cài trong hồ sơ máy. Chỉ dùng để đối chiếu ngoại tuyến. Không thay bằng trang tải lại hoặc đưa vào thư mục web.
 - Cần có hai đối tượng Git `32b8faa59da048ebacffa666d399790c35f1a0cf` và `23dcd5a71ec0c7dac19531d7ca630dfa03164b1b` để kiểm bộ hồi quy lịch sử. [Trình đo ba truy vấn](measure.py) dùng bản ghim LATENCY của trình lắp.
 - `status` nay kiểm cả `queue.json`. Sau khi mở cụm lần đầu cần chờ heartbeat đầu của worker hàng đợi và bảo trì. `queue.log` chứa số lượng đã áp dụng, revision cũ, số lỗi và số còn chờ.
 

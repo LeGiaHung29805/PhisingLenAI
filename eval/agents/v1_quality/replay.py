@@ -1,4 +1,4 @@
-"""Replay three RAG checks from public metadata, or revalidate the private archive."""
+"""Replay three RAG checks from metadata, the bundled 29 snapshots or another local archive."""
 
 import argparse
 import hashlib
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import contract as c
 from . import measure
+from . import verify_sources
 from .__main__ import evaluate, offline
 
 if __name__ == "__main__":
@@ -150,7 +151,9 @@ def run(snapshots=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snapshots", type=Path, help="Require all 29 original .html.gz files")
+    archive = parser.add_mutually_exclusive_group()
+    archive.add_argument("--bundled", action="store_true", help="Verify and use the 29 files from Git")
+    archive.add_argument("--snapshots", type=Path, help="Use another folder with all 29 .html.gz files")
     parser.add_argument("--gate", action="store_true", help="Exit 2 if any RAG check fails")
     args = parser.parse_args()
     for key in list(os.environ):
@@ -158,6 +161,9 @@ def main():
             os.environ.pop(key, None)
     sys.addaudithook(offline)
     try:
+        if args.bundled:
+            verify_sources.verify()
+            args.snapshots = verify_sources.ARCHIVE
         summary = run(args.snapshots)
     except (ValueError, OSError, EOFError, ImportError) as exc:
         print(f"Replay stopped: {exc}", file=sys.stderr)

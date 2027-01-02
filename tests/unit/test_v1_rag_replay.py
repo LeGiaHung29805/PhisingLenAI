@@ -1,15 +1,17 @@
-"""The public replay must work without site-packages, private files or network."""
+"""Exercise both the metadata-only replay and the exact Git snapshot bundle."""
 
 import gzip
 import json
 import subprocess
 import sys
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
 from eval.agents.v1_quality import contract as c
 from eval.agents.v1_quality import replay as r
+from eval.agents.v1_quality import verify_sources as bundle
 
 
 def test_public_cli_recalculates_locked_rag_and_reports_failed_targets():
@@ -82,3 +84,54 @@ def test_requested_archive_cannot_downgrade_to_public(tmp_path, corrupt):
     assert proc.returncode == 1
     assert ("snapshot drift" if corrupt else "A01.html.gz") in proc.stderr
     assert not proc.stdout
+
+
+def test_bundled_cli_verifies_originals_before_scoring():
+    proc = subprocess.run(
+        [sys.executable, "-B", "-X", "utf8", "-m", r.__name__, "--bundled"],
+        cwd=c.ROOT, capture_output=True, encoding="utf8", timeout=120,
+    )
+    assert proc.returncode == 0, proc.stderr
+    data = json.loads(proc.stdout)
+    assert data["mode"] == "archive_review" and data["raw_files_verified_here"] == 29
+    assert data["sources"] == {"files": 29, "steps": 24, "draft": 24, "state": "REVIEW_ONLY"}
+    assert data["llm_calls"] == 0 and not data["publishable"]
+    assert data["safety"]["count"] == 33
+    if data["same_candidate"]:
+        assert data["matches_reference"]
+        assert data["retrieval"] == c.read(c.HERE / "baseline/summary.json")["archive"]["retrieval"]
+
+
+def test_source_verification_is_independent_of_site_packages():
+    proc = subprocess.run(
+        [sys.executable, "-B", "-S", "-X", "utf8", "-m", bundle.__name__],
+        cwd=c.ROOT, capture_output=True, encoding="utf8", timeout=30,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert json.loads(proc.stdout) == {"files": 29, "gzip_bytes": 1181356, "html_bytes": 5808317}
+
+
+def test_bundle_rejects_incomplete_or_extra_files(tmp_path):
+    sums = tmp_path / "SHA256SUMS"
+    sums.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Changed SHA256SUMS"):
+        bundle.verify(tmp_path)
+    sums.write_bytes((bundle.ARCHIVE / sums.name).read_bytes())
+    (tmp_path / "extra.html.gz").write_bytes(b"unexpected")
+    with pytest.raises(ValueError, match="extra.html.gz") as exc:
+        bundle.verify(tmp_path)
+    assert "A01.html.gz" in str(exc.value)
+
+
+def test_repacked_file_fails_even_if_payload_matches(monkeypatch):
+    original = Path.read_bytes
+
+    def repack(path):
+        data = original(path)
+        if path == bundle.ARCHIVE / "A01.html.gz":
+            return gzip.compress(gzip.decompress(data), compresslevel=0, mtime=0)
+        return data
+
+    monkeypatch.setattr(Path, "read_bytes", repack)
+    with pytest.raises(ValueError, match="Compressed bytes changed: A01"):
+        bundle.verify()

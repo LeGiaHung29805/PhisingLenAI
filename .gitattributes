@@ -1,4 +1,6 @@
 # Keep checksummed fixtures/snapshots stable across Windows and Linux checkouts.
+/data/raw/agent-vn/v1-sources/*.html.gz binary
+/data/raw/agent-vn/v1-sources/SHA256SUMS text eol=lf
 /docs/BAN_GIAO_PHISINGLENAI_2026-12-17/** text=auto eol=lf
 /docs/BAN_GIAO_PHISINGLENAI_2026-12-17/**/*.docx -text
 /docs/specs/002-hax-postgresql-handover/database/*.sql text eol=lf

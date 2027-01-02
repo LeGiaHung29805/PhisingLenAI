@@ -4,7 +4,7 @@
 
 **P0 · K01–K05.** Mỗi bước phải trỏ được tới đúng nguồn, đúng câu và đúng phạm vi. Một trang uy tín không tự chứng minh mọi hành động đề nghị. Không dùng số tệp hoặc số kết quả tìm được làm tỷ lệ tư vấn có căn cứ.
 
-[Chạy lại EV04 từ GitHub](../../../../eval/agents/v1_quality/README.md) bằng `python -B -S -X utf8 -m eval.agents.v1_quality.replay` từ gốc repo. Chế độ công khai thử thu hồi và chấm lại từng hội thoại trên siêu dữ liệu đã đối chiếu. Để xác minh lại 29 tệp HTML gốc, dùng lệnh có `--snapshots` trong hướng dẫn.
+[Chạy lại EV04 từ GitHub](../../../../eval/agents/v1_quality/README.md) bằng `uv run --locked --inexact python -B -X utf8 -m eval.agents.v1_quality.replay --bundled` từ gốc repo. Lệnh kiểm 29 tệp nén và nội dung HTML, đối chiếu vị trí từng đoạn rồi thử thu hồi và chấm lại hội thoại. Lệnh bỏ cả `--bundled` và `--snapshots` chỉ phát lại bằng siêu dữ liệu.
 
 ## K01 · Tách ba phép đo
 
@@ -30,7 +30,7 @@ Cổng 85% của ấn bản 01 là yêu cầu sản phẩm cho câu có căn c�
 
 ## K03 · Kho dữ liệu, quyền và vòng đời
 
-1. **Kho nguồn** lưu ID, tổ chức, phạm vi pháp lý, URI HTTPS chính thức, loại nội dung, giấy phép, thời điểm lấy, băm nội dung, hạn kiểm lại, trạng thái, lý do và revision. Tệp nguồn ở kho giới hạn quyền, không đưa HTML thô vào log, prompt hoặc Git. Nguồn mới vào PENDING, RELEASER duyệt hoặc từ chối. Thu hồi phải có audit.
+1. **Kho nguồn** lưu ID, tổ chức, phạm vi pháp lý, URI HTTPS chính thức, loại nội dung, giấy phép, thời điểm lấy, băm nội dung, hạn kiểm lại, trạng thái, lý do và revision. Tệp nguồn vận hành ở kho giới hạn quyền. Không đưa HTML thô vào log hay prompt. Ngoại lệ Git chỉ áp dụng cho [29 tệp kiểm thử EV04 đã khóa](../../../../data/raw/agent-vn/v1-sources/README.md) ở mức `REVIEW_ONLY`. Nguồn mới vào PENDING, RELEASER duyệt hoặc từ chối. Thu hồi phải có audit.
 2. **Kho bằng chứng** lưu ID đoạn, khối, khoảng câu `[begin,end)`, băm khối và đoạn, phiên bản parser, ngôn ngữ, mã hành động, điều kiện và ngoại lệ. Tách tiêu đề, ví dụ trích dẫn và khuyến nghị thực. Loại script, chỉ thị cài cắm, dữ liệu tài khoản và nội dung ngoài phạm vi. Không dùng tài liệu do người dùng gửi để tự xác nhận cùng vụ.
 3. **Kho hành động và câu hỏi** ghim bộ mã, điều kiện, phiên bản mẫu, thẻ ngữ cảnh, băm từng bước, liên kết bằng chứng và hạn. KB_EDITOR soạn, KB_REVIEWER khác tác giả đối chiếu, RELEASER xuất bản. Bản nháp chỉ dùng khu vực duyệt. Thu hồi tăng epoch và làm mất hiệu lực cache liên quan, kể cả phiên đang mở.
 4. **Dữ kiện riêng** theo tài khoản, lượt, phiên, sự việc, revision và dấu rút. Chỉ dùng ở lượt được phép. Gợi ý KB từ phản hồi phải tổng hợp, loại định danh và qua quy trình biên tập riêng. Không đưa hội thoại vào vector dùng chung. Thẻ M9 cần đủ hỗ trợ theo hợp đồng đang có, ít nhất 5, vẫn phải qua duyệt độc lập.
