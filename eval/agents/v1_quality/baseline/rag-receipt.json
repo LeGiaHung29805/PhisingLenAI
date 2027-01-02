@@ -1,0 +1,31 @@
+{
+  "candidate_sha256": "8289897790fab9b31af2328f77c817ea064e23eccba60b014b089bf6bb9ff2e3",
+  "edition": {
+    "files": {
+      "eval/agents/v1_quality/benchmark.lock.json": "88b1b2289f9ec0a0457cc33c13b3345a1d1751fbbb7e9f307325612340ad1c0b",
+      "src/phisinglenai/agents/vn_scope8/evidence.py": "d6768b65530f953bba638e73f10dd39a77318f60435546e9e505f275959d9aa2",
+      "src/phisinglenai/agents/vn_scope8/guides.vi.json": "537d9868540496ad55a0193da9aaba87a9921798f4dcfd23a775e08048fcb369",
+      "src/phisinglenai/agents/vn_scope8/sources.json": "46ab2e36d0e874badadf821593ce1f389a9813851d8335877a6889a126861969",
+      "src/phisinglenai/agents/vn_scope81/additions.json": "5e9f747b6e7bf0d35d455543bfacbe7fb9de2fd511a51ed30f7e679bb7edeada",
+      "src/phisinglenai/agents/vn_scope81/evidence.py": "1ec838333a8fe99dd55bad8f0abb7988bdec4cf701ec0447f726383c183310e9",
+      "v1/overlay/src/phisinglenai/agents/reference_review.py": "e76c7ebba36c24498caa2b0acfbc0dab62ecc3850dcc70ff8f4ae98347bbb3e8",
+      "v1/overlay/src/phisinglenai/agents/v1_decisions.json": "5e17ca5dd3b803006733aeb95268a58bc297704aee4796225535e08b776699a1",
+      "v1/overlay/src/phisinglenai/agents/v1_review.json": "5237696a171d3694a03a099f79258c7bc00dafcc9efc5c9fef739b0eef245989"
+    },
+    "lookups": {
+      "INVEST.CREDITED": "2b46fec65cdd6c3a33d0375d9070d3e91cfe427f1338e6c35dfe0c83ce96f019",
+      "INVEST.DISPLAY": "5eb31619aaa47dd43f23c4fe2efce9b654cfa4922430c97cd83866ec43a10f4b",
+      "INVEST.FEE_DEDUCT": "1e33929a01056d3c7bb5d202dd83b1713206e1f0f6dfb77c64087b85a2649d12",
+      "INVEST.FEE_EXTRA": "350fd39f2f74c186d6168b8fb0ca521376db9fca1664b6ff99ad19244d6028d5",
+      "JOB.CHANGED": "91ac9a829b8ccd76c126bf5a015c03d794e698a056629116a2c2449116d116d9",
+      "JOB.PART_PAID": "d2ff70a872fb6772c1b5c6fec21074a5627e971b5c46664fe03c9402c2ee6834",
+      "JOB.SAME": "89298a0cd601b33ec9134d2d94306908da4e3809261a669443b6e3e5ebbe8e23",
+      "JOB.UNPAID": "043966221f782282a04b35d973a7884a0eac504f369abf29627392a3d370763e",
+      "RECOVERY.ACCESS_DENIED": "bc8d98b40d50389477a818b222baf951c697dc7b6c930b3cd9ba16c97d2e0d6e",
+      "RECOVERY.ACCESS_GIVEN": "2669116588475934edac3b6ef191e1ffdee793c07e22045bd66e715a42960942",
+      "RECOVERY.FEE_SENT": "e032700ec5f4d4d91619cca6a721fc29cb22d4367fa10229a38cec8e39f4fe96",
+      "RECOVERY.FEE_UNPAID": "5c80a6bf5e780099a36f8a7e5df4079945d960d7581f11672540080718c66172"
+    }
+  },
+  "results_sha256": "8f97913e94f4cba9286448ea2166359657af4a45beca8d7516ed9da0d6e56045"
+}

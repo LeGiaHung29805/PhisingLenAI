@@ -10,6 +10,7 @@
 - [x] EV02 · [Chạy 480 hội thoại từ đầu](../../../eval/agents/v1_quality/baseline/summary.json), chấm hai mốc, phân nhóm [129 ca trượt](../../../eval/agents/v1_quality/baseline/errors.csv).
 - [x] EV03 · Tạo 36 cặp có chủ đích, chấm 144 lượt và ghi [22 lượt cần xem](../../../eval/agents/v1_quality/baseline/guided-errors.csv).
 - [x] EV04 · Kiểm 48 trạng thái, 15 dòng sai, 21 câu biên và 12 lượt thu hồi nguồn. Đối chiếu 29 snapshot cục bộ và kiểm riêng bước thực sự xuất ra.
+  - [x] Phát lại EV04 bằng [lệnh công khai](../../../eval/agents/v1_quality/README.md) trên nhánh `feature/rag-public-replay` → `develop`. So với lần chạy 29 bản lưu tại `d6be722a3415`, [dấu vết](../../../eval/agents/v1_quality/baseline/rag-receipt.json) trùng ở 12 kết quả tra cứu và kết quả từng ca. Đạt an toàn 33/33. Hai tỷ lệ 178/480 và 1.105/1.440 còn dưới ngưỡng.
 - [x] EV05 · [Chẩn đoán có cấp dữ kiện](../../../eval/agents/v1_quality/baseline/diagnostics.json), so lần chạy lặp lại, kiểm chế độ thiếu nguồn và kiểm cổng trượt.
 - [x] EV06 · Thêm [test cho bộ chấm](../../../tests/unit/test_v1_agent_quality.py) và [ma trận phân bổ](../../../eval/agents/v1_quality/next-240.csv). Chưa biên soạn đề kín.
 - [x] EV07 · Chạy thử tích hợp có PostgreSQL và bộ test V1 đã lắp. Ghi riêng lỗi múi giờ Admin ở [O06](07-monitoring-performance/spec.md).

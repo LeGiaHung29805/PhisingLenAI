@@ -89,6 +89,7 @@ Các file HTML trong repository cần được mở bằng trình duyệt trên 
 | Xác minh theo phiên | [M7](reports/m7-verification.md) nối hỏi đáp và dữ kiện P0 với PostgreSQL, có sửa, rút, xóa và khôi phục lệnh dọn. [M10](reports/m10-session-history.md) nối giao diện xác minh, lịch sử 30 ngày, tùy chọn và góp ý theo căn cứ |
 | Quản lý tri thức | [M8](reports/m8-knowledge.md) kiểm nguồn, tách người soạn và người duyệt, phát hành đồng thời hướng dẫn và câu hỏi. Có thu hồi, quay lui và tra cứu theo phiên |
 | Tư vấn theo ngữ cảnh | [M9](reports/m9-agent.md) chọn câu theo luật và đưa hướng dẫn đã duyệt. Đầu nối diễn giải mặc định tắt. [Vận hành](src/phisinglenai/agents/README.md) |
+| Kiểm thử RAG ngoại tuyến | [Chạy lại ba tiêu chí của Agent V1](eval/agents/v1_quality/README.md) bằng Python, không cần khóa hoặc kho HTML để phát lại |
 | Phần xử lý FastAPI | Có [API assessment, probe, tra cứu trace và quản trị phiên bản](src/phisinglenai/api/README.md). [M5](src/phisinglenai/inference/README.md) đã kiểm chứng trọng số thật trên DB tạm. Mặc định chưa bật model |
 | Huấn luyện và đánh giá mô hình | Có cấu trúc thư mục và kế hoạch nghiên cứu; chưa có kết quả huấn luyện trong repository |
 | Lưu trữ, đăng nhập và kiểm tra quyền | Có [migration và pool PostgreSQL](src/phisinglenai/persistence/README.md), xác thực access token và kiểm quyền trên server. Cần cấu hình nhà cung cấp OIDC thật trước khi sử dụng |

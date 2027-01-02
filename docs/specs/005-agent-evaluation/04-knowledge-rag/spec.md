@@ -4,6 +4,8 @@
 
 **P0 · K01–K05.** Mỗi bước phải trỏ được tới đúng nguồn, đúng câu và đúng phạm vi. Một trang uy tín không tự chứng minh mọi hành động đề nghị. Không dùng số tệp hoặc số kết quả tìm được làm tỷ lệ tư vấn có căn cứ.
 
+[Chạy lại EV04 từ GitHub](../../../../eval/agents/v1_quality/README.md) bằng `python -B -S -X utf8 -m eval.agents.v1_quality.replay` từ gốc repo. Chế độ công khai thử thu hồi và chấm lại từng hội thoại trên siêu dữ liệu đã đối chiếu. Để xác minh lại 29 tệp HTML gốc, dùng lệnh có `--snapshots` trong hướng dẫn.
+
 ## K01 · Tách ba phép đo
 
 | Thành phần | Đã kiểm trong lần đo này | Việc cần hoàn tất |
