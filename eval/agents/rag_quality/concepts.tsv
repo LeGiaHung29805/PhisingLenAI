@@ -1,0 +1,25 @@
+key	object	signal
+J01	nhan viec|xin viec|tuyen dung|cong viec|giu cho|nhan suat|di lam|vo lam|tuyen|truoc khi lam|truoc khi vao lam	coc|ky quy|nap|phi|ung truoc|nop tien|chuyen tien
+J02	nguoi phu trach|tuyen|nha tuyen dung|tuyen dung|nhan su|chuc danh|vi tri|cho lam|noi lam|doi tac|cong ty	xac minh|kiem tra|doi chieu|kiem chung|xac nhan|co that|co thiet|lien lac|phu trach
+J03	qr|stk|tai khoan|thu huong|nguoi nhan	doi|moi|thay doi|khac|so cu|danh trao
+J04	can cuoc|cccd|otp|giay to|mat khau	ung vien|ung tuyen|tuyen|nhan su|cv|ho so xin viec|nhan viec
+J05	don|nhiem vu|hoa hong|hue hong|chot don|cong tac vien|ctv	ung von|ung tien|ung truoc|lam don|thuong|nhiem vu|nap tien|chuyen tien
+J06	nhan viec|xin viec|coc|tuyen dung|nhiem vu|ung tien|hoa hong	da nop|da chuyen|lo chuyen|gui roi|da ung|chuyen roi|bao ai|ngan hang|cong an
+J07	tai khoan|chuyen ho|nhan ho|dung ten	muon|muon cai|thue|lam ho|chuyen gium|luong cao|tra cong
+J08	trung tam|moi gioi|gioi thieu viec|dich vu viec lam	phi|giay phep|phap ly|dieu kien|phap nhan
+I01	rut|lai|sinh loi|loi nhuan|thuc nhan	lan dau|lan truoc|da nhan|dot dau|mot dot|uy tin|dang tin|an toan|tin duoc|lai lon|hien tren san
+I02	anh|bill|bao co|hinh|hien thi|tien ve|ngan hang|anh chup	kiem tra|coi|nhan duoc|thuc|that|xac nhan|doi chieu
+I03	rut|mo khoa|giai ngan|von	nop|nap|phi|chuyen them|dong them|dong tien
+I04	thong bao|tin nhan|yeu cau|chung tu|bang chung	luu|giu|bao cong an|trinh bao
+I05	phi|khau tru|tru thang|tru truc tiep|tru vao|da tru	kiem tra|xac nhan|sao ke|doi chieu|giao dich|hoi don vi
+I06	vcbf	ban|thuc nhan|thuc lanh|khau tru|phi
+I07	mbs	ngan hang|nha bang|bieu phi|thu ho|chuyen tien
+I08	dau tu|von|sinh loi|loi nhuan|lai cao|don vi|loi deu	xac minh|phap ly|giay phep|tra don vi|kiem tra don vi|truoc khi dau tu
+R01	mat tien|tien da mat|bi lua|bi du|hoan tien|lay lai|thu hoi tien|thu hoi von	luat su|chuyen gia|lan hai|lua tiep|lua nua|lan thu hai
+R02	ho so|ho tro|doi lai|thu hoi tien|thu hoi von|lay lai|ung truoc	chua|truoc|chua gui|ung phi|lam ho so|ung tien|doi coc
+R03	hoan tien|phi|ho tro|lay lai|thu hoi|nop them	them|tiep|lan nua|lai doi|nop nua
+R04	chuyen khoan|chuyen tien|giao dich|ben nhan|trao doi|tai khoan|chat|chung tu|bang chung|thu huong	luu|giu|chung tu|tin nhan|chung cu|bang chung
+R05	chuyen|gui tien|nop|tra phi|ho tro|hoan tien|phi|da gui	bao ai|bao ngay|bao cho ai|lien he|bao ngan hang|cong an|ngan hang|viec gap
+R06	dieu khien|quyen|cai app|cai ung dung|truy cap|otp|mat khau	nguoi la|xin|chua|ho tro|hoan tien|lay lai tien|doi quyen
+R07	man hinh|chia se|dieu khien|truy cap|xem may	ngat|ngung|da|roi|goi ngan hang|may khac|dien thoai khac|thiet bi khac
+R08	mat khau|dang nhap	da|lo|nhap|dien|phien la|dang xuat|an toan|may khac

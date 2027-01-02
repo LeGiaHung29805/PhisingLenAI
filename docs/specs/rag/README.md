@@ -4,6 +4,12 @@
 
 Phạm vi gồm vòng đời nguồn, thẻ tri thức và chất lượng truy xuất. Xem [mô hình dữ liệu](../002-hax-postgresql-handover/data-model.md) và [Agent](../agent/README.md) để xác định dữ liệu nào được phép đưa vào lời khuyên.
 
+## Mốc riêng của RAG
+
+| Mốc | Đầu ra | Phụ thuộc và trạng thái |
+|---|---|---|
+| 001 · [Spec](001-grounded-retrieval/spec.md) · [Plan](001-grounded-retrieval/plan.md) · [Tasks](001-grounded-retrieval/tasks.md) | [Chấm truy hồi theo đoạn](001-grounded-retrieval/quickstart.md), phân tích bước tư vấn, quyền và đánh giá đầu cuối | Dùng kho EV04. [Đã chạy 156 truy vấn](001-grounded-retrieval/report.md), chưa đạt điều kiện phát hành |
+
 ## Tra công việc trong các bộ dùng chung
 
 | Bộ | Task | Công việc | Đầu ra cần kiểm |

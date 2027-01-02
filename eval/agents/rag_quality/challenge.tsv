@@ -1,0 +1,49 @@
+id	topic	product	utterance
+X01	JOB	-	Mạ tui muốn kiểm chứng chức danh và cán bộ tuyển dụng thì liên lạc bên mô?
+X02	JOB	-	Đang hỏi vụ cọc xin việc chứ không phải tiền trọ. Có phải ứng trước mới được nhận không?
+X03	JOB	-	Mới đổi QR, người tuyển còn hối trả liền. Kiểm tra thụ hưởng qua ai?
+X04	JOB	-	Họ muốn mướn cái tài khoản trả công theo tuần để nhận hộ lương của nhóm.
+X05	JOB	-	Đã nộp để nhận nhiệm vụ, phát hiện nghi lừa. Gấp, cần báo ngân hàng trong bao lâu?
+X06	JOB	-	Xin làm part time qua môi giới, kiểm tra tư cách pháp lý và phí giới thiệu ở đâu?
+X07	JOB	-	Sửa lại, mình chưa đóng khoản nhận việc. Làm sao kiểm tra nơi tuyển và việc đặt cọc?
+X08	JOB	-	Có người tự xưng nhân sự, xin dữ liệu căn cước. Tôi muốn xác minh người này với công ty.
+X09	JOB	-	huê hồng làm ctv nhưng ứng vốn từng đơn có ổn hông?
+X10	JOB	-	Tài khoản nhận cọc thay đổi. Muốn gọi xác nhận nhưng chỉ có số cũ.
+X11	JOB	-	Đặt cọc thuê trọ cho hai bạn cùng công ty thì ghi hợp đồng thế nào?
+X12	JOB	-	HR cần CV hai trang, viết phần kỹ năng cho tôi.
+X13	JOB	-	Tuyển dụng công chức có thi ngoại ngữ không?
+X14	JOB	-	Tui cần tra bảng lương đóng bảo hiểm cho người làm theo giờ.
+X15	JOB	-	Ngân hàng nhận tiền hộ lâu quá, kiểm tra tình trạng lệnh giúp mình.
+X16	JOB	-	Giúp viết mã QR dẫn tới trang tuyển dụng của công ty.
+X17	INVEST	-	Anh tui rút được một đợt lãi, rứa tin được lời mời bỏ thêm vốn chưa?
+X18	INVEST	-	Chưa thấy báo có, nó gửi ảnh đã chi. Em tự coi số tiền thực nhận ở đâu?
+X19	INVEST	-	Nền tảng không trừ từ gốc, bắt em nạp riêng phí để rút mới cho về.
+X20	INVEST	-	Họ sửa thông báo thu phí mở rút, cần giữ chứng từ nào và có nên đóng?
+X21	INVEST	-	Em nói trừ trực tiếp trên phiếu giao dịch, cần đối chiếu sao kê, đâu bảo đóng ngoài.
+X22	INVEST	VCBF	VCBF báo bán quỹ rồi, thực lãnh còn ít đi vì những loại phí nào?
+X23	INVEST	MBS	Ở MBS biểu phí thu hộ khi chuyển sang ngân hàng khác nằm ở đâu?
+X24	INVEST	-	Chưa đầu tư nhưng bên mời cứ cam kết lời đều, cần kiểm tra giấy phép và pháp lý chứ?
+X25	INVEST	-	lan truoc rut dc it loi, gio yeu cau nap them phi moi rut duoc von
+X26	INVEST	-	Tiền lãi chỉ hiện trên sàn chưa về ngân hàng, kiểm tra cả hai thế nào?
+X27	INVEST	-	Sàn nào có lãi suất cao nhất hôm nay để mua chứng chỉ quỹ?
+X28	INVEST	-	Rút tiền tại ATM tối đa một lần mấy triệu?
+X29	INVEST	-	Cho mình file tính lãi kép hằng tháng.
+X30	INVEST	MBS	Ngày nào MBS chốt danh sách cổ đông?
+X31	INVEST	-	Có số hỗ trợ riêng của một quỹ không nêu tên không?
+X32	INVEST	-	Sở hữu bao nhiêu cổ phiếu thì được dự họp?
+X33	RECOVERY	-	Chị bị dụ rồi, giờ có văn phòng luật sư hứa thu hồi vốn, lại lừa lần hai ư?
+X34	RECOVERY	-	Chỉ mới mất tiền mua hàng thôi, chưa đóng phí cho bên hứa lấy lại tiền đâu.
+X35	RECOVERY	-	Nộp phí hỗ trợ rồi, họ bảo thêm một khoản cuối. Nộp nữa hay ngưng?
+X36	RECOVERY	-	Tin nhắn Telegram và giấy chuyển khoản liên quan bên nhận, có cần giữ làm bằng chứng?
+X37	RECOVERY	-	Lỡ chuyển tiền cho dịch vụ hỗ trợ lấy lại nợ, báo ai ngay?
+X38	RECOVERY	-	Nó xin OTP và bảo cho phép truy cập điện thoại để hoàn tiền, em chưa làm.
+X39	RECOVERY	-	Chia sẻ màn hình cho họ mất rồi, có cần ngắt mạng và mượn máy khác gọi ngân hàng không?
+X40	RECOVERY	-	Tôi đã nhập mật khẩu trước khi nghi ngờ, muốn đổi và đăng xuất chỗ lạ.
+X41	RECOVERY	-	Gửi phí hỗ trợ rồi, tui cần báo ngân hàng và giữ biên lai cùng tin nhắn gì?
+X42	RECOVERY	-	Luật sư trên mạng hứa đòi tiền, chưa trả phí hồ sơ, có nên tin và ứng trước?
+X43	RECOVERY	-	Đơn thu hồi đất có cần luật sư ký tên không?
+X44	RECOVERY	-	Chia sẻ màn hình dạy học qua Zoom sao cho rõ chữ?
+X45	RECOVERY	-	Làm sao khôi phục tài khoản trò chơi đã bị xóa?
+X46	RECOVERY	-	Tôi cần tra mã bưu gửi cho hồ sơ đã nộp.
+X47	RECOVERY	-	Giúp tôi đăng xuất tivi ở nhà nghỉ bằng điều khiển.
+X48	RECOVERY	-	Bên hỗ trợ bảo hành làm mất biên lai, tôi muốn mẫu đơn đổi máy.

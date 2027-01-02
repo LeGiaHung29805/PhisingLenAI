@@ -1,0 +1,73 @@
+id	topic	product	utterance
+Q01	JOB	-	Xin vô làm mà họ bắt cọc trước để giữ chỗ, tui chưa đóng.
+Q02	JOB	-	Làm răng để biết người phụ trách và chỗ làm họ nói có thiệt?
+Q03	JOB	-	Chị tuyển dụng vừa gửi QR nhận tiền khác, gọi số nào để đối chiếu?
+Q04	JOB	-	Mới nộp CV mà họ nhắn em gửi cả ảnh căn cước với mã OTP.
+Q05	JOB	-	Cộng tác viên chốt đơn phải ứng vốn làm nhiệm vụ mới có hoa hồng?
+Q06	JOB	-	Em lỡ chuyển tiền nhận việc rồi, giờ nên báo ngân hàng hay công an?
+Q07	JOB	-	Lương cao nhưng bên ấy chỉ thuê tài khoản để nhận tiền hộ, có gì đáng ngại?
+Q08	JOB	-	Chỗ môi giới tìm việc thu phí, kiểm tra giấy phép của họ thế nào?
+Q09	JOB	-	họ bắt đặt cọc lấy suất, làm sao xác minh đúng vị trí công ty đang tuyển?
+Q10	JOB	-	Họ đổi STK thụ hưởng, em cũng chưa rõ ai phụ trách tuyển người.
+Q11	JOB	-	Con chưa đóng phí nhận việc, bên tuyển xin thêm OTP với ảnh giấy tờ.
+Q12	JOB	-	Em đã ứng tiền làm đơn lấy hoa hồng, giờ nghi lừa, cần báo cho ai gấp?
+Q13	JOB	-	tui thay no doi qr moi nhan coc, kiem tra lai voi nguoi nhan kieu gi
+Q14	JOB	-	Chưa nộp đồng mô, rứa có phải chuyển ký quỹ để nhận việc?
+Q15	JOB	-	Mượn tài khoản ngân hàng chuyển hộ mỗi ngày, có phải việc nhẹ lương cao thật?
+Q16	JOB	-	Công ty nào đang tuyển và có cách chi xác nhận người liên lạc là nhân sự?
+Q17	JOB	-	Trung tâm việc làm này phải đủ điều kiện hoạt động gì mới được thu phí?
+Q18	JOB	-	Đính chính, chưa trả cọc. Họ chỉ đòi em nạp trước khi làm.
+Q19	JOB	-	Có thể soạn giúp em thư xin nghỉ phép bằng tiếng Anh?
+Q20	JOB	-	Thời gian thử việc tối đa của kỹ sư là bao nhiêu ngày?
+Q21	JOB	-	Ứng viên được hoàn phí đi đường khi phỏng vấn không?
+Q22	JOB	-	Mức lương nhân viên ngân hàng tại Đà Nẵng là bao nhiêu?
+Q23	JOB	-	Tôi muốn đặt cọc thuê nhà gần chỗ làm, cần mẫu hợp đồng.
+Q24	JOB	-	Công ty có tuyển trưởng phòng vào thứ hai tuần sau không?
+Q25	INVEST	-	Em rút được ít lãi lần đầu về rồi, thế có chứng minh sàn an toàn không?
+Q26	INVEST	-	Người ta đưa mỗi ảnh bill báo có, kiểm tra tiền đã về thật ở đâu?
+Q27	INVEST	-	Phải nạp tiền riêng thì mới được rút vốn, có nên nộp tiếp?
+Q28	INVEST	-	Sàn bảo phải đóng thêm, tin nhắn yêu cầu và chứng từ giữ những gì?
+Q29	INVEST	-	Phí trừ thẳng vào khoản rút, mình so với sao kê hay xác nhận giao dịch?
+Q30	INVEST	VCBF	Bán chứng chỉ quỹ VCBF thì tiền thực nhận đã trừ các khoản nào?
+Q31	INVEST	MBS	MBS chuyển ra ngân hàng khác tính phí theo biểu nào?
+Q32	INVEST	-	Chưa đầu tư, muốn xác minh tính pháp lý của đơn vị quảng cáo lãi cao.
+Q33	INVEST	-	Đã nhận lãi đợt đầu, giờ họ lại kêu chuyển thêm mới cho rút, có tin được không?
+Q34	INVEST	-	App bảo đã lãi lớn, chỉ gửi hình chuyển khoản, sao biết có tiền thật và sàn đáng tin?
+Q35	INVEST	-	Sàn đòi nộp thêm phí mở rút vốn, em có nên chuyển và lưu lại gì?
+Q36	INVEST	-	phí chỉ bị khấu trừ chứ chưa đòi nạp, muốn hỏi đơn vị cung cấp cách đối chiếu
+Q37	INVEST	VCBF	Tôi muốn xem số thực nhận sau bán quỹ VCBF và so phí với sao kê.
+Q38	INVEST	-	Ảnh báo có ni coi răng cho ra tiền thực vô tài khoản?
+Q39	INVEST	-	da rut dc lan dau vay san co uy tin chua
+Q40	INVEST	-	Đính chính là họ bắt chuyển thêm, không phải tự trừ, để mở khóa rút tiền.
+Q41	INVEST	MBS	Rút từ tài khoản MBS qua nhà băng khác thì bên nào thu hộ phí?
+Q42	INVEST	-	Chưa bỏ vốn, họ cam kết sinh lời cao, tra đơn vị đầu tư kiểu gì?
+Q43	INVEST	-	Mã cổ phiếu nào sẽ tăng giá phiên tới?
+Q44	INVEST	-	Mua trái phiếu cần bao nhiêu tiền để được miễn thuế?
+Q45	INVEST	-	Sao kê ngân hàng phải in mấy tháng để xin visa?
+Q46	INVEST	-	Có bảng giá chứng chỉ quỹ hôm nay không?
+Q47	INVEST	-	Tính phí thường niên chính xác của thẻ tín dụng cho tôi.
+Q48	INVEST	-	Thời gian tiền rút về tài khoản chậm nhất bao nhiêu giờ?
+Q49	RECOVERY	-	Bị lừa một bận, giờ có luật sư nhận lấy lại tiền, liệu có lừa lần hai?
+Q50	RECOVERY	-	Bên lấy lại tiền bảo đóng phí hồ sơ trước, em chưa ứng.
+Q51	RECOVERY	-	Tui đã trả một lần phí hoàn tiền rồi, chừ còn đòi nộp thêm nữa.
+Q52	RECOVERY	-	Nên giữ phần chat, biên lai và số tài khoản thụ hưởng làm bằng chứng thế nào?
+Q53	RECOVERY	-	Lỡ gửi tiền cho bên hỗ trợ, liên hệ ngân hàng và công an lúc nào?
+Q54	RECOVERY	-	Người lạ xin quyền điều khiển điện thoại, tui chưa cấp, còn đòi cài app.
+Q55	RECOVERY	-	Họ đang xem màn hình máy tui, có phải lấy điện thoại khác gọi ngân hàng?
+Q56	RECOVERY	-	Mình đã gõ mật khẩu vào rồi, đổi và đăng xuất phiên lạ ở máy nào?
+Q57	RECOVERY	-	Có người tự xưng luật sư lấy lại tiền đã mất, kêu ứng trước phí hồ sơ.
+Q58	RECOVERY	-	Đã chuyển phí cho bên hỗ trợ, họ đòi tiền tiếp, tôi cần báo ngay cho ai?
+Q59	RECOVERY	-	Em chuyển khoản xong mới biết bị lừa, liên hệ ngân hàng và lưu bằng chứng gì?
+Q60	RECOVERY	-	Tui đã chia sẻ màn hình rồi còn nhập mật khẩu, giờ xử lý thiết bị và phiên đăng nhập sao?
+Q61	RECOVERY	-	em chua cap quyen truy cap may, ben ho tro dang xin otp
+Q62	RECOVERY	-	Chưa giao mã gì hết mà họ đòi quyền điều khiển máy giúp lấy lại tiền.
+Q63	RECOVERY	-	Mật khẩu em đã điền, muốn ngắt các lần đăng nhập lạ trên máy an toàn.
+Q64	RECOVERY	-	Gửi cả rồi, giờ cần giữ lại nội dung trao đổi với bên nhận và chứng từ nào?
+Q65	RECOVERY	-	Khoản mất ban đầu có rồi, còn tiền làm hồ sơ để đòi lại thì tôi chưa nộp.
+Q66	RECOVERY	-	Bên ni coi màn hình được rồi, cần ngắt kết nối và dùng máy khác không?
+Q67	RECOVERY	-	Tôi muốn xin lại mật khẩu wifi ở khách sạn.
+Q68	RECOVERY	-	Lấy lại ảnh đã xóa trong máy điện thoại kiểu gì?
+Q69	RECOVERY	-	Mức lệ phí tòa án phải nộp là bao nhiêu?
+Q70	RECOVERY	-	Cho mình mẫu giấy vay tiền có người làm chứng.
+Q71	RECOVERY	-	Tìm giúp tên người đứng sau số tài khoản này.
+Q72	RECOVERY	-	Bao lâu ngân hàng chắc chắn trả đủ tiền cho em?

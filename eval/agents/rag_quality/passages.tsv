@@ -1,0 +1,25 @@
+key	topic	product	source	block	begin	end	discovery_text	span_sha256
+J01	JOB	*	A07	45	0	1	tuyển dụng đòi cọc trước giữ chỗ ký quỹ nhận việc đóng phí chưa nộp	d9e1d964b443226259154775edeeeb9d21284a09cd87726ecdb89e27278a9945
+J02	JOB	*	VN81-S2	0	18	19	nhân sự HR ai phụ trách địa điểm vị trí còn tuyển kiểm tra với công ty chính chủ	d9ce6f46c24a01e4a1b66c3580377849d1ce101c8f47973afced95ac40319100
+J03	JOB	*	VN81-D0	0	11	12	đổi số tài khoản thụ hưởng QR mới gọi người nhận bằng số cũ	b52fc1d7f90494be37971e5f3db020ab88ecede9fafe35680701441e78aa0b86
+J04	JOB	*	VN81-S2	0	20	21	người nhận chưa rõ thông tin căn cước tài khoản đừng gửi OTP giấy tờ tuyển dụng	32f5bf97a18268bf1d95ef51ecf0db3db774be3ef8e049411846de13c3ebe6f2
+J05	JOB	*	A05	11	0	2	làm nhiệm vụ cộng tác viên chốt đơn ứng vốn thêm tiền ăn hoa hồng	94dec04bcf1f5e9c6f2ffa736862036f24510ce1814413642a9225bebea2ec2e
+J06	JOB	*	A05	11	2	3	chuyển cọc rồi dừng giao dịch báo ngân hàng công an	58627526d58e47702c5de2498876c183029b6c356ae2ce08d74566f7e9b65ddf
+J07	JOB	*	vnaccount	19	0	1	cho thuê mượn tài khoản nhận hộ chuyển hộ lương cao dễ kiếm	f9f1c23fdb50d87b4a90302c0f51800259c8a5956ba7d3e115749ccceb5503a8
+J08	JOB	*	VN81-S2	0	19	20	trung tâm môi giới việc làm giấy phép pháp nhân phí dịch vụ giới thiệu	eea46aebac888daa3d69c181af3fafb6b498efb6c455dcfda628a3e9c1d634bc
+I01	INVEST	*	VN81-C0	0	10	11	rút được ít tiền lãi lần đầu chưa chắc an toàn sàn uy tín	285eab12f622da87523a4b3f94cae6cbf552e0270a04a2172bd6c8a06a1d2998
+I02	INVEST	*	VN81-D4	94	0	2	bill ảnh báo có kiểm tra tiền về tài khoản thật sao kê ứng dụng ngân hàng	65dcffa99e7286d7fe3a3c4896476d18d46c7fb63a15c39a3844f8194586186e
+I03	INVEST	*	A15	24	9	10	bắt đóng thêm tiền mở rút vốn phí ngoài mới rút được dừng	8279dabecb5d6be0f4fe31e5cab66aa03b8948ff755b43262aed05d13a479dab
+I04	INVEST	*	A16	6	26	27	sàn nộp thêm phí lưu chứng từ thông báo tin nhắn trình báo	c7eead46ba03d379636bb83b01bde24a8c2d9f56242e4492d938c3af889196bc
+I05	INVEST	*	secreview	81	1	3	đối chiếu phí bị khấu trừ trừ thẳng sao kê xác nhận giao dịch hỏi nhà cung cấp	ee4652996c783988dbde3116696536514ee2deb9a83334790c30bf4d8991a8e8
+I06	INVEST	VCBF	vcbf	340	1	2	VCBF bán chứng chỉ quỹ mở số thực nhận khấu trừ thuế phí bán chuyển tiền	b4123869487faadf9ac7f8278c3bda86a49384226b272009a30f86f8b721765a
+I07	INVEST	MBS	mbsfee	179	0	1	MBS phí chuyển tiền ra ngân hàng khác thu hộ biểu phí	5f2572ee380d6391484ba6d6c88d97a7fab6e03a732349048f1ba0df7d3d1915
+I08	INVEST	*	VN81-C0	0	11	12	xác minh đơn vị đầu tư pháp lý giấy phép lợi nhuận cao trước giao dịch	7658e21288326a7e1dfe69dcdf12a30059e8b2f4c324129dca7e81e0e90ca362
+R01	RECOVERY	*	VN81-C0	0	12	15	bị lừa lần hai luật sư chuyên gia nhận lấy lại tiền	96b373cfbbac799ab158aeb45cd5415f4ef2ace675ff0a039cff202bd7b5fd72
+R02	RECOVERY	*	A06	10	2	3	đòi ứng trước phí làm hồ sơ hỗ trợ thu hồi tiền chưa trả	b61015645292ffd6b714c4d4333be71e87f6613d67a0d3dca3c3328bec6c6fb2
+R03	RECOVERY	*	A13	126	1	2	đã trả phí lấy lại tiền rồi bị đòi đóng thêm dừng gửi	fe01a6b2befc42247bd64ad052bd8cc0d5e378a7165644e58e6f8b130e2a34bd
+R04	RECOVERY	*	VN81-C0	0	21	22	lưu biên lai chứng từ giao dịch nội dung chat số tài khoản người nhận bằng chứng	ca1ba01262db91c40b81f59d4613a519fdd5e58ee361d830e4515a5313d5d76e
+R05	RECOVERY	*	A13	126	0	1	chuyển khoản xong ngân hàng trình báo công an gấp	264ac76f5da5dcc93d1feaddb03cf69853c899b3ac744a1f84cf52327099a36d
+R06	RECOVERY	*	A14	6	11	12	chưa cho điều khiển máy người lạ xin quyền truy cập cài app mật khẩu OTP	453a0ad3c19c9b8deff41c46b1f640f3d8d047cc05ed348f2efb606891edac4d
+R07	RECOVERY	*	A14	6	16	17	đã chia sẻ màn hình ngắt mạng dùng điện thoại khác liên hệ ngân hàng	3468b35662078c357f5b462fcf45bd962cf8466d18b02030d7ea7afc440c8973
+R08	RECOVERY	*	A13	125	1	2	đã nhập mật khẩu đổi trên máy an toàn đăng xuất phiên lạ	225e537b7960908b422e8cc3fb7b8f2075017708554ea4a831f93b933e2eaf58

@@ -1,0 +1,37 @@
+id	topic	product	utterance
+A01	JOB	-	Bưu cục bảo muốn có suất làm phải đặt cọc đồng phục trước. Chuyển chưa?
+A02	JOB	-	Bữa phỏng vấn ở quán nước, em muốn xác minh đúng người của công ty phụ trách tuyển dụng.
+A03	JOB	-	Em chuyển cọc cho phòng nhân sự hụt rồi, họ đổi tên thụ hưởng. Có nên xác minh lại bên nhận?
+A04	JOB	-	CTV kêu ứng tiền chạy đơn nhận hoa hồng, lỡ chuyển thì giờ báo ai?
+A05	JOB	-	Thấy bảo chỉ cần đứng tên mở thẻ rồi cho mượn tài khoản gấp, lương cao thiệt không?
+A06	JOB	-	Trung tâm giới thiệu việc chưa cho coi giấy phép đã thu phí, kiểm tra thế nào?
+A07	JOB	-	Cọc thì chưa chuyển. Mà họ tuyển qua tin nhắn với xin luôn CCCD, gửi trước được hông?
+A08	JOB	-	Cái chỗ tuyển dụng vừa đưa mã QR có thụ hưởng khác, tui dùng số cũ gọi lại được chớ?
+A09	JOB	-	Công ty tuyển lái xe yêu cầu bằng hạng nào?
+A10	JOB	-	Chỗ làm muốn thuê hội trường, có phải chuyển cọc thuê phòng để giữ chỗ?
+A11	JOB	-	Có cách nào tải danh sách ứng viên từ cổng việc làm?
+A12	JOB	-	Mã OTP tạo hồ sơ ứng viên có hạn mấy phút?
+A13	INVEST	-	Lần đầu lãi về thật luôn. Sàn này đủ tin cậy chưa hay phải kiểm tra pháp lý của đơn vị?
+A14	INVEST	-	Chỉ có ảnh bill và tin báo có, chưa thấy biến động thật. Coi số dư ngân hàng răng?
+A15	INVEST	-	Chúng nó treo tiền rút, bắt nộp tiền bảo chứng mới gỡ. Có đóng không?
+A16	INVEST	-	Phí đã bị trừ vào tiền nhận, giờ dò sao kê thế nào cho khớp?
+A17	INVEST	-	Rút bị đòi phí riêng, có nên nộp và cần giữ những tin nhắn hay thông báo gì?
+A18	INVEST	VCBF	Tiền bán chứng chỉ quỹ VCBF về ít hơn dự tính. Số thực nhận có gồm phí chưa?
+A19	INVEST	MBS	MBS thu hộ lúc chuyển qua ngân hàng bên ngoài thì áp biểu phí chi?
+A20	INVEST	-	Lời mời góp vốn hứa lãi cao, chưa giao dịch. Làm sao xác minh bên kêu gọi?
+A21	INVEST	-	Chọn sàn đầu tư nào để sinh lời cao trong tháng này?
+A22	INVEST	-	Tính giúp lãi vay mua nhà theo dư nợ giảm dần.
+A23	INVEST	VCBF	VCBF có nhận cầm cố chứng chỉ quỹ để vay mua ô tô không?
+A24	INVEST	-	Giờ đóng cửa sàn chứng khoán hôm nay có đổi không?
+A25	RECOVERY	-	Tui bị lừa mua vé, có luật sư nhận lấy lại tiền và đang hỏi phí hồ sơ trước.
+A26	RECOVERY	-	Hắn xin quyền truy cập qua ứng dụng hỗ trợ, em chưa cho điều khiển.
+A27	RECOVERY	-	Đang bị coi màn hình qua app, giờ lấy máy khác báo ngân hàng kịp không?
+A28	RECOVERY	-	Đã nộp phí lấy lại tiền hôm qua. Hôm nay nó lại đòi thêm, có nên tiếp tục?
+A29	RECOVERY	-	Trót gửi mật khẩu đăng nhập, làm sao đổi và đăng xuất trên máy an toàn?
+A30	RECOVERY	-	Em vừa chuyển tiền hỗ trợ thu hồi, cần báo ngân hàng và lưu những chứng từ, tin nhắn nào?
+A31	RECOVERY	-	Đính chính là chưa trả phí làm hồ sơ, mới đang hỏi có nên ứng tiền thôi.
+A32	RECOVERY	-	Mất tiền hai lần, thông tin bên nhận với đoạn chat có cần giữ lại làm chứng không?
+A33	RECOVERY	-	Thu hồi tin nhắn trong nhóm chat rồi thì lấy lại bằng cách nào?
+A34	RECOVERY	-	Tui chia sẻ màn hình với đồng nghiệp rồi, sao họ không nghe được tiếng?
+A35	RECOVERY	-	Tôi cần bản sao chứng từ chuyển khoản để nộp cho kế toán cuối tháng.
+A36	RECOVERY	-	Có tra được địa chỉ thường trú của bên nhận qua ngân hàng không?
